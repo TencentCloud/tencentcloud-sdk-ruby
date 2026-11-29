@@ -1988,10 +1988,12 @@ module TencentCloud
         # @type TriggerStrategy: Array
         # @param ConcurrencyLimit: <p>智能体并发限制</p>
         # @type ConcurrencyLimit: Integer
+        # @param HolidaySetting: <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+        # @type HolidaySetting: :class:`Tencentcloud::Ccc.v20200210.models.HolidaySetting`
 
-        attr_accessor :SdkAppId, :NotBefore, :Callees, :Callers, :IvrId, :Name, :Description, :NotAfter, :Tries, :Variables, :UUI, :CalleeAttributes, :TimeZone, :AvailableTime, :AIAgentId, :RetryInterval, :MaxRingTimeoutSecond, :RetryHangupTypes, :RetryTags, :AvailableWorkTimeConfig, :TriggerStrategy, :ConcurrencyLimit
+        attr_accessor :SdkAppId, :NotBefore, :Callees, :Callers, :IvrId, :Name, :Description, :NotAfter, :Tries, :Variables, :UUI, :CalleeAttributes, :TimeZone, :AvailableTime, :AIAgentId, :RetryInterval, :MaxRingTimeoutSecond, :RetryHangupTypes, :RetryTags, :AvailableWorkTimeConfig, :TriggerStrategy, :ConcurrencyLimit, :HolidaySetting
 
-        def initialize(sdkappid=nil, notbefore=nil, callees=nil, callers=nil, ivrid=nil, name=nil, description=nil, notafter=nil, tries=nil, variables=nil, uui=nil, calleeattributes=nil, timezone=nil, availabletime=nil, aiagentid=nil, retryinterval=nil, maxringtimeoutsecond=nil, retryhanguptypes=nil, retrytags=nil, availableworktimeconfig=nil, triggerstrategy=nil, concurrencylimit=nil)
+        def initialize(sdkappid=nil, notbefore=nil, callees=nil, callers=nil, ivrid=nil, name=nil, description=nil, notafter=nil, tries=nil, variables=nil, uui=nil, calleeattributes=nil, timezone=nil, availabletime=nil, aiagentid=nil, retryinterval=nil, maxringtimeoutsecond=nil, retryhanguptypes=nil, retrytags=nil, availableworktimeconfig=nil, triggerstrategy=nil, concurrencylimit=nil, holidaysetting=nil)
           @SdkAppId = sdkappid
           @NotBefore = notbefore
           @Callees = callees
@@ -2014,6 +2016,7 @@ module TencentCloud
           @AvailableWorkTimeConfig = availableworktimeconfig
           @TriggerStrategy = triggerstrategy
           @ConcurrencyLimit = concurrencylimit
+          @HolidaySetting = holidaysetting
         end
 
         def deserialize(params)
@@ -2081,6 +2084,10 @@ module TencentCloud
             end
           end
           @ConcurrencyLimit = params['ConcurrencyLimit']
+          unless params['HolidaySetting'].nil?
+            @HolidaySetting = HolidaySetting.new
+            @HolidaySetting.deserialize(params['HolidaySetting'])
+          end
         end
       end
 
@@ -2775,6 +2782,26 @@ module TencentCloud
         def deserialize(params)
           @UserSig = params['UserSig']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 日期范围，格式为 2027-04-13
+      class DateRange < TencentCloud::Common::AbstractModel
+        # @param StartDate: <p>开始日期（包含）</p>
+        # @type StartDate: String
+        # @param EndDate: <p>结束日期（包含）</p>
+        # @type EndDate: String
+
+        attr_accessor :StartDate, :EndDate
+
+        def initialize(startdate=nil, enddate=nil)
+          @StartDate = startdate
+          @EndDate = enddate
+        end
+
+        def deserialize(params)
+          @StartDate = params['StartDate']
+          @EndDate = params['EndDate']
         end
       end
 
@@ -5763,6 +5790,52 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # 节假日设置
+      class HolidaySetting < TencentCloud::Common::AbstractModel
+        # @param Country: <p>节假日国家，支持下面18个国家和地区。此参数不支持中国大陆，中国大陆节假日直接使用（AvailableWorkTimeConfig参数）。</p><p>枚举值：</p><ul><li>VN： 越南</li><li>SG： 新加坡</li><li>NG： 尼日利亚</li><li>HK： 中国香港</li><li>KR： 韩国</li><li>PT： 葡萄牙</li><li>TH： 泰国</li><li>ID： 印尼</li><li>SA： 沙特阿拉伯</li><li>MO： 中国澳门</li><li>MX： 墨西哥</li><li>ES： 西班牙</li><li>MY： 马来西亚</li><li>PH： 菲律宾</li><li>EG： 埃及</li><li>JP： 日本</li><li>BR： 巴西</li></ul>
+        # @type Country: String
+        # @param Policy: <p>节假日策略</p><p>枚举值：</p><ul><li>asIs： 不区分节假日，节假日按普通工作时段判断（默认）</li><li>skip： 节假日整天不工作 / 不外呼</li><li>custom： 自定义节假日外呼时段，改用HolidayTimeRanges这套独立时段</li></ul>
+        # @type Policy: String
+        # @param HolidayTimeRanges: <p>节假日专用时段，仅 policy=custom 生效，最多 10 段</p>
+        # @type HolidayTimeRanges: Array
+        # @param CustomHolidayEnabled: <p>是否启用自定义节假日</p>
+        # @type CustomHolidayEnabled: Boolean
+        # @param CustomHolidays: <p>自定义节假日日期区间（含首尾），格式 2006-01-02，最多 50 段</p>
+        # @type CustomHolidays: Array
+
+        attr_accessor :Country, :Policy, :HolidayTimeRanges, :CustomHolidayEnabled, :CustomHolidays
+
+        def initialize(country=nil, policy=nil, holidaytimeranges=nil, customholidayenabled=nil, customholidays=nil)
+          @Country = country
+          @Policy = policy
+          @HolidayTimeRanges = holidaytimeranges
+          @CustomHolidayEnabled = customholidayenabled
+          @CustomHolidays = customholidays
+        end
+
+        def deserialize(params)
+          @Country = params['Country']
+          @Policy = params['Policy']
+          unless params['HolidayTimeRanges'].nil?
+            @HolidayTimeRanges = []
+            params['HolidayTimeRanges'].each do |i|
+              timerange_tmp = TimeRange.new
+              timerange_tmp.deserialize(i)
+              @HolidayTimeRanges << timerange_tmp
+            end
+          end
+          @CustomHolidayEnabled = params['CustomHolidayEnabled']
+          unless params['CustomHolidays'].nil?
+            @CustomHolidays = []
+            params['CustomHolidays'].each do |i|
+              daterange_tmp = DateRange.new
+              daterange_tmp.deserialize(i)
+              @CustomHolidays << daterange_tmp
+            end
+          end
         end
       end
 

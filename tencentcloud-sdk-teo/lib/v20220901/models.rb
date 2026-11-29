@@ -4893,7 +4893,7 @@ module TencentCloud
         # @type ZoneId: String
         # @param Name: <p>推理服务的名称。长度限制不超过 30 个字符，仅支持小写字母、数字、连字符，以字母开头，数字或字母结尾，不支持重复。</p>
         # @type Name: String
-        # @param ListenPort: <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+        # @param ListenPort: <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
         # @type ListenPort: Integer
         # @param Containers: <p>推理服务的容器配置。当前仅支持设置 1 个容器。</p>
         # @type Containers: Array
@@ -17873,14 +17873,17 @@ module TencentCloud
         # @type StartupCommand: String
         # @param EnvironmentVariables: <p>容器运行时的环境变量。最多支持 50 个变量。</p>
         # @type EnvironmentVariables: Array
+        # @param HealthCheckConfig: <p>容器健康检查配置。</p>
+        # @type HealthCheckConfig: :class:`Tencentcloud::Teo.v20220901.models.InferenceHealthCheckConfig`
 
-        attr_accessor :ImageType, :TcrRepositoryConfig, :StartupCommand, :EnvironmentVariables
+        attr_accessor :ImageType, :TcrRepositoryConfig, :StartupCommand, :EnvironmentVariables, :HealthCheckConfig
 
-        def initialize(imagetype=nil, tcrrepositoryconfig=nil, startupcommand=nil, environmentvariables=nil)
+        def initialize(imagetype=nil, tcrrepositoryconfig=nil, startupcommand=nil, environmentvariables=nil, healthcheckconfig=nil)
           @ImageType = imagetype
           @TcrRepositoryConfig = tcrrepositoryconfig
           @StartupCommand = startupcommand
           @EnvironmentVariables = environmentvariables
+          @HealthCheckConfig = healthcheckconfig
         end
 
         def deserialize(params)
@@ -17897,6 +17900,10 @@ module TencentCloud
               inferenceenvironmentvariable_tmp.deserialize(i)
               @EnvironmentVariables << inferenceenvironmentvariable_tmp
             end
+          end
+          unless params['HealthCheckConfig'].nil?
+            @HealthCheckConfig = InferenceHealthCheckConfig.new
+            @HealthCheckConfig.deserialize(params['HealthCheckConfig'])
           end
         end
       end
@@ -17911,14 +17918,17 @@ module TencentCloud
         # @type StartupCommand: String
         # @param EnvironmentVariables: <p>容器运行时的环境变量。最多支持 50 个变量。</p>
         # @type EnvironmentVariables: Array
+        # @param HealthCheckConfig: <p>容器健康检查配置。</p>
+        # @type HealthCheckConfig: :class:`Tencentcloud::Teo.v20220901.models.InferenceHealthCheckConfig`
 
-        attr_accessor :ImageType, :TcrRepositoryConfig, :StartupCommand, :EnvironmentVariables
+        attr_accessor :ImageType, :TcrRepositoryConfig, :StartupCommand, :EnvironmentVariables, :HealthCheckConfig
 
-        def initialize(imagetype=nil, tcrrepositoryconfig=nil, startupcommand=nil, environmentvariables=nil)
+        def initialize(imagetype=nil, tcrrepositoryconfig=nil, startupcommand=nil, environmentvariables=nil, healthcheckconfig=nil)
           @ImageType = imagetype
           @TcrRepositoryConfig = tcrrepositoryconfig
           @StartupCommand = startupcommand
           @EnvironmentVariables = environmentvariables
+          @HealthCheckConfig = healthcheckconfig
         end
 
         def deserialize(params)
@@ -17935,6 +17945,10 @@ module TencentCloud
               inferenceenvironmentvariable_tmp.deserialize(i)
               @EnvironmentVariables << inferenceenvironmentvariable_tmp
             end
+          end
+          unless params['HealthCheckConfig'].nil?
+            @HealthCheckConfig = InferenceHealthCheckConfig.new
+            @HealthCheckConfig.deserialize(params['HealthCheckConfig'])
           end
         end
       end
@@ -18112,6 +18126,39 @@ module TencentCloud
         end
       end
 
+      # 边缘推理健康检查配置。
+      class InferenceHealthCheckConfig < TencentCloud::Common::AbstractModel
+        # @param StartupProbe: <p>启动探针。</p><p>若不填充，则不配置启动探针检查。</p>
+        # @type StartupProbe: :class:`Tencentcloud::Teo.v20220901.models.InferenceProbe`
+        # @param LivenessProbe: <p>存活探针。</p><p>若不填充，则不配置存活探针检查。</p>
+        # @type LivenessProbe: :class:`Tencentcloud::Teo.v20220901.models.InferenceProbe`
+        # @param ReadinessProbe: <p>就绪探针。</p><p>若不填充，则不配置就绪探针检查。</p>
+        # @type ReadinessProbe: :class:`Tencentcloud::Teo.v20220901.models.InferenceProbe`
+
+        attr_accessor :StartupProbe, :LivenessProbe, :ReadinessProbe
+
+        def initialize(startupprobe=nil, livenessprobe=nil, readinessprobe=nil)
+          @StartupProbe = startupprobe
+          @LivenessProbe = livenessprobe
+          @ReadinessProbe = readinessprobe
+        end
+
+        def deserialize(params)
+          unless params['StartupProbe'].nil?
+            @StartupProbe = InferenceProbe.new
+            @StartupProbe.deserialize(params['StartupProbe'])
+          end
+          unless params['LivenessProbe'].nil?
+            @LivenessProbe = InferenceProbe.new
+            @LivenessProbe.deserialize(params['LivenessProbe'])
+          end
+          unless params['ReadinessProbe'].nil?
+            @ReadinessProbe = InferenceProbe.new
+            @ReadinessProbe.deserialize(params['ReadinessProbe'])
+          end
+        end
+      end
+
       # 推理服务人工设置实例配置。
       class InferenceManualInstanceConfig < TencentCloud::Common::AbstractModel
         # @param FixedInstanceCount: 固定实例数量。
@@ -18125,6 +18172,119 @@ module TencentCloud
 
         def deserialize(params)
           @FixedInstanceCount = params['FixedInstanceCount']
+        end
+      end
+
+      # 推理探针。
+      class InferenceProbe < TencentCloud::Common::AbstractModel
+        # @param ProbeType: <p>探针检查类型。</p><p>枚举值：</p><ul><li>HTTPGet： HTTP GET 方式检查；</li><li>TCPSocket： TCP 套接字方式检查；</li><li>GRPC： GRPC 方式检查。</li></ul><p>默认值：HTTPGet</p>
+        # @type ProbeType: String
+        # @param HTTPGet: <p>HTTP GET 请求检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>HTTPGet</code> 时必填。</p><p> 探测    HTTP 响应状态码大于等于 200 且小于 400 时判定为健康。</p>
+        # @type HTTPGet: :class:`Tencentcloud::Teo.v20220901.models.InferenceProbeHTTPGetConfig`
+        # @param TCPSocket: <p>TCP 套接字检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>TCPSocket</code> 时必填。</p><p>探测成功建立 TCP 连接即视为健康。</p>
+        # @type TCPSocket: :class:`Tencentcloud::Teo.v20220901.models.InferenceProbeTCPSocketConfig`
+        # @param GRPC: <p>GRPC 检查配置。</p><p>入参限制：<code>ProbeType</code> 取值为 <code>GRPC</code> 时必填。</p><p>调用 gRPC 健康检查接口，响应的 <code>status</code> 为 <code>SERVING</code> 视为健康。</p>
+        # @type GRPC: :class:`Tencentcloud::Teo.v20220901.models.InferenceProbeGRPCConfig`
+        # @param InitialDelaySeconds: <p>初始延迟时间。</p><p>取值范围：[0, 600]</p><p>单位：秒</p><p>默认值：0</p>
+        # @type InitialDelaySeconds: Integer
+        # @param PeriodSeconds: <p>探测时间间隔。</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：10</p>
+        # @type PeriodSeconds: Integer
+        # @param TimeoutSeconds: <p>探测超时时间</p><p>取值范围：[1, 120]</p><p>单位：秒</p><p>默认值：1</p>
+        # @type TimeoutSeconds: Integer
+        # @param SuccessThreshold: <p>探测成功阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：1</p><p>启动探针和存活探针取值固定为 1 。</p>
+        # @type SuccessThreshold: Integer
+        # @param FailureThreshold: <p>探测失败阈值。</p><p>取值范围：[1, 120]</p><p>单位：次</p><p>默认值：3</p>
+        # @type FailureThreshold: Integer
+
+        attr_accessor :ProbeType, :HTTPGet, :TCPSocket, :GRPC, :InitialDelaySeconds, :PeriodSeconds, :TimeoutSeconds, :SuccessThreshold, :FailureThreshold
+
+        def initialize(probetype=nil, httpget=nil, tcpsocket=nil, grpc=nil, initialdelayseconds=nil, periodseconds=nil, timeoutseconds=nil, successthreshold=nil, failurethreshold=nil)
+          @ProbeType = probetype
+          @HTTPGet = httpget
+          @TCPSocket = tcpsocket
+          @GRPC = grpc
+          @InitialDelaySeconds = initialdelayseconds
+          @PeriodSeconds = periodseconds
+          @TimeoutSeconds = timeoutseconds
+          @SuccessThreshold = successthreshold
+          @FailureThreshold = failurethreshold
+        end
+
+        def deserialize(params)
+          @ProbeType = params['ProbeType']
+          unless params['HTTPGet'].nil?
+            @HTTPGet = InferenceProbeHTTPGetConfig.new
+            @HTTPGet.deserialize(params['HTTPGet'])
+          end
+          unless params['TCPSocket'].nil?
+            @TCPSocket = InferenceProbeTCPSocketConfig.new
+            @TCPSocket.deserialize(params['TCPSocket'])
+          end
+          unless params['GRPC'].nil?
+            @GRPC = InferenceProbeGRPCConfig.new
+            @GRPC.deserialize(params['GRPC'])
+          end
+          @InitialDelaySeconds = params['InitialDelaySeconds']
+          @PeriodSeconds = params['PeriodSeconds']
+          @TimeoutSeconds = params['TimeoutSeconds']
+          @SuccessThreshold = params['SuccessThreshold']
+          @FailureThreshold = params['FailureThreshold']
+        end
+      end
+
+      # 推理探针 gRPC 检查配置。
+      class InferenceProbeGRPCConfig < TencentCloud::Common::AbstractModel
+        # @param Port: <p>探测端口</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+        # @type Port: Integer
+        # @param Service: <p>探测服务名称。</p><p>入参限制：最大长度为 256 个字符。</p><p>如果未填充，则使用 gRPC 定义的默认行为。</p>
+        # @type Service: String
+
+        attr_accessor :Port, :Service
+
+        def initialize(port=nil, service=nil)
+          @Port = port
+          @Service = service
+        end
+
+        def deserialize(params)
+          @Port = params['Port']
+          @Service = params['Service']
+        end
+      end
+
+      # 推理探针 HTTP GET 请求配置。
+      class InferenceProbeHTTPGetConfig < TencentCloud::Common::AbstractModel
+        # @param Path: <p>HTTP 探测路径。</p><p>参数格式：必须以 <code>/</code> 开头，最大长度 256 个字符。</p><p>默认值：<code>/health</code></p>
+        # @type Path: String
+        # @param Port: <p>HTTP 探测端口。</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+        # @type Port: Integer
+
+        attr_accessor :Path, :Port
+
+        def initialize(path=nil, port=nil)
+          @Path = path
+          @Port = port
+        end
+
+        def deserialize(params)
+          @Path = params['Path']
+          @Port = params['Port']
+        end
+      end
+
+      # 推理探针 TCP 套接字检查配置。
+      class InferenceProbeTCPSocketConfig < TencentCloud::Common::AbstractModel
+        # @param Port: <p>TCP 套接字探测端口。</p><p>默认值：0</p><p>若不填充或填充 <code>0</code> 时，则跟随服务 <code>ListenPort</code>；若填充，端口有效取值范围：<code>[1024, 9999]</code>。</p>
+        # @type Port: Integer
+
+        attr_accessor :Port
+
+        def initialize(port=nil)
+          @Port = port
+        end
+
+        def deserialize(params)
+          @Port = params['Port']
         end
       end
 
@@ -18334,36 +18494,38 @@ module TencentCloud
 
       # 推理服务信息。
       class InferenceService < TencentCloud::Common::AbstractModel
-        # @param ServiceId: 推理服务 ID。
+        # @param ServiceId: <p>推理服务 ID。</p>
         # @type ServiceId: String
-        # @param Name: 推理服务的名称。
+        # @param Name: <p>推理服务的名称。</p>
         # @type Name: String
-        # @param Description: 描述信息。
+        # @param Description: <p>描述信息。</p>
         # @type Description: String
-        # @param ListenPort: 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
+        # @param ListenPort: <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
         # @type ListenPort: Integer
-        # @param RequestPaths: 推理服务的请求路径列表。最多支持 20 个路径。
+        # @param RequestPaths: <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
         # @type RequestPaths: Array
-        # @param Containers: 推理服务的容器配置。
+        # @param Containers: <p>推理服务的容器配置。</p>
         # @type Containers: Array
-        # @param ResourceConfig: 推理服务的资源配置。
+        # @param ResourceConfig: <p>推理服务的资源配置。</p>
         # @type ResourceConfig: :class:`Tencentcloud::Teo.v20220901.models.InferenceResourceConfig`
-        # @param Status: 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
+        # @param AffinityConfig: <p>推理服务亲和性配置。</p>
+        # @type AffinityConfig: :class:`Tencentcloud::Teo.v20220901.models.InferenceAffinityConfig`
+        # @param Status: <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
         # @type Status: String
-        # @param ScalingStatus: 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
+        # @param ScalingStatus: <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
         # @type ScalingStatus: String
-        # @param CurrentInstanceCount: 当前运行中的实例数量。
+        # @param CurrentInstanceCount: <p>当前运行中的实例数量。</p>
         # @type CurrentInstanceCount: Integer
-        # @param InferenceURL: 推理访问地址，可通过链接访问底层模型进行推理。
+        # @param InferenceURL: <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
         # @type InferenceURL: String
-        # @param CreateTime: 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        # @param CreateTime: <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        # @param UpdateTime: <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         # @type UpdateTime: String
 
-        attr_accessor :ServiceId, :Name, :Description, :ListenPort, :RequestPaths, :Containers, :ResourceConfig, :Status, :ScalingStatus, :CurrentInstanceCount, :InferenceURL, :CreateTime, :UpdateTime
+        attr_accessor :ServiceId, :Name, :Description, :ListenPort, :RequestPaths, :Containers, :ResourceConfig, :AffinityConfig, :Status, :ScalingStatus, :CurrentInstanceCount, :InferenceURL, :CreateTime, :UpdateTime
 
-        def initialize(serviceid=nil, name=nil, description=nil, listenport=nil, requestpaths=nil, containers=nil, resourceconfig=nil, status=nil, scalingstatus=nil, currentinstancecount=nil, inferenceurl=nil, createtime=nil, updatetime=nil)
+        def initialize(serviceid=nil, name=nil, description=nil, listenport=nil, requestpaths=nil, containers=nil, resourceconfig=nil, affinityconfig=nil, status=nil, scalingstatus=nil, currentinstancecount=nil, inferenceurl=nil, createtime=nil, updatetime=nil)
           @ServiceId = serviceid
           @Name = name
           @Description = description
@@ -18371,6 +18533,7 @@ module TencentCloud
           @RequestPaths = requestpaths
           @Containers = containers
           @ResourceConfig = resourceconfig
+          @AffinityConfig = affinityconfig
           @Status = status
           @ScalingStatus = scalingstatus
           @CurrentInstanceCount = currentinstancecount
@@ -18396,6 +18559,10 @@ module TencentCloud
           unless params['ResourceConfig'].nil?
             @ResourceConfig = InferenceResourceConfig.new
             @ResourceConfig.deserialize(params['ResourceConfig'])
+          end
+          unless params['AffinityConfig'].nil?
+            @AffinityConfig = InferenceAffinityConfig.new
+            @AffinityConfig.deserialize(params['AffinityConfig'])
           end
           @Status = params['Status']
           @ScalingStatus = params['ScalingStatus']
@@ -20928,7 +21095,7 @@ module TencentCloud
         # @type ZoneId: String
         # @param ServiceId: <p>推理服务 ID。</p>
         # @type ServiceId: String
-        # @param ListenPort: <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+        # @param ListenPort: <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
         # @type ListenPort: Integer
         # @param RequestPaths: <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
         # @type RequestPaths: Array
@@ -29128,73 +29295,73 @@ module TencentCloud
 
       # 站点加速配置。
       class ZoneConfig < TencentCloud::Common::AbstractModel
-        # @param SmartRouting: 智能加速配置。
+        # @param SmartRouting: <p>智能加速配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SmartRouting: :class:`Tencentcloud::Teo.v20220901.models.SmartRoutingParameters`
-        # @param Cache: 缓存过期时间配置。
+        # @param Cache: <p>缓存过期时间配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Cache: :class:`Tencentcloud::Teo.v20220901.models.CacheConfigParameters`
-        # @param MaxAge: 浏览器缓存配置。
+        # @param MaxAge: <p>浏览器缓存配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxAge: :class:`Tencentcloud::Teo.v20220901.models.MaxAgeParameters`
-        # @param CacheKey: 节点缓存键配置。
+        # @param CacheKey: <p>节点缓存键配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CacheKey: :class:`Tencentcloud::Teo.v20220901.models.CacheKeyConfigParameters`
-        # @param CachePrefresh: 缓存预刷新配置。
+        # @param CachePrefresh: <p>缓存预刷新配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CachePrefresh: :class:`Tencentcloud::Teo.v20220901.models.CachePrefreshParameters`
-        # @param OfflineCache: 离线缓存配置。
+        # @param OfflineCache: <p>离线缓存配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type OfflineCache: :class:`Tencentcloud::Teo.v20220901.models.OfflineCacheParameters`
-        # @param Compression: 智能压缩配置。
+        # @param Compression: <p>智能压缩配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Compression: :class:`Tencentcloud::Teo.v20220901.models.CompressionParameters`
-        # @param ForceRedirectHTTPS: 访问协议强制 HTTPS 跳转配置。
+        # @param ForceRedirectHTTPS: <p>访问协议强制 HTTPS 跳转配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ForceRedirectHTTPS: :class:`Tencentcloud::Teo.v20220901.models.ForceRedirectHTTPSParameters`
-        # @param HSTS: HSTS 相关配置。
+        # @param HSTS: <p>HSTS 相关配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HSTS: :class:`Tencentcloud::Teo.v20220901.models.HSTSParameters`
-        # @param TLSConfig: TLS 相关配置。
+        # @param TLSConfig: <p>TLS 相关配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TLSConfig: :class:`Tencentcloud::Teo.v20220901.models.TLSConfigParameters`
-        # @param OCSPStapling: OCSP 装订配置。
+        # @param OCSPStapling: <p>OCSP 装订配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type OCSPStapling: :class:`Tencentcloud::Teo.v20220901.models.OCSPStaplingParameters`
-        # @param HTTP2: HTTP2 相关配置。
+        # @param HTTP2: <p>HTTP2 相关配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HTTP2: :class:`Tencentcloud::Teo.v20220901.models.HTTP2Parameters`
-        # @param QUIC: QUIC 访问配置。
+        # @param QUIC: <p>QUIC 访问配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type QUIC: :class:`Tencentcloud::Teo.v20220901.models.QUICParameters`
-        # @param UpstreamHTTP2: HTTP2 回源配置。
+        # @param UpstreamHTTP2: <p>HTTP2 回源配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UpstreamHTTP2: :class:`Tencentcloud::Teo.v20220901.models.UpstreamHTTP2Parameters`
-        # @param IPv6: IPv6 访问配置。
+        # @param IPv6: <p>IPv6 访问配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IPv6: :class:`Tencentcloud::Teo.v20220901.models.IPv6Parameters`
-        # @param WebSocket: WebSocket 配置。
+        # @param WebSocket: <p>WebSocket 配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WebSocket: :class:`Tencentcloud::Teo.v20220901.models.WebSocketParameters`
-        # @param PostMaxSize: POST 请求传输配置。
+        # @param PostMaxSize: <p>POST 请求传输配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PostMaxSize: :class:`Tencentcloud::Teo.v20220901.models.PostMaxSizeParameters`
-        # @param ClientIPHeader: 客户端 IP 回源请求头配置。
+        # @param ClientIPHeader: <p>客户端 IP 回源请求头配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ClientIPHeader: :class:`Tencentcloud::Teo.v20220901.models.ClientIPHeaderParameters`
-        # @param ClientIPCountry: 回源时是否携带客户端 IP 所属地域信息的配置。
+        # @param ClientIPCountry: <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ClientIPCountry: :class:`Tencentcloud::Teo.v20220901.models.ClientIPCountryParameters`
-        # @param Grpc: gRPC 协议支持配置。
+        # @param Grpc: <p>gRPC 协议支持配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Grpc: :class:`Tencentcloud::Teo.v20220901.models.GrpcParameters`
-        # @param NetworkErrorLogging: 网络错误日志记录配置。
+        # @param NetworkErrorLogging: <p>网络错误日志记录配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NetworkErrorLogging: :class:`Tencentcloud::Teo.v20220901.models.NetworkErrorLoggingParameters`
-        # @param AccelerateMainland: 中国大陆加速优化配置。
+        # @param AccelerateMainland: <p>中国大陆加速优化配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AccelerateMainland: :class:`Tencentcloud::Teo.v20220901.models.AccelerateMainlandParameters`
-        # @param StandardDebug: 标准 Debug 配置。
+        # @param StandardDebug: <p>标准 Debug 配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StandardDebug: :class:`Tencentcloud::Teo.v20220901.models.StandardDebugParameters`
 

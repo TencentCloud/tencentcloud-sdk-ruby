@@ -3447,6 +3447,45 @@ module TencentCloud
         end
       end
 
+      # CreateCustomDictTemplate请求参数结构体
+      class CreateCustomDictTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param CustomDictTemplate: <p>字幕热词模板。</p>
+        # @type CustomDictTemplate: :class:`Tencentcloud::Live.v20180801.models.HotWordsTemplate`
+
+        attr_accessor :CustomDictTemplate
+
+        def initialize(customdicttemplate=nil)
+          @CustomDictTemplate = customdicttemplate
+        end
+
+        def deserialize(params)
+          unless params['CustomDictTemplate'].nil?
+            @CustomDictTemplate = HotWordsTemplate.new
+            @CustomDictTemplate.deserialize(params['CustomDictTemplate'])
+          end
+        end
+      end
+
+      # CreateCustomDictTemplate返回参数结构体
+      class CreateCustomDictTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。</p>
+        # @type TemplateId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TemplateId, :RequestId
+
+        def initialize(templateid=nil, requestid=nil)
+          @TemplateId = templateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateLiveAvatarCloneFigure请求参数结构体
       class CreateLiveAvatarCloneFigureRequest < TencentCloud::Common::AbstractModel
         # @param SceneType: <p>形象克隆场景类型</p><p>枚举值：</p><ul><li>PHOTO： 图生数字人</li><li>GREEN_SCREEN： 绿幕数字人</li><li>REAL_SHOT： 实景数字人</li></ul>
@@ -5367,6 +5406,45 @@ module TencentCloud
 
         def deserialize(params)
           @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateSubtitleTemplate请求参数结构体
+      class CreateSubtitleTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param SubtitleTemplate: <p>字幕模板。</p>
+        # @type SubtitleTemplate: :class:`Tencentcloud::Live.v20180801.models.SubtitleTemplate`
+
+        attr_accessor :SubtitleTemplate
+
+        def initialize(subtitletemplate=nil)
+          @SubtitleTemplate = subtitletemplate
+        end
+
+        def deserialize(params)
+          unless params['SubtitleTemplate'].nil?
+            @SubtitleTemplate = SubtitleTemplate.new
+            @SubtitleTemplate.deserialize(params['SubtitleTemplate'])
+          end
+        end
+      end
+
+      # CreateSubtitleTemplate返回参数结构体
+      class CreateSubtitleTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。</p>
+        # @type TemplateId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TemplateId, :RequestId
+
+        def initialize(templateid=nil, requestid=nil)
+          @TemplateId = templateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
           @RequestId = params['RequestId']
         end
       end
@@ -8294,6 +8372,92 @@ module TencentCloud
               concurrentrecordstreamnum_tmp = ConcurrentRecordStreamNum.new
               concurrentrecordstreamnum_tmp.deserialize(i)
               @DataInfoList << concurrentrecordstreamnum_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCustomDictTemplate请求参数结构体
+      class DescribeCustomDictTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。</p>
+        # @type TemplateId: Integer
+
+        attr_accessor :TemplateId
+
+        def initialize(templateid=nil)
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # DescribeCustomDictTemplate返回参数结构体
+      class DescribeCustomDictTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param CustomDictTemplate: <p>字幕模板。</p>
+        # @type CustomDictTemplate: :class:`Tencentcloud::Live.v20180801.models.HotWordsTemplate`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CustomDictTemplate, :RequestId
+
+        def initialize(customdicttemplate=nil, requestid=nil)
+          @CustomDictTemplate = customdicttemplate
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['CustomDictTemplate'].nil?
+            @CustomDictTemplate = HotWordsTemplate.new
+            @CustomDictTemplate.deserialize(params['CustomDictTemplate'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCustomDictTemplates请求参数结构体
+      class DescribeCustomDictTemplatesRequest < TencentCloud::Common::AbstractModel
+        # @param PageNum: <p>页码。</p>
+        # @type PageNum: Integer
+        # @param PageSize: <p>某页大小。</p>
+        # @type PageSize: Integer
+
+        attr_accessor :PageNum, :PageSize
+
+        def initialize(pagenum=nil, pagesize=nil)
+          @PageNum = pagenum
+          @PageSize = pagesize
+        end
+
+        def deserialize(params)
+          @PageNum = params['PageNum']
+          @PageSize = params['PageSize']
+        end
+      end
+
+      # DescribeCustomDictTemplates返回参数结构体
+      class DescribeCustomDictTemplatesResponse < TencentCloud::Common::AbstractModel
+        # @param CustomDictTemplates: <p>字幕模板列表。</p>
+        # @type CustomDictTemplates: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CustomDictTemplates, :RequestId
+
+        def initialize(customdicttemplates=nil, requestid=nil)
+          @CustomDictTemplates = customdicttemplates
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['CustomDictTemplates'].nil?
+            @CustomDictTemplates = []
+            params['CustomDictTemplates'].each do |i|
+              hotwordstemplate_tmp = HotWordsTemplate.new
+              hotwordstemplate_tmp.deserialize(i)
+              @CustomDictTemplates << hotwordstemplate_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -13300,6 +13464,83 @@ module TencentCloud
         end
       end
 
+      # DescribeSubtitleTemplate请求参数结构体
+      class DescribeSubtitleTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。</p>
+        # @type TemplateId: Integer
+
+        attr_accessor :TemplateId
+
+        def initialize(templateid=nil)
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # DescribeSubtitleTemplate返回参数结构体
+      class DescribeSubtitleTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param SubtitleTemplate: <p>字幕模板。</p>
+        # @type SubtitleTemplate: :class:`Tencentcloud::Live.v20180801.models.SubtitleTemplate`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SubtitleTemplate, :RequestId
+
+        def initialize(subtitletemplate=nil, requestid=nil)
+          @SubtitleTemplate = subtitletemplate
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['SubtitleTemplate'].nil?
+            @SubtitleTemplate = SubtitleTemplate.new
+            @SubtitleTemplate.deserialize(params['SubtitleTemplate'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeSubtitleTemplates请求参数结构体
+      class DescribeSubtitleTemplatesRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeSubtitleTemplates返回参数结构体
+      class DescribeSubtitleTemplatesResponse < TencentCloud::Common::AbstractModel
+        # @param SubtitleTemplates: <p>字幕模板列表。</p>
+        # @type SubtitleTemplates: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SubtitleTemplates, :RequestId
+
+        def initialize(subtitletemplates=nil, requestid=nil)
+          @SubtitleTemplates = subtitletemplates
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['SubtitleTemplates'].nil?
+            @SubtitleTemplates = []
+            params['SubtitleTemplates'].each do |i|
+              subtitletemplate_tmp = SubtitleTemplate.new
+              subtitletemplate_tmp.deserialize(i)
+              @SubtitleTemplates << subtitletemplate_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeTimeShiftRecordDetail请求参数结构体
       class DescribeTimeShiftRecordDetailRequest < TencentCloud::Common::AbstractModel
         # @param Domain: 推流域名。
@@ -14263,6 +14504,73 @@ module TencentCloud
 
         def deserialize(params)
           @FlowContinueDuration = params['FlowContinueDuration']
+        end
+      end
+
+      # 字幕热词模板。
+      class HotWordsTemplate < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。 CreateHotWordsTemplate 时，此参数不传。<br>ModifyHotWordsTemplate 时，此参数必传。</p>
+        # @type TemplateId: Integer
+        # @param Name: <p>模板名称。 CreateHotWordsTemplate 必填。</p>
+        # @type Name: String
+        # @param Description: <p>描述</p>
+        # @type Description: String
+        # @param WordList: <p>热词|权重， 逗号分隔。</p>
+        # @type WordList: String
+        # @param CreateTime: <p>创建时间。</p>
+        # @type CreateTime: String
+        # @param UpdateTime: <p>更新时间。</p>
+        # @type UpdateTime: String
+        # @param Type: <p>词库类型. hotword:热词; term:术语词库。</p>
+        # @type Type: String
+        # @param TermBase: <p>术语库id,仅当type为term时有效。</p>
+        # @type TermBase: String
+        # @param Source: <p>术语时有效，源语言。</p>
+        # @type Source: String
+        # @param Target: <p>术语时有效，目标语言。</p>
+        # @type Target: String
+        # @param Reversible: <p>术语时有效，是否双向。</p>
+        # @type Reversible: Boolean
+        # @param TermPhrase: <p>术语时有效，术语对。</p>
+        # @type TermPhrase: Array
+
+        attr_accessor :TemplateId, :Name, :Description, :WordList, :CreateTime, :UpdateTime, :Type, :TermBase, :Source, :Target, :Reversible, :TermPhrase
+
+        def initialize(templateid=nil, name=nil, description=nil, wordlist=nil, createtime=nil, updatetime=nil, type=nil, termbase=nil, source=nil, target=nil, reversible=nil, termphrase=nil)
+          @TemplateId = templateid
+          @Name = name
+          @Description = description
+          @WordList = wordlist
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+          @Type = type
+          @TermBase = termbase
+          @Source = source
+          @Target = target
+          @Reversible = reversible
+          @TermPhrase = termphrase
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+          @Name = params['Name']
+          @Description = params['Description']
+          @WordList = params['WordList']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+          @Type = params['Type']
+          @TermBase = params['TermBase']
+          @Source = params['Source']
+          @Target = params['Target']
+          @Reversible = params['Reversible']
+          unless params['TermPhrase'].nil?
+            @TermPhrase = []
+            params['TermPhrase'].each do |i|
+              termphrase_tmp = TermPhrase.new
+              termphrase_tmp.deserialize(i)
+              @TermPhrase << termphrase_tmp
+            end
+          end
         end
       end
 
@@ -15401,6 +15709,45 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyCustomDictTemplate请求参数结构体
+      class ModifyCustomDictTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param CustomDictTemplate: <p>直播字幕模板。</p>
+        # @type CustomDictTemplate: :class:`Tencentcloud::Live.v20180801.models.HotWordsTemplate`
+
+        attr_accessor :CustomDictTemplate
+
+        def initialize(customdicttemplate=nil)
+          @CustomDictTemplate = customdicttemplate
+        end
+
+        def deserialize(params)
+          unless params['CustomDictTemplate'].nil?
+            @CustomDictTemplate = HotWordsTemplate.new
+            @CustomDictTemplate.deserialize(params['CustomDictTemplate'])
+          end
+        end
+      end
+
+      # ModifyCustomDictTemplate返回参数结构体
+      class ModifyCustomDictTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。</p>
+        # @type TemplateId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TemplateId, :RequestId
+
+        def initialize(templateid=nil, requestid=nil)
+          @TemplateId = templateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
           @RequestId = params['RequestId']
         end
       end
@@ -16909,6 +17256,45 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifySubtitleTemplate请求参数结构体
+      class ModifySubtitleTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param SubtitleTemplate: <p>直播字幕模板。</p>
+        # @type SubtitleTemplate: :class:`Tencentcloud::Live.v20180801.models.SubtitleTemplate`
+
+        attr_accessor :SubtitleTemplate
+
+        def initialize(subtitletemplate=nil)
+          @SubtitleTemplate = subtitletemplate
+        end
+
+        def deserialize(params)
+          unless params['SubtitleTemplate'].nil?
+            @SubtitleTemplate = SubtitleTemplate.new
+            @SubtitleTemplate.deserialize(params['SubtitleTemplate'])
+          end
+        end
+      end
+
+      # ModifySubtitleTemplate返回参数结构体
+      class ModifySubtitleTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。</p>
+        # @type TemplateId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TemplateId, :RequestId
+
+        def initialize(templateid=nil, requestid=nil)
+          @TemplateId = templateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
           @RequestId = params['RequestId']
         end
       end
@@ -19480,6 +19866,182 @@ module TencentCloud
         end
       end
 
+      # 字幕模板。
+      class SubtitleTemplate < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板 ID 。 CreateSubtitleTemplate 时，此参数不传。<br>ModifySubtitleTemplate 时，此参数必传。</p>
+        # @type TemplateId: Integer
+        # @param TemplateName: <p>模板名称。 CreateSubtitleTemplate 必填。前缀必须为subtitle ，名称总长度为9-38字节。</p>
+        # @type TemplateName: String
+        # @param Description: <p>字幕描述信息。</p>
+        # @type Description: String
+        # @param Font: <p>字体。</p>
+        # @type Font: String
+        # @param FontColor: <p>字体颜色。</p>
+        # @type FontColor: String
+        # @param DisplayBackgroundBox: <p>是否展示背景框。0：不展示；3：展示。</p>
+        # @type DisplayBackgroundBox: Integer
+        # @param XPositionPercent: <p>水平距离。</p>
+        # @type XPositionPercent: Integer
+        # @param YPositionPercent: <p>垂直距离。</p>
+        # @type YPositionPercent: Integer
+        # @param MaxLines: <p>最大显示行数。</p>
+        # @type MaxLines: Integer
+        # @param MaxWordsPerLine: <p>每行最大字数。</p>
+        # @type MaxWordsPerLine: Integer
+        # @param PreviewContent: <p>预览内容。</p>
+        # @type PreviewContent: String
+        # @param PreviewWindowWidth: <p>预览窗口宽。</p>
+        # @type PreviewWindowWidth: Integer
+        # @param PreviewWindowHeight: <p>预览窗口高。</p>
+        # @type PreviewWindowHeight: Integer
+        # @param BackgroundBoxColor: <p>背景框颜色。</p>
+        # @type BackgroundBoxColor: Integer
+        # @param BackgroundBoxAlpha: <p>背景框不透明度：0表示完全透明，100表示完全不透明。</p>
+        # @type BackgroundBoxAlpha: Integer
+        # @param SourceLanguage: <p>音视频源的语言类型。<br>zh（中文）、en（英语）、ja（日语）、ko（韩语）。</p>
+        # @type SourceLanguage: String
+        # @param TargetLanguage: <p>目标语言。</p>
+        # @type TargetLanguage: Array
+        # @param Type: <p>int</p><p>默认值：0</p><p>模式：0.字幕、1.字幕+同声传译。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: Integer
+        # @param TranslateSubtitleFont: <p>翻译字幕字体。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TranslateSubtitleFont: String
+        # @param TranslateSubtitleFontColor: <p>翻译字体的颜色。</p>
+        # @type TranslateSubtitleFontColor: Integer
+        # @param DisplayMode: <p>字幕展示效果。1:延时稳态展示; 2.实时动态展示。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisplayMode: Integer
+        # @param DelayTimeMS: <p>字幕延迟展示时间,单位毫秒,只当display_mode为1时生效。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DelayTimeMS: Integer
+        # @param HotWordsConfID: <p>热词 ID 。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HotWordsConfID: Integer
+        # @param TermBaseConfID: <p>术语库id。</p>
+        # @type TermBaseConfID: Integer
+        # @param BackgroundType: <p>字幕背景类型, 1:预置样式, 2:自定义上传。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackgroundType: Integer
+        # @param TextBoxWidthPercent: <p>文本框的宽度占视频总宽度的百分比，范围是0-100。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TextBoxWidthPercent: Integer
+        # @param BackgroudPicURL: <p>背景图片的url，图片上传到cos后的地址。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackgroudPicURL: String
+        # @param BackgroundPicXPositionPercent: <p>背景图片距 字幕内容最左侧的距离 占视频总宽度的百分比 范围是-10000-10000。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackgroundPicXPositionPercent: Integer
+        # @param BackgroundPicYPositionPercent: <p>背景图片距 字幕内容最左上角的距离 占视频总高度的百分比 范围是-10000-10000。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackgroundPicYPositionPercent: Integer
+        # @param BackgroundPicWidthPercent: <p>背景图片的宽度占字幕总宽度的百分比，范围是0-10000。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackgroundPicWidthPercent: Integer
+        # @param BackgroundPicHeightPercent: <p>背景图片的高度占字幕总高度的百分比，范围是0-10000。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackgroundPicHeightPercent: Integer
+        # @param TextBoxXPositionPercent: <p>文本框与左侧的距离占视频总宽度的百分比，范围是0-10000</p>
+        # @type TextBoxXPositionPercent: Integer
+        # @param TextBoxYPositionPercent: <p>文本框与底部的距离占视频总高度的百分比，范围是0-10000</p>
+        # @type TextBoxYPositionPercent: Integer
+        # @param AudioTranslationVoiceType: <p>实时声译音色id,具体值需要参考腾讯云语音合成(TTS)服务支持的音色id列表。1代表同声的音色。</p>
+        # @type AudioTranslationVoiceType: Integer
+        # @param AuditConfId: <p>绑定的审核模板id</p><p>默认值：0</p><p>默认为0，代表没有绑定审核模板</p>
+        # @type AuditConfId: Integer
+        # @param AudioTextBizType: <p>绑定的审核模板的biztype</p>
+        # @type AudioTextBizType: String
+        # @param Mode: <p>字幕模式</p><p>枚举值：</p><ul><li>hardsub： 压制字幕（硬字幕，默认）</li><li>softsub： 外挂字幕（HLS + WebVTT)</li></ul><p>默认值：hardsub</p>
+        # @type Mode: String
+        # @param SubtitleLangType: <p>单语或双语选项</p><p>枚举值：</p><ul><li>mono： 单语字幕</li><li>dual： 双语字幕</li></ul><p>默认值：mono</p>
+        # @type SubtitleLangType: String
+
+        attr_accessor :TemplateId, :TemplateName, :Description, :Font, :FontColor, :DisplayBackgroundBox, :XPositionPercent, :YPositionPercent, :MaxLines, :MaxWordsPerLine, :PreviewContent, :PreviewWindowWidth, :PreviewWindowHeight, :BackgroundBoxColor, :BackgroundBoxAlpha, :SourceLanguage, :TargetLanguage, :Type, :TranslateSubtitleFont, :TranslateSubtitleFontColor, :DisplayMode, :DelayTimeMS, :HotWordsConfID, :TermBaseConfID, :BackgroundType, :TextBoxWidthPercent, :BackgroudPicURL, :BackgroundPicXPositionPercent, :BackgroundPicYPositionPercent, :BackgroundPicWidthPercent, :BackgroundPicHeightPercent, :TextBoxXPositionPercent, :TextBoxYPositionPercent, :AudioTranslationVoiceType, :AuditConfId, :AudioTextBizType, :Mode, :SubtitleLangType
+
+        def initialize(templateid=nil, templatename=nil, description=nil, font=nil, fontcolor=nil, displaybackgroundbox=nil, xpositionpercent=nil, ypositionpercent=nil, maxlines=nil, maxwordsperline=nil, previewcontent=nil, previewwindowwidth=nil, previewwindowheight=nil, backgroundboxcolor=nil, backgroundboxalpha=nil, sourcelanguage=nil, targetlanguage=nil, type=nil, translatesubtitlefont=nil, translatesubtitlefontcolor=nil, displaymode=nil, delaytimems=nil, hotwordsconfid=nil, termbaseconfid=nil, backgroundtype=nil, textboxwidthpercent=nil, backgroudpicurl=nil, backgroundpicxpositionpercent=nil, backgroundpicypositionpercent=nil, backgroundpicwidthpercent=nil, backgroundpicheightpercent=nil, textboxxpositionpercent=nil, textboxypositionpercent=nil, audiotranslationvoicetype=nil, auditconfid=nil, audiotextbiztype=nil, mode=nil, subtitlelangtype=nil)
+          @TemplateId = templateid
+          @TemplateName = templatename
+          @Description = description
+          @Font = font
+          @FontColor = fontcolor
+          @DisplayBackgroundBox = displaybackgroundbox
+          @XPositionPercent = xpositionpercent
+          @YPositionPercent = ypositionpercent
+          @MaxLines = maxlines
+          @MaxWordsPerLine = maxwordsperline
+          @PreviewContent = previewcontent
+          @PreviewWindowWidth = previewwindowwidth
+          @PreviewWindowHeight = previewwindowheight
+          @BackgroundBoxColor = backgroundboxcolor
+          @BackgroundBoxAlpha = backgroundboxalpha
+          @SourceLanguage = sourcelanguage
+          @TargetLanguage = targetlanguage
+          @Type = type
+          @TranslateSubtitleFont = translatesubtitlefont
+          @TranslateSubtitleFontColor = translatesubtitlefontcolor
+          @DisplayMode = displaymode
+          @DelayTimeMS = delaytimems
+          @HotWordsConfID = hotwordsconfid
+          @TermBaseConfID = termbaseconfid
+          @BackgroundType = backgroundtype
+          @TextBoxWidthPercent = textboxwidthpercent
+          @BackgroudPicURL = backgroudpicurl
+          @BackgroundPicXPositionPercent = backgroundpicxpositionpercent
+          @BackgroundPicYPositionPercent = backgroundpicypositionpercent
+          @BackgroundPicWidthPercent = backgroundpicwidthpercent
+          @BackgroundPicHeightPercent = backgroundpicheightpercent
+          @TextBoxXPositionPercent = textboxxpositionpercent
+          @TextBoxYPositionPercent = textboxypositionpercent
+          @AudioTranslationVoiceType = audiotranslationvoicetype
+          @AuditConfId = auditconfid
+          @AudioTextBizType = audiotextbiztype
+          @Mode = mode
+          @SubtitleLangType = subtitlelangtype
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+          @TemplateName = params['TemplateName']
+          @Description = params['Description']
+          @Font = params['Font']
+          @FontColor = params['FontColor']
+          @DisplayBackgroundBox = params['DisplayBackgroundBox']
+          @XPositionPercent = params['XPositionPercent']
+          @YPositionPercent = params['YPositionPercent']
+          @MaxLines = params['MaxLines']
+          @MaxWordsPerLine = params['MaxWordsPerLine']
+          @PreviewContent = params['PreviewContent']
+          @PreviewWindowWidth = params['PreviewWindowWidth']
+          @PreviewWindowHeight = params['PreviewWindowHeight']
+          @BackgroundBoxColor = params['BackgroundBoxColor']
+          @BackgroundBoxAlpha = params['BackgroundBoxAlpha']
+          @SourceLanguage = params['SourceLanguage']
+          @TargetLanguage = params['TargetLanguage']
+          @Type = params['Type']
+          @TranslateSubtitleFont = params['TranslateSubtitleFont']
+          @TranslateSubtitleFontColor = params['TranslateSubtitleFontColor']
+          @DisplayMode = params['DisplayMode']
+          @DelayTimeMS = params['DelayTimeMS']
+          @HotWordsConfID = params['HotWordsConfID']
+          @TermBaseConfID = params['TermBaseConfID']
+          @BackgroundType = params['BackgroundType']
+          @TextBoxWidthPercent = params['TextBoxWidthPercent']
+          @BackgroudPicURL = params['BackgroudPicURL']
+          @BackgroundPicXPositionPercent = params['BackgroundPicXPositionPercent']
+          @BackgroundPicYPositionPercent = params['BackgroundPicYPositionPercent']
+          @BackgroundPicWidthPercent = params['BackgroundPicWidthPercent']
+          @BackgroundPicHeightPercent = params['BackgroundPicHeightPercent']
+          @TextBoxXPositionPercent = params['TextBoxXPositionPercent']
+          @TextBoxYPositionPercent = params['TextBoxYPositionPercent']
+          @AudioTranslationVoiceType = params['AudioTranslationVoiceType']
+          @AuditConfId = params['AuditConfId']
+          @AudioTextBizType = params['AudioTextBizType']
+          @Mode = params['Mode']
+          @SubtitleLangType = params['SubtitleLangType']
+        end
+      end
+
       # SwitchAvatarEditingScene请求参数结构体
       class SwitchAvatarEditingSceneRequest < TencentCloud::Common::AbstractModel
         # @param ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
@@ -19809,6 +20371,26 @@ module TencentCloud
           end
           @AudienceDrivenTranscode = params['AudienceDrivenTranscode']
           @AudienceThreshold = params['AudienceThreshold']
+        end
+      end
+
+      # 术语对
+      class TermPhrase < TencentCloud::Common::AbstractModel
+        # @param Source: <p>源语言。</p>
+        # @type Source: String
+        # @param Target: <p>目标语言。</p>
+        # @type Target: String
+
+        attr_accessor :Source, :Target
+
+        def initialize(source=nil, target=nil)
+          @Source = source
+          @Target = target
+        end
+
+        def deserialize(params)
+          @Source = params['Source']
+          @Target = params['Target']
         end
       end
 

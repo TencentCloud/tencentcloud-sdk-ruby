@@ -101,6 +101,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 对多个资产批量打标，按资产维度独立处理，支持资产级标签和字段级标签同时更新。
+
+        # @param request: Request instance for BatchAttachAssetTag.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::BatchAttachAssetTagRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::BatchAttachAssetTagResponse`
+        def BatchAttachAssetTag(request)
+          body = send_request('BatchAttachAssetTag', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchAttachAssetTagResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建分析空间，可同时绑定 TABLE、SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW 四类资源。后端会按资源类型校验 ResourceId 格式及上游资源有效性；创建成功后返回 AnalysisSpaceId。
+
+        # @param request: Request instance for CreateAnalysisSpace.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::CreateAnalysisSpaceRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::CreateAnalysisSpaceResponse`
+        def CreateAnalysisSpace(request)
+          body = send_request('CreateAnalysisSpace', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateAnalysisSpaceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建数据目录接口
 
         # @param request: Request instance for CreateCatalog.
@@ -301,6 +349,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建SQL脚本
+
+        # @param request: Request instance for CreateQuery.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::CreateQueryRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::CreateQueryResponse`
+        def CreateQuery(request)
+          body = send_request('CreateQuery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateQueryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建定时任务。
+
+        # @param request: Request instance for CreateScheduledTask.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::CreateScheduledTaskRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::CreateScheduledTaskResponse`
+        def CreateScheduledTask(request)
+          body = send_request('CreateScheduledTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateScheduledTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建schema
 
         # @param request: Request instance for CreateSchema.
@@ -311,6 +407,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateSchemaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建标签，支持批量创建标签及其标签值。
+
+        # @param request: Request instance for CreateTags.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::CreateTagsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::CreateTagsResponse`
+        def CreateTags(request)
+          body = send_request('CreateTags', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateTagsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -421,6 +541,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除分析空间（软删除）。AnalysisSpaceId 可通过 CreateAnalysisSpace、ListAnalysisSpaces 或 GetAnalysisSpace 获取。
+
+        # @param request: Request instance for DeleteAnalysisSpace.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DeleteAnalysisSpaceRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DeleteAnalysisSpaceResponse`
+        def DeleteAnalysisSpace(request)
+          body = send_request('DeleteAnalysisSpace', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteAnalysisSpaceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除catalog
 
         # @param request: Request instance for DeleteCatalog.
@@ -431,6 +575,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteCatalogResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除计算资源
+
+        # @param request: Request instance for DeleteCompute.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DeleteComputeRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DeleteComputeResponse`
+        def DeleteCompute(request)
+          body = send_request('DeleteCompute', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteComputeResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -585,6 +753,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除SQL脚本
+
+        # @param request: Request instance for DeleteQuery.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DeleteQueryRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DeleteQueryResponse`
+        def DeleteQuery(request)
+          body = send_request('DeleteQuery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteQueryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除定时任务。
+
+        # @param request: Request instance for DeleteScheduledTask.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DeleteScheduledTaskRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DeleteScheduledTaskResponse`
+        def DeleteScheduledTask(request)
+          body = send_request('DeleteScheduledTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteScheduledTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除schema
 
         # @param request: Request instance for DeleteSchema.
@@ -619,6 +835,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteTableResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量删除标签。治理标签会转换为自定义标签而非物理删除。
+
+        # @param request: Request instance for DeleteTags.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DeleteTagsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DeleteTagsResponse`
+        def DeleteTags(request)
+          body = send_request('DeleteTags', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteTagsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -739,6 +979,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteWorkspaceRoleResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
+
+        # @param request: Request instance for GetAnalysisSpace.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetAnalysisSpaceRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetAnalysisSpaceResponse`
+        def GetAnalysisSpace(request)
+          body = send_request('GetAnalysisSpace', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetAnalysisSpaceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量查询资产的标签信息。
+
+        # @param request: Request instance for GetAssetTags.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetAssetTagsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetAssetTagsResponse`
+        def GetAssetTags(request)
+          body = send_request('GetAssetTags', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetAssetTagsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -941,6 +1229,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取SQL脚本详情
+
+        # @param request: Request instance for GetQuery.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetQueryRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetQueryResponse`
+        def GetQuery(request)
+          body = send_request('GetQuery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetQueryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取SQL脚本运行记录的结果
+
+        # @param request: Request instance for GetQueryRun.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetQueryRunRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetQueryRunResponse`
+        def GetQueryRun(request)
+          body = send_request('GetQueryRun', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetQueryRunResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询schema详情
 
         # @param request: Request instance for GetSchema.
@@ -1023,6 +1359,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = GetTablesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 根据标签ID和值ID批量查询标签名称和标签值，结果与请求QueryItems保持顺序对应。
+
+        # @param request: Request instance for GetTags.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetTagsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetTagsResponse`
+        def GetTags(request)
+          body = send_request('GetTags', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetTagsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1181,6 +1541,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 批量授予实体操作权限
+
+        # @param request: Request instance for GrantEntityPermission.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GrantEntityPermissionRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GrantEntityPermissionResponse`
+        def GrantEntityPermission(request)
+          body = send_request('GrantEntityPermission', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GrantEntityPermissionResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 终止工作流的运行
 
         # @param request: Request instance for KillWorkflowRun.
@@ -1191,6 +1575,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = KillWorkflowRunResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询分析空间列表（页码分页）。企业级共享：同企业同工作空间下的成员均可见。按创建时间倒序固定排序。
+
+        # @param request: Request instance for ListAnalysisSpaces.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListAnalysisSpacesRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListAnalysisSpacesResponse`
+        def ListAnalysisSpaces(request)
+          body = send_request('ListAnalysisSpaces', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListAnalysisSpacesResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1349,6 +1757,78 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询实体权限类型
+
+        # @param request: Request instance for ListEntityPermissionScopes.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListEntityPermissionScopesRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListEntityPermissionScopesResponse`
+        def ListEntityPermissionScopes(request)
+          body = send_request('ListEntityPermissionScopes', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListEntityPermissionScopesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询实体已授权列表
+
+        # @param request: Request instance for ListEntityPermissions.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListEntityPermissionsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListEntityPermissionsResponse`
+        def ListEntityPermissions(request)
+          body = send_request('ListEntityPermissions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListEntityPermissionsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询所有支持的实体类型及显示名称
+
+        # @param request: Request instance for ListEntityTypeMetas.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListEntityTypeMetasRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListEntityTypeMetasResponse`
+        def ListEntityTypeMetas(request)
+          body = send_request('ListEntityTypeMetas', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListEntityTypeMetasResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询特征表列表
 
         # @param request: Request instance for ListFeatureTables.
@@ -1432,6 +1912,102 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ListModelsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取SQL脚本列表
+
+        # @param request: Request instance for ListQueries.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListQueriesRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListQueriesResponse`
+        def ListQueries(request)
+          body = send_request('ListQueries', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListQueriesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取SQL脚本的所有运行记录
+
+        # @param request: Request instance for ListQueryRuns.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListQueryRunsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListQueryRunsResponse`
+        def ListQueryRuns(request)
+          body = send_request('ListQueryRuns', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListQueryRunsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取已发布的SQL脚本列表
+
+        # @param request: Request instance for ListReleasedQueries.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListReleasedQueriesRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListReleasedQueriesResponse`
+        def ListReleasedQueries(request)
+          body = send_request('ListReleasedQueries', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListReleasedQueriesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询执行记录列表
+
+        # @param request: Request instance for ListScheduledTaskLogs.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListScheduledTaskLogsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListScheduledTaskLogsResponse`
+        def ListScheduledTaskLogs(request)
+          body = send_request('ListScheduledTaskLogs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListScheduledTaskLogsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1552,6 +2128,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ListTablesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询标签列表，支持按条件过滤，包含分页功能。
+
+        # @param request: Request instance for ListTags.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListTagsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListTagsResponse`
+        def ListTags(request)
+          body = send_request('ListTags', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListTagsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1830,6 +2430,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 发布SQL脚本
+
+        # @param request: Request instance for PublishQuery.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::PublishQueryRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::PublishQueryResponse`
+        def PublishQuery(request)
+          body = send_request('PublishQuery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = PublishQueryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # databuddy 产物获取接口
 
         # @param request: Request instance for ReadProductJson.
@@ -1936,6 +2560,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = RerunWorkflowRunResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量回收实体操作权限
+
+        # @param request: Request instance for RevokeEntityPermission.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::RevokeEntityPermissionRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::RevokeEntityPermissionResponse`
+        def RevokeEntityPermission(request)
+          body = send_request('RevokeEntityPermission', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = RevokeEntityPermissionResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2071,6 +2719,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 更新分析空间基础信息（名称、描述、示例问题）。Name 和 Description 未传时保持不变；ExampleQuestions 为必填全量覆盖字段。资源绑定更新请调用 UpdateAnalysisSpaceResources。
+
+        # @param request: Request instance for UpdateAnalysisSpace.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateAnalysisSpaceRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateAnalysisSpaceResponse`
+        def UpdateAnalysisSpace(request)
+          body = send_request('UpdateAnalysisSpace', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateAnalysisSpaceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改数据目录信息
         # 使用场景：修改数据目录的注释，按需传入NewComment字段
         # 前置条件：数据目录必须存在
@@ -2131,6 +2803,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = UpdateConsoleUsersResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量更新实体操作权限
+
+        # @param request: Request instance for UpdateEntityPermission.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateEntityPermissionRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateEntityPermissionResponse`
+        def UpdateEntityPermission(request)
+          body = send_request('UpdateEntityPermission', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateEntityPermissionResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2317,6 +3013,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 更新SQL脚本
+
+        # @param request: Request instance for UpdateQuery.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateQueryRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateQueryResponse`
+        def UpdateQuery(request)
+          body = send_request('UpdateQuery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateQueryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新定时任务（PATCH 语义，只传需要更新的字段）。SkillIds/ModelId 变化会在下次执行时重建沙箱 Runtime；MCPIds 变化仅刷新 prompt 软引导，不重建 Runtime。三态字段（SkillIds、MCPIds）：不传保持原值、传空串清空、传非空覆盖。
+
+        # @param request: Request instance for UpdateScheduledTask.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateScheduledTaskRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateScheduledTaskResponse`
+        def UpdateScheduledTask(request)
+          body = send_request('UpdateScheduledTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateScheduledTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改schema信息
         # 使用场景：修改schema的注释，按需传入NewComment字段
         # 前置条件：schema必须存在
@@ -2381,6 +3125,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = UpdateTableColumnResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改标签基本信息和标签值。
+
+        # @param request: Request instance for UpdateTags.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateTagsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateTagsResponse`
+        def UpdateTags(request)
+          body = send_request('UpdateTags', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateTagsResponse.new
             model.deserialize(response['Response'])
             model
           else

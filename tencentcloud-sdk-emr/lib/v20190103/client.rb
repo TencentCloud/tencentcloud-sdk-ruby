@@ -77,6 +77,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 生成集群脚本任务
+
+        # @param request: Request instance for AddShellScriptTask.
+        # @type request: :class:`Tencentcloud::emr::V20190103::AddShellScriptTaskRequest`
+        # @rtype: :class:`Tencentcloud::emr::V20190103::AddShellScriptTaskResponse`
+        def AddShellScriptTask(request)
+          body = send_request('AddShellScriptTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = AddShellScriptTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 该接口支持安装了OpenLdap组件的集群。
         # 新增用户列表（用户管理）。
 

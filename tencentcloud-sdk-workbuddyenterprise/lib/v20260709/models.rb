@@ -188,10 +188,13 @@ module TencentCloud
         # @param AccountId: 绑定的 OneID 企业账号 ID（数字字符串形态，如 1438693592234206274）；空=未绑定（缺省）。与 DescribeAgent.AgentInfo.AccountId 同源同语义；创建时可选传入，之后不可变
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AccountId: String
+        # @param MemoryEnabled: 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MemoryEnabled: Boolean
 
-        attr_accessor :AgentId, :AgentName, :Description, :AvatarUrl, :CreatedTime, :ModifiedTime, :A2AEnabled, :SessionCount, :Model, :LatestVersionId, :LatestVersionName, :A2AEndpoint, :A2AStatus, :PublicApiEnabled, :PublicApiUrl, :CreatorUin, :AccountId
+        attr_accessor :AgentId, :AgentName, :Description, :AvatarUrl, :CreatedTime, :ModifiedTime, :A2AEnabled, :SessionCount, :Model, :LatestVersionId, :LatestVersionName, :A2AEndpoint, :A2AStatus, :PublicApiEnabled, :PublicApiUrl, :CreatorUin, :AccountId, :MemoryEnabled
 
-        def initialize(agentid=nil, agentname=nil, description=nil, avatarurl=nil, createdtime=nil, modifiedtime=nil, a2aenabled=nil, sessioncount=nil, model=nil, latestversionid=nil, latestversionname=nil, a2aendpoint=nil, a2astatus=nil, publicapienabled=nil, publicapiurl=nil, creatoruin=nil, accountid=nil)
+        def initialize(agentid=nil, agentname=nil, description=nil, avatarurl=nil, createdtime=nil, modifiedtime=nil, a2aenabled=nil, sessioncount=nil, model=nil, latestversionid=nil, latestversionname=nil, a2aendpoint=nil, a2astatus=nil, publicapienabled=nil, publicapiurl=nil, creatoruin=nil, accountid=nil, memoryenabled=nil)
           @AgentId = agentid
           @AgentName = agentname
           @Description = description
@@ -209,6 +212,7 @@ module TencentCloud
           @PublicApiUrl = publicapiurl
           @CreatorUin = creatoruin
           @AccountId = accountid
+          @MemoryEnabled = memoryenabled
         end
 
         def deserialize(params)
@@ -229,6 +233,7 @@ module TencentCloud
           @PublicApiUrl = params['PublicApiUrl']
           @CreatorUin = params['CreatorUin']
           @AccountId = params['AccountId']
+          @MemoryEnabled = params['MemoryEnabled']
         end
       end
 
@@ -579,10 +584,12 @@ module TencentCloud
         # @type ConnectorSet: Array
         # @param AccountId: 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
         # @type AccountId: String
+        # @param MemoryEnabled: 
+        # @type MemoryEnabled: Boolean
 
-        attr_accessor :AgentName, :Description, :AvatarUrl, :Model, :Manifest, :ConnectorSet, :AccountId
+        attr_accessor :AgentName, :Description, :AvatarUrl, :Model, :Manifest, :ConnectorSet, :AccountId, :MemoryEnabled
 
-        def initialize(agentname=nil, description=nil, avatarurl=nil, model=nil, manifest=nil, connectorset=nil, accountid=nil)
+        def initialize(agentname=nil, description=nil, avatarurl=nil, model=nil, manifest=nil, connectorset=nil, accountid=nil, memoryenabled=nil)
           @AgentName = agentname
           @Description = description
           @AvatarUrl = avatarurl
@@ -590,6 +597,7 @@ module TencentCloud
           @Manifest = manifest
           @ConnectorSet = connectorset
           @AccountId = accountid
+          @MemoryEnabled = memoryenabled
         end
 
         def deserialize(params)
@@ -607,6 +615,7 @@ module TencentCloud
             end
           end
           @AccountId = params['AccountId']
+          @MemoryEnabled = params['MemoryEnabled']
         end
       end
 
@@ -1145,7 +1154,7 @@ module TencentCloud
         # @type Offset: Integer
         # @param Limit: 返回数量，缺省为 20，最大 100
         # @type Limit: Integer
-        # @param Filters: 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系
+        # @param Filters: 过滤条件数组，多个 Filter 之间为 AND 关系，同一 Filter 内多个 Values 为 OR 关系。新增可取的 Name=MemoryEnabled：取值 true / false（不区分大小写，也接受 1 / 0），缺省不过滤；无法识别的值返回 InvalidParameterValue.InvalidMemoryEnabled，不会静默当作不过滤；false 包含功能上线前创建的存量 Agent
         # @type Filters: Array
         # @param SortBy: 排序字段
         # @type SortBy: String

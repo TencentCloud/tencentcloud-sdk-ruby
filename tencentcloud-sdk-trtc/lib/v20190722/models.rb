@@ -6326,6 +6326,26 @@ module TencentCloud
         end
       end
 
+      # 试听声音信息
+      class PreviewVoiceItem < TencentCloud::Common::AbstractModel
+        # @param VoiceId: <p>音色id</p>
+        # @type VoiceId: String
+        # @param PreviewAudio: <p>试听音频url</p>
+        # @type PreviewAudio: String
+
+        attr_accessor :VoiceId, :PreviewAudio
+
+        def initialize(voiceid=nil, previewaudio=nil)
+          @VoiceId = voiceid
+          @PreviewAudio = previewaudio
+        end
+
+        def deserialize(params)
+          @VoiceId = params['VoiceId']
+          @PreviewAudio = params['PreviewAudio']
+        end
+      end
+
       # 多音字/生僻字发音纠正词典条目。指定特定词语在本次请求中使用的发音。
       class PronunciationDict < TencentCloud::Common::AbstractModel
         # @param Word: <p>需要纠正发音的词语，同一请求中若有重复词语，以最后一条为准。</p>
@@ -10202,6 +10222,69 @@ module TencentCloud
             @CloudStorage = CloudStorage.new
             @CloudStorage.deserialize(params['CloudStorage'])
           end
+        end
+      end
+
+      # VoiceDesign请求参数结构体
+      class VoiceDesignRequest < TencentCloud::Common::AbstractModel
+        # @param SdkAppId: <p>TRTC的SdkAppId</p>
+        # @type SdkAppId: Integer
+        # @param VoiceName: <p>音色名字</p>
+        # @type VoiceName: String
+        # @param Prompt: <p>音色描述</p>
+        # @type Prompt: String
+        # @param PreviewText: <p>试听文本</p>
+        # @type PreviewText: String
+        # @param Model: <p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>
+        # @type Model: String
+        # @param ExtraParams: <p>拓展参数</p>
+        # @type ExtraParams: String
+
+        attr_accessor :SdkAppId, :VoiceName, :Prompt, :PreviewText, :Model, :ExtraParams
+
+        def initialize(sdkappid=nil, voicename=nil, prompt=nil, previewtext=nil, model=nil, extraparams=nil)
+          @SdkAppId = sdkappid
+          @VoiceName = voicename
+          @Prompt = prompt
+          @PreviewText = previewtext
+          @Model = model
+          @ExtraParams = extraparams
+        end
+
+        def deserialize(params)
+          @SdkAppId = params['SdkAppId']
+          @VoiceName = params['VoiceName']
+          @Prompt = params['Prompt']
+          @PreviewText = params['PreviewText']
+          @Model = params['Model']
+          @ExtraParams = params['ExtraParams']
+        end
+      end
+
+      # VoiceDesign返回参数结构体
+      class VoiceDesignResponse < TencentCloud::Common::AbstractModel
+        # @param PreviewVoices: <p>音色预览</p>
+        # @type PreviewVoices: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :PreviewVoices, :RequestId
+
+        def initialize(previewvoices=nil, requestid=nil)
+          @PreviewVoices = previewvoices
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['PreviewVoices'].nil?
+            @PreviewVoices = []
+            params['PreviewVoices'].each do |i|
+              previewvoiceitem_tmp = PreviewVoiceItem.new
+              previewvoiceitem_tmp.deserialize(i)
+              @PreviewVoices << previewvoiceitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
         end
       end
 

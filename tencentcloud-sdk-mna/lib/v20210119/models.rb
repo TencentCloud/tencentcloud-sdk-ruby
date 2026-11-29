@@ -975,10 +975,14 @@ module TencentCloud
         # @type Vendor: String
         # @param AllowedRegions: <p>可接入地域列表。</p>
         # @type AllowedRegions: Array
+        # @param AllowedClusterIds: <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+        # @type AllowedClusterIds: Array
+        # @param AccessClustersSource: <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+        # @type AccessClustersSource: String
 
-        attr_accessor :DeviceId, :DeviceName, :CreateTime, :LastTime, :Remark, :AccessScope, :LicensePayMode, :Payer, :GroupId, :GroupName, :FlowTrunc, :Sn, :Vendor, :AllowedRegions
+        attr_accessor :DeviceId, :DeviceName, :CreateTime, :LastTime, :Remark, :AccessScope, :LicensePayMode, :Payer, :GroupId, :GroupName, :FlowTrunc, :Sn, :Vendor, :AllowedRegions, :AllowedClusterIds, :AccessClustersSource
 
-        def initialize(deviceid=nil, devicename=nil, createtime=nil, lasttime=nil, remark=nil, accessscope=nil, licensepaymode=nil, payer=nil, groupid=nil, groupname=nil, flowtrunc=nil, sn=nil, vendor=nil, allowedregions=nil)
+        def initialize(deviceid=nil, devicename=nil, createtime=nil, lasttime=nil, remark=nil, accessscope=nil, licensepaymode=nil, payer=nil, groupid=nil, groupname=nil, flowtrunc=nil, sn=nil, vendor=nil, allowedregions=nil, allowedclusterids=nil, accessclusterssource=nil)
           @DeviceId = deviceid
           @DeviceName = devicename
           @CreateTime = createtime
@@ -993,6 +997,8 @@ module TencentCloud
           @Sn = sn
           @Vendor = vendor
           @AllowedRegions = allowedregions
+          @AllowedClusterIds = allowedclusterids
+          @AccessClustersSource = accessclusterssource
         end
 
         def deserialize(params)
@@ -1010,6 +1016,8 @@ module TencentCloud
           @Sn = params['Sn']
           @Vendor = params['Vendor']
           @AllowedRegions = params['AllowedRegions']
+          @AllowedClusterIds = params['AllowedClusterIds']
+          @AccessClustersSource = params['AccessClustersSource']
         end
       end
 
@@ -1352,16 +1360,22 @@ module TencentCloud
         # @type InstanceCount: Integer
         # @param GatewayList: <p>网关列表。</p>
         # @type GatewayList: Array
+        # @param ManualIsolated: <p>集群是否被禁用0：正常，1:禁用</p>
+        # @type ManualIsolated: Integer
+        # @param Available: <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+        # @type Available: Integer
 
-        attr_accessor :ClusterId, :ClusterName, :CreateTime, :PublicIp, :InstanceCount, :GatewayList
+        attr_accessor :ClusterId, :ClusterName, :CreateTime, :PublicIp, :InstanceCount, :GatewayList, :ManualIsolated, :Available
 
-        def initialize(clusterid=nil, clustername=nil, createtime=nil, publicip=nil, instancecount=nil, gatewaylist=nil)
+        def initialize(clusterid=nil, clustername=nil, createtime=nil, publicip=nil, instancecount=nil, gatewaylist=nil, manualisolated=nil, available=nil)
           @ClusterId = clusterid
           @ClusterName = clustername
           @CreateTime = createtime
           @PublicIp = publicip
           @InstanceCount = instancecount
           @GatewayList = gatewaylist
+          @ManualIsolated = manualisolated
+          @Available = available
         end
 
         def deserialize(params)
@@ -1378,6 +1392,8 @@ module TencentCloud
               @GatewayList << gatewayinfo_tmp
             end
           end
+          @ManualIsolated = params['ManualIsolated']
+          @Available = params['Available']
         end
       end
 
@@ -3186,28 +3202,34 @@ module TencentCloud
 
       # 分组的基本信息
       class GroupInfo < TencentCloud::Common::AbstractModel
-        # @param GroupId: 分组ID
+        # @param GroupId: <p>分组ID</p>
         # @type GroupId: String
-        # @param GroupName: 分组名
+        # @param GroupName: <p>分组名</p>
         # @type GroupName: String
-        # @param CreateTime: 分组创建的时间，单位：ms
+        # @param CreateTime: <p>分组创建的时间，单位：ms</p>
         # @type CreateTime: String
-        # @param UpdateTime: 分组更新的时间，单位：ms
+        # @param UpdateTime: <p>分组更新的时间，单位：ms</p>
         # @type UpdateTime: String
-        # @param Description: 分组描述
+        # @param Description: <p>分组描述</p>
         # @type Description: String
-        # @param DeviceNum: 分组中的设备数量
+        # @param DeviceNum: <p>分组中的设备数量</p>
         # @type DeviceNum: Integer
+        # @param AccessClustersConfigured: <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+        # @type AccessClustersConfigured: Integer
+        # @param AllowedClusterIds: <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+        # @type AllowedClusterIds: Array
 
-        attr_accessor :GroupId, :GroupName, :CreateTime, :UpdateTime, :Description, :DeviceNum
+        attr_accessor :GroupId, :GroupName, :CreateTime, :UpdateTime, :Description, :DeviceNum, :AccessClustersConfigured, :AllowedClusterIds
 
-        def initialize(groupid=nil, groupname=nil, createtime=nil, updatetime=nil, description=nil, devicenum=nil)
+        def initialize(groupid=nil, groupname=nil, createtime=nil, updatetime=nil, description=nil, devicenum=nil, accessclustersconfigured=nil, allowedclusterids=nil)
           @GroupId = groupid
           @GroupName = groupname
           @CreateTime = createtime
           @UpdateTime = updatetime
           @Description = description
           @DeviceNum = devicenum
+          @AccessClustersConfigured = accessclustersconfigured
+          @AllowedClusterIds = allowedclusterids
         end
 
         def deserialize(params)
@@ -3217,6 +3239,8 @@ module TencentCloud
           @UpdateTime = params['UpdateTime']
           @Description = params['Description']
           @DeviceNum = params['DeviceNum']
+          @AccessClustersConfigured = params['AccessClustersConfigured']
+          @AllowedClusterIds = params['AllowedClusterIds']
         end
       end
 

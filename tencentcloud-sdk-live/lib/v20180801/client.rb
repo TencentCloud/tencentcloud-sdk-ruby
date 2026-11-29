@@ -634,6 +634,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建单个字幕模板。
+
+        # @param request: Request instance for CreateCustomDictTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::CreateCustomDictTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::CreateCustomDictTemplateResponse`
+        def CreateCustomDictTemplate(request)
+          body = send_request('CreateCustomDictTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateCustomDictTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 调用该接口，用于创建数字人直播间/AIGC直播间话术。
 
         # @param request: Request instance for CreateLiveAvatarCloneFigure.
@@ -1299,6 +1323,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateScreenshotTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建单个字幕模板。
+
+        # @param request: Request instance for CreateSubtitleTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::CreateSubtitleTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::CreateSubtitleTemplateResponse`
+        def CreateSubtitleTemplate(request)
+          body = send_request('CreateSubtitleTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateSubtitleTemplateResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2871,6 +2919,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeConcurrentRecordStreamNumResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取单个字幕热词模板。
+
+        # @param request: Request instance for DescribeCustomDictTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::DescribeCustomDictTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DescribeCustomDictTemplateResponse`
+        def DescribeCustomDictTemplate(request)
+          body = send_request('DescribeCustomDictTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCustomDictTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 返回当前用户的字幕热词模板列表。
+
+        # @param request: Request instance for DescribeCustomDictTemplates.
+        # @type request: :class:`Tencentcloud::live::V20180801::DescribeCustomDictTemplatesRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DescribeCustomDictTemplatesResponse`
+        def DescribeCustomDictTemplates(request)
+          body = send_request('DescribeCustomDictTemplates', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCustomDictTemplatesResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -4993,6 +5089,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取单个字幕模板。
+
+        # @param request: Request instance for DescribeSubtitleTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::DescribeSubtitleTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DescribeSubtitleTemplateResponse`
+        def DescribeSubtitleTemplate(request)
+          body = send_request('DescribeSubtitleTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeSubtitleTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 返回当前用户的字幕模板列表。
+
+        # @param request: Request instance for DescribeSubtitleTemplates.
+        # @type request: :class:`Tencentcloud::live::V20180801::DescribeSubtitleTemplatesRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DescribeSubtitleTemplatesResponse`
+        def DescribeSubtitleTemplates(request)
+          body = send_request('DescribeSubtitleTemplates', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeSubtitleTemplatesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 前提调用 DescribeTimeShiftStreamList 获得请求必要参数。查询指定范围内的时移流录制详情，最大支持24小时范围查询。
 
         # @param request: Request instance for DescribeTimeShiftRecordDetail.
@@ -5511,6 +5655,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 新增自定义词库模板。
+
+        # @param request: Request instance for ModifyCustomDictTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::ModifyCustomDictTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::ModifyCustomDictTemplateResponse`
+        def ModifyCustomDictTemplate(request)
+          body = send_request('ModifyCustomDictTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyCustomDictTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 调用该接口，用于修改数字人(包括AIGC数字人)直播间。
 
         # @param request: Request instance for ModifyLiveAvatarRoom.
@@ -5956,6 +6124,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyPullStreamStatusResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改字幕模板。
+
+        # @param request: Request instance for ModifySubtitleTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::ModifySubtitleTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::ModifySubtitleTemplateResponse`
+        def ModifySubtitleTemplate(request)
+          body = send_request('ModifySubtitleTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifySubtitleTemplateResponse.new
             model.deserialize(response['Response'])
             model
           else

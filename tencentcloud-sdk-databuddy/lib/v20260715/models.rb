@@ -307,6 +307,220 @@ module TencentCloud
         end
       end
 
+      # 分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
+      class AnalysisSpaceListItem < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        # @type AnalysisSpaceId: String
+        # @param Name: <p>分析空间名称</p>
+        # @type Name: String
+        # @param Description: <p>分析空间描述</p>
+        # @type Description: String
+        # @param CreateUserUin: <p>创建人 UIN</p>
+        # @type CreateUserUin: String
+        # @param CreateTime: <p>创建时间，毫秒级 Unix 时间戳</p>
+        # @type CreateTime: String
+        # @param SpaceType: <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        # @type SpaceType: Integer
+        # @param ComputeResourceId: <p>分析空间绑定计算资源id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ComputeResourceId: String
+        # @param ClusterType: <p>分析空间绑定计算资源类型标签</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ClusterType: String
+        # @param OwnerName: <p>负责人名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerName: String
+        # @param Avatar: <p>用户头像</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Avatar: String
+        # @param UpdateUserUin: <p>最新更新人uin</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateUserUin: String
+        # @param ModifyTime: <p>最新更新时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModifyTime: String
+
+        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :SpaceType, :ComputeResourceId, :ClusterType, :OwnerName, :Avatar, :UpdateUserUin, :ModifyTime
+
+        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, ownername=nil, avatar=nil, updateuseruin=nil, modifytime=nil)
+          @AnalysisSpaceId = analysisspaceid
+          @Name = name
+          @Description = description
+          @CreateUserUin = createuseruin
+          @CreateTime = createtime
+          @SpaceType = spacetype
+          @ComputeResourceId = computeresourceid
+          @ClusterType = clustertype
+          @OwnerName = ownername
+          @Avatar = avatar
+          @UpdateUserUin = updateuseruin
+          @ModifyTime = modifytime
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @Name = params['Name']
+          @Description = params['Description']
+          @CreateUserUin = params['CreateUserUin']
+          @CreateTime = params['CreateTime']
+          @SpaceType = params['SpaceType']
+          @ComputeResourceId = params['ComputeResourceId']
+          @ClusterType = params['ClusterType']
+          @OwnerName = params['OwnerName']
+          @Avatar = params['Avatar']
+          @UpdateUserUin = params['UpdateUserUin']
+          @ModifyTime = params['ModifyTime']
+        end
+      end
+
+      # 分析空间权限信息（仅供 UI 展示，非鉴权依据）。由 ACL v2 实时计算并回填；权限服务异常时为 null，前端应按最小权限兜底。
+      class AnalysisSpacePermissionInfo < TencentCloud::Common::AbstractModel
+        # @param Permission: 粗粒度权限，取值：USE=使用权限，EDIT=编辑权限，MANAGE=管理权限
+        # @type Permission: String
+        # @param AuthList: 细粒度权限点列表（当前通常为空数组）
+        # @type AuthList: Array
+
+        attr_accessor :Permission, :AuthList
+
+        def initialize(permission=nil, authlist=nil)
+          @Permission = permission
+          @AuthList = authlist
+        end
+
+        def deserialize(params)
+          @Permission = params['Permission']
+          @AuthList = params['AuthList']
+        end
+      end
+
+      # 资源绑定入参项。仅需传入 ResourceType 和 ResourceId；支持 TABLE、 SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW，后端会按类型校验格式并反查对应上游资源。
+      class AnalysisSpaceResourceItem < TencentCloud::Common::AbstractModel
+        # @param ResourceType: <p>资源类型枚举：TABLE=数据表；SEMANTIC_MODEL=指标模型；ENTITY=本体实体；LOGICAL_VIEW=逻辑视图。其他值返回 InvalidParameter.InvalidParameter。</p>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源稳定唯一标识。TABLE 时为 catalog.schema.table 三段全名；SEMANTIC_MODEL 时为指标模型 ID 字符串；ENTITY 时为实体名称，例如 order_entity；LOGICAL_VIEW 时为逻辑视图 ID 的 int64 字符串形式。</p>
+        # @type ResourceId: String
+        # @param ConnectionId: <p>直连TABLE类型数据的数据源id，非直连TABLE此字段为空</p>
+        # @type ConnectionId: String
+        # @param IsExternal: <p>判断是否是外部数据（联邦型/直连型）-表专用</p>
+        # @type IsExternal: Boolean
+        # @param CatalogSource: <p>数据目录来源。METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）</p>
+        # @type CatalogSource: String
+
+        attr_accessor :ResourceType, :ResourceId, :ConnectionId, :IsExternal, :CatalogSource
+
+        def initialize(resourcetype=nil, resourceid=nil, connectionid=nil, isexternal=nil, catalogsource=nil)
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+          @ConnectionId = connectionid
+          @IsExternal = isexternal
+          @CatalogSource = catalogsource
+        end
+
+        def deserialize(params)
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+          @ConnectionId = params['ConnectionId']
+          @IsExternal = params['IsExternal']
+          @CatalogSource = params['CatalogSource']
+        end
+      end
+
+      # 字段级标签打标项
+      class AssetFieldTagInfo < TencentCloud::Common::AbstractModel
+        # @param TagId: 标签ID；特殊值：-1表示清除标记，服务端清除该FieldName下所有字段标签
+        # @type TagId: Integer
+        # @param TagName: 标签名称
+        # @type TagName: String
+        # @param Type: 标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+        # @type Type: Integer
+        # @param FieldName: 字段名称
+        # @type FieldName: String
+        # @param FieldType: 字段类型，如string、int等
+        # @type FieldType: String
+        # @param TagValueId: 标签值ID；属性标签可为0
+        # @type TagValueId: Integer
+        # @param TagValue: 标签值；非脱敏标签必填
+        # @type TagValue: String
+
+        attr_accessor :TagId, :TagName, :Type, :FieldName, :FieldType, :TagValueId, :TagValue
+
+        def initialize(tagid=nil, tagname=nil, type=nil, fieldname=nil, fieldtype=nil, tagvalueid=nil, tagvalue=nil)
+          @TagId = tagid
+          @TagName = tagname
+          @Type = type
+          @FieldName = fieldname
+          @FieldType = fieldtype
+          @TagValueId = tagvalueid
+          @TagValue = tagvalue
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagName = params['TagName']
+          @Type = params['Type']
+          @FieldName = params['FieldName']
+          @FieldType = params['FieldType']
+          @TagValueId = params['TagValueId']
+          @TagValue = params['TagValue']
+        end
+      end
+
+      # 资产标识项（公共结构，用于标识一个资产）
+      class AssetItem < TencentCloud::Common::AbstractModel
+        # @param AssetType: <p>资产类型（必填，大小写不敏感，服务端自动转大写处理）；来源：SearchAsset 返回的 Items[].AssetType</p><p>枚举值：</p><ul><li>CATALOG：目录</li><li>SCHEMA：模式</li><li>VOLUME：卷</li><li>TABLE：表</li><li>VIEW：视图</li><li>FUNCTION：函数</li><li>MODEL：模型</li><li>MODEL_VERSION：模型版本</li><li>NOTEBOOK_FILE：笔记本</li><li>DASHBOARD：仪表板</li><li>CHAT_BI：ChatBI空间</li><li>FILE：文件</li><li>FOLDER：文件夹</li><li>GIT_FOLDER：Git文件夹</li><li>SQL_FILE：SQL文件</li><li>WORKFLOW：工作流</li><li>SCIENCE_EXPERIENCE：实验</li><li>SCIENCE_ML_SERVER：模型服务</li><li>JOB：离线数据接入任务</li><li>STREAM_TASK：实时数据接入任务</li><li>AGENT：智能体</li><li>METRIC：指标</li><li>SEMANTIC_MODEL：语义模型</li></ul>
+        # @type AssetType: String
+        # @param AssetGuid: 资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+        # @type AssetGuid: String
+
+        attr_accessor :AssetType, :AssetGuid
+
+        def initialize(assettype=nil, assetguid=nil)
+          @AssetType = assettype
+          @AssetGuid = assetguid
+        end
+
+        def deserialize(params)
+          @AssetType = params['AssetType']
+          @AssetGuid = params['AssetGuid']
+        end
+      end
+
+      # 资产级标签信息
+      class AssetTagInfo < TencentCloud::Common::AbstractModel
+        # @param TagId: 标签ID
+        # @type TagId: String
+        # @param TagName: 标签名称
+        # @type TagName: String
+        # @param TagValueId: 标签值ID，属性标签可为0；TagType=4时非必填
+        # @type TagValueId: String
+        # @param TagValue: 标签值；TagType=4时非必填
+        # @type TagValue: String
+        # @param IsDeleted: 标签是否已被删除（true=已删除，前端可据此置灰展示）
+        # @type IsDeleted: Boolean
+        # @param Type: 标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+        # @type Type: Integer
+
+        attr_accessor :TagId, :TagName, :TagValueId, :TagValue, :IsDeleted, :Type
+
+        def initialize(tagid=nil, tagname=nil, tagvalueid=nil, tagvalue=nil, isdeleted=nil, type=nil)
+          @TagId = tagid
+          @TagName = tagname
+          @TagValueId = tagvalueid
+          @TagValue = tagvalue
+          @IsDeleted = isdeleted
+          @Type = type
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagName = params['TagName']
+          @TagValueId = params['TagValueId']
+          @TagValue = params['TagValue']
+          @IsDeleted = params['IsDeleted']
+          @Type = params['Type']
+        end
+      end
+
       # 资产标签投票记录
       class AssetTagVote < TencentCloud::Common::AbstractModel
         # @param Id: 主键ID
@@ -375,6 +589,37 @@ module TencentCloud
         end
       end
 
+      # 资产标签查询结果（GetAssetTags 接口 Items 列表的元素）
+      class AssetTagsResult < TencentCloud::Common::AbstractModel
+        # @param AssetType: 资产类型；对应 SearchAsset 返回的 Items[].AssetType
+        # @type AssetType: String
+        # @param AssetGuid: 资产全局ID；对应 SearchAsset 返回的 Items[].AssetGuid
+        # @type AssetGuid: String
+        # @param Tags: 该资产上挂载的资产级标签列表
+        # @type Tags: Array
+
+        attr_accessor :AssetType, :AssetGuid, :Tags
+
+        def initialize(assettype=nil, assetguid=nil, tags=nil)
+          @AssetType = assettype
+          @AssetGuid = assetguid
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @AssetType = params['AssetType']
+          @AssetGuid = params['AssetGuid']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              assettaginfo_tmp = AssetTagInfo.new
+              assettaginfo_tmp.deserialize(i)
+              @Tags << assettaginfo_tmp
+            end
+          end
+        end
+      end
+
       # 批量异步操作的逐项结果
       class AsyncActionRsp < TencentCloud::Common::AbstractModel
         # @param ActionResults: 多个操作项的结果列表
@@ -428,6 +673,110 @@ module TencentCloud
           @JobId = params['JobId']
           @OperationId = params['OperationId']
           @Status = params['Status']
+        end
+      end
+
+      # 单个资产打标项（BatchAttachAssetTag 接口 Items 列表的元素）
+      class AttachAssetTagItem < TencentCloud::Common::AbstractModel
+        # @param AssetType: 资产类型（必填），如 TABLE、VIEW 等；来源：SearchAsset 返回的 Items[].AssetType
+        # @type AssetType: String
+        # @param AssetGuid: 资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+        # @type AssetGuid: String
+        # @param Tags: 资产级标签列表（可选），单个资产上限50个
+        # @type Tags: Array
+        # @param FieldTags: 字段级标签列表（可选），TagId=-1时视为清除标记
+        # @type FieldTags: Array
+
+        attr_accessor :AssetType, :AssetGuid, :Tags, :FieldTags
+
+        def initialize(assettype=nil, assetguid=nil, tags=nil, fieldtags=nil)
+          @AssetType = assettype
+          @AssetGuid = assetguid
+          @Tags = tags
+          @FieldTags = fieldtags
+        end
+
+        def deserialize(params)
+          @AssetType = params['AssetType']
+          @AssetGuid = params['AssetGuid']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              attachtaginfo_tmp = AttachTagInfo.new
+              attachtaginfo_tmp.deserialize(i)
+              @Tags << attachtaginfo_tmp
+            end
+          end
+          unless params['FieldTags'].nil?
+            @FieldTags = []
+            params['FieldTags'].each do |i|
+              assetfieldtaginfo_tmp = AssetFieldTagInfo.new
+              assetfieldtaginfo_tmp.deserialize(i)
+              @FieldTags << assetfieldtaginfo_tmp
+            end
+          end
+        end
+      end
+
+      # 单个资产打标结果
+      class AttachAssetTagResult < TencentCloud::Common::AbstractModel
+        # @param Success: 该资产打标是否成功
+        # @type Success: Boolean
+        # @param Message: 失败时的错误信息，成功时为空
+        # @type Message: String
+
+        attr_accessor :Success, :Message
+
+        def initialize(success=nil, message=nil)
+          @Success = success
+          @Message = message
+        end
+
+        def deserialize(params)
+          @Success = params['Success']
+          @Message = params['Message']
+        end
+      end
+
+      # 资产级标签打标项（BatchAttachAssetTag 接口 Tags 列表的元素）
+      class AttachTagInfo < TencentCloud::Common::AbstractModel
+        # @param TagId: <p>标签ID（必填）；来源：ListTags 返回的 Items[].TagId；Type=2（自定义标签）且 CreateCustomTag=true 时可传 0，服务端按 TagName 自动创建</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TagId: Integer
+        # @param TagName: <p>标签名称；Type=2 且 CreateCustomTag=true 时必填，服务端按名称 findOrCreate；其他类型可选，仅用于日志/展示</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TagName: String
+        # @param TagValueId: <p>标签值ID；来源：ListTags 返回的 Items[].TagValues[].TagValueId；Type=1 必须已存在；Type=2 可传 0（按 TagValue 自动创建，每次只创建一个）；Type=3 可为 0；Type=4 传 0</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TagValueId: Integer
+        # @param TagValue: <p>标签值内容；Type=1 必须已存在；Type=2 非空时自动创建对应标签值；Type=3 可为空；Type=4 留空</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TagValue: String
+        # @param Type: <p>标签类型（必填）；枚举值：1-治理标签（标签和标签值必须已存在），2-自定义标签（CreateCustomTag=true 时自动创建），3-属性标签（只校验标签存在），4-脱敏标签（只校验标签存在，无标签值）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: Integer
+        # @param CreateCustomTag: <p>是否自动创建自定义标签（仅 Type=2 有效）；true=TagName 不存在时自动创建，TagValue 非空时自动创建标签值；false=不自动创建，TagId 必须已存在</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateCustomTag: Boolean
+
+        attr_accessor :TagId, :TagName, :TagValueId, :TagValue, :Type, :CreateCustomTag
+
+        def initialize(tagid=nil, tagname=nil, tagvalueid=nil, tagvalue=nil, type=nil, createcustomtag=nil)
+          @TagId = tagid
+          @TagName = tagname
+          @TagValueId = tagvalueid
+          @TagValue = tagvalue
+          @Type = type
+          @CreateCustomTag = createcustomtag
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagName = params['TagName']
+          @TagValueId = params['TagValueId']
+          @TagValue = params['TagValue']
+          @Type = params['Type']
+          @CreateCustomTag = params['CreateCustomTag']
         end
       end
 
@@ -502,6 +851,87 @@ module TencentCloud
           @MaxRuntimeMinutes = params['MaxRuntimeMinutes']
           @MaxRunCount = params['MaxRunCount']
           @MaxConcurrency = params['MaxConcurrency']
+        end
+      end
+
+      # BatchAttachAssetTag请求参数结构体
+      class BatchAttachAssetTagRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID（必填）</p>
+        # @type WorkspaceId: String
+        # @param Items: <p>批量打标请求列表；每项指定一个资产及其标签信息</p>
+        # @type Items: Array
+
+        attr_accessor :WorkspaceId, :Items
+
+        def initialize(workspaceid=nil, items=nil)
+          @WorkspaceId = workspaceid
+          @Items = items
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              attachassettagitem_tmp = AttachAssetTagItem.new
+              attachassettagitem_tmp.deserialize(i)
+              @Items << attachassettagitem_tmp
+            end
+          end
+        end
+      end
+
+      # BatchAttachAssetTag返回参数结构体
+      class BatchAttachAssetTagResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.BatchAttachAssetTagRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = BatchAttachAssetTagRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 批量资产打标响应（仅出参）
+      class BatchAttachAssetTagRsp < TencentCloud::Common::AbstractModel
+        # @param SuccessCount: 打标成功的资产数量
+        # @type SuccessCount: Integer
+        # @param FailureCount: 打标失败的资产数量
+        # @type FailureCount: Integer
+        # @param Results: 各资产打标详细结果，与入参 Items 顺序一一对应
+        # @type Results: Array
+
+        attr_accessor :SuccessCount, :FailureCount, :Results
+
+        def initialize(successcount=nil, failurecount=nil, results=nil)
+          @SuccessCount = successcount
+          @FailureCount = failurecount
+          @Results = results
+        end
+
+        def deserialize(params)
+          @SuccessCount = params['SuccessCount']
+          @FailureCount = params['FailureCount']
+          unless params['Results'].nil?
+            @Results = []
+            params['Results'].each do |i|
+              attachassettagresult_tmp = AttachAssetTagResult.new
+              attachassettagresult_tmp.deserialize(i)
+              @Results << attachassettagresult_tmp
+            end
+          end
         end
       end
 
@@ -636,6 +1066,29 @@ module TencentCloud
           end
           @CatalogSource = params['CatalogSource']
           @ConnectionCatalogName = params['ConnectionCatalogName']
+        end
+      end
+
+      # 直连目录创建后的自动元数据采集配置。
+      class CatalogAutoCollectConfig < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 计算资源ID，必填；目录落库后由采集编排校验，资源可用性及网络等由采集流程校验。
+        # @type ResourceGroupId: String
+        # @param TriggerConfig: 采集调度配置，必填；复用现有 MetaCollectTriggerConfig，目录落库后由既有采集校验。
+        # @type TriggerConfig: :class:`Tencentcloud::Databuddy.v20260715.models.MetaCollectTriggerConfig`
+
+        attr_accessor :ResourceGroupId, :TriggerConfig
+
+        def initialize(resourcegroupid=nil, triggerconfig=nil)
+          @ResourceGroupId = resourcegroupid
+          @TriggerConfig = triggerconfig
+        end
+
+        def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['TriggerConfig'].nil?
+            @TriggerConfig = MetaCollectTriggerConfig.new
+            @TriggerConfig.deserialize(params['TriggerConfig'])
+          end
         end
       end
 
@@ -1008,6 +1461,108 @@ module TencentCloud
         end
       end
 
+      # CreateAnalysisSpace请求参数结构体
+      class CreateAnalysisSpaceRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        # @type WorkspaceId: String
+        # @param Name: <p>分析空间名称（必填；同企业同 workspace 下唯一；1.UTF-8 不超过255字节（大约85个汉字。2.不含含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..）</p>
+        # @type Name: String
+        # @param Description: <p>分析空间描述（可选）</p>
+        # @type Description: String
+        # @param Resources: <p>创建时同时绑定的资源列表，可选且不超过 30 条。支持 TABLE=数据表、SEMANTIC_MODEL=指标模型、ENTITY=本体实体、LOGICAL_VIEW=逻辑视图；每项传 ResourceType 和 ResourceId。</p>
+        # @type Resources: Array
+        # @param ExampleQuestions: <p>示例问题列表（可选；最多 20 条，单条长度不超过 500 字符）</p>
+        # @type ExampleQuestions: Array
+        # @param SpaceType: <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        # @type SpaceType: Integer
+        # @param ComputeResourceId: <p>TC资源选择计算资源id（通过listComputeResources接口获取）</p>
+        # @type ComputeResourceId: String
+        # @param ClusterType: <p>计算资源类型标签（通过listComputeResources接口获取）</p>
+        # @type ClusterType: String
+        # @param HomepageImage: <p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页中部品牌图区。前端上传图片后拿到 URL 再传给后端，后端仅做持久化，不校验图片内容。空串=未设置首页图片。</p>
+        # @type HomepageImage: String
+        # @param WelcomeMessage: <p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页顶部标题下方。建议 ≤ 30 字，空串=首页不展示欢迎语。</p>
+        # @type WelcomeMessage: String
+        # @param Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+        # @type Avatar: String
+
+        attr_accessor :WorkspaceId, :Name, :Description, :Resources, :ExampleQuestions, :SpaceType, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :Avatar
+
+        def initialize(workspaceid=nil, name=nil, description=nil, resources=nil, examplequestions=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, avatar=nil)
+          @WorkspaceId = workspaceid
+          @Name = name
+          @Description = description
+          @Resources = resources
+          @ExampleQuestions = examplequestions
+          @SpaceType = spacetype
+          @ComputeResourceId = computeresourceid
+          @ClusterType = clustertype
+          @HomepageImage = homepageimage
+          @WelcomeMessage = welcomemessage
+          @Avatar = avatar
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @Name = params['Name']
+          @Description = params['Description']
+          unless params['Resources'].nil?
+            @Resources = []
+            params['Resources'].each do |i|
+              analysisspaceresourceitem_tmp = AnalysisSpaceResourceItem.new
+              analysisspaceresourceitem_tmp.deserialize(i)
+              @Resources << analysisspaceresourceitem_tmp
+            end
+          end
+          @ExampleQuestions = params['ExampleQuestions']
+          @SpaceType = params['SpaceType']
+          @ComputeResourceId = params['ComputeResourceId']
+          @ClusterType = params['ClusterType']
+          @HomepageImage = params['HomepageImage']
+          @WelcomeMessage = params['WelcomeMessage']
+          @Avatar = params['Avatar']
+        end
+      end
+
+      # CreateAnalysisSpace返回参数结构体
+      class CreateAnalysisSpaceResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.CreateAnalysisSpaceRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CreateAnalysisSpaceRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 创建分析空间响应（仅返回 Key，详情请调 GetAnalysisSpace）
+      class CreateAnalysisSpaceRsp < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: 新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
+        # @type AnalysisSpaceId: String
+
+        attr_accessor :AnalysisSpaceId
+
+        def initialize(analysisspaceid=nil)
+          @AnalysisSpaceId = analysisspaceid
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+        end
+      end
+
       # CreateCatalog请求参数结构体
       class CreateCatalogRequest < TencentCloud::Common::AbstractModel
         # @param Name: <p>catalog名称</p>
@@ -1024,10 +1579,12 @@ module TencentCloud
         # @type CatalogSource: String
         # @param ConnectionCatalogName: <p>连接侧数据目录名或数据库名，三段式数据源必填，二段式数据源（如 MySQL）不填。Doris/StarRocks/TChouse-D 等 MySQL 内核三段式数据源填写 external catalog 名称；PostgreSQL/Tencent PG/GaussDB/Hologres 等 PG 内核三段式数据源填写 databaseName；MySQL 等二段式数据源不填。</p>
         # @type ConnectionCatalogName: String
+        # @param AutoCollectConfig: 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+        # @type AutoCollectConfig: :class:`Tencentcloud::Databuddy.v20260715.models.CatalogAutoCollectConfig`
 
-        attr_accessor :Name, :Type, :WorkspaceId, :Comment, :ConnectionId, :CatalogSource, :ConnectionCatalogName
+        attr_accessor :Name, :Type, :WorkspaceId, :Comment, :ConnectionId, :CatalogSource, :ConnectionCatalogName, :AutoCollectConfig
 
-        def initialize(name=nil, type=nil, workspaceid=nil, comment=nil, connectionid=nil, catalogsource=nil, connectioncatalogname=nil)
+        def initialize(name=nil, type=nil, workspaceid=nil, comment=nil, connectionid=nil, catalogsource=nil, connectioncatalogname=nil, autocollectconfig=nil)
           @Name = name
           @Type = type
           @WorkspaceId = workspaceid
@@ -1035,6 +1592,7 @@ module TencentCloud
           @ConnectionId = connectionid
           @CatalogSource = catalogsource
           @ConnectionCatalogName = connectioncatalogname
+          @AutoCollectConfig = autocollectconfig
         end
 
         def deserialize(params)
@@ -1045,6 +1603,10 @@ module TencentCloud
           @ConnectionId = params['ConnectionId']
           @CatalogSource = params['CatalogSource']
           @ConnectionCatalogName = params['ConnectionCatalogName']
+          unless params['AutoCollectConfig'].nil?
+            @AutoCollectConfig = CatalogAutoCollectConfig.new
+            @AutoCollectConfig.deserialize(params['AutoCollectConfig'])
+          end
         end
       end
 
@@ -1077,15 +1639,19 @@ module TencentCloud
         # @param CatalogId: 新创建的数据目录的id
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CatalogId: String
+        # @param MetaCollectTaskConfigured: 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+        # @type MetaCollectTaskConfigured: Boolean
 
-        attr_accessor :CatalogId
+        attr_accessor :CatalogId, :MetaCollectTaskConfigured
 
-        def initialize(catalogid=nil)
+        def initialize(catalogid=nil, metacollecttaskconfigured=nil)
           @CatalogId = catalogid
+          @MetaCollectTaskConfigured = metacollecttaskconfigured
         end
 
         def deserialize(params)
           @CatalogId = params['CatalogId']
+          @MetaCollectTaskConfigured = params['MetaCollectTaskConfigured']
         end
       end
 
@@ -1617,6 +2183,166 @@ module TencentCloud
         end
       end
 
+      # CreateQuery请求参数结构体
+      class CreateQueryRequest < TencentCloud::Common::AbstractModel
+        # @param QueryName: <p>SQL脚本名称，必填</p>
+        # @type QueryName: String
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param ParentFolderId: <p>父文件夹ID，根目录为空字符串。来源：ListFiles 接口返回的 FileId</p>
+        # @type ParentFolderId: String
+
+        attr_accessor :QueryName, :WorkspaceId, :ParentFolderId
+
+        def initialize(queryname=nil, workspaceid=nil, parentfolderid=nil)
+          @QueryName = queryname
+          @WorkspaceId = workspaceid
+          @ParentFolderId = parentfolderid
+        end
+
+        def deserialize(params)
+          @QueryName = params['QueryName']
+          @WorkspaceId = params['WorkspaceId']
+          @ParentFolderId = params['ParentFolderId']
+        end
+      end
+
+      # CreateQuery返回参数结构体
+      class CreateQueryResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>SQL脚本详情返回</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.QueryRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = QueryRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateScheduledTask请求参数结构体
+      class CreateScheduledTaskRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID（通过listWorkSpaces接口获取）</p>
+        # @type WorkspaceId: String
+        # @param Name: <p>任务名称，最大 256 字符</p>
+        # @type Name: String
+        # @param Prompt: <p>任务提示词</p>
+        # @type Prompt: String
+        # @param Schedule: <p>六段 cron 表达式</p>
+        # @type Schedule: String
+        # @param SessionType: <p>会话类型：1=数据分析，2=数据工程</p>
+        # @type SessionType: Integer
+        # @param ScheduleType: <p>调度类型：1=每天，2=间隔，3=单次</p>
+        # @type ScheduleType: Integer
+        # @param AnalysisSpaceId: <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+        # @type AnalysisSpaceId: String
+        # @param SkillIds: <p>技能 ID 列表（通过listCustomSkills接口获取）</p>
+        # @type SkillIds: String
+        # @param ModelId: <p>模型 ID（通过listAIModels接口获取）</p>
+        # @type ModelId: String
+        # @param StartTime: <p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+        # @type StartTime: String
+        # @param EndTime: <p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+        # @type EndTime: String
+        # @param MCPIds: <p>mcpid列表（mcpconnectionid），通过listMcpConnectors接口获取</p>
+        # @type MCPIds: String
+        # @param Files: <p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
+        # @type Files: Array
+
+        attr_accessor :WorkspaceId, :Name, :Prompt, :Schedule, :SessionType, :ScheduleType, :AnalysisSpaceId, :SkillIds, :ModelId, :StartTime, :EndTime, :MCPIds, :Files
+
+        def initialize(workspaceid=nil, name=nil, prompt=nil, schedule=nil, sessiontype=nil, scheduletype=nil, analysisspaceid=nil, skillids=nil, modelid=nil, starttime=nil, endtime=nil, mcpids=nil, files=nil)
+          @WorkspaceId = workspaceid
+          @Name = name
+          @Prompt = prompt
+          @Schedule = schedule
+          @SessionType = sessiontype
+          @ScheduleType = scheduletype
+          @AnalysisSpaceId = analysisspaceid
+          @SkillIds = skillids
+          @ModelId = modelid
+          @StartTime = starttime
+          @EndTime = endtime
+          @MCPIds = mcpids
+          @Files = files
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @Name = params['Name']
+          @Prompt = params['Prompt']
+          @Schedule = params['Schedule']
+          @SessionType = params['SessionType']
+          @ScheduleType = params['ScheduleType']
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @SkillIds = params['SkillIds']
+          @ModelId = params['ModelId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @MCPIds = params['MCPIds']
+          unless params['Files'].nil?
+            @Files = []
+            params['Files'].each do |i|
+              scheduledtaskfile_tmp = ScheduledTaskFile.new
+              scheduledtaskfile_tmp.deserialize(i)
+              @Files << scheduledtaskfile_tmp
+            end
+          end
+        end
+      end
+
+      # CreateScheduledTask返回参数结构体
+      class CreateScheduledTaskResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.CreateScheduledTaskRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CreateScheduledTaskRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 创建定时任务响应
+      class CreateScheduledTaskRsp < TencentCloud::Common::AbstractModel
+        # @param Task: 创建的任务详情
+        # @type Task: :class:`Tencentcloud::Databuddy.v20260715.models.ScheduledTaskDetail`
+
+        attr_accessor :Task
+
+        def initialize(task=nil)
+          @Task = task
+        end
+
+        def deserialize(params)
+          unless params['Task'].nil?
+            @Task = ScheduledTaskDetail.new
+            @Task.deserialize(params['Task'])
+          end
+        end
+      end
+
       # CreateSchema请求参数结构体
       class CreateSchemaRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>catalog名称</p>
@@ -1693,6 +2419,265 @@ module TencentCloud
           unless params['Schema'].nil?
             @Schema = Schema.new
             @Schema.deserialize(params['Schema'])
+          end
+        end
+      end
+
+      # 创建标签入参（CreateTags 接口 Tags 列表的元素）
+      class CreateTagInfo < TencentCloud::Common::AbstractModel
+        # @param Name: <p>标签名称（必填，最大长度255）</p>
+        # @type Name: String
+        # @param Description: <p>标签描述（可选，最大长度1000）</p>
+        # @type Description: String
+        # @param Control: <p>管控状态（可选，默认为 1 未管控）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+        # @type Control: Integer
+        # @param TagValues: <p>标签值列表（可选）；Type=4（脱敏标签）时非必填</p>
+        # @type TagValues: Array
+        # @param Type: <p>标签类型</p><p>枚举值：</p><ul><li>1：治理标签</li><li>2：自定义标签</li><li>3：属性标签</li><li>4：脱敏标签</li></ul>
+        # @type Type: Integer
+        # @param SourceType: <p>标签来源类型</p><p>枚举值：</p><ul><li>1：系统标签</li><li>2：自定义标签</li></ul>
+        # @type SourceType: Integer
+        # @param SecurityTypes: <p>安全规范类型列表，仅对脱敏标签（Type=4）有效</p><p>枚举值：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA</p>
+        # @type SecurityTypes: Array
+        # @param PolicyId: <p>关联的脱敏策略ID（仅当 Type=4 脱敏标签时有效，可空）。空字符串=不关联策略，仅创建标签</p>
+        # @type PolicyId: String
+        # @param PolicyBindingWorkspaceId: <p>关联调用方的工作空间ID（仅当 PolicyId 非空时有效）</p>
+        # @type PolicyBindingWorkspaceId: String
+
+        attr_accessor :Name, :Description, :Control, :TagValues, :Type, :SourceType, :SecurityTypes, :PolicyId, :PolicyBindingWorkspaceId
+
+        def initialize(name=nil, description=nil, control=nil, tagvalues=nil, type=nil, sourcetype=nil, securitytypes=nil, policyid=nil, policybindingworkspaceid=nil)
+          @Name = name
+          @Description = description
+          @Control = control
+          @TagValues = tagvalues
+          @Type = type
+          @SourceType = sourcetype
+          @SecurityTypes = securitytypes
+          @PolicyId = policyid
+          @PolicyBindingWorkspaceId = policybindingworkspaceid
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Description = params['Description']
+          @Control = params['Control']
+          unless params['TagValues'].nil?
+            @TagValues = []
+            params['TagValues'].each do |i|
+              createtagvalueinfo_tmp = CreateTagValueInfo.new
+              createtagvalueinfo_tmp.deserialize(i)
+              @TagValues << createtagvalueinfo_tmp
+            end
+          end
+          @Type = params['Type']
+          @SourceType = params['SourceType']
+          @SecurityTypes = params['SecurityTypes']
+          @PolicyId = params['PolicyId']
+          @PolicyBindingWorkspaceId = params['PolicyBindingWorkspaceId']
+        end
+      end
+
+      # 创建标签单条结果
+      class CreateTagResultItem < TencentCloud::Common::AbstractModel
+        # @param TagName: 标签名称（回填请求入参 Tags[].Name）
+        # @type TagName: String
+        # @param TagId: 标签 ID；Result=1 时非 0，Result=2 时为 0
+        # @type TagId: String
+        # @param Result: 处理结果状态码；1-成功（含同名复用），2-失败
+        # @type Result: Integer
+        # @param IsNewAdd: 是否本次新增；true-本次新建，false-同名已存在复用
+        # @type IsNewAdd: Boolean
+        # @param ErrorCode: 失败错误码（Result=2 时非空）
+        # @type ErrorCode: String
+        # @param ErrorMessage: 失败错误文案（Result=2 时非空）
+        # @type ErrorMessage: String
+        # @param TagValues: 该标签下的标签值创建结果（顺序与请求 Tags[i].TagValues[] 对应）
+        # @type TagValues: Array
+
+        attr_accessor :TagName, :TagId, :Result, :IsNewAdd, :ErrorCode, :ErrorMessage, :TagValues
+
+        def initialize(tagname=nil, tagid=nil, result=nil, isnewadd=nil, errorcode=nil, errormessage=nil, tagvalues=nil)
+          @TagName = tagname
+          @TagId = tagid
+          @Result = result
+          @IsNewAdd = isnewadd
+          @ErrorCode = errorcode
+          @ErrorMessage = errormessage
+          @TagValues = tagvalues
+        end
+
+        def deserialize(params)
+          @TagName = params['TagName']
+          @TagId = params['TagId']
+          @Result = params['Result']
+          @IsNewAdd = params['IsNewAdd']
+          @ErrorCode = params['ErrorCode']
+          @ErrorMessage = params['ErrorMessage']
+          unless params['TagValues'].nil?
+            @TagValues = []
+            params['TagValues'].each do |i|
+              createtagvalueresultitem_tmp = CreateTagValueResultItem.new
+              createtagvalueresultitem_tmp.deserialize(i)
+              @TagValues << createtagvalueresultitem_tmp
+            end
+          end
+        end
+      end
+
+      # 创建标签值入参（CreateTagValues 接口 TagValues 列表的元素）
+      class CreateTagValueInfo < TencentCloud::Common::AbstractModel
+        # @param TagValue: 标签值内容（必填）
+        # @type TagValue: String
+        # @param Weight: 标签值权重（可选，正整数，默认为 1）；值越小排序越靠前；不传或传入小于等于 0 的值时自动取默认值 1
+        # @type Weight: Integer
+
+        attr_accessor :TagValue, :Weight
+
+        def initialize(tagvalue=nil, weight=nil)
+          @TagValue = tagvalue
+          @Weight = weight
+        end
+
+        def deserialize(params)
+          @TagValue = params['TagValue']
+          @Weight = params['Weight']
+        end
+      end
+
+      # 创建标签值单条结果
+      class CreateTagValueResultItem < TencentCloud::Common::AbstractModel
+        # @param TagValue: 标签值内容（回填请求入参 TagValues[].TagValue）
+        # @type TagValue: String
+        # @param TagValueId: 标签值 ID；Result=1 时非 0，Result=2 时为 0
+        # @type TagValueId: String
+        # @param Result: 处理结果状态码；1-成功，2-失败
+        # @type Result: Integer
+        # @param IsNewAdd: 是否本次新增；true-本次新建，false-已存在复用
+        # @type IsNewAdd: Boolean
+        # @param ErrorCode: 失败错误码（Result=2 时非空）
+        # @type ErrorCode: String
+        # @param ErrorMessage: 失败错误文案（Result=2 时非空）
+        # @type ErrorMessage: String
+
+        attr_accessor :TagValue, :TagValueId, :Result, :IsNewAdd, :ErrorCode, :ErrorMessage
+
+        def initialize(tagvalue=nil, tagvalueid=nil, result=nil, isnewadd=nil, errorcode=nil, errormessage=nil)
+          @TagValue = tagvalue
+          @TagValueId = tagvalueid
+          @Result = result
+          @IsNewAdd = isnewadd
+          @ErrorCode = errorcode
+          @ErrorMessage = errormessage
+        end
+
+        def deserialize(params)
+          @TagValue = params['TagValue']
+          @TagValueId = params['TagValueId']
+          @Result = params['Result']
+          @IsNewAdd = params['IsNewAdd']
+          @ErrorCode = params['ErrorCode']
+          @ErrorMessage = params['ErrorMessage']
+        end
+      end
+
+      # CreateTags请求参数结构体
+      class CreateTagsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID（必填）</p>
+        # @type WorkspaceId: String
+        # @param Tags: <p>要创建的标签列表（必填）</p>
+        # @type Tags: Array
+        # @param Source: <p>请求来源（可选，内部标识，外部调用无需填写）</p>
+        # @type Source: String
+        # @param Shared: <p>是否为租户共享标签（可选，默认false）；true=跨工作空间共享，false=当前工作空间私有</p>
+        # @type Shared: Boolean
+
+        attr_accessor :WorkspaceId, :Tags, :Source, :Shared
+
+        def initialize(workspaceid=nil, tags=nil, source=nil, shared=nil)
+          @WorkspaceId = workspaceid
+          @Tags = tags
+          @Source = source
+          @Shared = shared
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              createtaginfo_tmp = CreateTagInfo.new
+              createtaginfo_tmp.deserialize(i)
+              @Tags << createtaginfo_tmp
+            end
+          end
+          @Source = params['Source']
+          @Shared = params['Shared']
+        end
+      end
+
+      # CreateTags返回参数结构体
+      class CreateTagsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.CreateTagsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CreateTagsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 创建标签响应
+      class CreateTagsRsp < TencentCloud::Common::AbstractModel
+        # @param Message: 响应消息
+        # @type Message: String
+        # @param TagIds: 创建成功的标签ID列表
+        # @type TagIds: Array
+        # @param Tags: 标签与标签值的关联关系列表
+        # @type Tags: Array
+        # @param Items: 每个标签的创建结果（顺序与请求 Tags[] 一一对应）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
+
+        attr_accessor :Message, :TagIds, :Tags, :Items
+
+        def initialize(message=nil, tagids=nil, tags=nil, items=nil)
+          @Message = message
+          @TagIds = tagids
+          @Tags = tags
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Message = params['Message']
+          @TagIds = params['TagIds']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tagidrelation_tmp = TagIdRelation.new
+              tagidrelation_tmp.deserialize(i)
+              @Tags << tagidrelation_tmp
+            end
+          end
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              createtagresultitem_tmp = CreateTagResultItem.new
+              createtagresultitem_tmp.deserialize(i)
+              @Items << createtagresultitem_tmp
+            end
           end
         end
       end
@@ -2179,6 +3164,69 @@ module TencentCloud
         end
       end
 
+      # DeleteAnalysisSpace请求参数结构体
+      class DeleteAnalysisSpaceRequest < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        # @type AnalysisSpaceId: String
+        # @param WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :AnalysisSpaceId, :WorkspaceId
+
+        def initialize(analysisspaceid=nil, workspaceid=nil)
+          @AnalysisSpaceId = analysisspaceid
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # DeleteAnalysisSpace返回参数结构体
+      class DeleteAnalysisSpaceResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.DeleteAnalysisSpaceRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = DeleteAnalysisSpaceRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 删除分析空间响应
+      class DeleteAnalysisSpaceRsp < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: 已删除的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+        # @type AnalysisSpaceId: String
+        # @param Status: 是否删除成功
+        # @type Status: Boolean
+
+        attr_accessor :AnalysisSpaceId, :Status
+
+        def initialize(analysisspaceid=nil, status=nil)
+          @AnalysisSpaceId = analysisspaceid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @Status = params['Status']
+        end
+      end
+
       # DeleteCatalog请求参数结构体
       class DeleteCatalogRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名</p>
@@ -2245,6 +3293,77 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+        end
+      end
+
+      # DeleteCompute请求参数结构体
+      class DeleteComputeRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: 工作空间 ID
+        # @type WorkspaceId: String
+        # @param ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        # @type ComputeResourceId: String
+        # @param ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
+        # @type ResourceId: String
+        # @param ForceDelete: 是否强制删除
+        # @type ForceDelete: Boolean
+
+        attr_accessor :WorkspaceId, :ComputeResourceId, :ResourceId, :ForceDelete
+
+        def initialize(workspaceid=nil, computeresourceid=nil, resourceid=nil, forcedelete=nil)
+          @WorkspaceId = workspaceid
+          @ComputeResourceId = computeresourceid
+          @ResourceId = resourceid
+          @ForceDelete = forcedelete
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @ComputeResourceId = params['ComputeResourceId']
+          @ResourceId = params['ResourceId']
+          @ForceDelete = params['ForceDelete']
+        end
+      end
+
+      # DeleteCompute返回参数结构体
+      class DeleteComputeResponse < TencentCloud::Common::AbstractModel
+        # @param Data: 删除计算资源返回结果
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.DeleteComputeRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = DeleteComputeRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 删除计算资源返回结果
+      class DeleteComputeRsp < TencentCloud::Common::AbstractModel
+        # @param HasRunningTasks: 是否存在运行中的任务（强制删除场景下返回）
+        # @type HasRunningTasks: Boolean
+        # @param Status: 操作是否成功
+        # @type Status: Boolean
+
+        attr_accessor :HasRunningTasks, :Status
+
+        def initialize(hasrunningtasks=nil, status=nil)
+          @HasRunningTasks = hasrunningtasks
+          @Status = status
+        end
+
+        def deserialize(params)
+          @HasRunningTasks = params['HasRunningTasks']
+          @Status = params['Status']
         end
       end
 
@@ -2565,6 +3684,128 @@ module TencentCloud
         end
       end
 
+      # DeleteQuery请求参数结构体
+      class DeleteQueryRequest < TencentCloud::Common::AbstractModel
+        # @param QueryId: <p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        # @type QueryId: String
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :QueryId, :WorkspaceId
+
+        def initialize(queryid=nil, workspaceid=nil)
+          @QueryId = queryid
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @QueryId = params['QueryId']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # DeleteQuery返回参数结构体
+      class DeleteQueryResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>删除SQL脚本响应</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.DeleteQueryRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = DeleteQueryRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 删除SQL脚本响应
+      class DeleteQueryRsp < TencentCloud::Common::AbstractModel
+        # @param QueryId: SQL脚本ID
+        # @type QueryId: String
+        # @param Status: 操作状态：true(成功) 或 false(失败)
+        # @type Status: Boolean
+
+        attr_accessor :QueryId, :Status
+
+        def initialize(queryid=nil, status=nil)
+          @QueryId = queryid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @QueryId = params['QueryId']
+          @Status = params['Status']
+        end
+      end
+
+      # DeleteScheduledTask请求参数结构体
+      class DeleteScheduledTaskRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID</p>
+        # @type WorkspaceId: String
+        # @param ScheduledTaskId: <p>定时任务唯一标识；由创建接口返回的 Task.ScheduledTaskId 获取</p>
+        # @type ScheduledTaskId: String
+
+        attr_accessor :WorkspaceId, :ScheduledTaskId
+
+        def initialize(workspaceid=nil, scheduledtaskid=nil)
+          @WorkspaceId = workspaceid
+          @ScheduledTaskId = scheduledtaskid
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @ScheduledTaskId = params['ScheduledTaskId']
+        end
+      end
+
+      # DeleteScheduledTask返回参数结构体
+      class DeleteScheduledTaskResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.DeleteScheduledTaskRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = DeleteScheduledTaskRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 删除定时任务响应
+      class DeleteScheduledTaskRsp < TencentCloud::Common::AbstractModel
+        # @param Status: 删除是否成功
+        # @type Status: Boolean
+
+        attr_accessor :Status
+
+        def initialize(status=nil)
+          @Status = status
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+        end
+      end
+
       # DeleteSchema请求参数结构体
       class DeleteSchemaRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名</p>
@@ -2712,6 +3953,69 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+        end
+      end
+
+      # DeleteTags请求参数结构体
+      class DeleteTagsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: 工作空间ID（必填）
+        # @type WorkspaceId: String
+        # @param TagIds: 要删除的标签ID列表（必填）；来源：ListTags 返回的 Items[].TagId
+        # @type TagIds: Array
+
+        attr_accessor :WorkspaceId, :TagIds
+
+        def initialize(workspaceid=nil, tagids=nil)
+          @WorkspaceId = workspaceid
+          @TagIds = tagids
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @TagIds = params['TagIds']
+        end
+      end
+
+      # DeleteTags返回参数结构体
+      class DeleteTagsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: 返回结果
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.DeleteTagsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = DeleteTagsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 删除标签响应
+      class DeleteTagsRsp < TencentCloud::Common::AbstractModel
+        # @param Message: 响应消息
+        # @type Message: String
+        # @param TagIds: 物理删除成功的标签ID列表（治理标签转换为自定义标签，不在此列表中）
+        # @type TagIds: Array
+
+        attr_accessor :Message, :TagIds
+
+        def initialize(message=nil, tagids=nil)
+          @Message = message
+          @TagIds = tagids
+        end
+
+        def deserialize(params)
+          @Message = params['Message']
+          @TagIds = params['TagIds']
         end
       end
 
@@ -3093,6 +4397,26 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # 实体类型元数据
+      class EntityTypeMeta < TencentCloud::Common::AbstractModel
+        # @param EntityType: 实体类型，参考 ListEntityTypeMetas 返回值为准
+        # @type EntityType: String
+        # @param DisplayName: 显示名称
+        # @type DisplayName: String
+
+        attr_accessor :EntityType, :DisplayName
+
+        def initialize(entitytype=nil, displayname=nil)
+          @EntityType = entitytype
+          @DisplayName = displayname
+        end
+
+        def deserialize(params)
+          @EntityType = params['EntityType']
+          @DisplayName = params['DisplayName']
         end
       end
 
@@ -3943,6 +5267,218 @@ module TencentCloud
         end
       end
 
+      # GetAnalysisSpace请求参数结构体
+      class GetAnalysisSpaceRequest < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        # @type AnalysisSpaceId: String
+        # @param WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :AnalysisSpaceId, :WorkspaceId
+
+        def initialize(analysisspaceid=nil, workspaceid=nil)
+          @AnalysisSpaceId = analysisspaceid
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # GetAnalysisSpace返回参数结构体
+      class GetAnalysisSpaceResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GetAnalysisSpaceRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GetAnalysisSpaceRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 获取分析空间详情响应（仅基础信息，不含资源列表）。资源列表请调 ListAnalysisSpaceResources。
+      class GetAnalysisSpaceRsp < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        # @type AnalysisSpaceId: String
+        # @param Name: <p>分析空间名称</p>
+        # @type Name: String
+        # @param Description: <p>分析空间描述（可能为空串）</p>
+        # @type Description: String
+        # @param CreateUserUin: <p>创建人 UIN</p>
+        # @type CreateUserUin: String
+        # @param CreateTime: <p>创建时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+        # @type CreateTime: String
+        # @param UpdateUserUin: <p>最近修改人 UIN</p>
+        # @type UpdateUserUin: String
+        # @param ModifyTime: <p>最近修改时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+        # @type ModifyTime: String
+        # @param ExampleQuestions: <p>示例问题列表（无示例问题时为空数组 []）</p>
+        # @type ExampleQuestions: Array
+        # @param PermissionInfo: <p>当前用户对该分析空间的权限信息（仅供 UI 展示，非鉴权依据）。权限服务异常时为 null，前端应按最小权限兜底</p>
+        # @type PermissionInfo: :class:`Tencentcloud::Databuddy.v20260715.models.AnalysisSpacePermissionInfo`
+        # @param KbId: <p>绑定的私有知识库 ID（只要分析空间存在，此字段一定非空）</p>
+        # @type KbId: String
+        # @param SpaceType: <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        # @type SpaceType: Integer
+        # @param ComputeResourceId: <p>计算资源id</p>
+        # @type ComputeResourceId: String
+        # @param ClusterType: <p>计算资源id类型（SPARK/DORIS）</p>
+        # @type ClusterType: String
+        # @param HomepageImage: <p>嵌出页首页图片 URL（华莱士嵌出界面优化需求）；空串表示未设置。DB 直读，展示在嵌出页首页中部品牌图区。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HomepageImage: String
+        # @param WelcomeMessage: <p>嵌出页首页欢迎语（华莱士嵌出界面优化需求）；空串表示未设置（首页不展示）。DB 直读，展示在嵌出页首页顶部标题下方；建议 ≤ 30 字。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type WelcomeMessage: String
+        # @param ShowSql: <p>sql是否展示（1-展示，0-不展示），默认1</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ShowSql: Integer
+        # @param OwnerName: <p>负责人名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerName: String
+        # @param Avatar: <p>用户头像</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Avatar: String
+
+        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :UpdateUserUin, :ModifyTime, :ExampleQuestions, :PermissionInfo, :KbId, :SpaceType, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :OwnerName, :Avatar
+
+        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, updateuseruin=nil, modifytime=nil, examplequestions=nil, permissioninfo=nil, kbid=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, ownername=nil, avatar=nil)
+          @AnalysisSpaceId = analysisspaceid
+          @Name = name
+          @Description = description
+          @CreateUserUin = createuseruin
+          @CreateTime = createtime
+          @UpdateUserUin = updateuseruin
+          @ModifyTime = modifytime
+          @ExampleQuestions = examplequestions
+          @PermissionInfo = permissioninfo
+          @KbId = kbid
+          @SpaceType = spacetype
+          @ComputeResourceId = computeresourceid
+          @ClusterType = clustertype
+          @HomepageImage = homepageimage
+          @WelcomeMessage = welcomemessage
+          @ShowSql = showsql
+          @OwnerName = ownername
+          @Avatar = avatar
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @Name = params['Name']
+          @Description = params['Description']
+          @CreateUserUin = params['CreateUserUin']
+          @CreateTime = params['CreateTime']
+          @UpdateUserUin = params['UpdateUserUin']
+          @ModifyTime = params['ModifyTime']
+          @ExampleQuestions = params['ExampleQuestions']
+          unless params['PermissionInfo'].nil?
+            @PermissionInfo = AnalysisSpacePermissionInfo.new
+            @PermissionInfo.deserialize(params['PermissionInfo'])
+          end
+          @KbId = params['KbId']
+          @SpaceType = params['SpaceType']
+          @ComputeResourceId = params['ComputeResourceId']
+          @ClusterType = params['ClusterType']
+          @HomepageImage = params['HomepageImage']
+          @WelcomeMessage = params['WelcomeMessage']
+          @ShowSql = params['ShowSql']
+          @OwnerName = params['OwnerName']
+          @Avatar = params['Avatar']
+        end
+      end
+
+      # GetAssetTags请求参数结构体
+      class GetAssetTagsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID（必填）</p>
+        # @type WorkspaceId: String
+        # @param QueryItems: <p>批量查询项列表（必填），每项指定资产类型和资产ID</p>
+        # @type QueryItems: Array
+
+        attr_accessor :WorkspaceId, :QueryItems
+
+        def initialize(workspaceid=nil, queryitems=nil)
+          @WorkspaceId = workspaceid
+          @QueryItems = queryitems
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['QueryItems'].nil?
+            @QueryItems = []
+            params['QueryItems'].each do |i|
+              assetitem_tmp = AssetItem.new
+              assetitem_tmp.deserialize(i)
+              @QueryItems << assetitem_tmp
+            end
+          end
+        end
+      end
+
+      # GetAssetTags返回参数结构体
+      class GetAssetTagsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GetAssetTagsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GetAssetTagsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 根据资产查询标签响应
+      class GetAssetTagsRsp < TencentCloud::Common::AbstractModel
+        # @param Items: 资产标签查询结果列表
+        # @type Items: Array
+        # @param TotalCount: 总数
+        # @type TotalCount: Integer
+
+        attr_accessor :Items, :TotalCount
+
+        def initialize(items=nil, totalcount=nil)
+          @Items = items
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              assettagsresult_tmp = AssetTagsResult.new
+              assettagsresult_tmp.deserialize(i)
+              @Items << assettagsresult_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+        end
+      end
+
       # GetCatalog请求参数结构体
       class GetCatalogRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名</p>
@@ -4454,6 +5990,159 @@ module TencentCloud
         end
       end
 
+      # GetQuery请求参数结构体
+      class GetQueryRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param IncludeContent: <p>是否返回SQL脚本内容，true：返回，false：不返回，默认false</p>
+        # @type IncludeContent: Boolean
+        # @param QueryId: <p>SQL脚本ID，与QueryPath二选一。来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        # @type QueryId: String
+        # @param QueryPath: <p>SQL脚本路径，与QueryId入参二选一</p>
+        # @type QueryPath: String
+        # @param VersionId: <p>版本id（不带就读当前版本）来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+        # @type VersionId: String
+
+        attr_accessor :WorkspaceId, :IncludeContent, :QueryId, :QueryPath, :VersionId
+
+        def initialize(workspaceid=nil, includecontent=nil, queryid=nil, querypath=nil, versionid=nil)
+          @WorkspaceId = workspaceid
+          @IncludeContent = includecontent
+          @QueryId = queryid
+          @QueryPath = querypath
+          @VersionId = versionid
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @IncludeContent = params['IncludeContent']
+          @QueryId = params['QueryId']
+          @QueryPath = params['QueryPath']
+          @VersionId = params['VersionId']
+        end
+      end
+
+      # GetQuery返回参数结构体
+      class GetQueryResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>SQL脚本详情返回</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.QueryRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = QueryRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # GetQueryRun请求参数结构体
+      class GetQueryRunRequest < TencentCloud::Common::AbstractModel
+        # @param ExecutionId: <p>子查询执行ID（对应底层 JobExecutionId），必填。来源：ListQueryRuns 接口返回的 ExecutionId</p>
+        # @type ExecutionId: String
+        # @param RunId: <p>运行记录ID（对应底层 JobId），必填。来源：ListQueryRuns 接口返回的 RunId</p>
+        # @type RunId: String
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :ExecutionId, :RunId, :WorkspaceId
+
+        def initialize(executionid=nil, runid=nil, workspaceid=nil)
+          @ExecutionId = executionid
+          @RunId = runid
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @ExecutionId = params['ExecutionId']
+          @RunId = params['RunId']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # GetQueryRun返回参数结构体
+      class GetQueryRunResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>获取SQL脚本运行记录结果返回</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GetQueryRunRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GetQueryRunRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 获取SQL脚本运行记录结果返回
+      class GetQueryRunRsp < TencentCloud::Common::AbstractModel
+        # @param Content: 执行内容
+        # @type Content: String
+        # @param CostTime: 执行耗时(毫秒)
+        # @type CostTime: String
+        # @param CreateTime: 执行开始时间
+        # @type CreateTime: String
+        # @param DashBoardConf: Dashboard 配置
+        # @type DashBoardConf: String
+        # @param Data: 结果数据
+        # @type Data: String
+        # @param ResultFilePath: 结果文件路径
+        # @type ResultFilePath: String
+        # @param ResultSchema: 结果字段列表
+        # @type ResultSchema: Array
+        # @param TotalCount: 结果总行数
+        # @type TotalCount: String
+
+        attr_accessor :Content, :CostTime, :CreateTime, :DashBoardConf, :Data, :ResultFilePath, :ResultSchema, :TotalCount
+
+        def initialize(content=nil, costtime=nil, createtime=nil, dashboardconf=nil, data=nil, resultfilepath=nil, resultschema=nil, totalcount=nil)
+          @Content = content
+          @CostTime = costtime
+          @CreateTime = createtime
+          @DashBoardConf = dashboardconf
+          @Data = data
+          @ResultFilePath = resultfilepath
+          @ResultSchema = resultschema
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          @Content = params['Content']
+          @CostTime = params['CostTime']
+          @CreateTime = params['CreateTime']
+          @DashBoardConf = params['DashBoardConf']
+          @Data = params['Data']
+          @ResultFilePath = params['ResultFilePath']
+          unless params['ResultSchema'].nil?
+            @ResultSchema = []
+            params['ResultSchema'].each do |i|
+              queryresultcolumn_tmp = QueryResultColumn.new
+              queryresultcolumn_tmp.deserialize(i)
+              @ResultSchema << queryresultcolumn_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+        end
+      end
+
       # GetSchema请求参数结构体
       class GetSchemaRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名</p>
@@ -4774,6 +6463,83 @@ module TencentCloud
               tableinfo_tmp = TableInfo.new
               tableinfo_tmp.deserialize(i)
               @Items << tableinfo_tmp
+            end
+          end
+        end
+      end
+
+      # GetTags请求参数结构体
+      class GetTagsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID（必填）</p>
+        # @type WorkspaceId: String
+        # @param QueryItems: <p>查询项列表（必填），每项指定 TagId 和 TagValueIds 的对应关系；来源：ListTags 返回的 Items[].TagId 和 Items[].TagValues[].TagValueId</p>
+        # @type QueryItems: Array
+
+        attr_accessor :WorkspaceId, :QueryItems
+
+        def initialize(workspaceid=nil, queryitems=nil)
+          @WorkspaceId = workspaceid
+          @QueryItems = queryitems
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['QueryItems'].nil?
+            @QueryItems = []
+            params['QueryItems'].each do |i|
+              tagvaluequeryitem_tmp = TagValueQueryItem.new
+              tagvaluequeryitem_tmp.deserialize(i)
+              @QueryItems << tagvaluequeryitem_tmp
+            end
+          end
+        end
+      end
+
+      # GetTags返回参数结构体
+      class GetTagsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GetTagsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GetTagsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 批量查询标签名称和值响应
+      class GetTagsRsp < TencentCloud::Common::AbstractModel
+        # @param Message: 响应消息
+        # @type Message: String
+        # @param Items: 标签信息结果列表，与请求 QueryItems 保持顺序对应
+        # @type Items: Array
+
+        attr_accessor :Message, :Items
+
+        def initialize(message=nil, items=nil)
+          @Message = message
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Message = params['Message']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              taginforesult_tmp = TagInfoResult.new
+              taginforesult_tmp.deserialize(i)
+              @Items << taginforesult_tmp
             end
           end
         end
@@ -5526,6 +7292,83 @@ module TencentCloud
         end
       end
 
+      # GrantEntityPermission请求参数结构体
+      class GrantEntityPermissionRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param Grants: <p>授权列表，最多100条</p>
+        # @type Grants: Array
+
+        attr_accessor :WorkspaceId, :Grants
+
+        def initialize(workspaceid=nil, grants=nil)
+          @WorkspaceId = workspaceid
+          @Grants = grants
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['Grants'].nil?
+            @Grants = []
+            params['Grants'].each do |i|
+              permissiongrantitem_tmp = PermissionGrantItem.new
+              permissiongrantitem_tmp.deserialize(i)
+              @Grants << permissiongrantitem_tmp
+            end
+          end
+        end
+      end
+
+      # GrantEntityPermission返回参数结构体
+      class GrantEntityPermissionResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>响应数据</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GrantEntityPermissionRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GrantEntityPermissionRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 授权实体权限响应
+      class GrantEntityPermissionRsp < TencentCloud::Common::AbstractModel
+        # @param AllSuccess: 授权是否全部成功
+        # @type AllSuccess: Boolean
+        # @param FailedItems: 授权失败的项
+        # @type FailedItems: Array
+
+        attr_accessor :AllSuccess, :FailedItems
+
+        def initialize(allsuccess=nil, faileditems=nil)
+          @AllSuccess = allsuccess
+          @FailedItems = faileditems
+        end
+
+        def deserialize(params)
+          @AllSuccess = params['AllSuccess']
+          unless params['FailedItems'].nil?
+            @FailedItems = []
+            params['FailedItems'].each do |i|
+              permissionfailitem_tmp = PermissionFailItem.new
+              permissionfailitem_tmp.deserialize(i)
+              @FailedItems << permissionfailitem_tmp
+            end
+          end
+        end
+      end
+
       # 用户组用户信息
       class GroupUserInfo < TencentCloud::Common::AbstractModel
         # @param UserUin: <p>用户UIN</p>
@@ -6079,6 +7922,108 @@ module TencentCloud
           @LabelValue = params['LabelValue']
           @LabelKeyId = params['LabelKeyId']
           @LabelValueId = params['LabelValueId']
+        end
+      end
+
+      # ListAnalysisSpaces请求参数结构体
+      class ListAnalysisSpacesRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        # @type WorkspaceId: String
+        # @param SpaceType: <p>分析空间类型过滤，枚举值：1=普通空间（默认），2=临时分析空间；null/0 视为 1</p>
+        # @type SpaceType: Integer
+        # @param PageNumber: <p>页码，从 1 开始；未传默认 1，显式传入必须大于等于 1。</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页数量；未传默认 10，显式传入必须在 10 到 200 之间。</p>
+        # @type PageSize: Integer
+        # @param Keyword: <p>名称关键字</p>
+        # @type Keyword: String
+        # @param AnalysisSpaceIds: <p>分析空间id列表（通过listAnalysisSpace接口获取）</p>
+        # @type AnalysisSpaceIds: Array
+        # @param StartUpdateTime: <p>起始更新时间，毫秒时间戳</p>
+        # @type StartUpdateTime: Integer
+
+        attr_accessor :WorkspaceId, :SpaceType, :PageNumber, :PageSize, :Keyword, :AnalysisSpaceIds, :StartUpdateTime
+
+        def initialize(workspaceid=nil, spacetype=nil, pagenumber=nil, pagesize=nil, keyword=nil, analysisspaceids=nil, startupdatetime=nil)
+          @WorkspaceId = workspaceid
+          @SpaceType = spacetype
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @Keyword = keyword
+          @AnalysisSpaceIds = analysisspaceids
+          @StartUpdateTime = startupdatetime
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @SpaceType = params['SpaceType']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @Keyword = params['Keyword']
+          @AnalysisSpaceIds = params['AnalysisSpaceIds']
+          @StartUpdateTime = params['StartUpdateTime']
+        end
+      end
+
+      # ListAnalysisSpaces返回参数结构体
+      class ListAnalysisSpacesResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListAnalysisSpacesRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListAnalysisSpacesRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 查询分析空间列表响应。分页元数据在前。
+      class ListAnalysisSpacesRsp < TencentCloud::Common::AbstractModel
+        # @param PageNumber: 当前页码
+        # @type PageNumber: Integer
+        # @param PageSize: 当前页大小
+        # @type PageSize: Integer
+        # @param TotalCount: 满足条件的总条数
+        # @type TotalCount: Integer
+        # @param TotalPageNumber: 总页数
+        # @type TotalPageNumber: Integer
+        # @param Items: 分析空间列表
+        # @type Items: Array
+
+        attr_accessor :PageNumber, :PageSize, :TotalCount, :TotalPageNumber, :Items
+
+        def initialize(pagenumber=nil, pagesize=nil, totalcount=nil, totalpagenumber=nil, items=nil)
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @TotalCount = totalcount
+          @TotalPageNumber = totalpagenumber
+          @Items = items
+        end
+
+        def deserialize(params)
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @TotalCount = params['TotalCount']
+          @TotalPageNumber = params['TotalPageNumber']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              analysisspacelistitem_tmp = AnalysisSpaceListItem.new
+              analysisspacelistitem_tmp.deserialize(i)
+              @Items << analysisspacelistitem_tmp
+            end
+          end
         end
       end
 
@@ -6668,6 +8613,225 @@ module TencentCloud
         end
       end
 
+      # ListEntityPermissionScopes请求参数结构体
+      class ListEntityPermissionScopesRequest < TencentCloud::Common::AbstractModel
+        # @param EntityType: <p>实体类型</p><p>枚举值：</p><ul><li>WORKFLOW： 工作流</li><li>FOLDER： 文件夹</li><li>FILE： 文件</li><li>DASHBOARD： 仪表盘</li><li>COMPUTE_RESOURCE： 计算资源</li><li>NOTEBOOK_FILE： Notebook</li><li>SQL_FILE： SQL</li><li>JOB： 离线接入</li><li>CONNECTION： 数据连接</li><li>SCIENCE_EXPERIENCE： 模型实验</li><li>SCIENCE_ML_SERVER： 模型服务</li><li>CHAT_BI： 智能分析空间</li><li>STREAM_TASK： 实时接入</li><li>METRIC： 指标</li><li>AGENT： 智能体</li><li>DATABUDDY_BUSINESS_SPACE： Databuddy业务空间</li><li>SEMANTIC_MODEL： 语义模型</li><li>KNOWLEDGE_BASE： 知识库</li></ul>
+        # @type EntityType: String
+        # @param WorkspaceId: <p>工作空间ID(建议传)</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :EntityType, :WorkspaceId
+
+        def initialize(entitytype=nil, workspaceid=nil)
+          @EntityType = entitytype
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @EntityType = params['EntityType']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # ListEntityPermissionScopes返回参数结构体
+      class ListEntityPermissionScopesResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListEntityPermissionScopesRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListEntityPermissionScopesRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 查询实体可授权权限范围响应
+      class ListEntityPermissionScopesRsp < TencentCloud::Common::AbstractModel
+        # @param Permissions: 可授权的权限类型列表
+        # @type Permissions: Array
+
+        attr_accessor :Permissions
+
+        def initialize(permissions=nil)
+          @Permissions = permissions
+        end
+
+        def deserialize(params)
+          @Permissions = params['Permissions']
+        end
+      end
+
+      # ListEntityPermissions请求参数结构体
+      class ListEntityPermissionsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param EntityId: <p>实体ID，目标资源的唯一标识，与 EntityType 对应；可通过对应资源类型的列表接口获取，如工作流可通过 ListWorkflows、文件/文件夹可通过 ListFiles、数据连接可通过 ListConnections、仪表盘可通过 ListDashboards、计算资源可通过 ListComputes、离线接入任务可通过 ListBatchIngestionTasks 获取。</p>
+        # @type EntityId: String
+        # @param EntityType: <p>实体类型。取值范围可通过 ListEntityTypeMetas 接口查询（返回当前工作空间支持的全部实体类型），常见取值如 WORKFLOW（工作流）、FOLDER（文件夹）、FILE（文件）、DASHBOARD（仪表盘）等。</p><p>传入取值范围外的类型时，接口返回空列表而非报错。</p>
+        # @type EntityType: String
+        # @param PageNumber: <p>页码，默认1，小于1时按1处理</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页数量，默认10，取值范围为 [10,200]，越界时自动收敛到边界值</p>
+        # @type PageSize: Integer
+
+        attr_accessor :WorkspaceId, :EntityId, :EntityType, :PageNumber, :PageSize
+
+        def initialize(workspaceid=nil, entityid=nil, entitytype=nil, pagenumber=nil, pagesize=nil)
+          @WorkspaceId = workspaceid
+          @EntityId = entityid
+          @EntityType = entitytype
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @EntityId = params['EntityId']
+          @EntityType = params['EntityType']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+        end
+      end
+
+      # ListEntityPermissions返回参数结构体
+      class ListEntityPermissionsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>查询实体已授权列表返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListEntityPermissionsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListEntityPermissionsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 查询实体已授权列表响应
+      class ListEntityPermissionsRsp < TencentCloud::Common::AbstractModel
+        # @param Items: 权限授予列表
+        # @type Items: Array
+        # @param PageNumber: 当前页码
+        # @type PageNumber: Integer
+        # @param PageSize: 每页条数
+        # @type PageSize: Integer
+        # @param TotalCount: 总条数
+        # @type TotalCount: Integer
+        # @param TotalPageNumber: 总页数
+        # @type TotalPageNumber: Integer
+
+        attr_accessor :Items, :PageNumber, :PageSize, :TotalCount, :TotalPageNumber
+
+        def initialize(items=nil, pagenumber=nil, pagesize=nil, totalcount=nil, totalpagenumber=nil)
+          @Items = items
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @TotalCount = totalcount
+          @TotalPageNumber = totalpagenumber
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              permissiongrant_tmp = PermissionGrant.new
+              permissiongrant_tmp.deserialize(i)
+              @Items << permissiongrant_tmp
+            end
+          end
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @TotalCount = params['TotalCount']
+          @TotalPageNumber = params['TotalPageNumber']
+        end
+      end
+
+      # ListEntityTypeMetas请求参数结构体
+      class ListEntityTypeMetasRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param SceneType: <p>场景类型</p><p>枚举值：</p><ul><li>0： 未指定（默认，返回空）</li><li>1： 文件系统场景</li><li>2： 最近使用场景</li><li>3： 搜索场景</li><li>4： 收藏场景</li></ul>
+        # @type SceneType: Integer
+
+        attr_accessor :WorkspaceId, :SceneType
+
+        def initialize(workspaceid=nil, scenetype=nil)
+          @WorkspaceId = workspaceid
+          @SceneType = scenetype
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @SceneType = params['SceneType']
+        end
+      end
+
+      # ListEntityTypeMetas返回参数结构体
+      class ListEntityTypeMetasResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>查询实体类型元数据返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListEntityTypeMetasRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListEntityTypeMetasRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 查询实体类型元数据列表响应
+      class ListEntityTypeMetasRsp < TencentCloud::Common::AbstractModel
+        # @param Items: 实体类型元数据列表
+        # @type Items: Array
+
+        attr_accessor :Items
+
+        def initialize(items=nil)
+          @Items = items
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              entitytypemeta_tmp = EntityTypeMeta.new
+              entitytypemeta_tmp.deserialize(i)
+              @Items << entitytypemeta_tmp
+            end
+          end
+        end
+      end
+
       # ListFeatureTableResp返回
       class ListFeatureTableResp < TencentCloud::Common::AbstractModel
         # @param TotalCount: 总数
@@ -7182,6 +9346,319 @@ module TencentCloud
         end
       end
 
+      # ListQueries请求参数结构体
+      class ListQueriesRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param PageNumber: <p>请求的数据页数，默认值为1，取值大于等于1</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        # @type PageSize: Integer
+        # @param StartUpdateTime: <p>要查询的起始更新时间戳(毫秒)，可选</p>
+        # @type StartUpdateTime: Integer
+
+        attr_accessor :WorkspaceId, :PageNumber, :PageSize, :StartUpdateTime
+
+        def initialize(workspaceid=nil, pagenumber=nil, pagesize=nil, startupdatetime=nil)
+          @WorkspaceId = workspaceid
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @StartUpdateTime = startupdatetime
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @StartUpdateTime = params['StartUpdateTime']
+        end
+      end
+
+      # ListQueries返回参数结构体
+      class ListQueriesResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>获取SQL脚本列表返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListQueriesRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListQueriesRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 获取SQL脚本列表返回结果
+      class ListQueriesRsp < TencentCloud::Common::AbstractModel
+        # @param Items: SQL脚本列表
+        # @type Items: Array
+        # @param PageNumber: 分页页码
+        # @type PageNumber: Integer
+        # @param PageSize: 分页大小
+        # @type PageSize: Integer
+        # @param TotalCount: 总个数
+        # @type TotalCount: String
+        # @param TotalPageNumber: 总分页页码
+        # @type TotalPageNumber: String
+
+        attr_accessor :Items, :PageNumber, :PageSize, :TotalCount, :TotalPageNumber
+
+        def initialize(items=nil, pagenumber=nil, pagesize=nil, totalcount=nil, totalpagenumber=nil)
+          @Items = items
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @TotalCount = totalcount
+          @TotalPageNumber = totalpagenumber
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              querybrief_tmp = QueryBrief.new
+              querybrief_tmp.deserialize(i)
+              @Items << querybrief_tmp
+            end
+          end
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @TotalCount = params['TotalCount']
+          @TotalPageNumber = params['TotalPageNumber']
+        end
+      end
+
+      # ListQueryRuns请求参数结构体
+      class ListQueryRunsRequest < TencentCloud::Common::AbstractModel
+        # @param QueryId: <p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+        # @type QueryId: String
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param EndTime: <p>结束时间戳(毫秒)，可选</p>
+        # @type EndTime: Integer
+        # @param PageNumber: <p>请求的数据页数，默认值为1，取值大于等于1</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        # @type PageSize: Integer
+        # @param RunIds: <p>运行记录ID列表，可选（不传返回全部）来源：ListQueryRuns 接口返回的 RunId</p>
+        # @type RunIds: Array
+        # @param StartTime: <p>起始时间戳(毫秒)，可选，默认查询近30天</p>
+        # @type StartTime: Integer
+        # @param VersionId: <p>SQL脚本版本ID，获取指定版本下的运行记录，可选。来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+        # @type VersionId: String
+
+        attr_accessor :QueryId, :WorkspaceId, :EndTime, :PageNumber, :PageSize, :RunIds, :StartTime, :VersionId
+
+        def initialize(queryid=nil, workspaceid=nil, endtime=nil, pagenumber=nil, pagesize=nil, runids=nil, starttime=nil, versionid=nil)
+          @QueryId = queryid
+          @WorkspaceId = workspaceid
+          @EndTime = endtime
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @RunIds = runids
+          @StartTime = starttime
+          @VersionId = versionid
+        end
+
+        def deserialize(params)
+          @QueryId = params['QueryId']
+          @WorkspaceId = params['WorkspaceId']
+          @EndTime = params['EndTime']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @RunIds = params['RunIds']
+          @StartTime = params['StartTime']
+          @VersionId = params['VersionId']
+        end
+      end
+
+      # ListQueryRuns返回参数结构体
+      class ListQueryRunsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>获取SQL脚本运行记录列表返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListQueryRunsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListQueryRunsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 获取SQL脚本运行记录列表返回结果
+      class ListQueryRunsRsp < TencentCloud::Common::AbstractModel
+        # @param Items: 运行记录列表
+        # @type Items: Array
+        # @param PageNumber: 分页页码
+        # @type PageNumber: Integer
+        # @param PageSize: 分页大小
+        # @type PageSize: Integer
+        # @param TotalCount: 总个数
+        # @type TotalCount: String
+        # @param TotalPageNumber: 总分页页码
+        # @type TotalPageNumber: String
+
+        attr_accessor :Items, :PageNumber, :PageSize, :TotalCount, :TotalPageNumber
+
+        def initialize(items=nil, pagenumber=nil, pagesize=nil, totalcount=nil, totalpagenumber=nil)
+          @Items = items
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @TotalCount = totalcount
+          @TotalPageNumber = totalpagenumber
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              queryrun_tmp = QueryRun.new
+              queryrun_tmp.deserialize(i)
+              @Items << queryrun_tmp
+            end
+          end
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @TotalCount = params['TotalCount']
+          @TotalPageNumber = params['TotalPageNumber']
+        end
+      end
+
+      # ListReleasedQueries请求参数结构体
+      class ListReleasedQueriesRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param PageNumber: <p>请求的数据页数，默认值为1，取值大于等于1</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        # @type PageSize: Integer
+        # @param QueryName: <p>SQL脚本名称，模糊搜索，可选</p>
+        # @type QueryName: String
+
+        attr_accessor :WorkspaceId, :PageNumber, :PageSize, :QueryName
+
+        def initialize(workspaceid=nil, pagenumber=nil, pagesize=nil, queryname=nil)
+          @WorkspaceId = workspaceid
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @QueryName = queryname
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @QueryName = params['QueryName']
+        end
+      end
+
+      # ListReleasedQueries返回参数结构体
+      class ListReleasedQueriesResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>获取已发布SQL脚本列表返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListReleasedQueriesRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListReleasedQueriesRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 获取已发布SQL脚本列表返回结果
+      class ListReleasedQueriesRsp < TencentCloud::Common::AbstractModel
+        # @param Items: 已发布SQL脚本列表
+        # @type Items: Array
+        # @param PageNumber: 分页页码
+        # @type PageNumber: Integer
+        # @param PageSize: 分页大小
+        # @type PageSize: Integer
+        # @param TotalCount: 总个数
+        # @type TotalCount: String
+        # @param TotalPageNumber: 总分页页码
+        # @type TotalPageNumber: String
+
+        attr_accessor :Items, :PageNumber, :PageSize, :TotalCount, :TotalPageNumber
+
+        def initialize(items=nil, pagenumber=nil, pagesize=nil, totalcount=nil, totalpagenumber=nil)
+          @Items = items
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @TotalCount = totalcount
+          @TotalPageNumber = totalpagenumber
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              releasedquery_tmp = ReleasedQuery.new
+              releasedquery_tmp.deserialize(i)
+              @Items << releasedquery_tmp
+            end
+          end
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @TotalCount = params['TotalCount']
+          @TotalPageNumber = params['TotalPageNumber']
+        end
+      end
+
+      # ListScheduledTaskLogs请求参数结构体
+      class ListScheduledTaskLogsRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # ListScheduledTaskLogs返回参数结构体
+      class ListScheduledTaskLogsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ListScheduledTasks请求参数结构体
       class ListScheduledTasksRequest < TencentCloud::Common::AbstractModel
         # @param WorkspaceId: <p>工作空间 ID</p>
@@ -7636,6 +10113,136 @@ module TencentCloud
             end
           end
           @NextPageToken = params['NextPageToken']
+        end
+      end
+
+      # ListTags请求参数结构体
+      class ListTagsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID（必填）</p>
+        # @type WorkspaceId: String
+        # @param TagIds: <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+        # @type TagIds: Array
+        # @param TagNames: <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
+        # @type TagNames: Array
+        # @param Control: <p>管控状态过滤（可选，不传则不过滤）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+        # @type Control: Integer
+        # @param Types: <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
+        # @type Types: Array
+        # @param KeyWord: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        # @type KeyWord: String
+        # @param OrderBy: <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
+        # @type OrderBy: Array
+        # @param SourceTypes: <p>来源类型筛选（可选，不传不过滤）</p><p>枚举值：</p><ul><li>1：系统标签（由系统初始化注入）</li><li>2：自定义标签（用户创建）</li></ul>
+        # @type SourceTypes: Array
+        # @param SecurityTypes: <p>安全规范筛选（可选，仅对 Type=4 脱敏标签有效，不传不过滤，大小写敏感）</p><p>枚举值：</p><ul><li>PII：个人身份信息</li><li>GDPR：欧盟通用数据保护条例</li><li>HIPAA：美国健康保险可携性和责任法案</li><li>PCI-DSS：支付卡行业数据安全标准</li><li>CCPA：加州消费者隐私法案</li><li>PDPA：个人数据保护法</li></ul>
+        # @type SecurityTypes: Array
+        # @param PolicyBindStatus: <p>策略关联状态筛选（可选，仅对 Type=4 脱敏标签有效）</p><p>枚举值：</p><ul><li>0：不过滤（默认）</li><li>1：已关联脱敏策略</li><li>2：未关联脱敏策略</li></ul>
+        # @type PolicyBindStatus: Integer
+        # @param Shared: <p>是否查询租户共享标签（可选）：true-跨工作空间共享标签，false-当前工作空间标签</p>
+        # @type Shared: Boolean
+        # @param PageNumber: <p>页码（可选），从1开始，默认为1</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页返回数量（可选），默认10，最小10，最大200</p>
+        # @type PageSize: Integer
+
+        attr_accessor :WorkspaceId, :TagIds, :TagNames, :Control, :Types, :KeyWord, :OrderBy, :SourceTypes, :SecurityTypes, :PolicyBindStatus, :Shared, :PageNumber, :PageSize
+
+        def initialize(workspaceid=nil, tagids=nil, tagnames=nil, control=nil, types=nil, keyword=nil, orderby=nil, sourcetypes=nil, securitytypes=nil, policybindstatus=nil, shared=nil, pagenumber=nil, pagesize=nil)
+          @WorkspaceId = workspaceid
+          @TagIds = tagids
+          @TagNames = tagnames
+          @Control = control
+          @Types = types
+          @KeyWord = keyword
+          @OrderBy = orderby
+          @SourceTypes = sourcetypes
+          @SecurityTypes = securitytypes
+          @PolicyBindStatus = policybindstatus
+          @Shared = shared
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @TagIds = params['TagIds']
+          @TagNames = params['TagNames']
+          @Control = params['Control']
+          @Types = params['Types']
+          @KeyWord = params['KeyWord']
+          @OrderBy = params['OrderBy']
+          @SourceTypes = params['SourceTypes']
+          @SecurityTypes = params['SecurityTypes']
+          @PolicyBindStatus = params['PolicyBindStatus']
+          @Shared = params['Shared']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+        end
+      end
+
+      # ListTags返回参数结构体
+      class ListTagsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListTagsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListTagsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 查询标签列表响应
+      class ListTagsRsp < TencentCloud::Common::AbstractModel
+        # @param Message: 响应消息
+        # @type Message: String
+        # @param Items: 标签列表
+        # @type Items: Array
+        # @param TotalCount: 满足查询条件的数据总条数
+        # @type TotalCount: Integer
+        # @param PageNumber: 当前请求的数据页数
+        # @type PageNumber: Integer
+        # @param PageSize: 当前请求的数据页条数
+        # @type PageSize: Integer
+        # @param TotalPageNumber: 满足查询条件的数据总页数
+        # @type TotalPageNumber: Integer
+
+        attr_accessor :Message, :Items, :TotalCount, :PageNumber, :PageSize, :TotalPageNumber
+
+        def initialize(message=nil, items=nil, totalcount=nil, pagenumber=nil, pagesize=nil, totalpagenumber=nil)
+          @Message = message
+          @Items = items
+          @TotalCount = totalcount
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @TotalPageNumber = totalpagenumber
+        end
+
+        def deserialize(params)
+          @Message = params['Message']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              tagitem_tmp = TagItem.new
+              tagitem_tmp.deserialize(i)
+              @Items << tagitem_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @TotalPageNumber = params['TotalPageNumber']
         end
       end
 
@@ -8968,6 +11575,67 @@ module TencentCloud
         end
       end
 
+      # 元数据采集调度配置
+      class MetaCollectTriggerConfig < TencentCloud::Common::AbstractModel
+        # @param CycleType: <p>周期类型，必填。取值：</p><ul><li>ONE_TIME_CYCLE：一次性（不周期触发，创建时立即运行一次，CrontabExpression 不填）</li><li>HOUR_CYCLE：每小时，CrontabExpression 形如 0 30 * * * ?</li><li>DAY_CYCLE：每天，CrontabExpression 形如 0 0 2 * * ?</li><li>WEEK_CYCLE：每周，CrontabExpression 形如 0 0 2 ? * MON,THU</li><li>MONTH_CYCLE：每月，CrontabExpression 形如 0 0 2 1,15,L * ?</li></ul><p>不支持分钟级、年级周期；最小触发间隔 1 小时</p>
+        # @type CycleType: String
+        # @param ConfigMode: <p>配置方式，选填。仅支持 COMMON（常规，按 CycleType 配置周期），不填默认 COMMON</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConfigMode: String
+        # @param CrontabExpression: <p>Cron 表达式（Quartz 6 段：秒 分 时 日 月 周），CycleType 非 ONE_TIME_CYCLE 时必填；须与 CycleType 及 Minute / Hour / WeekDays / MonthDays 明细一致</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CrontabExpression: String
+        # @param SchedulerTimeZone: <p>调度时区（IANA 时区名），选填，如 Asia/Shanghai、UTC；不填默认 Asia/Shanghai</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SchedulerTimeZone: String
+        # @param StartTime: <p>调度生效起始时间（毫秒时间戳），选填，0 表示不限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StartTime: String
+        # @param EndTime: <p>调度生效截止时间（毫秒时间戳），选填，0 表示不限；非 0 时必须大于 StartTime</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EndTime: String
+        # @param Minute: <p>周期明细-分钟（0~59），选填；HOUR_CYCLE 时用于前端回显，须与 CrontabExpression 分钟位一致</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Minute: Integer
+        # @param Hour: <p>周期明细-小时（0~23），选填；DAY_CYCLE / WEEK_CYCLE / MONTH_CYCLE 时用于前端回显，须与 CrontabExpression 小时位一致</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Hour: Integer
+        # @param WeekDays: <p>周期明细-星期，选填；WEEK_CYCLE 时用于前端回显。取值 1~7（1=周一 … 7=周日），须与 CrontabExpression 星期位一致</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type WeekDays: Array
+        # @param MonthDays: <p>周期明细-日期，选填；MONTH_CYCLE 时用于前端回显。取值 1~31，-1 表示月末（Cron 中的 L），须与 CrontabExpression 日期位一致</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MonthDays: Array
+
+        attr_accessor :CycleType, :ConfigMode, :CrontabExpression, :SchedulerTimeZone, :StartTime, :EndTime, :Minute, :Hour, :WeekDays, :MonthDays
+
+        def initialize(cycletype=nil, configmode=nil, crontabexpression=nil, schedulertimezone=nil, starttime=nil, endtime=nil, minute=nil, hour=nil, weekdays=nil, monthdays=nil)
+          @CycleType = cycletype
+          @ConfigMode = configmode
+          @CrontabExpression = crontabexpression
+          @SchedulerTimeZone = schedulertimezone
+          @StartTime = starttime
+          @EndTime = endtime
+          @Minute = minute
+          @Hour = hour
+          @WeekDays = weekdays
+          @MonthDays = monthdays
+        end
+
+        def deserialize(params)
+          @CycleType = params['CycleType']
+          @ConfigMode = params['ConfigMode']
+          @CrontabExpression = params['CrontabExpression']
+          @SchedulerTimeZone = params['SchedulerTimeZone']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Minute = params['Minute']
+          @Hour = params['Hour']
+          @WeekDays = params['WeekDays']
+          @MonthDays = params['MonthDays']
+        end
+      end
+
       # 元数据责任人信息数据结构
       class MetaOwner < TencentCloud::Common::AbstractModel
         # @param FullName: 元数据名称（全名）:catalog.schema.table
@@ -9461,6 +12129,101 @@ module TencentCloud
         end
       end
 
+      # 权限操作失败项（对齐 platform_business.FailItem{UserEntityPermission + FailReason}）
+      class PermissionFailItem < TencentCloud::Common::AbstractModel
+        # @param Grant: 失败的授权项
+        # @type Grant: :class:`Tencentcloud::Databuddy.v20260715.models.PermissionGrantItem`
+        # @param FailReason: 失败原因
+        # @type FailReason: String
+
+        attr_accessor :Grant, :FailReason
+
+        def initialize(grant=nil, failreason=nil)
+          @Grant = grant
+          @FailReason = failreason
+        end
+
+        def deserialize(params)
+          unless params['Grant'].nil?
+            @Grant = PermissionGrantItem.new
+            @Grant.deserialize(params['Grant'])
+          end
+          @FailReason = params['FailReason']
+        end
+      end
+
+      # PermissionGrant 权限授予（OpenAPI 规范字段），对齐 OpenAPI 权限 Grant 标准化格式
+      class PermissionGrant < TencentCloud::Common::AbstractModel
+        # @param PrincipalUin: 用户UIN或用户组ID
+        # @type PrincipalUin: String
+        # @param PrincipalType: 参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+        # @type PrincipalType: String
+        # @param PrincipalName: 用户名或用户组名
+        # @type PrincipalName: String
+        # @param Permission: 参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+        # @type Permission: String
+        # @param IsInherit: 是否继承自父级
+        # @type IsInherit: Boolean
+        # @param IsOwner: 是否是实体拥有者
+        # @type IsOwner: Boolean
+        # @param IsAdmin: 是否是系统管理员
+        # @type IsAdmin: Boolean
+
+        attr_accessor :PrincipalUin, :PrincipalType, :PrincipalName, :Permission, :IsInherit, :IsOwner, :IsAdmin
+
+        def initialize(principaluin=nil, principaltype=nil, principalname=nil, permission=nil, isinherit=nil, isowner=nil, isadmin=nil)
+          @PrincipalUin = principaluin
+          @PrincipalType = principaltype
+          @PrincipalName = principalname
+          @Permission = permission
+          @IsInherit = isinherit
+          @IsOwner = isowner
+          @IsAdmin = isadmin
+        end
+
+        def deserialize(params)
+          @PrincipalUin = params['PrincipalUin']
+          @PrincipalType = params['PrincipalType']
+          @PrincipalName = params['PrincipalName']
+          @Permission = params['Permission']
+          @IsInherit = params['IsInherit']
+          @IsOwner = params['IsOwner']
+          @IsAdmin = params['IsAdmin']
+        end
+      end
+
+      # 权限授予项（对齐 platform_business.UserEntityPermission{Subject + Entity + Permission}）
+      class PermissionGrantItem < TencentCloud::Common::AbstractModel
+        # @param PrincipalUin: 必填，用户UIN或用户组ID，max_len=64
+        # @type PrincipalUin: String
+        # @param PrincipalType: 必填，参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+        # @type PrincipalType: String
+        # @param EntityId: 必填，实体ID，max_len=128
+        # @type EntityId: String
+        # @param EntityType: 必填，实体类型，参考 ListEntityTypeMetas 返回值为准
+        # @type EntityType: String
+        # @param Permission: 必填，参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+        # @type Permission: String
+
+        attr_accessor :PrincipalUin, :PrincipalType, :EntityId, :EntityType, :Permission
+
+        def initialize(principaluin=nil, principaltype=nil, entityid=nil, entitytype=nil, permission=nil)
+          @PrincipalUin = principaluin
+          @PrincipalType = principaltype
+          @EntityId = entityid
+          @EntityType = entitytype
+          @Permission = permission
+        end
+
+        def deserialize(params)
+          @PrincipalUin = params['PrincipalUin']
+          @PrincipalType = params['PrincipalType']
+          @EntityId = params['EntityId']
+          @EntityType = params['EntityType']
+          @Permission = params['Permission']
+        end
+      end
+
       # 通用bool返回
       class PlatformStatusRsp < TencentCloud::Common::AbstractModel
         # @param Status: 通用返回
@@ -9475,6 +12238,392 @@ module TencentCloud
 
         def deserialize(params)
           @Status = params['Status']
+        end
+      end
+
+      # PublishQuery请求参数结构体
+      class PublishQueryRequest < TencentCloud::Common::AbstractModel
+        # @param QueryId: <p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+        # @type QueryId: String
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param QueryConfig: <p>SQL脚本配置，可选</p>
+        # @type QueryConfig: :class:`Tencentcloud::Databuddy.v20260715.models.QueryConfig`
+        # @param Storage: <p>SQL脚本存储信息（含脚本内容），可选</p>
+        # @type Storage: :class:`Tencentcloud::Databuddy.v20260715.models.QueryStorage`
+
+        attr_accessor :QueryId, :WorkspaceId, :QueryConfig, :Storage
+
+        def initialize(queryid=nil, workspaceid=nil, queryconfig=nil, storage=nil)
+          @QueryId = queryid
+          @WorkspaceId = workspaceid
+          @QueryConfig = queryconfig
+          @Storage = storage
+        end
+
+        def deserialize(params)
+          @QueryId = params['QueryId']
+          @WorkspaceId = params['WorkspaceId']
+          unless params['QueryConfig'].nil?
+            @QueryConfig = QueryConfig.new
+            @QueryConfig.deserialize(params['QueryConfig'])
+          end
+          unless params['Storage'].nil?
+            @Storage = QueryStorage.new
+            @Storage.deserialize(params['Storage'])
+          end
+        end
+      end
+
+      # PublishQuery返回参数结构体
+      class PublishQueryResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>发布SQL脚本返回</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.PublishQueryRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = PublishQueryRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 发布SQL脚本返回
+      class PublishQueryRsp < TencentCloud::Common::AbstractModel
+        # @param Status: 发布结果：true(成功) 或 false(失败)
+        # @type Status: Boolean
+
+        attr_accessor :Status
+
+        def initialize(status=nil)
+          @Status = status
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+        end
+      end
+
+      # SQL脚本简要信息
+      class QueryBrief < TencentCloud::Common::AbstractModel
+        # @param QueryId: SQL脚本ID
+        # @type QueryId: String
+        # @param UpdateTime: 更新时间戳(毫秒)
+        # @type UpdateTime: String
+
+        attr_accessor :QueryId, :UpdateTime
+
+        def initialize(queryid=nil, updatetime=nil)
+          @QueryId = queryid
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @QueryId = params['QueryId']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # SQL脚本配置
+      class QueryConfig < TencentCloud::Common::AbstractModel
+        # @param AdvanceConfig: <p>SQL脚本高级配置，base64</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AdvanceConfig: String
+        # @param DefaultCatalog: <p>SQL脚本默认catalog</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultCatalog: String
+        # @param DefaultSchema: <p>SQL脚本默认schema</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultSchema: String
+        # @param ExtraParams: <p>SQL脚本额外参数，json字符串</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExtraParams: String
+        # @param Params: <p>SQL脚本参数信息，json字符串</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Params: String
+        # @param ResourceId: <p>SQL脚本绑定的资源组ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceId: String
+        # @param SqlSyntax: <p>SQL脚本语法标记</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlSyntax: String
+        # @param ClusterId: <p>平台集群id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ClusterId: String
+        # @param DefaultCatalogSource: <p>默认 Catalog 的来源类型，用于区分默认 Catalog 属于哪一套 Catalog 体系，可选。长度上限 32。取值：METALAKE - TC Catalog（元数据湖 Catalog）；SETATS - Setats Catalog。空值/非法值时后端读取兜底为 METALAKE。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultCatalogSource: String
+
+        attr_accessor :AdvanceConfig, :DefaultCatalog, :DefaultSchema, :ExtraParams, :Params, :ResourceId, :SqlSyntax, :ClusterId, :DefaultCatalogSource
+
+        def initialize(advanceconfig=nil, defaultcatalog=nil, defaultschema=nil, extraparams=nil, params=nil, resourceid=nil, sqlsyntax=nil, clusterid=nil, defaultcatalogsource=nil)
+          @AdvanceConfig = advanceconfig
+          @DefaultCatalog = defaultcatalog
+          @DefaultSchema = defaultschema
+          @ExtraParams = extraparams
+          @Params = params
+          @ResourceId = resourceid
+          @SqlSyntax = sqlsyntax
+          @ClusterId = clusterid
+          @DefaultCatalogSource = defaultcatalogsource
+        end
+
+        def deserialize(params)
+          @AdvanceConfig = params['AdvanceConfig']
+          @DefaultCatalog = params['DefaultCatalog']
+          @DefaultSchema = params['DefaultSchema']
+          @ExtraParams = params['ExtraParams']
+          @Params = params['Params']
+          @ResourceId = params['ResourceId']
+          @SqlSyntax = params['SqlSyntax']
+          @ClusterId = params['ClusterId']
+          @DefaultCatalogSource = params['DefaultCatalogSource']
+        end
+      end
+
+      # SQL脚本运行结果字段信息
+      class QueryResultColumn < TencentCloud::Common::AbstractModel
+        # @param ColumnName: 字段名称
+        # @type ColumnName: String
+        # @param ColumnType: 字段类型
+        # @type ColumnType: String
+        # @param Comment: 字段注释（可选）
+        # @type Comment: String
+
+        attr_accessor :ColumnName, :ColumnType, :Comment
+
+        def initialize(columnname=nil, columntype=nil, comment=nil)
+          @ColumnName = columnname
+          @ColumnType = columntype
+          @Comment = comment
+        end
+
+        def deserialize(params)
+          @ColumnName = params['ColumnName']
+          @ColumnType = params['ColumnType']
+          @Comment = params['Comment']
+        end
+      end
+
+      # SQL脚本详情返回
+      class QueryRsp < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>应用ID</p>
+        # @type AppId: String
+        # @param CreateTime: <p>创建时间戳(毫秒)</p>
+        # @type CreateTime: String
+        # @param CreateUserUin: <p>SQL脚本创建人UIN</p>
+        # @type CreateUserUin: String
+        # @param InchargeUserUin: <p>SQL脚本负责人UIN</p>
+        # @type InchargeUserUin: String
+        # @param ParentFolderId: <p>父文件夹ID，根目录为空</p>
+        # @type ParentFolderId: String
+        # @param Path: <p>节点全路径，由各节点名称组成，如 /aaa/bbb/ccc.sql</p>
+        # @type Path: String
+        # @param Permissions: <p>权限信息</p>
+        # @type Permissions: String
+        # @param QueryConfig: <p>SQL脚本配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type QueryConfig: :class:`Tencentcloud::Databuddy.v20260715.models.QueryConfig`
+        # @param QueryId: <p>SQL脚本ID</p>
+        # @type QueryId: String
+        # @param QueryName: <p>SQL脚本名称</p>
+        # @type QueryName: String
+        # @param ReleaseStatus: <p>是否已发布</p>
+        # @type ReleaseStatus: Boolean
+        # @param Status: <p>状态：active(活跃) 或 deleted(已删除)</p>
+        # @type Status: String
+        # @param Storage: <p>SQL脚本存储信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Storage: :class:`Tencentcloud::Databuddy.v20260715.models.QueryStorage`
+        # @param UpdateTime: <p>更新时间戳(毫秒)</p>
+        # @type UpdateTime: String
+        # @param UpdateUserUin: <p>SQL脚本最近一次操作人UIN</p>
+        # @type UpdateUserUin: String
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :AppId, :CreateTime, :CreateUserUin, :InchargeUserUin, :ParentFolderId, :Path, :Permissions, :QueryConfig, :QueryId, :QueryName, :ReleaseStatus, :Status, :Storage, :UpdateTime, :UpdateUserUin, :WorkspaceId
+
+        def initialize(appid=nil, createtime=nil, createuseruin=nil, inchargeuseruin=nil, parentfolderid=nil, path=nil, permissions=nil, queryconfig=nil, queryid=nil, queryname=nil, releasestatus=nil, status=nil, storage=nil, updatetime=nil, updateuseruin=nil, workspaceid=nil)
+          @AppId = appid
+          @CreateTime = createtime
+          @CreateUserUin = createuseruin
+          @InchargeUserUin = inchargeuseruin
+          @ParentFolderId = parentfolderid
+          @Path = path
+          @Permissions = permissions
+          @QueryConfig = queryconfig
+          @QueryId = queryid
+          @QueryName = queryname
+          @ReleaseStatus = releasestatus
+          @Status = status
+          @Storage = storage
+          @UpdateTime = updatetime
+          @UpdateUserUin = updateuseruin
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @CreateTime = params['CreateTime']
+          @CreateUserUin = params['CreateUserUin']
+          @InchargeUserUin = params['InchargeUserUin']
+          @ParentFolderId = params['ParentFolderId']
+          @Path = params['Path']
+          @Permissions = params['Permissions']
+          unless params['QueryConfig'].nil?
+            @QueryConfig = QueryConfig.new
+            @QueryConfig.deserialize(params['QueryConfig'])
+          end
+          @QueryId = params['QueryId']
+          @QueryName = params['QueryName']
+          @ReleaseStatus = params['ReleaseStatus']
+          @Status = params['Status']
+          unless params['Storage'].nil?
+            @Storage = QueryStorage.new
+            @Storage.deserialize(params['Storage'])
+          end
+          @UpdateTime = params['UpdateTime']
+          @UpdateUserUin = params['UpdateUserUin']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # SQL脚本运行记录
+      class QueryRun < TencentCloud::Common::AbstractModel
+        # @param EndTime: <p>结束时间戳(毫秒)</p>
+        # @type EndTime: String
+        # @param ErrorMessage: <p>运行失败的错误信息</p>
+        # @type ErrorMessage: String
+        # @param Executions: <p>子查询执行记录</p>
+        # @type Executions: Array
+        # @param QueryId: <p>SQL脚本ID</p>
+        # @type QueryId: String
+        # @param RunId: <p>运行记录ID</p>
+        # @type RunId: String
+        # @param RunName: <p>运行记录名称</p>
+        # @type RunName: String
+        # @param StartTime: <p>开始时间戳(毫秒)</p>
+        # @type StartTime: String
+        # @param Status: <p>运行状态</p><p>枚举值：</p><ul><li>FAILED： 运行失败</li><li>RUNNING： 运行中</li></ul>
+        # @type Status: String
+        # @param TimeCost: <p>执行耗时(毫秒)</p>
+        # @type TimeCost: String
+        # @param SqlSyntax: <p>SQL语法标记快照：SPARK_SQL-Spark SQL语法(默认)，DORIS_SQL-Doris SQL语法</p><p>枚举值：</p><ul><li>SPARK_SQL： Spark SQL语法</li><li>DORIS_SQL： Doris SQL语法</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlSyntax: String
+
+        attr_accessor :EndTime, :ErrorMessage, :Executions, :QueryId, :RunId, :RunName, :StartTime, :Status, :TimeCost, :SqlSyntax
+
+        def initialize(endtime=nil, errormessage=nil, executions=nil, queryid=nil, runid=nil, runname=nil, starttime=nil, status=nil, timecost=nil, sqlsyntax=nil)
+          @EndTime = endtime
+          @ErrorMessage = errormessage
+          @Executions = executions
+          @QueryId = queryid
+          @RunId = runid
+          @RunName = runname
+          @StartTime = starttime
+          @Status = status
+          @TimeCost = timecost
+          @SqlSyntax = sqlsyntax
+        end
+
+        def deserialize(params)
+          @EndTime = params['EndTime']
+          @ErrorMessage = params['ErrorMessage']
+          unless params['Executions'].nil?
+            @Executions = []
+            params['Executions'].each do |i|
+              queryrunexecution_tmp = QueryRunExecution.new
+              queryrunexecution_tmp.deserialize(i)
+              @Executions << queryrunexecution_tmp
+            end
+          end
+          @QueryId = params['QueryId']
+          @RunId = params['RunId']
+          @RunName = params['RunName']
+          @StartTime = params['StartTime']
+          @Status = params['Status']
+          @TimeCost = params['TimeCost']
+          @SqlSyntax = params['SqlSyntax']
+        end
+      end
+
+      # SQL脚本子查询执行记录
+      class QueryRunExecution < TencentCloud::Common::AbstractModel
+        # @param Content: <p>子查询执行内容</p>
+        # @type Content: String
+        # @param EndTime: <p>结束执行时间(秒)</p>
+        # @type EndTime: String
+        # @param ErrorMessage: <p>执行失败的错误信息</p>
+        # @type ErrorMessage: String
+        # @param ExecutionId: <p>子查询执行ID</p>
+        # @type ExecutionId: String
+        # @param ExecutionName: <p>子查询名称</p>
+        # @type ExecutionName: String
+        # @param StartTime: <p>开始执行时间(秒)</p>
+        # @type StartTime: String
+        # @param Status: <p>子查询状态</p>
+        # @type Status: String
+        # @param TimeCost: <p>执行耗时(毫秒)</p>
+        # @type TimeCost: String
+
+        attr_accessor :Content, :EndTime, :ErrorMessage, :ExecutionId, :ExecutionName, :StartTime, :Status, :TimeCost
+
+        def initialize(content=nil, endtime=nil, errormessage=nil, executionid=nil, executionname=nil, starttime=nil, status=nil, timecost=nil)
+          @Content = content
+          @EndTime = endtime
+          @ErrorMessage = errormessage
+          @ExecutionId = executionid
+          @ExecutionName = executionname
+          @StartTime = starttime
+          @Status = status
+          @TimeCost = timecost
+        end
+
+        def deserialize(params)
+          @Content = params['Content']
+          @EndTime = params['EndTime']
+          @ErrorMessage = params['ErrorMessage']
+          @ExecutionId = params['ExecutionId']
+          @ExecutionName = params['ExecutionName']
+          @StartTime = params['StartTime']
+          @Status = params['Status']
+          @TimeCost = params['TimeCost']
+        end
+      end
+
+      # SQL脚本存储信息
+      class QueryStorage < TencentCloud::Common::AbstractModel
+        # @param Content: <p>SQL脚本内容，Content 必须改传 base64</p>
+        # @type Content: String
+        # @param StoragePath: <p>存储path</p>
+        # @type StoragePath: String
+        # @param StorageType: <p>存储类型，参考 platform_business.Workspace.StorageType</p><p>枚举值：</p><ul><li>1： 读/写请求中携带文件内容</li><li>2： 存储是cos</li></ul>
+        # @type StorageType: Integer
+
+        attr_accessor :Content, :StoragePath, :StorageType
+
+        def initialize(content=nil, storagepath=nil, storagetype=nil)
+          @Content = content
+          @StoragePath = storagepath
+          @StorageType = storagetype
+        end
+
+        def deserialize(params)
+          @Content = params['Content']
+          @StoragePath = params['StoragePath']
+          @StorageType = params['StorageType']
         end
       end
 
@@ -9627,6 +12776,42 @@ module TencentCloud
           @Content = params['Content']
           @ResultCode = params['ResultCode']
           @Message = params['Message']
+        end
+      end
+
+      # 已发布SQL脚本信息
+      class ReleasedQuery < TencentCloud::Common::AbstractModel
+        # @param NodePath: 节点路径，用/分隔
+        # @type NodePath: String
+        # @param QueryConfig: SQL脚本配置
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type QueryConfig: :class:`Tencentcloud::Databuddy.v20260715.models.QueryConfig`
+        # @param QueryId: SQL脚本ID
+        # @type QueryId: String
+        # @param QueryName: SQL脚本名称
+        # @type QueryName: String
+        # @param VersionId: 发布版本ID
+        # @type VersionId: String
+
+        attr_accessor :NodePath, :QueryConfig, :QueryId, :QueryName, :VersionId
+
+        def initialize(nodepath=nil, queryconfig=nil, queryid=nil, queryname=nil, versionid=nil)
+          @NodePath = nodepath
+          @QueryConfig = queryconfig
+          @QueryId = queryid
+          @QueryName = queryname
+          @VersionId = versionid
+        end
+
+        def deserialize(params)
+          @NodePath = params['NodePath']
+          unless params['QueryConfig'].nil?
+            @QueryConfig = QueryConfig.new
+            @QueryConfig.deserialize(params['QueryConfig'])
+          end
+          @QueryId = params['QueryId']
+          @QueryName = params['QueryName']
+          @VersionId = params['VersionId']
         end
       end
 
@@ -9915,6 +13100,83 @@ module TencentCloud
           @ResourceGroupId = params['ResourceGroupId']
           @ResourceGroupName = params['ResourceGroupName']
           @ResourceGroupStatus = params['ResourceGroupStatus']
+        end
+      end
+
+      # RevokeEntityPermission请求参数结构体
+      class RevokeEntityPermissionRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param Grants: <p>回收列表，最多100条</p>
+        # @type Grants: Array
+
+        attr_accessor :WorkspaceId, :Grants
+
+        def initialize(workspaceid=nil, grants=nil)
+          @WorkspaceId = workspaceid
+          @Grants = grants
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['Grants'].nil?
+            @Grants = []
+            params['Grants'].each do |i|
+              permissiongrantitem_tmp = PermissionGrantItem.new
+              permissiongrantitem_tmp.deserialize(i)
+              @Grants << permissiongrantitem_tmp
+            end
+          end
+        end
+      end
+
+      # RevokeEntityPermission返回参数结构体
+      class RevokeEntityPermissionResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>响应数据</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.RevokeEntityPermissionRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = RevokeEntityPermissionRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 回收实体权限响应
+      class RevokeEntityPermissionRsp < TencentCloud::Common::AbstractModel
+        # @param AllSuccess: 是否全部成功回收
+        # @type AllSuccess: Boolean
+        # @param FailedItems: 回收失败的项
+        # @type FailedItems: Array
+
+        attr_accessor :AllSuccess, :FailedItems
+
+        def initialize(allsuccess=nil, faileditems=nil)
+          @AllSuccess = allsuccess
+          @FailedItems = faileditems
+        end
+
+        def deserialize(params)
+          @AllSuccess = params['AllSuccess']
+          unless params['FailedItems'].nil?
+            @FailedItems = []
+            params['FailedItems'].each do |i|
+              permissionfailitem_tmp = PermissionFailItem.new
+              permissionfailitem_tmp.deserialize(i)
+              @FailedItems << permissionfailitem_tmp
+            end
+          end
         end
       end
 
@@ -10260,6 +13522,30 @@ module TencentCloud
           @ScheduleType = params['ScheduleType']
           @UpdateUserUin = params['UpdateUserUin']
           @MCPIds = params['MCPIds']
+        end
+      end
+
+      # 定时任务提示词中引用的文件
+      class ScheduledTaskFile < TencentCloud::Common::AbstractModel
+        # @param FileId: <p>文件标识，与 Prompt 中占位符 [file:FileId/Name] 的 FileId 一致；仅支持 [A-Za-z0-9._-]</p>
+        # @type FileId: String
+        # @param Name: <p>文件名，与 Prompt 中占位符 [file:FileId/Name] 的 Name 一致</p>
+        # @type Name: String
+        # @param CosUrl: <p>可下载的 COS 地址（允许携带签名），仅用于一次性写入沙箱</p>
+        # @type CosUrl: String
+
+        attr_accessor :FileId, :Name, :CosUrl
+
+        def initialize(fileid=nil, name=nil, cosurl=nil)
+          @FileId = fileid
+          @Name = name
+          @CosUrl = cosurl
+        end
+
+        def deserialize(params)
+          @FileId = params['FileId']
+          @Name = params['Name']
+          @CosUrl = params['CosUrl']
         end
       end
 
@@ -11078,6 +14364,26 @@ module TencentCloud
         end
       end
 
+      # 创建标签的单个结果（CreateTags 返回的 Tags[] 元素）
+      class TagIdRelation < TencentCloud::Common::AbstractModel
+        # @param TagId: 创建的标签ID
+        # @type TagId: String
+        # @param TagValueIds: 该标签下创建的标签值ID列表
+        # @type TagValueIds: Array
+
+        attr_accessor :TagId, :TagValueIds
+
+        def initialize(tagid=nil, tagvalueids=nil)
+          @TagId = tagid
+          @TagValueIds = tagvalueids
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagValueIds = params['TagValueIds']
+        end
+      end
+
       # 标签信息，入参时用于指定打标标签，出参时返回资产已打的标签（入参+出参共用）
       class TagInfo < TencentCloud::Common::AbstractModel
         # @param LabelId: 标签ID（入参必填）
@@ -11118,6 +14424,139 @@ module TencentCloud
         end
       end
 
+      # GetTags 出参中标签信息结果
+      class TagInfoResult < TencentCloud::Common::AbstractModel
+        # @param TagId: 标签ID；对应 ListTags 返回的 Items[].TagId
+        # @type TagId: String
+        # @param TagName: 标签名称；对应 ListTags 返回的 Items[].TagName
+        # @type TagName: String
+        # @param TagValues: 该标签下的标签值结果列表；请求时传了 TagValueIds 则仅返回对应值，未传则返回空列表
+        # @type TagValues: Array
+
+        attr_accessor :TagId, :TagName, :TagValues
+
+        def initialize(tagid=nil, tagname=nil, tagvalues=nil)
+          @TagId = tagid
+          @TagName = tagname
+          @TagValues = tagvalues
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagName = params['TagName']
+          unless params['TagValues'].nil?
+            @TagValues = []
+            params['TagValues'].each do |i|
+              tagvalueresultitem_tmp = TagValueResultItem.new
+              tagvalueresultitem_tmp.deserialize(i)
+              @TagValues << tagvalueresultitem_tmp
+            end
+          end
+        end
+      end
+
+      # ListTags出参中标签条目
+      class TagItem < TencentCloud::Common::AbstractModel
+        # @param TagId: 标签主键ID
+        # @type TagId: String
+        # @param TagName: 标签名称
+        # @type TagName: String
+        # @param Description: 标签描述
+        # @type Description: String
+        # @param WorkspaceId: 工作空间：all-跨工作空间，其他值-工作空间隔离
+        # @type WorkspaceId: String
+        # @param Control: 管控状态；枚举值：1-UNCONTROLLED:未管控，2-SYSTEM_CONTROLLED:系统定义已管控，3-CUSTOMER_CONTROLLED:用户自定义已管控
+        # @type Control: Integer
+        # @param CreateUserUin: 创建人腾讯云子账号UIN
+        # @type CreateUserUin: String
+        # @param UpdateUserUin: 最后修改人腾讯云子账号UIN
+        # @type UpdateUserUin: String
+        # @param CreateTime: 创建时间（毫秒时间戳）
+        # @type CreateTime: String
+        # @param ModifyTime: 更新时间（毫秒时间戳）
+        # @type ModifyTime: String
+        # @param TagValues: 标签值列表；TagType=4（脱敏标签）时可为空
+        # @type TagValues: Array
+        # @param Type: 标签类型；枚举值：1-GOVERNANCE_LABEL:治理标签，2-CUSTOM_LABEL:自定义标签，3-PROPERTY_LABEL:属性标签，4-DESENSITIZATION_LABEL:脱敏标签
+        # @type Type: Integer
+        # @param SourceType: 标签来源类型：1-系统，2-自定义
+        # @type SourceType: Integer
+        # @param SecurityTypes: 安全规范类型（仅Type=4有效）；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+        # @type SecurityTypes: Array
+        # @param MaskPolicy: 关联的脱敏策略简要信息（仅Type=4时回填）
+        # @type MaskPolicy: :class:`Tencentcloud::Databuddy.v20260715.models.TagMaskPolicyBrief`
+
+        attr_accessor :TagId, :TagName, :Description, :WorkspaceId, :Control, :CreateUserUin, :UpdateUserUin, :CreateTime, :ModifyTime, :TagValues, :Type, :SourceType, :SecurityTypes, :MaskPolicy
+
+        def initialize(tagid=nil, tagname=nil, description=nil, workspaceid=nil, control=nil, createuseruin=nil, updateuseruin=nil, createtime=nil, modifytime=nil, tagvalues=nil, type=nil, sourcetype=nil, securitytypes=nil, maskpolicy=nil)
+          @TagId = tagid
+          @TagName = tagname
+          @Description = description
+          @WorkspaceId = workspaceid
+          @Control = control
+          @CreateUserUin = createuseruin
+          @UpdateUserUin = updateuseruin
+          @CreateTime = createtime
+          @ModifyTime = modifytime
+          @TagValues = tagvalues
+          @Type = type
+          @SourceType = sourcetype
+          @SecurityTypes = securitytypes
+          @MaskPolicy = maskpolicy
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagName = params['TagName']
+          @Description = params['Description']
+          @WorkspaceId = params['WorkspaceId']
+          @Control = params['Control']
+          @CreateUserUin = params['CreateUserUin']
+          @UpdateUserUin = params['UpdateUserUin']
+          @CreateTime = params['CreateTime']
+          @ModifyTime = params['ModifyTime']
+          unless params['TagValues'].nil?
+            @TagValues = []
+            params['TagValues'].each do |i|
+              tagvalueitem_tmp = TagValueItem.new
+              tagvalueitem_tmp.deserialize(i)
+              @TagValues << tagvalueitem_tmp
+            end
+          end
+          @Type = params['Type']
+          @SourceType = params['SourceType']
+          @SecurityTypes = params['SecurityTypes']
+          unless params['MaskPolicy'].nil?
+            @MaskPolicy = TagMaskPolicyBrief.new
+            @MaskPolicy.deserialize(params['MaskPolicy'])
+          end
+        end
+      end
+
+      # 标签关联的脱敏策略简要信息（ListTags 返回的 Items[].MaskPolicy）
+      class TagMaskPolicyBrief < TencentCloud::Common::AbstractModel
+        # @param PolicyId: 脱敏策略 ID（前端用于跳转脱敏策略详情页）
+        # @type PolicyId: String
+        # @param PolicyName: 脱敏策略名称
+        # @type PolicyName: String
+        # @param BindTime: 关联建立时间（13位时间戳）
+        # @type BindTime: String
+
+        attr_accessor :PolicyId, :PolicyName, :BindTime
+
+        def initialize(policyid=nil, policyname=nil, bindtime=nil)
+          @PolicyId = policyid
+          @PolicyName = policyname
+          @BindTime = bindtime
+        end
+
+        def deserialize(params)
+          @PolicyId = params['PolicyId']
+          @PolicyName = params['PolicyName']
+          @BindTime = params['BindTime']
+        end
+      end
+
       # 标签值信息
       class TagValueInfo < TencentCloud::Common::AbstractModel
         # @param TagValueId: <p>标签值ID。ID 模式写接口（UpdateWorkspaceUsersTags / UpdateWorkspaceGroupsTags）中必填，可通过 ListTags 接口出参 Items[].TagValues[].TagValueId 获取，也可通过 CreateTagValues 创建后获取；按名称模式接口（AttachWorkspaceUserTags / DetachWorkspaceUserTags）中无需传入；查询接口出参中回填。ID 不存在或已删除时接口报错 TagValueNotExist</p>
@@ -11143,6 +14582,90 @@ module TencentCloud
           @TagValue = params['TagValue']
           @Source = params['Source']
           @GroupNames = params['GroupNames']
+        end
+      end
+
+      # ListTags出参中标签值条目
+      class TagValueItem < TencentCloud::Common::AbstractModel
+        # @param TagValueId: 标签值主键ID
+        # @type TagValueId: String
+        # @param TagId: 所属标签ID
+        # @type TagId: String
+        # @param TagValue: 标签值内容
+        # @type TagValue: String
+        # @param Weight: 标签值权重，正整数；值越小排序越靠前，默认为1
+        # @type Weight: Integer
+        # @param CreateUserUin: 创建人腾讯云子账号UIN
+        # @type CreateUserUin: String
+        # @param UpdateUserUin: 最后修改人腾讯云子账号UIN
+        # @type UpdateUserUin: String
+        # @param CreateTime: 创建时间（毫秒时间戳）
+        # @type CreateTime: String
+        # @param ModifyTime: 更新时间（毫秒时间戳）
+        # @type ModifyTime: String
+
+        attr_accessor :TagValueId, :TagId, :TagValue, :Weight, :CreateUserUin, :UpdateUserUin, :CreateTime, :ModifyTime
+
+        def initialize(tagvalueid=nil, tagid=nil, tagvalue=nil, weight=nil, createuseruin=nil, updateuseruin=nil, createtime=nil, modifytime=nil)
+          @TagValueId = tagvalueid
+          @TagId = tagid
+          @TagValue = tagvalue
+          @Weight = weight
+          @CreateUserUin = createuseruin
+          @UpdateUserUin = updateuseruin
+          @CreateTime = createtime
+          @ModifyTime = modifytime
+        end
+
+        def deserialize(params)
+          @TagValueId = params['TagValueId']
+          @TagId = params['TagId']
+          @TagValue = params['TagValue']
+          @Weight = params['Weight']
+          @CreateUserUin = params['CreateUserUin']
+          @UpdateUserUin = params['UpdateUserUin']
+          @CreateTime = params['CreateTime']
+          @ModifyTime = params['ModifyTime']
+        end
+      end
+
+      # 标签和值的查询项，GetTags 接口 QueryItems 列表的元素（仅入参）
+      class TagValueQueryItem < TencentCloud::Common::AbstractModel
+        # @param TagId: 标签ID（必填）；来源：ListTags 返回的 Items[].TagId
+        # @type TagId: String
+        # @param TagValueIds: 该标签下要查询的标签值ID列表（可选，不传则返回 TagValues 为空列表）；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+        # @type TagValueIds: Array
+
+        attr_accessor :TagId, :TagValueIds
+
+        def initialize(tagid=nil, tagvalueids=nil)
+          @TagId = tagid
+          @TagValueIds = tagvalueids
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @TagValueIds = params['TagValueIds']
+        end
+      end
+
+      # GetTags 出参中标签值结果项
+      class TagValueResultItem < TencentCloud::Common::AbstractModel
+        # @param TagValueId: 标签值ID；对应 ListTags 返回的 Items[].TagValues[].TagValueId
+        # @type TagValueId: String
+        # @param TagValue: 标签值内容；对应 ListTags 返回的 Items[].TagValues[].TagValue
+        # @type TagValue: String
+
+        attr_accessor :TagValueId, :TagValue
+
+        def initialize(tagvalueid=nil, tagvalue=nil)
+          @TagValueId = tagvalueid
+          @TagValue = tagvalue
+        end
+
+        def deserialize(params)
+          @TagValueId = params['TagValueId']
+          @TagValue = params['TagValue']
         end
       end
 
@@ -11704,6 +15227,101 @@ module TencentCloud
         end
       end
 
+      # UpdateAnalysisSpace请求参数结构体
+      class UpdateAnalysisSpaceRequest < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        # @type AnalysisSpaceId: String
+        # @param WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        # @type WorkspaceId: String
+        # @param ExampleQuestions: <p>示例问题列表（必填，采用全量覆盖语义）。调用方必须完整回传当前列表；传空数组 [] 表示清空。最多 20 条，单条长度不超过 500 字符。</p>
+        # @type ExampleQuestions: Array
+        # @param Name: <p>分析空间名称（可选；传入则更新；1.UTF-8 不超过255字节（大约85个汉字。2.不含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..））</p>
+        # @type Name: String
+        # @param Description: <p>分析空间描述（可选；传入则更新）</p>
+        # @type Description: String
+        # @param ComputeResourceId: <p>分析空间计算资源id（通过listComputeResources接口获取）</p>
+        # @type ComputeResourceId: String
+        # @param ClusterType: <p>计算资源类型标签（SPARK/DORIS）（通过listComputeResources接口获取）</p>
+        # @type ClusterType: String
+        # @param HomepageImage: <p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态：未传→不修改（保留原值）；显式传空串→清空首页图片（回到未上传态）；显式传非空→更新首页图片 URL。</p>
+        # @type HomepageImage: String
+        # @param WelcomeMessage: <p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态（语义同 HomepageImage）；建议 ≤ 30 字。</p>
+        # @type WelcomeMessage: String
+        # @param ShowSql: <p>是否展示sql（0-不展示，1-展示），默认1</p>
+        # @type ShowSql: Integer
+        # @param Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+        # @type Avatar: String
+
+        attr_accessor :AnalysisSpaceId, :WorkspaceId, :ExampleQuestions, :Name, :Description, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :Avatar
+
+        def initialize(analysisspaceid=nil, workspaceid=nil, examplequestions=nil, name=nil, description=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, avatar=nil)
+          @AnalysisSpaceId = analysisspaceid
+          @WorkspaceId = workspaceid
+          @ExampleQuestions = examplequestions
+          @Name = name
+          @Description = description
+          @ComputeResourceId = computeresourceid
+          @ClusterType = clustertype
+          @HomepageImage = homepageimage
+          @WelcomeMessage = welcomemessage
+          @ShowSql = showsql
+          @Avatar = avatar
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+          @WorkspaceId = params['WorkspaceId']
+          @ExampleQuestions = params['ExampleQuestions']
+          @Name = params['Name']
+          @Description = params['Description']
+          @ComputeResourceId = params['ComputeResourceId']
+          @ClusterType = params['ClusterType']
+          @HomepageImage = params['HomepageImage']
+          @WelcomeMessage = params['WelcomeMessage']
+          @ShowSql = params['ShowSql']
+          @Avatar = params['Avatar']
+        end
+      end
+
+      # UpdateAnalysisSpace返回参数结构体
+      class UpdateAnalysisSpaceResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.UpdateAnalysisSpaceRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = UpdateAnalysisSpaceRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 更新分析空间响应
+      class UpdateAnalysisSpaceRsp < TencentCloud::Common::AbstractModel
+        # @param AnalysisSpaceId: 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+        # @type AnalysisSpaceId: String
+
+        attr_accessor :AnalysisSpaceId
+
+        def initialize(analysisspaceid=nil)
+          @AnalysisSpaceId = analysisspaceid
+        end
+
+        def deserialize(params)
+          @AnalysisSpaceId = params['AnalysisSpaceId']
+        end
+      end
+
       # UpdateCatalog请求参数结构体
       class UpdateCatalogRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名称，必填</p>
@@ -11906,6 +15524,83 @@ module TencentCloud
 
         def deserialize(params)
           @Status = params['Status']
+        end
+      end
+
+      # UpdateEntityPermission请求参数结构体
+      class UpdateEntityPermissionRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param Grants: <p>更新列表，最多100条</p>
+        # @type Grants: Array
+
+        attr_accessor :WorkspaceId, :Grants
+
+        def initialize(workspaceid=nil, grants=nil)
+          @WorkspaceId = workspaceid
+          @Grants = grants
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['Grants'].nil?
+            @Grants = []
+            params['Grants'].each do |i|
+              permissiongrantitem_tmp = PermissionGrantItem.new
+              permissiongrantitem_tmp.deserialize(i)
+              @Grants << permissiongrantitem_tmp
+            end
+          end
+        end
+      end
+
+      # UpdateEntityPermission返回参数结构体
+      class UpdateEntityPermissionResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>响应数据</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.UpdateEntityPermissionRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = UpdateEntityPermissionRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 更新实体权限响应
+      class UpdateEntityPermissionRsp < TencentCloud::Common::AbstractModel
+        # @param AllSuccess: 是否全部成功
+        # @type AllSuccess: Boolean
+        # @param FailedItems: 失败的项
+        # @type FailedItems: Array
+
+        attr_accessor :AllSuccess, :FailedItems
+
+        def initialize(allsuccess=nil, faileditems=nil)
+          @AllSuccess = allsuccess
+          @FailedItems = faileditems
+        end
+
+        def deserialize(params)
+          @AllSuccess = params['AllSuccess']
+          unless params['FailedItems'].nil?
+            @FailedItems = []
+            params['FailedItems'].each do |i|
+              permissionfailitem_tmp = PermissionFailItem.new
+              permissionfailitem_tmp.deserialize(i)
+              @FailedItems << permissionfailitem_tmp
+            end
+          end
         end
       end
 
@@ -12397,6 +16092,158 @@ module TencentCloud
         end
       end
 
+      # 修改脱敏策略关联的 wrapper（三态语义：不传=保持/PolicyId非空=关联或更换/PolicyId空字符串=解绑）
+      class UpdatePolicyAttaching < TencentCloud::Common::AbstractModel
+        # @param PolicyId: 目标策略 ID；非空=关联/更换，空字符串=解绑；来源：ListDataMaskPolicies 返回的 Items[].PolicyId；一个脱敏标签同一时刻只能关联 1 个脱敏策略
+        # @type PolicyId: String
+        # @param WorkspaceId: 关联调用方的工作空间 ID；关联/更换场景必填且禁止传 all；解绑场景可选
+        # @type WorkspaceId: String
+
+        attr_accessor :PolicyId, :WorkspaceId
+
+        def initialize(policyid=nil, workspaceid=nil)
+          @PolicyId = policyid
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @PolicyId = params['PolicyId']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # UpdateQuery请求参数结构体
+      class UpdateQueryRequest < TencentCloud::Common::AbstractModel
+        # @param QueryId: <p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        # @type QueryId: String
+        # @param WorkspaceId: <p>工作空间ID，必填</p>
+        # @type WorkspaceId: String
+        # @param QueryConfig: <p>SQL脚本配置</p>
+        # @type QueryConfig: :class:`Tencentcloud::Databuddy.v20260715.models.QueryConfig`
+        # @param Storage: <p>SQL脚本存储信息</p>
+        # @type Storage: :class:`Tencentcloud::Databuddy.v20260715.models.QueryStorage`
+
+        attr_accessor :QueryId, :WorkspaceId, :QueryConfig, :Storage
+
+        def initialize(queryid=nil, workspaceid=nil, queryconfig=nil, storage=nil)
+          @QueryId = queryid
+          @WorkspaceId = workspaceid
+          @QueryConfig = queryconfig
+          @Storage = storage
+        end
+
+        def deserialize(params)
+          @QueryId = params['QueryId']
+          @WorkspaceId = params['WorkspaceId']
+          unless params['QueryConfig'].nil?
+            @QueryConfig = QueryConfig.new
+            @QueryConfig.deserialize(params['QueryConfig'])
+          end
+          unless params['Storage'].nil?
+            @Storage = QueryStorage.new
+            @Storage.deserialize(params['Storage'])
+          end
+        end
+      end
+
+      # UpdateQuery返回参数结构体
+      class UpdateQueryResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>SQL脚本详情返回</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.QueryRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = QueryRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # UpdateScheduledTask请求参数结构体
+      class UpdateScheduledTaskRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID</p>
+        # @type WorkspaceId: String
+        # @param ScheduledTaskId: <p>定时任务唯一标识</p>
+        # @type ScheduledTaskId: String
+        # @param Files: <p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
+        # @type Files: Array
+
+        attr_accessor :WorkspaceId, :ScheduledTaskId, :Files
+
+        def initialize(workspaceid=nil, scheduledtaskid=nil, files=nil)
+          @WorkspaceId = workspaceid
+          @ScheduledTaskId = scheduledtaskid
+          @Files = files
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @ScheduledTaskId = params['ScheduledTaskId']
+          unless params['Files'].nil?
+            @Files = []
+            params['Files'].each do |i|
+              scheduledtaskfile_tmp = ScheduledTaskFile.new
+              scheduledtaskfile_tmp.deserialize(i)
+              @Files << scheduledtaskfile_tmp
+            end
+          end
+        end
+      end
+
+      # UpdateScheduledTask返回参数结构体
+      class UpdateScheduledTaskResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>更新后的定时任务详情</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.UpdateScheduledTaskRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = UpdateScheduledTaskRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 更新定时任务响应
+      class UpdateScheduledTaskRsp < TencentCloud::Common::AbstractModel
+        # @param Task: <p>定时任务</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Task: :class:`Tencentcloud::Databuddy.v20260715.models.ScheduledTaskDetail`
+
+        attr_accessor :Task
+
+        def initialize(task=nil)
+          @Task = task
+        end
+
+        def deserialize(params)
+          unless params['Task'].nil?
+            @Task = ScheduledTaskDetail.new
+            @Task.deserialize(params['Task'])
+          end
+        end
+      end
+
       # UpdateSchema请求参数结构体
       class UpdateSchemaRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名称，必填</p>
@@ -12472,6 +16319,22 @@ module TencentCloud
             @Schema = Schema.new
             @Schema.deserialize(params['Schema'])
           end
+        end
+      end
+
+      # 修改安全规范的 wrapper（区分未传与显式清空）；不传该字段=保持原值；传空数组=显式清空；传非空=覆盖更新
+      class UpdateSecurityTypes < TencentCloud::Common::AbstractModel
+        # @param SecurityTypes: 安全规范列表（覆盖更新；空数组 = 显式清空）；取值范围：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA
+        # @type SecurityTypes: Array
+
+        attr_accessor :SecurityTypes
+
+        def initialize(securitytypes=nil)
+          @SecurityTypes = securitytypes
+        end
+
+        def deserialize(params)
+          @SecurityTypes = params['SecurityTypes']
         end
       end
 
@@ -12655,6 +16518,157 @@ module TencentCloud
             @Table = TableInfo.new
             @Table.deserialize(params['Table'])
           end
+        end
+      end
+
+      # 修改标签入参
+      class UpdateTagInfo < TencentCloud::Common::AbstractModel
+        # @param TagId: 标签ID（必填）；来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]
+        # @type TagId: Integer
+        # @param Name: 标签名称（可选；系统标签 SourceType=1 不可改）
+        # @type Name: String
+        # @param Description: 标签描述（可选）
+        # @type Description: String
+        # @param Control: 管控状态（可选，不传则保持原值不变）；枚举值：1-UNCONTROLLED，2-SYSTEM_CONTROLLED，3-CUSTOMER_CONTROLLED
+        # @type Control: Integer
+        # @param TagValues: 标签值列表（可选；系统标签 SourceType=1 不可改）；TagValues[].TagValueId 来源：ListTags 返回的 Items[].TagValues[].TagValueId（0 表示新增）
+        # @type TagValues: Array
+        # @param SecurityTypes: 安全规范变更（仅 Type=4 脱敏标签有效）；不传=保持原值；传 SecurityTypes.Values=[]（空数组）=显式清空；传非空=覆盖更新；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+        # @type SecurityTypes: :class:`Tencentcloud::Databuddy.v20260715.models.UpdateSecurityTypes`
+        # @param Policy: 脱敏策略关联变更（仅 Type=4 脱敏标签有效）；不传=保持原关联不动；PolicyId 非空=关联/更换；PolicyId 空字符串=解绑；⚠️ 一个脱敏标签同一时刻只能关联 1 个脱敏策略
+        # @type Policy: :class:`Tencentcloud::Databuddy.v20260715.models.UpdatePolicyAttaching`
+
+        attr_accessor :TagId, :Name, :Description, :Control, :TagValues, :SecurityTypes, :Policy
+
+        def initialize(tagid=nil, name=nil, description=nil, control=nil, tagvalues=nil, securitytypes=nil, policy=nil)
+          @TagId = tagid
+          @Name = name
+          @Description = description
+          @Control = control
+          @TagValues = tagvalues
+          @SecurityTypes = securitytypes
+          @Policy = policy
+        end
+
+        def deserialize(params)
+          @TagId = params['TagId']
+          @Name = params['Name']
+          @Description = params['Description']
+          @Control = params['Control']
+          unless params['TagValues'].nil?
+            @TagValues = []
+            params['TagValues'].each do |i|
+              updatetagvalueinfo_tmp = UpdateTagValueInfo.new
+              updatetagvalueinfo_tmp.deserialize(i)
+              @TagValues << updatetagvalueinfo_tmp
+            end
+          end
+          unless params['SecurityTypes'].nil?
+            @SecurityTypes = UpdateSecurityTypes.new
+            @SecurityTypes.deserialize(params['SecurityTypes'])
+          end
+          unless params['Policy'].nil?
+            @Policy = UpdatePolicyAttaching.new
+            @Policy.deserialize(params['Policy'])
+          end
+        end
+      end
+
+      # 修改标签值入参
+      class UpdateTagValueInfo < TencentCloud::Common::AbstractModel
+        # @param TagValueId: 标签值ID（必填）；0 表示新增；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+        # @type TagValueId: Integer
+        # @param TagValue: 标签值内容（可选，不传则保持原值）
+        # @type TagValue: String
+        # @param Weight: 标签值权重（可选，不传则保持原值）
+        # @type Weight: Integer
+        # @param DeleteFlag: 删除标志：true-删除该标签值，false-保留
+        # @type DeleteFlag: Boolean
+
+        attr_accessor :TagValueId, :TagValue, :Weight, :DeleteFlag
+
+        def initialize(tagvalueid=nil, tagvalue=nil, weight=nil, deleteflag=nil)
+          @TagValueId = tagvalueid
+          @TagValue = tagvalue
+          @Weight = weight
+          @DeleteFlag = deleteflag
+        end
+
+        def deserialize(params)
+          @TagValueId = params['TagValueId']
+          @TagValue = params['TagValue']
+          @Weight = params['Weight']
+          @DeleteFlag = params['DeleteFlag']
+        end
+      end
+
+      # UpdateTags请求参数结构体
+      class UpdateTagsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID（必填）</p>
+        # @type WorkspaceId: String
+        # @param Tags: <p>要修改的标签列表（必填）</p>
+        # @type Tags: Array
+
+        attr_accessor :WorkspaceId, :Tags
+
+        def initialize(workspaceid=nil, tags=nil)
+          @WorkspaceId = workspaceid
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              updatetaginfo_tmp = UpdateTagInfo.new
+              updatetaginfo_tmp.deserialize(i)
+              @Tags << updatetaginfo_tmp
+            end
+          end
+        end
+      end
+
+      # UpdateTags返回参数结构体
+      class UpdateTagsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.UpdateTagsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = UpdateTagsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 修改标签响应
+      class UpdateTagsRsp < TencentCloud::Common::AbstractModel
+        # @param Message: 响应消息
+        # @type Message: String
+        # @param TagIds: 受影响的标签ID列表
+        # @type TagIds: Array
+
+        attr_accessor :Message, :TagIds
+
+        def initialize(message=nil, tagids=nil)
+          @Message = message
+          @TagIds = tagids
+        end
+
+        def deserialize(params)
+          @Message = params['Message']
+          @TagIds = params['TagIds']
         end
       end
 

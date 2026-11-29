@@ -145,6 +145,65 @@ module TencentCloud
         end
       end
 
+      # AddShellScriptTask请求参数结构体
+      class AddShellScriptTaskRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>集群实例ID</p>
+        # @type InstanceId: String
+        # @param HostUUIDList: <p>执行脚本的节点UUID列表</p>
+        # @type HostUUIDList: Array
+        # @param CustomTaskName: <p>任务名</p>
+        # @type CustomTaskName: String
+        # @param ShellFileList: <p>脚本描述信息</p>
+        # @type ShellFileList: Array
+        # @param TimeOut: <p>单节点的任务超时时间</p>
+        # @type TimeOut: Integer
+
+        attr_accessor :InstanceId, :HostUUIDList, :CustomTaskName, :ShellFileList, :TimeOut
+
+        def initialize(instanceid=nil, hostuuidlist=nil, customtaskname=nil, shellfilelist=nil, timeout=nil)
+          @InstanceId = instanceid
+          @HostUUIDList = hostuuidlist
+          @CustomTaskName = customtaskname
+          @ShellFileList = shellfilelist
+          @TimeOut = timeout
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @HostUUIDList = params['HostUUIDList']
+          @CustomTaskName = params['CustomTaskName']
+          unless params['ShellFileList'].nil?
+            @ShellFileList = []
+            params['ShellFileList'].each do |i|
+              preexecutefilesettings_tmp = PreExecuteFileSettings.new
+              preexecutefilesettings_tmp.deserialize(i)
+              @ShellFileList << preexecutefilesettings_tmp
+            end
+          end
+          @TimeOut = params['TimeOut']
+        end
+      end
+
+      # AddShellScriptTask返回参数结构体
+      class AddShellScriptTaskResponse < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>流程ID</p>
+        # @type FlowId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FlowId, :RequestId
+
+        def initialize(flowid=nil, requestid=nil)
+          @FlowId = flowid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # AddUsersForUserManager请求参数结构体
       class AddUsersForUserManagerRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: 集群字符串ID
@@ -1737,16 +1796,19 @@ module TencentCloud
         # @type TkeClusterNodePool: String
         # @param NodePoolJoinMode: <p>加入节点池的模式</p><p>枚举值：</p><ul><li>Inherit： 从节点池继承配置</li><li>OnlyJoin： 仅加入节点池，不继承配置</li></ul><p>默认值：Inherit</p>
         # @type NodePoolJoinMode: String
+        # @param PublicKeyId: <p>SSH密钥ID</p>
+        # @type PublicKeyId: String
 
-        attr_accessor :Labels, :Taints, :PreStartUserScript, :UserScript, :TkeClusterNodePool, :NodePoolJoinMode
+        attr_accessor :Labels, :Taints, :PreStartUserScript, :UserScript, :TkeClusterNodePool, :NodePoolJoinMode, :PublicKeyId
 
-        def initialize(labels=nil, taints=nil, prestartuserscript=nil, userscript=nil, tkeclusternodepool=nil, nodepooljoinmode=nil)
+        def initialize(labels=nil, taints=nil, prestartuserscript=nil, userscript=nil, tkeclusternodepool=nil, nodepooljoinmode=nil, publickeyid=nil)
           @Labels = labels
           @Taints = taints
           @PreStartUserScript = prestartuserscript
           @UserScript = userscript
           @TkeClusterNodePool = tkeclusternodepool
           @NodePoolJoinMode = nodepooljoinmode
+          @PublicKeyId = publickeyid
         end
 
         def deserialize(params)
@@ -1770,6 +1832,7 @@ module TencentCloud
           @UserScript = params['UserScript']
           @TkeClusterNodePool = params['TkeClusterNodePool']
           @NodePoolJoinMode = params['NodePoolJoinMode']
+          @PublicKeyId = params['PublicKeyId']
         end
       end
 
@@ -5695,20 +5758,19 @@ module TencentCloud
 
       # DescribeNodeDataDisks请求参数结构体
       class DescribeNodeDataDisksRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: EMR集群实例ID
+        # @param InstanceId: <p>EMR集群实例ID</p>
         # @type InstanceId: String
-        # @param CvmInstanceIds: 节点CVM实例Id列表
+        # @param CvmInstanceIds: <p>节点CVM实例Id列表</p>
         # @type CvmInstanceIds: Array
-        # @param Filters: 查询云盘的过滤条件
+        # @param Filters: <p>查询云盘的过滤条件</p>
         # @type Filters: Array
-        # @param InnerSearch: 模糊搜索
+        # @param InnerSearch: <p>模糊搜索</p>
         # @type InnerSearch: String
-        # @param Limit: 每页返回数量，默认值为100，最大值为100。
+        # @param Limit: <p>每页返回数量，默认值为100，最大值为100。</p>
         # @type Limit: Integer
-        # @param Offset: 数据偏移值
+        # @param Offset: <p>数据偏移值</p>
         # @type Offset: Integer
-        # @param Scene: 场景值：
-        # ModifyDiskExtraPerformance ：调整数据盘额外性能
+        # @param Scene: <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
         # @type Scene: String
 
         attr_accessor :InstanceId, :CvmInstanceIds, :Filters, :InnerSearch, :Limit, :Offset, :Scene
@@ -5743,25 +5805,28 @@ module TencentCloud
 
       # DescribeNodeDataDisks返回参数结构体
       class DescribeNodeDataDisksResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 总数量
+        # @param TotalCount: <p>总数量</p>
         # @type TotalCount: Integer
-        # @param CBSList: 云盘列表
+        # @param CBSList: <p>云盘列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CBSList: Array
-        # @param MaxSize: 云盘最大容量
+        # @param MaxSize: <p>云盘最大容量</p>
         # @type MaxSize: Integer
-        # @param MaxThroughputPerformance: 云硬盘最大额外性能值
+        # @param MaxThroughputPerformance: <p>云硬盘最大额外性能值</p>
         # @type MaxThroughputPerformance: Integer
+        # @param ExtraPerformanceRange: <p>云硬盘可调整额外性能的范围</p>
+        # @type ExtraPerformanceRange: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TotalCount, :CBSList, :MaxSize, :MaxThroughputPerformance, :RequestId
+        attr_accessor :TotalCount, :CBSList, :MaxSize, :MaxThroughputPerformance, :ExtraPerformanceRange, :RequestId
 
-        def initialize(totalcount=nil, cbslist=nil, maxsize=nil, maxthroughputperformance=nil, requestid=nil)
+        def initialize(totalcount=nil, cbslist=nil, maxsize=nil, maxthroughputperformance=nil, extraperformancerange=nil, requestid=nil)
           @TotalCount = totalcount
           @CBSList = cbslist
           @MaxSize = maxsize
           @MaxThroughputPerformance = maxthroughputperformance
+          @ExtraPerformanceRange = extraperformancerange
           @RequestId = requestid
         end
 
@@ -5777,30 +5842,33 @@ module TencentCloud
           end
           @MaxSize = params['MaxSize']
           @MaxThroughputPerformance = params['MaxThroughputPerformance']
+          @ExtraPerformanceRange = params['ExtraPerformanceRange']
           @RequestId = params['RequestId']
         end
       end
 
       # DescribeNodeResourceConfigFast请求参数结构体
       class DescribeNodeResourceConfigFastRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群实例Id
+        # @param InstanceId: <p>集群实例Id</p>
         # @type InstanceId: String
-        # @param ResourceType: 节点类型 CORE TASK ROUTER ALL
+        # @param ResourceType: <p>节点类型 CORE TASK ROUTER ALL</p>
         # @type ResourceType: String
-        # @param PayMode: 计费类型
+        # @param PayMode: <p>计费类型</p>
         # @type PayMode: Integer
-        # @param ZoneId: 可用区ID
+        # @param ZoneId: <p>可用区ID</p>
         # @type ZoneId: Integer
-        # @param ResourceBaseType: 类型为ComputeResource和EMR以及默认，默认为EMR
+        # @param ResourceBaseType: <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
         # @type ResourceBaseType: String
-        # @param ComputeResourceId: 计算资源id
+        # @param ComputeResourceId: <p>计算资源id</p>
         # @type ComputeResourceId: String
-        # @param HardwareResourceType: 硬件类型
+        # @param HardwareResourceType: <p>硬件类型</p>
         # @type HardwareResourceType: String
+        # @param NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        # @type NodeType: String
 
-        attr_accessor :InstanceId, :ResourceType, :PayMode, :ZoneId, :ResourceBaseType, :ComputeResourceId, :HardwareResourceType
+        attr_accessor :InstanceId, :ResourceType, :PayMode, :ZoneId, :ResourceBaseType, :ComputeResourceId, :HardwareResourceType, :NodeType
 
-        def initialize(instanceid=nil, resourcetype=nil, paymode=nil, zoneid=nil, resourcebasetype=nil, computeresourceid=nil, hardwareresourcetype=nil)
+        def initialize(instanceid=nil, resourcetype=nil, paymode=nil, zoneid=nil, resourcebasetype=nil, computeresourceid=nil, hardwareresourcetype=nil, nodetype=nil)
           @InstanceId = instanceid
           @ResourceType = resourcetype
           @PayMode = paymode
@@ -5808,6 +5876,7 @@ module TencentCloud
           @ResourceBaseType = resourcebasetype
           @ComputeResourceId = computeresourceid
           @HardwareResourceType = hardwareresourcetype
+          @NodeType = nodetype
         end
 
         def deserialize(params)
@@ -5818,12 +5887,13 @@ module TencentCloud
           @ResourceBaseType = params['ResourceBaseType']
           @ComputeResourceId = params['ComputeResourceId']
           @HardwareResourceType = params['HardwareResourceType']
+          @NodeType = params['NodeType']
         end
       end
 
       # DescribeNodeResourceConfigFast返回参数结构体
       class DescribeNodeResourceConfigFastResponse < TencentCloud::Common::AbstractModel
-        # @param Data: DescribeResourceConfig接口返回值
+        # @param Data: <p>DescribeResourceConfig接口返回值</p>
         # @type Data: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5910,10 +5980,12 @@ module TencentCloud
         # @type ResourceBaseType: String
         # @param ComputeResourceId: <p>计算资源id</p>
         # @type ComputeResourceId: String
+        # @param NativeNodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        # @type NativeNodeType: String
 
-        attr_accessor :ZoneId, :CvmPayMode, :NodeType, :TradeType, :ProductId, :SceneName, :ResourceBaseType, :ComputeResourceId
+        attr_accessor :ZoneId, :CvmPayMode, :NodeType, :TradeType, :ProductId, :SceneName, :ResourceBaseType, :ComputeResourceId, :NativeNodeType
 
-        def initialize(zoneid=nil, cvmpaymode=nil, nodetype=nil, tradetype=nil, productid=nil, scenename=nil, resourcebasetype=nil, computeresourceid=nil)
+        def initialize(zoneid=nil, cvmpaymode=nil, nodetype=nil, tradetype=nil, productid=nil, scenename=nil, resourcebasetype=nil, computeresourceid=nil, nativenodetype=nil)
           @ZoneId = zoneid
           @CvmPayMode = cvmpaymode
           @NodeType = nodetype
@@ -5922,6 +5994,7 @@ module TencentCloud
           @SceneName = scenename
           @ResourceBaseType = resourcebasetype
           @ComputeResourceId = computeresourceid
+          @NativeNodeType = nativenodetype
         end
 
         def deserialize(params)
@@ -5933,6 +6006,7 @@ module TencentCloud
           @SceneName = params['SceneName']
           @ResourceBaseType = params['ResourceBaseType']
           @ComputeResourceId = params['ComputeResourceId']
+          @NativeNodeType = params['NativeNodeType']
         end
       end
 
@@ -12387,10 +12461,26 @@ module TencentCloud
         # @type NodeGroupId: String
         # @param NodeGroupName: <p>所在节点组名称</p>
         # @type NodeGroupName: String
+        # @param NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        # @type NodeType: String
+        # @param ImageId: <p>镜像ID</p>
+        # @type ImageId: String
+        # @param ImageName: <p>镜像名称</p>
+        # @type ImageName: String
+        # @param GpuDriverVersion: <p>驱动版本</p>
+        # @type GpuDriverVersion: String
+        # @param CUDAVersion: <p>CUDA版本</p>
+        # @type CUDAVersion: String
+        # @param CUDNNVersion: <p>CUDNN版本</p>
+        # @type CUDNNVersion: String
+        # @param InstanceType: <p>实例规格</p>
+        # @type InstanceType: String
+        # @param AgentInstalled: <p>是否已安装EMR Agent</p>
+        # @type AgentInstalled: Boolean
 
-        attr_accessor :AppId, :SerialNo, :OrderNo, :WanIp, :Flag, :Spec, :CpuNum, :MemSize, :MemDesc, :RegionId, :ZoneId, :ApplyTime, :FreeTime, :DiskSize, :NameTag, :Services, :StorageType, :RootSize, :ChargeType, :CdbIp, :CdbPort, :HwDiskSize, :HwDiskSizeDesc, :HwMemSize, :HwMemSizeDesc, :ExpireTime, :EmrResourceId, :IsAutoRenew, :DeviceClass, :Mutable, :MCMultiDisk, :CdbNodeInfo, :Ip, :Destroyable, :Tags, :AutoFlag, :HardwareResourceType, :IsDynamicSpec, :DynamicPodSpec, :SupportModifyPayMode, :RootStorageType, :Zone, :SubnetInfo, :Clients, :CurrentTime, :IsFederation, :DeviceName, :ServiceClient, :DisableApiTermination, :TradeVersion, :ServicesStatus, :Remark, :SharedClusterId, :SharedClusterIdDesc, :TimingResource, :TkeClusterId, :ConfigurableServices, :NodeMark, :UnderwriteSetAutoRenew, :GpuDesc, :DiskHealthIssues, :NodeGroupId, :NodeGroupName
+        attr_accessor :AppId, :SerialNo, :OrderNo, :WanIp, :Flag, :Spec, :CpuNum, :MemSize, :MemDesc, :RegionId, :ZoneId, :ApplyTime, :FreeTime, :DiskSize, :NameTag, :Services, :StorageType, :RootSize, :ChargeType, :CdbIp, :CdbPort, :HwDiskSize, :HwDiskSizeDesc, :HwMemSize, :HwMemSizeDesc, :ExpireTime, :EmrResourceId, :IsAutoRenew, :DeviceClass, :Mutable, :MCMultiDisk, :CdbNodeInfo, :Ip, :Destroyable, :Tags, :AutoFlag, :HardwareResourceType, :IsDynamicSpec, :DynamicPodSpec, :SupportModifyPayMode, :RootStorageType, :Zone, :SubnetInfo, :Clients, :CurrentTime, :IsFederation, :DeviceName, :ServiceClient, :DisableApiTermination, :TradeVersion, :ServicesStatus, :Remark, :SharedClusterId, :SharedClusterIdDesc, :TimingResource, :TkeClusterId, :ConfigurableServices, :NodeMark, :UnderwriteSetAutoRenew, :GpuDesc, :DiskHealthIssues, :NodeGroupId, :NodeGroupName, :NodeType, :ImageId, :ImageName, :GpuDriverVersion, :CUDAVersion, :CUDNNVersion, :InstanceType, :AgentInstalled
 
-        def initialize(appid=nil, serialno=nil, orderno=nil, wanip=nil, flag=nil, spec=nil, cpunum=nil, memsize=nil, memdesc=nil, regionid=nil, zoneid=nil, applytime=nil, freetime=nil, disksize=nil, nametag=nil, services=nil, storagetype=nil, rootsize=nil, chargetype=nil, cdbip=nil, cdbport=nil, hwdisksize=nil, hwdisksizedesc=nil, hwmemsize=nil, hwmemsizedesc=nil, expiretime=nil, emrresourceid=nil, isautorenew=nil, deviceclass=nil, mutable=nil, mcmultidisk=nil, cdbnodeinfo=nil, ip=nil, destroyable=nil, tags=nil, autoflag=nil, hardwareresourcetype=nil, isdynamicspec=nil, dynamicpodspec=nil, supportmodifypaymode=nil, rootstoragetype=nil, zone=nil, subnetinfo=nil, clients=nil, currenttime=nil, isfederation=nil, devicename=nil, serviceclient=nil, disableapitermination=nil, tradeversion=nil, servicesstatus=nil, remark=nil, sharedclusterid=nil, sharedclusteriddesc=nil, timingresource=nil, tkeclusterid=nil, configurableservices=nil, nodemark=nil, underwritesetautorenew=nil, gpudesc=nil, diskhealthissues=nil, nodegroupid=nil, nodegroupname=nil)
+        def initialize(appid=nil, serialno=nil, orderno=nil, wanip=nil, flag=nil, spec=nil, cpunum=nil, memsize=nil, memdesc=nil, regionid=nil, zoneid=nil, applytime=nil, freetime=nil, disksize=nil, nametag=nil, services=nil, storagetype=nil, rootsize=nil, chargetype=nil, cdbip=nil, cdbport=nil, hwdisksize=nil, hwdisksizedesc=nil, hwmemsize=nil, hwmemsizedesc=nil, expiretime=nil, emrresourceid=nil, isautorenew=nil, deviceclass=nil, mutable=nil, mcmultidisk=nil, cdbnodeinfo=nil, ip=nil, destroyable=nil, tags=nil, autoflag=nil, hardwareresourcetype=nil, isdynamicspec=nil, dynamicpodspec=nil, supportmodifypaymode=nil, rootstoragetype=nil, zone=nil, subnetinfo=nil, clients=nil, currenttime=nil, isfederation=nil, devicename=nil, serviceclient=nil, disableapitermination=nil, tradeversion=nil, servicesstatus=nil, remark=nil, sharedclusterid=nil, sharedclusteriddesc=nil, timingresource=nil, tkeclusterid=nil, configurableservices=nil, nodemark=nil, underwritesetautorenew=nil, gpudesc=nil, diskhealthissues=nil, nodegroupid=nil, nodegroupname=nil, nodetype=nil, imageid=nil, imagename=nil, gpudriverversion=nil, cudaversion=nil, cudnnversion=nil, instancetype=nil, agentinstalled=nil)
           @AppId = appid
           @SerialNo = serialno
           @OrderNo = orderno
@@ -12454,6 +12544,14 @@ module TencentCloud
           @DiskHealthIssues = diskhealthissues
           @NodeGroupId = nodegroupid
           @NodeGroupName = nodegroupname
+          @NodeType = nodetype
+          @ImageId = imageid
+          @ImageName = imagename
+          @GpuDriverVersion = gpudriverversion
+          @CUDAVersion = cudaversion
+          @CUDNNVersion = cudnnversion
+          @InstanceType = instancetype
+          @AgentInstalled = agentinstalled
         end
 
         def deserialize(params)
@@ -12547,6 +12645,14 @@ module TencentCloud
           end
           @NodeGroupId = params['NodeGroupId']
           @NodeGroupName = params['NodeGroupName']
+          @NodeType = params['NodeType']
+          @ImageId = params['ImageId']
+          @ImageName = params['ImageName']
+          @GpuDriverVersion = params['GpuDriverVersion']
+          @CUDAVersion = params['CUDAVersion']
+          @CUDNNVersion = params['CUDNNVersion']
+          @InstanceType = params['InstanceType']
+          @AgentInstalled = params['AgentInstalled']
         end
       end
 
@@ -14251,31 +14357,31 @@ module TencentCloud
 
       # 预执行脚本配置
       class PreExecuteFileSettings < TencentCloud::Common::AbstractModel
-        # @param Path: 脚本在COS上路径，已废弃
+        # @param Path: <p>脚本在COS上路径，已废弃</p>
         # @type Path: String
-        # @param Args: 执行脚本参数
+        # @param Args: <p>执行脚本参数</p>
         # @type Args: Array
-        # @param Bucket: COS的Bucket名称，已废弃
+        # @param Bucket: <p>COS的Bucket名称，已废弃</p>
         # @type Bucket: String
-        # @param Region: COS的Region名称，已废弃
+        # @param Region: <p>COS的Region名称，已废弃</p>
         # @type Region: String
-        # @param Domain: COS的Domain数据，已废弃
+        # @param Domain: <p>COS的Domain数据，已废弃</p>
         # @type Domain: String
-        # @param RunOrder: 执行顺序
+        # @param RunOrder: <p>执行顺序</p>
         # @type RunOrder: Integer
-        # @param WhenRun: resourceAfter 或 clusterAfter
+        # @param WhenRun: <p>resourceAfter 或 clusterAfter</p>
         # @type WhenRun: String
-        # @param CosFileName: 脚本文件名，已废弃
+        # @param CosFileName: <p>脚本文件名，已废弃</p>
         # @type CosFileName: String
-        # @param CosFileURI: 脚本的cos地址
+        # @param CosFileURI: <p>脚本的cos地址</p>
         # @type CosFileURI: String
-        # @param CosSecretId: cos的SecretId
+        # @param CosSecretId: <p>cos的SecretId</p>
         # @type CosSecretId: String
-        # @param CosSecretKey: Cos的SecretKey
+        # @param CosSecretKey: <p>Cos的SecretKey</p>
         # @type CosSecretKey: String
-        # @param AppId: cos的appid，已废弃
+        # @param AppId: <p>cos的appid，已废弃</p>
         # @type AppId: String
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
 
         attr_accessor :Path, :Args, :Bucket, :Region, :Domain, :RunOrder, :WhenRun, :CosFileName, :CosFileURI, :CosSecretId, :CosSecretKey, :AppId, :Remark
@@ -14334,6 +14440,26 @@ module TencentCloud
             @Period = Period.new
             @Period.deserialize(params['Period'])
           end
+        end
+      end
+
+      # 节点缩容前脚本配置
+      class PreScaleInScriptConfig < TencentCloud::Common::AbstractModel
+        # @param ScriptType: <p>缩容前脚本来源。取值：Custom 使用调用方传入的自定义脚本；Inherit 继承节点组配置的缩容前脚本（默认，空字符串按 Inherit 处理）。</p>
+        # @type ScriptType: String
+        # @param Script: <p>Base64 编码的缩容前脚本内容。ScriptType 为 Custom 时必填，解码后大小不超过 16KB；Inherit 模式下忽略。</p>
+        # @type Script: String
+
+        attr_accessor :ScriptType, :Script
+
+        def initialize(scripttype=nil, script=nil)
+          @ScriptType = scripttype
+          @Script = script
+        end
+
+        def deserialize(params)
+          @ScriptType = params['ScriptType']
+          @Script = params['Script']
         end
       end
 
@@ -15628,10 +15754,12 @@ module TencentCloud
         # @type WarehouseName: String
         # @param PartitionNumber: <p>分区置放群组分区</p>
         # @type PartitionNumber: Integer
+        # @param NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        # @type NodeType: String
 
-        attr_accessor :TimeUnit, :TimeSpan, :InstanceId, :PayMode, :ClientToken, :PreExecutedFileSettings, :TaskCount, :CoreCount, :UnNecessaryNodeList, :RouterCount, :SoftDeployInfo, :ServiceNodeInfo, :DisasterRecoverGroupIds, :Tags, :HardwareResourceType, :PodSpec, :ClickHouseClusterName, :ClickHouseClusterType, :YarnNodeLabel, :PodParameter, :MasterCount, :StartServiceAfterScaleOut, :ZoneId, :SubnetId, :ScaleOutServiceConfAssign, :AutoRenew, :ResourceBaseType, :ComputeResourceId, :ComputeResourceAdvanceParams, :NodeMarks, :WarehouseName, :PartitionNumber
+        attr_accessor :TimeUnit, :TimeSpan, :InstanceId, :PayMode, :ClientToken, :PreExecutedFileSettings, :TaskCount, :CoreCount, :UnNecessaryNodeList, :RouterCount, :SoftDeployInfo, :ServiceNodeInfo, :DisasterRecoverGroupIds, :Tags, :HardwareResourceType, :PodSpec, :ClickHouseClusterName, :ClickHouseClusterType, :YarnNodeLabel, :PodParameter, :MasterCount, :StartServiceAfterScaleOut, :ZoneId, :SubnetId, :ScaleOutServiceConfAssign, :AutoRenew, :ResourceBaseType, :ComputeResourceId, :ComputeResourceAdvanceParams, :NodeMarks, :WarehouseName, :PartitionNumber, :NodeType
 
-        def initialize(timeunit=nil, timespan=nil, instanceid=nil, paymode=nil, clienttoken=nil, preexecutedfilesettings=nil, taskcount=nil, corecount=nil, unnecessarynodelist=nil, routercount=nil, softdeployinfo=nil, servicenodeinfo=nil, disasterrecovergroupids=nil, tags=nil, hardwareresourcetype=nil, podspec=nil, clickhouseclustername=nil, clickhouseclustertype=nil, yarnnodelabel=nil, podparameter=nil, mastercount=nil, startserviceafterscaleout=nil, zoneid=nil, subnetid=nil, scaleoutserviceconfassign=nil, autorenew=nil, resourcebasetype=nil, computeresourceid=nil, computeresourceadvanceparams=nil, nodemarks=nil, warehousename=nil, partitionnumber=nil)
+        def initialize(timeunit=nil, timespan=nil, instanceid=nil, paymode=nil, clienttoken=nil, preexecutedfilesettings=nil, taskcount=nil, corecount=nil, unnecessarynodelist=nil, routercount=nil, softdeployinfo=nil, servicenodeinfo=nil, disasterrecovergroupids=nil, tags=nil, hardwareresourcetype=nil, podspec=nil, clickhouseclustername=nil, clickhouseclustertype=nil, yarnnodelabel=nil, podparameter=nil, mastercount=nil, startserviceafterscaleout=nil, zoneid=nil, subnetid=nil, scaleoutserviceconfassign=nil, autorenew=nil, resourcebasetype=nil, computeresourceid=nil, computeresourceadvanceparams=nil, nodemarks=nil, warehousename=nil, partitionnumber=nil, nodetype=nil)
           @TimeUnit = timeunit
           @TimeSpan = timespan
           @InstanceId = instanceid
@@ -15664,6 +15792,7 @@ module TencentCloud
           @NodeMarks = nodemarks
           @WarehouseName = warehousename
           @PartitionNumber = partitionnumber
+          @NodeType = nodetype
         end
 
         def deserialize(params)
@@ -15725,6 +15854,7 @@ module TencentCloud
           end
           @WarehouseName = params['WarehouseName']
           @PartitionNumber = params['PartitionNumber']
+          @NodeType = params['NodeType']
         end
       end
 
@@ -17025,31 +17155,28 @@ module TencentCloud
 
       # TerminateClusterNodes请求参数结构体
       class TerminateClusterNodesRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param CvmInstanceIds: 销毁资源列表
+        # @param CvmInstanceIds: <p>销毁资源列表</p>
         # @type CvmInstanceIds: Array
-        # @param NodeFlag: 销毁节点类型取值范围：
-        #   <li>MASTER</li>
-        #   <li>TASK</li>
-        #   <li>CORE</li>
-        #   <li>ROUTER</li>
+        # @param NodeFlag: <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
         # @type NodeFlag: String
-        # @param GraceDownFlag: 优雅缩容开关
-        #   <li>true:开启</li>
-        #   <li>false:不开启</li>
+        # @param GraceDownFlag: <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
         # @type GraceDownFlag: Boolean
-        # @param GraceDownTime: 优雅缩容等待时间,时间范围60到1800  单位秒
+        # @param GraceDownTime: <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
         # @type GraceDownTime: Integer
+        # @param PreScaleInScriptConfig: <p>节点缩容前脚本</p>
+        # @type PreScaleInScriptConfig: :class:`Tencentcloud::Emr.v20190103.models.PreScaleInScriptConfig`
 
-        attr_accessor :InstanceId, :CvmInstanceIds, :NodeFlag, :GraceDownFlag, :GraceDownTime
+        attr_accessor :InstanceId, :CvmInstanceIds, :NodeFlag, :GraceDownFlag, :GraceDownTime, :PreScaleInScriptConfig
 
-        def initialize(instanceid=nil, cvminstanceids=nil, nodeflag=nil, gracedownflag=nil, gracedowntime=nil)
+        def initialize(instanceid=nil, cvminstanceids=nil, nodeflag=nil, gracedownflag=nil, gracedowntime=nil, prescaleinscriptconfig=nil)
           @InstanceId = instanceid
           @CvmInstanceIds = cvminstanceids
           @NodeFlag = nodeflag
           @GraceDownFlag = gracedownflag
           @GraceDownTime = gracedowntime
+          @PreScaleInScriptConfig = prescaleinscriptconfig
         end
 
         def deserialize(params)
@@ -17058,12 +17185,16 @@ module TencentCloud
           @NodeFlag = params['NodeFlag']
           @GraceDownFlag = params['GraceDownFlag']
           @GraceDownTime = params['GraceDownTime']
+          unless params['PreScaleInScriptConfig'].nil?
+            @PreScaleInScriptConfig = PreScaleInScriptConfig.new
+            @PreScaleInScriptConfig.deserialize(params['PreScaleInScriptConfig'])
+          end
         end
       end
 
       # TerminateClusterNodes返回参数结构体
       class TerminateClusterNodesResponse < TencentCloud::Common::AbstractModel
-        # @param FlowId: 缩容流程ID。
+        # @param FlowId: <p>缩容流程ID。</p>
         # @type FlowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
