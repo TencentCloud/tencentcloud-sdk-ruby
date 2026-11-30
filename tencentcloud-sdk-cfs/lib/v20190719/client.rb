@@ -53,6 +53,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 绑定访问凭证
+
+        # @param request: Request instance for BindAccessCert.
+        # @type request: :class:`Tencentcloud::cfs::V20190719::BindAccessCertRequest`
+        # @rtype: :class:`Tencentcloud::cfs::V20190719::BindAccessCertResponse`
+        def BindAccessCert(request)
+          body = send_request('BindAccessCert', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BindAccessCertResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 文件系统绑定快照策略，可以同时绑定多个fs，一个fs 只能跟一个策略绑定
 
         # @param request: Request instance for BindAutoSnapshotPolicy.
@@ -389,6 +413,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除访问凭证
+
+        # @param request: Request instance for DeleteAccessCert.
+        # @type request: :class:`Tencentcloud::cfs::V20190719::DeleteAccessCertRequest`
+        # @rtype: :class:`Tencentcloud::cfs::V20190719::DeleteAccessCertResponse`
+        def DeleteAccessCert(request)
+          body = send_request('DeleteAccessCert', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteAccessCertResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除指定自动删除策略
 
         # @param request: Request instance for DeleteAutoDeletePolicy.
@@ -641,6 +689,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteUserQuotaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询访问凭证列表
+
+        # @param request: Request instance for DescribeAccessCerts.
+        # @type request: :class:`Tencentcloud::cfs::V20190719::DescribeAccessCertsRequest`
+        # @rtype: :class:`Tencentcloud::cfs::V20190719::DescribeAccessCertsResponse`
+        def DescribeAccessCerts(request)
+          body = send_request('DescribeAccessCerts', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAccessCertsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1162,6 +1234,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 下载访问凭证
+
+        # @param request: Request instance for DownloadAccessCert.
+        # @type request: :class:`Tencentcloud::cfs::V20190719::DownloadAccessCertRequest`
+        # @rtype: :class:`Tencentcloud::cfs::V20190719::DownloadAccessCertResponse`
+        def DownloadAccessCert(request)
+          body = send_request('DownloadAccessCert', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DownloadAccessCertResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改自动删除策略名称或清理路径
 
         # @param request: Request instance for ModifyAutoDeletePolicy.
@@ -1452,6 +1548,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 解绑访问凭证
+
+        # @param request: Request instance for UnbindAccessCert.
+        # @type request: :class:`Tencentcloud::cfs::V20190719::UnbindAccessCertRequest`
+        # @rtype: :class:`Tencentcloud::cfs::V20190719::UnbindAccessCertResponse`
+        def UnbindAccessCert(request)
+          body = send_request('UnbindAccessCert', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UnbindAccessCertResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 解除文件系统绑定的快照策略
 
         # @param request: Request instance for UnbindAutoSnapshotPolicy.
@@ -1462,6 +1582,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = UnbindAutoSnapshotPolicyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新访问凭证描述信息
+
+        # @param request: Request instance for UpdateAccessCert.
+        # @type request: :class:`Tencentcloud::cfs::V20190719::UpdateAccessCertRequest`
+        # @rtype: :class:`Tencentcloud::cfs::V20190719::UpdateAccessCertResponse`
+        def UpdateAccessCert(request)
+          body = send_request('UpdateAccessCert', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateAccessCertResponse.new
             model.deserialize(response['Response'])
             model
           else

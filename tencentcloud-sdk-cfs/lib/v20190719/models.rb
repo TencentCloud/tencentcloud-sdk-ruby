@@ -373,6 +373,42 @@ module TencentCloud
         end
       end
 
+      # BindAccessCert请求参数结构体
+      class BindAccessCertRequest < TencentCloud::Common::AbstractModel
+        # @param CertId: 访问凭证ID
+        # @type CertId: String
+        # @param FileSystemId: 文件系统 ID
+        # @type FileSystemId: String
+
+        attr_accessor :CertId, :FileSystemId
+
+        def initialize(certid=nil, filesystemid=nil)
+          @CertId = certid
+          @FileSystemId = filesystemid
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @FileSystemId = params['FileSystemId']
+        end
+      end
+
+      # BindAccessCert返回参数结构体
+      class BindAccessCertResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # BindAutoSnapshotPolicy请求参数结构体
       class BindAutoSnapshotPolicyRequest < TencentCloud::Common::AbstractModel
         # @param AutoSnapshotPolicyId: 需要解绑的文件系统ID列表，用"," 分割，文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
@@ -431,6 +467,101 @@ module TencentCloud
         def deserialize(params)
           @Name = params['Name']
           @Region = params['Region']
+        end
+      end
+
+      # CFS文件系统访问凭证绑定的文件系统列表
+      class CFSCertBindFileSystems < TencentCloud::Common::AbstractModel
+        # @param FileSystemId: <p>文件系统ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FileSystemId: String
+        # @param Status: <p>文件系统访问凭证状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param CreateTime: <p>创建时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param UpdateTime: <p>更新时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: String
+
+        attr_accessor :FileSystemId, :Status, :CreateTime, :UpdateTime
+
+        def initialize(filesystemid=nil, status=nil, createtime=nil, updatetime=nil)
+          @FileSystemId = filesystemid
+          @Status = status
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @FileSystemId = params['FileSystemId']
+          @Status = params['Status']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # CFS文件系统访问凭证列表
+      class CFSCerts < TencentCloud::Common::AbstractModel
+        # @param CertId: <p>访问凭证ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertId: String
+        # @param CertDesc: <p>访问凭证描述</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertDesc: String
+        # @param Status: <p>访问凭证状态:<br>Activating<br>Activated<br>Deactivating<br>Deactivated<br>Deleting<br>Deleted<br>Unknown</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param OperatorUin: <p>访问凭证创建人</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OperatorUin: String
+        # @param CertHash: <p>访问凭证Hash</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertHash: String
+        # @param CreateTime: <p>创建时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param UpdateTime: <p>更新时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: String
+        # @param BindFileSystems: <p>访问凭证绑定的文件系统列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BindFileSystems: Array
+        # @param Type: <p>访问凭证类型</p>
+        # @type Type: String
+
+        attr_accessor :CertId, :CertDesc, :Status, :OperatorUin, :CertHash, :CreateTime, :UpdateTime, :BindFileSystems, :Type
+
+        def initialize(certid=nil, certdesc=nil, status=nil, operatoruin=nil, certhash=nil, createtime=nil, updatetime=nil, bindfilesystems=nil, type=nil)
+          @CertId = certid
+          @CertDesc = certdesc
+          @Status = status
+          @OperatorUin = operatoruin
+          @CertHash = certhash
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+          @BindFileSystems = bindfilesystems
+          @Type = type
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @CertDesc = params['CertDesc']
+          @Status = params['Status']
+          @OperatorUin = params['OperatorUin']
+          @CertHash = params['CertHash']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+          unless params['BindFileSystems'].nil?
+            @BindFileSystems = []
+            params['BindFileSystems'].each do |i|
+              cfscertbindfilesystems_tmp = CFSCertBindFileSystems.new
+              cfscertbindfilesystems_tmp.deserialize(i)
+              @BindFileSystems << cfscertbindfilesystems_tmp
+            end
+          end
+          @Type = params['Type']
         end
       end
 
@@ -646,6 +777,8 @@ module TencentCloud
         # @type FsName: String
         # @param Encrypted: <p>文件系统是否加密，若留空则默认为不加密</p>
         # @type Encrypted: Boolean
+        # @param KmsKeyId: <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+        # @type KmsKeyId: String
         # @param ResourceTags: <p>文件系统标签</p>
         # @type ResourceTags: Array
         # @param ClientToken: <p>用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。用于保证请求幂等性的字符串失效时间为2小时。</p>
@@ -669,9 +802,9 @@ module TencentCloud
         # @param Scenario: <p>业务场景。</p><p>枚举值：</p><ul><li>AgentSandbox： 创建 AgentCFS 时必传</li></ul>
         # @type Scenario: String
 
-        attr_accessor :Zone, :NetInterface, :PGroupId, :Protocol, :StorageType, :VpcId, :SubnetId, :MountIP, :FsName, :Encrypted, :ResourceTags, :ClientToken, :CcnId, :CidrBlock, :Capacity, :SnapshotId, :AutoSnapshotPolicyId, :EnableAutoScaleUp, :CfsVersion, :MetaType, :Scenario
+        attr_accessor :Zone, :NetInterface, :PGroupId, :Protocol, :StorageType, :VpcId, :SubnetId, :MountIP, :FsName, :Encrypted, :KmsKeyId, :ResourceTags, :ClientToken, :CcnId, :CidrBlock, :Capacity, :SnapshotId, :AutoSnapshotPolicyId, :EnableAutoScaleUp, :CfsVersion, :MetaType, :Scenario
 
-        def initialize(zone=nil, netinterface=nil, pgroupid=nil, protocol=nil, storagetype=nil, vpcid=nil, subnetid=nil, mountip=nil, fsname=nil, encrypted=nil, resourcetags=nil, clienttoken=nil, ccnid=nil, cidrblock=nil, capacity=nil, snapshotid=nil, autosnapshotpolicyid=nil, enableautoscaleup=nil, cfsversion=nil, metatype=nil, scenario=nil)
+        def initialize(zone=nil, netinterface=nil, pgroupid=nil, protocol=nil, storagetype=nil, vpcid=nil, subnetid=nil, mountip=nil, fsname=nil, encrypted=nil, kmskeyid=nil, resourcetags=nil, clienttoken=nil, ccnid=nil, cidrblock=nil, capacity=nil, snapshotid=nil, autosnapshotpolicyid=nil, enableautoscaleup=nil, cfsversion=nil, metatype=nil, scenario=nil)
           @Zone = zone
           @NetInterface = netinterface
           @PGroupId = pgroupid
@@ -682,6 +815,7 @@ module TencentCloud
           @MountIP = mountip
           @FsName = fsname
           @Encrypted = encrypted
+          @KmsKeyId = kmskeyid
           @ResourceTags = resourcetags
           @ClientToken = clienttoken
           @CcnId = ccnid
@@ -706,6 +840,7 @@ module TencentCloud
           @MountIP = params['MountIP']
           @FsName = params['FsName']
           @Encrypted = params['Encrypted']
+          @KmsKeyId = params['KmsKeyId']
           unless params['ResourceTags'].nil?
             @ResourceTags = []
             params['ResourceTags'].each do |i|
@@ -1529,6 +1664,42 @@ module TencentCloud
         end
       end
 
+      # DeleteAccessCert请求参数结构体
+      class DeleteAccessCertRequest < TencentCloud::Common::AbstractModel
+        # @param CertId: 访问凭证ID
+        # @type CertId: String
+
+        attr_accessor :CertId
+
+        def initialize(certid=nil)
+          @CertId = certid
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+        end
+      end
+
+      # DeleteAccessCert返回参数结构体
+      class DeleteAccessCertResponse < TencentCloud::Common::AbstractModel
+        # @param CertId: 凭证唯一标识
+        # @type CertId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CertId, :RequestId
+
+        def initialize(certid=nil, requestid=nil)
+          @CertId = certid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteAutoDeletePolicy请求参数结构体
       class DeleteAutoDeletePolicyRequest < TencentCloud::Common::AbstractModel
         # @param FileSystemId: <p>文件系统 ID</p>
@@ -1930,6 +2101,65 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAccessCerts请求参数结构体
+      class DescribeAccessCertsRequest < TencentCloud::Common::AbstractModel
+        # @param CertDesc: <p>访问凭证描述</p>
+        # @type CertDesc: String
+        # @param CertIds: <p>访问凭证ID列表</p>
+        # @type CertIds: Array
+        # @param Offset: <p>起始位置</p>
+        # @type Offset: Integer
+        # @param Limit: <p>长度</p>
+        # @type Limit: Integer
+
+        attr_accessor :CertDesc, :CertIds, :Offset, :Limit
+
+        def initialize(certdesc=nil, certids=nil, offset=nil, limit=nil)
+          @CertDesc = certdesc
+          @CertIds = certids
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @CertDesc = params['CertDesc']
+          @CertIds = params['CertIds']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeAccessCerts返回参数结构体
+      class DescribeAccessCertsResponse < TencentCloud::Common::AbstractModel
+        # @param Certs: <p>访问凭证列表</p>
+        # @type Certs: Array
+        # @param TotalCount: <p>访问凭证数量</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Certs, :TotalCount, :RequestId
+
+        def initialize(certs=nil, totalcount=nil, requestid=nil)
+          @Certs = certs
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Certs'].nil?
+            @Certs = []
+            params['Certs'].each do |i|
+              cfscerts_tmp = CFSCerts.new
+              cfscerts_tmp.deserialize(i)
+              @Certs << cfscerts_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end
@@ -3167,6 +3397,50 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DownloadAccessCert请求参数结构体
+      class DownloadAccessCertRequest < TencentCloud::Common::AbstractModel
+        # @param CertId: <p>访问凭证ID</p>
+        # @type CertId: String
+        # @param AccessMode: <p>凭证读写类型。其中，通用凭证控制仅支持下载读写凭证，配置 RO 下载将不生效，文件后缀为.pem；Turbo凭证支持下载读写凭证、只读凭证，文件后缀.key。</p><p>枚举值：</p><ul><li>RO： 只读凭证，仅Turbo系列文件系统支持，通用系列文件凭证配置后不生效。</li><li>RW： 读写凭证。</li></ul><p>默认值：RW</p>
+        # @type AccessMode: String
+
+        attr_accessor :CertId, :AccessMode
+
+        def initialize(certid=nil, accessmode=nil)
+          @CertId = certid
+          @AccessMode = accessmode
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @AccessMode = params['AccessMode']
+        end
+      end
+
+      # DownloadAccessCert返回参数结构体
+      class DownloadAccessCertResponse < TencentCloud::Common::AbstractModel
+        # @param CertData: <p>访问凭证</p>
+        # @type CertData: String
+        # @param CertId: <p>访问凭证ID</p>
+        # @type CertId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CertData, :CertId, :RequestId
+
+        def initialize(certdata=nil, certid=nil, requestid=nil)
+          @CertData = certdata
+          @CertId = certid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @CertData = params['CertData']
+          @CertId = params['CertId']
           @RequestId = params['RequestId']
         end
       end
@@ -4755,6 +5029,42 @@ module TencentCloud
         end
       end
 
+      # UnbindAccessCert请求参数结构体
+      class UnbindAccessCertRequest < TencentCloud::Common::AbstractModel
+        # @param CertId: 访问凭证ID
+        # @type CertId: String
+        # @param FileSystemId: 文件系统 ID
+        # @type FileSystemId: String
+
+        attr_accessor :CertId, :FileSystemId
+
+        def initialize(certid=nil, filesystemid=nil)
+          @CertId = certid
+          @FileSystemId = filesystemid
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @FileSystemId = params['FileSystemId']
+        end
+      end
+
+      # UnbindAccessCert返回参数结构体
+      class UnbindAccessCertResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # UnbindAutoSnapshotPolicy请求参数结构体
       class UnbindAutoSnapshotPolicyRequest < TencentCloud::Common::AbstractModel
         # @param FileSystemIds: 需要解绑的文件系统ID列表，用"," 分割，文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
@@ -4791,6 +5101,42 @@ module TencentCloud
 
         def deserialize(params)
           @AutoSnapshotPolicyId = params['AutoSnapshotPolicyId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # UpdateAccessCert请求参数结构体
+      class UpdateAccessCertRequest < TencentCloud::Common::AbstractModel
+        # @param CertId: <p>访问凭证ID</p>
+        # @type CertId: String
+        # @param CertDesc: <p>访问凭证描述</p>
+        # @type CertDesc: String
+
+        attr_accessor :CertId, :CertDesc
+
+        def initialize(certid=nil, certdesc=nil)
+          @CertId = certid
+          @CertDesc = certdesc
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @CertDesc = params['CertDesc']
+        end
+      end
+
+      # UpdateAccessCert返回参数结构体
+      class UpdateAccessCertResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end

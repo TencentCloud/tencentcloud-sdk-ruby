@@ -2456,22 +2456,25 @@ module TencentCloud
 
       # 工蜂 Webhook 来源配置。
       class AppTriggerGongfengWebhookConfig < TencentCloud::Common::AbstractModel
-        # @param EventList: 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+        # @param EventList: <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
         # @type EventList: Array
-        # @param ProjectId: 工蜂项目 ID 或项目路径，不能为空。
+        # @param ProjectId: <p>工蜂项目 ID 或项目路径，不能为空。</p>
         # @type ProjectId: String
-        # @param BranchRuleList: 分支规则列表，最多 20 个；空表示全部分支。
+        # @param BranchRuleList: <p>分支规则列表，最多 20 个；空表示全部分支。</p>
         # @type BranchRuleList: Array
-        # @param MRActionList: 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+        # @param MRActionList: <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
         # @type MRActionList: Array
+        # @param ProjectName: <p>项目名称</p>
+        # @type ProjectName: String
 
-        attr_accessor :EventList, :ProjectId, :BranchRuleList, :MRActionList
+        attr_accessor :EventList, :ProjectId, :BranchRuleList, :MRActionList, :ProjectName
 
-        def initialize(eventlist=nil, projectid=nil, branchrulelist=nil, mractionlist=nil)
+        def initialize(eventlist=nil, projectid=nil, branchrulelist=nil, mractionlist=nil, projectname=nil)
           @EventList = eventlist
           @ProjectId = projectid
           @BranchRuleList = branchrulelist
           @MRActionList = mractionlist
+          @ProjectName = projectname
         end
 
         def deserialize(params)
@@ -2479,6 +2482,7 @@ module TencentCloud
           @ProjectId = params['ProjectId']
           @BranchRuleList = params['BranchRuleList']
           @MRActionList = params['MRActionList']
+          @ProjectName = params['ProjectName']
         end
       end
 
@@ -2886,21 +2890,25 @@ module TencentCloud
 
       # TAPD Webhook 来源配置。
       class AppTriggerTAPDWebhookConfig < TencentCloud::Common::AbstractModel
-        # @param EventList: 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+        # @param EventList: <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
         # @type EventList: Array
-        # @param ProjectId: TAPD 项目 ID，不能为空。
+        # @param ProjectId: <p>TAPD 项目 ID，不能为空。</p>
         # @type ProjectId: String
+        # @param ProjectName: <p>项目名称</p>
+        # @type ProjectName: String
 
-        attr_accessor :EventList, :ProjectId
+        attr_accessor :EventList, :ProjectId, :ProjectName
 
-        def initialize(eventlist=nil, projectid=nil)
+        def initialize(eventlist=nil, projectid=nil, projectname=nil)
           @EventList = eventlist
           @ProjectId = projectid
+          @ProjectName = projectname
         end
 
         def deserialize(params)
           @EventList = params['EventList']
           @ProjectId = params['ProjectId']
+          @ProjectName = params['ProjectName']
         end
       end
 
@@ -9172,8 +9180,8 @@ module TencentCloud
 
         attr_accessor :FirstRecordId, :HasMoreAfter, :HasMoreBefore, :LastRecordId, :MessageList, :Messages, :RecordSummaryList, :ResetInfo, :RequestId
         extend Gem::Deprecate
-        deprecate :Messages, :none, 2026, 11
-        deprecate :Messages=, :none, 2026, 11
+        deprecate :Messages, :none, 2026, 12
+        deprecate :Messages=, :none, 2026, 12
 
         def initialize(firstrecordid=nil, hasmoreafter=nil, hasmorebefore=nil, lastrecordid=nil, messagelist=nil, messages=nil, recordsummarylist=nil, resetinfo=nil, requestid=nil)
           @FirstRecordId = firstrecordid

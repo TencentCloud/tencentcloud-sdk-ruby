@@ -6170,6 +6170,78 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 主机资产指纹-软件应用列表
+
+        # @param request: Request instance for DescribeCWPMachineApps.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineAppsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineAppsResponse`
+        def DescribeCWPMachineApps(request)
+          body = send_request('DescribeCWPMachineApps', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineAppsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-内核模块列表
+
+        # @param request: Request instance for DescribeCWPMachineCoreModules.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineCoreModulesRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineCoreModulesResponse`
+        def DescribeCWPMachineCoreModules(request)
+          body = send_request('DescribeCWPMachineCoreModules', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineCoreModulesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-数据库列表
+
+        # @param request: Request instance for DescribeCWPMachineDatabases.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineDatabasesRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineDatabasesResponse`
+        def DescribeCWPMachineDatabases(request)
+          body = send_request('DescribeCWPMachineDatabases', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineDatabasesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 主机详情
 
         # @param request: Request instance for DescribeCWPMachineDetail.
@@ -6194,6 +6266,78 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 主机资产指纹-环境变量列表
+
+        # @param request: Request instance for DescribeCWPMachineEnvs.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineEnvsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineEnvsResponse`
+        def DescribeCWPMachineEnvs(request)
+          body = send_request('DescribeCWPMachineEnvs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineEnvsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-启动服务列表
+
+        # @param request: Request instance for DescribeCWPMachineInitServices.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineInitServicesRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineInitServicesResponse`
+        def DescribeCWPMachineInitServices(request)
+          body = send_request('DescribeCWPMachineInitServices', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineInitServicesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-Jar包列表
+
+        # @param request: Request instance for DescribeCWPMachineJars.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineJarsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineJarsResponse`
+        def DescribeCWPMachineJars(request)
+          body = send_request('DescribeCWPMachineJars', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineJarsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询可筛选操作系统列表.
 
         # @param request: Request instance for DescribeCWPMachineOsList.
@@ -6204,6 +6348,270 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeCWPMachineOsListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-计划任务列表
+
+        # @param request: Request instance for DescribeCWPMachinePlanTasks.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachinePlanTasksRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachinePlanTasksResponse`
+        def DescribeCWPMachinePlanTasks(request)
+          body = send_request('DescribeCWPMachinePlanTasks', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachinePlanTasksResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-端口
+
+        # @param request: Request instance for DescribeCWPMachinePorts.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachinePortsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachinePortsResponse`
+        def DescribeCWPMachinePorts(request)
+          body = send_request('DescribeCWPMachinePorts', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachinePortsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-进程列表
+
+        # @param request: Request instance for DescribeCWPMachineProcess.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineProcessRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineProcessResponse`
+        def DescribeCWPMachineProcess(request)
+          body = send_request('DescribeCWPMachineProcess', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineProcessResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-系统安装包列表
+
+        # @param request: Request instance for DescribeCWPMachineSystemPkgs.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineSystemPkgsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineSystemPkgsResponse`
+        def DescribeCWPMachineSystemPkgs(request)
+          body = send_request('DescribeCWPMachineSystemPkgs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineSystemPkgsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-资源监控列表
+
+        # @param request: Request instance for DescribeCWPMachineSystems.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineSystemsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineSystemsResponse`
+        def DescribeCWPMachineSystems(request)
+          body = send_request('DescribeCWPMachineSystems', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineSystemsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机列表
+
+        # @param request: Request instance for DescribeCWPMachineUsers.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineUsersRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineUsersResponse`
+        def DescribeCWPMachineUsers(request)
+          body = send_request('DescribeCWPMachineUsers', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineUsersResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 统计主机防护版本数量
+
+        # @param request: Request instance for DescribeCWPMachineVersionStatistics.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineVersionStatisticsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineVersionStatisticsResponse`
+        def DescribeCWPMachineVersionStatistics(request)
+          body = send_request('DescribeCWPMachineVersionStatistics', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineVersionStatisticsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-Web应用列表
+
+        # @param request: Request instance for DescribeCWPMachineWebApps.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebAppsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebAppsResponse`
+        def DescribeCWPMachineWebApps(request)
+          body = send_request('DescribeCWPMachineWebApps', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineWebAppsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-Web框架列表
+
+        # @param request: Request instance for DescribeCWPMachineWebFrames.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebFramesRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebFramesResponse`
+        def DescribeCWPMachineWebFrames(request)
+          body = send_request('DescribeCWPMachineWebFrames', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineWebFramesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-Web站点列表
+
+        # @param request: Request instance for DescribeCWPMachineWebLocations.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebLocationsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebLocationsResponse`
+        def DescribeCWPMachineWebLocations(request)
+          body = send_request('DescribeCWPMachineWebLocations', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineWebLocationsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 主机资产指纹-Web应用列表
+
+        # @param request: Request instance for DescribeCWPMachineWebServices.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebServicesRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPMachineWebServicesResponse`
+        def DescribeCWPMachineWebServices(request)
+          body = send_request('DescribeCWPMachineWebServices', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPMachineWebServicesResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -13981,6 +14389,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeVulComponentRelateHostResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+
+        # @param request: Request instance for DescribeVulFixRecommendList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeVulFixRecommendListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeVulFixRecommendListResponse`
+        def DescribeVulFixRecommendList(request)
+          body = send_request('DescribeVulFixRecommendList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeVulFixRecommendListResponse.new
             model.deserialize(response['Response'])
             model
           else

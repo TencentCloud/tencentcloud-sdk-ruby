@@ -307,6 +307,46 @@ module TencentCloud
         end
       end
 
+      # 分析智能体健康度汇总（列表页、详情页、检查页共用）。HealthStatus 由计数推导：Stale 或从未成功检查过返回 UNCHECKED；BlockerCount>0 返回 NEEDS_ACTION；SuggestionCount>0 返回 IMPROVABLE；否则 GOOD。
+      class AnalysisAgentHealth < TencentCloud::Common::AbstractModel
+        # @param HealthStatus: 健康状态。取值：NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED
+        # @type HealthStatus: String
+        # @param Stale: 检查后智能体配置或绑定资产有变化，结果已过期
+        # @type Stale: Boolean
+        # @param BlockerCount: BLOCKER 级别结论数
+        # @type BlockerCount: Integer
+        # @param SuggestionCount: SUGGESTION 级别结论数
+        # @type SuggestionCount: Integer
+        # @param HintCount: HINT 级别结论数
+        # @type HintCount: Integer
+        # @param LastCheckTime: 最近一次成功检查的完成时间，毫秒时间戳；从未成功检查过为 0
+        # @type LastCheckTime: String
+        # @param RunningCheckId: 进行中的检查 ID；空串表示没有进行中的检查
+        # @type RunningCheckId: String
+
+        attr_accessor :HealthStatus, :Stale, :BlockerCount, :SuggestionCount, :HintCount, :LastCheckTime, :RunningCheckId
+
+        def initialize(healthstatus=nil, stale=nil, blockercount=nil, suggestioncount=nil, hintcount=nil, lastchecktime=nil, runningcheckid=nil)
+          @HealthStatus = healthstatus
+          @Stale = stale
+          @BlockerCount = blockercount
+          @SuggestionCount = suggestioncount
+          @HintCount = hintcount
+          @LastCheckTime = lastchecktime
+          @RunningCheckId = runningcheckid
+        end
+
+        def deserialize(params)
+          @HealthStatus = params['HealthStatus']
+          @Stale = params['Stale']
+          @BlockerCount = params['BlockerCount']
+          @SuggestionCount = params['SuggestionCount']
+          @HintCount = params['HintCount']
+          @LastCheckTime = params['LastCheckTime']
+          @RunningCheckId = params['RunningCheckId']
+        end
+      end
+
       # 分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
       class AnalysisSpaceListItem < TencentCloud::Common::AbstractModel
         # @param AnalysisSpaceId: <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
@@ -339,10 +379,16 @@ module TencentCloud
         # @param ModifyTime: <p>最新更新时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ModifyTime: String
+        # @param Health: 健康度汇总（2026-11），用于列表页健康状态标签。
+        # @type Health: :class:`Tencentcloud::Databuddy.v20260715.models.AnalysisAgentHealth`
+        # @param PrepareStatus: <p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
+        # @type PrepareStatus: String
+        # @param PrepareError: <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+        # @type PrepareError: String
 
-        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :SpaceType, :ComputeResourceId, :ClusterType, :OwnerName, :Avatar, :UpdateUserUin, :ModifyTime
+        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :SpaceType, :ComputeResourceId, :ClusterType, :OwnerName, :Avatar, :UpdateUserUin, :ModifyTime, :Health, :PrepareStatus, :PrepareError
 
-        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, ownername=nil, avatar=nil, updateuseruin=nil, modifytime=nil)
+        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, ownername=nil, avatar=nil, updateuseruin=nil, modifytime=nil, health=nil, preparestatus=nil, prepareerror=nil)
           @AnalysisSpaceId = analysisspaceid
           @Name = name
           @Description = description
@@ -355,6 +401,9 @@ module TencentCloud
           @Avatar = avatar
           @UpdateUserUin = updateuseruin
           @ModifyTime = modifytime
+          @Health = health
+          @PrepareStatus = preparestatus
+          @PrepareError = prepareerror
         end
 
         def deserialize(params)
@@ -370,6 +419,12 @@ module TencentCloud
           @Avatar = params['Avatar']
           @UpdateUserUin = params['UpdateUserUin']
           @ModifyTime = params['ModifyTime']
+          unless params['Health'].nil?
+            @Health = AnalysisAgentHealth.new
+            @Health.deserialize(params['Health'])
+          end
+          @PrepareStatus = params['PrepareStatus']
+          @PrepareError = params['PrepareError']
         end
       end
 
@@ -1485,10 +1540,14 @@ module TencentCloud
         # @type WelcomeMessage: String
         # @param Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
         # @type Avatar: String
+        # @param AsyncPrepare: <p>是否在后台准备数据资产（可选，默认 false）：true 时请求内只做参数校验，智能体置为 PREPARING 后立即返回，资源校验、写入和知识库同步在后台完成，前端轮询 GetAnalysisSpace 的 PrepareStatus；不传保持同步行为</p>
+        # @type AsyncPrepare: Boolean
+        # @param ReportStyle: <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。不传时按当前租户默认规则处理。</p>
+        # @type ReportStyle: String
 
-        attr_accessor :WorkspaceId, :Name, :Description, :Resources, :ExampleQuestions, :SpaceType, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :Avatar
+        attr_accessor :WorkspaceId, :Name, :Description, :Resources, :ExampleQuestions, :SpaceType, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :Avatar, :AsyncPrepare, :ReportStyle
 
-        def initialize(workspaceid=nil, name=nil, description=nil, resources=nil, examplequestions=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, avatar=nil)
+        def initialize(workspaceid=nil, name=nil, description=nil, resources=nil, examplequestions=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, avatar=nil, asyncprepare=nil, reportstyle=nil)
           @WorkspaceId = workspaceid
           @Name = name
           @Description = description
@@ -1500,6 +1559,8 @@ module TencentCloud
           @HomepageImage = homepageimage
           @WelcomeMessage = welcomemessage
           @Avatar = avatar
+          @AsyncPrepare = asyncprepare
+          @ReportStyle = reportstyle
         end
 
         def deserialize(params)
@@ -1521,6 +1582,8 @@ module TencentCloud
           @HomepageImage = params['HomepageImage']
           @WelcomeMessage = params['WelcomeMessage']
           @Avatar = params['Avatar']
+          @AsyncPrepare = params['AsyncPrepare']
+          @ReportStyle = params['ReportStyle']
         end
       end
 
@@ -1551,15 +1614,19 @@ module TencentCloud
       class CreateAnalysisSpaceRsp < TencentCloud::Common::AbstractModel
         # @param AnalysisSpaceId: 新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
         # @type AnalysisSpaceId: String
+        # @param PrepareStatus: <p>数据资产准备状态：同步执行时为 READY，后台准备时为 PREPARING</p>
+        # @type PrepareStatus: String
 
-        attr_accessor :AnalysisSpaceId
+        attr_accessor :AnalysisSpaceId, :PrepareStatus
 
-        def initialize(analysisspaceid=nil)
+        def initialize(analysisspaceid=nil, preparestatus=nil)
           @AnalysisSpaceId = analysisspaceid
+          @PrepareStatus = preparestatus
         end
 
         def deserialize(params)
           @AnalysisSpaceId = params['AnalysisSpaceId']
+          @PrepareStatus = params['PrepareStatus']
         end
       end
 
@@ -14957,8 +15024,8 @@ module TencentCloud
 
         attr_accessor :TaskTypeName, :Notebook, :TaskTypePropertyList, :RuntimePropertyList
         extend Gem::Deprecate
-        deprecate :Notebook, :none, 2026, 11
-        deprecate :Notebook=, :none, 2026, 11
+        deprecate :Notebook, :none, 2026, 12
+        deprecate :Notebook=, :none, 2026, 12
 
         def initialize(tasktypename=nil, notebook=nil, tasktypepropertylist=nil, runtimepropertylist=nil)
           @TaskTypeName = tasktypename
@@ -15009,14 +15076,14 @@ module TencentCloud
 
         attr_accessor :Source, :DisplayPath, :NotebookPath, :NotebookAbsolutePath
         extend Gem::Deprecate
-        deprecate :Source, :none, 2026, 11
-        deprecate :Source=, :none, 2026, 11
-        deprecate :DisplayPath, :none, 2026, 11
-        deprecate :DisplayPath=, :none, 2026, 11
-        deprecate :NotebookPath, :none, 2026, 11
-        deprecate :NotebookPath=, :none, 2026, 11
-        deprecate :NotebookAbsolutePath, :none, 2026, 11
-        deprecate :NotebookAbsolutePath=, :none, 2026, 11
+        deprecate :Source, :none, 2026, 12
+        deprecate :Source=, :none, 2026, 12
+        deprecate :DisplayPath, :none, 2026, 12
+        deprecate :DisplayPath=, :none, 2026, 12
+        deprecate :NotebookPath, :none, 2026, 12
+        deprecate :NotebookPath=, :none, 2026, 12
+        deprecate :NotebookAbsolutePath, :none, 2026, 12
+        deprecate :NotebookAbsolutePath=, :none, 2026, 12
 
         def initialize(source=nil, displaypath=nil, notebookpath=nil, notebookabsolutepath=nil)
           @Source = source
@@ -15251,10 +15318,12 @@ module TencentCloud
         # @type ShowSql: Integer
         # @param Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
         # @type Avatar: String
+        # @param ReportStyle: <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
+        # @type ReportStyle: String
 
-        attr_accessor :AnalysisSpaceId, :WorkspaceId, :ExampleQuestions, :Name, :Description, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :Avatar
+        attr_accessor :AnalysisSpaceId, :WorkspaceId, :ExampleQuestions, :Name, :Description, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :Avatar, :ReportStyle
 
-        def initialize(analysisspaceid=nil, workspaceid=nil, examplequestions=nil, name=nil, description=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, avatar=nil)
+        def initialize(analysisspaceid=nil, workspaceid=nil, examplequestions=nil, name=nil, description=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, avatar=nil, reportstyle=nil)
           @AnalysisSpaceId = analysisspaceid
           @WorkspaceId = workspaceid
           @ExampleQuestions = examplequestions
@@ -15266,6 +15335,7 @@ module TencentCloud
           @WelcomeMessage = welcomemessage
           @ShowSql = showsql
           @Avatar = avatar
+          @ReportStyle = reportstyle
         end
 
         def deserialize(params)
@@ -15280,6 +15350,7 @@ module TencentCloud
           @WelcomeMessage = params['WelcomeMessage']
           @ShowSql = params['ShowSql']
           @Avatar = params['Avatar']
+          @ReportStyle = params['ReportStyle']
         end
       end
 
@@ -17684,8 +17755,8 @@ module TencentCloud
 
         attr_accessor :WorkflowName, :WorkflowId, :RunUserUin, :Description, :OwnerUserName, :CreateUserUin
         extend Gem::Deprecate
-        deprecate :CreateUserUin, :none, 2026, 11
-        deprecate :CreateUserUin=, :none, 2026, 11
+        deprecate :CreateUserUin, :none, 2026, 12
+        deprecate :CreateUserUin=, :none, 2026, 12
 
         def initialize(workflowname=nil, workflowid=nil, runuseruin=nil, description=nil, ownerusername=nil, createuseruin=nil)
           @WorkflowName = workflowname

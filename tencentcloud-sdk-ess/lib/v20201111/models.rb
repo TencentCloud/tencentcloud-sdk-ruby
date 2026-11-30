@@ -105,10 +105,10 @@ module TencentCloud
 
         attr_accessor :AppId, :ProxyAppId, :ProxyOrganizationId, :ProxyOperator
         extend Gem::Deprecate
-        deprecate :ProxyAppId, :none, 2026, 11
-        deprecate :ProxyAppId=, :none, 2026, 11
-        deprecate :ProxyOperator, :none, 2026, 11
-        deprecate :ProxyOperator=, :none, 2026, 11
+        deprecate :ProxyAppId, :none, 2026, 12
+        deprecate :ProxyAppId=, :none, 2026, 12
+        deprecate :ProxyOperator, :none, 2026, 12
+        deprecate :ProxyOperator=, :none, 2026, 12
 
         def initialize(appid=nil, proxyappid=nil, proxyorganizationid=nil, proxyoperator=nil)
           @AppId = appid
@@ -699,8 +699,8 @@ module TencentCloud
 
         attr_accessor :UserInfo, :CertInfoCallback, :UserDefineSeal, :SealImgCallback, :CallbackUrl, :VerifyChannels, :LicenseType, :JumpUrl
         extend Gem::Deprecate
-        deprecate :CallbackUrl, :none, 2026, 11
-        deprecate :CallbackUrl=, :none, 2026, 11
+        deprecate :CallbackUrl, :none, 2026, 12
+        deprecate :CallbackUrl=, :none, 2026, 12
 
         def initialize(userinfo=nil, certinfocallback=nil, userdefineseal=nil, sealimgcallback=nil, callbackurl=nil, verifychannels=nil, licensetype=nil, jumpurl=nil)
           @UserInfo = userinfo
@@ -946,8 +946,8 @@ module TencentCloud
 
         attr_accessor :CallbackUrl, :Token, :CallbackKey, :CallbackToken
         extend Gem::Deprecate
-        deprecate :Token, :none, 2026, 11
-        deprecate :Token=, :none, 2026, 11
+        deprecate :Token, :none, 2026, 12
+        deprecate :Token=, :none, 2026, 12
 
         def initialize(callbackurl=nil, token=nil, callbackkey=nil, callbacktoken=nil)
           @CallbackUrl = callbackurl
@@ -977,12 +977,12 @@ module TencentCloud
 
         attr_accessor :ApplicationId, :OrganizationId, :OperatorId, :SubOrganizationId
         extend Gem::Deprecate
-        deprecate :ApplicationId, :none, 2026, 11
-        deprecate :ApplicationId=, :none, 2026, 11
-        deprecate :OrganizationId, :none, 2026, 11
-        deprecate :OrganizationId=, :none, 2026, 11
-        deprecate :SubOrganizationId, :none, 2026, 11
-        deprecate :SubOrganizationId=, :none, 2026, 11
+        deprecate :ApplicationId, :none, 2026, 12
+        deprecate :ApplicationId=, :none, 2026, 12
+        deprecate :OrganizationId, :none, 2026, 12
+        deprecate :OrganizationId=, :none, 2026, 12
+        deprecate :SubOrganizationId, :none, 2026, 12
+        deprecate :SubOrganizationId=, :none, 2026, 12
 
         def initialize(applicationid=nil, organizationid=nil, operatorid=nil, suborganizationid=nil)
           @ApplicationId = applicationid
@@ -3055,8 +3055,8 @@ module TencentCloud
 
         attr_accessor :ResourceType, :ResourceName, :ResourceId, :Operator, :Agent, :Organization
         extend Gem::Deprecate
-        deprecate :Organization, :none, 2026, 11
-        deprecate :Organization=, :none, 2026, 11
+        deprecate :Organization, :none, 2026, 12
+        deprecate :Organization=, :none, 2026, 12
 
         def initialize(resourcetype=nil, resourcename=nil, resourceid=nil, operator=nil, agent=nil, organization=nil)
           @ResourceType = resourcetype
@@ -3683,7 +3683,7 @@ module TencentCloud
 
       # CreateFileConvertTask返回参数结构体
       class CreateFileConvertTaskResponse < TencentCloud::Common::AbstractModel
-        # @param TaskId: <p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/GetTaskResultApi" target="_blank">查询转换任务状态</a>获取转换任务的状态和转换后的文件资源Id。</p>
+        # @param TaskId: <p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/DescribeFileConvertTask" target="_blank">查询转换任务状态</a>，获取转换任务的状态和转换后的文件资源Id。</p>
         # @type TaskId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -4166,8 +4166,8 @@ module TencentCloud
 
         attr_accessor :ReportId, :Status, :ReportUrl, :RequestId
         extend Gem::Deprecate
-        deprecate :ReportUrl, :none, 2026, 11
-        deprecate :ReportUrl=, :none, 2026, 11
+        deprecate :ReportUrl, :none, 2026, 12
+        deprecate :ReportUrl=, :none, 2026, 12
 
         def initialize(reportid=nil, status=nil, reporturl=nil, requestid=nil)
           @ReportId = reportid
@@ -4633,8 +4633,8 @@ module TencentCloud
 
         attr_accessor :CanEditFlow, :CanEditFormField, :HideShowFlowName, :HideShowFlowType, :HideShowDeadline, :CanSkipAddApprover, :SkipUploadFile, :ForbidEditFillComponent, :CustomCreateFlowDescription, :ForbidAddApprover, :ForbidEditApprover, :ForbidEditFlowProperties, :HideComponentTypes, :ShowComponentTypes, :ResultPageConfig, :SignComponentConfig, :ForbidEditWatermark, :HideOperationInstructions, :HideOperationSteps, :SelfName, :HideSignCodeAfterStart, :PreviewAfterStart, :SignAfterStart, :NeedFlowDraft, :CcInfoVisibility, :SignComponentLimits
         extend Gem::Deprecate
-        deprecate :HideOperationInstructions, :none, 2026, 11
-        deprecate :HideOperationInstructions=, :none, 2026, 11
+        deprecate :HideOperationInstructions, :none, 2026, 12
+        deprecate :HideOperationInstructions=, :none, 2026, 12
 
         def initialize(caneditflow=nil, caneditformfield=nil, hideshowflowname=nil, hideshowflowtype=nil, hideshowdeadline=nil, canskipaddapprover=nil, skipuploadfile=nil, forbideditfillcomponent=nil, customcreateflowdescription=nil, forbidaddapprover=nil, forbideditapprover=nil, forbideditflowproperties=nil, hidecomponenttypes=nil, showcomponenttypes=nil, resultpageconfig=nil, signcomponentconfig=nil, forbideditwatermark=nil, hideoperationinstructions=nil, hideoperationsteps=nil, selfname=nil, hidesigncodeafterstart=nil, previewafterstart=nil, signafterstart=nil, needflowdraft=nil, ccinfovisibility=nil, signcomponentlimits=nil)
           @CanEditFlow = caneditflow
@@ -4829,10 +4829,10 @@ module TencentCloud
 
         attr_accessor :Operator, :FlowName, :Approvers, :FlowDescription, :FlowType, :ClientToken, :DeadLine, :RemindedOn, :UserData, :Unordered, :CustomShowMap, :NeedSignReview, :Agent, :CcInfos, :AutoSignScene, :RelatedFlowId, :CallbackUrl, :FlowDisplayType, :Workflow, :FlowOperateLimit
         extend Gem::Deprecate
-        deprecate :RelatedFlowId, :none, 2026, 11
-        deprecate :RelatedFlowId=, :none, 2026, 11
-        deprecate :CallbackUrl, :none, 2026, 11
-        deprecate :CallbackUrl=, :none, 2026, 11
+        deprecate :RelatedFlowId, :none, 2026, 12
+        deprecate :RelatedFlowId=, :none, 2026, 12
+        deprecate :CallbackUrl, :none, 2026, 12
+        deprecate :CallbackUrl=, :none, 2026, 12
 
         def initialize(operator=nil, flowname=nil, approvers=nil, flowdescription=nil, flowtype=nil, clienttoken=nil, deadline=nil, remindedon=nil, userdata=nil, unordered=nil, customshowmap=nil, needsignreview=nil, agent=nil, ccinfos=nil, autosignscene=nil, relatedflowid=nil, callbackurl=nil, flowdisplaytype=nil, workflow=nil, flowoperatelimit=nil)
           @Operator = operator
@@ -5025,8 +5025,8 @@ module TencentCloud
 
         attr_accessor :FlowId, :Operator, :Agent, :FlowApproverInfos, :VideoVerifyTimesLimit, :Organization, :JumpUrl, :UrlType, :ExpiredOn
         extend Gem::Deprecate
-        deprecate :Organization, :none, 2026, 11
-        deprecate :Organization=, :none, 2026, 11
+        deprecate :Organization, :none, 2026, 12
+        deprecate :Organization=, :none, 2026, 12
 
         def initialize(flowid=nil, operator=nil, agent=nil, flowapproverinfos=nil, videoverifytimeslimit=nil, organization=nil, jumpurl=nil, urltype=nil, expiredon=nil)
           @FlowId = flowid
@@ -5552,8 +5552,8 @@ module TencentCloud
 
         attr_accessor :Operator, :Agent, :Organization
         extend Gem::Deprecate
-        deprecate :Organization, :none, 2026, 11
-        deprecate :Organization=, :none, 2026, 11
+        deprecate :Organization, :none, 2026, 12
+        deprecate :Organization=, :none, 2026, 12
 
         def initialize(operator=nil, agent=nil, organization=nil)
           @Operator = operator
@@ -5870,12 +5870,12 @@ module TencentCloud
 
         attr_accessor :Operator, :TemplateId, :FlowName, :MaxFlowNum, :QrEffectiveDay, :FlowEffectiveDay, :FlowDisplayType, :Restrictions, :UserData, :CallbackUrl, :Agent, :ApproverRestrictions, :ApproverComponentLimitTypes, :ForbidPersonalMultipleSign, :FlowNameAppendScannerInfo, :QrCodeName, :QrCodeExpiredOn
         extend Gem::Deprecate
-        deprecate :QrEffectiveDay, :none, 2026, 11
-        deprecate :QrEffectiveDay=, :none, 2026, 11
-        deprecate :CallbackUrl, :none, 2026, 11
-        deprecate :CallbackUrl=, :none, 2026, 11
-        deprecate :ApproverRestrictions, :none, 2026, 11
-        deprecate :ApproverRestrictions=, :none, 2026, 11
+        deprecate :QrEffectiveDay, :none, 2026, 12
+        deprecate :QrEffectiveDay=, :none, 2026, 12
+        deprecate :CallbackUrl, :none, 2026, 12
+        deprecate :CallbackUrl=, :none, 2026, 12
+        deprecate :ApproverRestrictions, :none, 2026, 12
+        deprecate :ApproverRestrictions=, :none, 2026, 12
 
         def initialize(operator=nil, templateid=nil, flowname=nil, maxflownum=nil, qreffectiveday=nil, floweffectiveday=nil, flowdisplaytype=nil, restrictions=nil, userdata=nil, callbackurl=nil, agent=nil, approverrestrictions=nil, approvercomponentlimittypes=nil, forbidpersonalmultiplesign=nil, flownameappendscannerinfo=nil, qrcodename=nil, qrcodeexpiredon=nil)
           @Operator = operator
@@ -6780,8 +6780,8 @@ module TencentCloud
 
         attr_accessor :Operator, :FlowName, :ResourceId, :ResourceType, :Unordered, :Deadline, :UserFlowTypeId, :FlowType, :Approvers, :IntelligentStatus, :Components, :FlowOption, :NeedSignReview, :NeedCreateReview, :UserData, :CcInfos, :FlowId, :Agent, :InitiatorComponents, :FlowDisplayType, :SignComponentConfig, :Workflow
         extend Gem::Deprecate
-        deprecate :SignComponentConfig, :none, 2026, 11
-        deprecate :SignComponentConfig=, :none, 2026, 11
+        deprecate :SignComponentConfig, :none, 2026, 12
+        deprecate :SignComponentConfig=, :none, 2026, 12
 
         def initialize(operator=nil, flowname=nil, resourceid=nil, resourcetype=nil, unordered=nil, deadline=nil, userflowtypeid=nil, flowtype=nil, approvers=nil, intelligentstatus=nil, components=nil, flowoption=nil, needsignreview=nil, needcreatereview=nil, userdata=nil, ccinfos=nil, flowid=nil, agent=nil, initiatorcomponents=nil, flowdisplaytype=nil, signcomponentconfig=nil, workflow=nil)
           @Operator = operator
@@ -6933,14 +6933,14 @@ module TencentCloud
 
         attr_accessor :UserName, :IdCardNumber, :SealName, :Agent, :Operator, :IdCardType, :Mobile, :FileId, :SealColor, :ProcessSeal, :SceneKey, :LicenseType, :SealImage, :EnableAutoSign, :SealImageCompress
         extend Gem::Deprecate
-        deprecate :LicenseType, :none, 2026, 11
-        deprecate :LicenseType=, :none, 2026, 11
-        deprecate :SealImage, :none, 2026, 11
-        deprecate :SealImage=, :none, 2026, 11
-        deprecate :EnableAutoSign, :none, 2026, 11
-        deprecate :EnableAutoSign=, :none, 2026, 11
-        deprecate :SealImageCompress, :none, 2026, 11
-        deprecate :SealImageCompress=, :none, 2026, 11
+        deprecate :LicenseType, :none, 2026, 12
+        deprecate :LicenseType=, :none, 2026, 12
+        deprecate :SealImage, :none, 2026, 12
+        deprecate :SealImage=, :none, 2026, 12
+        deprecate :EnableAutoSign, :none, 2026, 12
+        deprecate :EnableAutoSign=, :none, 2026, 12
+        deprecate :SealImageCompress, :none, 2026, 12
+        deprecate :SealImageCompress=, :none, 2026, 12
 
         def initialize(username=nil, idcardnumber=nil, sealname=nil, agent=nil, operator=nil, idcardtype=nil, mobile=nil, fileid=nil, sealcolor=nil, processseal=nil, scenekey=nil, licensetype=nil, sealimage=nil, enableautosign=nil, sealimagecompress=nil)
           @UserName = username
@@ -10227,10 +10227,10 @@ module TencentCloud
 
         attr_accessor :Operator, :BusinessType, :BusinessIds, :FileName, :FileType, :Offset, :Limit, :UrlTtl, :CcToken, :Scene, :Agent
         extend Gem::Deprecate
-        deprecate :CcToken, :none, 2026, 11
-        deprecate :CcToken=, :none, 2026, 11
-        deprecate :Scene, :none, 2026, 11
-        deprecate :Scene=, :none, 2026, 11
+        deprecate :CcToken, :none, 2026, 12
+        deprecate :CcToken=, :none, 2026, 12
+        deprecate :Scene, :none, 2026, 12
+        deprecate :Scene=, :none, 2026, 12
 
         def initialize(operator=nil, businesstype=nil, businessids=nil, filename=nil, filetype=nil, offset=nil, limit=nil, urlttl=nil, cctoken=nil, scene=nil, agent=nil)
           @Operator = operator
@@ -10583,12 +10583,12 @@ module TencentCloud
 
         attr_accessor :Operator, :Agent, :ContentType, :Filters, :Offset, :Limit, :ApplicationId, :IsChannel, :Organization, :GenerateSource, :WithPreviewUrl, :ShowPreviewComponents
         extend Gem::Deprecate
-        deprecate :IsChannel, :none, 2026, 11
-        deprecate :IsChannel=, :none, 2026, 11
-        deprecate :Organization, :none, 2026, 11
-        deprecate :Organization=, :none, 2026, 11
-        deprecate :GenerateSource, :none, 2026, 11
-        deprecate :GenerateSource=, :none, 2026, 11
+        deprecate :IsChannel, :none, 2026, 12
+        deprecate :IsChannel=, :none, 2026, 12
+        deprecate :Organization, :none, 2026, 12
+        deprecate :Organization=, :none, 2026, 12
+        deprecate :GenerateSource, :none, 2026, 12
+        deprecate :GenerateSource=, :none, 2026, 12
 
         def initialize(operator=nil, agent=nil, contenttype=nil, filters=nil, offset=nil, limit=nil, applicationid=nil, ischannel=nil, organization=nil, generatesource=nil, withpreviewurl=nil, showpreviewcomponents=nil)
           @Operator = operator
@@ -11245,8 +11245,8 @@ module TencentCloud
 
         attr_accessor :Operator, :Limit, :Offset, :Name, :Status, :Export, :Id
         extend Gem::Deprecate
-        deprecate :Name, :none, 2026, 11
-        deprecate :Name=, :none, 2026, 11
+        deprecate :Name, :none, 2026, 12
+        deprecate :Name=, :none, 2026, 12
 
         def initialize(operator=nil, limit=nil, offset=nil, name=nil, status=nil, export=nil, id=nil)
           @Operator = operator
@@ -11291,8 +11291,8 @@ module TencentCloud
 
         attr_accessor :Total, :JoinedTotal, :ActivedTotal, :ExportUrl, :List, :ActivatedTotal, :RequestId
         extend Gem::Deprecate
-        deprecate :ActivedTotal, :none, 2026, 11
-        deprecate :ActivedTotal=, :none, 2026, 11
+        deprecate :ActivedTotal, :none, 2026, 12
+        deprecate :ActivedTotal=, :none, 2026, 12
 
         def initialize(total=nil, joinedtotal=nil, activedtotal=nil, exporturl=nil, list=nil, activatedtotal=nil, requestid=nil)
           @Total = total
@@ -12934,8 +12934,8 @@ module TencentCloud
 
         attr_accessor :ApproveMessage, :ApproveName, :ApproveStatus, :ReceiptId, :CustomUserId, :Mobile, :SignOrder, :ApproveTime, :ApproveType, :ApproverSource, :CustomApproverTag, :OrganizationId, :OrganizationName, :SignId, :ApproverRoleName, :RecipientId, :ForwardRecords
         extend Gem::Deprecate
-        deprecate :ReceiptId, :none, 2026, 11
-        deprecate :ReceiptId=, :none, 2026, 11
+        deprecate :ReceiptId, :none, 2026, 12
+        deprecate :ReceiptId=, :none, 2026, 12
 
         def initialize(approvemessage=nil, approvename=nil, approvestatus=nil, receiptid=nil, customuserid=nil, mobile=nil, signorder=nil, approvetime=nil, approvetype=nil, approversource=nil, customapprovertag=nil, organizationid=nil, organizationname=nil, signid=nil, approverrolename=nil, recipientid=nil, forwardrecords=nil)
           @ApproveMessage = approvemessage
@@ -13214,8 +13214,8 @@ module TencentCloud
 
         attr_accessor :ApproverType, :OrganizationName, :ApproverName, :ApproverMobile, :ApproverIdCardType, :ApproverIdCardNumber, :RecipientId, :VerifyChannel, :NotifyType, :IsFullText, :PreReadTime, :UserId, :Required, :ApproverSource, :CustomApproverTag, :RegisterInfo, :ApproverOption, :JumpUrl, :SignId, :ApproverNeedSignReview, :SignComponents, :Components, :ComponentLimitType, :ApproverVerifyTypes, :ApproverSignTypes, :SignTypeSelector, :Deadline, :Intention, :SignEndpoints, :NotSaveContact, :ApproverEmail, :PinCode
         extend Gem::Deprecate
-        deprecate :JumpUrl, :none, 2026, 11
-        deprecate :JumpUrl=, :none, 2026, 11
+        deprecate :JumpUrl, :none, 2026, 12
+        deprecate :JumpUrl=, :none, 2026, 12
 
         def initialize(approvertype=nil, organizationname=nil, approvername=nil, approvermobile=nil, approveridcardtype=nil, approveridcardnumber=nil, recipientid=nil, verifychannel=nil, notifytype=nil, isfulltext=nil, prereadtime=nil, userid=nil, required=nil, approversource=nil, customapprovertag=nil, registerinfo=nil, approveroption=nil, jumpurl=nil, signid=nil, approverneedsignreview=nil, signcomponents=nil, components=nil, componentlimittype=nil, approververifytypes=nil, approversigntypes=nil, signtypeselector=nil, deadline=nil, intention=nil, signendpoints=nil, notsavecontact=nil, approveremail=nil, pincode=nil)
           @ApproverType = approvertype
@@ -13514,8 +13514,8 @@ module TencentCloud
 
         attr_accessor :FlowName, :Approvers, :FileIds, :TemplateId, :FlowType, :FlowDescription, :Deadline, :CallbackUrl, :UserData, :Unordered, :Components, :NeedSignReview, :AutoSignScene, :FlowDisplayType, :CcInfos
         extend Gem::Deprecate
-        deprecate :CallbackUrl, :none, 2026, 11
-        deprecate :CallbackUrl=, :none, 2026, 11
+        deprecate :CallbackUrl, :none, 2026, 12
+        deprecate :CallbackUrl=, :none, 2026, 12
 
         def initialize(flowname=nil, approvers=nil, fileids=nil, templateid=nil, flowtype=nil, flowdescription=nil, deadline=nil, callbackurl=nil, userdata=nil, unordered=nil, components=nil, needsignreview=nil, autosignscene=nil, flowdisplaytype=nil, ccinfos=nil)
           @FlowName = flowname
@@ -14334,8 +14334,8 @@ module TencentCloud
 
         attr_accessor :TaskId, :Operator, :Agent, :Organization
         extend Gem::Deprecate
-        deprecate :Organization, :none, 2026, 11
-        deprecate :Organization=, :none, 2026, 11
+        deprecate :Organization, :none, 2026, 12
+        deprecate :Organization=, :none, 2026, 12
 
         def initialize(taskid=nil, operator=nil, agent=nil, organization=nil)
           @TaskId = taskid
@@ -16087,16 +16087,16 @@ module TencentCloud
 
         attr_accessor :OrganizationId, :Channel, :OrganizationOpenId, :ClientIp, :ProxyIp
         extend Gem::Deprecate
-        deprecate :OrganizationId, :none, 2026, 11
-        deprecate :OrganizationId=, :none, 2026, 11
-        deprecate :Channel, :none, 2026, 11
-        deprecate :Channel=, :none, 2026, 11
-        deprecate :OrganizationOpenId, :none, 2026, 11
-        deprecate :OrganizationOpenId=, :none, 2026, 11
-        deprecate :ClientIp, :none, 2026, 11
-        deprecate :ClientIp=, :none, 2026, 11
-        deprecate :ProxyIp, :none, 2026, 11
-        deprecate :ProxyIp=, :none, 2026, 11
+        deprecate :OrganizationId, :none, 2026, 12
+        deprecate :OrganizationId=, :none, 2026, 12
+        deprecate :Channel, :none, 2026, 12
+        deprecate :Channel=, :none, 2026, 12
+        deprecate :OrganizationOpenId, :none, 2026, 12
+        deprecate :OrganizationOpenId=, :none, 2026, 12
+        deprecate :ClientIp, :none, 2026, 12
+        deprecate :ClientIp=, :none, 2026, 12
+        deprecate :ProxyIp, :none, 2026, 12
+        deprecate :ProxyIp=, :none, 2026, 12
 
         def initialize(organizationid=nil, channel=nil, organizationopenid=nil, clientip=nil, proxyip=nil)
           @OrganizationId = organizationid
@@ -16749,10 +16749,10 @@ module TencentCloud
 
         attr_accessor :LegalName, :Uscc, :UnifiedSocialCreditCode, :OrganizationAddress, :AuthorizationTypes, :AuthorizationType, :AuthorizationMethods, :OrganizationIdCardType, :RegisterInfoOption
         extend Gem::Deprecate
-        deprecate :Uscc, :none, 2026, 11
-        deprecate :Uscc=, :none, 2026, 11
-        deprecate :AuthorizationType, :none, 2026, 11
-        deprecate :AuthorizationType=, :none, 2026, 11
+        deprecate :Uscc, :none, 2026, 12
+        deprecate :Uscc=, :none, 2026, 12
+        deprecate :AuthorizationType, :none, 2026, 12
+        deprecate :AuthorizationType=, :none, 2026, 12
 
         def initialize(legalname=nil, uscc=nil, unifiedsocialcreditcode=nil, organizationaddress=nil, authorizationtypes=nil, authorizationtype=nil, authorizationmethods=nil, organizationidcardtype=nil, registerinfooption=nil)
           @LegalName = legalname
@@ -16820,8 +16820,8 @@ module TencentCloud
 
         attr_accessor :LegalNameSame, :UnifiedSocialCreditCodeCNameSame, :OrganizationIdCardTypeSame, :UnifiedSocialCreditCodeSame
         extend Gem::Deprecate
-        deprecate :UnifiedSocialCreditCodeCNameSame, :none, 2026, 11
-        deprecate :UnifiedSocialCreditCodeCNameSame=, :none, 2026, 11
+        deprecate :UnifiedSocialCreditCodeCNameSame, :none, 2026, 12
+        deprecate :UnifiedSocialCreditCodeCNameSame=, :none, 2026, 12
 
         def initialize(legalnamesame=nil, unifiedsocialcreditcodecnamesame=nil, organizationidcardtypesame=nil, unifiedsocialcreditcodesame=nil)
           @LegalNameSame = legalnamesame
@@ -16947,8 +16947,8 @@ module TencentCloud
 
         attr_accessor :Name, :Mobile, :RelievedApproverReceiptId, :ApproverType, :ApproverSignComponentType, :ApproverSignRole, :ApproverSignSealId, :RelievedApproverRecipientId, :PinCode
         extend Gem::Deprecate
-        deprecate :RelievedApproverReceiptId, :none, 2026, 11
-        deprecate :RelievedApproverReceiptId=, :none, 2026, 11
+        deprecate :RelievedApproverReceiptId, :none, 2026, 12
+        deprecate :RelievedApproverReceiptId=, :none, 2026, 12
 
         def initialize(name=nil, mobile=nil, relievedapproverreceiptid=nil, approvertype=nil, approversigncomponenttype=nil, approversignrole=nil, approversignsealid=nil, relievedapproverrecipientid=nil, pincode=nil)
           @Name = name
@@ -17099,13 +17099,11 @@ module TencentCloud
 
       # 催办接口返回的详细信息。
       class RemindFlowRecords < TencentCloud::Common::AbstractModel
-        # @param CanRemind: 合同流程是否可以催办：
-        # true - 可以，false - 不可以。
-        # 若无法催办，将返回RemindMessage以解释原因。
+        # @param CanRemind: <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
         # @type CanRemind: Boolean
-        # @param FlowId: 合同流程ID，为32位字符串。
+        # @param FlowId: <p>合同流程ID，为32位字符串。</p>
         # @type FlowId: String
-        # @param RemindMessage: 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+        # @param RemindMessage: <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
         # @type RemindMessage: String
 
         attr_accessor :CanRemind, :FlowId, :RemindMessage
@@ -17609,8 +17607,8 @@ module TencentCloud
 
         attr_accessor :Operator, :FlowId, :ClientToken, :Agent, :CcNotifyType
         extend Gem::Deprecate
-        deprecate :ClientToken, :none, 2026, 11
-        deprecate :ClientToken=, :none, 2026, 11
+        deprecate :ClientToken, :none, 2026, 12
+        deprecate :ClientToken=, :none, 2026, 12
 
         def initialize(operator=nil, flowid=nil, clienttoken=nil, agent=nil, ccnotifytype=nil)
           @Operator = operator
@@ -17931,8 +17929,8 @@ module TencentCloud
 
         attr_accessor :TemplateId, :TemplateName, :Recipients, :Components, :SignComponents, :Description, :DocumentResourceIds, :FileInfos, :AttachmentResourceIds, :SignOrder, :Status, :Creator, :CreatedOn, :Promoter, :TemplateType, :Available, :OrganizationId, :CreatorId, :PreviewUrl, :UserFlowType, :TemplateVersion, :Published, :ShareTemplateId, :TemplateSeals, :Seals
         extend Gem::Deprecate
-        deprecate :Seals, :none, 2026, 11
-        deprecate :Seals=, :none, 2026, 11
+        deprecate :Seals, :none, 2026, 12
+        deprecate :Seals=, :none, 2026, 12
 
         def initialize(templateid=nil, templatename=nil, recipients=nil, components=nil, signcomponents=nil, description=nil, documentresourceids=nil, fileinfos=nil, attachmentresourceids=nil, signorder=nil, status=nil, creator=nil, createdon=nil, promoter=nil, templatetype=nil, available=nil, organizationid=nil, creatorid=nil, previewurl=nil, userflowtype=nil, templateversion=nil, published=nil, sharetemplateid=nil, templateseals=nil, seals=nil)
           @TemplateId = templateid
@@ -18270,8 +18268,8 @@ module TencentCloud
 
         attr_accessor :BusinessType, :Caller, :FileInfos, :FileType, :CoverRect, :CustomIds, :FileUrls, :Agent, :Deadline
         extend Gem::Deprecate
-        deprecate :FileUrls, :none, 2026, 11
-        deprecate :FileUrls=, :none, 2026, 11
+        deprecate :FileUrls, :none, 2026, 12
+        deprecate :FileUrls=, :none, 2026, 12
 
         def initialize(businesstype=nil, caller=nil, fileinfos=nil, filetype=nil, coverrect=nil, customids=nil, fileurls=nil, agent=nil, deadline=nil)
           @BusinessType = businesstype
@@ -18378,14 +18376,14 @@ module TencentCloud
 
         attr_accessor :UserId, :Channel, :OpenId, :ClientIp, :ProxyIp
         extend Gem::Deprecate
-        deprecate :Channel, :none, 2026, 11
-        deprecate :Channel=, :none, 2026, 11
-        deprecate :OpenId, :none, 2026, 11
-        deprecate :OpenId=, :none, 2026, 11
-        deprecate :ClientIp, :none, 2026, 11
-        deprecate :ClientIp=, :none, 2026, 11
-        deprecate :ProxyIp, :none, 2026, 11
-        deprecate :ProxyIp=, :none, 2026, 11
+        deprecate :Channel, :none, 2026, 12
+        deprecate :Channel=, :none, 2026, 12
+        deprecate :OpenId, :none, 2026, 12
+        deprecate :OpenId=, :none, 2026, 12
+        deprecate :ClientIp, :none, 2026, 12
+        deprecate :ClientIp=, :none, 2026, 12
+        deprecate :ProxyIp, :none, 2026, 12
+        deprecate :ProxyIp=, :none, 2026, 12
 
         def initialize(userid=nil, channel=nil, openid=nil, clientip=nil, proxyip=nil)
           @UserId = userid

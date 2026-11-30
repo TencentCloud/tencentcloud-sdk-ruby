@@ -69,30 +69,32 @@ module TencentCloud
 
       # AddNodeResourceConfig请求参数结构体
       class AddNodeResourceConfigRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群实例Id
+        # @param InstanceId: <p>集群实例Id</p>
         # @type InstanceId: String
-        # @param ResourceType: 节点类型 CORE TASK ROUTER
+        # @param ResourceType: <p>节点类型 CORE TASK ROUTER</p>
         # @type ResourceType: String
-        # @param ResourceConfig: 资源详情
+        # @param ResourceConfig: <p>资源详情</p>
         # @type ResourceConfig: :class:`Tencentcloud::Emr.v20190103.models.Resource`
-        # @param PayMode: 付费模式
+        # @param PayMode: <p>付费模式</p>
         # @type PayMode: Integer
-        # @param IsDefault: 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+        # @param IsDefault: <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
         # @type IsDefault: String
-        # @param ZoneId: 地域ID
+        # @param ZoneId: <p>地域ID</p>
         # @type ZoneId: Integer
-        # @param MultipleResourceConfig: 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+        # @param MultipleResourceConfig: <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
         # @type MultipleResourceConfig: Array
-        # @param ResourceBaseType: 类型为ComputeResource和EMR以及默认，默认为EMR
+        # @param ResourceBaseType: <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
         # @type ResourceBaseType: String
-        # @param ComputeResourceId: 计算资源id
+        # @param ComputeResourceId: <p>计算资源id</p>
         # @type ComputeResourceId: String
-        # @param HardwareResourceType: 硬件类型
+        # @param HardwareResourceType: <p>硬件类型</p>
         # @type HardwareResourceType: String
+        # @param NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        # @type NodeType: String
 
-        attr_accessor :InstanceId, :ResourceType, :ResourceConfig, :PayMode, :IsDefault, :ZoneId, :MultipleResourceConfig, :ResourceBaseType, :ComputeResourceId, :HardwareResourceType
+        attr_accessor :InstanceId, :ResourceType, :ResourceConfig, :PayMode, :IsDefault, :ZoneId, :MultipleResourceConfig, :ResourceBaseType, :ComputeResourceId, :HardwareResourceType, :NodeType
 
-        def initialize(instanceid=nil, resourcetype=nil, resourceconfig=nil, paymode=nil, isdefault=nil, zoneid=nil, multipleresourceconfig=nil, resourcebasetype=nil, computeresourceid=nil, hardwareresourcetype=nil)
+        def initialize(instanceid=nil, resourcetype=nil, resourceconfig=nil, paymode=nil, isdefault=nil, zoneid=nil, multipleresourceconfig=nil, resourcebasetype=nil, computeresourceid=nil, hardwareresourcetype=nil, nodetype=nil)
           @InstanceId = instanceid
           @ResourceType = resourcetype
           @ResourceConfig = resourceconfig
@@ -103,6 +105,7 @@ module TencentCloud
           @ResourceBaseType = resourcebasetype
           @ComputeResourceId = computeresourceid
           @HardwareResourceType = hardwareresourcetype
+          @NodeType = nodetype
         end
 
         def deserialize(params)
@@ -126,6 +129,7 @@ module TencentCloud
           @ResourceBaseType = params['ResourceBaseType']
           @ComputeResourceId = params['ComputeResourceId']
           @HardwareResourceType = params['HardwareResourceType']
+          @NodeType = params['NodeType']
         end
       end
 
@@ -1479,10 +1483,10 @@ module TencentCloud
 
         attr_accessor :Id, :ClusterId, :Ftitle, :ClusterName, :RegionId, :ZoneId, :AppId, :Uin, :ProjectId, :VpcId, :SubnetId, :Status, :AddTime, :RunTime, :Config, :MasterIp, :EmrVersion, :ChargeType, :TradeVersion, :ResourceOrderId, :IsTradeCluster, :AlarmInfo, :IsWoodpeckerCluster, :MetaDb, :Tags, :HiveMetaDb, :ServiceClass, :AliasInfo, :ProductId, :Zone, :SceneName, :SceneServiceClass, :SceneEmrVersion, :DisplayName, :VpcName, :SubnetName, :ClusterExternalServiceInfo, :UniqVpcId, :UniqSubnetId, :TopologyInfoList, :IsMultiZoneCluster, :IsCvmReplace, :ClusterTitle, :ConfigDetail, :BindFileSystemNum, :ClusterRelationInfoList, :RedisId, :IsIOHungSelfRecovery, :MetaDBGroupInfo
         extend Gem::Deprecate
-        deprecate :Ftitle, :none, 2026, 11
-        deprecate :Ftitle=, :none, 2026, 11
-        deprecate :Config, :none, 2026, 11
-        deprecate :Config=, :none, 2026, 11
+        deprecate :Ftitle, :none, 2026, 12
+        deprecate :Ftitle=, :none, 2026, 12
+        deprecate :Config, :none, 2026, 12
+        deprecate :Config=, :none, 2026, 12
 
         def initialize(id=nil, clusterid=nil, ftitle=nil, clustername=nil, regionid=nil, zoneid=nil, appid=nil, uin=nil, projectid=nil, vpcid=nil, subnetid=nil, status=nil, addtime=nil, runtime=nil, config=nil, masterip=nil, emrversion=nil, chargetype=nil, tradeversion=nil, resourceorderid=nil, istradecluster=nil, alarminfo=nil, iswoodpeckercluster=nil, metadb=nil, tags=nil, hivemetadb=nil, serviceclass=nil, aliasinfo=nil, productid=nil, zone=nil, scenename=nil, sceneserviceclass=nil, sceneemrversion=nil, displayname=nil, vpcname=nil, subnetname=nil, clusterexternalserviceinfo=nil, uniqvpcid=nil, uniqsubnetid=nil, topologyinfolist=nil, ismultizonecluster=nil, iscvmreplace=nil, clustertitle=nil, configdetail=nil, bindfilesystemnum=nil, clusterrelationinfolist=nil, redisid=nil, isiohungselfrecovery=nil, metadbgroupinfo=nil)
           @Id = id
@@ -9632,10 +9636,12 @@ module TencentCloud
         # @type HardwareResourceType: String
         # @param NodeGroupId: <p>节点组ID</p>
         # @type NodeGroupId: String
+        # @param NodeType: <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        # @type NodeType: String
 
-        attr_accessor :TimeUnit, :TimeSpan, :ZoneId, :PayMode, :InstanceId, :CoreCount, :TaskCount, :Currency, :RouterCount, :MasterCount, :ResourceBaseType, :ComputeResourceId, :HardwareResourceType, :NodeGroupId
+        attr_accessor :TimeUnit, :TimeSpan, :ZoneId, :PayMode, :InstanceId, :CoreCount, :TaskCount, :Currency, :RouterCount, :MasterCount, :ResourceBaseType, :ComputeResourceId, :HardwareResourceType, :NodeGroupId, :NodeType
 
-        def initialize(timeunit=nil, timespan=nil, zoneid=nil, paymode=nil, instanceid=nil, corecount=nil, taskcount=nil, currency=nil, routercount=nil, mastercount=nil, resourcebasetype=nil, computeresourceid=nil, hardwareresourcetype=nil, nodegroupid=nil)
+        def initialize(timeunit=nil, timespan=nil, zoneid=nil, paymode=nil, instanceid=nil, corecount=nil, taskcount=nil, currency=nil, routercount=nil, mastercount=nil, resourcebasetype=nil, computeresourceid=nil, hardwareresourcetype=nil, nodegroupid=nil, nodetype=nil)
           @TimeUnit = timeunit
           @TimeSpan = timespan
           @ZoneId = zoneid
@@ -9650,6 +9656,7 @@ module TencentCloud
           @ComputeResourceId = computeresourceid
           @HardwareResourceType = hardwareresourcetype
           @NodeGroupId = nodegroupid
+          @NodeType = nodetype
         end
 
         def deserialize(params)
@@ -9667,6 +9674,7 @@ module TencentCloud
           @ComputeResourceId = params['ComputeResourceId']
           @HardwareResourceType = params['HardwareResourceType']
           @NodeGroupId = params['NodeGroupId']
+          @NodeType = params['NodeType']
         end
       end
 
@@ -16309,12 +16317,12 @@ module TencentCloud
 
         attr_accessor :DetectAlert, :DetetcFunctionKey, :DetetcFunctionValue, :DetetcTime, :DetectFunctionKey, :DetectFunctionValue, :DetectTime
         extend Gem::Deprecate
-        deprecate :DetetcFunctionKey, :none, 2026, 11
-        deprecate :DetetcFunctionKey=, :none, 2026, 11
-        deprecate :DetetcFunctionValue, :none, 2026, 11
-        deprecate :DetetcFunctionValue=, :none, 2026, 11
-        deprecate :DetetcTime, :none, 2026, 11
-        deprecate :DetetcTime=, :none, 2026, 11
+        deprecate :DetetcFunctionKey, :none, 2026, 12
+        deprecate :DetetcFunctionKey=, :none, 2026, 12
+        deprecate :DetetcFunctionValue, :none, 2026, 12
+        deprecate :DetetcFunctionValue=, :none, 2026, 12
+        deprecate :DetetcTime, :none, 2026, 12
+        deprecate :DetetcTime=, :none, 2026, 12
 
         def initialize(detectalert=nil, detetcfunctionkey=nil, detetcfunctionvalue=nil, detetctime=nil, detectfunctionkey=nil, detectfunctionvalue=nil, detecttime=nil)
           @DetectAlert = detectalert

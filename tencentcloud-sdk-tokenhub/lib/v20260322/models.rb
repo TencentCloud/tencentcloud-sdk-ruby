@@ -263,6 +263,8 @@ module TencentCloud
         # @type EndpointName: String
         # @param ModelId: <p>模型 ID。可通过 DescribeModelList 接口获取。</p>
         # @type ModelId: String
+        # @param ServiceType: <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+        # @type ServiceType: String
         # @param ChargeType: <p>计费方式。取值：FREE（免费体验）、TOKEN（按 Token 计费）、TPM（TPM 保障）、COMPUTE_UNIT（按算力单元计费）。</p>
         # @type ChargeType: String
         # @param RPM: <p>RPM（每分钟请求数）限流上限。可选。必须大于 0，且不能超过用户在该模型上的 RPM 上限。不传则使用默认值（60）。</p>
@@ -274,11 +276,12 @@ module TencentCloud
         # @param EndpointId: <p>自定义推理服务 id</p>
         # @type EndpointId: String
 
-        attr_accessor :EndpointName, :ModelId, :ChargeType, :RPM, :TPM, :AutoAdjustQuota, :EndpointId
+        attr_accessor :EndpointName, :ModelId, :ServiceType, :ChargeType, :RPM, :TPM, :AutoAdjustQuota, :EndpointId
 
-        def initialize(endpointname=nil, modelid=nil, chargetype=nil, rpm=nil, tpm=nil, autoadjustquota=nil, endpointid=nil)
+        def initialize(endpointname=nil, modelid=nil, servicetype=nil, chargetype=nil, rpm=nil, tpm=nil, autoadjustquota=nil, endpointid=nil)
           @EndpointName = endpointname
           @ModelId = modelid
+          @ServiceType = servicetype
           @ChargeType = chargetype
           @RPM = rpm
           @TPM = tpm
@@ -289,6 +292,7 @@ module TencentCloud
         def deserialize(params)
           @EndpointName = params['EndpointName']
           @ModelId = params['ModelId']
+          @ServiceType = params['ServiceType']
           @ChargeType = params['ChargeType']
           @RPM = params['RPM']
           @TPM = params['TPM']
@@ -1148,6 +1152,87 @@ module TencentCloud
           @Total = params['Total']
           @Page = params['Page']
           @PageSize = params['PageSize']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeModelCapabilityList请求参数结构体
+      class DescribeModelCapabilityListRequest < TencentCloud::Common::AbstractModel
+        # @param Source: <p>API 来源。取值：Model（模型广场）、ApiKey（推理服务）。默认值为 Model。</p>
+        # @type Source: String
+        # @param ModelId: <p>模型 ID，不传则查询所有能力，传入则查询指定模型的能力。可通过 DescribeModelList 接口获取。</p>
+        # @type ModelId: String
+        # @param Limit: <p>返回数量，默认为 20，最大值为 100。</p>
+        # @type Limit: Integer
+        # @param Offset: <p>偏移量，默认为 0。</p>
+        # @type Offset: Integer
+        # @param Filters: <p>过滤条件列表。支持的过滤字段：CapabilityName。</p>
+        # @type Filters: Array
+        # @param Sorts: <p>排序条件列表。</p>
+        # @type Sorts: Array
+
+        attr_accessor :Source, :ModelId, :Limit, :Offset, :Filters, :Sorts
+
+        def initialize(source=nil, modelid=nil, limit=nil, offset=nil, filters=nil, sorts=nil)
+          @Source = source
+          @ModelId = modelid
+          @Limit = limit
+          @Offset = offset
+          @Filters = filters
+          @Sorts = sorts
+        end
+
+        def deserialize(params)
+          @Source = params['Source']
+          @ModelId = params['ModelId']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              requestfilter_tmp = RequestFilter.new
+              requestfilter_tmp.deserialize(i)
+              @Filters << requestfilter_tmp
+            end
+          end
+          unless params['Sorts'].nil?
+            @Sorts = []
+            params['Sorts'].each do |i|
+              requestsort_tmp = RequestSort.new
+              requestsort_tmp.deserialize(i)
+              @Sorts << requestsort_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeModelCapabilityList返回参数结构体
+      class DescribeModelCapabilityListResponse < TencentCloud::Common::AbstractModel
+        # @param CapabilitySet: <p>能力列表。</p>
+        # @type CapabilitySet: Array
+        # @param TotalCount: <p>符合条件的能力总数。</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CapabilitySet, :TotalCount, :RequestId
+
+        def initialize(capabilityset=nil, totalcount=nil, requestid=nil)
+          @CapabilitySet = capabilityset
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['CapabilitySet'].nil?
+            @CapabilitySet = []
+            params['CapabilitySet'].each do |i|
+              modelcapability_tmp = ModelCapability.new
+              modelcapability_tmp.deserialize(i)
+              @CapabilitySet << modelcapability_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end
@@ -2341,6 +2426,34 @@ module TencentCloud
               @ModelSiteRegions << modelsiteregion_tmp
             end
           end
+        end
+      end
+
+      # 模型能力信息
+      class ModelCapability < TencentCloud::Common::AbstractModel
+        # @param CapabilityName: <p>能力标识。</p><p>枚举值：</p><ul><li>DeepThink： 深度思考</li><li>StructOutput： 结构化输出</li><li>WebSearch： 联网搜索</li><li>FunctionCall： Function Calling</li><li>InputText： 文本输入</li><li>InputImage： 图片输入</li><li>InputVideo： 视频输入</li><li>InputAudio： 音频输入</li><li>Input3DModelFile： 3D模型文件输入</li><li>InputFile： 文件输入</li><li>OutputText： 文本输出</li><li>OutputImage： 图片输出</li><li>OutputVideo： 视频输出</li><li>OutputAudio： 音频输出</li><li>Output3DModelFile： 3D模型文件输出</li><li>CompletionsAPI： Completions API</li><li>AnthropicAPI： Anthropic API</li><li>ResponsesAPI： Response API</li></ul>
+        # @type CapabilityName: String
+        # @param CapabilityValue: <p>能力值。</p><p>枚举值：</p><ul><li>true： 支持</li></ul>
+        # @type CapabilityValue: String
+        # @param DisplayName: <p>能力显示名称。</p>
+        # @type DisplayName: String
+        # @param Description: <p>能力描述。</p>
+        # @type Description: String
+
+        attr_accessor :CapabilityName, :CapabilityValue, :DisplayName, :Description
+
+        def initialize(capabilityname=nil, capabilityvalue=nil, displayname=nil, description=nil)
+          @CapabilityName = capabilityname
+          @CapabilityValue = capabilityvalue
+          @DisplayName = displayname
+          @Description = description
+        end
+
+        def deserialize(params)
+          @CapabilityName = params['CapabilityName']
+          @CapabilityValue = params['CapabilityValue']
+          @DisplayName = params['DisplayName']
+          @Description = params['Description']
         end
       end
 

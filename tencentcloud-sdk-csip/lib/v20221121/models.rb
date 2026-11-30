@@ -8957,7 +8957,7 @@ module TencentCloud
         end
       end
 
-      # 高级镜像条件匹配（三个匹配串有且仅有一个非空）
+      # 高级镜像条件匹配（5个匹配串有且仅有一个非空）
       class ConditionMatch < TencentCloud::Common::AbstractModel
         # @param ImageIDMatchString: <p>镜像ID匹配串（三选一，有且仅有一个非空）</p>
         # @type ImageIDMatchString: String
@@ -8967,14 +8967,20 @@ module TencentCloud
         # @type ImageAddressMatchString: String
         # @param MatchType: <p>匹配条件，取值：EQUALS-等于/NOT_EQUALS-不等于/STARTS_WITH-以…开头/NOT_STARTS_WITH-不以…开头/ENDS_WITH-以…结尾/NOT_ENDS_WITH-不以…结尾/CONTAINS-包含/NOT_CONTAINS-不包含</p>
         # @type MatchType: String
+        # @param NodeIDMatchString: <p>节点ID匹配字符串</p>
+        # @type NodeIDMatchString: String
+        # @param NodeNameMatchString: <p>节点名称匹配字符串</p>
+        # @type NodeNameMatchString: String
 
-        attr_accessor :ImageIDMatchString, :ImageNameMatchString, :ImageAddressMatchString, :MatchType
+        attr_accessor :ImageIDMatchString, :ImageNameMatchString, :ImageAddressMatchString, :MatchType, :NodeIDMatchString, :NodeNameMatchString
 
-        def initialize(imageidmatchstring=nil, imagenamematchstring=nil, imageaddressmatchstring=nil, matchtype=nil)
+        def initialize(imageidmatchstring=nil, imagenamematchstring=nil, imageaddressmatchstring=nil, matchtype=nil, nodeidmatchstring=nil, nodenamematchstring=nil)
           @ImageIDMatchString = imageidmatchstring
           @ImageNameMatchString = imagenamematchstring
           @ImageAddressMatchString = imageaddressmatchstring
           @MatchType = matchtype
+          @NodeIDMatchString = nodeidmatchstring
+          @NodeNameMatchString = nodenamematchstring
         end
 
         def deserialize(params)
@@ -8982,6 +8988,8 @@ module TencentCloud
           @ImageNameMatchString = params['ImageNameMatchString']
           @ImageAddressMatchString = params['ImageAddressMatchString']
           @MatchType = params['MatchType']
+          @NodeIDMatchString = params['NodeIDMatchString']
+          @NodeNameMatchString = params['NodeNameMatchString']
         end
       end
 
@@ -24897,6 +24905,180 @@ module TencentCloud
         end
       end
 
+      # DescribeCWPMachineApps请求参数结构体
+      class DescribeCWPMachineAppsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineApps返回参数结构体
+      class DescribeCWPMachineAppsResponse < TencentCloud::Common::AbstractModel
+        # @param Apps: <p>软件应用列表</p>
+        # @type Apps: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Apps, :Total, :RequestId
+
+        def initialize(apps=nil, total=nil, requestid=nil)
+          @Apps = apps
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Apps'].nil?
+            @Apps = []
+            params['Apps'].each do |i|
+              machineapp_tmp = MachineApp.new
+              machineapp_tmp.deserialize(i)
+              @Apps << machineapp_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineCoreModules请求参数结构体
+      class DescribeCWPMachineCoreModulesRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineCoreModules返回参数结构体
+      class DescribeCWPMachineCoreModulesResponse < TencentCloud::Common::AbstractModel
+        # @param CoreModules: <p>内核模块列表</p>
+        # @type CoreModules: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CoreModules, :Total, :RequestId
+
+        def initialize(coremodules=nil, total=nil, requestid=nil)
+          @CoreModules = coremodules
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['CoreModules'].nil?
+            @CoreModules = []
+            params['CoreModules'].each do |i|
+              machinecoremodule_tmp = MachineCoreModule.new
+              machinecoremodule_tmp.deserialize(i)
+              @CoreModules << machinecoremodule_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineDatabases请求参数结构体
+      class DescribeCWPMachineDatabasesRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineDatabases返回参数结构体
+      class DescribeCWPMachineDatabasesResponse < TencentCloud::Common::AbstractModel
+        # @param Databases: <p>数据库列表</p>
+        # @type Databases: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Databases, :Total, :RequestId
+
+        def initialize(databases=nil, total=nil, requestid=nil)
+          @Databases = databases
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Databases'].nil?
+            @Databases = []
+            params['Databases'].each do |i|
+              machinedatabase_tmp = MachineDatabase.new
+              machinedatabase_tmp.deserialize(i)
+              @Databases << machinedatabase_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCWPMachineDetail请求参数结构体
       class DescribeCWPMachineDetailRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>实例ID</p>
@@ -24940,6 +25122,180 @@ module TencentCloud
         end
       end
 
+      # DescribeCWPMachineEnvs请求参数结构体
+      class DescribeCWPMachineEnvsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineEnvs返回参数结构体
+      class DescribeCWPMachineEnvsResponse < TencentCloud::Common::AbstractModel
+        # @param Envs: <p>环境变量列表</p>
+        # @type Envs: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Envs, :Total, :RequestId
+
+        def initialize(envs=nil, total=nil, requestid=nil)
+          @Envs = envs
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Envs'].nil?
+            @Envs = []
+            params['Envs'].each do |i|
+              machineenv_tmp = MachineEnv.new
+              machineenv_tmp.deserialize(i)
+              @Envs << machineenv_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineInitServices请求参数结构体
+      class DescribeCWPMachineInitServicesRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineInitServices返回参数结构体
+      class DescribeCWPMachineInitServicesResponse < TencentCloud::Common::AbstractModel
+        # @param InitServices: <p>启动服务列表</p>
+        # @type InitServices: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :InitServices, :Total, :RequestId
+
+        def initialize(initservices=nil, total=nil, requestid=nil)
+          @InitServices = initservices
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['InitServices'].nil?
+            @InitServices = []
+            params['InitServices'].each do |i|
+              machineinitservice_tmp = MachineInitService.new
+              machineinitservice_tmp.deserialize(i)
+              @InitServices << machineinitservice_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineJars请求参数结构体
+      class DescribeCWPMachineJarsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineJars返回参数结构体
+      class DescribeCWPMachineJarsResponse < TencentCloud::Common::AbstractModel
+        # @param Jars: <p>Jar包列表</p>
+        # @type Jars: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Jars, :Total, :RequestId
+
+        def initialize(jars=nil, total=nil, requestid=nil)
+          @Jars = jars
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Jars'].nil?
+            @Jars = []
+            params['Jars'].each do |i|
+              machinejar_tmp = MachineJar.new
+              machinejar_tmp.deserialize(i)
+              @Jars << machinejar_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCWPMachineOsList请求参数结构体
       class DescribeCWPMachineOsListRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -24979,6 +25335,634 @@ module TencentCloud
               @List << osname_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachinePlanTasks请求参数结构体
+      class DescribeCWPMachinePlanTasksRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachinePlanTasks返回参数结构体
+      class DescribeCWPMachinePlanTasksResponse < TencentCloud::Common::AbstractModel
+        # @param PlanTasks: <p>计划任务列表</p>
+        # @type PlanTasks: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :PlanTasks, :Total, :RequestId
+
+        def initialize(plantasks=nil, total=nil, requestid=nil)
+          @PlanTasks = plantasks
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['PlanTasks'].nil?
+            @PlanTasks = []
+            params['PlanTasks'].each do |i|
+              machineplantask_tmp = MachinePlanTask.new
+              machineplantask_tmp.deserialize(i)
+              @PlanTasks << machineplantask_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachinePorts请求参数结构体
+      class DescribeCWPMachinePortsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachinePorts返回参数结构体
+      class DescribeCWPMachinePortsResponse < TencentCloud::Common::AbstractModel
+        # @param MachinePorts: <p>端口列表</p>
+        # @type MachinePorts: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :MachinePorts, :Total, :RequestId
+
+        def initialize(machineports=nil, total=nil, requestid=nil)
+          @MachinePorts = machineports
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['MachinePorts'].nil?
+            @MachinePorts = []
+            params['MachinePorts'].each do |i|
+              machineport_tmp = MachinePort.new
+              machineport_tmp.deserialize(i)
+              @MachinePorts << machineport_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineProcess请求参数结构体
+      class DescribeCWPMachineProcessRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineProcess返回参数结构体
+      class DescribeCWPMachineProcessResponse < TencentCloud::Common::AbstractModel
+        # @param Processes: <p>进程列表</p>
+        # @type Processes: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Processes, :Total, :RequestId
+
+        def initialize(processes=nil, total=nil, requestid=nil)
+          @Processes = processes
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Processes'].nil?
+            @Processes = []
+            params['Processes'].each do |i|
+              machineprocess_tmp = MachineProcess.new
+              machineprocess_tmp.deserialize(i)
+              @Processes << machineprocess_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineSystemPkgs请求参数结构体
+      class DescribeCWPMachineSystemPkgsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineSystemPkgs返回参数结构体
+      class DescribeCWPMachineSystemPkgsResponse < TencentCloud::Common::AbstractModel
+        # @param SystemPkgs: <p>系统安装包列表</p>
+        # @type SystemPkgs: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SystemPkgs, :Total, :RequestId
+
+        def initialize(systempkgs=nil, total=nil, requestid=nil)
+          @SystemPkgs = systempkgs
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['SystemPkgs'].nil?
+            @SystemPkgs = []
+            params['SystemPkgs'].each do |i|
+              machinesystempkg_tmp = MachineSystemPkg.new
+              machinesystempkg_tmp.deserialize(i)
+              @SystemPkgs << machinesystempkg_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineSystems请求参数结构体
+      class DescribeCWPMachineSystemsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineSystems返回参数结构体
+      class DescribeCWPMachineSystemsResponse < TencentCloud::Common::AbstractModel
+        # @param Systems: <p>资源监控列表</p>
+        # @type Systems: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Systems, :Total, :RequestId
+
+        def initialize(systems=nil, total=nil, requestid=nil)
+          @Systems = systems
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Systems'].nil?
+            @Systems = []
+            params['Systems'].each do |i|
+              machinesystem_tmp = MachineSystem.new
+              machinesystem_tmp.deserialize(i)
+              @Systems << machinesystem_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineUsers请求参数结构体
+      class DescribeCWPMachineUsersRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineUsers返回参数结构体
+      class DescribeCWPMachineUsersResponse < TencentCloud::Common::AbstractModel
+        # @param Users: <p>账号列表</p>
+        # @type Users: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Users, :Total, :RequestId
+
+        def initialize(users=nil, total=nil, requestid=nil)
+          @Users = users
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Users'].nil?
+            @Users = []
+            params['Users'].each do |i|
+              machineuser_tmp = MachineUser.new
+              machineuser_tmp.deserialize(i)
+              @Users << machineuser_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineVersionStatistics请求参数结构体
+      class DescribeCWPMachineVersionStatisticsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeCWPMachineVersionStatistics返回参数结构体
+      class DescribeCWPMachineVersionStatisticsResponse < TencentCloud::Common::AbstractModel
+        # @param BasicVersionNum: <p>基础版主机数</p>
+        # @type BasicVersionNum: Integer
+        # @param ProVersionNum: <p>专业版主机数</p>
+        # @type ProVersionNum: Integer
+        # @param FlagshipNum: <p>旗舰版主机数</p>
+        # @type FlagshipNum: Integer
+        # @param GeneralNum: <p>普惠版主机数</p>
+        # @type GeneralNum: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BasicVersionNum, :ProVersionNum, :FlagshipNum, :GeneralNum, :RequestId
+
+        def initialize(basicversionnum=nil, proversionnum=nil, flagshipnum=nil, generalnum=nil, requestid=nil)
+          @BasicVersionNum = basicversionnum
+          @ProVersionNum = proversionnum
+          @FlagshipNum = flagshipnum
+          @GeneralNum = generalnum
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BasicVersionNum = params['BasicVersionNum']
+          @ProVersionNum = params['ProVersionNum']
+          @FlagshipNum = params['FlagshipNum']
+          @GeneralNum = params['GeneralNum']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineWebApps请求参数结构体
+      class DescribeCWPMachineWebAppsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineWebApps返回参数结构体
+      class DescribeCWPMachineWebAppsResponse < TencentCloud::Common::AbstractModel
+        # @param WebApps: <p>Web应用列表</p>
+        # @type WebApps: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :WebApps, :Total, :RequestId
+
+        def initialize(webapps=nil, total=nil, requestid=nil)
+          @WebApps = webapps
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['WebApps'].nil?
+            @WebApps = []
+            params['WebApps'].each do |i|
+              machinewebapp_tmp = MachineWebApp.new
+              machinewebapp_tmp.deserialize(i)
+              @WebApps << machinewebapp_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineWebFrames请求参数结构体
+      class DescribeCWPMachineWebFramesRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineWebFrames返回参数结构体
+      class DescribeCWPMachineWebFramesResponse < TencentCloud::Common::AbstractModel
+        # @param WebFrames: <p>Web框架列表</p>
+        # @type WebFrames: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :WebFrames, :Total, :RequestId
+
+        def initialize(webframes=nil, total=nil, requestid=nil)
+          @WebFrames = webframes
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['WebFrames'].nil?
+            @WebFrames = []
+            params['WebFrames'].each do |i|
+              machinewebframe_tmp = MachineWebFrame.new
+              machinewebframe_tmp.deserialize(i)
+              @WebFrames << machinewebframe_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineWebLocations请求参数结构体
+      class DescribeCWPMachineWebLocationsRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineWebLocations返回参数结构体
+      class DescribeCWPMachineWebLocationsResponse < TencentCloud::Common::AbstractModel
+        # @param WebLocations: <p>Web站点列表</p>
+        # @type WebLocations: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :WebLocations, :Total, :RequestId
+
+        def initialize(weblocations=nil, total=nil, requestid=nil)
+          @WebLocations = weblocations
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['WebLocations'].nil?
+            @WebLocations = []
+            params['WebLocations'].each do |i|
+              machineweblocation_tmp = MachineWebLocation.new
+              machineweblocation_tmp.deserialize(i)
+              @WebLocations << machineweblocation_tmp
+            end
+          end
+          @Total = params['Total']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPMachineWebServices请求参数结构体
+      class DescribeCWPMachineWebServicesRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+
+        attr_accessor :MemberId, :Filter, :InstanceId
+
+        def initialize(memberid=nil, filter=nil, instanceid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeCWPMachineWebServices返回参数结构体
+      class DescribeCWPMachineWebServicesResponse < TencentCloud::Common::AbstractModel
+        # @param WebServices: <p>Web服务列表</p>
+        # @type WebServices: Array
+        # @param Total: <p>总数</p>
+        # @type Total: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :WebServices, :Total, :RequestId
+
+        def initialize(webservices=nil, total=nil, requestid=nil)
+          @WebServices = webservices
+          @Total = total
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['WebServices'].nil?
+            @WebServices = []
+            params['WebServices'].each do |i|
+              machinewebservice_tmp = MachineWebService.new
+              machinewebservice_tmp.deserialize(i)
+              @WebServices << machinewebservice_tmp
+            end
+          end
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
@@ -46471,6 +47455,85 @@ module TencentCloud
         end
       end
 
+      # DescribeVulFixRecommendList请求参数结构体
+      class DescribeVulFixRecommendListRequest < TencentCloud::Common::AbstractModel
+        # @param VulIds: <p>当前待修复的漏洞ID列表。仅在传入 1 个漏洞ID时进行推荐</p>
+        # @type VulIds: Array
+        # @param InstanceIds: <p>用户在修复弹窗中已选中的主机实例ID列表。<br>推荐结果严格限制在该资产范围内。<br>取值范围：[1, 500]，超出返回参数错误</p>
+        # @type InstanceIds: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Offset: <p>分页偏移量<br>取值范围：[0, +∞)<br>默认值：0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每页返回数量<br>取值范围：[1, 100]<br>默认值：10</p>
+        # @type Limit: Integer
+
+        attr_accessor :VulIds, :InstanceIds, :MemberId, :Offset, :Limit
+
+        def initialize(vulids=nil, instanceids=nil, memberid=nil, offset=nil, limit=nil)
+          @VulIds = vulids
+          @InstanceIds = instanceids
+          @MemberId = memberid
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @VulIds = params['VulIds']
+          @InstanceIds = params['InstanceIds']
+          @MemberId = params['MemberId']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeVulFixRecommendList返回参数结构体
+      class DescribeVulFixRecommendListResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>漏洞列表。首项固定为当前漏洞（IsCurrent=true），其余为推荐合并修复的漏洞</p>
+        # @type Data: Array
+        # @param TotalCount: <p>总数量，含当前漏洞</p>
+        # @type TotalCount: Integer
+        # @param RecommendCount: <p>推荐漏洞数量，不含当前漏洞</p>
+        # @type RecommendCount: Integer
+        # @param BaseComponents: <p>当前漏洞在所选资产上命中的组件名称列表，用于前端展示「相同资产+相同组件」提示</p>
+        # @type BaseComponents: Array
+        # @param AllVulIds: <p>全量漏洞ID列表（含当前漏洞）。用于前端跨页全选后提交修复任务，避免分页导致漏选</p>
+        # @type AllVulIds: Array
+        # @param Truncated: <p>推荐结果是否被截断。<br>true 表示所选资产数超过 500，或推荐漏洞数超过 50，本次未返回完整推荐</p>
+        # @type Truncated: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :TotalCount, :RecommendCount, :BaseComponents, :AllVulIds, :Truncated, :RequestId
+
+        def initialize(data=nil, totalcount=nil, recommendcount=nil, basecomponents=nil, allvulids=nil, truncated=nil, requestid=nil)
+          @Data = data
+          @TotalCount = totalcount
+          @RecommendCount = recommendcount
+          @BaseComponents = basecomponents
+          @AllVulIds = allvulids
+          @Truncated = truncated
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              vulfixrecommenditem_tmp = VulFixRecommendItem.new
+              vulfixrecommenditem_tmp.deserialize(i)
+              @Data << vulfixrecommenditem_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RecommendCount = params['RecommendCount']
+          @BaseComponents = params['BaseComponents']
+          @AllVulIds = params['AllVulIds']
+          @Truncated = params['Truncated']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeVulFixTaskDetail请求参数结构体
       class DescribeVulFixTaskDetailRequest < TencentCloud::Common::AbstractModel
         # @param TaskId: <p>修复任务ID</p>
@@ -51747,10 +52810,20 @@ module TencentCloud
         # @type FileOperationRules: :class:`Tencentcloud::Csip.v20221121.models.RuleContentFileOperation`
         # @param K8sApiRule: <p>K8s API 规则，ContentType=k8s_api 的自定义规则填充</p>
         # @type K8sApiRule: :class:`Tencentcloud::Csip.v20221121.models.RuleContentK8sAPI`
+        # @param ContainerEscapeRules: <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+        # @type ContainerEscapeRules: :class:`Tencentcloud::Csip.v20221121.models.RuleContentContainerEscape`
+        # @param MemShellScanRule: <p>内存马扫描白名单内容</p>
+        # @type MemShellScanRule: :class:`Tencentcloud::Csip.v20221121.models.RuleContentMemShellScan`
+        # @param RaspAllowRule: <p>漏洞防御和内存马注入白名单内容</p>
+        # @type RaspAllowRule: :class:`Tencentcloud::Csip.v20221121.models.RuleContentRaspAllow`
+        # @param ContainerNodeInstanceIDs: <p>直接选择的容器节点列表</p>
+        # @type ContainerNodeInstanceIDs: Array
+        # @param SuperNodeUniqueIDs: <p>直接选择的超级节点列表</p>
+        # @type SuperNodeUniqueIDs: Array
 
-        attr_accessor :RuleID, :RuleType, :Name, :Description, :ContentType, :Action, :Level, :DetectMode, :DetectType, :AttackStage, :CWPScope, :QUUIDS, :Status, :CreateTime, :ModifyTime, :SupportBlock, :Md5List, :FileName, :FileDirectory, :Domains, :OutboundIP, :InboundIP, :CmdLineRules, :TCSSScope, :ImageIDs, :ImageNamesRegex, :Confidence, :ExcludeQUUIDS, :ExcludeImageIDs, :ProcessNetworkRules, :AppID, :InstanceIDs, :ExcludeInstanceIDs, :ClusterIDs, :ExcludeClusterIDs, :ConditionMatches, :TagItems, :FileOperationRules, :K8sApiRule
+        attr_accessor :RuleID, :RuleType, :Name, :Description, :ContentType, :Action, :Level, :DetectMode, :DetectType, :AttackStage, :CWPScope, :QUUIDS, :Status, :CreateTime, :ModifyTime, :SupportBlock, :Md5List, :FileName, :FileDirectory, :Domains, :OutboundIP, :InboundIP, :CmdLineRules, :TCSSScope, :ImageIDs, :ImageNamesRegex, :Confidence, :ExcludeQUUIDS, :ExcludeImageIDs, :ProcessNetworkRules, :AppID, :InstanceIDs, :ExcludeInstanceIDs, :ClusterIDs, :ExcludeClusterIDs, :ConditionMatches, :TagItems, :FileOperationRules, :K8sApiRule, :ContainerEscapeRules, :MemShellScanRule, :RaspAllowRule, :ContainerNodeInstanceIDs, :SuperNodeUniqueIDs
 
-        def initialize(ruleid=nil, ruletype=nil, name=nil, description=nil, contenttype=nil, action=nil, level=nil, detectmode=nil, detecttype=nil, attackstage=nil, cwpscope=nil, quuids=nil, status=nil, createtime=nil, modifytime=nil, supportblock=nil, md5list=nil, filename=nil, filedirectory=nil, domains=nil, outboundip=nil, inboundip=nil, cmdlinerules=nil, tcssscope=nil, imageids=nil, imagenamesregex=nil, confidence=nil, excludequuids=nil, excludeimageids=nil, processnetworkrules=nil, appid=nil, instanceids=nil, excludeinstanceids=nil, clusterids=nil, excludeclusterids=nil, conditionmatches=nil, tagitems=nil, fileoperationrules=nil, k8sapirule=nil)
+        def initialize(ruleid=nil, ruletype=nil, name=nil, description=nil, contenttype=nil, action=nil, level=nil, detectmode=nil, detecttype=nil, attackstage=nil, cwpscope=nil, quuids=nil, status=nil, createtime=nil, modifytime=nil, supportblock=nil, md5list=nil, filename=nil, filedirectory=nil, domains=nil, outboundip=nil, inboundip=nil, cmdlinerules=nil, tcssscope=nil, imageids=nil, imagenamesregex=nil, confidence=nil, excludequuids=nil, excludeimageids=nil, processnetworkrules=nil, appid=nil, instanceids=nil, excludeinstanceids=nil, clusterids=nil, excludeclusterids=nil, conditionmatches=nil, tagitems=nil, fileoperationrules=nil, k8sapirule=nil, containerescaperules=nil, memshellscanrule=nil, raspallowrule=nil, containernodeinstanceids=nil, supernodeuniqueids=nil)
           @RuleID = ruleid
           @RuleType = ruletype
           @Name = name
@@ -51790,6 +52863,11 @@ module TencentCloud
           @TagItems = tagitems
           @FileOperationRules = fileoperationrules
           @K8sApiRule = k8sapirule
+          @ContainerEscapeRules = containerescaperules
+          @MemShellScanRule = memshellscanrule
+          @RaspAllowRule = raspallowrule
+          @ContainerNodeInstanceIDs = containernodeinstanceids
+          @SuperNodeUniqueIDs = supernodeuniqueids
         end
 
         def deserialize(params)
@@ -51858,6 +52936,20 @@ module TencentCloud
             @K8sApiRule = RuleContentK8sAPI.new
             @K8sApiRule.deserialize(params['K8sApiRule'])
           end
+          unless params['ContainerEscapeRules'].nil?
+            @ContainerEscapeRules = RuleContentContainerEscape.new
+            @ContainerEscapeRules.deserialize(params['ContainerEscapeRules'])
+          end
+          unless params['MemShellScanRule'].nil?
+            @MemShellScanRule = RuleContentMemShellScan.new
+            @MemShellScanRule.deserialize(params['MemShellScanRule'])
+          end
+          unless params['RaspAllowRule'].nil?
+            @RaspAllowRule = RuleContentRaspAllow.new
+            @RaspAllowRule.deserialize(params['RaspAllowRule'])
+          end
+          @ContainerNodeInstanceIDs = params['ContainerNodeInstanceIDs']
+          @SuperNodeUniqueIDs = params['SuperNodeUniqueIDs']
         end
       end
 
@@ -52154,7 +53246,7 @@ module TencentCloud
 
       # EDR告警大类对应的告警数量
       class EdrAlertCategoryCount < TencentCloud::Common::AbstractModel
-        # @param AlertCategory: <p>告警大类</p>
+        # @param AlertCategory: <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
         # @type AlertCategory: String
         # @param Count: <p>告警数量</p>
         # @type Count: Integer
@@ -52220,9 +53312,9 @@ module TencentCloud
         # @type AppId: Integer
         # @param AlertId: <p>告警唯一标识</p>
         # @type AlertId: String
-        # @param AlertCategory: <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API）</p>
+        # @param AlertCategory: <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/APP_PROTECTION）</p><p>枚举值：</p><ul><li>VIRUS_TROJAN： 病毒木马</li><li>ABNORMAL_LOGIN： 异常登录</li><li>HOST_BEHAVIOR： 主机行为</li><li>NETWORK_BEHAVIOR： 网络行为</li><li>AI_LINK_ENGINE： 多行为攻击</li><li>K8S_API： K8s API 异常请求</li><li>APP_PROTECTION： 应用防护</li></ul>
         # @type AlertCategory: String
-        # @param AlertSubType: <p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK）</p>
+        # @param AlertSubType: <p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST）</p><p>枚举值：</p><ul><li>MALWARE_FILE： 恶意文件</li><li>MALWARE_PROCESS： 恶意进程</li><li>RISK_LOGIN： 异常登录</li><li>BRUTE_FORCE： 密码破解</li><li>MALICIOUS_REQUEST： 恶意请求</li><li>HIGH_RISK_COMMAND： 高危命令</li><li>PRIVILEGE_ESCALATION： 本地提权</li><li>REVERSE_SHELL： 反弹Shell</li><li>NETWORK_ATTACK： 网络攻击</li><li>VUL_DEFENSE： 漏洞防御</li><li>MEMORY_SHELL_INJECT： 内存马注入</li><li>MEMORY_SHELL_SCAN： 内存马扫描</li><li>MULTI_BEHAVIOR_ATTACK： 多行为攻击</li><li>ABNORMAL_K8S_API_REQUEST： K8s API 异常请求</li></ul>
         # @type AlertSubType: String
         # @param RuleId: <p>关联规则ID</p>
         # @type RuleId: String
@@ -52330,10 +53422,14 @@ module TencentCloud
         # @type ClusterCaMD5: String
         # @param PodUniqueId: <p>POD 唯一 id</p>
         # @type PodUniqueId: String
+        # @param RaspAttackType: <p>应用防护漏洞名称/攻击类型</p>
+        # @type RaspAttackType: String
+        # @param MemshellTypeName: <p>Java 内存马类型展示名，仅 MEMORY_SHELL_SCAN返回</p>
+        # @type MemshellTypeName: String
 
-        attr_accessor :Id, :AppId, :AlertId, :AlertCategory, :AlertSubType, :RuleId, :RuleType, :Level, :Status, :AttackStage, :DetectMode, :InstanceId, :Quuid, :EventCount, :IsProVersion, :AlertSource, :ImageId, :ContainerId, :ClusterId, :FirstDetectTime, :LatestDetectTime, :RuleName, :ContentType, :InstanceName, :PublicIp, :PrivateIp, :Content, :AlertName, :CSIPTags, :HarmDesc, :SuggestScheme, :HarmDescSource, :ThreatTags, :BashCmdDecoded, :NetVulName, :NetCVEId, :NetAbnormalAction, :IPIntel, :MultiBehaviorDetectionMode, :SourceDesc, :ModifyTime, :IntelSource, :Verdict, :VerdictBasis, :VirusName, :VirusFamily, :NetResponsePayload, :NetSvcPs, :ContainerName, :ImageName, :ClusterName, :RunStatus, :PodName, :PodIp, :Namespace, :PodWorkloadType, :ClusterCaMD5, :PodUniqueId
+        attr_accessor :Id, :AppId, :AlertId, :AlertCategory, :AlertSubType, :RuleId, :RuleType, :Level, :Status, :AttackStage, :DetectMode, :InstanceId, :Quuid, :EventCount, :IsProVersion, :AlertSource, :ImageId, :ContainerId, :ClusterId, :FirstDetectTime, :LatestDetectTime, :RuleName, :ContentType, :InstanceName, :PublicIp, :PrivateIp, :Content, :AlertName, :CSIPTags, :HarmDesc, :SuggestScheme, :HarmDescSource, :ThreatTags, :BashCmdDecoded, :NetVulName, :NetCVEId, :NetAbnormalAction, :IPIntel, :MultiBehaviorDetectionMode, :SourceDesc, :ModifyTime, :IntelSource, :Verdict, :VerdictBasis, :VirusName, :VirusFamily, :NetResponsePayload, :NetSvcPs, :ContainerName, :ImageName, :ClusterName, :RunStatus, :PodName, :PodIp, :Namespace, :PodWorkloadType, :ClusterCaMD5, :PodUniqueId, :RaspAttackType, :MemshellTypeName
 
-        def initialize(id=nil, appid=nil, alertid=nil, alertcategory=nil, alertsubtype=nil, ruleid=nil, ruletype=nil, level=nil, status=nil, attackstage=nil, detectmode=nil, instanceid=nil, quuid=nil, eventcount=nil, isproversion=nil, alertsource=nil, imageid=nil, containerid=nil, clusterid=nil, firstdetecttime=nil, latestdetecttime=nil, rulename=nil, contenttype=nil, instancename=nil, publicip=nil, privateip=nil, content=nil, alertname=nil, csiptags=nil, harmdesc=nil, suggestscheme=nil, harmdescsource=nil, threattags=nil, bashcmddecoded=nil, netvulname=nil, netcveid=nil, netabnormalaction=nil, ipintel=nil, multibehaviordetectionmode=nil, sourcedesc=nil, modifytime=nil, intelsource=nil, verdict=nil, verdictbasis=nil, virusname=nil, virusfamily=nil, netresponsepayload=nil, netsvcps=nil, containername=nil, imagename=nil, clustername=nil, runstatus=nil, podname=nil, podip=nil, namespace=nil, podworkloadtype=nil, clustercamd5=nil, poduniqueid=nil)
+        def initialize(id=nil, appid=nil, alertid=nil, alertcategory=nil, alertsubtype=nil, ruleid=nil, ruletype=nil, level=nil, status=nil, attackstage=nil, detectmode=nil, instanceid=nil, quuid=nil, eventcount=nil, isproversion=nil, alertsource=nil, imageid=nil, containerid=nil, clusterid=nil, firstdetecttime=nil, latestdetecttime=nil, rulename=nil, contenttype=nil, instancename=nil, publicip=nil, privateip=nil, content=nil, alertname=nil, csiptags=nil, harmdesc=nil, suggestscheme=nil, harmdescsource=nil, threattags=nil, bashcmddecoded=nil, netvulname=nil, netcveid=nil, netabnormalaction=nil, ipintel=nil, multibehaviordetectionmode=nil, sourcedesc=nil, modifytime=nil, intelsource=nil, verdict=nil, verdictbasis=nil, virusname=nil, virusfamily=nil, netresponsepayload=nil, netsvcps=nil, containername=nil, imagename=nil, clustername=nil, runstatus=nil, podname=nil, podip=nil, namespace=nil, podworkloadtype=nil, clustercamd5=nil, poduniqueid=nil, raspattacktype=nil, memshelltypename=nil)
           @Id = id
           @AppId = appid
           @AlertId = alertid
@@ -52392,6 +53488,8 @@ module TencentCloud
           @PodWorkloadType = podworkloadtype
           @ClusterCaMD5 = clustercamd5
           @PodUniqueId = poduniqueid
+          @RaspAttackType = raspattacktype
+          @MemshellTypeName = memshelltypename
         end
 
         def deserialize(params)
@@ -52463,6 +53561,8 @@ module TencentCloud
           @PodWorkloadType = params['PodWorkloadType']
           @ClusterCaMD5 = params['ClusterCaMD5']
           @PodUniqueId = params['PodUniqueId']
+          @RaspAttackType = params['RaspAttackType']
+          @MemshellTypeName = params['MemshellTypeName']
         end
       end
 
@@ -53480,19 +54580,19 @@ module TencentCloud
 
       # 列表查询接口采用新filter 接口，直接传给后台供后台查询过滤
       class Filter < TencentCloud::Common::AbstractModel
-        # @param Limit: 查询数量限制
+        # @param Limit: <p>查询数量限制</p>
         # @type Limit: Integer
-        # @param Offset: 查询偏移位置
+        # @param Offset: <p>查询偏移位置</p>
         # @type Offset: Integer
-        # @param Order: 排序采用升序还是降序 升:asc 降 desc
+        # @param Order: <p>排序采用升序还是降序 升:asc 降 desc</p>
         # @type Order: String
-        # @param By: 需排序的字段
+        # @param By: <p>需排序的字段</p>
         # @type By: String
-        # @param Filters: 过滤的列及内容
+        # @param Filters: <p>过滤的列及内容</p>
         # @type Filters: Array
-        # @param StartTime: 可填无， 日志使用查询时间
+        # @param StartTime: <p>可填无， 日志使用查询时间</p>
         # @type StartTime: String
-        # @param EndTime: 可填无， 日志使用查询时间
+        # @param EndTime: <p>可填无， 日志使用查询时间</p>
         # @type EndTime: String
 
         attr_accessor :Limit, :Offset, :Order, :By, :Filters, :StartTime, :EndTime
@@ -58452,6 +59552,105 @@ module TencentCloud
         end
       end
 
+      # 主机资产指纹-软件应用
+      class MachineApp < TencentCloud::Common::AbstractModel
+        # @param BinPath: <p>二进制路径</p>
+        # @type BinPath: String
+        # @param ConfigPath: <p>配置路径</p>
+        # @type ConfigPath: String
+        # @param Desc: <p>描述</p>
+        # @type Desc: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param ProcessCount: <p>关联进程数</p>
+        # @type ProcessCount: Integer
+        # @param Type: <p>类型</p>
+        # @type Type: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :BinPath, :ConfigPath, :Desc, :FirstTime, :IsNew, :MachineInfo, :Name, :ProcessCount, :Type, :UpdateTime, :Version
+
+        def initialize(binpath=nil, configpath=nil, desc=nil, firsttime=nil, isnew=nil, machineinfo=nil, name=nil, processcount=nil, type=nil, updatetime=nil, version=nil)
+          @BinPath = binpath
+          @ConfigPath = configpath
+          @Desc = desc
+          @FirstTime = firsttime
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @ProcessCount = processcount
+          @Type = type
+          @UpdateTime = updatetime
+          @Version = version
+        end
+
+        def deserialize(params)
+          @BinPath = params['BinPath']
+          @ConfigPath = params['ConfigPath']
+          @Desc = params['Desc']
+          @FirstTime = params['FirstTime']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @ProcessCount = params['ProcessCount']
+          @Type = params['Type']
+          @UpdateTime = params['UpdateTime']
+          @Version = params['Version']
+        end
+      end
+
+      # 机器基本信息
+      class MachineBaseInfo < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>账号AppId</p>
+        # @type AppId: Integer
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+        # @param InstanceName: <p>实例名称</p>
+        # @type InstanceName: String
+        # @param OsInfo: <p>操作系统信息</p>
+        # @type OsInfo: String
+        # @param PrivateIP: <p>内网IP</p>
+        # @type PrivateIP: String
+        # @param Quuid: <p>主机唯一标识</p>
+        # @type Quuid: String
+        # @param WanIp: <p>外网IP</p>
+        # @type WanIp: String
+
+        attr_accessor :AppId, :InstanceId, :InstanceName, :OsInfo, :PrivateIP, :Quuid, :WanIp
+
+        def initialize(appid=nil, instanceid=nil, instancename=nil, osinfo=nil, privateip=nil, quuid=nil, wanip=nil)
+          @AppId = appid
+          @InstanceId = instanceid
+          @InstanceName = instancename
+          @OsInfo = osinfo
+          @PrivateIP = privateip
+          @Quuid = quuid
+          @WanIp = wanip
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @InstanceId = params['InstanceId']
+          @InstanceName = params['InstanceName']
+          @OsInfo = params['OsInfo']
+          @PrivateIP = params['PrivateIP']
+          @Quuid = params['Quuid']
+          @WanIp = params['WanIp']
+        end
+      end
+
       # 机器清理记录对象
       class MachineClearHistory < TencentCloud::Common::AbstractModel
         # @param Id: <p>ID值</p>
@@ -58489,6 +59688,144 @@ module TencentCloud
           @PrivateIp = params['PrivateIp']
           @AgentLastOfflineTime = params['AgentLastOfflineTime']
           @CreateTime = params['CreateTime']
+        end
+      end
+
+      # 主机资产指纹-内核模块
+      class MachineCoreModule < TencentCloud::Common::AbstractModel
+        # @param Desc: <p>描述</p>
+        # @type Desc: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param Id: <p>内核模块ID</p>
+        # @type Id: String
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param ModuleCount: <p>依赖模块数</p>
+        # @type ModuleCount: Integer
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Path: <p>路径</p>
+        # @type Path: String
+        # @param ProcessCount: <p>被依赖进程数</p>
+        # @type ProcessCount: Integer
+        # @param Size: <p>大小</p>
+        # @type Size: Integer
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :Desc, :FirstTime, :Id, :IsNew, :MachineInfo, :ModuleCount, :Name, :Path, :ProcessCount, :Size, :UpdateTime, :Version
+
+        def initialize(desc=nil, firsttime=nil, id=nil, isnew=nil, machineinfo=nil, modulecount=nil, name=nil, path=nil, processcount=nil, size=nil, updatetime=nil, version=nil)
+          @Desc = desc
+          @FirstTime = firsttime
+          @Id = id
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @ModuleCount = modulecount
+          @Name = name
+          @Path = path
+          @ProcessCount = processcount
+          @Size = size
+          @UpdateTime = updatetime
+          @Version = version
+        end
+
+        def deserialize(params)
+          @Desc = params['Desc']
+          @FirstTime = params['FirstTime']
+          @Id = params['Id']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @ModuleCount = params['ModuleCount']
+          @Name = params['Name']
+          @Path = params['Path']
+          @ProcessCount = params['ProcessCount']
+          @Size = params['Size']
+          @UpdateTime = params['UpdateTime']
+          @Version = params['Version']
+        end
+      end
+
+      # 主机资产指纹-数据库
+      class MachineDatabase < TencentCloud::Common::AbstractModel
+        # @param BindIp: <p>绑定IP</p>
+        # @type BindIp: String
+        # @param ConfigPath: <p>配置文件路径</p>
+        # @type ConfigPath: String
+        # @param DataPath: <p>数据路径</p>
+        # @type DataPath: String
+        # @param DatabaseId: <p>数据库ID</p>
+        # @type DatabaseId: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param GroupName: <p>所属分组</p>
+        # @type GroupName: String
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param LogPath: <p>日志文件路径</p>
+        # @type LogPath: String
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Port: <p>端口</p>
+        # @type Port: String
+        # @param Proto: <p>协议</p>
+        # @type Proto: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>运行用户</p>
+        # @type User: String
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :BindIp, :ConfigPath, :DataPath, :DatabaseId, :FirstTime, :GroupName, :IsNew, :LogPath, :MachineInfo, :Name, :Port, :Proto, :UpdateTime, :User, :Version
+
+        def initialize(bindip=nil, configpath=nil, datapath=nil, databaseid=nil, firsttime=nil, groupname=nil, isnew=nil, logpath=nil, machineinfo=nil, name=nil, port=nil, proto=nil, updatetime=nil, user=nil, version=nil)
+          @BindIp = bindip
+          @ConfigPath = configpath
+          @DataPath = datapath
+          @DatabaseId = databaseid
+          @FirstTime = firsttime
+          @GroupName = groupname
+          @IsNew = isnew
+          @LogPath = logpath
+          @MachineInfo = machineinfo
+          @Name = name
+          @Port = port
+          @Proto = proto
+          @UpdateTime = updatetime
+          @User = user
+          @Version = version
+        end
+
+        def deserialize(params)
+          @BindIp = params['BindIp']
+          @ConfigPath = params['ConfigPath']
+          @DataPath = params['DataPath']
+          @DatabaseId = params['DatabaseId']
+          @FirstTime = params['FirstTime']
+          @GroupName = params['GroupName']
+          @IsNew = params['IsNew']
+          @LogPath = params['LogPath']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @Port = params['Port']
+          @Proto = params['Proto']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+          @Version = params['Version']
         end
       end
 
@@ -58745,6 +60082,53 @@ module TencentCloud
         end
       end
 
+      # 主机资产指纹-环境变量
+      class MachineEnv < TencentCloud::Common::AbstractModel
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Type: <p>类型</p>
+        # @type Type: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>用户</p>
+        # @type User: String
+        # @param Value: <p>值</p>
+        # @type Value: String
+
+        attr_accessor :FirstTime, :IsNew, :MachineInfo, :Name, :Type, :UpdateTime, :User, :Value
+
+        def initialize(firsttime=nil, isnew=nil, machineinfo=nil, name=nil, type=nil, updatetime=nil, user=nil, value=nil)
+          @FirstTime = firsttime
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @Type = type
+          @UpdateTime = updatetime
+          @User = user
+          @Value = value
+        end
+
+        def deserialize(params)
+          @FirstTime = params['FirstTime']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @Type = params['Type']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+          @Value = params['Value']
+        end
+      end
+
       # 机器额外信息
       class MachineExtraInfo < TencentCloud::Common::AbstractModel
         # @param WanIP: 公网IP
@@ -58787,6 +60171,116 @@ module TencentCloud
         end
       end
 
+      # 主机资产指纹-启动服务
+      class MachineInitService < TencentCloud::Common::AbstractModel
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsAutoRun: <p>是否开机自启</p>
+        # @type IsAutoRun: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Path: <p>路径</p>
+        # @type Path: String
+        # @param Status: <p>状态</p>
+        # @type Status: String
+        # @param Type: <p>类型</p>
+        # @type Type: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>用户</p>
+        # @type User: String
+
+        attr_accessor :FirstTime, :IsAutoRun, :IsNew, :MachineInfo, :Name, :Path, :Status, :Type, :UpdateTime, :User
+
+        def initialize(firsttime=nil, isautorun=nil, isnew=nil, machineinfo=nil, name=nil, path=nil, status=nil, type=nil, updatetime=nil, user=nil)
+          @FirstTime = firsttime
+          @IsAutoRun = isautorun
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @Path = path
+          @Status = status
+          @Type = type
+          @UpdateTime = updatetime
+          @User = user
+        end
+
+        def deserialize(params)
+          @FirstTime = params['FirstTime']
+          @IsAutoRun = params['IsAutoRun']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @Path = params['Path']
+          @Status = params['Status']
+          @Type = params['Type']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+        end
+      end
+
+      # 主机资产指纹-Jar包
+      class MachineJar < TencentCloud::Common::AbstractModel
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param Id: <p>Jar包记录ID</p>
+        # @type Id: String
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Path: <p>路径</p>
+        # @type Path: String
+        # @param Status: <p>状态</p>
+        # @type Status: String
+        # @param Type: <p>类型</p>
+        # @type Type: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :FirstTime, :Id, :IsNew, :MachineInfo, :Name, :Path, :Status, :Type, :UpdateTime, :Version
+
+        def initialize(firsttime=nil, id=nil, isnew=nil, machineinfo=nil, name=nil, path=nil, status=nil, type=nil, updatetime=nil, version=nil)
+          @FirstTime = firsttime
+          @Id = id
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @Path = path
+          @Status = status
+          @Type = type
+          @UpdateTime = updatetime
+          @Version = version
+        end
+
+        def deserialize(params)
+          @FirstTime = params['FirstTime']
+          @Id = params['Id']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @Path = params['Path']
+          @Status = params['Status']
+          @Type = params['Type']
+          @UpdateTime = params['UpdateTime']
+          @Version = params['Version']
+        end
+      end
+
       # 主机登录方式
       class MachineLoginType < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>实例ID</p>
@@ -58814,6 +60308,365 @@ module TencentCloud
         end
       end
 
+      # 主机资产指纹-计划任务
+      class MachinePlanTask < TencentCloud::Common::AbstractModel
+        # @param Command: <p>命令</p>
+        # @type Command: String
+        # @param ConfigPath: <p>配置路径</p>
+        # @type ConfigPath: String
+        # @param Cycle: <p>执行周期</p>
+        # @type Cycle: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Status: <p>启用状态，取值：0-未启用，1-启用</p>
+        # @type Status: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>用户</p>
+        # @type User: String
+
+        attr_accessor :Command, :ConfigPath, :Cycle, :FirstTime, :IsNew, :MachineInfo, :Status, :UpdateTime, :User
+
+        def initialize(command=nil, configpath=nil, cycle=nil, firsttime=nil, isnew=nil, machineinfo=nil, status=nil, updatetime=nil, user=nil)
+          @Command = command
+          @ConfigPath = configpath
+          @Cycle = cycle
+          @FirstTime = firsttime
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Status = status
+          @UpdateTime = updatetime
+          @User = user
+        end
+
+        def deserialize(params)
+          @Command = params['Command']
+          @ConfigPath = params['ConfigPath']
+          @Cycle = params['Cycle']
+          @FirstTime = params['FirstTime']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Status = params['Status']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+        end
+      end
+
+      # 主机资产指纹-端口
+      class MachinePort < TencentCloud::Common::AbstractModel
+        # @param BindIp: <p>绑定IP</p>
+        # @type BindIp: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param GroupName: <p>所属分组</p>
+        # @type GroupName: String
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Md5: <p>进程MD5</p>
+        # @type Md5: String
+        # @param Param: <p>启动参数</p>
+        # @type Param: String
+        # @param ParentProcessName: <p>父进程名</p>
+        # @type ParentProcessName: String
+        # @param Pid: <p>进程ID</p>
+        # @type Pid: String
+        # @param Port: <p>端口</p>
+        # @type Port: String
+        # @param Ppid: <p>父进程PID</p>
+        # @type Ppid: String
+        # @param ProcessName: <p>进程名称</p>
+        # @type ProcessName: String
+        # @param ProcessPath: <p>进程路径</p>
+        # @type ProcessPath: String
+        # @param ProcessVersion: <p>进程版本</p>
+        # @type ProcessVersion: String
+        # @param Proto: <p>协议</p>
+        # @type Proto: String
+        # @param StartTime: <p>启动时间（Unix时间戳）</p>
+        # @type StartTime: Integer
+        # @param Teletype: <p>TTY</p>
+        # @type Teletype: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>运行用户</p>
+        # @type User: String
+
+        attr_accessor :BindIp, :FirstTime, :GroupName, :IsNew, :MachineInfo, :Md5, :Param, :ParentProcessName, :Pid, :Port, :Ppid, :ProcessName, :ProcessPath, :ProcessVersion, :Proto, :StartTime, :Teletype, :UpdateTime, :User
+
+        def initialize(bindip=nil, firsttime=nil, groupname=nil, isnew=nil, machineinfo=nil, md5=nil, param=nil, parentprocessname=nil, pid=nil, port=nil, ppid=nil, processname=nil, processpath=nil, processversion=nil, proto=nil, starttime=nil, teletype=nil, updatetime=nil, user=nil)
+          @BindIp = bindip
+          @FirstTime = firsttime
+          @GroupName = groupname
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Md5 = md5
+          @Param = param
+          @ParentProcessName = parentprocessname
+          @Pid = pid
+          @Port = port
+          @Ppid = ppid
+          @ProcessName = processname
+          @ProcessPath = processpath
+          @ProcessVersion = processversion
+          @Proto = proto
+          @StartTime = starttime
+          @Teletype = teletype
+          @UpdateTime = updatetime
+          @User = user
+        end
+
+        def deserialize(params)
+          @BindIp = params['BindIp']
+          @FirstTime = params['FirstTime']
+          @GroupName = params['GroupName']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Md5 = params['Md5']
+          @Param = params['Param']
+          @ParentProcessName = params['ParentProcessName']
+          @Pid = params['Pid']
+          @Port = params['Port']
+          @Ppid = params['Ppid']
+          @ProcessName = params['ProcessName']
+          @ProcessPath = params['ProcessPath']
+          @ProcessVersion = params['ProcessVersion']
+          @Proto = params['Proto']
+          @StartTime = params['StartTime']
+          @Teletype = params['Teletype']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+        end
+      end
+
+      # 主机资产指纹-进程
+      class MachineProcess < TencentCloud::Common::AbstractModel
+        # @param Desc: <p>进程说明</p>
+        # @type Desc: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param GroupName: <p>所属分组</p>
+        # @type GroupName: String
+        # @param HasSign: <p>数字签名，取值：0-无，1-有</p>
+        # @type HasSign: Integer
+        # @param InstallByPackage: <p>是否包安装，取值：0-否，1-是</p>
+        # @type InstallByPackage: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Md5: <p>进程MD5</p>
+        # @type Md5: String
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param PackageName: <p>软件包名</p>
+        # @type PackageName: String
+        # @param Param: <p>启动参数</p>
+        # @type Param: String
+        # @param ParentProcessName: <p>父进程名</p>
+        # @type ParentProcessName: String
+        # @param Path: <p>路径</p>
+        # @type Path: String
+        # @param Pid: <p>进程ID</p>
+        # @type Pid: String
+        # @param Ppid: <p>父进程PID</p>
+        # @type Ppid: String
+        # @param StartTime: <p>启动时间（Unix时间戳）</p>
+        # @type StartTime: Integer
+        # @param Tty: <p>TTY</p>
+        # @type Tty: String
+        # @param Type: <p>进程状态</p>
+        # @type Type: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>用户</p>
+        # @type User: String
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :Desc, :FirstTime, :GroupName, :HasSign, :InstallByPackage, :IsNew, :MachineInfo, :Md5, :Name, :PackageName, :Param, :ParentProcessName, :Path, :Pid, :Ppid, :StartTime, :Tty, :Type, :UpdateTime, :User, :Version
+
+        def initialize(desc=nil, firsttime=nil, groupname=nil, hassign=nil, installbypackage=nil, isnew=nil, machineinfo=nil, md5=nil, name=nil, packagename=nil, param=nil, parentprocessname=nil, path=nil, pid=nil, ppid=nil, starttime=nil, tty=nil, type=nil, updatetime=nil, user=nil, version=nil)
+          @Desc = desc
+          @FirstTime = firsttime
+          @GroupName = groupname
+          @HasSign = hassign
+          @InstallByPackage = installbypackage
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Md5 = md5
+          @Name = name
+          @PackageName = packagename
+          @Param = param
+          @ParentProcessName = parentprocessname
+          @Path = path
+          @Pid = pid
+          @Ppid = ppid
+          @StartTime = starttime
+          @Tty = tty
+          @Type = type
+          @UpdateTime = updatetime
+          @User = user
+          @Version = version
+        end
+
+        def deserialize(params)
+          @Desc = params['Desc']
+          @FirstTime = params['FirstTime']
+          @GroupName = params['GroupName']
+          @HasSign = params['HasSign']
+          @InstallByPackage = params['InstallByPackage']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Md5 = params['Md5']
+          @Name = params['Name']
+          @PackageName = params['PackageName']
+          @Param = params['Param']
+          @ParentProcessName = params['ParentProcessName']
+          @Path = params['Path']
+          @Pid = params['Pid']
+          @Ppid = params['Ppid']
+          @StartTime = params['StartTime']
+          @Tty = params['Tty']
+          @Type = params['Type']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+          @Version = params['Version']
+        end
+      end
+
+      # 主机资产指纹-资源监控
+      class MachineSystem < TencentCloud::Common::AbstractModel
+        # @param Cpu: <p>CPU信息</p>
+        # @type Cpu: String
+        # @param CpuLoad: <p>CPU使用率</p>
+        # @type CpuLoad: String
+        # @param CpuLoadNum: <p>CPU负载指标</p>
+        # @type CpuLoadNum: String
+        # @param CpuSize: <p>CPU核数</p>
+        # @type CpuSize: Integer
+        # @param DiskLoad: <p>磁盘使用率</p>
+        # @type DiskLoad: String
+        # @param DiskSize: <p>磁盘大小(MB)</p>
+        # @type DiskSize: Integer
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param MemLoad: <p>内存使用率</p>
+        # @type MemLoad: String
+        # @param MemSize: <p>内存大小(MB)</p>
+        # @type MemSize: Integer
+        # @param PartitionCount: <p>分区数</p>
+        # @type PartitionCount: Integer
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+
+        attr_accessor :Cpu, :CpuLoad, :CpuLoadNum, :CpuSize, :DiskLoad, :DiskSize, :FirstTime, :IsNew, :MachineInfo, :MemLoad, :MemSize, :PartitionCount, :UpdateTime
+
+        def initialize(cpu=nil, cpuload=nil, cpuloadnum=nil, cpusize=nil, diskload=nil, disksize=nil, firsttime=nil, isnew=nil, machineinfo=nil, memload=nil, memsize=nil, partitioncount=nil, updatetime=nil)
+          @Cpu = cpu
+          @CpuLoad = cpuload
+          @CpuLoadNum = cpuloadnum
+          @CpuSize = cpusize
+          @DiskLoad = diskload
+          @DiskSize = disksize
+          @FirstTime = firsttime
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @MemLoad = memload
+          @MemSize = memsize
+          @PartitionCount = partitioncount
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @Cpu = params['Cpu']
+          @CpuLoad = params['CpuLoad']
+          @CpuLoadNum = params['CpuLoadNum']
+          @CpuSize = params['CpuSize']
+          @DiskLoad = params['DiskLoad']
+          @DiskSize = params['DiskSize']
+          @FirstTime = params['FirstTime']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @MemLoad = params['MemLoad']
+          @MemSize = params['MemSize']
+          @PartitionCount = params['PartitionCount']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 主机资产指纹-系统安装包
+      class MachineSystemPkg < TencentCloud::Common::AbstractModel
+        # @param Desc: <p>描述</p>
+        # @type Desc: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param InstallTime: <p>安装时间（Unix时间戳）</p>
+        # @type InstallTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Type: <p>类型</p>
+        # @type Type: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :Desc, :FirstTime, :InstallTime, :IsNew, :MachineInfo, :Name, :Type, :UpdateTime, :Version
+
+        def initialize(desc=nil, firsttime=nil, installtime=nil, isnew=nil, machineinfo=nil, name=nil, type=nil, updatetime=nil, version=nil)
+          @Desc = desc
+          @FirstTime = firsttime
+          @InstallTime = installtime
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @Type = type
+          @UpdateTime = updatetime
+          @Version = version
+        end
+
+        def deserialize(params)
+          @Desc = params['Desc']
+          @FirstTime = params['FirstTime']
+          @InstallTime = params['InstallTime']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @Type = params['Type']
+          @UpdateTime = params['UpdateTime']
+          @Version = params['Version']
+        end
+      end
+
       # 服务器标签信息
       class MachineTag < TencentCloud::Common::AbstractModel
         # @param Rid: <p>关联标签ID</p>
@@ -58835,6 +60688,369 @@ module TencentCloud
           @Rid = params['Rid']
           @Name = params['Name']
           @TagId = params['TagId']
+        end
+      end
+
+      # 主机资产指纹-账号
+      class MachineUser < TencentCloud::Common::AbstractModel
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param Gid: <p>GID</p>
+        # @type Gid: String
+        # @param HomePath: <p>Home目录</p>
+        # @type HomePath: String
+        # @param IsDomain: <p>是否域账号</p>
+        # @type IsDomain: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param IsRoot: <p>是否root</p>
+        # @type IsRoot: Integer
+        # @param IsSshLogin: <p>是否允许SSH远程登录</p>
+        # @type IsSshLogin: Integer
+        # @param IsSudo: <p>是否有sudo权限</p>
+        # @type IsSudo: Integer
+        # @param LastLoginTime: <p>最近登录时间（Unix时间戳）</p>
+        # @type LastLoginTime: Integer
+        # @param LoginType: <p>登录方式</p>
+        # @type LoginType: String
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param PasswordChangeTime: <p>密码修改时间</p>
+        # @type PasswordChangeTime: String
+        # @param PasswordDueTime: <p>密码到期时间</p>
+        # @type PasswordDueTime: String
+        # @param PasswordLockDays: <p>密码锁定时间（天）</p>
+        # @type PasswordLockDays: Integer
+        # @param PasswordStatus: <p>密码状态</p>
+        # @type PasswordStatus: Integer
+        # @param Shell: <p>默认shell路径</p>
+        # @type Shell: String
+        # @param ShellLoginStatus: <p>shell登录性</p>
+        # @type ShellLoginStatus: Integer
+        # @param Status: <p>状态</p>
+        # @type Status: String
+        # @param Uid: <p>UID</p>
+        # @type Uid: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param UserType: <p>账号类型，取值：0-访客，1-标准，2-管理员</p>
+        # @type UserType: Integer
+
+        attr_accessor :FirstTime, :Gid, :HomePath, :IsDomain, :IsNew, :IsRoot, :IsSshLogin, :IsSudo, :LastLoginTime, :LoginType, :MachineInfo, :Name, :PasswordChangeTime, :PasswordDueTime, :PasswordLockDays, :PasswordStatus, :Shell, :ShellLoginStatus, :Status, :Uid, :UpdateTime, :UserType
+
+        def initialize(firsttime=nil, gid=nil, homepath=nil, isdomain=nil, isnew=nil, isroot=nil, issshlogin=nil, issudo=nil, lastlogintime=nil, logintype=nil, machineinfo=nil, name=nil, passwordchangetime=nil, passwordduetime=nil, passwordlockdays=nil, passwordstatus=nil, shell=nil, shellloginstatus=nil, status=nil, uid=nil, updatetime=nil, usertype=nil)
+          @FirstTime = firsttime
+          @Gid = gid
+          @HomePath = homepath
+          @IsDomain = isdomain
+          @IsNew = isnew
+          @IsRoot = isroot
+          @IsSshLogin = issshlogin
+          @IsSudo = issudo
+          @LastLoginTime = lastlogintime
+          @LoginType = logintype
+          @MachineInfo = machineinfo
+          @Name = name
+          @PasswordChangeTime = passwordchangetime
+          @PasswordDueTime = passwordduetime
+          @PasswordLockDays = passwordlockdays
+          @PasswordStatus = passwordstatus
+          @Shell = shell
+          @ShellLoginStatus = shellloginstatus
+          @Status = status
+          @Uid = uid
+          @UpdateTime = updatetime
+          @UserType = usertype
+        end
+
+        def deserialize(params)
+          @FirstTime = params['FirstTime']
+          @Gid = params['Gid']
+          @HomePath = params['HomePath']
+          @IsDomain = params['IsDomain']
+          @IsNew = params['IsNew']
+          @IsRoot = params['IsRoot']
+          @IsSshLogin = params['IsSshLogin']
+          @IsSudo = params['IsSudo']
+          @LastLoginTime = params['LastLoginTime']
+          @LoginType = params['LoginType']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @PasswordChangeTime = params['PasswordChangeTime']
+          @PasswordDueTime = params['PasswordDueTime']
+          @PasswordLockDays = params['PasswordLockDays']
+          @PasswordStatus = params['PasswordStatus']
+          @Shell = params['Shell']
+          @ShellLoginStatus = params['ShellLoginStatus']
+          @Status = params['Status']
+          @Uid = params['Uid']
+          @UpdateTime = params['UpdateTime']
+          @UserType = params['UserType']
+        end
+      end
+
+      # 主机资产指纹-Web应用
+      class MachineWebApp < TencentCloud::Common::AbstractModel
+        # @param Desc: <p>应用描述</p>
+        # @type Desc: String
+        # @param Domain: <p>域名</p>
+        # @type Domain: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param PluginCount: <p>插件数</p>
+        # @type PluginCount: Integer
+        # @param RootPath: <p>根路径</p>
+        # @type RootPath: String
+        # @param ServiceType: <p>服务类型</p>
+        # @type ServiceType: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param Version: <p>版本</p>
+        # @type Version: String
+        # @param VirtualPath: <p>虚拟路径</p>
+        # @type VirtualPath: String
+
+        attr_accessor :Desc, :Domain, :FirstTime, :IsNew, :MachineInfo, :Name, :PluginCount, :RootPath, :ServiceType, :UpdateTime, :Version, :VirtualPath
+
+        def initialize(desc=nil, domain=nil, firsttime=nil, isnew=nil, machineinfo=nil, name=nil, plugincount=nil, rootpath=nil, servicetype=nil, updatetime=nil, version=nil, virtualpath=nil)
+          @Desc = desc
+          @Domain = domain
+          @FirstTime = firsttime
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @PluginCount = plugincount
+          @RootPath = rootpath
+          @ServiceType = servicetype
+          @UpdateTime = updatetime
+          @Version = version
+          @VirtualPath = virtualpath
+        end
+
+        def deserialize(params)
+          @Desc = params['Desc']
+          @Domain = params['Domain']
+          @FirstTime = params['FirstTime']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @PluginCount = params['PluginCount']
+          @RootPath = params['RootPath']
+          @ServiceType = params['ServiceType']
+          @UpdateTime = params['UpdateTime']
+          @Version = params['Version']
+          @VirtualPath = params['VirtualPath']
+        end
+      end
+
+      # 主机资产指纹-Web框架
+      class MachineWebFrame < TencentCloud::Common::AbstractModel
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param Lang: <p>语言</p>
+        # @type Lang: String
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Path: <p>路径</p>
+        # @type Path: String
+        # @param ServiceType: <p>服务类型</p>
+        # @type ServiceType: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :FirstTime, :IsNew, :Lang, :MachineInfo, :Name, :Path, :ServiceType, :UpdateTime, :Version
+
+        def initialize(firsttime=nil, isnew=nil, lang=nil, machineinfo=nil, name=nil, path=nil, servicetype=nil, updatetime=nil, version=nil)
+          @FirstTime = firsttime
+          @IsNew = isnew
+          @Lang = lang
+          @MachineInfo = machineinfo
+          @Name = name
+          @Path = path
+          @ServiceType = servicetype
+          @UpdateTime = updatetime
+          @Version = version
+        end
+
+        def deserialize(params)
+          @FirstTime = params['FirstTime']
+          @IsNew = params['IsNew']
+          @Lang = params['Lang']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @Path = params['Path']
+          @ServiceType = params['ServiceType']
+          @UpdateTime = params['UpdateTime']
+          @Version = params['Version']
+        end
+      end
+
+      # 主机资产指纹-Web站点
+      class MachineWebLocation < TencentCloud::Common::AbstractModel
+        # @param Command: <p>启动命令</p>
+        # @type Command: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param Ip: <p>绑定IP</p>
+        # @type Ip: String
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param MainPath: <p>主目录</p>
+        # @type MainPath: String
+        # @param MainPathOwner: <p>主目录所有者</p>
+        # @type MainPathOwner: String
+        # @param Name: <p>域名</p>
+        # @type Name: String
+        # @param PathCount: <p>路径数</p>
+        # @type PathCount: Integer
+        # @param Permission: <p>拥有者权限</p>
+        # @type Permission: String
+        # @param Port: <p>端口</p>
+        # @type Port: String
+        # @param Proto: <p>协议</p>
+        # @type Proto: String
+        # @param SafeStatus: <p>安全模块状态，取值：0-未启用，1-启用，999-空（仅nginx）</p>
+        # @type SafeStatus: Integer
+        # @param ServiceType: <p>服务类型</p>
+        # @type ServiceType: String
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>运行用户</p>
+        # @type User: String
+        # @param WebId: <p>Web站点ID</p>
+        # @type WebId: String
+
+        attr_accessor :Command, :FirstTime, :Ip, :IsNew, :MachineInfo, :MainPath, :MainPathOwner, :Name, :PathCount, :Permission, :Port, :Proto, :SafeStatus, :ServiceType, :UpdateTime, :User, :WebId
+
+        def initialize(command=nil, firsttime=nil, ip=nil, isnew=nil, machineinfo=nil, mainpath=nil, mainpathowner=nil, name=nil, pathcount=nil, permission=nil, port=nil, proto=nil, safestatus=nil, servicetype=nil, updatetime=nil, user=nil, webid=nil)
+          @Command = command
+          @FirstTime = firsttime
+          @Ip = ip
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @MainPath = mainpath
+          @MainPathOwner = mainpathowner
+          @Name = name
+          @PathCount = pathcount
+          @Permission = permission
+          @Port = port
+          @Proto = proto
+          @SafeStatus = safestatus
+          @ServiceType = servicetype
+          @UpdateTime = updatetime
+          @User = user
+          @WebId = webid
+        end
+
+        def deserialize(params)
+          @Command = params['Command']
+          @FirstTime = params['FirstTime']
+          @Ip = params['Ip']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @MainPath = params['MainPath']
+          @MainPathOwner = params['MainPathOwner']
+          @Name = params['Name']
+          @PathCount = params['PathCount']
+          @Permission = params['Permission']
+          @Port = params['Port']
+          @Proto = params['Proto']
+          @SafeStatus = params['SafeStatus']
+          @ServiceType = params['ServiceType']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+          @WebId = params['WebId']
+        end
+      end
+
+      # 主机资产指纹-Web服务
+      class MachineWebService < TencentCloud::Common::AbstractModel
+        # @param BinPath: <p>二进制路径</p>
+        # @type BinPath: String
+        # @param ConfigPath: <p>配置路径</p>
+        # @type ConfigPath: String
+        # @param FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        # @type FirstTime: Integer
+        # @param Id: <p>Web服务ID</p>
+        # @type Id: String
+        # @param InstallPath: <p>安装路径</p>
+        # @type InstallPath: String
+        # @param IsNew: <p>是否新增</p>
+        # @type IsNew: Integer
+        # @param MachineInfo: <p>主机基本信息</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.MachineBaseInfo`
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param ProcessCount: <p>关联进程数</p>
+        # @type ProcessCount: Integer
+        # @param UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param User: <p>用户</p>
+        # @type User: String
+        # @param Version: <p>版本</p>
+        # @type Version: String
+
+        attr_accessor :BinPath, :ConfigPath, :FirstTime, :Id, :InstallPath, :IsNew, :MachineInfo, :Name, :ProcessCount, :UpdateTime, :User, :Version
+
+        def initialize(binpath=nil, configpath=nil, firsttime=nil, id=nil, installpath=nil, isnew=nil, machineinfo=nil, name=nil, processcount=nil, updatetime=nil, user=nil, version=nil)
+          @BinPath = binpath
+          @ConfigPath = configpath
+          @FirstTime = firsttime
+          @Id = id
+          @InstallPath = installpath
+          @IsNew = isnew
+          @MachineInfo = machineinfo
+          @Name = name
+          @ProcessCount = processcount
+          @UpdateTime = updatetime
+          @User = user
+          @Version = version
+        end
+
+        def deserialize(params)
+          @BinPath = params['BinPath']
+          @ConfigPath = params['ConfigPath']
+          @FirstTime = params['FirstTime']
+          @Id = params['Id']
+          @InstallPath = params['InstallPath']
+          @IsNew = params['IsNew']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = MachineBaseInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+          @Name = params['Name']
+          @ProcessCount = params['ProcessCount']
+          @UpdateTime = params['UpdateTime']
+          @User = params['User']
+          @Version = params['Version']
         end
       end
 
@@ -61967,7 +64183,7 @@ module TencentCloud
         # @type MemberId: Array
         # @param Name: <p>策略名称</p>
         # @type Name: String
-        # @param ContentType: <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+        # @param ContentType: <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
         # @type ContentType: String
         # @param Level: <p>告警等级 / Alert Level: 1-高危/High, 2-中危/Medium, 3-低危/Low, 4-提示/Reminder</p>
         # @type Level: Integer
@@ -62021,10 +64237,20 @@ module TencentCloud
         # @type FileOperationRules: :class:`Tencentcloud::Csip.v20221121.models.RuleContentFileOperation`
         # @param K8sApiRule: <p>ContentType=k8s_api 时传入的 K8s API 规则，各非空字段的值需要 Base64 编码，k8s_api 规则只按集群生效</p>
         # @type K8sApiRule: :class:`Tencentcloud::Csip.v20221121.models.RuleContentK8sAPI`
+        # @param ContainerEscapeRules: <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+        # @type ContainerEscapeRules: :class:`Tencentcloud::Csip.v20221121.models.RuleContentContainerEscape`
+        # @param MemShellScanRule: <p>内存马扫描白名单内容</p>
+        # @type MemShellScanRule: :class:`Tencentcloud::Csip.v20221121.models.RuleContentMemShellScan`
+        # @param RaspAllowRule: <p>漏洞防御和内存马注入白名单内容</p>
+        # @type RaspAllowRule: :class:`Tencentcloud::Csip.v20221121.models.RuleContentRaspAllow`
+        # @param ContainerNodeInstanceIDsWithAppId: <p>容器高级配置-直接选择容器节点</p>
+        # @type ContainerNodeInstanceIDsWithAppId: Array
+        # @param SuperNodeUniqueIDsWithAppId: <p>容器高级配置-直接选择超级节点</p>
+        # @type SuperNodeUniqueIDsWithAppId: Array
 
-        attr_accessor :RuleType, :AlertAction, :CWPScope, :TCSSScope, :Status, :MemberId, :Name, :ContentType, :Level, :DetectMode, :AttackStage, :RuleID, :Description, :DealOldEvents, :Md5List, :FileName, :FileDirectory, :CmdLineRules, :Domains, :OutboundIP, :InboundIP, :ImageIDs, :ProcessNetworkRules, :TargetAppIDs, :Target, :InstanceIDsWithAppId, :ExcludeInstanceIDsWithAppId, :TagIDs, :ClusterIDsWithAppId, :ExcludeClusterIDsWithAppId, :ImageIDsWithAppId, :ConditionMatches, :FileOperationRules, :K8sApiRule
+        attr_accessor :RuleType, :AlertAction, :CWPScope, :TCSSScope, :Status, :MemberId, :Name, :ContentType, :Level, :DetectMode, :AttackStage, :RuleID, :Description, :DealOldEvents, :Md5List, :FileName, :FileDirectory, :CmdLineRules, :Domains, :OutboundIP, :InboundIP, :ImageIDs, :ProcessNetworkRules, :TargetAppIDs, :Target, :InstanceIDsWithAppId, :ExcludeInstanceIDsWithAppId, :TagIDs, :ClusterIDsWithAppId, :ExcludeClusterIDsWithAppId, :ImageIDsWithAppId, :ConditionMatches, :FileOperationRules, :K8sApiRule, :ContainerEscapeRules, :MemShellScanRule, :RaspAllowRule, :ContainerNodeInstanceIDsWithAppId, :SuperNodeUniqueIDsWithAppId
 
-        def initialize(ruletype=nil, alertaction=nil, cwpscope=nil, tcssscope=nil, status=nil, memberid=nil, name=nil, contenttype=nil, level=nil, detectmode=nil, attackstage=nil, ruleid=nil, description=nil, dealoldevents=nil, md5list=nil, filename=nil, filedirectory=nil, cmdlinerules=nil, domains=nil, outboundip=nil, inboundip=nil, imageids=nil, processnetworkrules=nil, targetappids=nil, target=nil, instanceidswithappid=nil, excludeinstanceidswithappid=nil, tagids=nil, clusteridswithappid=nil, excludeclusteridswithappid=nil, imageidswithappid=nil, conditionmatches=nil, fileoperationrules=nil, k8sapirule=nil)
+        def initialize(ruletype=nil, alertaction=nil, cwpscope=nil, tcssscope=nil, status=nil, memberid=nil, name=nil, contenttype=nil, level=nil, detectmode=nil, attackstage=nil, ruleid=nil, description=nil, dealoldevents=nil, md5list=nil, filename=nil, filedirectory=nil, cmdlinerules=nil, domains=nil, outboundip=nil, inboundip=nil, imageids=nil, processnetworkrules=nil, targetappids=nil, target=nil, instanceidswithappid=nil, excludeinstanceidswithappid=nil, tagids=nil, clusteridswithappid=nil, excludeclusteridswithappid=nil, imageidswithappid=nil, conditionmatches=nil, fileoperationrules=nil, k8sapirule=nil, containerescaperules=nil, memshellscanrule=nil, raspallowrule=nil, containernodeinstanceidswithappid=nil, supernodeuniqueidswithappid=nil)
           @RuleType = ruletype
           @AlertAction = alertaction
           @CWPScope = cwpscope
@@ -62059,6 +64285,11 @@ module TencentCloud
           @ConditionMatches = conditionmatches
           @FileOperationRules = fileoperationrules
           @K8sApiRule = k8sapirule
+          @ContainerEscapeRules = containerescaperules
+          @MemShellScanRule = memshellscanrule
+          @RaspAllowRule = raspallowrule
+          @ContainerNodeInstanceIDsWithAppId = containernodeinstanceidswithappid
+          @SuperNodeUniqueIDsWithAppId = supernodeuniqueidswithappid
         end
 
         def deserialize(params)
@@ -62152,6 +64383,34 @@ module TencentCloud
           unless params['K8sApiRule'].nil?
             @K8sApiRule = RuleContentK8sAPI.new
             @K8sApiRule.deserialize(params['K8sApiRule'])
+          end
+          unless params['ContainerEscapeRules'].nil?
+            @ContainerEscapeRules = RuleContentContainerEscape.new
+            @ContainerEscapeRules.deserialize(params['ContainerEscapeRules'])
+          end
+          unless params['MemShellScanRule'].nil?
+            @MemShellScanRule = RuleContentMemShellScan.new
+            @MemShellScanRule.deserialize(params['MemShellScanRule'])
+          end
+          unless params['RaspAllowRule'].nil?
+            @RaspAllowRule = RuleContentRaspAllow.new
+            @RaspAllowRule.deserialize(params['RaspAllowRule'])
+          end
+          unless params['ContainerNodeInstanceIDsWithAppId'].nil?
+            @ContainerNodeInstanceIDsWithAppId = []
+            params['ContainerNodeInstanceIDsWithAppId'].each do |i|
+              instanceidwithappiditem_tmp = InstanceIDWithAppIdItem.new
+              instanceidwithappiditem_tmp.deserialize(i)
+              @ContainerNodeInstanceIDsWithAppId << instanceidwithappiditem_tmp
+            end
+          end
+          unless params['SuperNodeUniqueIDsWithAppId'].nil?
+            @SuperNodeUniqueIDsWithAppId = []
+            params['SuperNodeUniqueIDsWithAppId'].each do |i|
+              supernodewithappiditem_tmp = SuperNodeWithAppIdItem.new
+              supernodewithappiditem_tmp.deserialize(i)
+              @SuperNodeUniqueIDsWithAppId << supernodewithappiditem_tmp
+            end
           end
         end
       end
@@ -68478,6 +70737,26 @@ module TencentCloud
         end
       end
 
+      # 容器逃逸白名单规则（ContentType=container_escape）：进程路径 + 进程命令行，命令行必填，仅支持放行
+      class RuleContentContainerEscape < TencentCloud::Common::AbstractModel
+        # @param ProcessPath: <p>进程路径（正则，可选）</p>
+        # @type ProcessPath: String
+        # @param CmdLine: <p>进程命令行（正则，必填）</p>
+        # @type CmdLine: String
+
+        attr_accessor :ProcessPath, :CmdLine
+
+        def initialize(processpath=nil, cmdline=nil)
+          @ProcessPath = processpath
+          @CmdLine = cmdline
+        end
+
+        def deserialize(params)
+          @ProcessPath = params['ProcessPath']
+          @CmdLine = params['CmdLine']
+        end
+      end
+
       # EDR文件操作规则（ContentType=file_operation，高危命令聚合降噪新增）
       class RuleContentFileOperation < TencentCloud::Common::AbstractModel
         # @param Process: <p>当前进程命令行信息（可选，未配置时该维度不参与匹配）</p>
@@ -68568,6 +70847,42 @@ module TencentCloud
         end
       end
 
+      # 内存马扫描放行规则内容：5 个匹配字段的正则（空表示不限制该字段），字段间按 LogicalSymbol 组合；至少填写一个
+      class RuleContentMemShellScan < TencentCloud::Common::AbstractModel
+        # @param LogicalSymbol: <p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>
+        # @type LogicalSymbol: Integer
+        # @param ClassNameRegexp: <p>类名匹配正则</p>
+        # @type ClassNameRegexp: String
+        # @param SuperClassNameRegexp: <p>父类名匹配正则</p>
+        # @type SuperClassNameRegexp: String
+        # @param InterfacesRegexp: <p>继承的接口匹配正则</p>
+        # @type InterfacesRegexp: String
+        # @param AnnotationsRegexp: <p>注释匹配正则</p>
+        # @type AnnotationsRegexp: String
+        # @param LoaderClassNameRegexp: <p>所属类加载器</p>
+        # @type LoaderClassNameRegexp: String
+
+        attr_accessor :LogicalSymbol, :ClassNameRegexp, :SuperClassNameRegexp, :InterfacesRegexp, :AnnotationsRegexp, :LoaderClassNameRegexp
+
+        def initialize(logicalsymbol=nil, classnameregexp=nil, superclassnameregexp=nil, interfacesregexp=nil, annotationsregexp=nil, loaderclassnameregexp=nil)
+          @LogicalSymbol = logicalsymbol
+          @ClassNameRegexp = classnameregexp
+          @SuperClassNameRegexp = superclassnameregexp
+          @InterfacesRegexp = interfacesregexp
+          @AnnotationsRegexp = annotationsregexp
+          @LoaderClassNameRegexp = loaderclassnameregexp
+        end
+
+        def deserialize(params)
+          @LogicalSymbol = params['LogicalSymbol']
+          @ClassNameRegexp = params['ClassNameRegexp']
+          @SuperClassNameRegexp = params['SuperClassNameRegexp']
+          @InterfacesRegexp = params['InterfacesRegexp']
+          @AnnotationsRegexp = params['AnnotationsRegexp']
+          @LoaderClassNameRegexp = params['LoaderClassNameRegexp']
+        end
+      end
+
       # EDR命令行规则单规则
       class RuleContentProcessInfo < TencentCloud::Common::AbstractModel
         # @param Exe: <p>进程文件路径</p>
@@ -68619,6 +70934,38 @@ module TencentCloud
             @ParentProcess.deserialize(params['ParentProcess'])
           end
           @DstPorts = params['DstPorts']
+        end
+      end
+
+      # 漏洞防御 / 内存马注入放行规则内容，结构对齐 Agent 白名单 INI 段
+      class RuleContentRaspAllow < TencentCloud::Common::AbstractModel
+        # @param FilterType: <p>加白方式</p><p>枚举值：</p><ul><li>0： 恶意特征加白</li><li>1： 请求URL加白</li><li>2： IP/URL阻断（暂不支持）</li></ul>
+        # @type FilterType: Integer
+        # @param MatchMode: <p>匹配模式</p><p>枚举值：</p><ul><li>0： 完全匹配</li><li>1： 前缀匹配</li><li>2： 后缀匹配</li><li>4： 任意匹配</li><li>5： 部分匹配</li><li>6： 正则匹配</li></ul>
+        # @type MatchMode: Integer
+        # @param Content: <p>匹配内容</p>
+        # @type Content: String
+        # @param AttackType: <p>攻击类型id</p>
+        # @type AttackType: String
+        # @param IP: <p>来源 IP，IP/IP段，支持ipv4，多个用英文;隔开</p>
+        # @type IP: String
+
+        attr_accessor :FilterType, :MatchMode, :Content, :AttackType, :IP
+
+        def initialize(filtertype=nil, matchmode=nil, content=nil, attacktype=nil, ip=nil)
+          @FilterType = filtertype
+          @MatchMode = matchmode
+          @Content = content
+          @AttackType = attacktype
+          @IP = ip
+        end
+
+        def deserialize(params)
+          @FilterType = params['FilterType']
+          @MatchMode = params['MatchMode']
+          @Content = params['Content']
+          @AttackType = params['AttackType']
+          @IP = params['IP']
         end
       end
 
@@ -71037,6 +73384,26 @@ module TencentCloud
           @LastScanTime = params['LastScanTime']
           @IsCore = params['IsCore']
           @IsNewAsset = params['IsNewAsset']
+        end
+      end
+
+      # 超级节点唯一ID
+      class SuperNodeWithAppIdItem < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>用户ID</p>
+        # @type AppId: Integer
+        # @param NodeUniqueID: <p>超级节点唯一ID</p>
+        # @type NodeUniqueID: String
+
+        attr_accessor :AppId, :NodeUniqueID
+
+        def initialize(appid=nil, nodeuniqueid=nil)
+          @AppId = appid
+          @NodeUniqueID = nodeuniqueid
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @NodeUniqueID = params['NodeUniqueID']
         end
       end
 
@@ -74825,6 +77192,55 @@ module TencentCloud
           @InstanceIds = params['InstanceIds']
           @VulId = params['VulId']
           @KBId = params['KBId']
+        end
+      end
+
+      # 可合并修复的漏洞项
+      class VulFixRecommendItem < TencentCloud::Common::AbstractModel
+        # @param VulId: 漏洞ID
+        # @type VulId: Integer
+        # @param VulName: 漏洞名称
+        # @type VulName: String
+        # @param CveId: CVE编号
+        # @type CveId: String
+        # @param IsCurrent: 是否为当前待修复的漏洞。
+        # true 时前端展示「当前漏洞」标签，且该行不可取消勾选
+        # @type IsCurrent: Boolean
+        # @param AffectedHostCount: 影响主机数，已与请求参数 InstanceIds 取交集
+        # @type AffectedHostCount: Integer
+        # @param AffectedComponentCount: 影响组件数，已限制在当前漏洞的组件范围内
+        # @type AffectedComponentCount: Integer
+        # @param InstanceIds: 影响主机实例ID列表，已与请求参数 InstanceIds 取交集，调用 CreateVulFixTask 时可直接作为该漏洞的修复资产范围
+        # @type InstanceIds: Array
+        # @param Components: 影响组件名称列表，已限制在当前漏洞的组件范围内
+        # @type Components: Array
+        # @param NeedReboot: 修复后是否需要重启系统
+        # @type NeedReboot: Boolean
+
+        attr_accessor :VulId, :VulName, :CveId, :IsCurrent, :AffectedHostCount, :AffectedComponentCount, :InstanceIds, :Components, :NeedReboot
+
+        def initialize(vulid=nil, vulname=nil, cveid=nil, iscurrent=nil, affectedhostcount=nil, affectedcomponentcount=nil, instanceids=nil, components=nil, needreboot=nil)
+          @VulId = vulid
+          @VulName = vulname
+          @CveId = cveid
+          @IsCurrent = iscurrent
+          @AffectedHostCount = affectedhostcount
+          @AffectedComponentCount = affectedcomponentcount
+          @InstanceIds = instanceids
+          @Components = components
+          @NeedReboot = needreboot
+        end
+
+        def deserialize(params)
+          @VulId = params['VulId']
+          @VulName = params['VulName']
+          @CveId = params['CveId']
+          @IsCurrent = params['IsCurrent']
+          @AffectedHostCount = params['AffectedHostCount']
+          @AffectedComponentCount = params['AffectedComponentCount']
+          @InstanceIds = params['InstanceIds']
+          @Components = params['Components']
+          @NeedReboot = params['NeedReboot']
         end
       end
 

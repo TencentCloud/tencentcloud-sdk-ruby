@@ -12396,8 +12396,8 @@ module TencentCloud
 
         attr_accessor :EnvId, :CdnDomain, :Bucket, :Regoin, :Status, :Region
         extend Gem::Deprecate
-        deprecate :Regoin, :none, 2026, 11
-        deprecate :Regoin=, :none, 2026, 11
+        deprecate :Regoin, :none, 2026, 12
+        deprecate :Regoin=, :none, 2026, 12
 
         def initialize(envid=nil, cdndomain=nil, bucket=nil, regoin=nil, status=nil, region=nil)
           @EnvId = envid
@@ -12767,12 +12767,10 @@ module TencentCloud
         # @type DnsCache: String
         # @param IgnoreSysLog: <p>忽略系统日志上报</p>
         # @type IgnoreSysLog: String
-        # @param EipConfig: <p>固定IP配置</p>
-        # @type EipConfig: Array
 
-        attr_accessor :EnvId, :FunctionName, :Description, :MemorySize, :Timeout, :Environment, :VpcConfig, :PublicNetConfig, :Runtime, :Role, :InstallDependency, :ClsTopicId, :ClsLogsetId, :Publish, :L5Enable, :Layers, :InitTimeout, :DnsCache, :IgnoreSysLog, :EipConfig
+        attr_accessor :EnvId, :FunctionName, :Description, :MemorySize, :Timeout, :Environment, :VpcConfig, :PublicNetConfig, :Runtime, :Role, :InstallDependency, :ClsTopicId, :ClsLogsetId, :Publish, :L5Enable, :Layers, :InitTimeout, :DnsCache, :IgnoreSysLog
 
-        def initialize(envid=nil, functionname=nil, description=nil, memorysize=nil, timeout=nil, environment=nil, vpcconfig=nil, publicnetconfig=nil, runtime=nil, role=nil, installdependency=nil, clstopicid=nil, clslogsetid=nil, publish=nil, l5enable=nil, layers=nil, inittimeout=nil, dnscache=nil, ignoresyslog=nil, eipconfig=nil)
+        def initialize(envid=nil, functionname=nil, description=nil, memorysize=nil, timeout=nil, environment=nil, vpcconfig=nil, publicnetconfig=nil, runtime=nil, role=nil, installdependency=nil, clstopicid=nil, clslogsetid=nil, publish=nil, l5enable=nil, layers=nil, inittimeout=nil, dnscache=nil, ignoresyslog=nil)
           @EnvId = envid
           @FunctionName = functionname
           @Description = description
@@ -12792,7 +12790,6 @@ module TencentCloud
           @InitTimeout = inittimeout
           @DnsCache = dnscache
           @IgnoreSysLog = ignoresyslog
-          @EipConfig = eipconfig
         end
 
         def deserialize(params)
@@ -12831,14 +12828,6 @@ module TencentCloud
           @InitTimeout = params['InitTimeout']
           @DnsCache = params['DnsCache']
           @IgnoreSysLog = params['IgnoreSysLog']
-          unless params['EipConfig'].nil?
-            @EipConfig = []
-            params['EipConfig'].each do |i|
-              functioneipconfigfixed_tmp = FunctionEipConfigFixed.new
-              functioneipconfigfixed_tmp.deserialize(i)
-              @EipConfig << functioneipconfigfixed_tmp
-            end
-          end
         end
       end
 

@@ -57,6 +57,51 @@ module TencentCloud
         end
       end
 
+      # CancelDeployment请求参数结构体
+      class CancelDeploymentRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param DeploymentId: <p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>
+        # @type DeploymentId: String
+
+        attr_accessor :ZoneId, :ProjectId, :DeploymentId
+
+        def initialize(zoneid=nil, projectid=nil, deploymentid=nil)
+          @ZoneId = zoneid
+          @ProjectId = projectid
+          @DeploymentId = deploymentid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+          @DeploymentId = params['DeploymentId']
+        end
+      end
+
+      # CancelDeployment返回参数结构体
+      class CancelDeploymentResponse < TencentCloud::Common::AbstractModel
+        # @param DeploymentId: <p>已取消的部署 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeploymentId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DeploymentId, :RequestId
+
+        def initialize(deploymentid=nil, requestid=nil)
+          @DeploymentId = deploymentid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DeploymentId = params['DeploymentId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # COS 临时密钥
       class CosCredentials < TencentCloud::Common::AbstractModel
         # @param TmpSecretId: <p>临时 SecretId</p>
@@ -211,10 +256,12 @@ module TencentCloud
         # @type Namespace: String
         # @param CodingProjectId: <p>Coding 项目 ID。Provider 为 Coding 时使用</p>
         # @type CodingProjectId: Integer
+        # @param BuildMachine: <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+        # @type BuildMachine: String
 
-        attr_accessor :ZoneId, :Name, :Channel, :Provider, :Source, :Area, :NodeJsVersion, :RootDir, :OutputDir, :BuildCmd, :InstallCmd, :Framework, :TemplateId, :RepoUrl, :RepoOwner, :RepoName, :RepoBranch, :EnvVars, :Namespace, :CodingProjectId
+        attr_accessor :ZoneId, :Name, :Channel, :Provider, :Source, :Area, :NodeJsVersion, :RootDir, :OutputDir, :BuildCmd, :InstallCmd, :Framework, :TemplateId, :RepoUrl, :RepoOwner, :RepoName, :RepoBranch, :EnvVars, :Namespace, :CodingProjectId, :BuildMachine
 
-        def initialize(zoneid=nil, name=nil, channel=nil, provider=nil, source=nil, area=nil, nodejsversion=nil, rootdir=nil, outputdir=nil, buildcmd=nil, installcmd=nil, framework=nil, templateid=nil, repourl=nil, repoowner=nil, reponame=nil, repobranch=nil, envvars=nil, namespace=nil, codingprojectid=nil)
+        def initialize(zoneid=nil, name=nil, channel=nil, provider=nil, source=nil, area=nil, nodejsversion=nil, rootdir=nil, outputdir=nil, buildcmd=nil, installcmd=nil, framework=nil, templateid=nil, repourl=nil, repoowner=nil, reponame=nil, repobranch=nil, envvars=nil, namespace=nil, codingprojectid=nil, buildmachine=nil)
           @ZoneId = zoneid
           @Name = name
           @Channel = channel
@@ -235,6 +282,7 @@ module TencentCloud
           @EnvVars = envvars
           @Namespace = namespace
           @CodingProjectId = codingprojectid
+          @BuildMachine = buildmachine
         end
 
         def deserialize(params)
@@ -265,6 +313,7 @@ module TencentCloud
           end
           @Namespace = params['Namespace']
           @CodingProjectId = params['CodingProjectId']
+          @BuildMachine = params['BuildMachine']
         end
       end
 
@@ -285,6 +334,73 @@ module TencentCloud
 
         def deserialize(params)
           @ProjectId = params['ProjectId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateTenantToken请求参数结构体
+      class CreateTenantTokenRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param Name: <p>Token 名称，1 到 128 个字符</p>
+        # @type Name: String
+        # @param TenantId: <p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>
+        # @type TenantId: String
+        # @param Expired: <p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>
+        # @type Expired: Integer
+
+        attr_accessor :ZoneId, :Name, :TenantId, :Expired
+
+        def initialize(zoneid=nil, name=nil, tenantid=nil, expired=nil)
+          @ZoneId = zoneid
+          @Name = name
+          @TenantId = tenantid
+          @Expired = expired
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @Name = params['Name']
+          @TenantId = params['TenantId']
+          @Expired = params['Expired']
+        end
+      end
+
+      # CreateTenantToken返回参数结构体
+      class CreateTenantTokenResponse < TencentCloud::Common::AbstractModel
+        # @param TokenData: <p>签发的子 Token</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TokenData: :class:`Tencentcloud::Makers.v20261113.models.TenantTokenData`
+        # @param AppId: <p>账号 AppId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AppId: Integer
+        # @param Uin: <p>主账号 Uin</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Uin: String
+        # @param SubAccountUin: <p>调用方子账号 Uin</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubAccountUin: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TokenData, :AppId, :Uin, :SubAccountUin, :RequestId
+
+        def initialize(tokendata=nil, appid=nil, uin=nil, subaccountuin=nil, requestid=nil)
+          @TokenData = tokendata
+          @AppId = appid
+          @Uin = uin
+          @SubAccountUin = subaccountuin
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['TokenData'].nil?
+            @TokenData = TenantTokenData.new
+            @TokenData.deserialize(params['TokenData'])
+          end
+          @AppId = params['AppId']
+          @Uin = params['Uin']
+          @SubAccountUin = params['SubAccountUin']
           @RequestId = params['RequestId']
         end
       end
@@ -507,6 +623,51 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteTokens请求参数结构体
+      class DeleteTokensRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param TokenIds: <p>要删除的 Token ID 列表</p>
+        # @type TokenIds: Array
+        # @param TenantId: <p>租户 ID。传了就作废该租户下的全部子 Token</p>
+        # @type TenantId: String
+
+        attr_accessor :ZoneId, :TokenIds, :TenantId
+
+        def initialize(zoneid=nil, tokenids=nil, tenantid=nil)
+          @ZoneId = zoneid
+          @TokenIds = tokenids
+          @TenantId = tenantid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @TokenIds = params['TokenIds']
+          @TenantId = params['TenantId']
+        end
+      end
+
+      # DeleteTokens返回参数结构体
+      class DeleteTokensResponse < TencentCloud::Common::AbstractModel
+        # @param DeleteCount: <p>删除的 Token 数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeleteCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DeleteCount, :RequestId
+
+        def initialize(deletecount=nil, requestid=nil)
+          @DeleteCount = deletecount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DeleteCount = params['DeleteCount']
           @RequestId = params['RequestId']
         end
       end
@@ -1415,10 +1576,12 @@ module TencentCloud
         # @type CoverUrl: String
         # @param NodeJsVersion: <p>Node.js 版本</p>
         # @type NodeJsVersion: String
+        # @param BuildMachine: <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+        # @type BuildMachine: String
 
-        attr_accessor :ZoneId, :ProjectId, :Name, :RootDir, :OutputDir, :BuildCmd, :InstallCmd, :Framework, :CoverUrl, :NodeJsVersion
+        attr_accessor :ZoneId, :ProjectId, :Name, :RootDir, :OutputDir, :BuildCmd, :InstallCmd, :Framework, :CoverUrl, :NodeJsVersion, :BuildMachine
 
-        def initialize(zoneid=nil, projectid=nil, name=nil, rootdir=nil, outputdir=nil, buildcmd=nil, installcmd=nil, framework=nil, coverurl=nil, nodejsversion=nil)
+        def initialize(zoneid=nil, projectid=nil, name=nil, rootdir=nil, outputdir=nil, buildcmd=nil, installcmd=nil, framework=nil, coverurl=nil, nodejsversion=nil, buildmachine=nil)
           @ZoneId = zoneid
           @ProjectId = projectid
           @Name = name
@@ -1429,6 +1592,7 @@ module TencentCloud
           @Framework = framework
           @CoverUrl = coverurl
           @NodeJsVersion = nodejsversion
+          @BuildMachine = buildmachine
         end
 
         def deserialize(params)
@@ -1442,6 +1606,7 @@ module TencentCloud
           @Framework = params['Framework']
           @CoverUrl = params['CoverUrl']
           @NodeJsVersion = params['NodeJsVersion']
+          @BuildMachine = params['BuildMachine']
         end
       end
 
@@ -1895,6 +2060,51 @@ module TencentCloud
         end
       end
 
+      # RevertDeployment请求参数结构体
+      class RevertDeploymentRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param DeploymentId: <p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>
+        # @type DeploymentId: String
+
+        attr_accessor :ZoneId, :ProjectId, :DeploymentId
+
+        def initialize(zoneid=nil, projectid=nil, deploymentid=nil)
+          @ZoneId = zoneid
+          @ProjectId = projectid
+          @DeploymentId = deploymentid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+          @DeploymentId = params['DeploymentId']
+        end
+      end
+
+      # RevertDeployment返回参数结构体
+      class RevertDeploymentResponse < TencentCloud::Common::AbstractModel
+        # @param DeploymentId: <p>切换后的生产部署 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeploymentId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DeploymentId, :RequestId
+
+        def initialize(deploymentid=nil, requestid=nil)
+          @DeploymentId = deploymentid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DeploymentId = params['DeploymentId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 开关配置
       class SwitchConfig < TencentCloud::Common::AbstractModel
         # @param Switch: <p>on 或 off</p>
@@ -1909,6 +2119,53 @@ module TencentCloud
 
         def deserialize(params)
           @Switch = params['Switch']
+        end
+      end
+
+      # 子 API Token
+      class TenantTokenData < TencentCloud::Common::AbstractModel
+        # @param TokenId: <p>Token ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TokenId: String
+        # @param Token: <p>Token 明文。沙箱里的 CLI 用它调 Token 网关</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Token: String
+        # @param Name: <p>Token 名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Type: <p>Token 类型，恒为 tenant</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+        # @param Active: <p>最近活跃时间，Unix 秒。从未使用时为空</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Active: Integer
+        # @param Expired: <p>过期时间，Unix 秒</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Expired: Integer
+        # @param CreatedOn: <p>创建时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedOn: String
+
+        attr_accessor :TokenId, :Token, :Name, :Type, :Active, :Expired, :CreatedOn
+
+        def initialize(tokenid=nil, token=nil, name=nil, type=nil, active=nil, expired=nil, createdon=nil)
+          @TokenId = tokenid
+          @Token = token
+          @Name = name
+          @Type = type
+          @Active = active
+          @Expired = expired
+          @CreatedOn = createdon
+        end
+
+        def deserialize(params)
+          @TokenId = params['TokenId']
+          @Token = params['Token']
+          @Name = params['Name']
+          @Type = params['Type']
+          @Active = params['Active']
+          @Expired = params['Expired']
+          @CreatedOn = params['CreatedOn']
         end
       end
 

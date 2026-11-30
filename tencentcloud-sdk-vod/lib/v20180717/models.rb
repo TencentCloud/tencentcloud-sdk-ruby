@@ -2278,8 +2278,8 @@ module TencentCloud
 
         attr_accessor :Name, :SegmentSet, :RecognitionSegmentSet
         extend Gem::Deprecate
-        deprecate :SegmentSet, :none, 2026, 11
-        deprecate :SegmentSet=, :none, 2026, 11
+        deprecate :SegmentSet, :none, 2026, 12
+        deprecate :SegmentSet=, :none, 2026, 12
 
         def initialize(name=nil, segmentset=nil, recognitionsegmentset=nil)
           @Name = name
@@ -6439,8 +6439,8 @@ module TencentCloud
 
         attr_accessor :Switch, :SubtitleFormats, :SubtitleFormat, :SrcLanguage, :SubtitleName
         extend Gem::Deprecate
-        deprecate :SubtitleFormat, :none, 2026, 11
-        deprecate :SubtitleFormat=, :none, 2026, 11
+        deprecate :SubtitleFormat, :none, 2026, 12
+        deprecate :SubtitleFormat=, :none, 2026, 12
 
         def initialize(switch=nil, subtitleformats=nil, subtitleformat=nil, srclanguage=nil, subtitlename=nil)
           @Switch = switch
@@ -6483,8 +6483,8 @@ module TencentCloud
 
         attr_accessor :Switch, :SubtitleFormatsOperation, :SubtitleFormat, :SrcLanguage, :SubtitleName
         extend Gem::Deprecate
-        deprecate :SubtitleFormat, :none, 2026, 11
-        deprecate :SubtitleFormat=, :none, 2026, 11
+        deprecate :SubtitleFormat, :none, 2026, 12
+        deprecate :SubtitleFormat=, :none, 2026, 12
 
         def initialize(switch=nil, subtitleformatsoperation=nil, subtitleformat=nil, srclanguage=nil, subtitlename=nil)
           @Switch = switch
@@ -11737,8 +11737,8 @@ module TencentCloud
 
         attr_accessor :Name, :SubAppId, :Comment, :MediaProcessTask, :AiContentReviewTask, :AiAnalysisTask, :AiRecognitionTaskSet, :AiRecognitionTask, :ReviewAudioVideoTask, :ImportMediaKnowledgeTaskSet
         extend Gem::Deprecate
-        deprecate :AiRecognitionTask, :none, 2026, 11
-        deprecate :AiRecognitionTask=, :none, 2026, 11
+        deprecate :AiRecognitionTask, :none, 2026, 12
+        deprecate :AiRecognitionTask=, :none, 2026, 12
 
         def initialize(name=nil, subappid=nil, comment=nil, mediaprocesstask=nil, aicontentreviewtask=nil, aianalysistask=nil, airecognitiontaskset=nil, airecognitiontask=nil, reviewaudiovideotask=nil, importmediaknowledgetaskset=nil)
           @Name = name
@@ -16157,8 +16157,8 @@ module TencentCloud
 
         attr_accessor :DomainName, :Domain, :Scheme, :PlayKey, :RequestId
         extend Gem::Deprecate
-        deprecate :DomainName, :none, 2026, 11
-        deprecate :DomainName=, :none, 2026, 11
+        deprecate :DomainName, :none, 2026, 12
+        deprecate :DomainName=, :none, 2026, 12
 
         def initialize(domainname=nil, domain=nil, scheme=nil, playkey=nil, requestid=nil)
           @DomainName = domainname
@@ -17817,8 +17817,8 @@ module TencentCloud
 
         attr_accessor :SubAppId, :RoundPlayIds, :Status, :CreateTime, :UpdateTime, :ScrollToken, :Offset, :Limit
         extend Gem::Deprecate
-        deprecate :Offset, :none, 2026, 11
-        deprecate :Offset=, :none, 2026, 11
+        deprecate :Offset, :none, 2026, 12
+        deprecate :Offset=, :none, 2026, 12
 
         def initialize(subappid=nil, roundplayids=nil, status=nil, createtime=nil, updatetime=nil, scrolltoken=nil, offset=nil, limit=nil)
           @SubAppId = subappid
@@ -17862,8 +17862,8 @@ module TencentCloud
 
         attr_accessor :TotalCount, :RoundPlaySet, :ScrollToken, :RequestId
         extend Gem::Deprecate
-        deprecate :TotalCount, :none, 2026, 11
-        deprecate :TotalCount=, :none, 2026, 11
+        deprecate :TotalCount, :none, 2026, 12
+        deprecate :TotalCount=, :none, 2026, 12
 
         def initialize(totalcount=nil, roundplayset=nil, scrolltoken=nil, requestid=nil)
           @TotalCount = totalcount
@@ -21136,8 +21136,8 @@ module TencentCloud
 
         attr_accessor :Uv, :Uid
         extend Gem::Deprecate
-        deprecate :Uid, :none, 2026, 11
-        deprecate :Uid=, :none, 2026, 11
+        deprecate :Uid, :none, 2026, 12
+        deprecate :Uid=, :none, 2026, 12
 
         def initialize(uv=nil, uid=nil)
           @Uv = uv
@@ -22234,6 +22234,34 @@ module TencentCloud
         end
       end
 
+      # 图片对象擦除蒙版配置
+      class ImageMaskInfo < TencentCloud::Common::AbstractModel
+        # @param Type: <p>输入的文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li>  <li>Base64：图片或视频转换的Base64字符串；</li></p>
+        # @type Type: String
+        # @param FileId: <p>图片文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+        # @type FileId: String
+        # @param Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+        # @type Url: String
+        # @param Base64: <p>可访问的文件 Base64。当 Type 取值为 Base64 时，本参数有效。说明：</p><ol><li>所有文件的文件大小总和不能超过 7 MB，避免转为 Base64 后超出云 API 的 10 MB包大小上限；</li><li>图片格式应为：jpeg，jpg, png, webp；</li><li>不要有data:image/jpeg;base64,之类的前缀。</li></ol>
+        # @type Base64: String
+
+        attr_accessor :Type, :FileId, :Url, :Base64
+
+        def initialize(type=nil, fileid=nil, url=nil, base64=nil)
+          @Type = type
+          @FileId = fileid
+          @Url = url
+          @Base64 = base64
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @FileId = params['FileId']
+          @Url = params['Url']
+          @Base64 = params['Base64']
+        end
+      end
+
       # 单个图片处理操作。
       class ImageOperation < TencentCloud::Common::AbstractModel
         # @param Type: 图片处理类型。可选类型有：
@@ -22750,8 +22778,8 @@ module TencentCloud
 
         attr_accessor :SubAppId, :FileId, :Definition, :KnowledgeBaseIds, :ImportTasks
         extend Gem::Deprecate
-        deprecate :ImportTasks, :none, 2026, 11
-        deprecate :ImportTasks=, :none, 2026, 11
+        deprecate :ImportTasks, :none, 2026, 12
+        deprecate :ImportTasks=, :none, 2026, 12
 
         def initialize(subappid=nil, fileid=nil, definition=nil, knowledgebaseids=nil, importtasks=nil)
           @SubAppId = subappid
@@ -25864,8 +25892,8 @@ module TencentCloud
 
         attr_accessor :StartTimeOffset, :EndTimeOffset, :Confidence, :Suggestion, :Name, :Label, :Url, :AreaCoordSet, :PicUrlExpireTimeStamp, :PicUrlExpireTime
         extend Gem::Deprecate
-        deprecate :PicUrlExpireTimeStamp, :none, 2026, 11
-        deprecate :PicUrlExpireTimeStamp=, :none, 2026, 11
+        deprecate :PicUrlExpireTimeStamp, :none, 2026, 12
+        deprecate :PicUrlExpireTimeStamp=, :none, 2026, 12
 
         def initialize(starttimeoffset=nil, endtimeoffset=nil, confidence=nil, suggestion=nil, name=nil, label=nil, url=nil, areacoordset=nil, picurlexpiretimestamp=nil, picurlexpiretime=nil)
           @StartTimeOffset = starttimeoffset
@@ -25919,8 +25947,8 @@ module TencentCloud
 
         attr_accessor :StartTimeOffset, :EndTimeOffset, :Confidence, :Label, :Suggestion, :Url, :PicUrlExpireTimeStamp, :PicUrlExpireTime
         extend Gem::Deprecate
-        deprecate :PicUrlExpireTimeStamp, :none, 2026, 11
-        deprecate :PicUrlExpireTimeStamp=, :none, 2026, 11
+        deprecate :PicUrlExpireTimeStamp, :none, 2026, 12
+        deprecate :PicUrlExpireTimeStamp=, :none, 2026, 12
 
         def initialize(starttimeoffset=nil, endtimeoffset=nil, confidence=nil, label=nil, suggestion=nil, url=nil, picurlexpiretimestamp=nil, picurlexpiretime=nil)
           @StartTimeOffset = starttimeoffset
@@ -27534,8 +27562,8 @@ module TencentCloud
 
         attr_accessor :Duration, :Transitions, :MediaTransitions
         extend Gem::Deprecate
-        deprecate :Transitions, :none, 2026, 11
-        deprecate :Transitions=, :none, 2026, 11
+        deprecate :Transitions, :none, 2026, 12
+        deprecate :Transitions=, :none, 2026, 12
 
         def initialize(duration=nil, transitions=nil, mediatransitions=nil)
           @Duration = duration
@@ -31344,10 +31372,10 @@ module TencentCloud
 
         attr_accessor :TaskId, :Status, :ErrCode, :Message, :FileId, :FileName, :FileUrl, :MetaData, :MediaProcessResultSet, :AiContentReviewResultSet, :AiAnalysisResultSet, :AiRecognitionResultSet, :TasksPriority, :TasksNotifyMode, :SessionContext, :SessionId, :Operator, :OperationType
         extend Gem::Deprecate
-        deprecate :ErrCode, :none, 2026, 11
-        deprecate :ErrCode=, :none, 2026, 11
-        deprecate :Message, :none, 2026, 11
-        deprecate :Message=, :none, 2026, 11
+        deprecate :ErrCode, :none, 2026, 12
+        deprecate :ErrCode=, :none, 2026, 12
+        deprecate :Message, :none, 2026, 12
+        deprecate :Message=, :none, 2026, 12
 
         def initialize(taskid=nil, status=nil, errcode=nil, message=nil, fileid=nil, filename=nil, fileurl=nil, metadata=nil, mediaprocessresultset=nil, aicontentreviewresultset=nil, aianalysisresultset=nil, airecognitionresultset=nil, taskspriority=nil, tasksnotifymode=nil, sessioncontext=nil, sessionid=nil, operator=nil, operationtype=nil)
           @TaskId = taskid
@@ -31460,8 +31488,8 @@ module TencentCloud
 
         attr_accessor :Name, :Type, :Comment, :MediaProcessTask, :AiContentReviewTask, :AiAnalysisTask, :AiRecognitionTaskSet, :AiRecognitionTask, :MiniProgramPublishTask, :ReviewAudioVideoTask, :ImportMediaKnowledgeTaskSet, :CreateTime, :UpdateTime
         extend Gem::Deprecate
-        deprecate :AiRecognitionTask, :none, 2026, 11
-        deprecate :AiRecognitionTask=, :none, 2026, 11
+        deprecate :AiRecognitionTask, :none, 2026, 12
+        deprecate :AiRecognitionTask=, :none, 2026, 12
 
         def initialize(name=nil, type=nil, comment=nil, mediaprocesstask=nil, aicontentreviewtask=nil, aianalysistask=nil, airecognitiontaskset=nil, airecognitiontask=nil, miniprogrampublishtask=nil, reviewaudiovideotask=nil, importmediaknowledgetaskset=nil, createtime=nil, updatetime=nil)
           @Name = name
@@ -31618,17 +31646,24 @@ module TencentCloud
 
       # 图片异步处理扩展参数。
       class ProcessImageAsyncInputExtendedParameter < TencentCloud::Common::AbstractModel
-        # @param Prompts: 输入模型的提示词。
+        # @param Prompts: <p>输入模型的提示词。</p>
         # @type Prompts: Array
+        # @param MaskInfo: <p>擦除蒙版。白色区域擦除，黑色区域保留。<br>仅在通用物体人物擦除模板中有效。</p>
+        # @type MaskInfo: :class:`Tencentcloud::Vod.v20180717.models.ImageMaskInfo`
 
-        attr_accessor :Prompts
+        attr_accessor :Prompts, :MaskInfo
 
-        def initialize(prompts=nil)
+        def initialize(prompts=nil, maskinfo=nil)
           @Prompts = prompts
+          @MaskInfo = maskinfo
         end
 
         def deserialize(params)
           @Prompts = params['Prompts']
+          unless params['MaskInfo'].nil?
+            @MaskInfo = ImageMaskInfo.new
+            @MaskInfo.deserialize(params['MaskInfo'])
+          end
         end
       end
 
@@ -31846,7 +31881,7 @@ module TencentCloud
 
       # 图片处理配置。
       class ProcessImageAsyncTaskInput < TencentCloud::Common::AbstractModel
-        # @param Definition: <p>图片异步处理模板ID。可使用自定义模板ID，也可使用下列预制模板：</p><table><thead><tr><th align="right">模板编号（Definition）</th><th>模板名称</th><th>功能说明</th></tr></thead><tbody><tr><td align="right">14</td><td>图片理解</td><td>图片内容分析、辅助分类与检索</td></tr><tr><td align="right">15</td><td>AI擦除</td><td>图片中文字或水印的擦除</td></tr><tr><td align="right">16</td><td>图片修复</td><td>图片修复与瑕疵处理，老照片修复</td></tr><tr><td align="right">17</td><td>AI抠图</td><td>主体抠图、背景替换前的素材准备</td></tr><tr><td align="right">19</td><td>图片美颜</td><td>人像照片美化</td></tr><tr><td align="right">20</td><td>通用抠图</td><td>商品或主体前景提取、素材合成</td></tr><tr><td align="right">22</td><td>图片超分至4K</td><td>图片超分-超分至4K-ultra（短边2160，长边自适应），可用于优化图片清晰度、高分辨率展示、大屏素材准备</td></tr><tr><td align="right">23</td><td>图片超分至2K</td><td>图片超分-超分至2K-ultra（短边1440，长边自适应），可用于优化图片清晰度、高分辨率图片展示、素材清晰度提升</td></tr><tr><td align="right">25</td><td>图片压缩75质量</td><td>图片压缩-75%质量-JPEG，可用于网页配图、缩略图等需要控制文件体积的场景</td></tr><tr><td align="right">27</td><td>图片超分两倍超分</td><td>图片超分-两倍超分-ultra，可用于小尺寸图片放大、提高展示分辨率与清晰度</td></tr></tbody></table>
+        # @param Definition: <p>图片异步处理模板ID。</p>
         # @type Definition: Integer
         # @param ExtendedParameter: <p>图片异步处理扩展参数。</p>
         # @type ExtendedParameter: :class:`Tencentcloud::Vod.v20180717.models.ProcessImageAsyncInputExtendedParameter`
@@ -32398,8 +32433,8 @@ module TencentCloud
 
         attr_accessor :ProductType, :StartTime, :ExpireTime, :ProductInstanceId, :LastConsumeDate, :BindStatus, :ProductInstanceResourceSet, :ResourceSet, :ProductInstanceStatus, :RefundStatus, :RenewStatus
         extend Gem::Deprecate
-        deprecate :ProductInstanceResourceSet, :none, 2026, 11
-        deprecate :ProductInstanceResourceSet=, :none, 2026, 11
+        deprecate :ProductInstanceResourceSet, :none, 2026, 12
+        deprecate :ProductInstanceResourceSet=, :none, 2026, 12
 
         def initialize(producttype=nil, starttime=nil, expiretime=nil, productinstanceid=nil, lastconsumedate=nil, bindstatus=nil, productinstanceresourceset=nil, resourceset=nil, productinstancestatus=nil, refundstatus=nil, renewstatus=nil)
           @ProductType = producttype
@@ -34905,8 +34940,8 @@ module TencentCloud
 
         attr_accessor :FileId, :SubAppId, :SessionId, :SessionContext, :TasksPriority, :TasksNotifyMode
         extend Gem::Deprecate
-        deprecate :TasksNotifyMode, :none, 2026, 11
-        deprecate :TasksNotifyMode=, :none, 2026, 11
+        deprecate :TasksNotifyMode, :none, 2026, 12
+        deprecate :TasksNotifyMode=, :none, 2026, 12
 
         def initialize(fileid=nil, subappid=nil, sessionid=nil, sessioncontext=nil, taskspriority=nil, tasksnotifymode=nil)
           @FileId = fileid
@@ -35058,8 +35093,8 @@ module TencentCloud
 
         attr_accessor :Name, :SubAppId, :Comment, :MediaProcessTask, :AiContentReviewTask, :AiAnalysisTask, :AiRecognitionTaskSet, :AiRecognitionTask, :ReviewAudioVideoTask, :ImportMediaKnowledgeTaskSet
         extend Gem::Deprecate
-        deprecate :AiRecognitionTask, :none, 2026, 11
-        deprecate :AiRecognitionTask=, :none, 2026, 11
+        deprecate :AiRecognitionTask, :none, 2026, 12
+        deprecate :AiRecognitionTask=, :none, 2026, 12
 
         def initialize(name=nil, subappid=nil, comment=nil, mediaprocesstask=nil, aicontentreviewtask=nil, aianalysistask=nil, airecognitiontaskset=nil, airecognitiontask=nil, reviewaudiovideotask=nil, importmediaknowledgetaskset=nil)
           @Name = name
@@ -35245,10 +35280,10 @@ module TencentCloud
 
         attr_accessor :FileId, :OriginalStorageClass, :TargetStorageClass, :RestoreTier, :RestoreDay, :Status, :Message
         extend Gem::Deprecate
-        deprecate :Status, :none, 2026, 11
-        deprecate :Status=, :none, 2026, 11
-        deprecate :Message, :none, 2026, 11
-        deprecate :Message=, :none, 2026, 11
+        deprecate :Status, :none, 2026, 12
+        deprecate :Status=, :none, 2026, 12
+        deprecate :Message, :none, 2026, 12
+        deprecate :Message=, :none, 2026, 12
 
         def initialize(fileid=nil, originalstorageclass=nil, targetstorageclass=nil, restoretier=nil, restoreday=nil, status=nil, message=nil)
           @FileId = fileid
@@ -35608,8 +35643,8 @@ module TencentCloud
 
         attr_accessor :ReviewResultSet, :MediaReviewResult, :RequestId
         extend Gem::Deprecate
-        deprecate :ReviewResultSet, :none, 2026, 11
-        deprecate :ReviewResultSet=, :none, 2026, 11
+        deprecate :ReviewResultSet, :none, 2026, 12
+        deprecate :ReviewResultSet=, :none, 2026, 12
 
         def initialize(reviewresultset=nil, mediareviewresult=nil, requestid=nil)
           @ReviewResultSet = reviewresultset
@@ -37236,8 +37271,8 @@ module TencentCloud
 
         attr_accessor :Url, :SubAppId, :StartTimeOffset, :EndTimeOffset, :IsPersistence, :ExpireTime, :Procedure, :ClassId, :SourceContext, :SessionContext, :Precision, :OutputMediaType, :ExtInfo
         extend Gem::Deprecate
-        deprecate :Precision, :none, 2026, 11
-        deprecate :Precision=, :none, 2026, 11
+        deprecate :Precision, :none, 2026, 12
+        deprecate :Precision=, :none, 2026, 12
 
         def initialize(url=nil, subappid=nil, starttimeoffset=nil, endtimeoffset=nil, ispersistence=nil, expiretime=nil, procedure=nil, classid=nil, sourcecontext=nil, sessioncontext=nil, precision=nil, outputmediatype=nil, extinfo=nil)
           @Url = url
@@ -38234,8 +38269,8 @@ module TencentCloud
 
         attr_accessor :Width, :Height, :CycleConfig
         extend Gem::Deprecate
-        deprecate :CycleConfig, :none, 2026, 11
-        deprecate :CycleConfig=, :none, 2026, 11
+        deprecate :CycleConfig, :none, 2026, 12
+        deprecate :CycleConfig=, :none, 2026, 12
 
         def initialize(width=nil, height=nil, cycleconfig=nil)
           @Width = width
@@ -39194,8 +39229,8 @@ module TencentCloud
 
         attr_accessor :Switch, :Definition
         extend Gem::Deprecate
-        deprecate :Definition, :none, 2026, 11
-        deprecate :Definition=, :none, 2026, 11
+        deprecate :Definition, :none, 2026, 12
+        deprecate :Definition=, :none, 2026, 12
 
         def initialize(switch=nil, definition=nil)
           @Switch = switch

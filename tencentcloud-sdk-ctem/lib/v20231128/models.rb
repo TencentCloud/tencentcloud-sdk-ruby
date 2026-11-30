@@ -4853,10 +4853,12 @@ module TencentCloud
         # @type IsRiskAPI: Boolean
         # @param AggregationCount: <p>聚合视角下该组真实子项总数；非聚合视角为 0</p>
         # @type AggregationCount: Integer
+        # @param LastCheckTime: <p>最近复测时间</p>
+        # @type LastCheckTime: String
 
-        attr_accessor :Id, :DisplayToolCommon, :Url, :Host, :Path, :Method, :Status, :Code, :Request, :Response, :IsRiskAPI, :AggregationCount
+        attr_accessor :Id, :DisplayToolCommon, :Url, :Host, :Path, :Method, :Status, :Code, :Request, :Response, :IsRiskAPI, :AggregationCount, :LastCheckTime
 
-        def initialize(id=nil, displaytoolcommon=nil, url=nil, host=nil, path=nil, method=nil, status=nil, code=nil, request=nil, response=nil, isriskapi=nil, aggregationcount=nil)
+        def initialize(id=nil, displaytoolcommon=nil, url=nil, host=nil, path=nil, method=nil, status=nil, code=nil, request=nil, response=nil, isriskapi=nil, aggregationcount=nil, lastchecktime=nil)
           @Id = id
           @DisplayToolCommon = displaytoolcommon
           @Url = url
@@ -4869,6 +4871,7 @@ module TencentCloud
           @Response = response
           @IsRiskAPI = isriskapi
           @AggregationCount = aggregationcount
+          @LastCheckTime = lastchecktime
         end
 
         def deserialize(params)
@@ -4887,6 +4890,7 @@ module TencentCloud
           @Response = params['Response']
           @IsRiskAPI = params['IsRiskAPI']
           @AggregationCount = params['AggregationCount']
+          @LastCheckTime = params['LastCheckTime']
         end
       end
 

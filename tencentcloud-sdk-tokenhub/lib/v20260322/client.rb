@@ -440,6 +440,32 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询模型能力列表。
+
+        # 支持查询所有能力或指定模型的能力列表，支持分页。
+
+        # @param request: Request instance for DescribeModelCapabilityList.
+        # @type request: :class:`Tencentcloud::tokenhub::V20260322::DescribeModelCapabilityListRequest`
+        # @rtype: :class:`Tencentcloud::tokenhub::V20260322::DescribeModelCapabilityListResponse`
+        def DescribeModelCapabilityList(request)
+          body = send_request('DescribeModelCapabilityList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeModelCapabilityListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询模型接入点列表。
 
         # 以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。

@@ -953,47 +953,30 @@ module TencentCloud
 
       # 转自适应码流模板详情
       class AdaptiveDynamicStreamingTemplate < TencentCloud::Common::AbstractModel
-        # @param Definition: 转自适应码流模板唯一标识。
+        # @param Definition: <p>转自适应码流模板唯一标识。</p>
         # @type Definition: Integer
-        # @param Type: 模板类型，取值范围：
-        # <li>Preset：系统预置模板；</li>
-        # <li>Custom：用户自定义模板。</li>
+        # @param Type: <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
         # @type Type: String
-        # @param Name: 转自适应码流模板名称。
+        # @param Name: <p>转自适应码流模板名称。</p>
         # @type Name: String
-        # @param Comment: 转自适应码流模板描述信息。
+        # @param Comment: <p>转自适应码流模板描述信息。</p>
         # @type Comment: String
-        # @param Format: 转自适应码流格式，取值范围：
-        # <li>HLS，</li>
-        # <li>MPEG-DASH。</li>
+        # @param Format: <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
         # @type Format: String
-        # @param StreamInfos: 转自适应码流输入流参数信息，最多输入10路流。
+        # @param StreamInfos: <p>转自适应码流输入流参数信息，最多输入10路流。</p>
         # @type StreamInfos: Array
-        # @param DisableHigherVideoBitrate: 是否禁止视频低码率转高码率，取值范围：
-        # <li>0：否，</li>
-        # <li>1：是。</li>
+        # @param DisableHigherVideoBitrate: <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
         # @type DisableHigherVideoBitrate: Integer
-        # @param DisableHigherVideoResolution: 是否禁止视频分辨率转高分辨率，取值范围：
-        # <li>0：否，</li>
-        # <li>1：是。</li>
+        # @param DisableHigherVideoResolution: <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
         # @type DisableHigherVideoResolution: Integer
-        # @param CreateTime: 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        # @param CreateTime: <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        # @param UpdateTime: <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         # @type UpdateTime: String
-        # @param PureAudio: 是否为纯音频，0表示视频，1表示纯音频
+        # @param PureAudio: <p>是否为纯音频，0表示视频，1表示纯音频</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PureAudio: Integer
-        # @param SegmentType: hls 分片类型，可选值：
-        # <li>ts-segment：HLS+TS 切片</li>
-        # <li>ts-byterange：HLS+TS byte range</li>
-        # <li>mp4-segment：HLS+MP4 切片</li>
-        # <li>mp4-byterange：HLS+MP4 byte range</li>
-        # <li>ts-packed-audio：TS+Packed Audio</li>
-        # <li>mp4-packed-audio：MP4+Packed Audio</li>
-        # 默认值：ts-segment
-
-        # 注：自适应码流的hls分片格式已此字段为准
+        # @param SegmentType: <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SegmentType: String
 
@@ -1255,42 +1238,27 @@ module TencentCloud
 
       # 超分配置
       class AdvancedSuperResolutionConfig < TencentCloud::Common::AbstractModel
-        # @param Switch: 能力配置开关，可选值：
-        # <li>ON：开启；</li>
-        # <li>OFF：关闭。</li>
-        # 默认值：ON。
+        # @param Switch: <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
         # @type Switch: String
-        # @param Type: 类型，可选值：
-        # <li>standard：通用超分</li>
-        # <li>super：高级超分super版。</li>
-        # <li>ultra：高级超分ultra版。</li>
-        # 默认值：standard。
+        # @param Type: <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Type: String
-        # @param Mode: 输出图片模式，默认percent。
-        # <li> aspect: 超分至指定宽高的较大矩形。</li>
-        # <li> fixed: 超分至固定宽高，强制缩放。</li>
-        # <li> percent: 超分倍率，可以为小数。</li>
+        # @param Mode: <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Mode: String
-        # @param Percent: 超分倍率，可以为小数。
-        # 注意：当Mode等于percent时使用。
+        # @param Percent: <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Percent: Float
-        # @param Width: 目标图片宽度，不能超过4096。
-        # 注意：当Mode等于aspect或fixed时，优先使用此配置。
+        # @param Width: <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Width: Integer
-        # @param Height: 目标图片高度，不能超过4096。
-        # 注意：当Mode等于aspect或fixed时，优先使用此配置。
+        # @param Height: <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Height: Integer
-        # @param LongSide: 目标图片长边长度，不能超过4096。
-        # 注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+        # @param LongSide: <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type LongSide: Integer
-        # @param ShortSide: 目标图片短边长度，不能超过4096。
-        # 注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+        # @param ShortSide: <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ShortSide: Integer
 
@@ -2507,14 +2475,9 @@ module TencentCloud
 
       # AI 视频智能分析输入参数类型
       class AiAnalysisTaskInput < TencentCloud::Common::AbstractModel
-        # @param Definition: 视频内容分析模板 ID。
+        # @param Definition: <p>视频内容分析模板 ID。</p>
         # @type Definition: Integer
-        # @param ExtendedParameter: 扩展参数，其值为序列化的 json字符串。
-        # 注意：此参数为定制需求参数，参考如下：
-        # [智能檫除](https://cloud.tencent.com/document/product/862/101530)
-        # [智能拆条](https://cloud.tencent.com/document/product/862/112098)
-        # [高光集锦](https://cloud.tencent.com/document/product/862/107280)
-        # [智能横转竖](https://cloud.tencent.com/document/product/862/112112)
+        # @param ExtendedParameter: <p>扩展参数，其值为序列化的 json字符串。<br>注意：此参数为定制需求参数，参考如下：<br><a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><br><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><br><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><br><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ExtendedParameter: String
 
@@ -3273,11 +3236,11 @@ module TencentCloud
       class AiExpansionConfig < TencentCloud::Common::AbstractModel
         # @param Switch: <p>能力配置开关，可选值：  ON：开启； OFF：关闭。 默认值：ON。</p>
         # @type Switch: String
-        # @param AspectRatio: <p>目标比例，如 &quot;16:9&quot;</p>
+        # @param AspectRatio: <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
         # @type AspectRatio: String
-        # @param Width: <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
+        # @param Width: <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
         # @type Width: Integer
-        # @param Height: <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
+        # @param Height: <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
         # @type Height: Integer
 
         attr_accessor :Switch, :AspectRatio, :Width, :Height
@@ -3368,7 +3331,7 @@ module TencentCloud
         # @type PanelResolution: String
         # @param CustomVariables: <p>用户自定义变量。</p>
         # @type CustomVariables: Array
-        # @param Model: <p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li></ul>
+        # @param Model: <p>模型名称。</p><p>枚举值：</p><ul><li>suite-1.0-flash： suite-1.0-flash</li><li>suite-1.0-lite： suite-1.0-lite</li></ul>
         # @type Model: String
 
         attr_accessor :Mode, :Definition, :Recipe, :Language, :PanelRatio, :PanelResolution, :CustomVariables, :Model
@@ -3599,8 +3562,8 @@ module TencentCloud
 
         attr_accessor :SegmentSet, :SubtitlePath, :OutputStorage
         extend Gem::Deprecate
-        deprecate :OutputStorage, :none, 2026, 11
-        deprecate :OutputStorage=, :none, 2026, 11
+        deprecate :OutputStorage, :none, 2026, 12
+        deprecate :OutputStorage=, :none, 2026, 12
 
         def initialize(segmentset=nil, subtitlepath=nil, outputstorage=nil)
           @SegmentSet = segmentset
@@ -8347,25 +8310,19 @@ module TencentCloud
 
       # 视频编辑/合成任务 轨道元素信息。
       class ComposeMediaItem < TencentCloud::Common::AbstractModel
-        # @param Type: 元素类型。取值有：
-        # <li>Video：视频元素。</li>
-        # <li>Audio：音频元素。</li>
-        # <li>Image：图片元素。</li>
-        # <li>Transition：转场元素。</li>
-        # <li>Subtitle：字幕元素。</li>
-        # <li>Empty：空白元素。</li>
+        # @param Type: <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
         # @type Type: String
-        # @param Video: 视频元素，当 Type = Video 时有效。
+        # @param Video: <p>视频元素，当 Type = Video 时有效。</p>
         # @type Video: :class:`Tencentcloud::Mps.v20190612.models.ComposeVideoItem`
-        # @param Audio: 音频元素，当 Type = Audio 时有效。
+        # @param Audio: <p>音频元素，当 Type = Audio 时有效。</p>
         # @type Audio: :class:`Tencentcloud::Mps.v20190612.models.ComposeAudioItem`
-        # @param Image: 图片元素，当 Type = Image 时有效。
+        # @param Image: <p>图片元素，当 Type = Image 时有效。</p>
         # @type Image: :class:`Tencentcloud::Mps.v20190612.models.ComposeImageItem`
-        # @param Transition: 转场元素，当 Type = Transition 时有效。
+        # @param Transition: <p>转场元素，当 Type = Transition 时有效。</p>
         # @type Transition: :class:`Tencentcloud::Mps.v20190612.models.ComposeTransitionItem`
-        # @param Subtitle: 字幕元素，当 Type = Subtitle 是有效。
+        # @param Subtitle: <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
         # @type Subtitle: :class:`Tencentcloud::Mps.v20190612.models.ComposeSubtitleItem`
-        # @param Empty: 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
+        # @param Empty: <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
         # @type Empty: :class:`Tencentcloud::Mps.v20190612.models.ComposeEmptyItem`
 
         attr_accessor :Type, :Video, :Audio, :Image, :Transition, :Subtitle, :Empty
@@ -9087,31 +9044,13 @@ module TencentCloud
 
       # 绑定到 COS 的输入规则。
       class CosFileUploadTrigger < TencentCloud::Common::AbstractModel
-        # @param Bucket: 工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。
+        # @param Bucket: <p>工作流绑定的 COS Bucket 名，如 TopRankVideo-125xxx88。</p>
         # @type Bucket: String
-        # @param Region: 工作流绑定的 COS Bucket 所属园区，如 ap-chongiqng。
+        # @param Region: <p>工作流绑定的 COS Bucket 所属园区，如 aap-chongqing。</p>
         # @type Region: String
-        # @param Dir: 工作流绑定的输入路径目录，必须为绝对路径，即以 `/` 开头和结尾。如`/movie/201907/`，不填代表根目录`/`。
+        # @param Dir: <p>工作流绑定的输入路径目录，必须为绝对路径，即以 <code>/</code> 开头和结尾。如<code>/movie/201907/</code>，不填代表根目录<code>/</code>。</p>
         # @type Dir: String
-        # @param Formats: 支持的所有格式如下：
-
-        # - 视频文件扩展名，支持以下选择，共15种：
-        # `.mp4`、`.avi`、`.mov`、`.wmv`、`.flv`、`.mkv`、`.mpg`、`.mpeg`、`.rm`、`.rmvb`、`.asf`、`.3gp`、`.webm`、`.ts`、`.m4v`
-
-        # - 音频文件扩展名，支持以下选择，共7种：
-        # `.mp3`、`.wav`、`.aac`、`.flac`、`.ogg`、`.m4a`、`.amr`
-
-        # - 字幕文件扩展名，支持以下选择，共2种：
-        # `.vtt`、`.srt`
-
-        # - `*`：支持任意文件格式
-
-        # - 不传或者传空列表：支持系统预设文件格式（视频：`.mp4`、`.ts`、`.flv`、`.wmv`、`.asf`、`.rm`、`.rmvb`、`.mpg`、`.mpeg`、`.3gp`、`.mov`、`.webm`、`.mkv`、`.avi`、`.m4v`，音频：`.mp3`、`.m4a`、`.flac`、`.ogg`、`.wav`、`.amr`、`.aac`，字幕：`.vtt`、`.srt`）
-
-        # **注意**：
-        # 1. 如果传入的格式列表中有`*`则表示为支持任意文件格式。
-        # 2. 扩展名传入时带不带`.`都可以，比如 `.mp4` 或 `mp4` 均支持。
-        # 3. 自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。
+        # @param Formats: <p>支持的所有格式如下：</p><ul><li><p>视频文件扩展名，支持以下选择，共15种：<br><code>.mp4</code>、<code>.avi</code>、<code>.mov</code>、<code>.wmv</code>、<code>.flv</code>、<code>.mkv</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.asf</code>、<code>.3gp</code>、<code>.webm</code>、<code>.ts</code>、<code>.m4v</code></p></li><li><p>音频文件扩展名，支持以下选择，共7种：<br><code>.mp3</code>、<code>.wav</code>、<code>.aac</code>、<code>.flac</code>、<code>.ogg</code>、<code>.m4a</code>、<code>.amr</code></p></li><li><p>字幕文件扩展名，支持以下选择，共2种：<br><code>.vtt</code>、<code>.srt</code></p></li><li><p><code>*</code>：支持任意文件格式</p></li><li><p>不传或者传空列表：支持系统预设文件格式（视频：<code>.mp4</code>、<code>.ts</code>、<code>.flv</code>、<code>.wmv</code>、<code>.asf</code>、<code>.rm</code>、<code>.rmvb</code>、<code>.mpg</code>、<code>.mpeg</code>、<code>.3gp</code>、<code>.mov</code>、<code>.webm</code>、<code>.mkv</code>、<code>.avi</code>、<code>.m4v</code>，音频：<code>.mp3</code>、<code>.m4a</code>、<code>.flac</code>、<code>.ogg</code>、<code>.wav</code>、<code>.amr</code>、<code>.aac</code>，字幕：<code>.vtt</code>、<code>.srt</code>）</p></li></ul><p><strong>注意</strong>：</p><ol><li>如果传入的格式列表中有<code>*</code>则表示为支持任意文件格式。</li><li>扩展名传入时带不带<code>.</code>都可以，比如 <code>.mp4</code> 或 <code>mp4</code> 均支持。</li><li>自定义文件扩展名需满足数字、字母字符，长度在[1,64]范围内。</li></ol>
         # @type Formats: Array
 
         attr_accessor :Bucket, :Region, :Dir, :Formats
@@ -10002,16 +9941,15 @@ module TencentCloud
 
       # CreateAsrHotwords请求参数结构体
       class CreateAsrHotwordsRequest < TencentCloud::Common::AbstractModel
-        # @param Type: 0 临时热词 1 文件热词
+        # @param Type: <p>0 临时热词 1 文件热词</p>
         # @type Type: Integer
-        # @param Name: 热词库名称
+        # @param Name: <p>热词库名称</p>
         # @type Name: String
-        # @param Content: 热词库文本，Type为 0 必选
+        # @param Content: <p>热词库文本，Type为 0 必选</p>
         # @type Content: String
-        # @param FileContent: 热词库文件的 base64 的内容，Type 为 1 必选
-
+        # @param FileContent: <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
         # @type FileContent: String
-        # @param FileName: 上传的文件名
+        # @param FileName: <p>上传的文件名</p>
         # @type FileName: String
 
         attr_accessor :Type, :Name, :Content, :FileContent, :FileName
@@ -10035,7 +9973,7 @@ module TencentCloud
 
       # CreateAsrHotwords返回参数结构体
       class CreateAsrHotwordsResponse < TencentCloud::Common::AbstractModel
-        # @param HotwordsId: 热词库 id
+        # @param HotwordsId: <p>热词库 id</p>
         # @type HotwordsId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -10270,47 +10208,27 @@ module TencentCloud
 
       # CreateImageSpriteTemplate请求参数结构体
       class CreateImageSpriteTemplateRequest < TencentCloud::Common::AbstractModel
-        # @param SampleType: 采样类型，取值：
-        # <li>Percent：按百分比。</li>
-        # <li>Time：按时间间隔。</li>
+        # @param SampleType: <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
         # @type SampleType: String
-        # @param SampleInterval: 采样间隔。
-        # <li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-        # <li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+        # @param SampleInterval: <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
         # @type SampleInterval: Integer
-        # @param RowCount: 雪碧图中小图的行数。
+        # @param RowCount: <p>雪碧图中小图的行数。</p>
         # @type RowCount: Integer
-        # @param ColumnCount: 雪碧图中小图的列数。
+        # @param ColumnCount: <p>雪碧图中小图的列数。</p>
         # @type ColumnCount: Integer
-        # @param Name: 雪碧图模板名称，长度限制：64 个字符。
+        # @param Name: <p>雪碧图模板名称，长度限制：64 个字符。</p>
         # @type Name: String
-        # @param Width: 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-        # <li>当 Width、Height 均为 0，则分辨率同源；</li>
-        # <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-        # <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-        # <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-        # 默认值：0。
+        # @param Width: <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
         # @type Width: Integer
-        # @param Height: 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-        # <li>当 Width、Height 均为 0，则分辨率同源；</li>
-        # <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-        # <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-        # <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-        # 默认值：0。
+        # @param Height: <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
         # @type Height: Integer
-        # @param ResolutionAdaptive: 分辨率自适应，可选值：
-        # <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-        # <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-        # 默认值：open。
+        # @param ResolutionAdaptive: <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
         # @type ResolutionAdaptive: String
-        # @param FillType: 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-        # <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-        # <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-        # 默认值：black 。
+        # @param FillType: <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
         # @type FillType: String
-        # @param Comment: 模板描述信息，长度限制：256 个字符。
+        # @param Comment: <p>模板描述信息，长度限制：256 个字符。</p>
         # @type Comment: String
-        # @param Format: 图片格式，取值为 jpg、png、webp。默认为 jpg。
+        # @param Format: <p>图片格式，取值为 jpg、png、webp。默认为 jpg。</p>
         # @type Format: String
 
         attr_accessor :SampleType, :SampleInterval, :RowCount, :ColumnCount, :Name, :Width, :Height, :ResolutionAdaptive, :FillType, :Comment, :Format
@@ -10346,7 +10264,7 @@ module TencentCloud
 
       # CreateImageSpriteTemplate返回参数结构体
       class CreateImageSpriteTemplateResponse < TencentCloud::Common::AbstractModel
-        # @param Definition: 雪碧图模板唯一标识。
+        # @param Definition: <p>雪碧图模板唯一标识。</p>
         # @type Definition: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -10869,8 +10787,8 @@ module TencentCloud
 
         attr_accessor :OutputName, :Description, :Protocol, :OutputRegion, :OutputType, :OutputKind, :SRTSettings, :RTMPSettings, :RTPSettings, :AllowIpList, :MaxConcurrent, :SecurityGroupIds, :Zones, :RISTSettings, :PidSelector, :StreamSelector
         extend Gem::Deprecate
-        deprecate :PidSelector, :none, 2026, 11
-        deprecate :PidSelector=, :none, 2026, 11
+        deprecate :PidSelector, :none, 2026, 12
+        deprecate :PidSelector=, :none, 2026, 12
 
         def initialize(outputname=nil, description=nil, protocol=nil, outputregion=nil, outputtype=nil, outputkind=nil, srtsettings=nil, rtmpsettings=nil, rtpsettings=nil, allowiplist=nil, maxconcurrent=nil, securitygroupids=nil, zones=nil, ristsettings=nil, pidselector=nil, streamselector=nil)
           @OutputName = outputname
@@ -11147,9 +11065,7 @@ module TencentCloud
         # @param FaceContents: 素材图片 [Base64](https://tools.ietf.org/html/rfc4648) 编码后的字符串，仅支持 jpeg、png 图片格式。数组长度限制：5 张图片。
         # 注意：图片必须是单人像五官较清晰的照片，像素不低于 200*200。
         # @type FaceContents: Array
-        # @param Tags: 素材标签
-        # <li>数组长度限制：20 个标签；</li>
-        # <li>单个标签长度限制：128 个字符。</li>
+        # @param Tags: 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
         # @type Tags: Array
 
         attr_accessor :Name, :Usages, :Description, :FaceContents, :Tags
@@ -11473,20 +11389,19 @@ module TencentCloud
 
       # CreateSchedule请求参数结构体
       class CreateScheduleRequest < TencentCloud::Common::AbstractModel
-        # @param ScheduleName: 编排名称，最多128字符。同一个用户该名称唯一。
+        # @param ScheduleName: <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
         # @type ScheduleName: String
-        # @param Trigger: 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+        # @param Trigger: <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
         # @type Trigger: :class:`Tencentcloud::Mps.v20190612.models.WorkflowTrigger`
-        # @param Activities: 编排任务列表。
+        # @param Activities: <p>编排任务列表。</p>
         # @type Activities: Array
-        # @param OutputStorage: 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+        # @param OutputStorage: <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
-        # @param OutputDir: 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-        # 如果不填，表示与触发文件所在的目录一致。
+        # @param OutputDir: <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
         # @type OutputDir: String
-        # @param TaskNotifyConfig: 任务的事件通知配置，不填代表不获取事件通知。
+        # @param TaskNotifyConfig: <p>任务的事件通知配置，不填代表不获取事件通知。</p>
         # @type TaskNotifyConfig: :class:`Tencentcloud::Mps.v20190612.models.TaskNotifyConfig`
-        # @param ResourceId: 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+        # @param ResourceId: <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
         # @type ResourceId: String
 
         attr_accessor :ScheduleName, :Trigger, :Activities, :OutputStorage, :OutputDir, :TaskNotifyConfig, :ResourceId
@@ -11530,7 +11445,7 @@ module TencentCloud
 
       # CreateSchedule返回参数结构体
       class CreateScheduleResponse < TencentCloud::Common::AbstractModel
-        # @param ScheduleId: 编排 ID。
+        # @param ScheduleId: <p>编排 ID。</p>
         # @type ScheduleId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -12789,26 +12704,25 @@ module TencentCloud
 
       # CreateWorkflow请求参数结构体
       class CreateWorkflowRequest < TencentCloud::Common::AbstractModel
-        # @param WorkflowName: 工作流名称，最多128字符。同一个用户该名称唯一。
+        # @param WorkflowName: <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
         # @type WorkflowName: String
-        # @param Trigger: 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+        # @param Trigger: <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
         # @type Trigger: :class:`Tencentcloud::Mps.v20190612.models.WorkflowTrigger`
-        # @param OutputStorage: 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+        # @param OutputStorage: <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
-        # @param OutputDir: 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-        # 如果不填，表示与触发文件所在的目录一致。
+        # @param OutputDir: <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
         # @type OutputDir: String
-        # @param MediaProcessTask: 媒体处理类型任务参数。
+        # @param MediaProcessTask: <p>媒体处理类型任务参数。</p>
         # @type MediaProcessTask: :class:`Tencentcloud::Mps.v20190612.models.MediaProcessTaskInput`
-        # @param AiContentReviewTask: 视频内容审核类型任务参数。
+        # @param AiContentReviewTask: <p>视频内容审核类型任务参数。</p>
         # @type AiContentReviewTask: :class:`Tencentcloud::Mps.v20190612.models.AiContentReviewTaskInput`
-        # @param AiAnalysisTask: 视频内容分析类型任务参数。
+        # @param AiAnalysisTask: <p>视频内容分析类型任务参数。</p>
         # @type AiAnalysisTask: :class:`Tencentcloud::Mps.v20190612.models.AiAnalysisTaskInput`
-        # @param AiRecognitionTask: 视频内容识别类型任务参数。
+        # @param AiRecognitionTask: <p>视频内容识别类型任务参数。</p>
         # @type AiRecognitionTask: :class:`Tencentcloud::Mps.v20190612.models.AiRecognitionTaskInput`
-        # @param TaskNotifyConfig: 任务的事件通知配置，不填代表不获取事件通知。
+        # @param TaskNotifyConfig: <p>任务的事件通知配置，不填代表不获取事件通知。</p>
         # @type TaskNotifyConfig: :class:`Tencentcloud::Mps.v20190612.models.TaskNotifyConfig`
-        # @param TaskPriority: 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+        # @param TaskPriority: <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
         # @type TaskPriority: Integer
 
         attr_accessor :WorkflowName, :Trigger, :OutputStorage, :OutputDir, :MediaProcessTask, :AiContentReviewTask, :AiAnalysisTask, :AiRecognitionTask, :TaskNotifyConfig, :TaskPriority
@@ -12863,7 +12777,7 @@ module TencentCloud
 
       # CreateWorkflow返回参数结构体
       class CreateWorkflowResponse < TencentCloud::Common::AbstractModel
-        # @param WorkflowId: 工作流 ID。
+        # @param WorkflowId: <p>工作流 ID。</p>
         # @type WorkflowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -16317,8 +16231,8 @@ module TencentCloud
 
         attr_accessor :OutputId, :OutputName, :OutputType, :OutputKind, :Description, :Protocol, :OutputAddressList, :OutputRegion, :SRTSettings, :RTPSettings, :RTMPSettings, :RTMPPullSettings, :AllowIpList, :RTSPPullSettings, :HLSPullSettings, :MaxConcurrent, :SecurityGroupIds, :Zones, :RISTSettings, :PidSelector, :StreamUrls, :StreamSelector, :State
         extend Gem::Deprecate
-        deprecate :PidSelector, :none, 2026, 11
-        deprecate :PidSelector=, :none, 2026, 11
+        deprecate :PidSelector, :none, 2026, 12
+        deprecate :PidSelector=, :none, 2026, 12
 
         def initialize(outputid=nil, outputname=nil, outputtype=nil, outputkind=nil, description=nil, protocol=nil, outputaddresslist=nil, outputregion=nil, srtsettings=nil, rtpsettings=nil, rtmpsettings=nil, rtmppullsettings=nil, allowiplist=nil, rtsppullsettings=nil, hlspullsettings=nil, maxconcurrent=nil, securitygroupids=nil, zones=nil, ristsettings=nil, pidselector=nil, streamurls=nil, streamselector=nil, state=nil)
           @OutputId = outputid
@@ -17141,22 +17055,17 @@ module TencentCloud
 
       # DescribeSmartEraseTemplates请求参数结构体
       class DescribeSmartEraseTemplatesRequest < TencentCloud::Common::AbstractModel
-        # @param Definitions: 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+        # @param Definitions: <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
         # @type Definitions: Array
-        # @param Offset: 分页偏移量，默认值：0。
+        # @param Offset: <p>分页偏移量，默认值：0。</p>
         # @type Offset: Integer
-        # @param Limit: 返回记录条数，默认值：10，最大值：100。
+        # @param Limit: <p>返回记录条数，默认值：10，最大值：100。</p>
         # @type Limit: Integer
-        # @param Type: 模板类型过滤条件，不填则返回所有，可选值：
-        # * Preset：系统预置模板；
-        # * Custom：用户自定义模板。
+        # @param Type: <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
         # @type Type: String
-        # @param EraseType: 智能擦除模板擦除类型过滤条件。
-        # - subtitle 去字幕
-        # - watermark 去水印
-        # - privacy 隐私保护
+        # @param EraseType: <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
         # @type EraseType: String
-        # @param Name: 智能擦除模板名过滤条件，长度限制：64 个字符。
+        # @param Name: <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
         # @type Name: String
 
         attr_accessor :Definitions, :Offset, :Limit, :Type, :EraseType, :Name
@@ -17182,9 +17091,9 @@ module TencentCloud
 
       # DescribeSmartEraseTemplates返回参数结构体
       class DescribeSmartEraseTemplatesResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 符合过滤条件的记录总数。
+        # @param TotalCount: <p>符合过滤条件的记录总数。</p>
         # @type TotalCount: Integer
-        # @param SmartEraseTemplateSet: 智能擦除模板详情列表。
+        # @param SmartEraseTemplateSet: <p>智能擦除模板详情列表。</p>
         # @type SmartEraseTemplateSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -17284,17 +17193,15 @@ module TencentCloud
 
       # DescribeSnapshotByTimeOffsetTemplates请求参数结构体
       class DescribeSnapshotByTimeOffsetTemplatesRequest < TencentCloud::Common::AbstractModel
-        # @param Definitions: 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+        # @param Definitions: <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
         # @type Definitions: Array
-        # @param Offset: 分页偏移量，默认值：0。
+        # @param Offset: <p>分页偏移量，默认值：0。</p>
         # @type Offset: Integer
-        # @param Limit: 返回记录条数，默认值：10，最大值：100。
+        # @param Limit: <p>返回记录条数，默认值：10，最大值：100。</p>
         # @type Limit: Integer
-        # @param Type: 模板类型过滤条件，可选值：
-        # <li>Preset：系统预置模板；</li>
-        # <li>Custom：用户自定义模板。</li>
+        # @param Type: <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
         # @type Type: String
-        # @param Name: 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+        # @param Name: <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
         # @type Name: String
 
         attr_accessor :Definitions, :Offset, :Limit, :Type, :Name
@@ -17318,9 +17225,9 @@ module TencentCloud
 
       # DescribeSnapshotByTimeOffsetTemplates返回参数结构体
       class DescribeSnapshotByTimeOffsetTemplatesResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 符合过滤条件的记录总数。
+        # @param TotalCount: <p>符合过滤条件的记录总数。</p>
         # @type TotalCount: Integer
-        # @param SnapshotByTimeOffsetTemplateSet: 指定时间点截图模板详情列表。
+        # @param SnapshotByTimeOffsetTemplateSet: <p>指定时间点截图模板详情列表。</p>
         # @type SnapshotByTimeOffsetTemplateSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -20151,7 +20058,7 @@ module TencentCloud
 
       # DisableSchedule请求参数结构体
       class DisableScheduleRequest < TencentCloud::Common::AbstractModel
-        # @param ScheduleId: 编排唯一表示。
+        # @param ScheduleId: <p>编排唯一标识。</p>
         # @type ScheduleId: Integer
 
         attr_accessor :ScheduleId
@@ -21213,8 +21120,8 @@ module TencentCloud
 
         attr_accessor :TaskType, :EvaluationTypeSet, :EvaluationRangeType, :ContrastInfoSet, :ContrastMediaSet, :ContrastTemplateSet, :StartTime, :EndTime, :StartFrameIndex, :EndFrameIndex, :ResolutionAlignmentMode, :BitrateSet, :VCRFSet
         extend Gem::Deprecate
-        deprecate :ContrastInfoSet, :none, 2026, 11
-        deprecate :ContrastInfoSet=, :none, 2026, 11
+        deprecate :ContrastInfoSet, :none, 2026, 12
+        deprecate :ContrastInfoSet=, :none, 2026, 12
 
         def initialize(tasktype=nil, evaluationtypeset=nil, evaluationrangetype=nil, contrastinfoset=nil, contrastmediaset=nil, contrasttemplateset=nil, starttime=nil, endtime=nil, startframeindex=nil, endframeindex=nil, resolutionalignmentmode=nil, bitrateset=nil, vcrfset=nil)
           @TaskType = tasktype
@@ -21329,9 +21236,9 @@ module TencentCloud
 
       # ExecuteFunction请求参数结构体
       class ExecuteFunctionRequest < TencentCloud::Common::AbstractModel
-        # @param FunctionName: 调用后端接口名称。
+        # @param FunctionName: <p>调用后端接口名称。</p>
         # @type FunctionName: String
-        # @param FunctionArg: 接口参数，具体参数格式调用时与后端协调。
+        # @param FunctionArg: <p>接口参数，具体参数格式调用时与后端协调。</p>
         # @type FunctionArg: String
 
         attr_accessor :FunctionName, :FunctionArg
@@ -21349,7 +21256,7 @@ module TencentCloud
 
       # ExecuteFunction返回参数结构体
       class ExecuteFunctionResponse < TencentCloud::Common::AbstractModel
-        # @param Result: 处理结果打包后的字符串，具体与后台一同协调。
+        # @param Result: <p>处理结果打包后的字符串，具体与后台一同协调。</p>
         # @type Result: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -24011,25 +23918,23 @@ module TencentCloud
 
       # 直播录制模板详情
       class LiveRecordTemplate < TencentCloud::Common::AbstractModel
-        # @param Definition: 录制模板唯一标识。
+        # @param Definition: <p>录制模板唯一标识。</p>
         # @type Definition: Integer
-        # @param HLSConfigure: HLS 配置参数
+        # @param HLSConfigure: <p>HLS 配置参数</p>
         # @type HLSConfigure: :class:`Tencentcloud::Mps.v20190612.models.HLSConfigureInfo`
-        # @param MP4Configure: MP4配置参数
+        # @param MP4Configure: <p>MP4配置参数</p>
         # @type MP4Configure: :class:`Tencentcloud::Mps.v20190612.models.MP4ConfigureInfo`
-        # @param Name: 录制模板名称。
+        # @param Name: <p>录制模板名称。</p>
         # @type Name: String
-        # @param Comment: 模板描述信息。
+        # @param Comment: <p>模板描述信息。</p>
         # @type Comment: String
-        # @param Type: 模板类型，取值：
-        # <li>Preset：系统预置模板；</li>
-        # <li>Custom：用户自定义模板。</li>
+        # @param Type: <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
         # @type Type: String
-        # @param CreateTime: 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param CreateTime: <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param UpdateTime: <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type UpdateTime: String
-        # @param RecordType: 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
+        # @param RecordType: <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
         # @type RecordType: String
 
         attr_accessor :Definition, :HLSConfigure, :MP4Configure, :Name, :Comment, :Type, :CreateTime, :UpdateTime, :RecordType
@@ -24331,10 +24236,10 @@ module TencentCloud
 
         attr_accessor :QualityControlResults, :DiagnoseResults, :QualityControlResultSet, :DiagnoseResultSet
         extend Gem::Deprecate
-        deprecate :QualityControlResults, :none, 2026, 11
-        deprecate :QualityControlResults=, :none, 2026, 11
-        deprecate :DiagnoseResults, :none, 2026, 11
-        deprecate :DiagnoseResults=, :none, 2026, 11
+        deprecate :QualityControlResults, :none, 2026, 12
+        deprecate :QualityControlResults=, :none, 2026, 12
+        deprecate :DiagnoseResults, :none, 2026, 12
+        deprecate :DiagnoseResults=, :none, 2026, 12
 
         def initialize(qualitycontrolresults=nil, diagnoseresults=nil, qualitycontrolresultset=nil, diagnoseresultset=nil)
           @QualityControlResults = qualitycontrolresults
@@ -27682,49 +27587,29 @@ module TencentCloud
 
       # ModifyImageSpriteTemplate请求参数结构体
       class ModifyImageSpriteTemplateRequest < TencentCloud::Common::AbstractModel
-        # @param Definition: 雪碧图模板唯一标识。
+        # @param Definition: <p>雪碧图模板唯一标识。</p>
         # @type Definition: Integer
-        # @param Name: 雪碧图模板名称，长度限制：64 个字符。
+        # @param Name: <p>雪碧图模板名称，长度限制：64 个字符。</p>
         # @type Name: String
-        # @param Width: 雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-        # <li>当 Width、Height 均为 0，则分辨率同源；</li>
-        # <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-        # <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-        # <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-        # 默认值：0。
+        # @param Width: <p>雪碧图中小图的宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
         # @type Width: Integer
-        # @param Height: 雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-        # <li>当 Width、Height 均为 0，则分辨率同源；</li>
-        # <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-        # <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-        # <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-        # 默认值：0。
+        # @param Height: <p>雪碧图中小图的高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
         # @type Height: Integer
-        # @param ResolutionAdaptive: 分辨率自适应，可选值：
-        # <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-        # <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-        # 默认值：open。
+        # @param ResolutionAdaptive: <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
         # @type ResolutionAdaptive: String
-        # @param SampleType: 采样类型，取值：
-        # <li>Percent：按百分比。</li>
-        # <li>Time：按时间间隔。</li>
+        # @param SampleType: <p>采样类型，取值：</p><li>Percent：按百分比。</li><li>Time：按时间间隔。</li>
         # @type SampleType: String
-        # @param SampleInterval: 采样间隔。
-        # <li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li>
-        # <li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
+        # @param SampleInterval: <p>采样间隔。</p><li>当 SampleType 为 Percent 时，指定采样间隔的百分比。</li><li>当 SampleType 为 Time 时，指定采样间隔的时间，单位为秒。</li>
         # @type SampleInterval: Integer
-        # @param RowCount: 雪碧图中小图的行数。
+        # @param RowCount: <p>雪碧图中小图的行数。</p>
         # @type RowCount: Integer
-        # @param ColumnCount: 雪碧图中小图的列数。
+        # @param ColumnCount: <p>雪碧图中小图的列数。</p>
         # @type ColumnCount: Integer
-        # @param FillType: 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-        # <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-        # <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-        # 默认值：black 。
+        # @param FillType: <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>默认值：black 。
         # @type FillType: String
-        # @param Comment: 模板描述信息，长度限制：256 个字符。
+        # @param Comment: <p>模板描述信息，长度限制：256 个字符。</p>
         # @type Comment: String
-        # @param Format: 图片格式，取值可以为 jpg、png、webp。
+        # @param Format: <p>图片格式，取值可以为 jpg、png、webp。</p>
         # @type Format: String
 
         attr_accessor :Definition, :Name, :Width, :Height, :ResolutionAdaptive, :SampleType, :SampleInterval, :RowCount, :ColumnCount, :FillType, :Comment, :Format
@@ -27976,8 +27861,8 @@ module TencentCloud
 
         attr_accessor :OutputId, :OutputName, :Description, :Protocol, :OutputKind, :SRTSettings, :RTPSettings, :RTMPSettings, :AllowIpList, :MaxConcurrent, :SecurityGroupIds, :Zones, :RISTSettings, :OutputType, :PidSelector, :StreamSelector
         extend Gem::Deprecate
-        deprecate :PidSelector, :none, 2026, 11
-        deprecate :PidSelector=, :none, 2026, 11
+        deprecate :PidSelector, :none, 2026, 12
+        deprecate :PidSelector=, :none, 2026, 12
 
         def initialize(outputid=nil, outputname=nil, description=nil, protocol=nil, outputkind=nil, srtsettings=nil, rtpsettings=nil, rtmpsettings=nil, allowiplist=nil, maxconcurrent=nil, securitygroupids=nil, zones=nil, ristsettings=nil, outputtype=nil, pidselector=nil, streamselector=nil)
           @OutputId = outputid
@@ -28317,23 +28202,21 @@ module TencentCloud
 
       # ModifySchedule请求参数结构体
       class ModifyScheduleRequest < TencentCloud::Common::AbstractModel
-        # @param ScheduleId: 编排唯一标识。
+        # @param ScheduleId: <p>编排唯一标识。</p>
         # @type ScheduleId: Integer
-        # @param ScheduleName: 编排名称。
+        # @param ScheduleName: <p>编排名称。</p>
         # @type ScheduleName: String
-        # @param Trigger: 编排绑定的触发规则。
+        # @param Trigger: <p>编排绑定的触发规则。</p>
         # @type Trigger: :class:`Tencentcloud::Mps.v20190612.models.WorkflowTrigger`
-        # @param Activities: 编排任务列表。
-        # 注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+        # @param Activities: <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
         # @type Activities: Array
-        # @param OutputStorage: 媒体处理的文件输出存储位置。
+        # @param OutputStorage: <p>媒体处理的文件输出存储位置。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
-        # @param OutputDir: 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-        # 注意：如果设置为空，则表示取消老配置的OutputDir值。
+        # @param OutputDir: <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
         # @type OutputDir: String
-        # @param TaskNotifyConfig: 任务的事件通知配置。
+        # @param TaskNotifyConfig: <p>任务的事件通知配置。</p>
         # @type TaskNotifyConfig: :class:`Tencentcloud::Mps.v20190612.models.TaskNotifyConfig`
-        # @param ResourceId: 资源ID，需要保证对应资源是开启状态。
+        # @param ResourceId: <p>资源ID，需要保证对应资源是开启状态。</p>
         # @type ResourceId: String
 
         attr_accessor :ScheduleId, :ScheduleName, :Trigger, :Activities, :OutputStorage, :OutputDir, :TaskNotifyConfig, :ResourceId
@@ -30695,42 +30578,32 @@ module TencentCloud
 
       # ProcessImage请求参数结构体
       class ProcessImageRequest < TencentCloud::Common::AbstractModel
-        # @param InputInfo: 图片处理的文件输入信息。
+        # @param InputInfo: <p>图片处理的文件输入信息。</p>
         # @type InputInfo: :class:`Tencentcloud::Mps.v20190612.models.MediaInputInfo`
-        # @param OutputStorage: 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+        # @param OutputStorage: <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
-        # @param OutputDir: 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+        # @param OutputDir: <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
         # @type OutputDir: String
-        # @param OutputPath: 输出路径，可以为相对路径或者绝对路径。
-        # 若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-        # 相对路径示例：
-        # <li>文件名_{变量名}.{format}</li>
-        # <li>文件名.{format}</li>
-        # 绝对路径示例：
-        # <li>/自定义路径/文件名_{变量名}.{format}</li>
-        # 如果不填，则默认为相对路径：{inputName}.{format}。
+        # @param OutputPath: <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
         # @type OutputPath: String
-        # @param Definition: 图片处理模板唯一标识。
-        # 图片模板功能内测中，如需使用请提交工单申请。
+        # @param Definition: <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
         # @type Definition: Integer
-        # @param ResourceId: 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+        # @param ResourceId: <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
         # @type ResourceId: String
-        # @param ImageTask: 图片处理参数。
+        # @param ImageTask: <p>图片处理参数。</p>
         # @type ImageTask: :class:`Tencentcloud::Mps.v20190612.models.ImageTaskInput`
-        # @param ScheduleId: 图片处理编排场景 ID。
-
-        # - 30000：文字水印擦除
-        # - 30010：图片扩展
-        # - 30100：换装场景
+        # @param ScheduleId: <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
         # @type ScheduleId: Integer
-        # @param AddOnParameter: 图片处理附加参数。
+        # @param AddOnParameter: <p>图片处理附加参数。</p>
         # @type AddOnParameter: :class:`Tencentcloud::Mps.v20190612.models.AddOnParameter`
-        # @param StdExtInfo: 图片处理拓展参数。
+        # @param TaskNotifyConfig: <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+        # @type TaskNotifyConfig: :class:`Tencentcloud::Mps.v20190612.models.TaskNotifyConfig`
+        # @param StdExtInfo: <p>图片处理拓展参数。</p>
         # @type StdExtInfo: String
 
-        attr_accessor :InputInfo, :OutputStorage, :OutputDir, :OutputPath, :Definition, :ResourceId, :ImageTask, :ScheduleId, :AddOnParameter, :StdExtInfo
+        attr_accessor :InputInfo, :OutputStorage, :OutputDir, :OutputPath, :Definition, :ResourceId, :ImageTask, :ScheduleId, :AddOnParameter, :TaskNotifyConfig, :StdExtInfo
 
-        def initialize(inputinfo=nil, outputstorage=nil, outputdir=nil, outputpath=nil, definition=nil, resourceid=nil, imagetask=nil, scheduleid=nil, addonparameter=nil, stdextinfo=nil)
+        def initialize(inputinfo=nil, outputstorage=nil, outputdir=nil, outputpath=nil, definition=nil, resourceid=nil, imagetask=nil, scheduleid=nil, addonparameter=nil, tasknotifyconfig=nil, stdextinfo=nil)
           @InputInfo = inputinfo
           @OutputStorage = outputstorage
           @OutputDir = outputdir
@@ -30740,6 +30613,7 @@ module TencentCloud
           @ImageTask = imagetask
           @ScheduleId = scheduleid
           @AddOnParameter = addonparameter
+          @TaskNotifyConfig = tasknotifyconfig
           @StdExtInfo = stdextinfo
         end
 
@@ -30765,13 +30639,17 @@ module TencentCloud
             @AddOnParameter = AddOnParameter.new
             @AddOnParameter.deserialize(params['AddOnParameter'])
           end
+          unless params['TaskNotifyConfig'].nil?
+            @TaskNotifyConfig = TaskNotifyConfig.new
+            @TaskNotifyConfig.deserialize(params['TaskNotifyConfig'])
+          end
           @StdExtInfo = params['StdExtInfo']
         end
       end
 
       # ProcessImage返回参数结构体
       class ProcessImageResponse < TencentCloud::Common::AbstractModel
-        # @param TaskId: 任务 ID。
+        # @param TaskId: <p>任务 ID。</p>
         # @type TaskId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -32735,28 +32613,27 @@ module TencentCloud
 
       # ResetWorkflow请求参数结构体
       class ResetWorkflowRequest < TencentCloud::Common::AbstractModel
-        # @param WorkflowId: 工作流 ID。
+        # @param WorkflowId: <p>工作流 ID。</p>
         # @type WorkflowId: Integer
-        # @param WorkflowName: 工作流名称，最多128字符。同一个用户该名称唯一。
+        # @param WorkflowName: <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
         # @type WorkflowName: String
-        # @param Trigger: 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+        # @param Trigger: <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
         # @type Trigger: :class:`Tencentcloud::Mps.v20190612.models.WorkflowTrigger`
-        # @param OutputStorage: 视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。
+        # @param OutputStorage: <p>视频处理的文件输出配置。不填则继承 Trigger 中的存储位置。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
-        # @param OutputDir: 视频处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-        # 如果不填，表示与触发文件所在的目录一致，即`{inputDir}`。
+        # @param OutputDir: <p>视频处理生成的文件输出的目标目录，必须以 / 开头和结尾，如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致，即<code>{inputDir}</code>。</p>
         # @type OutputDir: String
-        # @param MediaProcessTask: 视频处理类型任务参数。
+        # @param MediaProcessTask: <p>视频处理类型任务参数。</p>
         # @type MediaProcessTask: :class:`Tencentcloud::Mps.v20190612.models.MediaProcessTaskInput`
-        # @param AiContentReviewTask: 视频内容审核类型任务参数。
+        # @param AiContentReviewTask: <p>视频内容审核类型任务参数。</p>
         # @type AiContentReviewTask: :class:`Tencentcloud::Mps.v20190612.models.AiContentReviewTaskInput`
-        # @param AiAnalysisTask: 视频内容分析类型任务参数。
+        # @param AiAnalysisTask: <p>视频内容分析类型任务参数。</p>
         # @type AiAnalysisTask: :class:`Tencentcloud::Mps.v20190612.models.AiAnalysisTaskInput`
-        # @param AiRecognitionTask: 视频内容识别类型任务参数。
+        # @param AiRecognitionTask: <p>视频内容识别类型任务参数。</p>
         # @type AiRecognitionTask: :class:`Tencentcloud::Mps.v20190612.models.AiRecognitionTaskInput`
-        # @param TaskPriority: 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+        # @param TaskPriority: <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
         # @type TaskPriority: Integer
-        # @param TaskNotifyConfig: 任务的事件通知信息，不填代表不获取事件通知。
+        # @param TaskNotifyConfig: <p>任务的事件通知信息，不填代表不获取事件通知。</p>
         # @type TaskNotifyConfig: :class:`Tencentcloud::Mps.v20190612.models.TaskNotifyConfig`
 
         attr_accessor :WorkflowId, :WorkflowName, :Trigger, :OutputStorage, :OutputDir, :MediaProcessTask, :AiContentReviewTask, :AiAnalysisTask, :AiRecognitionTask, :TaskPriority, :TaskNotifyConfig
@@ -32912,22 +32789,19 @@ module TencentCloud
 
       # AWS S3存储输入
       class S3InputInfo < TencentCloud::Common::AbstractModel
-        # @param S3Bucket: S3 bucket。
+        # @param S3Bucket: <p>S3 bucket。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3Bucket: String
-        # @param S3Region: S3 bucket 对应的区域，目前支持：
-        # us-east-1
-        # eu-west-3
-
+        # @param S3Region: <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3Region: String
-        # @param S3Object: S3 bucket 中的媒体资源路径。
+        # @param S3Object: <p>S3 bucket 中的媒体资源路径。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3Object: String
-        # @param S3SecretId: AWS 内网访问 媒体资源的秘钥id。
+        # @param S3SecretId: <p>AWS 内网访问 媒体资源的密钥id。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3SecretId: String
-        # @param S3SecretKey: AWS 内网访问 媒体资源的秘钥key。
+        # @param S3SecretKey: <p>AWS 内网访问 媒体资源的密钥key。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3SecretKey: String
 
@@ -32952,16 +32826,16 @@ module TencentCloud
 
       # AWS S3 输出位置
       class S3OutputStorage < TencentCloud::Common::AbstractModel
-        # @param S3Bucket: S3 bucket。
+        # @param S3Bucket: <p>S3 bucket。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3Bucket: String
-        # @param S3Region: S3 bucket 对应的区域。
+        # @param S3Region: <p>S3 bucket 对应的区域。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3Region: String
-        # @param S3SecretId: AWS 内网上传 媒体资源的秘钥id。
+        # @param S3SecretId: <p>AWS 内网上传 媒体资源的密钥id。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3SecretId: String
-        # @param S3SecretKey: AWS 内网上传 媒体资源的秘钥key。
+        # @param S3SecretKey: <p>AWS 内网上传 媒体资源的密钥key。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3SecretKey: String
 
@@ -33748,23 +33622,21 @@ module TencentCloud
 
       # 编排任务信息
       class ScheduleTask < TencentCloud::Common::AbstractModel
-        # @param TaskId: 编排任务 ID。
+        # @param TaskId: <p>编排任务 ID。</p>
         # @type TaskId: String
-        # @param Status: 任务流状态，取值：
-        # <li>PROCESSING：处理中；</li>
-        # <li>FINISH：已完成。</li>
+        # @param Status: <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
         # @type Status: String
-        # @param ErrCode: 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
+        # @param ErrCode: <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
         # @type ErrCode: Integer
-        # @param Message: 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
+        # @param Message: <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
         # @type Message: String
-        # @param InputInfo: 媒体处理的目标文件信息。
+        # @param InputInfo: <p>媒体处理的目标文件信息。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InputInfo: :class:`Tencentcloud::Mps.v20190612.models.MediaInputInfo`
-        # @param MetaData: 原始视频的元信息。
+        # @param MetaData: <p>原始视频的元信息。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MetaData: :class:`Tencentcloud::Mps.v20190612.models.MediaMetaData`
-        # @param ActivityResultSet: 编排任务输出。
+        # @param ActivityResultSet: <p>编排任务输出。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ActivityResultSet: Array
 
@@ -34190,13 +34062,13 @@ module TencentCloud
 
       # SimpleAes 加密信息。
       class SimpleAesDrm < TencentCloud::Common::AbstractModel
-        # @param Uri: 请求解密秘钥uri地址。
+        # @param Uri: <p>请求解密秘钥uri地址。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Uri: String
-        # @param Key: 加密key(十六进制32字节字符串)。
+        # @param Key: <p>加密key(十六进制32字节字符串)。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Key: String
-        # @param Vector: 加密初始化向量(十六进制32字节字符串)。
+        # @param Vector: <p>加密初始化向量(十六进制32字节字符串)。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Vector: String
 
@@ -35337,47 +35209,27 @@ module TencentCloud
 
       # 时间点截图模板详情
       class SnapshotByTimeOffsetTemplate < TencentCloud::Common::AbstractModel
-        # @param Definition: 时间点截图模板唯一标识。
+        # @param Definition: <p>时间点截图模板唯一标识。</p>
         # @type Definition: Integer
-        # @param Type: 模板类型，取值范围：
-        # <li>Preset：系统预置模板；</li>
-        # <li>Custom：用户自定义模板。</li>
+        # @param Type: <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
         # @type Type: String
-        # @param Name: 时间点截图模板名称。
+        # @param Name: <p>时间点截图模板名称。</p>
         # @type Name: String
-        # @param Comment: 模板描述信息。
+        # @param Comment: <p>模板描述信息。</p>
         # @type Comment: String
-        # @param Width: 截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-        # <li>当 Width、Height 均为 0，则分辨率同源；</li>
-        # <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-        # <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-        # <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-        # 默认值：0。
+        # @param Width: <p>截图宽度（或长边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
         # @type Width: Integer
-        # @param Height: 截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。
-        # <li>当 Width、Height 均为 0，则分辨率同源；</li>
-        # <li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li>
-        # <li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li>
-        # <li>当 Width、Height 均非 0，则分辨率按用户指定。</li>
-        # 默认值：0。
+        # @param Height: <p>截图高度（或短边）的最大值，取值范围：0 和 [128, 4096]，单位：px。</p><li>当 Width、Height 均为 0，则分辨率同源；</li><li>当 Width 为 0，Height 非 0，则 Width 按比例缩放；</li><li>当 Width 非 0，Height 为 0，则 Height 按比例缩放；</li><li>当 Width、Height 均非 0，则分辨率按用户指定。</li>默认值：0。
         # @type Height: Integer
-        # @param ResolutionAdaptive: 分辨率自适应，可选值：
-        # <li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li>
-        # <li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>
-        # 默认值：open。
+        # @param ResolutionAdaptive: <p>分辨率自适应，可选值：</p><li>open：开启，此时，Width 代表视频的长边，Height 表示视频的短边；</li><li>close：关闭，此时，Width 代表视频的宽度，Height 表示视频的高度。</li>默认值：open。
         # @type ResolutionAdaptive: String
-        # @param Format: 图片格式。
+        # @param Format: <p>图片格式。</p>
         # @type Format: String
-        # @param CreateTime: 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param CreateTime: <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param UpdateTime: <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type UpdateTime: String
-        # @param FillType: 填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：
-        # <li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li>
-        # <li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充。</li>
-        # <li>black：留白，保持视频宽高比不变，边缘剩余部分使用白色填充。</li>
-        # <li>black：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>
-        # 默认值：black 。
+        # @param FillType: <p>填充方式，当视频流配置宽高参数与原始视频的宽高比不一致时，对转码的处理方式，即为“填充”。可选填充方式：</p><li> stretch：拉伸，对每一帧进行拉伸，填满整个画面，可能导致转码后的视频被“压扁“或者“拉长“；</li><li>black：留黑，保持视频宽高比不变，边缘剩余部分使用黑色填充；</li><li>white：留白，保持视频宽高比不变，边缘剩余部分使用白色填充；</li><li>gauss：高斯模糊，保持视频宽高比不变，边缘剩余部分使用高斯模糊。</li>默认值：black 。
         # @type FillType: String
 
         attr_accessor :Definition, :Type, :Name, :Comment, :Width, :Height, :ResolutionAdaptive, :Format, :CreateTime, :UpdateTime, :FillType
@@ -35704,30 +35556,15 @@ module TencentCloud
 
       # FairPlay，WideVine，PlayReady 等Drm加密方式。
       class SpekeDrm < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 资源标记，该字段内容为用户自定义；
-        # 支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-        # 该字段对应Speke请求中的cid字段。
-        # 注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
+        # @param ResourceId: <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
         # @type ResourceId: String
-        # @param KeyServerUrl: DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-        # 注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
+        # @param KeyServerUrl: <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
         # @type KeyServerUrl: String
-        # @param Vector: 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
+        # @param Vector: <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
         # @type Vector: String
-        # @param EncryptionMethod: 加密方式，可选值：
-        # cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-        # cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-        # 若不填
-        # FairPlay 默认cbcs;
-        # PlayReady，Widevine 默认cenc;
-        # WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-        # Widevine+Playready默认cenc;
+        # @param EncryptionMethod: <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
         # @type EncryptionMethod: String
-        # @param EncryptionPreset: 子流加密规则，默认 preset0
-        # preset0：全部子流使用同一个key加密；
-        # preset1：每个子流使用不同的key加密；
+        # @param EncryptionPreset: <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
         # @type EncryptionPreset: String
 
         attr_accessor :ResourceId, :KeyServerUrl, :Vector, :EncryptionMethod, :EncryptionPreset
@@ -35984,6 +35821,8 @@ module TencentCloud
 
       # SubmitHunyuan3DTask请求参数结构体
       class SubmitHunyuan3DTaskRequest < TencentCloud::Common::AbstractModel
+        # @param ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+        # @type ModelVersion: String
         # @param Prompt: <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
         # @type Prompt: String
         # @param ImageUrl: <p>图生 3D 的图片 URL（http/https）</p>
@@ -36009,9 +35848,10 @@ module TencentCloud
         # @param StoreCosParam: <p>客户自己申请创建的COS存储桶</p>
         # @type StoreCosParam: :class:`Tencentcloud::Mps.v20190612.models.AigcStoreCosParam`
 
-        attr_accessor :Prompt, :ImageUrl, :MultiViewImages, :GenerateType, :MeshUrl, :EnablePBR, :FaceCount, :KeepUV, :ResultFormat, :Seed, :Style, :StoreCosParam
+        attr_accessor :ModelVersion, :Prompt, :ImageUrl, :MultiViewImages, :GenerateType, :MeshUrl, :EnablePBR, :FaceCount, :KeepUV, :ResultFormat, :Seed, :Style, :StoreCosParam
 
-        def initialize(prompt=nil, imageurl=nil, multiviewimages=nil, generatetype=nil, meshurl=nil, enablepbr=nil, facecount=nil, keepuv=nil, resultformat=nil, seed=nil, style=nil, storecosparam=nil)
+        def initialize(modelversion=nil, prompt=nil, imageurl=nil, multiviewimages=nil, generatetype=nil, meshurl=nil, enablepbr=nil, facecount=nil, keepuv=nil, resultformat=nil, seed=nil, style=nil, storecosparam=nil)
+          @ModelVersion = modelversion
           @Prompt = prompt
           @ImageUrl = imageurl
           @MultiViewImages = multiviewimages
@@ -36027,6 +35867,7 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @ModelVersion = params['ModelVersion']
           @Prompt = params['Prompt']
           @ImageUrl = params['ImageUrl']
           unless params['MultiViewImages'].nil?
@@ -36097,51 +35938,27 @@ module TencentCloud
 
       # 字幕压制模块背景配置
       class SubtitleBoardConfig < TencentCloud::Common::AbstractModel
-        # @param SubtitleBoardConfigSwitch: 字幕压制模块背景配置开关，0关闭，1开启，默认0
+        # @param SubtitleBoardConfigSwitch: <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
         # @type SubtitleBoardConfigSwitch: Integer
-        # @param BoardX: 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-        # - 像素：Npx，N范围：[-4096,4096]。
-        # - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-        # 默认值：0px。
-        # 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-        # ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
+        # @param BoardX: <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         # @type BoardX: Integer
-        # @param BoardXUnit: BoardX单位, 0 像素，1百分比，默认为0，像素
+        # @param BoardXUnit: <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
         # @type BoardXUnit: Integer
-        # @param BoardY: 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-        # - 像素：Npx，N范围：[0,4096]。
-        # - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-        # 不传表示不开启字幕背景底板。
-        # 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-        # ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
+        # @param BoardY: <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         # @type BoardY: Integer
-        # @param BoardYUnit: BoardY单位, 0 像素，1百分比，默认为0，像素
+        # @param BoardYUnit: <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
         # @type BoardYUnit: Integer
-        # @param BoardWidth: 底板的宽度，正整数。
-        # - 代表像素时，取值范围：[0,4096]。
-        # - 代表百分数时，[0, 100]。
-        # 开启底板且不填此值时，默认源视频宽像素的90%。
+        # @param BoardWidth: <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
         # @type BoardWidth: Integer
-        # @param BoardWidthUnit: 底板的宽度单位，0 像素，1百分比，默认为0，像素
+        # @param BoardWidthUnit: <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
         # @type BoardWidthUnit: Integer
-        # @param BoardHeight: 底板的高度，正整数。
-        # - 代表像素时，取值范围：[0,4096]。
-        # - 代表百分数时，[0, 100]。
-        # 开启底板且不填此值时，默认为源视频高像素的15%。
+        # @param BoardHeight: <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
         # @type BoardHeight: Integer
-        # @param BoardHeightUnit: 底板的高度单位，0 像素，1百分比，默认为0，像素
+        # @param BoardHeightUnit: <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
         # @type BoardHeightUnit: Integer
-        # @param BoardColor: 底板颜色。格式：0xRRGGBB，
-        # 默认值：0x000000（黑色）。
+        # @param BoardColor: <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
         # @type BoardColor: String
-        # @param BoardAlpha: 字幕背景板透明度，取值范围：[0, 1]
-        # <li>0：完全透明</li>
-        # <li>1：完全不透明</li>
-        # 默认值：0.8。
+        # @param BoardAlpha: <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
         # @type BoardAlpha: Float
 
         attr_accessor :SubtitleBoardConfigSwitch, :BoardX, :BoardXUnit, :BoardY, :BoardYUnit, :BoardWidth, :BoardWidthUnit, :BoardHeight, :BoardHeightUnit, :BoardColor, :BoardAlpha
@@ -36183,7 +36000,7 @@ module TencentCloud
         # @type FontPath: String
         # @param CosInputInfo: <p>自定义字体文件cos地址</p>
         # @type CosInputInfo: :class:`Tencentcloud::Mps.v20190612.models.CosInputInfo`
-        # @param FontSize: <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+        # @param FontSize: <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>
         # @type FontSize: Integer
         # @param FontSizeUnit: <p>FontSize单位, 0 像素，1百分比，默认为0，像素</p>
         # @type FontSizeUnit: Integer
@@ -36191,11 +36008,11 @@ module TencentCloud
         # @type FontColor: String
         # @param FontAlpha: <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
         # @type FontAlpha: Float
-        # @param PosX: <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        # @param PosX: <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         # @type PosX: Integer
         # @param PosXUnit: <p>PosX单位, 0 像素，1百分比，默认为0，像素</p>
         # @type PosXUnit: Integer
-        # @param PosY: <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        # @param PosY: <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         # @type PosY: Integer
         # @param PosYUnit: <p>PosY单位, 0 像素，1百分比，默认为0，像素</p>
         # @type PosYUnit: Integer
@@ -36439,15 +36256,15 @@ module TencentCloud
 
       # 字幕压制模块文字阴影配置
       class SubtitleShadowConfig < TencentCloud::Common::AbstractModel
-        # @param SubtitleShadowConfigSwitch: 文字阴影配置开关，0关闭，1开启，默认0
+        # @param SubtitleShadowConfigSwitch: <p>文字阴影配置开关，0关闭，1开启，默认0</p>
         # @type SubtitleShadowConfigSwitch: Integer
-        # @param ShadowWidth: 阴影宽度，默认单位像素，底层默认值为0，无阴影
+        # @param ShadowWidth: <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
         # @type ShadowWidth: Float
-        # @param ShadowWidthUnit: 阴影宽度单位， 0 像素，1百分比，默认为0，像素
+        # @param ShadowWidthUnit: <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
         # @type ShadowWidthUnit: Integer
-        # @param ShadowColor: 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
+        # @param ShadowColor: <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
         # @type ShadowColor: String
-        # @param ShadowAlpha: 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
+        # @param ShadowAlpha: <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
         # @type ShadowAlpha: Float
 
         attr_accessor :SubtitleShadowConfigSwitch, :ShadowWidth, :ShadowWidthUnit, :ShadowColor, :ShadowAlpha
@@ -36471,158 +36288,72 @@ module TencentCloud
 
       # 字幕流配置参数。
       class SubtitleTemplate < TencentCloud::Common::AbstractModel
-        # @param Path: 要压制到视频中的字幕文件地址。
+        # @param Path: <p>要压制到视频中的字幕文件地址。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Path: String
-        # @param StreamIndex: 指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。
-
-        # - 注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。
-
-
+        # @param StreamIndex: <p>指定要压制到视频中的字幕轨道，Streamindex的取值从0开始，0表示使用源视频中的第一条字幕轨。如果指定了Path，则优先使用Path。Path 和 StreamIndex 至少指定一个。</p><ul><li>注意：StreamIndex必须与源文件中的字幕轨索引一致。例如，源文件中的字幕轨为stream#0:3，则StreamIndex应为3，否则可能导致任务处理失败。</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StreamIndex: Integer
-        # @param SubtitleFileInput: 要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件
+        # @param SubtitleFileInput: <p>要压制到视频中的字幕文件的输入信息，目前仅支持存储在COS的字幕文件</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SubtitleFileInput: :class:`Tencentcloud::Mps.v20190612.models.MediaInputInfo`
-        # @param FontFileInput: 压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType
+        # @param FontFileInput: <p>压制字幕字体文件的输入信息，目前仅支持url和cos。都填时url优先于cos。填了FontFileInput时FontFileInput优先于FontType</p>
         # @type FontFileInput: :class:`Tencentcloud::Mps.v20190612.models.MediaInputInfo`
-        # @param FontType: 字体类型，支持：
-        # <li>hei.ttf：黑体</li>
-        # <li>song.ttf：宋体</li>
-        # <li>kai.ttf（推荐）或 simkai.ttf：楷体</li>
-        # <li>msyh.ttf：微软雅黑</li>
-        # <li>msyhbd.ttf：微软雅黑加粗</li>
-        # <li>hkjgt.ttf：华康金刚体</li>
-        # <li>dhttx.ttf：典黑体特细</li>
-        # <li>xqgdzt.ttf：喜鹊古字典体</li>
-        # <li>qpcyt.ttf：巧拼超圆体</li>
-        # <li>arial.ttf：仅支持英文</li>
-        # <li>dinalternate.ttf：DIN Alternate Bold</li>
-        # <li>helveticalt.ttf：Helvetica</li>
-        # <li>helveticains.ttf：Helvetica Inserat</li>
-        # <li>trajanpro.ttf：TrajanPro-Bold</li>
-        # <li>korean.ttf：韩语</li>
-        # <li>japanese.ttf：日语</li>
-        # <li>thai.ttf：泰语</li>
-        # <li>roboto.ttf：Roboto</li>
-        # <li>notosans.ttf：NotoSans</li>
-        # <li>notosansthai.ttf：泰语NotoSansThai</li>
-        # <li>sarabun.ttf：泰语Sarabun</li>
-        # <li>kanit.ttf：泰语Kanit</li>
-        # <li>charmonman.ttf：泰语Charmonman</li>
-        # <li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li>
-        # <li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li>
-        # <li>notosanstc.ttf：粤语思源黑体NotoSansTC</li>
-        # <li>notosanskr.ttf：韩语NotoSansKR</li>
-        # <li>gothica1.ttf：韩语GothicA1</li>
-        # <li>nanummyeongjo.ttf：韩语NanumMyeongjo</li>
-        # <li>notosansjp.ttf：日语NotoSansJP</li>
-        # <li>notoserifjp.ttf：日语NotoSerifJP</li>
-        # <li>shipporimincho.ttf：日语ShipporiMincho</li>
-        # 默认：hei.ttf 黑体。
-        # <br>注意：
-        # <li>楷体推荐使用kai.ttf</li>
-        # <li>填了FontFileInput时FontFileInput优先</li>
-
+        # @param FontType: <p>字体类型，支持：</p><li>hei.ttf：黑体</li><li>song.ttf：宋体</li><li>kai.ttf（推荐）或 simkai.ttf：楷体</li><li>msyh.ttf：微软雅黑</li><li>msyhbd.ttf：微软雅黑加粗</li><li>hkjgt.ttf：华康金刚体</li><li>dhttx.ttf：典黑体特细</li><li>xqgdzt.ttf：喜鹊古字典体</li><li>qpcyt.ttf：巧拼超圆体</li><li>arial.ttf：仅支持英文</li><li>dinalternate.ttf：DIN Alternate Bold</li><li>helveticalt.ttf：Helvetica</li><li>helveticains.ttf：Helvetica Inserat</li><li>trajanpro.ttf：TrajanPro-Bold</li><li>korean.ttf：韩语</li><li>japanese.ttf：日语</li><li>thai.ttf：泰语</li><li>roboto.ttf：Roboto</li><li>notosans.ttf：NotoSans</li><li>notosansthai.ttf：泰语NotoSansThai</li><li>sarabun.ttf：泰语Sarabun</li><li>kanit.ttf：泰语Kanit</li><li>charmonman.ttf：泰语Charmonman</li><li>notonaskharabic.ttf：阿拉伯语NotoNaskhArabic</li><li>notosansdevanagari.ttf：印度语NotoSansDevanagari</li><li>notosanstc.ttf：粤语思源黑体NotoSansTC</li><li>notosanskr.ttf：韩语NotoSansKR</li><li>gothica1.ttf：韩语GothicA1</li><li>nanummyeongjo.ttf：韩语NanumMyeongjo</li><li>notosansjp.ttf：日语NotoSansJP</li><li>notoserifjp.ttf：日语NotoSerifJP</li><li>shipporimincho.ttf：日语ShipporiMincho</li>默认：hei.ttf 黑体。<br>注意：<li>楷体推荐使用kai.ttf</li><li>填了FontFileInput时FontFileInput优先</li>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type FontType: String
-        # @param FontSize: 字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：
-
-        # - 像素：Npx，N范围：(0,4096]。
-        # - 百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。
-
-        # 不填且字幕文件无设置时，默认源视频高度的5%。
-
+        # @param FontSize: <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：- 像素：Npx，N范围：(0,4096]。- 百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。不填且字幕文件无设置时，默认源视频高度的5%。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type FontSize: String
-        # @param FontColor: 字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。
+        # @param FontColor: <p>字体颜色，格式：0xRRGGBB，默认值：0xFFFFFF（白色）。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type FontColor: String
-        # @param FontAlpha: 文字透明度，取值范围：(0, 1]
-        # <li>0：完全透明</li>
-        # <li>1：完全不透明</li>
-        # 默认值：1。
+        # @param FontAlpha: <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type FontAlpha: Float
-        # @param YPos: 字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：
-
-        # - 像素：Npx，N范围：[0,4096]。
-        # - 百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。
-
-        # 默认值：源视频高度*4%。
-        # 注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：
-        # ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+        # @param YPos: <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%<em>源视频高度。默认值：源视频高度</em>4%。注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type YPos: String
-        # @param BoardY: 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-        # - 像素：Npx，N范围：[0,4096]。
-        # - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-        # 不传表示不开启字幕背景底板。
-        # 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-        # ![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+        # @param BoardY: <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BoardY: String
-        # @param BoardWidth: 底板的宽度，正整数。
-        # - 代表像素时，取值范围：[0,4096]。
-        # - 代表百分数时，[0, 100]。
-        # 开启底板且不填此值时，默认源视频宽像素的90%。
-
+        # @param BoardWidth: <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BoardWidth: Integer
-        # @param BoardHeight: 底板的高度，正整数。
-        # - 代表像素时，取值范围：[0,4096]。
-        # - 代表百分数时，[0, 100]。
-        # 开启底板且不填此值时，默认为源视频高像素的15%。
-
+        # @param BoardHeight: <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BoardHeight: Integer
-        # @param BoardColor: 底板颜色。格式：0xRRGGBB，
-        # 默认值：0x000000（黑色）。
+        # @param BoardColor: <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BoardColor: String
-        # @param BoardAlpha: 字幕背景板透明度，取值范围：[0, 1]
-        # <li>0：完全透明</li>
-        # <li>1：完全不透明</li>
-        # 默认值：0.8。
+        # @param BoardAlpha: <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BoardAlpha: Float
-        # @param OutlineWidth: 描边宽度。浮点数。
-        # - 代表像素值时， [0, 1000]。
-        # - 代表百分数时，[0, 100]。
-        # 不填默认源视频高度的0.3%。
+        # @param OutlineWidth: <p>描边宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认源视频高度的0.3%。</li></ul>
         # @type OutlineWidth: Float
-        # @param OutlineColor: 描边颜色。6位16进制RGB。不填默认黑色。
+        # @param OutlineColor: <p>描边颜色。6位16进制RGB。不填默认黑色。</p>
         # @type OutlineColor: String
-        # @param OutlineAlpha: 描边透明度。(0，1] 正浮点数。不填默认1，完全不透明
+        # @param OutlineAlpha: <p>描边透明度。(0，1] 正浮点数。不填默认1，完全不透明</p>
         # @type OutlineAlpha: Float
-        # @param ShadowWidth: 阴影宽度。浮点数。
-        # - 代表像素值时， [0, 1000]。
-        # - 代表百分数时，[0, 100]。
-        # 不填默认无阴影。
+        # @param ShadowWidth: <p>阴影宽度。浮点数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。<br>不填默认无阴影。</li></ul>
         # @type ShadowWidth: Float
-        # @param ShadowColor: 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
+        # @param ShadowColor: <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
         # @type ShadowColor: String
-        # @param ShadowAlpha: 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
+        # @param ShadowAlpha: <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
         # @type ShadowAlpha: Float
-        # @param LineSpacing: 行间距。正整数。
-        # - 代表像素值时， [0, 1000]。
-        # - 代表百分数时，[0, 100]。不填默认0。
+        # @param LineSpacing: <p>行间距。正整数。</p><ul><li>代表像素值时， [0, 1000]。</li><li>代表百分数时，[0, 100]。不填默认0。</li></ul>
         # @type LineSpacing: Integer
-        # @param Alignment: 对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。
+        # @param Alignment: <p>对齐方式，取值：top: 顶部对齐，字幕顶部按位置固定，底部随行数变化。bottom: 底部对齐，字幕底部按位置固定，顶部随行数变化。不填默认底部对齐。</p>
         # @type Alignment: String
-        # @param BoardWidthUnit: 默认0。为1时BoardWidth代表百分之几，以视频宽为基准
+        # @param BoardWidthUnit: <p>默认0。为1时BoardWidth代表百分之几，以视频宽为基准</p>
         # @type BoardWidthUnit: Integer
-        # @param BoardHeightUnit: 默认0。为1时BoardHeight代表百分之几，以视频高为基准
+        # @param BoardHeightUnit: <p>默认0。为1时BoardHeight代表百分之几，以视频高为基准</p>
         # @type BoardHeightUnit: Integer
-        # @param OutlineWidthUnit: 默认0。为1时OutlineWidth代表百分之几，以视频高为基准
+        # @param OutlineWidthUnit: <p>默认0。为1时OutlineWidth代表百分之几，以视频高为基准</p>
         # @type OutlineWidthUnit: Integer
-        # @param ShadowWidthUnit: 默认0。为1时ShadowWidth代表百分之几，以视频高为基准
+        # @param ShadowWidthUnit: <p>默认0。为1时ShadowWidth代表百分之几，以视频高为基准</p>
         # @type ShadowWidthUnit: Integer
-        # @param LineSpacingUnit: 默认0。为1时LineSpacing代表百分之几，以视频高为基准
+        # @param LineSpacingUnit: <p>默认0。为1时LineSpacing代表百分之几，以视频高为基准</p>
         # @type LineSpacingUnit: Integer
 
         attr_accessor :Path, :StreamIndex, :SubtitleFileInput, :FontFileInput, :FontType, :FontSize, :FontColor, :FontAlpha, :YPos, :BoardY, :BoardWidth, :BoardHeight, :BoardColor, :BoardAlpha, :OutlineWidth, :OutlineColor, :OutlineAlpha, :ShadowWidth, :ShadowColor, :ShadowAlpha, :LineSpacing, :Alignment, :BoardWidthUnit, :BoardHeightUnit, :OutlineWidthUnit, :ShadowWidthUnit, :LineSpacingUnit
@@ -37091,18 +36822,15 @@ module TencentCloud
 
       # 媒体处理输出对象信息。
       class TaskOutputStorage < TencentCloud::Common::AbstractModel
-        # @param Type: 媒体处理输出对象存储位置的类型，支持：
-        # <li>COS：COS存储</li>
-        # <li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li>
-        # <li> VOD：点播专业版 </li>
+        # @param Type: <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
         # @type Type: String
-        # @param CosOutputStorage: 当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。
+        # @param CosOutputStorage: <p>当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CosOutputStorage: :class:`Tencentcloud::Mps.v20190612.models.CosOutputStorage`
-        # @param S3OutputStorage: 当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。
+        # @param S3OutputStorage: <p>当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.S3OutputStorage`
-        # @param VODOutputStorage: 当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。
+        # @param VODOutputStorage: <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VODOutputStorage: :class:`Tencentcloud::Mps.v20190612.models.VODOutputStorage`
 
@@ -38059,45 +37787,37 @@ module TencentCloud
 
       # 转码模板详情
       class TranscodeTemplate < TencentCloud::Common::AbstractModel
-        # @param Definition: 转码模板唯一标识。
+        # @param Definition: <p>转码模板唯一标识。</p>
         # @type Definition: String
-        # @param Container: 封装格式，取值：mp4、flv、hls、mp3、flac、ogg。
+        # @param Container: <p>封装格式，取值：mp4、flv、hls、mp3、flac、ogg。</p>
         # @type Container: String
-        # @param Name: 转码模板名称。
+        # @param Name: <p>转码模板名称。</p>
         # @type Name: String
-        # @param Comment: 模板描述信息。
+        # @param Comment: <p>模板描述信息。</p>
         # @type Comment: String
-        # @param Type: 模板类型，取值：
-        # <li>Preset：系统预置模板；</li>
-        # <li>Custom：用户自定义模板。</li>
+        # @param Type: <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
         # @type Type: String
-        # @param RemoveVideo: 是否去除视频数据，取值：
-        # <li>0：保留；</li>
-        # <li>1：去除。</li>
+        # @param RemoveVideo: <p>是否去除视频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>
         # @type RemoveVideo: Integer
-        # @param RemoveAudio: 是否去除音频数据，取值：
-        # <li>0：保留；</li>
-        # <li>1：去除。</li>
+        # @param RemoveAudio: <p>是否去除音频数据，取值：</p><li>0：保留；</li><li>1：去除。</li>
         # @type RemoveAudio: Integer
-        # @param VideoTemplate: 视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。
+        # @param VideoTemplate: <p>视频流配置参数，仅当 RemoveVideo 为 0，该字段有效。</p>
         # @type VideoTemplate: :class:`Tencentcloud::Mps.v20190612.models.VideoTemplateInfo`
-        # @param AudioTemplate: 音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。
+        # @param AudioTemplate: <p>音频流配置参数，仅当 RemoveAudio 为 0，该字段有效 。</p>
         # @type AudioTemplate: :class:`Tencentcloud::Mps.v20190612.models.AudioTemplateInfo`
-        # @param TEHDConfig: 极速高清转码参数。
+        # @param TEHDConfig: <p>极速高清转码参数。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TEHDConfig: :class:`Tencentcloud::Mps.v20190612.models.TEHDConfig`
-        # @param ContainerType: 封装格式过滤条件，可选值：
-        # <li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li>
-        # <li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+        # @param ContainerType: <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
         # @type ContainerType: String
-        # @param CreateTime: 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param CreateTime: <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param UpdateTime: <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type UpdateTime: String
-        # @param EnhanceConfig: 音视频增强配置。
+        # @param EnhanceConfig: <p>音视频增强配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EnhanceConfig: :class:`Tencentcloud::Mps.v20190612.models.EnhanceConfig`
-        # @param AliasName: 转码模板别名称。
+        # @param AliasName: <p>转码模板别名。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AliasName: String
 
@@ -38912,16 +38632,13 @@ module TencentCloud
 
       # 用户自定义文本审核任务控制参数
       class UserDefineOcrTextReviewTemplateInfo < TencentCloud::Common::AbstractModel
-        # @param Switch: 用户自定文本审核任务开关，可选值：
-        # <li>ON：开启自定义文本审核任务；</li>
-        # <li>OFF：关闭自定义文本审核任务。</li>
+        # @param Switch: <p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>
         # @type Switch: String
-        # @param LabelSet: 用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。
-        # 标签个数最多 10 个，每个标签长度最多 16 个字符。
+        # @param LabelSet: <p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>
         # @type LabelSet: Array
-        # @param BlockConfidence: 判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。
+        # @param BlockConfidence: <p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规，不填默认为 100 分。取值范围：0~100。</p>
         # @type BlockConfidence: Integer
-        # @param ReviewConfidence: 判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。
+        # @param ReviewConfidence: <p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核，不填默认为 75 分。取值范围：0~100。</p>
         # @type ReviewConfidence: Integer
 
         attr_accessor :Switch, :LabelSet, :BlockConfidence, :ReviewConfidence
@@ -38943,16 +38660,13 @@ module TencentCloud
 
       # 用户自定义文本审核任务控制参数。
       class UserDefineOcrTextReviewTemplateInfoForUpdate < TencentCloud::Common::AbstractModel
-        # @param Switch: 用户自定文本审核任务开关，可选值：
-        # <li>ON：开启自定义文本审核任务；</li>
-        # <li>OFF：关闭自定义文本审核任务。</li>
+        # @param Switch: <p>用户自定义文本审核任务开关，可选值：</p><li>ON：开启自定义文本审核任务；</li><li>OFF：关闭自定义文本审核任务。</li>
         # @type Switch: String
-        # @param LabelSet: 用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。
-        # 标签个数最多 10 个，每个标签长度最多 16 个字符。
+        # @param LabelSet: <p>用户自定义文本过滤标签，审核结果包含选择的标签则返回结果，如果过滤标签为空，则审核结果全部返回。如果要使用标签过滤功能，添加自定义文本关键词素材时需要添加对应标签。<br>标签个数最多 10 个，每个标签长度最多 16 个字符。</p>
         # @type LabelSet: Array
-        # @param BlockConfidence: 判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。
+        # @param BlockConfidence: <p>判定涉嫌违规的分数阈值，当智能审核达到该分数以上，认为涉嫌违规。取值范围：0~100。</p>
         # @type BlockConfidence: Integer
-        # @param ReviewConfidence: 判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。
+        # @param ReviewConfidence: <p>判定需人工复核是否违规的分数阈值，当智能审核达到该分数以上，认为需人工复核。取值范围：0~100。</p>
         # @type ReviewConfidence: Integer
 
         attr_accessor :Switch, :LabelSet, :BlockConfidence, :ReviewConfidence
@@ -39843,7 +39557,7 @@ module TencentCloud
         # @type Description: String
         # @param Category: <p>音色类别</p><p>枚举值：</p><ul><li>system： 系统音色</li></ul>
         # @type Category: String
-        # @param Gender: <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
+        # @param Gender: <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
         # @type Gender: String
         # @param Age: <p>年龄</p><p>枚举值：</p><ul><li>child： 儿童</li><li>teenager： 少年</li><li>youth： 青年</li><li>middle_aged： 中年</li><li>senior： 老年</li><li>unknown： 未知</li></ul>
         # @type Age: String
@@ -40209,38 +39923,36 @@ module TencentCloud
 
       # 工作流信息详情。
       class WorkflowInfo < TencentCloud::Common::AbstractModel
-        # @param WorkflowId: 工作流 ID。
+        # @param WorkflowId: <p>工作流 ID。</p>
         # @type WorkflowId: Integer
-        # @param WorkflowName: 工作流名称。
+        # @param WorkflowName: <p>工作流名称。</p>
         # @type WorkflowName: String
-        # @param Status: 工作流状态，取值范围：
-        # <li>Enabled：已启用，</li>
-        # <li>Disabled：已禁用。</li>
+        # @param Status: <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
         # @type Status: String
-        # @param Trigger: 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
+        # @param Trigger: <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
         # @type Trigger: :class:`Tencentcloud::Mps.v20190612.models.WorkflowTrigger`
-        # @param OutputStorage: 媒体处理的文件输出存储位置。
+        # @param OutputStorage: <p>媒体处理的文件输出存储位置。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
-        # @param MediaProcessTask: 媒体处理类型任务参数。
+        # @param MediaProcessTask: <p>媒体处理类型任务参数。</p>
         # @type MediaProcessTask: :class:`Tencentcloud::Mps.v20190612.models.MediaProcessTaskInput`
-        # @param AiContentReviewTask: 视频内容审核类型任务参数。
+        # @param AiContentReviewTask: <p>视频内容审核类型任务参数。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AiContentReviewTask: :class:`Tencentcloud::Mps.v20190612.models.AiContentReviewTaskInput`
-        # @param AiAnalysisTask: 视频内容分析类型任务参数。
+        # @param AiAnalysisTask: <p>视频内容分析类型任务参数。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AiAnalysisTask: :class:`Tencentcloud::Mps.v20190612.models.AiAnalysisTaskInput`
-        # @param AiRecognitionTask: 视频内容识别类型任务参数。
+        # @param AiRecognitionTask: <p>视频内容识别类型任务参数。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AiRecognitionTask: :class:`Tencentcloud::Mps.v20190612.models.AiRecognitionTaskInput`
-        # @param TaskNotifyConfig: 任务的事件通知信息，不填代表不获取事件通知。
+        # @param TaskNotifyConfig: <p>任务的事件通知信息，不填代表不获取事件通知。</p>
         # @type TaskNotifyConfig: :class:`Tencentcloud::Mps.v20190612.models.TaskNotifyConfig`
-        # @param TaskPriority: 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+        # @param TaskPriority: <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
         # @type TaskPriority: Integer
-        # @param OutputDir: 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
+        # @param OutputDir: <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
         # @type OutputDir: String
-        # @param CreateTime: 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param CreateTime: <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+        # @param UpdateTime: <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
         # @type UpdateTime: String
 
         attr_accessor :WorkflowId, :WorkflowName, :Status, :Trigger, :OutputStorage, :MediaProcessTask, :AiContentReviewTask, :AiAnalysisTask, :AiRecognitionTask, :TaskNotifyConfig, :TaskPriority, :OutputDir, :CreateTime, :UpdateTime

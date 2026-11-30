@@ -1258,12 +1258,18 @@ module TencentCloud
         # @type A2AConfig: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.A2AConfig`
         # @param AccountId: 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
         # @type AccountId: String
+        # @param CreatorUin: 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+        # @type CreatorUin: String
+        # @param MemoryEnabled: 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+        # @type MemoryEnabled: Boolean
+        # @param MemoryEvolutionEnabled: Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+        # @type MemoryEvolutionEnabled: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :AgentId, :AgentName, :Description, :AvatarUrl, :IsDebug, :CreatedTime, :ModifiedTime, :ActiveSessionCount, :RoutingSet, :A2AConfig, :AccountId, :RequestId
+        attr_accessor :AgentId, :AgentName, :Description, :AvatarUrl, :IsDebug, :CreatedTime, :ModifiedTime, :ActiveSessionCount, :RoutingSet, :A2AConfig, :AccountId, :CreatorUin, :MemoryEnabled, :MemoryEvolutionEnabled, :RequestId
 
-        def initialize(agentid=nil, agentname=nil, description=nil, avatarurl=nil, isdebug=nil, createdtime=nil, modifiedtime=nil, activesessioncount=nil, routingset=nil, a2aconfig=nil, accountid=nil, requestid=nil)
+        def initialize(agentid=nil, agentname=nil, description=nil, avatarurl=nil, isdebug=nil, createdtime=nil, modifiedtime=nil, activesessioncount=nil, routingset=nil, a2aconfig=nil, accountid=nil, creatoruin=nil, memoryenabled=nil, memoryevolutionenabled=nil, requestid=nil)
           @AgentId = agentid
           @AgentName = agentname
           @Description = description
@@ -1275,6 +1281,9 @@ module TencentCloud
           @RoutingSet = routingset
           @A2AConfig = a2aconfig
           @AccountId = accountid
+          @CreatorUin = creatoruin
+          @MemoryEnabled = memoryenabled
+          @MemoryEvolutionEnabled = memoryevolutionenabled
           @RequestId = requestid
         end
 
@@ -1300,6 +1309,9 @@ module TencentCloud
             @A2AConfig.deserialize(params['A2AConfig'])
           end
           @AccountId = params['AccountId']
+          @CreatorUin = params['CreatorUin']
+          @MemoryEnabled = params['MemoryEnabled']
+          @MemoryEvolutionEnabled = params['MemoryEvolutionEnabled']
           @RequestId = params['RequestId']
         end
       end
@@ -3140,22 +3152,28 @@ module TencentCloud
 
       # ModifyAgent请求参数结构体
       class ModifyAgentRequest < TencentCloud::Common::AbstractModel
-        # @param AgentId: Agent 业务 ID
+        # @param AgentId: <p>Agent 业务 ID</p>
         # @type AgentId: String
-        # @param AgentName: Agent 名称（可选，仅传递需要更新的字段）
+        # @param AgentName: <p>Agent 名称（可选，仅传递需要更新的字段）</p>
         # @type AgentName: String
-        # @param Description: Agent 描述（可选）
+        # @param Description: <p>Agent 描述（可选）</p>
         # @type Description: String
-        # @param AvatarUrl: 头像 URL（可选）
+        # @param AvatarUrl: <p>头像 URL（可选）</p>
         # @type AvatarUrl: String
+        # @param MemoryEnabled: <p>agent记忆功能开关</p>
+        # @type MemoryEnabled: Boolean
+        # @param MemoryEvolutionEnabled: <p>agent记忆进化开关</p>
+        # @type MemoryEvolutionEnabled: Boolean
 
-        attr_accessor :AgentId, :AgentName, :Description, :AvatarUrl
+        attr_accessor :AgentId, :AgentName, :Description, :AvatarUrl, :MemoryEnabled, :MemoryEvolutionEnabled
 
-        def initialize(agentid=nil, agentname=nil, description=nil, avatarurl=nil)
+        def initialize(agentid=nil, agentname=nil, description=nil, avatarurl=nil, memoryenabled=nil, memoryevolutionenabled=nil)
           @AgentId = agentid
           @AgentName = agentname
           @Description = description
           @AvatarUrl = avatarurl
+          @MemoryEnabled = memoryenabled
+          @MemoryEvolutionEnabled = memoryevolutionenabled
         end
 
         def deserialize(params)
@@ -3163,30 +3181,32 @@ module TencentCloud
           @AgentName = params['AgentName']
           @Description = params['Description']
           @AvatarUrl = params['AvatarUrl']
+          @MemoryEnabled = params['MemoryEnabled']
+          @MemoryEvolutionEnabled = params['MemoryEvolutionEnabled']
         end
       end
 
       # ModifyAgent返回参数结构体
       class ModifyAgentResponse < TencentCloud::Common::AbstractModel
-        # @param AgentId: Agent 业务 ID
+        # @param AgentId: <p>Agent 业务 ID</p>
         # @type AgentId: String
-        # @param AgentName: Agent 名称
+        # @param AgentName: <p>Agent 名称</p>
         # @type AgentName: String
-        # @param Description: Agent 描述
+        # @param Description: <p>Agent 描述</p>
         # @type Description: String
-        # @param AvatarUrl: 头像 URL
+        # @param AvatarUrl: <p>头像 URL</p>
         # @type AvatarUrl: String
-        # @param IsDebug: 是否调试 Agent
+        # @param IsDebug: <p>是否调试 Agent</p>
         # @type IsDebug: Boolean
-        # @param CreatedTime: 创建时间（RFC3339）
+        # @param CreatedTime: <p>创建时间（RFC3339）</p>
         # @type CreatedTime: String
-        # @param ModifiedTime: 更新时间（RFC3339）
+        # @param ModifiedTime: <p>更新时间（RFC3339）</p>
         # @type ModifiedTime: String
-        # @param RoutingSet: 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+        # @param RoutingSet: <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
         # @type RoutingSet: Array
-        # @param A2AConfig: A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+        # @param A2AConfig: <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
         # @type A2AConfig: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.A2AConfig`
-        # @param AccountId: 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+        # @param AccountId: <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
         # @type AccountId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

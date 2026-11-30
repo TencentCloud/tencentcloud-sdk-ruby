@@ -6500,10 +6500,10 @@ module TencentCloud
 
         attr_accessor :Language, :AlternativeLanguage, :Model, :TranslationLanguage, :HotWordList, :VadSilenceTime, :VadLevel
         extend Gem::Deprecate
-        deprecate :Model, :none, 2026, 11
-        deprecate :Model=, :none, 2026, 11
-        deprecate :TranslationLanguage, :none, 2026, 11
-        deprecate :TranslationLanguage=, :none, 2026, 11
+        deprecate :Model, :none, 2026, 12
+        deprecate :Model=, :none, 2026, 12
+        deprecate :TranslationLanguage, :none, 2026, 12
+        deprecate :TranslationLanguage=, :none, 2026, 12
 
         def initialize(language=nil, alternativelanguage=nil, model=nil, translationlanguage=nil, hotwordlist=nil, vadsilencetime=nil, vadlevel=nil)
           @Language = language
@@ -7724,12 +7724,12 @@ module TencentCloud
 
         attr_accessor :SdkAppId, :RoomId, :RoomIdType, :UserId, :UserSig, :StreamUrl, :PrivateMapKey, :VideoEncodeParams, :AudioEncodeParams, :SourceUrl, :SeekSecond, :AutoPush, :RepeatNum, :MaxDuration, :Volume, :EnableProgress, :Tempo, :IdleTimeout
         extend Gem::Deprecate
-        deprecate :VideoEncodeParams, :none, 2026, 11
-        deprecate :VideoEncodeParams=, :none, 2026, 11
-        deprecate :AudioEncodeParams, :none, 2026, 11
-        deprecate :AudioEncodeParams=, :none, 2026, 11
-        deprecate :SourceUrl, :none, 2026, 11
-        deprecate :SourceUrl=, :none, 2026, 11
+        deprecate :VideoEncodeParams, :none, 2026, 12
+        deprecate :VideoEncodeParams=, :none, 2026, 12
+        deprecate :AudioEncodeParams, :none, 2026, 12
+        deprecate :AudioEncodeParams=, :none, 2026, 12
+        deprecate :SourceUrl, :none, 2026, 12
+        deprecate :SourceUrl=, :none, 2026, 12
 
         def initialize(sdkappid=nil, roomid=nil, roomidtype=nil, userid=nil, usersig=nil, streamurl=nil, privatemapkey=nil, videoencodeparams=nil, audioencodeparams=nil, sourceurl=nil, seeksecond=nil, autopush=nil, repeatnum=nil, maxduration=nil, volume=nil, enableprogress=nil, tempo=nil, idletimeout=nil)
           @SdkAppId = sdkappid
@@ -8562,8 +8562,8 @@ module TencentCloud
 
         attr_accessor :Text, :Voice, :SdkAppId, :AudioFormat, :APIKey, :Model, :Language, :PronunciationDict, :AlignmentMode, :ExtraParams
         extend Gem::Deprecate
-        deprecate :APIKey, :none, 2026, 11
-        deprecate :APIKey=, :none, 2026, 11
+        deprecate :APIKey, :none, 2026, 12
+        deprecate :APIKey=, :none, 2026, 12
 
         def initialize(text=nil, voice=nil, sdkappid=nil, audioformat=nil, apikey=nil, model=nil, language=nil, pronunciationdict=nil, alignmentmode=nil, extraparams=nil)
           @Text = text
@@ -8665,8 +8665,8 @@ module TencentCloud
 
         attr_accessor :Text, :Voice, :SdkAppId, :AudioFormat, :APIKey, :Model, :Language, :PronunciationDict, :AlignmentMode, :ExtraParams
         extend Gem::Deprecate
-        deprecate :APIKey, :none, 2026, 11
-        deprecate :APIKey=, :none, 2026, 11
+        deprecate :APIKey, :none, 2026, 12
+        deprecate :APIKey=, :none, 2026, 12
 
         def initialize(text=nil, voice=nil, sdkappid=nil, audioformat=nil, apikey=nil, model=nil, language=nil, pronunciationdict=nil, alignmentmode=nil, extraparams=nil)
           @Text = text
@@ -8821,10 +8821,10 @@ module TencentCloud
 
         attr_accessor :UserId, :UserSig, :IMAdminUserId, :IMAdminUserSig, :MaxIdleTime, :TranscriptionMode, :TargetUserId, :TargetUserIdList, :VoicePrint, :TurnDetection
         extend Gem::Deprecate
-        deprecate :IMAdminUserId, :none, 2026, 11
-        deprecate :IMAdminUserId=, :none, 2026, 11
-        deprecate :IMAdminUserSig, :none, 2026, 11
-        deprecate :IMAdminUserSig=, :none, 2026, 11
+        deprecate :IMAdminUserId, :none, 2026, 12
+        deprecate :IMAdminUserId=, :none, 2026, 12
+        deprecate :IMAdminUserSig, :none, 2026, 12
+        deprecate :IMAdminUserSig=, :none, 2026, 12
 
         def initialize(userid=nil, usersig=nil, imadminuserid=nil, imadminusersig=nil, maxidletime=nil, transcriptionmode=nil, targetuserid=nil, targetuseridlist=nil, voiceprint=nil, turndetection=nil)
           @UserId = userid
@@ -9776,8 +9776,8 @@ module TencentCloud
 
         attr_accessor :SdkAppId, :VoiceName, :PromptAudio, :APIKey, :PromptText, :Model, :Language, :ExtraParams, :PreviewText
         extend Gem::Deprecate
-        deprecate :APIKey, :none, 2026, 11
-        deprecate :APIKey=, :none, 2026, 11
+        deprecate :APIKey, :none, 2026, 12
+        deprecate :APIKey=, :none, 2026, 12
 
         def initialize(sdkappid=nil, voicename=nil, promptaudio=nil, apikey=nil, prompttext=nil, model=nil, language=nil, extraparams=nil, previewtext=nil)
           @SdkAppId = sdkappid

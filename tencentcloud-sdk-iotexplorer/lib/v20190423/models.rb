@@ -116,8 +116,8 @@ module TencentCloud
 
         attr_accessor :PkgType, :MiniProgramAppId, :DeviceList
         extend Gem::Deprecate
-        deprecate :MiniProgramAppId, :none, 2026, 11
-        deprecate :MiniProgramAppId=, :none, 2026, 11
+        deprecate :MiniProgramAppId, :none, 2026, 12
+        deprecate :MiniProgramAppId=, :none, 2026, 12
 
         def initialize(pkgtype=nil, miniprogramappid=nil, devicelist=nil)
           @PkgType = pkgtype
@@ -152,8 +152,8 @@ module TencentCloud
 
         attr_accessor :DeviceList, :FailureList, :SuccessList, :RequestId
         extend Gem::Deprecate
-        deprecate :DeviceList, :none, 2026, 11
-        deprecate :DeviceList=, :none, 2026, 11
+        deprecate :DeviceList, :none, 2026, 12
+        deprecate :DeviceList=, :none, 2026, 12
 
         def initialize(devicelist=nil, failurelist=nil, successlist=nil, requestid=nil)
           @DeviceList = devicelist
@@ -3932,16 +3932,19 @@ module TencentCloud
 
       # CreateTopicRule请求参数结构体
       class CreateTopicRuleRequest < TencentCloud::Common::AbstractModel
-        # @param RuleName: 规则名称
+        # @param RuleName: <p>规则名称</p>
         # @type RuleName: String
-        # @param TopicRulePayload: 规则内容
+        # @param TopicRulePayload: <p>规则内容</p>
         # @type TopicRulePayload: :class:`Tencentcloud::Iotexplorer.v20190423.models.TopicRulePayload`
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
 
-        attr_accessor :RuleName, :TopicRulePayload
+        attr_accessor :RuleName, :TopicRulePayload, :InstanceId
 
-        def initialize(rulename=nil, topicrulepayload=nil)
+        def initialize(rulename=nil, topicrulepayload=nil, instanceid=nil)
           @RuleName = rulename
           @TopicRulePayload = topicrulepayload
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
@@ -3950,6 +3953,7 @@ module TencentCloud
             @TopicRulePayload = TopicRulePayload.new
             @TopicRulePayload.deserialize(params['TopicRulePayload'])
           end
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -9525,8 +9529,8 @@ module TencentCloud
 
         attr_accessor :ModelId, :Sn, :ErrCode, :ErrMessage, :ExpireTime
         extend Gem::Deprecate
-        deprecate :ModelId, :none, 2026, 11
-        deprecate :ModelId=, :none, 2026, 11
+        deprecate :ModelId, :none, 2026, 12
+        deprecate :ModelId=, :none, 2026, 12
 
         def initialize(modelid=nil, sn=nil, errcode=nil, errmessage=nil, expiretime=nil)
           @ModelId = modelid
@@ -11272,8 +11276,8 @@ module TencentCloud
 
         attr_accessor :MiniProgramAppId, :DeviceList
         extend Gem::Deprecate
-        deprecate :MiniProgramAppId, :none, 2026, 11
-        deprecate :MiniProgramAppId=, :none, 2026, 11
+        deprecate :MiniProgramAppId, :none, 2026, 12
+        deprecate :MiniProgramAppId=, :none, 2026, 12
 
         def initialize(miniprogramappid=nil, devicelist=nil)
           @MiniProgramAppId = miniprogramappid
@@ -11438,29 +11442,33 @@ module TencentCloud
 
       # GetTopicRuleList请求参数结构体
       class GetTopicRuleListRequest < TencentCloud::Common::AbstractModel
-        # @param PageNum: 请求的页数
+        # @param PageNum: <p>请求的页数</p>
         # @type PageNum: Integer
-        # @param PageSize: 分页的大小
+        # @param PageSize: <p>分页的大小</p>
         # @type PageSize: Integer
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
 
-        attr_accessor :PageNum, :PageSize
+        attr_accessor :PageNum, :PageSize, :InstanceId
 
-        def initialize(pagenum=nil, pagesize=nil)
+        def initialize(pagenum=nil, pagesize=nil, instanceid=nil)
           @PageNum = pagenum
           @PageSize = pagesize
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @PageNum = params['PageNum']
           @PageSize = params['PageSize']
+          @InstanceId = params['InstanceId']
         end
       end
 
       # GetTopicRuleList返回参数结构体
       class GetTopicRuleListResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCnt: 规则总数量
+        # @param TotalCnt: <p>规则总数量</p>
         # @type TotalCnt: Integer
-        # @param Rules: 规则列表
+        # @param Rules: <p>规则列表</p>
         # @type Rules: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -16682,25 +16690,29 @@ module TencentCloud
 
       # SearchTopicRule请求参数结构体
       class SearchTopicRuleRequest < TencentCloud::Common::AbstractModel
-        # @param RuleName: 规则名
+        # @param RuleName: <p>规则名</p>
         # @type RuleName: String
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
 
-        attr_accessor :RuleName
+        attr_accessor :RuleName, :InstanceId
 
-        def initialize(rulename=nil)
+        def initialize(rulename=nil, instanceid=nil)
           @RuleName = rulename
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @RuleName = params['RuleName']
+          @InstanceId = params['InstanceId']
         end
       end
 
       # SearchTopicRule返回参数结构体
       class SearchTopicRuleResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCnt: 搜索到的规则总数
+        # @param TotalCnt: <p>搜索到的规则总数</p>
         # @type TotalCnt: Integer
-        # @param Rules: 规则信息列表
+        # @param Rules: <p>规则信息列表</p>
         # @type Rules: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -18039,8 +18051,8 @@ module TencentCloud
 
         attr_accessor :ModelId, :Sn, :ExpireTime, :PkgType
         extend Gem::Deprecate
-        deprecate :ModelId, :none, 2026, 11
-        deprecate :ModelId=, :none, 2026, 11
+        deprecate :ModelId, :none, 2026, 12
+        deprecate :ModelId=, :none, 2026, 12
 
         def initialize(modelid=nil, sn=nil, expiretime=nil, pkgtype=nil)
           @ModelId = modelid
@@ -18070,10 +18082,10 @@ module TencentCloud
 
         attr_accessor :Sn, :ModelId, :ActiveNum
         extend Gem::Deprecate
-        deprecate :ModelId, :none, 2026, 11
-        deprecate :ModelId=, :none, 2026, 11
-        deprecate :ActiveNum, :none, 2026, 11
-        deprecate :ActiveNum=, :none, 2026, 11
+        deprecate :ModelId, :none, 2026, 12
+        deprecate :ModelId=, :none, 2026, 12
+        deprecate :ActiveNum, :none, 2026, 12
+        deprecate :ActiveNum=, :none, 2026, 12
 
         def initialize(sn=nil, modelid=nil, activenum=nil)
           @Sn = sn
@@ -18857,25 +18869,28 @@ module TencentCloud
 
       # TopicRule结构
       class TopicRule < TencentCloud::Common::AbstractModel
-        # @param RuleName: 规则名称。
+        # @param RuleName: <p>规则名称。</p>
         # @type RuleName: String
-        # @param Sql: 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+        # @param Sql: <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
         # @type Sql: String
-        # @param Description: 规则描述。
+        # @param Description: <p>规则描述。</p>
         # @type Description: String
-        # @param Actions: 行为的JSON字符串。
+        # @param Actions: <p>行为的JSON字符串。</p>
         # @type Actions: String
-        # @param RuleDisabled: 是否禁用规则
+        # @param RuleDisabled: <p>是否禁用规则</p>
         # @type RuleDisabled: Boolean
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
 
-        attr_accessor :RuleName, :Sql, :Description, :Actions, :RuleDisabled
+        attr_accessor :RuleName, :Sql, :Description, :Actions, :RuleDisabled, :InstanceId
 
-        def initialize(rulename=nil, sql=nil, description=nil, actions=nil, ruledisabled=nil)
+        def initialize(rulename=nil, sql=nil, description=nil, actions=nil, ruledisabled=nil, instanceid=nil)
           @RuleName = rulename
           @Sql = sql
           @Description = description
           @Actions = actions
           @RuleDisabled = ruledisabled
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
@@ -18884,27 +18899,31 @@ module TencentCloud
           @Description = params['Description']
           @Actions = params['Actions']
           @RuleDisabled = params['RuleDisabled']
+          @InstanceId = params['InstanceId']
         end
       end
 
       # 规则信息
       class TopicRuleInfo < TencentCloud::Common::AbstractModel
-        # @param RuleName: 规则名称
+        # @param RuleName: <p>规则名称</p>
         # @type RuleName: String
-        # @param Description: 规则描述
+        # @param Description: <p>规则描述</p>
         # @type Description: String
-        # @param CreatedAt: 创建时间
+        # @param CreatedAt: <p>创建时间</p>
         # @type CreatedAt: Integer
-        # @param RuleDisabled: 规则是否禁用
+        # @param RuleDisabled: <p>规则是否禁用</p>
         # @type RuleDisabled: Boolean
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
 
-        attr_accessor :RuleName, :Description, :CreatedAt, :RuleDisabled
+        attr_accessor :RuleName, :Description, :CreatedAt, :RuleDisabled, :InstanceId
 
-        def initialize(rulename=nil, description=nil, createdat=nil, ruledisabled=nil)
+        def initialize(rulename=nil, description=nil, createdat=nil, ruledisabled=nil, instanceid=nil)
           @RuleName = rulename
           @Description = description
           @CreatedAt = createdat
           @RuleDisabled = ruledisabled
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
@@ -18912,6 +18931,7 @@ module TencentCloud
           @Description = params['Description']
           @CreatedAt = params['CreatedAt']
           @RuleDisabled = params['RuleDisabled']
+          @InstanceId = params['InstanceId']
         end
       end
 
