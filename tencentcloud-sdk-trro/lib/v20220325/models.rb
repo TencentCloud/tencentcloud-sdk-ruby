@@ -278,7 +278,7 @@ module TencentCloud
       class CreateBatchVideoAnnotationJobRequest < TencentCloud::Common::AbstractModel
         # @param InputStorage: <p>批量输入源信息（目录前缀）</p>
         # @type InputStorage: :class:`Tencentcloud::Trro.v20220325.models.BatchS3SourceInfo`
-        # @param AnnotationType: <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+        # @param AnnotationType: <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
         # @type AnnotationType: Integer
         # @param AnnotationContext: <p>标注上下文信息</p>
         # @type AnnotationContext: :class:`Tencentcloud::Trro.v20220325.models.AnnotationContext`
@@ -2704,7 +2704,7 @@ module TencentCloud
 
       # RetryAnnotationTask请求参数结构体
       class RetryAnnotationTaskRequest < TencentCloud::Common::AbstractModel
-        # @param TaskId: <p>处理项 ID，仅超时（3）或异常（4）状态可重试</p>
+        # @param TaskId: <p>处理项 ID</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1584/137347">CreateVideoAnnotationJob</a></li><li><a href="https://cloud.tencent.com/document/api/1584/137348">CreateBatchVideoAnnotationJob</a></li></ul><p>仅超时（3）或异常（4）状态可重试</p>
         # @type TaskId: String
 
         attr_accessor :TaskId
@@ -2873,8 +2873,8 @@ module TencentCloud
 
         attr_accessor :DeviceType, :StartTime, :EndTime, :SessionId, :Rate, :Fps, :Lost, :NetworkLatency, :VideoLatency, :CpuUsed, :MemUsed, :TimeOffset, :ProjectId, :DeviceId, :Ver, :SdkMode, :DecodeCost, :RenderConst, :K100, :K150, :NACK, :BitRateEstimate, :Width, :Height, :EncodeCost, :CaptureCost, :RenderCost, :ConfigWidth, :ConfigHeight, :FrameDelta, :MaxFrameDelta, :TotalBitrateEstimate, :Lag100Duration, :Lag150Duration, :MultiMode, :MultiNet, :ControlLatency
         extend Gem::Deprecate
-        deprecate :RenderConst, :none, 2026, 11
-        deprecate :RenderConst=, :none, 2026, 11
+        deprecate :RenderConst, :none, 2026, 12
+        deprecate :RenderConst=, :none, 2026, 12
 
         def initialize(devicetype=nil, starttime=nil, endtime=nil, sessionid=nil, rate=nil, fps=nil, lost=nil, networklatency=nil, videolatency=nil, cpuused=nil, memused=nil, timeoffset=nil, projectid=nil, deviceid=nil, ver=nil, sdkmode=nil, decodecost=nil, renderconst=nil, k100=nil, k150=nil, nack=nil, bitrateestimate=nil, width=nil, height=nil, encodecost=nil, capturecost=nil, rendercost=nil, configwidth=nil, configheight=nil, framedelta=nil, maxframedelta=nil, totalbitrateestimate=nil, lag100duration=nil, lag150duration=nil, multimode=nil, multinet=nil, controllatency=nil)
           @DeviceType = devicetype

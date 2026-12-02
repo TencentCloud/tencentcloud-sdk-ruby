@@ -625,28 +625,32 @@ module TencentCloud
 
       # cos的路径信息
       class CosPathInfo < TencentCloud::Common::AbstractModel
-        # @param Bucket: 存储桶
+        # @param Bucket: <p>存储桶</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Bucket: String
-        # @param Region: 所在地域
+        # @param Region: <p>所在地域</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Region: String
-        # @param Paths: 路径列表，目前只支持单个
+        # @param Paths: <p>路径列表，目前只支持单个</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Paths: Array
+        # @param MountParams: <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+        # @type MountParams: String
 
-        attr_accessor :Bucket, :Region, :Paths
+        attr_accessor :Bucket, :Region, :Paths, :MountParams
 
-        def initialize(bucket=nil, region=nil, paths=nil)
+        def initialize(bucket=nil, region=nil, paths=nil, mountparams=nil)
           @Bucket = bucket
           @Region = region
           @Paths = paths
+          @MountParams = mountparams
         end
 
         def deserialize(params)
           @Bucket = params['Bucket']
           @Region = params['Region']
           @Paths = params['Paths']
+          @MountParams = params['MountParams']
         end
       end
 
@@ -2967,8 +2971,8 @@ module TencentCloud
 
         attr_accessor :ServiceId, :TiProjectId, :ServiceCategory
         extend Gem::Deprecate
-        deprecate :ServiceCategory, :none, 2026, 11
-        deprecate :ServiceCategory=, :none, 2026, 11
+        deprecate :ServiceCategory, :none, 2026, 12
+        deprecate :ServiceCategory=, :none, 2026, 12
 
         def initialize(serviceid=nil, tiprojectid=nil, servicecategory=nil)
           @ServiceId = serviceid
@@ -4501,8 +4505,8 @@ module TencentCloud
 
         attr_accessor :ServiceGroupId, :TiProjectId, :ServiceCategory
         extend Gem::Deprecate
-        deprecate :ServiceCategory, :none, 2026, 11
-        deprecate :ServiceCategory=, :none, 2026, 11
+        deprecate :ServiceCategory, :none, 2026, 12
+        deprecate :ServiceCategory=, :none, 2026, 12
 
         def initialize(servicegroupid=nil, tiprojectid=nil, servicecategory=nil)
           @ServiceGroupId = servicegroupid
@@ -4588,8 +4592,8 @@ module TencentCloud
 
         attr_accessor :ServiceGroupId, :TiProjectId, :ServiceCategory
         extend Gem::Deprecate
-        deprecate :ServiceCategory, :none, 2026, 11
-        deprecate :ServiceCategory=, :none, 2026, 11
+        deprecate :ServiceCategory, :none, 2026, 12
+        deprecate :ServiceCategory=, :none, 2026, 12
 
         def initialize(servicegroupid=nil, tiprojectid=nil, servicecategory=nil)
           @ServiceGroupId = servicegroupid
@@ -4649,8 +4653,8 @@ module TencentCloud
 
         attr_accessor :TiProjectId, :Offset, :Limit, :Order, :OrderField, :Filters, :TagFilters, :ServiceCategory
         extend Gem::Deprecate
-        deprecate :ServiceCategory, :none, 2026, 11
-        deprecate :ServiceCategory=, :none, 2026, 11
+        deprecate :ServiceCategory, :none, 2026, 12
+        deprecate :ServiceCategory=, :none, 2026, 12
 
         def initialize(tiprojectid=nil, offset=nil, limit=nil, order=nil, orderfield=nil, filters=nil, tagfilters=nil, servicecategory=nil)
           @TiProjectId = tiprojectid
@@ -4790,8 +4794,8 @@ module TencentCloud
 
         attr_accessor :ServiceId, :TiProjectId, :ServiceCategory
         extend Gem::Deprecate
-        deprecate :ServiceCategory, :none, 2026, 11
-        deprecate :ServiceCategory=, :none, 2026, 11
+        deprecate :ServiceCategory, :none, 2026, 12
+        deprecate :ServiceCategory=, :none, 2026, 12
 
         def initialize(serviceid=nil, tiprojectid=nil, servicecategory=nil)
           @ServiceId = serviceid
@@ -9770,8 +9774,8 @@ module TencentCloud
 
         attr_accessor :Name, :Uid, :ChargeType, :Phase, :IP, :CreateTime, :Containers, :ContainerInfos, :CrossTenantENIInfo, :Status, :StartScheduleTime, :Message, :NodeIP, :NodeId, :ResourceGroupId, :ResourceGroupName, :ResourceInfo
         extend Gem::Deprecate
-        deprecate :Containers, :none, 2026, 11
-        deprecate :Containers=, :none, 2026, 11
+        deprecate :Containers, :none, 2026, 12
+        deprecate :Containers=, :none, 2026, 12
 
         def initialize(name=nil, uid=nil, chargetype=nil, phase=nil, ip=nil, createtime=nil, containers=nil, containerinfos=nil, crosstenanteniinfo=nil, status=nil, startscheduletime=nil, message=nil, nodeip=nil, nodeid=nil, resourcegroupid=nil, resourcegroupname=nil, resourceinfo=nil)
           @Name = name
@@ -11214,10 +11218,10 @@ module TencentCloud
 
         attr_accessor :ServiceGroupId, :ServiceId, :ServiceGroupName, :ServiceDescription, :ServiceInfo, :ClusterId, :Region, :Namespace, :ChargeType, :ResourceGroupId, :ResourceGroupName, :Tags, :IngressName, :CreatedBy, :CreateTime, :UpdateTime, :Uin, :SubUin, :AppId, :BusinessStatus, :ServiceLimit, :ScheduledAction, :CreateFailedReason, :Status, :BillingInfo, :Weight, :CreateSource, :Version, :LatestVersion, :ResourceGroupSWType, :ArchiveStatus, :DeployType, :InstancePerReplicas, :MonitorSource, :SubUinName, :SchedulingPolicy, :ExternalResourceGroups, :ProjectId, :Changer, :ChangerName, :ResourceSupplyAttribute
         extend Gem::Deprecate
-        deprecate :ServiceLimit, :none, 2026, 11
-        deprecate :ServiceLimit=, :none, 2026, 11
-        deprecate :ScheduledAction, :none, 2026, 11
-        deprecate :ScheduledAction=, :none, 2026, 11
+        deprecate :ServiceLimit, :none, 2026, 12
+        deprecate :ServiceLimit=, :none, 2026, 12
+        deprecate :ScheduledAction, :none, 2026, 12
+        deprecate :ScheduledAction=, :none, 2026, 12
 
         def initialize(servicegroupid=nil, serviceid=nil, servicegroupname=nil, servicedescription=nil, serviceinfo=nil, clusterid=nil, region=nil, namespace=nil, chargetype=nil, resourcegroupid=nil, resourcegroupname=nil, tags=nil, ingressname=nil, createdby=nil, createtime=nil, updatetime=nil, uin=nil, subuin=nil, appid=nil, businessstatus=nil, servicelimit=nil, scheduledaction=nil, createfailedreason=nil, status=nil, billinginfo=nil, weight=nil, createsource=nil, version=nil, latestversion=nil, resourcegroupswtype=nil, archivestatus=nil, deploytype=nil, instanceperreplicas=nil, monitorsource=nil, subuinname=nil, schedulingpolicy=nil, externalresourcegroups=nil, projectid=nil, changer=nil, changername=nil, resourcesupplyattribute=nil)
           @ServiceGroupId = servicegroupid
@@ -11786,10 +11790,10 @@ module TencentCloud
 
         attr_accessor :Replicas, :ImageInfo, :Env, :Resources, :InstanceType, :ModelInfo, :LogEnable, :LogConfig, :AuthorizationEnable, :HorizontalPodAutoscaler, :Status, :Weight, :ResourceTotal, :OldReplicas, :HybridBillingPrepaidReplicas, :OldHybridBillingPrepaidReplicas, :ModelHotUpdateEnable, :InstanceAlias, :ScaleMode, :CronScaleJobs, :ScaleStrategy, :ScheduledAction, :PodList, :Pods, :PodInfos, :ServiceLimit, :ModelTurboEnable, :VolumeMount, :InferCodeInfo, :Command, :ServiceEIP, :ServicePort, :TerminationGracePeriodSeconds, :PreStopCommand, :GrpcEnable, :HealthProbe, :RollingUpdate, :InstancePerReplicas, :VolumeMounts, :SchedulingStrategy, :NodeCount, :InferTemplateId
         extend Gem::Deprecate
-        deprecate :PodList, :none, 2026, 11
-        deprecate :PodList=, :none, 2026, 11
-        deprecate :Pods, :none, 2026, 11
-        deprecate :Pods=, :none, 2026, 11
+        deprecate :PodList, :none, 2026, 12
+        deprecate :PodList=, :none, 2026, 12
+        deprecate :Pods, :none, 2026, 12
+        deprecate :Pods=, :none, 2026, 12
 
         def initialize(replicas=nil, imageinfo=nil, env=nil, resources=nil, instancetype=nil, modelinfo=nil, logenable=nil, logconfig=nil, authorizationenable=nil, horizontalpodautoscaler=nil, status=nil, weight=nil, resourcetotal=nil, oldreplicas=nil, hybridbillingprepaidreplicas=nil, oldhybridbillingprepaidreplicas=nil, modelhotupdateenable=nil, instancealias=nil, scalemode=nil, cronscalejobs=nil, scalestrategy=nil, scheduledaction=nil, podlist=nil, pods=nil, podinfos=nil, servicelimit=nil, modelturboenable=nil, volumemount=nil, infercodeinfo=nil, command=nil, serviceeip=nil, serviceport=nil, terminationgraceperiodseconds=nil, prestopcommand=nil, grpcenable=nil, healthprobe=nil, rollingupdate=nil, instanceperreplicas=nil, volumemounts=nil, schedulingstrategy=nil, nodecount=nil, infertemplateid=nil)
           @Replicas = replicas
@@ -13672,8 +13676,8 @@ module TencentCloud
 
         attr_accessor :Replicas, :UpdatedReplicas, :ReadyReplicas, :AvailableReplicas, :UnavailableReplicas, :Status, :StatefulSetCondition, :Conditions, :Reason
         extend Gem::Deprecate
-        deprecate :StatefulSetCondition, :none, 2026, 11
-        deprecate :StatefulSetCondition=, :none, 2026, 11
+        deprecate :StatefulSetCondition, :none, 2026, 12
+        deprecate :StatefulSetCondition=, :none, 2026, 12
 
         def initialize(replicas=nil, updatedreplicas=nil, readyreplicas=nil, availablereplicas=nil, unavailablereplicas=nil, status=nil, statefulsetcondition=nil, conditions=nil, reason=nil)
           @Replicas = replicas
@@ -13733,8 +13737,8 @@ module TencentCloud
 
         attr_accessor :TiProjectId, :Name, :Description, :CreateTime, :ResourceGroups, :ActionType, :Status
         extend Gem::Deprecate
-        deprecate :ResourceGroups, :none, 2026, 11
-        deprecate :ResourceGroups=, :none, 2026, 11
+        deprecate :ResourceGroups, :none, 2026, 12
+        deprecate :ResourceGroups=, :none, 2026, 12
 
         def initialize(tiprojectid=nil, name=nil, description=nil, createtime=nil, resourcegroups=nil, actiontype=nil, status=nil)
           @TiProjectId = tiprojectid

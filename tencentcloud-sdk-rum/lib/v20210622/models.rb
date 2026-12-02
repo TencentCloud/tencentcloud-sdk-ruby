@@ -7635,8 +7635,8 @@ module TencentCloud
 
         attr_accessor :Limit, :Offset, :Filters, :IsDemo
         extend Gem::Deprecate
-        deprecate :IsDemo, :none, 2026, 11
-        deprecate :IsDemo=, :none, 2026, 11
+        deprecate :IsDemo, :none, 2026, 12
+        deprecate :IsDemo=, :none, 2026, 12
 
         def initialize(limit=nil, offset=nil, filters=nil, isdemo=nil)
           @Limit = limit
@@ -8632,8 +8632,8 @@ module TencentCloud
 
         attr_accessor :EndTime, :StartTime, :ID, :IsDemo, :IDList
         extend Gem::Deprecate
-        deprecate :IsDemo, :none, 2026, 11
-        deprecate :IsDemo=, :none, 2026, 11
+        deprecate :IsDemo, :none, 2026, 12
+        deprecate :IsDemo=, :none, 2026, 12
 
         def initialize(endtime=nil, starttime=nil, id=nil, isdemo=nil, idlist=nil)
           @EndTime = endtime
@@ -11944,12 +11944,12 @@ module TencentCloud
 
         attr_accessor :ChargeStatuses, :ChargeTypes, :Limit, :Offset, :AreaIds, :InstanceStatuses, :InstanceIds, :Filters, :IsDemo
         extend Gem::Deprecate
-        deprecate :InstanceStatuses, :none, 2026, 11
-        deprecate :InstanceStatuses=, :none, 2026, 11
-        deprecate :InstanceIds, :none, 2026, 11
-        deprecate :InstanceIds=, :none, 2026, 11
-        deprecate :IsDemo, :none, 2026, 11
-        deprecate :IsDemo=, :none, 2026, 11
+        deprecate :InstanceStatuses, :none, 2026, 12
+        deprecate :InstanceStatuses=, :none, 2026, 12
+        deprecate :InstanceIds, :none, 2026, 12
+        deprecate :InstanceIds=, :none, 2026, 12
+        deprecate :IsDemo, :none, 2026, 12
+        deprecate :IsDemo=, :none, 2026, 12
 
         def initialize(chargestatuses=nil, chargetypes=nil, limit=nil, offset=nil, areaids=nil, instancestatuses=nil, instanceids=nil, filters=nil, isdemo=nil)
           @ChargeStatuses = chargestatuses
@@ -13238,6 +13238,9 @@ module TencentCloud
         # @type PageUrl: String
         # @param NormalizedPageUrl: <p>归一化页面 URL</p>
         # @type NormalizedPageUrl: String
+        # @param Referrer: <p>来源页 URL；无来源页时省略</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Referrer: String
         # @param PageTitle: <p>页面标题</p>
         # @type PageTitle: String
         # @param Platform: <p>平台</p>
@@ -13288,9 +13291,9 @@ module TencentCloud
         # @param Tags: <p>事件标签列表。APM 全链路时包含 Key=trace_id，Value 为 32 位 hex TraceId（不是整段 traceparent）。无标签时省略或空数组。</p>
         # @type Tags: Array
 
-        attr_accessor :EventId, :EventType, :EventName, :EventCategory, :Timestamp, :SessionId, :ViewId, :UserId, :DeviceId, :PageUrl, :NormalizedPageUrl, :PageTitle, :Platform, :AppVersion, :Os, :Browser, :DeviceType, :Country, :Province, :City, :Isp, :NetworkType, :Ip, :ResourceUrl, :ResourceType, :TargetElement, :TargetText, :LogLevel, :IssueId, :IsSourceMapped, :Measurements, :EventProperties, :ExceptionStacks, :Tags
+        attr_accessor :EventId, :EventType, :EventName, :EventCategory, :Timestamp, :SessionId, :ViewId, :UserId, :DeviceId, :PageUrl, :NormalizedPageUrl, :Referrer, :PageTitle, :Platform, :AppVersion, :Os, :Browser, :DeviceType, :Country, :Province, :City, :Isp, :NetworkType, :Ip, :ResourceUrl, :ResourceType, :TargetElement, :TargetText, :LogLevel, :IssueId, :IsSourceMapped, :Measurements, :EventProperties, :ExceptionStacks, :Tags
 
-        def initialize(eventid=nil, eventtype=nil, eventname=nil, eventcategory=nil, timestamp=nil, sessionid=nil, viewid=nil, userid=nil, deviceid=nil, pageurl=nil, normalizedpageurl=nil, pagetitle=nil, platform=nil, appversion=nil, os=nil, browser=nil, devicetype=nil, country=nil, province=nil, city=nil, isp=nil, networktype=nil, ip=nil, resourceurl=nil, resourcetype=nil, targetelement=nil, targettext=nil, loglevel=nil, issueid=nil, issourcemapped=nil, measurements=nil, eventproperties=nil, exceptionstacks=nil, tags=nil)
+        def initialize(eventid=nil, eventtype=nil, eventname=nil, eventcategory=nil, timestamp=nil, sessionid=nil, viewid=nil, userid=nil, deviceid=nil, pageurl=nil, normalizedpageurl=nil, referrer=nil, pagetitle=nil, platform=nil, appversion=nil, os=nil, browser=nil, devicetype=nil, country=nil, province=nil, city=nil, isp=nil, networktype=nil, ip=nil, resourceurl=nil, resourcetype=nil, targetelement=nil, targettext=nil, loglevel=nil, issueid=nil, issourcemapped=nil, measurements=nil, eventproperties=nil, exceptionstacks=nil, tags=nil)
           @EventId = eventid
           @EventType = eventtype
           @EventName = eventname
@@ -13302,6 +13305,7 @@ module TencentCloud
           @DeviceId = deviceid
           @PageUrl = pageurl
           @NormalizedPageUrl = normalizedpageurl
+          @Referrer = referrer
           @PageTitle = pagetitle
           @Platform = platform
           @AppVersion = appversion
@@ -13339,6 +13343,7 @@ module TencentCloud
           @DeviceId = params['DeviceId']
           @PageUrl = params['PageUrl']
           @NormalizedPageUrl = params['NormalizedPageUrl']
+          @Referrer = params['Referrer']
           @PageTitle = params['PageTitle']
           @Platform = params['Platform']
           @AppVersion = params['AppVersion']

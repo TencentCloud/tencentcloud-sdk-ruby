@@ -825,6 +825,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除语义实体（YAML格式）
+
+        # @param request: Request instance for DeleteSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DeleteSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DeleteSemanticModelResponse`
+        def DeleteSemanticModel(request)
+          body = send_request('DeleteSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteSemanticModelResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除table
 
         # @param request: Request instance for DeleteTable.
@@ -979,6 +1003,78 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteWorkspaceRoleResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 下线语义实体（YAML格式）
+
+        # @param request: Request instance for DisableSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::DisableSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::DisableSemanticModelResponse`
+        def DisableSemanticModel(request)
+          body = send_request('DisableSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DisableSemanticModelResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 上线语义实体（YAML格式）
+
+        # @param request: Request instance for EnableSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::EnableSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::EnableSemanticModelResponse`
+        def EnableSemanticModel(request)
+          body = send_request('EnableSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = EnableSemanticModelResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 导出语义资产（YAML格式）
+
+        # @param request: Request instance for ExportSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ExportSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ExportSemanticModelResponse`
+        def ExportSemanticModel(request)
+          body = send_request('ExportSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ExportSemanticModelResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1287,6 +1383,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = GetSchemaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询单个语义模型详情
+
+        # @param request: Request instance for GetSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetSemanticModelResponse`
+        def GetSemanticModel(request)
+          body = send_request('GetSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetSemanticModelResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2080,6 +2200,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ListSchemasResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询语义模型列表
+
+        # @param request: Request instance for ListSemanticModels.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::ListSemanticModelsRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::ListSemanticModelsResponse`
+        def ListSemanticModels(request)
+          body = send_request('ListSemanticModels', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListSemanticModelsResponse.new
             model.deserialize(response['Response'])
             model
           else

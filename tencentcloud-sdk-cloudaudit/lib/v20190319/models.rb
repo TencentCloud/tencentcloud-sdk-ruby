@@ -960,17 +960,17 @@ module TencentCloud
 
       # LookUpEvents请求参数结构体
       class LookUpEventsRequest < TencentCloud::Common::AbstractModel
-        # @param StartTime: 开始时间
+        # @param StartTime: <p>开始时间</p>
         # @type StartTime: Integer
-        # @param EndTime: 结束时间
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: Integer
-        # @param LookupAttributes: 检索条件
+        # @param LookupAttributes: <p>检索条件</p>
         # @type LookupAttributes: Array
-        # @param NextToken: 查看更多日志的凭证
+        # @param NextToken: <p>查看更多日志的凭证</p>
         # @type NextToken: String
-        # @param MaxResults: 返回日志的最大条数
+        # @param MaxResults: <p>返回日志的最大条数</p>
         # @type MaxResults: Integer
-        # @param Mode: 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+        # @param Mode: <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
         # @type Mode: String
 
         attr_accessor :StartTime, :EndTime, :LookupAttributes, :NextToken, :MaxResults, :Mode
@@ -1003,13 +1003,13 @@ module TencentCloud
 
       # LookUpEvents返回参数结构体
       class LookUpEventsResponse < TencentCloud::Common::AbstractModel
-        # @param NextToken: 查看更多日志的凭证
+        # @param NextToken: <p>查看更多日志的凭证</p>
         # @type NextToken: String
-        # @param Events: 日志集合
+        # @param Events: <p>日志集合</p>
         # @type Events: Array
-        # @param ListOver: 日志集合是否结束
+        # @param ListOver: <p>日志集合是否结束</p>
         # @type ListOver: Boolean
-        # @param TotalCount: 数量
+        # @param TotalCount: <p>数量</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

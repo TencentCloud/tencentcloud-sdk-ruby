@@ -58,8 +58,8 @@ module TencentCloud
 
         attr_accessor :Notes, :Host, :User, :ModifyTime, :ModifyPasswordTime, :CreateTime, :MaxUserConnections, :OpenCam
         extend Gem::Deprecate
-        deprecate :CreateTime, :none, 2026, 11
-        deprecate :CreateTime=, :none, 2026, 11
+        deprecate :CreateTime, :none, 2026, 12
+        deprecate :CreateTime=, :none, 2026, 12
 
         def initialize(notes=nil, host=nil, user=nil, modifytime=nil, modifypasswordtime=nil, createtime=nil, maxuserconnections=nil, opencam=nil)
           @Notes = notes
@@ -439,8 +439,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :StartTime, :EndTime, :AggregationConditions, :AuditLogFilter, :LogFilter
         extend Gem::Deprecate
-        deprecate :AuditLogFilter, :none, 2026, 11
-        deprecate :AuditLogFilter=, :none, 2026, 11
+        deprecate :AuditLogFilter, :none, 2026, 12
+        deprecate :AuditLogFilter=, :none, 2026, 12
 
         def initialize(instanceid=nil, starttime=nil, endtime=nil, aggregationconditions=nil, auditlogfilter=nil, logfilter=nil)
           @InstanceId = instanceid
@@ -1104,10 +1104,10 @@ module TencentCloud
 
         attr_accessor :ExpandThreshold, :ShrinkThreshold, :ExpandPeriod, :ShrinkPeriod, :ExpandSecondPeriod, :ShrinkSecondPeriod
         extend Gem::Deprecate
-        deprecate :ExpandPeriod, :none, 2026, 11
-        deprecate :ExpandPeriod=, :none, 2026, 11
-        deprecate :ShrinkPeriod, :none, 2026, 11
-        deprecate :ShrinkPeriod=, :none, 2026, 11
+        deprecate :ExpandPeriod, :none, 2026, 12
+        deprecate :ExpandPeriod=, :none, 2026, 12
+        deprecate :ShrinkPeriod, :none, 2026, 12
+        deprecate :ShrinkPeriod=, :none, 2026, 12
 
         def initialize(expandthreshold=nil, shrinkthreshold=nil, expandperiod=nil, shrinkperiod=nil, expandsecondperiod=nil, shrinksecondperiod=nil)
           @ExpandThreshold = expandthreshold
@@ -1424,8 +1424,8 @@ module TencentCloud
 
         attr_accessor :Name, :Size, :Date, :IntranetUrl, :InternetUrl, :Type, :BinlogStartTime, :BinlogFinishTime, :Region, :Status, :RemoteInfo, :CosStorageType, :InstanceId, :Progress
         extend Gem::Deprecate
-        deprecate :InstanceId, :none, 2026, 11
-        deprecate :InstanceId=, :none, 2026, 11
+        deprecate :InstanceId, :none, 2026, 12
+        deprecate :InstanceId=, :none, 2026, 12
 
         def initialize(name=nil, size=nil, date=nil, intraneturl=nil, interneturl=nil, type=nil, binlogstarttime=nil, binlogfinishtime=nil, region=nil, status=nil, remoteinfo=nil, cosstoragetype=nil, instanceid=nil, progress=nil)
           @Name = name
@@ -2414,8 +2414,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :StartTime, :EndTime, :Order, :OrderBy, :Filter, :LogFilter, :ColumnFilter
         extend Gem::Deprecate
-        deprecate :Filter, :none, 2026, 11
-        deprecate :Filter=, :none, 2026, 11
+        deprecate :Filter, :none, 2026, 12
+        deprecate :Filter=, :none, 2026, 12
 
         def initialize(instanceid=nil, starttime=nil, endtime=nil, order=nil, orderby=nil, filter=nil, logfilter=nil, columnfilter=nil)
           @InstanceId = instanceid
@@ -2961,13 +2961,15 @@ module TencentCloud
         # @type FourthZone: String
         # @param UseLatestMinorVersion: <p>是否使用最新小版本号进行克隆。</p><p>枚举值：</p><ul><li>1： 是</li><li>0： 否</li></ul><p>默认值：0</p><p>默认和源实例的小版本号对齐</p>
         # @type UseLatestMinorVersion: Integer
+        # @param SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        # @type SemiSyncAutoDegrade: Boolean
 
-        attr_accessor :InstanceId, :SpecifiedRollbackTime, :SpecifiedBackupId, :UniqVpcId, :UniqSubnetId, :Memory, :Volume, :InstanceName, :SecurityGroup, :ResourceTags, :Cpu, :ProtectMode, :DeployMode, :SlaveZone, :BackupZone, :DeviceType, :InstanceNodes, :DeployGroupId, :DryRun, :CageId, :ProjectId, :PayType, :Period, :ClusterTopology, :SrcRegion, :SpecifiedSubBackupId, :MasterZone, :Zone, :FourthZone, :UseLatestMinorVersion
+        attr_accessor :InstanceId, :SpecifiedRollbackTime, :SpecifiedBackupId, :UniqVpcId, :UniqSubnetId, :Memory, :Volume, :InstanceName, :SecurityGroup, :ResourceTags, :Cpu, :ProtectMode, :DeployMode, :SlaveZone, :BackupZone, :DeviceType, :InstanceNodes, :DeployGroupId, :DryRun, :CageId, :ProjectId, :PayType, :Period, :ClusterTopology, :SrcRegion, :SpecifiedSubBackupId, :MasterZone, :Zone, :FourthZone, :UseLatestMinorVersion, :SemiSyncAutoDegrade
         extend Gem::Deprecate
-        deprecate :MasterZone, :none, 2026, 11
-        deprecate :MasterZone=, :none, 2026, 11
+        deprecate :MasterZone, :none, 2026, 12
+        deprecate :MasterZone=, :none, 2026, 12
 
-        def initialize(instanceid=nil, specifiedrollbacktime=nil, specifiedbackupid=nil, uniqvpcid=nil, uniqsubnetid=nil, memory=nil, volume=nil, instancename=nil, securitygroup=nil, resourcetags=nil, cpu=nil, protectmode=nil, deploymode=nil, slavezone=nil, backupzone=nil, devicetype=nil, instancenodes=nil, deploygroupid=nil, dryrun=nil, cageid=nil, projectid=nil, paytype=nil, period=nil, clustertopology=nil, srcregion=nil, specifiedsubbackupid=nil, masterzone=nil, zone=nil, fourthzone=nil, uselatestminorversion=nil)
+        def initialize(instanceid=nil, specifiedrollbacktime=nil, specifiedbackupid=nil, uniqvpcid=nil, uniqsubnetid=nil, memory=nil, volume=nil, instancename=nil, securitygroup=nil, resourcetags=nil, cpu=nil, protectmode=nil, deploymode=nil, slavezone=nil, backupzone=nil, devicetype=nil, instancenodes=nil, deploygroupid=nil, dryrun=nil, cageid=nil, projectid=nil, paytype=nil, period=nil, clustertopology=nil, srcregion=nil, specifiedsubbackupid=nil, masterzone=nil, zone=nil, fourthzone=nil, uselatestminorversion=nil, semisyncautodegrade=nil)
           @InstanceId = instanceid
           @SpecifiedRollbackTime = specifiedrollbacktime
           @SpecifiedBackupId = specifiedbackupid
@@ -2998,6 +3000,7 @@ module TencentCloud
           @Zone = zone
           @FourthZone = fourthzone
           @UseLatestMinorVersion = uselatestminorversion
+          @SemiSyncAutoDegrade = semisyncautodegrade
         end
 
         def deserialize(params)
@@ -3041,6 +3044,7 @@ module TencentCloud
           @Zone = params['Zone']
           @FourthZone = params['FourthZone']
           @UseLatestMinorVersion = params['UseLatestMinorVersion']
+          @SemiSyncAutoDegrade = params['SemiSyncAutoDegrade']
         end
       end
 
@@ -3241,10 +3245,12 @@ module TencentCloud
         # @type FourthZone: String
         # @param AutoStrategy: <p>弹性扩容参数（如果不传，则不开启）</p>
         # @type AutoStrategy: :class:`Tencentcloud::Cdb.v20170320.models.AutoStrategy`
+        # @param SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        # @type SemiSyncAutoDegrade: Boolean
 
-        attr_accessor :GoodsNum, :Memory, :Volume, :EngineVersion, :UniqVpcId, :UniqSubnetId, :ProjectId, :Zone, :MasterInstanceId, :InstanceRole, :MasterRegion, :Port, :Password, :ParamList, :ProtectMode, :DeployMode, :SlaveZone, :BackupZone, :SecurityGroup, :RoGroup, :AutoRenewFlag, :InstanceName, :ResourceTags, :DeployGroupId, :ClientToken, :DeviceType, :ParamTemplateId, :AlarmPolicyList, :InstanceNodes, :Cpu, :AutoSyncFlag, :CageId, :ParamTemplateType, :AlarmPolicyIdList, :DryRun, :EngineType, :Vips, :DataProtectVolume, :ClusterTopology, :DiskType, :CdcId, :ClusterType, :DiskEncryption, :DestroyProtect, :FourthZone, :AutoStrategy
+        attr_accessor :GoodsNum, :Memory, :Volume, :EngineVersion, :UniqVpcId, :UniqSubnetId, :ProjectId, :Zone, :MasterInstanceId, :InstanceRole, :MasterRegion, :Port, :Password, :ParamList, :ProtectMode, :DeployMode, :SlaveZone, :BackupZone, :SecurityGroup, :RoGroup, :AutoRenewFlag, :InstanceName, :ResourceTags, :DeployGroupId, :ClientToken, :DeviceType, :ParamTemplateId, :AlarmPolicyList, :InstanceNodes, :Cpu, :AutoSyncFlag, :CageId, :ParamTemplateType, :AlarmPolicyIdList, :DryRun, :EngineType, :Vips, :DataProtectVolume, :ClusterTopology, :DiskType, :CdcId, :ClusterType, :DiskEncryption, :DestroyProtect, :FourthZone, :AutoStrategy, :SemiSyncAutoDegrade
 
-        def initialize(goodsnum=nil, memory=nil, volume=nil, engineversion=nil, uniqvpcid=nil, uniqsubnetid=nil, projectid=nil, zone=nil, masterinstanceid=nil, instancerole=nil, masterregion=nil, port=nil, password=nil, paramlist=nil, protectmode=nil, deploymode=nil, slavezone=nil, backupzone=nil, securitygroup=nil, rogroup=nil, autorenewflag=nil, instancename=nil, resourcetags=nil, deploygroupid=nil, clienttoken=nil, devicetype=nil, paramtemplateid=nil, alarmpolicylist=nil, instancenodes=nil, cpu=nil, autosyncflag=nil, cageid=nil, paramtemplatetype=nil, alarmpolicyidlist=nil, dryrun=nil, enginetype=nil, vips=nil, dataprotectvolume=nil, clustertopology=nil, disktype=nil, cdcid=nil, clustertype=nil, diskencryption=nil, destroyprotect=nil, fourthzone=nil, autostrategy=nil)
+        def initialize(goodsnum=nil, memory=nil, volume=nil, engineversion=nil, uniqvpcid=nil, uniqsubnetid=nil, projectid=nil, zone=nil, masterinstanceid=nil, instancerole=nil, masterregion=nil, port=nil, password=nil, paramlist=nil, protectmode=nil, deploymode=nil, slavezone=nil, backupzone=nil, securitygroup=nil, rogroup=nil, autorenewflag=nil, instancename=nil, resourcetags=nil, deploygroupid=nil, clienttoken=nil, devicetype=nil, paramtemplateid=nil, alarmpolicylist=nil, instancenodes=nil, cpu=nil, autosyncflag=nil, cageid=nil, paramtemplatetype=nil, alarmpolicyidlist=nil, dryrun=nil, enginetype=nil, vips=nil, dataprotectvolume=nil, clustertopology=nil, disktype=nil, cdcid=nil, clustertype=nil, diskencryption=nil, destroyprotect=nil, fourthzone=nil, autostrategy=nil, semisyncautodegrade=nil)
           @GoodsNum = goodsnum
           @Memory = memory
           @Volume = volume
@@ -3291,6 +3297,7 @@ module TencentCloud
           @DestroyProtect = destroyprotect
           @FourthZone = fourthzone
           @AutoStrategy = autostrategy
+          @SemiSyncAutoDegrade = semisyncautodegrade
         end
 
         def deserialize(params)
@@ -3363,6 +3370,7 @@ module TencentCloud
             @AutoStrategy = AutoStrategy.new
             @AutoStrategy.deserialize(params['AutoStrategy'])
           end
+          @SemiSyncAutoDegrade = params['SemiSyncAutoDegrade']
         end
       end
 
@@ -3482,10 +3490,12 @@ module TencentCloud
         # @type FourthZone: String
         # @param AutoStrategy: <p>弹性扩容参数（如果不传，则不开启）</p>
         # @type AutoStrategy: :class:`Tencentcloud::Cdb.v20170320.models.AutoStrategy`
+        # @param SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        # @type SemiSyncAutoDegrade: Boolean
 
-        attr_accessor :Memory, :Volume, :Period, :GoodsNum, :Zone, :UniqVpcId, :UniqSubnetId, :ProjectId, :Port, :InstanceRole, :MasterInstanceId, :EngineVersion, :Password, :ProtectMode, :DeployMode, :SlaveZone, :ParamList, :BackupZone, :AutoRenewFlag, :MasterRegion, :SecurityGroup, :RoGroup, :InstanceName, :ResourceTags, :DeployGroupId, :ClientToken, :DeviceType, :ParamTemplateId, :AlarmPolicyList, :InstanceNodes, :Cpu, :AutoSyncFlag, :CageId, :ParamTemplateType, :AlarmPolicyIdList, :DryRun, :EngineType, :Vips, :DataProtectVolume, :ClusterTopology, :DiskType, :DiskEncryption, :DestroyProtect, :FourthZone, :AutoStrategy
+        attr_accessor :Memory, :Volume, :Period, :GoodsNum, :Zone, :UniqVpcId, :UniqSubnetId, :ProjectId, :Port, :InstanceRole, :MasterInstanceId, :EngineVersion, :Password, :ProtectMode, :DeployMode, :SlaveZone, :ParamList, :BackupZone, :AutoRenewFlag, :MasterRegion, :SecurityGroup, :RoGroup, :InstanceName, :ResourceTags, :DeployGroupId, :ClientToken, :DeviceType, :ParamTemplateId, :AlarmPolicyList, :InstanceNodes, :Cpu, :AutoSyncFlag, :CageId, :ParamTemplateType, :AlarmPolicyIdList, :DryRun, :EngineType, :Vips, :DataProtectVolume, :ClusterTopology, :DiskType, :DiskEncryption, :DestroyProtect, :FourthZone, :AutoStrategy, :SemiSyncAutoDegrade
 
-        def initialize(memory=nil, volume=nil, period=nil, goodsnum=nil, zone=nil, uniqvpcid=nil, uniqsubnetid=nil, projectid=nil, port=nil, instancerole=nil, masterinstanceid=nil, engineversion=nil, password=nil, protectmode=nil, deploymode=nil, slavezone=nil, paramlist=nil, backupzone=nil, autorenewflag=nil, masterregion=nil, securitygroup=nil, rogroup=nil, instancename=nil, resourcetags=nil, deploygroupid=nil, clienttoken=nil, devicetype=nil, paramtemplateid=nil, alarmpolicylist=nil, instancenodes=nil, cpu=nil, autosyncflag=nil, cageid=nil, paramtemplatetype=nil, alarmpolicyidlist=nil, dryrun=nil, enginetype=nil, vips=nil, dataprotectvolume=nil, clustertopology=nil, disktype=nil, diskencryption=nil, destroyprotect=nil, fourthzone=nil, autostrategy=nil)
+        def initialize(memory=nil, volume=nil, period=nil, goodsnum=nil, zone=nil, uniqvpcid=nil, uniqsubnetid=nil, projectid=nil, port=nil, instancerole=nil, masterinstanceid=nil, engineversion=nil, password=nil, protectmode=nil, deploymode=nil, slavezone=nil, paramlist=nil, backupzone=nil, autorenewflag=nil, masterregion=nil, securitygroup=nil, rogroup=nil, instancename=nil, resourcetags=nil, deploygroupid=nil, clienttoken=nil, devicetype=nil, paramtemplateid=nil, alarmpolicylist=nil, instancenodes=nil, cpu=nil, autosyncflag=nil, cageid=nil, paramtemplatetype=nil, alarmpolicyidlist=nil, dryrun=nil, enginetype=nil, vips=nil, dataprotectvolume=nil, clustertopology=nil, disktype=nil, diskencryption=nil, destroyprotect=nil, fourthzone=nil, autostrategy=nil, semisyncautodegrade=nil)
           @Memory = memory
           @Volume = volume
           @Period = period
@@ -3531,6 +3541,7 @@ module TencentCloud
           @DestroyProtect = destroyprotect
           @FourthZone = fourthzone
           @AutoStrategy = autostrategy
+          @SemiSyncAutoDegrade = semisyncautodegrade
         end
 
         def deserialize(params)
@@ -3602,6 +3613,7 @@ module TencentCloud
             @AutoStrategy = AutoStrategy.new
             @AutoStrategy.deserialize(params['AutoStrategy'])
           end
+          @SemiSyncAutoDegrade = params['SemiSyncAutoDegrade']
         end
       end
 
@@ -5285,10 +5297,10 @@ module TencentCloud
 
         attr_accessor :StartTimeMin, :StartTimeMax, :BackupExpireDays, :BackupMethod, :BinlogExpireDays, :BackupTimeWindow, :EnableBackupPeriodSave, :BackupPeriodSaveDays, :BackupPeriodSaveInterval, :BackupPeriodSaveCount, :StartBackupPeriodSaveDate, :EnableBackupArchive, :BackupArchiveDays, :EnableBinlogArchive, :BinlogArchiveDays, :EnableBackupStandby, :BackupStandbyDays, :EnableBinlogStandby, :BinlogStandbyDays, :RequestId
         extend Gem::Deprecate
-        deprecate :StartTimeMin, :none, 2026, 11
-        deprecate :StartTimeMin=, :none, 2026, 11
-        deprecate :StartTimeMax, :none, 2026, 11
-        deprecate :StartTimeMax=, :none, 2026, 11
+        deprecate :StartTimeMin, :none, 2026, 12
+        deprecate :StartTimeMin=, :none, 2026, 12
+        deprecate :StartTimeMax, :none, 2026, 12
+        deprecate :StartTimeMax=, :none, 2026, 12
 
         def initialize(starttimemin=nil, starttimemax=nil, backupexpiredays=nil, backupmethod=nil, binlogexpiredays=nil, backuptimewindow=nil, enablebackupperiodsave=nil, backupperiodsavedays=nil, backupperiodsaveinterval=nil, backupperiodsavecount=nil, startbackupperiodsavedate=nil, enablebackuparchive=nil, backuparchivedays=nil, enablebinlogarchive=nil, binlogarchivedays=nil, enablebackupstandby=nil, backupstandbydays=nil, enablebinlogstandby=nil, binlogstandbydays=nil, requestid=nil)
           @StartTimeMin = starttimemin
@@ -6241,12 +6253,14 @@ module TencentCloud
         # @type CurrentSubVersion: String
         # @param TargetSubVersion: <p>可供升级的内核版本。</p>
         # @type TargetSubVersion: String
+        # @param SemiSyncAuto: <p>单点故障时是否自动从半同步降级成异步</p>
+        # @type SemiSyncAuto: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :IsSupportAudit, :AuditNeedUpgrade, :IsSupportEncryption, :EncryptionNeedUpgrade, :IsRemoteRo, :MasterRegion, :IsSupportUpdateSubVersion, :CurrentSubVersion, :TargetSubVersion, :RequestId
+        attr_accessor :IsSupportAudit, :AuditNeedUpgrade, :IsSupportEncryption, :EncryptionNeedUpgrade, :IsRemoteRo, :MasterRegion, :IsSupportUpdateSubVersion, :CurrentSubVersion, :TargetSubVersion, :SemiSyncAuto, :RequestId
 
-        def initialize(issupportaudit=nil, auditneedupgrade=nil, issupportencryption=nil, encryptionneedupgrade=nil, isremotero=nil, masterregion=nil, issupportupdatesubversion=nil, currentsubversion=nil, targetsubversion=nil, requestid=nil)
+        def initialize(issupportaudit=nil, auditneedupgrade=nil, issupportencryption=nil, encryptionneedupgrade=nil, isremotero=nil, masterregion=nil, issupportupdatesubversion=nil, currentsubversion=nil, targetsubversion=nil, semisyncauto=nil, requestid=nil)
           @IsSupportAudit = issupportaudit
           @AuditNeedUpgrade = auditneedupgrade
           @IsSupportEncryption = issupportencryption
@@ -6256,6 +6270,7 @@ module TencentCloud
           @IsSupportUpdateSubVersion = issupportupdatesubversion
           @CurrentSubVersion = currentsubversion
           @TargetSubVersion = targetsubversion
+          @SemiSyncAuto = semisyncauto
           @RequestId = requestid
         end
 
@@ -6269,6 +6284,7 @@ module TencentCloud
           @IsSupportUpdateSubVersion = params['IsSupportUpdateSubVersion']
           @CurrentSubVersion = params['CurrentSubVersion']
           @TargetSubVersion = params['TargetSubVersion']
+          @SemiSyncAuto = params['SemiSyncAuto']
           @RequestId = params['RequestId']
         end
       end
@@ -8060,8 +8076,8 @@ module TencentCloud
 
         attr_accessor :Count, :CustomConf, :WeightRule, :CustomConfInfo, :RequestId
         extend Gem::Deprecate
-        deprecate :CustomConf, :none, 2026, 11
-        deprecate :CustomConf=, :none, 2026, 11
+        deprecate :CustomConf, :none, 2026, 12
+        deprecate :CustomConf=, :none, 2026, 12
 
         def initialize(count=nil, customconf=nil, weightrule=nil, customconfinfo=nil, requestid=nil)
           @Count = count
@@ -10085,8 +10101,8 @@ module TencentCloud
 
         attr_accessor :AsyncRequestId, :RequestId
         extend Gem::Deprecate
-        deprecate :AsyncRequestId, :none, 2026, 11
-        deprecate :AsyncRequestId=, :none, 2026, 11
+        deprecate :AsyncRequestId, :none, 2026, 12
+        deprecate :AsyncRequestId=, :none, 2026, 12
 
         def initialize(asyncrequestid=nil, requestid=nil)
           @AsyncRequestId = asyncrequestid
@@ -10490,8 +10506,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :NewPassword, :Accounts, :SkipValidatePassword
         extend Gem::Deprecate
-        deprecate :SkipValidatePassword, :none, 2026, 11
-        deprecate :SkipValidatePassword=, :none, 2026, 11
+        deprecate :SkipValidatePassword, :none, 2026, 12
+        deprecate :SkipValidatePassword=, :none, 2026, 12
 
         def initialize(instanceid=nil, newpassword=nil, accounts=nil, skipvalidatepassword=nil)
           @InstanceId = instanceid
@@ -10814,8 +10830,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :LogExpireDay, :HighLogExpireDay, :AuditAll, :AuditRuleFilters, :RuleTemplateIds
         extend Gem::Deprecate
-        deprecate :AuditRuleFilters, :none, 2026, 11
-        deprecate :AuditRuleFilters=, :none, 2026, 11
+        deprecate :AuditRuleFilters, :none, 2026, 12
+        deprecate :AuditRuleFilters=, :none, 2026, 12
 
         def initialize(instanceid=nil, logexpireday=nil, highlogexpireday=nil, auditall=nil, auditrulefilters=nil, ruletemplateids=nil)
           @InstanceId = instanceid
@@ -11330,19 +11346,23 @@ module TencentCloud
         # @type Mode: String
         # @param ProtectMode: <p>数据同步方式，可选值：0-异步复制，1-半同步复制，2-强同步复制。</p>
         # @type ProtectMode: Integer
+        # @param SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        # @type SemiSyncAutoDegrade: Boolean
 
-        attr_accessor :InstanceId, :Mode, :ProtectMode
+        attr_accessor :InstanceId, :Mode, :ProtectMode, :SemiSyncAutoDegrade
 
-        def initialize(instanceid=nil, mode=nil, protectmode=nil)
+        def initialize(instanceid=nil, mode=nil, protectmode=nil, semisyncautodegrade=nil)
           @InstanceId = instanceid
           @Mode = mode
           @ProtectMode = protectmode
+          @SemiSyncAutoDegrade = semisyncautodegrade
         end
 
         def deserialize(params)
           @InstanceId = params['InstanceId']
           @Mode = params['Mode']
           @ProtectMode = params['ProtectMode']
+          @SemiSyncAutoDegrade = params['SemiSyncAutoDegrade']
         end
       end
 
@@ -11574,8 +11594,8 @@ module TencentCloud
 
         attr_accessor :AsyncRequestId, :RequestId
         extend Gem::Deprecate
-        deprecate :AsyncRequestId, :none, 2026, 11
-        deprecate :AsyncRequestId=, :none, 2026, 11
+        deprecate :AsyncRequestId, :none, 2026, 12
+        deprecate :AsyncRequestId=, :none, 2026, 12
 
         def initialize(asyncrequestid=nil, requestid=nil)
           @AsyncRequestId = asyncrequestid
@@ -12083,8 +12103,8 @@ module TencentCloud
 
         attr_accessor :RoGroupId, :RoGroupInfo, :RoWeightValues, :IsBalanceRoLoad, :ReplicationDelayTime
         extend Gem::Deprecate
-        deprecate :ReplicationDelayTime, :none, 2026, 11
-        deprecate :ReplicationDelayTime=, :none, 2026, 11
+        deprecate :ReplicationDelayTime, :none, 2026, 12
+        deprecate :ReplicationDelayTime=, :none, 2026, 12
 
         def initialize(rogroupid=nil, rogroupinfo=nil, roweightvalues=nil, isbalanceroload=nil, replicationdelaytime=nil)
           @RoGroupId = rogroupid
@@ -12300,8 +12320,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :LogExpireDay, :HighLogExpireDay, :AuditRuleFilters, :RuleTemplateIds, :AuditAll
         extend Gem::Deprecate
-        deprecate :AuditRuleFilters, :none, 2026, 11
-        deprecate :AuditRuleFilters=, :none, 2026, 11
+        deprecate :AuditRuleFilters, :none, 2026, 12
+        deprecate :AuditRuleFilters=, :none, 2026, 12
 
         def initialize(instanceid=nil, logexpireday=nil, highlogexpireday=nil, auditrulefilters=nil, ruletemplateids=nil, auditall=nil)
           @InstanceId = instanceid
@@ -12580,8 +12600,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :ParamName, :OldValue, :NewValue, :IsSucess, :ModifyTime, :IsSuccess
         extend Gem::Deprecate
-        deprecate :IsSucess, :none, 2026, 11
-        deprecate :IsSucess=, :none, 2026, 11
+        deprecate :IsSucess, :none, 2026, 12
+        deprecate :IsSucess=, :none, 2026, 12
 
         def initialize(instanceid=nil, paramname=nil, oldvalue=nil, newvalue=nil, issucess=nil, modifytime=nil, issuccess=nil)
           @InstanceId = instanceid
@@ -14764,8 +14784,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :DstSlave, :ForceSwitch, :WaitSwitch, :DstNodeId, :SyncTimeout, :SyncDistance
         extend Gem::Deprecate
-        deprecate :ForceSwitch, :none, 2026, 11
-        deprecate :ForceSwitch=, :none, 2026, 11
+        deprecate :ForceSwitch, :none, 2026, 12
+        deprecate :ForceSwitch=, :none, 2026, 12
 
         def initialize(instanceid=nil, dstslave=nil, forceswitch=nil, waitswitch=nil, dstnodeid=nil, synctimeout=nil, syncdistance=nil)
           @InstanceId = instanceid
@@ -15409,10 +15429,12 @@ module TencentCloud
         # @type DataCheckSensitive: String
         # @param FourthZone: <p>备库 3 的可用区信息，默认为空，购买四节点主实例时可指定该参数。</p>
         # @type FourthZone: String
+        # @param SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        # @type SemiSyncAutoDegrade: Boolean
 
-        attr_accessor :InstanceId, :Memory, :Volume, :ProtectMode, :DeployMode, :SlaveZone, :EngineVersion, :WaitSwitch, :BackupZone, :InstanceRole, :DeviceType, :Cpu, :FastUpgrade, :MaxDelayTime, :CrossCluster, :ZoneId, :RoTransType, :ClusterTopology, :CheckFastUpgradeReboot, :DataCheckSensitive, :FourthZone
+        attr_accessor :InstanceId, :Memory, :Volume, :ProtectMode, :DeployMode, :SlaveZone, :EngineVersion, :WaitSwitch, :BackupZone, :InstanceRole, :DeviceType, :Cpu, :FastUpgrade, :MaxDelayTime, :CrossCluster, :ZoneId, :RoTransType, :ClusterTopology, :CheckFastUpgradeReboot, :DataCheckSensitive, :FourthZone, :SemiSyncAutoDegrade
 
-        def initialize(instanceid=nil, memory=nil, volume=nil, protectmode=nil, deploymode=nil, slavezone=nil, engineversion=nil, waitswitch=nil, backupzone=nil, instancerole=nil, devicetype=nil, cpu=nil, fastupgrade=nil, maxdelaytime=nil, crosscluster=nil, zoneid=nil, rotranstype=nil, clustertopology=nil, checkfastupgradereboot=nil, datachecksensitive=nil, fourthzone=nil)
+        def initialize(instanceid=nil, memory=nil, volume=nil, protectmode=nil, deploymode=nil, slavezone=nil, engineversion=nil, waitswitch=nil, backupzone=nil, instancerole=nil, devicetype=nil, cpu=nil, fastupgrade=nil, maxdelaytime=nil, crosscluster=nil, zoneid=nil, rotranstype=nil, clustertopology=nil, checkfastupgradereboot=nil, datachecksensitive=nil, fourthzone=nil, semisyncautodegrade=nil)
           @InstanceId = instanceid
           @Memory = memory
           @Volume = volume
@@ -15434,6 +15456,7 @@ module TencentCloud
           @CheckFastUpgradeReboot = checkfastupgradereboot
           @DataCheckSensitive = datachecksensitive
           @FourthZone = fourthzone
+          @SemiSyncAutoDegrade = semisyncautodegrade
         end
 
         def deserialize(params)
@@ -15461,6 +15484,7 @@ module TencentCloud
           @CheckFastUpgradeReboot = params['CheckFastUpgradeReboot']
           @DataCheckSensitive = params['DataCheckSensitive']
           @FourthZone = params['FourthZone']
+          @SemiSyncAutoDegrade = params['SemiSyncAutoDegrade']
         end
       end
 

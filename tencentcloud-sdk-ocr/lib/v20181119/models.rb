@@ -2088,8 +2088,8 @@ module TencentCloud
 
         attr_accessor :ErrorCode, :ErrorMessage, :JobStatus, :Angle, :MarkInfos, :QuestionInfo, :RequestId
         extend Gem::Deprecate
-        deprecate :MarkInfos, :none, 2026, 11
-        deprecate :MarkInfos=, :none, 2026, 11
+        deprecate :MarkInfos, :none, 2026, 12
+        deprecate :MarkInfos=, :none, 2026, 12
 
         def initialize(errorcode=nil, errormessage=nil, jobstatus=nil, angle=nil, markinfos=nil, questioninfo=nil, requestid=nil)
           @ErrorCode = errorcode
@@ -4210,8 +4210,8 @@ module TencentCloud
 
         attr_accessor :TextDetections, :Angel, :Angle, :RequestId
         extend Gem::Deprecate
-        deprecate :Angel, :none, 2026, 11
-        deprecate :Angel=, :none, 2026, 11
+        deprecate :Angel, :none, 2026, 12
+        deprecate :Angel=, :none, 2026, 12
 
         def initialize(textdetections=nil, angel=nil, angle=nil, requestid=nil)
           @TextDetections = textdetections
@@ -4317,8 +4317,8 @@ module TencentCloud
 
         attr_accessor :TextDetections, :Language, :Angel, :PdfPageSize, :Angle, :RequestId
         extend Gem::Deprecate
-        deprecate :Angel, :none, 2026, 11
-        deprecate :Angel=, :none, 2026, 11
+        deprecate :Angel, :none, 2026, 12
+        deprecate :Angel=, :none, 2026, 12
 
         def initialize(textdetections=nil, language=nil, angel=nil, pdfpagesize=nil, angle=nil, requestid=nil)
           @TextDetections = textdetections
@@ -4414,8 +4414,8 @@ module TencentCloud
 
         attr_accessor :TextDetections, :Angel, :Angle, :RequestId
         extend Gem::Deprecate
-        deprecate :Angel, :none, 2026, 11
-        deprecate :Angel=, :none, 2026, 11
+        deprecate :Angel, :none, 2026, 12
+        deprecate :Angel=, :none, 2026, 12
 
         def initialize(textdetections=nil, angel=nil, angle=nil, requestid=nil)
           @TextDetections = textdetections
@@ -4561,8 +4561,8 @@ module TencentCloud
 
         attr_accessor :TextDetections, :Angel, :Angle, :RequestId
         extend Gem::Deprecate
-        deprecate :Angel, :none, 2026, 11
-        deprecate :Angel=, :none, 2026, 11
+        deprecate :Angel, :none, 2026, 12
+        deprecate :Angel=, :none, 2026, 12
 
         def initialize(textdetections=nil, angel=nil, angle=nil, requestid=nil)
           @TextDetections = textdetections
@@ -4897,8 +4897,8 @@ module TencentCloud
 
         attr_accessor :ReturnHeadImage, :DetectFake, :ImageBase64, :ImageUrl
         extend Gem::Deprecate
-        deprecate :DetectFake, :none, 2026, 11
-        deprecate :DetectFake=, :none, 2026, 11
+        deprecate :DetectFake, :none, 2026, 12
+        deprecate :DetectFake=, :none, 2026, 12
 
         def initialize(returnheadimage=nil, detectfake=nil, imagebase64=nil, imageurl=nil)
           @ReturnHeadImage = returnheadimage
@@ -4957,10 +4957,10 @@ module TencentCloud
 
         attr_accessor :CnName, :EnName, :TelexCode, :Sex, :Birthday, :Permanent, :IdNum, :Symbol, :FirstIssueDate, :CurrentIssueDate, :FakeDetectResult, :HeadImage, :SmallHeadImage, :WarningCode, :WarnCardInfos, :WindowEmbeddedText, :RequestId
         extend Gem::Deprecate
-        deprecate :FakeDetectResult, :none, 2026, 11
-        deprecate :FakeDetectResult=, :none, 2026, 11
-        deprecate :WarningCode, :none, 2026, 11
-        deprecate :WarningCode=, :none, 2026, 11
+        deprecate :FakeDetectResult, :none, 2026, 12
+        deprecate :FakeDetectResult=, :none, 2026, 12
+        deprecate :WarningCode, :none, 2026, 12
+        deprecate :WarningCode=, :none, 2026, 12
 
         def initialize(cnname=nil, enname=nil, telexcode=nil, sex=nil, birthday=nil, permanent=nil, idnum=nil, symbol=nil, firstissuedate=nil, currentissuedate=nil, fakedetectresult=nil, headimage=nil, smallheadimage=nil, warningcode=nil, warncardinfos=nil, windowembeddedtext=nil, requestid=nil)
           @CnName = cnname
@@ -5307,8 +5307,8 @@ module TencentCloud
 
         attr_accessor :ImageBase64, :ImageUrl, :CardSide, :Config, :EnableRecognitionRectify, :EnableReflectDetail, :EnableDateVerify, :CardWarnType
         extend Gem::Deprecate
-        deprecate :EnableDateVerify, :none, 2026, 11
-        deprecate :EnableDateVerify=, :none, 2026, 11
+        deprecate :EnableDateVerify, :none, 2026, 12
+        deprecate :EnableDateVerify=, :none, 2026, 12
 
         def initialize(imagebase64=nil, imageurl=nil, cardside=nil, config=nil, enablerecognitionrectify=nil, enablereflectdetail=nil, enabledateverify=nil, cardwarntype=nil)
           @ImageBase64 = imagebase64
@@ -6110,10 +6110,10 @@ module TencentCloud
 
         attr_accessor :ID, :Name, :Address, :Sex, :Warn, :Image, :AdvancedInfo, :Type, :Birthday, :MyKadNumber, :WarnCardInfos, :RequestId
         extend Gem::Deprecate
-        deprecate :Warn, :none, 2026, 11
-        deprecate :Warn=, :none, 2026, 11
-        deprecate :AdvancedInfo, :none, 2026, 11
-        deprecate :AdvancedInfo=, :none, 2026, 11
+        deprecate :Warn, :none, 2026, 12
+        deprecate :Warn=, :none, 2026, 12
+        deprecate :AdvancedInfo, :none, 2026, 12
+        deprecate :AdvancedInfo=, :none, 2026, 12
 
         def initialize(id=nil, name=nil, address=nil, sex=nil, warn=nil, image=nil, advancedinfo=nil, type=nil, birthday=nil, mykadnumber=nil, warncardinfos=nil, requestid=nil)
           @ID = id
@@ -6215,10 +6215,10 @@ module TencentCloud
 
         attr_accessor :ID, :Name, :DateOfBirth, :Sex, :DateOfExpiration, :IssuingCountry, :Nationality, :Warn, :Image, :AdvancedInfo, :CodeSet, :CodeCrc, :Surname, :GivenName, :Type, :PassportRecognizeInfos, :WarnCardInfos, :CardCount, :RequestId
         extend Gem::Deprecate
-        deprecate :Warn, :none, 2026, 11
-        deprecate :Warn=, :none, 2026, 11
-        deprecate :AdvancedInfo, :none, 2026, 11
-        deprecate :AdvancedInfo=, :none, 2026, 11
+        deprecate :Warn, :none, 2026, 12
+        deprecate :Warn=, :none, 2026, 12
+        deprecate :AdvancedInfo, :none, 2026, 12
+        deprecate :AdvancedInfo=, :none, 2026, 12
 
         def initialize(id=nil, name=nil, dateofbirth=nil, sex=nil, dateofexpiration=nil, issuingcountry=nil, nationality=nil, warn=nil, image=nil, advancedinfo=nil, codeset=nil, codecrc=nil, surname=nil, givenname=nil, type=nil, passportrecognizeinfos=nil, warncardinfos=nil, cardcount=nil, requestid=nil)
           @ID = id
@@ -8582,27 +8582,26 @@ module TencentCloud
 
       # QuestionSplitOCR请求参数结构体
       class QuestionSplitOCRRequest < TencentCloud::Common::AbstractModel
-        # @param ImageUrl: 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+        # @param ImageUrl: <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
         # @type ImageUrl: String
-        # @param ImageBase64: 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+        # @param ImageBase64: <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
         # @type ImageBase64: String
-        # @param IsPdf: 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+        # @param IsPdf: <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
         # @type IsPdf: Boolean
-        # @param PdfPageNumber: 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+        # @param PdfPageNumber: <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
         # @type PdfPageNumber: Integer
-        # @param EnableImageCrop: 是否开启切边增强和弯曲矫正,默认为false不开启
+        # @param EnableImageCrop: <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
         # @type EnableImageCrop: Boolean
-        # @param EnableOnlyDetectBorder: 是否只返回检测框，默认false
+        # @param EnableOnlyDetectBorder: <p>是否只返回检测框，默认false</p>
         # @type EnableOnlyDetectBorder: Boolean
-        # @param UseNewModel: false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)
-        # true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-        # API默认false, demo默认使用的是true
+        # @param UseNewModel: <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
         # @type UseNewModel: Boolean
+        # @param AllowCrossColumn: <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
+        # @type AllowCrossColumn: Boolean
 
-        attr_accessor :ImageUrl, :ImageBase64, :IsPdf, :PdfPageNumber, :EnableImageCrop, :EnableOnlyDetectBorder, :UseNewModel
+        attr_accessor :ImageUrl, :ImageBase64, :IsPdf, :PdfPageNumber, :EnableImageCrop, :EnableOnlyDetectBorder, :UseNewModel, :AllowCrossColumn
 
-        def initialize(imageurl=nil, imagebase64=nil, ispdf=nil, pdfpagenumber=nil, enableimagecrop=nil, enableonlydetectborder=nil, usenewmodel=nil)
+        def initialize(imageurl=nil, imagebase64=nil, ispdf=nil, pdfpagenumber=nil, enableimagecrop=nil, enableonlydetectborder=nil, usenewmodel=nil, allowcrosscolumn=nil)
           @ImageUrl = imageurl
           @ImageBase64 = imagebase64
           @IsPdf = ispdf
@@ -8610,6 +8609,7 @@ module TencentCloud
           @EnableImageCrop = enableimagecrop
           @EnableOnlyDetectBorder = enableonlydetectborder
           @UseNewModel = usenewmodel
+          @AllowCrossColumn = allowcrosscolumn
         end
 
         def deserialize(params)
@@ -8620,12 +8620,13 @@ module TencentCloud
           @EnableImageCrop = params['EnableImageCrop']
           @EnableOnlyDetectBorder = params['EnableOnlyDetectBorder']
           @UseNewModel = params['UseNewModel']
+          @AllowCrossColumn = params['AllowCrossColumn']
         end
       end
 
       # QuestionSplitOCR返回参数结构体
       class QuestionSplitOCRResponse < TencentCloud::Common::AbstractModel
-        # @param QuestionInfo: 检测到的文本信息
+        # @param QuestionInfo: <p>检测到的文本信息</p>
         # @type QuestionInfo: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -9726,8 +9727,8 @@ module TencentCloud
 
         attr_accessor :ID, :ThaiName, :EnFirstName, :EnLastName, :IssueDate, :ExpirationDate, :EnIssueDate, :EnExpirationDate, :Birthday, :EnBirthday, :Religion, :SerialNumber, :Address, :LaserID, :PortraitImage, :WarnCardInfos, :AdvancedInfo, :CardCount, :ThaiFirstName, :ThaiLastName, :RequestId
         extend Gem::Deprecate
-        deprecate :AdvancedInfo, :none, 2026, 11
-        deprecate :AdvancedInfo=, :none, 2026, 11
+        deprecate :AdvancedInfo, :none, 2026, 12
+        deprecate :AdvancedInfo=, :none, 2026, 12
 
         def initialize(id=nil, thainame=nil, enfirstname=nil, enlastname=nil, issuedate=nil, expirationdate=nil, enissuedate=nil, enexpirationdate=nil, birthday=nil, enbirthday=nil, religion=nil, serialnumber=nil, address=nil, laserid=nil, portraitimage=nil, warncardinfos=nil, advancedinfo=nil, cardcount=nil, thaifirstname=nil, thailastname=nil, requestid=nil)
           @ID = id
@@ -11409,8 +11410,8 @@ module TencentCloud
 
         attr_accessor :ImageBase64, :ImageUrl, :PdfPageNumber, :ItemNames, :EnableCoord, :FileStartPageNumber, :FileEndPageNumber, :ModelConfig, :AgentType, :QuestionConfigMap
         extend Gem::Deprecate
-        deprecate :PdfPageNumber, :none, 2026, 11
-        deprecate :PdfPageNumber=, :none, 2026, 11
+        deprecate :PdfPageNumber, :none, 2026, 12
+        deprecate :PdfPageNumber=, :none, 2026, 12
 
         def initialize(imagebase64=nil, imageurl=nil, pdfpagenumber=nil, itemnames=nil, enablecoord=nil, filestartpagenumber=nil, fileendpagenumber=nil, modelconfig=nil, agenttype=nil, questionconfigmap=nil)
           @ImageBase64 = imagebase64
@@ -11476,15 +11477,15 @@ module TencentCloud
         # @type PdfPageNumber: Integer
         # @param QuestionConfigMap: <p>批改信息输出配置，当key对应为1表示开启配置开关。  当key为StructureAndContent  value为1 表示SentenceSuggest返回篇章结构和内容信息，默认只返回词汇、语句</p>
         # @type QuestionConfigMap: String
-        # @param AgentType: <p>agent支持的类型枚举,不同类型输出结果不一样，默认为0</p><p>0:表示中英文作文批改Agent</p><p>1:表示教辅试卷题库拆录Agent(支持拆录含解析与答案的教辅（解析、答案可与正文分置首尾，或与试题混排）、多页成套标准答案试卷及带有手写批注痕迹的试题)</p>
+        # @param AgentType: <p>agent支持的类型枚举,不同类型输出结果不一样，默认为0</p><p>0:表示中英文作文批改Agent</p><p>1:表示教辅试卷题库拆录Agent(支持拆录含解析与答案的教辅（解析、答案可与正文分置首尾，或与试题混排）、多页成套标准答案试卷及带有手写批注痕迹的试题)</p><p>2:表示教辅试卷题库拆录Agent(带坐标版)，在AgentType=1基础上支持返回每页图片、题目坐标、插图坐标、选择题选项拆分</p>
         # @type AgentType: Integer
         # @param PageRange: <p>需要识别的页码范围（目前只有AgentType=1支持），单次调用最多支持100页。  参数格式：1-10   示例值：1-2</p>
         # @type PageRange: String
 
         attr_accessor :ImageBase64List, :ImageUrlList, :PdfPageNumber, :QuestionConfigMap, :AgentType, :PageRange
         extend Gem::Deprecate
-        deprecate :PdfPageNumber, :none, 2026, 11
-        deprecate :PdfPageNumber=, :none, 2026, 11
+        deprecate :PdfPageNumber, :none, 2026, 12
+        deprecate :PdfPageNumber=, :none, 2026, 12
 
         def initialize(imagebase64list=nil, imageurllist=nil, pdfpagenumber=nil, questionconfigmap=nil, agenttype=nil, pagerange=nil)
           @ImageBase64List = imagebase64list
@@ -11624,12 +11625,12 @@ module TencentCloud
 
         attr_accessor :ImageBase64, :ImageUrl, :PdfPageNumber, :BoolSingleQuestion, :EnableDeepThink, :QuestionConfigMap, :ReferenceAnswer, :ImageBase64List, :ImageUrlList, :AssistMarkType, :AnswerAssistMap, :EnableImageCrop, :ModelType
         extend Gem::Deprecate
-        deprecate :BoolSingleQuestion, :none, 2026, 11
-        deprecate :BoolSingleQuestion=, :none, 2026, 11
-        deprecate :EnableDeepThink, :none, 2026, 11
-        deprecate :EnableDeepThink=, :none, 2026, 11
-        deprecate :ReferenceAnswer, :none, 2026, 11
-        deprecate :ReferenceAnswer=, :none, 2026, 11
+        deprecate :BoolSingleQuestion, :none, 2026, 12
+        deprecate :BoolSingleQuestion=, :none, 2026, 12
+        deprecate :EnableDeepThink, :none, 2026, 12
+        deprecate :EnableDeepThink=, :none, 2026, 12
+        deprecate :ReferenceAnswer, :none, 2026, 12
+        deprecate :ReferenceAnswer=, :none, 2026, 12
 
         def initialize(imagebase64=nil, imageurl=nil, pdfpagenumber=nil, boolsinglequestion=nil, enabledeepthink=nil, questionconfigmap=nil, referenceanswer=nil, imagebase64list=nil, imageurllist=nil, assistmarktype=nil, answerassistmap=nil, enableimagecrop=nil, modeltype=nil)
           @ImageBase64 = imagebase64
@@ -11679,12 +11680,12 @@ module TencentCloud
 
         attr_accessor :JobId, :QuestionInfo, :QuestionCount, :OriginalImageUrl, :RequestId
         extend Gem::Deprecate
-        deprecate :QuestionInfo, :none, 2026, 11
-        deprecate :QuestionInfo=, :none, 2026, 11
-        deprecate :QuestionCount, :none, 2026, 11
-        deprecate :QuestionCount=, :none, 2026, 11
-        deprecate :OriginalImageUrl, :none, 2026, 11
-        deprecate :OriginalImageUrl=, :none, 2026, 11
+        deprecate :QuestionInfo, :none, 2026, 12
+        deprecate :QuestionInfo=, :none, 2026, 12
+        deprecate :QuestionCount, :none, 2026, 12
+        deprecate :QuestionCount=, :none, 2026, 12
+        deprecate :OriginalImageUrl, :none, 2026, 12
+        deprecate :OriginalImageUrl=, :none, 2026, 12
 
         def initialize(jobid=nil, questioninfo=nil, questioncount=nil, originalimageurl=nil, requestid=nil)
           @JobId = jobid

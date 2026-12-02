@@ -77,8 +77,8 @@ module TencentCloud
 
         attr_accessor :BTime, :Count, :BeginTime
         extend Gem::Deprecate
-        deprecate :BTime, :none, 2026, 11
-        deprecate :BTime=, :none, 2026, 11
+        deprecate :BTime, :none, 2026, 12
+        deprecate :BTime=, :none, 2026, 12
 
         def initialize(btime=nil, count=nil, begintime=nil)
           @BTime = btime
@@ -835,8 +835,8 @@ module TencentCloud
 
         attr_accessor :Name, :SortId, :Strategies, :Domain, :ActionType, :Redirect, :ExpireTime, :Edition, :Bypass, :EventId, :JobType, :JobDateTime, :Source, :Label, :Status, :PageId, :LogicalOp, :ActionRatio, :Preview
         extend Gem::Deprecate
-        deprecate :Bypass, :none, 2026, 11
-        deprecate :Bypass=, :none, 2026, 11
+        deprecate :Bypass, :none, 2026, 12
+        deprecate :Bypass=, :none, 2026, 12
 
         def initialize(name=nil, sortid=nil, strategies=nil, domain=nil, actiontype=nil, redirect=nil, expiretime=nil, edition=nil, bypass=nil, eventid=nil, jobtype=nil, jobdatetime=nil, source=nil, label=nil, status=nil, pageid=nil, logicalop=nil, actionratio=nil, preview=nil)
           @Name = name
@@ -1208,18 +1208,18 @@ module TencentCloud
 
         attr_accessor :Domain, :CertType, :IsCdn, :UpstreamType, :IsWebsocket, :LoadBalance, :Ports, :IsKeepAlive, :InstanceID, :HttpsRewrite, :IsHttp2, :ActiveCheck, :CipherTemplate, :Cert, :PrivateKey, :SSLId, :ResourceId, :IpHeaders, :UpstreamScheme, :HttpsUpstreamPort, :IsGray, :GrayAreas, :UpstreamDomain, :SrcList, :Edition, :Anycast, :Weights, :TLSVersion, :Ciphers, :ProxyConnectTimeout, :ProxyReadTimeout, :ProxySendTimeout, :SniType, :SniHost, :XFFReset, :Note, :UpstreamHost, :ProxyBuffer, :ProbeStatus, :GmType, :GmCertType, :GmCert, :GmPrivateKey, :GmEncCert, :GmEncPrivateKey, :GmSSLId, :UpstreamPolicy, :UpstreamRules, :UseCase, :Gzip, :Tags
         extend Gem::Deprecate
-        deprecate :ResourceId, :none, 2026, 11
-        deprecate :ResourceId=, :none, 2026, 11
-        deprecate :HttpsUpstreamPort, :none, 2026, 11
-        deprecate :HttpsUpstreamPort=, :none, 2026, 11
-        deprecate :IsGray, :none, 2026, 11
-        deprecate :IsGray=, :none, 2026, 11
-        deprecate :GrayAreas, :none, 2026, 11
-        deprecate :GrayAreas=, :none, 2026, 11
-        deprecate :Edition, :none, 2026, 11
-        deprecate :Edition=, :none, 2026, 11
-        deprecate :Anycast, :none, 2026, 11
-        deprecate :Anycast=, :none, 2026, 11
+        deprecate :ResourceId, :none, 2026, 12
+        deprecate :ResourceId=, :none, 2026, 12
+        deprecate :HttpsUpstreamPort, :none, 2026, 12
+        deprecate :HttpsUpstreamPort=, :none, 2026, 12
+        deprecate :IsGray, :none, 2026, 12
+        deprecate :IsGray=, :none, 2026, 12
+        deprecate :GrayAreas, :none, 2026, 12
+        deprecate :GrayAreas=, :none, 2026, 12
+        deprecate :Edition, :none, 2026, 12
+        deprecate :Edition=, :none, 2026, 12
+        deprecate :Anycast, :none, 2026, 12
+        deprecate :Anycast=, :none, 2026, 12
 
         def initialize(domain=nil, certtype=nil, iscdn=nil, upstreamtype=nil, iswebsocket=nil, loadbalance=nil, ports=nil, iskeepalive=nil, instanceid=nil, httpsrewrite=nil, ishttp2=nil, activecheck=nil, ciphertemplate=nil, cert=nil, privatekey=nil, sslid=nil, resourceid=nil, ipheaders=nil, upstreamscheme=nil, httpsupstreamport=nil, isgray=nil, grayareas=nil, upstreamdomain=nil, srclist=nil, edition=nil, anycast=nil, weights=nil, tlsversion=nil, ciphers=nil, proxyconnecttimeout=nil, proxyreadtimeout=nil, proxysendtimeout=nil, snitype=nil, snihost=nil, xffreset=nil, note=nil, upstreamhost=nil, proxybuffer=nil, probestatus=nil, gmtype=nil, gmcerttype=nil, gmcert=nil, gmprivatekey=nil, gmenccert=nil, gmencprivatekey=nil, gmsslid=nil, upstreampolicy=nil, upstreamrules=nil, usecase=nil, gzip=nil, tags=nil)
           @Domain = domain
@@ -1495,10 +1495,12 @@ module TencentCloud
         # @type DedicatedIPCount: Integer
         # @param TagInfos: <p>标签结构体</p>
         # @type TagInfos: Array
+        # @param RCEExtendPkg: <p>RCE QPS扩展包</p>
+        # @type RCEExtendPkg: :class:`Tencentcloud::Waf.v20180125.models.RCEExtendPkg`
 
-        attr_accessor :AppId, :InstanceId, :InstanceName, :ResourceIds, :Edition, :Region, :PayMode, :ValidTime, :BeginTime, :BillingItem, :RenewFlag, :Level, :ModifyTime, :SubDomainLimit, :MainDomainLimit, :ElasticBilling, :AttackLogPost, :APISecurity, :IsAPISecurityTrial, :FreeDelayFlag, :BasicFlag, :LLMPkg, :LLMTokenUsage, :Mode, :DomainCount, :MainDomainCount, :ExpertRuleCount, :CustomRuleCount, :MaxQPS, :QPS, :DomainPkg, :FraudPkg, :BotPkg, :BotQPS, :MaxBandwidth, :QpsStandard, :BandwidthStandard, :Status, :SandboxQps, :MajorEventsPkg, :HybridPkg, :ApiPkg, :MiniPkg, :MiniQpsStandard, :MiniMaxQPS, :LastQpsExceedTime, :MiniExtendPkg, :Last3MaxQPS, :Last3MaxBandwidth, :Last7MaxMiniBandwidth, :MiniBandwidthStandard, :MajorEventsProPkg, :NetworkConfig, :RCEPkg, :ExceedPolicy, :ElasticResourceId, :LLMMonPkg, :RegionId, :BotSecurityPkg, :BotMonitorPkg, :DedicatedIPPkg, :DedicatedIPCount, :TagInfos
+        attr_accessor :AppId, :InstanceId, :InstanceName, :ResourceIds, :Edition, :Region, :PayMode, :ValidTime, :BeginTime, :BillingItem, :RenewFlag, :Level, :ModifyTime, :SubDomainLimit, :MainDomainLimit, :ElasticBilling, :AttackLogPost, :APISecurity, :IsAPISecurityTrial, :FreeDelayFlag, :BasicFlag, :LLMPkg, :LLMTokenUsage, :Mode, :DomainCount, :MainDomainCount, :ExpertRuleCount, :CustomRuleCount, :MaxQPS, :QPS, :DomainPkg, :FraudPkg, :BotPkg, :BotQPS, :MaxBandwidth, :QpsStandard, :BandwidthStandard, :Status, :SandboxQps, :MajorEventsPkg, :HybridPkg, :ApiPkg, :MiniPkg, :MiniQpsStandard, :MiniMaxQPS, :LastQpsExceedTime, :MiniExtendPkg, :Last3MaxQPS, :Last3MaxBandwidth, :Last7MaxMiniBandwidth, :MiniBandwidthStandard, :MajorEventsProPkg, :NetworkConfig, :RCEPkg, :ExceedPolicy, :ElasticResourceId, :LLMMonPkg, :RegionId, :BotSecurityPkg, :BotMonitorPkg, :DedicatedIPPkg, :DedicatedIPCount, :TagInfos, :RCEExtendPkg
 
-        def initialize(appid=nil, instanceid=nil, instancename=nil, resourceids=nil, edition=nil, region=nil, paymode=nil, validtime=nil, begintime=nil, billingitem=nil, renewflag=nil, level=nil, modifytime=nil, subdomainlimit=nil, maindomainlimit=nil, elasticbilling=nil, attacklogpost=nil, apisecurity=nil, isapisecuritytrial=nil, freedelayflag=nil, basicflag=nil, llmpkg=nil, llmtokenusage=nil, mode=nil, domaincount=nil, maindomaincount=nil, expertrulecount=nil, customrulecount=nil, maxqps=nil, qps=nil, domainpkg=nil, fraudpkg=nil, botpkg=nil, botqps=nil, maxbandwidth=nil, qpsstandard=nil, bandwidthstandard=nil, status=nil, sandboxqps=nil, majoreventspkg=nil, hybridpkg=nil, apipkg=nil, minipkg=nil, miniqpsstandard=nil, minimaxqps=nil, lastqpsexceedtime=nil, miniextendpkg=nil, last3maxqps=nil, last3maxbandwidth=nil, last7maxminibandwidth=nil, minibandwidthstandard=nil, majoreventspropkg=nil, networkconfig=nil, rcepkg=nil, exceedpolicy=nil, elasticresourceid=nil, llmmonpkg=nil, regionid=nil, botsecuritypkg=nil, botmonitorpkg=nil, dedicatedippkg=nil, dedicatedipcount=nil, taginfos=nil)
+        def initialize(appid=nil, instanceid=nil, instancename=nil, resourceids=nil, edition=nil, region=nil, paymode=nil, validtime=nil, begintime=nil, billingitem=nil, renewflag=nil, level=nil, modifytime=nil, subdomainlimit=nil, maindomainlimit=nil, elasticbilling=nil, attacklogpost=nil, apisecurity=nil, isapisecuritytrial=nil, freedelayflag=nil, basicflag=nil, llmpkg=nil, llmtokenusage=nil, mode=nil, domaincount=nil, maindomaincount=nil, expertrulecount=nil, customrulecount=nil, maxqps=nil, qps=nil, domainpkg=nil, fraudpkg=nil, botpkg=nil, botqps=nil, maxbandwidth=nil, qpsstandard=nil, bandwidthstandard=nil, status=nil, sandboxqps=nil, majoreventspkg=nil, hybridpkg=nil, apipkg=nil, minipkg=nil, miniqpsstandard=nil, minimaxqps=nil, lastqpsexceedtime=nil, miniextendpkg=nil, last3maxqps=nil, last3maxbandwidth=nil, last7maxminibandwidth=nil, minibandwidthstandard=nil, majoreventspropkg=nil, networkconfig=nil, rcepkg=nil, exceedpolicy=nil, elasticresourceid=nil, llmmonpkg=nil, regionid=nil, botsecuritypkg=nil, botmonitorpkg=nil, dedicatedippkg=nil, dedicatedipcount=nil, taginfos=nil, rceextendpkg=nil)
           @AppId = appid
           @InstanceId = instanceid
           @InstanceName = instancename
@@ -1562,6 +1564,7 @@ module TencentCloud
           @DedicatedIPPkg = dedicatedippkg
           @DedicatedIPCount = dedicatedipcount
           @TagInfos = taginfos
+          @RCEExtendPkg = rceextendpkg
         end
 
         def deserialize(params)
@@ -1691,6 +1694,10 @@ module TencentCloud
               taginfo_tmp.deserialize(i)
               @TagInfos << taginfo_tmp
             end
+          end
+          unless params['RCEExtendPkg'].nil?
+            @RCEExtendPkg = RCEExtendPkg.new
+            @RCEExtendPkg.deserialize(params['RCEExtendPkg'])
           end
         end
       end
@@ -3101,10 +3108,10 @@ module TencentCloud
 
         attr_accessor :Id, :ActionType, :Ip, :Note, :Source, :TsVersion, :ValidTs, :Hosts, :RuleId, :IpList, :CreateTime, :JobType, :CronType, :JobDateTime, :ValidStatus, :GroupIds
         extend Gem::Deprecate
-        deprecate :Id, :none, 2026, 11
-        deprecate :Id=, :none, 2026, 11
-        deprecate :Ip, :none, 2026, 11
-        deprecate :Ip=, :none, 2026, 11
+        deprecate :Id, :none, 2026, 12
+        deprecate :Id=, :none, 2026, 12
+        deprecate :Ip, :none, 2026, 12
+        deprecate :Ip=, :none, 2026, 12
 
         def initialize(id=nil, actiontype=nil, ip=nil, note=nil, source=nil, tsversion=nil, validts=nil, hosts=nil, ruleid=nil, iplist=nil, createtime=nil, jobtype=nil, crontype=nil, jobdatetime=nil, validstatus=nil, groupids=nil)
           @Id = id
@@ -5528,8 +5535,8 @@ module TencentCloud
 
         attr_accessor :Domain, :IpList, :ActionType, :ValidTS, :InstanceId, :Edition, :SourceType, :Note, :JobType, :JobDateTime
         extend Gem::Deprecate
-        deprecate :ValidTS, :none, 2026, 11
-        deprecate :ValidTS=, :none, 2026, 11
+        deprecate :ValidTS, :none, 2026, 12
+        deprecate :ValidTS=, :none, 2026, 12
 
         def initialize(domain=nil, iplist=nil, actiontype=nil, validts=nil, instanceid=nil, edition=nil, sourcetype=nil, note=nil, jobtype=nil, jobdatetime=nil)
           @Domain = domain
@@ -7298,8 +7305,8 @@ module TencentCloud
 
         attr_accessor :From, :To, :Query, :FieldName, :TopicId, :Sort, :Count
         extend Gem::Deprecate
-        deprecate :TopicId, :none, 2026, 11
-        deprecate :TopicId=, :none, 2026, 11
+        deprecate :TopicId, :none, 2026, 12
+        deprecate :TopicId=, :none, 2026, 12
 
         def initialize(from=nil, to=nil, query=nil, fieldname=nil, topicid=nil, sort=nil, count=nil)
           @From = from
@@ -10748,10 +10755,10 @@ module TencentCloud
 
         attr_accessor :Domain, :Count, :ActionType, :VtsMin, :VtsMax, :CtsMin, :CtsMax, :OffSet, :Limit, :Source, :Sort, :Ip, :ValidStatus, :ValidTimeStampMin, :ValidTimeStampMax, :RuleId, :TimerType, :IpList
         extend Gem::Deprecate
-        deprecate :VtsMin, :none, 2026, 11
-        deprecate :VtsMin=, :none, 2026, 11
-        deprecate :VtsMax, :none, 2026, 11
-        deprecate :VtsMax=, :none, 2026, 11
+        deprecate :VtsMin, :none, 2026, 12
+        deprecate :VtsMin=, :none, 2026, 12
+        deprecate :VtsMax, :none, 2026, 12
+        deprecate :VtsMax=, :none, 2026, 12
 
         def initialize(domain=nil, count=nil, actiontype=nil, vtsmin=nil, vtsmax=nil, ctsmin=nil, ctsmax=nil, offset=nil, limit=nil, source=nil, sort=nil, ip=nil, validstatus=nil, validtimestampmin=nil, validtimestampmax=nil, ruleid=nil, timertype=nil, iplist=nil)
           @Domain = domain
@@ -10856,10 +10863,10 @@ module TencentCloud
 
         attr_accessor :Domain, :Count, :Category, :VtsMin, :VtsMax, :CtsMin, :CtsMax, :Skip, :Limit, :Name, :Sort, :Ip, :ValidTimeStampMin, :ValidTimeStampMax
         extend Gem::Deprecate
-        deprecate :VtsMin, :none, 2026, 11
-        deprecate :VtsMin=, :none, 2026, 11
-        deprecate :VtsMax, :none, 2026, 11
-        deprecate :VtsMax=, :none, 2026, 11
+        deprecate :VtsMin, :none, 2026, 12
+        deprecate :VtsMin=, :none, 2026, 12
+        deprecate :VtsMax, :none, 2026, 12
+        deprecate :VtsMax=, :none, 2026, 12
 
         def initialize(domain=nil, count=nil, category=nil, vtsmin=nil, vtsmax=nil, ctsmin=nil, ctsmax=nil, skip=nil, limit=nil, name=nil, sort=nil, ip=nil, validtimestampmin=nil, validtimestampmax=nil)
           @Domain = domain
@@ -14114,8 +14121,8 @@ module TencentCloud
 
         attr_accessor :Domain, :DomainId, :InstanceId, :Edition, :InstanceName, :Cert, :CreateTime, :ModifyTime, :Engine, :HttpsRewrite, :HttpsUpstreamPort, :IsCdn, :IsGray, :IsHttp2, :IsWebsocket, :LoadBalance, :Mode, :PrivateKey, :SSLId, :UpstreamDomain, :UpstreamType, :SrcList, :Ports, :CertType, :UpstreamScheme, :Cls, :Cname, :DnssecCname, :IsKeepAlive, :ActiveCheck, :TLSVersion, :Ciphers, :CipherTemplate, :ProxyConnectTimeout, :ProxyReadTimeout, :ProxySendTimeout, :SniType, :SniHost, :Weights, :IpHeaders, :XFFReset, :Note, :UpstreamHost, :Level, :ProxyBuffer, :GmType, :GmCertType, :GmCert, :GmPrivateKey, :GmEncCert, :GmEncPrivateKey, :GmSSLId, :Labels, :ProbeStatus, :UpstreamPolicy, :UpstreamRules, :UseCase, :Gzip, :State, :PrivateVipStatus, :TagInfos, :Ipv6Status
         extend Gem::Deprecate
-        deprecate :IsGray, :none, 2026, 11
-        deprecate :IsGray=, :none, 2026, 11
+        deprecate :IsGray, :none, 2026, 12
+        deprecate :IsGray=, :none, 2026, 12
 
         def initialize(domain=nil, domainid=nil, instanceid=nil, edition=nil, instancename=nil, cert=nil, createtime=nil, modifytime=nil, engine=nil, httpsrewrite=nil, httpsupstreamport=nil, iscdn=nil, isgray=nil, ishttp2=nil, iswebsocket=nil, loadbalance=nil, mode=nil, privatekey=nil, sslid=nil, upstreamdomain=nil, upstreamtype=nil, srclist=nil, ports=nil, certtype=nil, upstreamscheme=nil, cls=nil, cname=nil, dnsseccname=nil, iskeepalive=nil, activecheck=nil, tlsversion=nil, ciphers=nil, ciphertemplate=nil, proxyconnecttimeout=nil, proxyreadtimeout=nil, proxysendtimeout=nil, snitype=nil, snihost=nil, weights=nil, ipheaders=nil, xffreset=nil, note=nil, upstreamhost=nil, level=nil, proxybuffer=nil, gmtype=nil, gmcerttype=nil, gmcert=nil, gmprivatekey=nil, gmenccert=nil, gmencprivatekey=nil, gmsslid=nil, labels=nil, probestatus=nil, upstreampolicy=nil, upstreamrules=nil, usecase=nil, gzip=nil, state=nil, privatevipstatus=nil, taginfos=nil, ipv6status=nil)
           @Domain = domain
@@ -18876,8 +18883,8 @@ module TencentCloud
 
         attr_accessor :Id, :Name, :ExpireTime, :SortId, :ActionType, :Redirect, :Remark, :EventId, :Strategies, :Bypass, :Domains, :JobType, :JobDateTime, :GroupIds, :LogicalOp, :PageId, :ActionRatio, :Preview
         extend Gem::Deprecate
-        deprecate :Bypass, :none, 2026, 11
-        deprecate :Bypass=, :none, 2026, 11
+        deprecate :Bypass, :none, 2026, 12
+        deprecate :Bypass=, :none, 2026, 12
 
         def initialize(id=nil, name=nil, expiretime=nil, sortid=nil, actiontype=nil, redirect=nil, remark=nil, eventid=nil, strategies=nil, bypass=nil, domains=nil, jobtype=nil, jobdatetime=nil, groupids=nil, logicalop=nil, pageid=nil, actionratio=nil, preview=nil)
           @Id = id
@@ -19478,8 +19485,8 @@ module TencentCloud
 
         attr_accessor :Domain, :RuleId, :RuleName, :RuleAction, :Strategies, :Edition, :Redirect, :Bypass, :SortId, :ExpireTime, :JobType, :JobDateTime, :Source, :Status, :PageId, :LogicalOp, :ActionRatio, :Preview
         extend Gem::Deprecate
-        deprecate :Bypass, :none, 2026, 11
-        deprecate :Bypass=, :none, 2026, 11
+        deprecate :Bypass, :none, 2026, 12
+        deprecate :Bypass=, :none, 2026, 12
 
         def initialize(domain=nil, ruleid=nil, rulename=nil, ruleaction=nil, strategies=nil, edition=nil, redirect=nil, bypass=nil, sortid=nil, expiretime=nil, jobtype=nil, jobdatetime=nil, source=nil, status=nil, pageid=nil, logicalop=nil, actionratio=nil, preview=nil)
           @Domain = domain
@@ -20407,8 +20414,8 @@ module TencentCloud
 
         attr_accessor :Domain, :IpList, :ActionType, :RuleId, :ValidTS, :InstanceId, :Edition, :SourceType, :Note, :JobType, :JobDateTime
         extend Gem::Deprecate
-        deprecate :ValidTS, :none, 2026, 11
-        deprecate :ValidTS=, :none, 2026, 11
+        deprecate :ValidTS, :none, 2026, 12
+        deprecate :ValidTS=, :none, 2026, 12
 
         def initialize(domain=nil, iplist=nil, actiontype=nil, ruleid=nil, validts=nil, instanceid=nil, edition=nil, sourcetype=nil, note=nil, jobtype=nil, jobdatetime=nil)
           @Domain = domain
@@ -21690,10 +21697,10 @@ module TencentCloud
 
         attr_accessor :Domain, :DomainId, :InstanceID, :CertType, :Cert, :PrivateKey, :SSLId, :IsCdn, :UpstreamScheme, :HttpsUpstreamPort, :HttpsRewrite, :UpstreamType, :UpstreamDomain, :SrcList, :IsHttp2, :IsWebsocket, :LoadBalance, :IsGray, :Edition, :Ports, :IsKeepAlive, :Anycast, :Weights, :ActiveCheck, :TLSVersion, :Ciphers, :CipherTemplate, :ProxyConnectTimeout, :ProxyReadTimeout, :ProxySendTimeout, :SniType, :SniHost, :IpHeaders, :XFFReset, :Note, :UpstreamHost, :ProxyBuffer, :ProbeStatus, :GmType, :GmCertType, :GmCert, :GmPrivateKey, :GmEncCert, :GmEncPrivateKey, :GmSSLId, :UpstreamPolicy, :UpstreamRules, :UseCase, :Gzip
         extend Gem::Deprecate
-        deprecate :IsGray, :none, 2026, 11
-        deprecate :IsGray=, :none, 2026, 11
-        deprecate :Anycast, :none, 2026, 11
-        deprecate :Anycast=, :none, 2026, 11
+        deprecate :IsGray, :none, 2026, 12
+        deprecate :IsGray=, :none, 2026, 12
+        deprecate :Anycast, :none, 2026, 12
+        deprecate :Anycast=, :none, 2026, 12
 
         def initialize(domain=nil, domainid=nil, instanceid=nil, certtype=nil, cert=nil, privatekey=nil, sslid=nil, iscdn=nil, upstreamscheme=nil, httpsupstreamport=nil, httpsrewrite=nil, upstreamtype=nil, upstreamdomain=nil, srclist=nil, ishttp2=nil, iswebsocket=nil, loadbalance=nil, isgray=nil, edition=nil, ports=nil, iskeepalive=nil, anycast=nil, weights=nil, activecheck=nil, tlsversion=nil, ciphers=nil, ciphertemplate=nil, proxyconnecttimeout=nil, proxyreadtimeout=nil, proxysendtimeout=nil, snitype=nil, snihost=nil, ipheaders=nil, xffreset=nil, note=nil, upstreamhost=nil, proxybuffer=nil, probestatus=nil, gmtype=nil, gmcerttype=nil, gmcert=nil, gmprivatekey=nil, gmenccert=nil, gmencprivatekey=nil, gmsslid=nil, upstreampolicy=nil, upstreamrules=nil, usecase=nil, gzip=nil)
           @Domain = domain
@@ -23668,10 +23675,10 @@ module TencentCloud
 
         attr_accessor :Context, :ListOver, :Analysis, :ColNames, :Results, :AnalysisResults, :RequestId
         extend Gem::Deprecate
-        deprecate :ColNames, :none, 2026, 11
-        deprecate :ColNames=, :none, 2026, 11
-        deprecate :AnalysisResults, :none, 2026, 11
-        deprecate :AnalysisResults=, :none, 2026, 11
+        deprecate :ColNames, :none, 2026, 12
+        deprecate :ColNames=, :none, 2026, 12
+        deprecate :AnalysisResults, :none, 2026, 12
+        deprecate :AnalysisResults=, :none, 2026, 12
 
         def initialize(context=nil, listover=nil, analysis=nil, colnames=nil, results=nil, analysisresults=nil, requestid=nil)
           @Context = context

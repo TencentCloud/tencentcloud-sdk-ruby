@@ -4527,8 +4527,8 @@ module TencentCloud
 
         attr_accessor :Id, :Uuid, :Name, :Level, :Rule, :Decription, :Operator, :IsGlobal, :Status, :CreateTime, :ModifyTime, :Hostip, :Uuids, :White, :DealOldEvents, :Description
         extend Gem::Deprecate
-        deprecate :Decription, :none, 2026, 11
-        deprecate :Decription=, :none, 2026, 11
+        deprecate :Decription, :none, 2026, 12
+        deprecate :Decription=, :none, 2026, 12
 
         def initialize(id=nil, uuid=nil, name=nil, level=nil, rule=nil, decription=nil, operator=nil, isglobal=nil, status=nil, createtime=nil, modifytime=nil, hostip=nil, uuids=nil, white=nil, dealoldevents=nil, description=nil)
           @Id = id
@@ -4647,78 +4647,68 @@ module TencentCloud
 
       # 密码破解列表实体
       class BruteAttackInfo < TencentCloud::Common::AbstractModel
-        # @param Id: 唯一Id
+        # @param Id: <p>唯一Id</p>
         # @type Id: Integer
-        # @param Uuid: 主机安全客户端唯一标识UUID
+        # @param Uuid: <p>主机安全客户端唯一标识UUID</p>
         # @type Uuid: String
-        # @param MachineIp: 主机ip
+        # @param MachineIp: <p>主机ip</p>
         # @type MachineIp: String
-        # @param MachineName: 主机名
+        # @param MachineName: <p>主机名</p>
         # @type MachineName: String
-        # @param UserName: 用户名
+        # @param UserName: <p>用户名</p>
         # @type UserName: String
-        # @param SrcIp: 来源ip
+        # @param SrcIp: <p>来源ip</p>
         # @type SrcIp: String
-        # @param Status: SUCCESS：破解成功；FAILED：破解失败
+        # @param Status: <p>SUCCESS：破解成功；FAILED：破解失败</p>
         # @type Status: String
-        # @param Country: 国家id
+        # @param Country: <p>国家id</p>
         # @type Country: Integer
-        # @param City: 城市id
+        # @param City: <p>城市id</p>
         # @type City: Integer
-        # @param Province: 省份id
+        # @param Province: <p>省份id</p>
         # @type Province: Integer
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
-        # @param BanStatus: 0 -不阻断(客户端版本不支持)
-        # 1 -已阻断
-        # 2 -阻断失败(程序异常)
-        # 3 -不阻断(内网不阻断)
-        # 4 -可用区不支持阻断
-        # 10-阻断中
-        # 81-不阻断(未开启阻断)
-        # 82-不阻断(非专业版)
-        # 83-不阻断(已加白名单)
-        # 86-不阻断(系统白名单)
-        # 87-不阻断(客户端离线)
-        # 88-不阻断(来源Ip归属相同客户)
-        # 89-不阻断(ipv6不支持阻断)
+        # @param BanStatus: <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
         # @type BanStatus: Integer
-        # @param EventType: 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+        # @param EventType: <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
         # @type EventType: Integer
-        # @param Count: 发生次数
+        # @param Count: <p>发生次数</p>
         # @type Count: Integer
-        # @param Quuid: 机器UUID
+        # @param Quuid: <p>机器UUID</p>
         # @type Quuid: String
-        # @param IsProVersion: 是否为专业版（true/false）
+        # @param IsProVersion: <p>是否为专业版（true/false）</p>
         # @type IsProVersion: Boolean
-        # @param Protocol: 被攻击的服务的用户名
+        # @param Protocol: <p>被攻击的服务的用户名</p>
         # @type Protocol: String
-        # @param Port: 端口
+        # @param Port: <p>端口</p>
         # @type Port: Integer
-        # @param ModifyTime: 最近攻击时间
+        # @param ModifyTime: <p>最近攻击时间</p>
         # @type ModifyTime: String
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param DataStatus: 0：待处理，1：忽略，5：已处理，6：加入白名单
+        # @param DataStatus: <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
         # @type DataStatus: Integer
-        # @param MachineExtraInfo: 附加信息
+        # @param MachineExtraInfo: <p>附加信息</p>
         # @type MachineExtraInfo: :class:`Tencentcloud::Cwp.v20180228.models.MachineExtraInfo`
-        # @param Location: 地理位置中文名
+        # @param Location: <p>地理位置中文名</p>
         # @type Location: String
-        # @param RiskLevel: 威胁等级：0低危，1中危，2高危
+        # @param RiskLevel: <p>威胁等级：0低危，1中危，2高危</p>
         # @type RiskLevel: Integer
-        # @param DataFrom: 事件来源：0--阻断规则，1--威胁情报
+        # @param DataFrom: <p>事件来源：0--阻断规则，1--威胁情报</p>
         # @type DataFrom: Integer
-        # @param AttackStatusDesc: 破解状态说明
+        # @param AttackStatusDesc: <p>破解状态说明</p>
         # @type AttackStatusDesc: String
-        # @param BanExpiredTime: 阻断过期时间（仅阻断中事件有效）
+        # @param BanExpiredTime: <p>阻断过期时间（仅阻断中事件有效）</p>
         # @type BanExpiredTime: String
-        # @param IPAnalyse: IP分析
+        # @param IPAnalyse: <p>IP分析</p>
         # @type IPAnalyse: :class:`Tencentcloud::Cwp.v20180228.models.IPAnalyse`
+        # @param MachineType: <p>机器类型</p>
+        # @type MachineType: String
 
-        attr_accessor :Id, :Uuid, :MachineIp, :MachineName, :UserName, :SrcIp, :Status, :Country, :City, :Province, :CreateTime, :BanStatus, :EventType, :Count, :Quuid, :IsProVersion, :Protocol, :Port, :ModifyTime, :InstanceId, :DataStatus, :MachineExtraInfo, :Location, :RiskLevel, :DataFrom, :AttackStatusDesc, :BanExpiredTime, :IPAnalyse
+        attr_accessor :Id, :Uuid, :MachineIp, :MachineName, :UserName, :SrcIp, :Status, :Country, :City, :Province, :CreateTime, :BanStatus, :EventType, :Count, :Quuid, :IsProVersion, :Protocol, :Port, :ModifyTime, :InstanceId, :DataStatus, :MachineExtraInfo, :Location, :RiskLevel, :DataFrom, :AttackStatusDesc, :BanExpiredTime, :IPAnalyse, :MachineType
 
-        def initialize(id=nil, uuid=nil, machineip=nil, machinename=nil, username=nil, srcip=nil, status=nil, country=nil, city=nil, province=nil, createtime=nil, banstatus=nil, eventtype=nil, count=nil, quuid=nil, isproversion=nil, protocol=nil, port=nil, modifytime=nil, instanceid=nil, datastatus=nil, machineextrainfo=nil, location=nil, risklevel=nil, datafrom=nil, attackstatusdesc=nil, banexpiredtime=nil, ipanalyse=nil)
+        def initialize(id=nil, uuid=nil, machineip=nil, machinename=nil, username=nil, srcip=nil, status=nil, country=nil, city=nil, province=nil, createtime=nil, banstatus=nil, eventtype=nil, count=nil, quuid=nil, isproversion=nil, protocol=nil, port=nil, modifytime=nil, instanceid=nil, datastatus=nil, machineextrainfo=nil, location=nil, risklevel=nil, datafrom=nil, attackstatusdesc=nil, banexpiredtime=nil, ipanalyse=nil, machinetype=nil)
           @Id = id
           @Uuid = uuid
           @MachineIp = machineip
@@ -4747,6 +4737,7 @@ module TencentCloud
           @AttackStatusDesc = attackstatusdesc
           @BanExpiredTime = banexpiredtime
           @IPAnalyse = ipanalyse
+          @MachineType = machinetype
         end
 
         def deserialize(params)
@@ -4784,6 +4775,7 @@ module TencentCloud
             @IPAnalyse = IPAnalyse.new
             @IPAnalyse.deserialize(params['IPAnalyse'])
           end
+          @MachineType = params['MachineType']
         end
       end
 
@@ -17442,16 +17434,16 @@ module TencentCloud
 
         attr_accessor :MachineCnt, :TencentCloudMachineCnt, :AliCloudMachineCnt, :BaiduCloudMachineCnt, :IDCMachineCnt, :OtherCloudMachineCnt, :ProtectMachineCnt, :BaseMachineCnt, :SpecialtyMachineCnt, :FlagshipMachineCnt, :RiskMachineCnt, :CompareYesterdayRiskMachineCnt, :CompareYesterdayNotProtectMachineCnt, :CompareYesterdayDeadlineMachineCnt, :DeadlineMachineCnt, :NotProtectMachineCnt, :LHGeneralDiscountCnt, :CompareYesterdayMachineCnt, :MachineDestroyAfterOfflineHours, :CloudFrom, :RequestId
         extend Gem::Deprecate
-        deprecate :TencentCloudMachineCnt, :none, 2026, 11
-        deprecate :TencentCloudMachineCnt=, :none, 2026, 11
-        deprecate :AliCloudMachineCnt, :none, 2026, 11
-        deprecate :AliCloudMachineCnt=, :none, 2026, 11
-        deprecate :BaiduCloudMachineCnt, :none, 2026, 11
-        deprecate :BaiduCloudMachineCnt=, :none, 2026, 11
-        deprecate :IDCMachineCnt, :none, 2026, 11
-        deprecate :IDCMachineCnt=, :none, 2026, 11
-        deprecate :OtherCloudMachineCnt, :none, 2026, 11
-        deprecate :OtherCloudMachineCnt=, :none, 2026, 11
+        deprecate :TencentCloudMachineCnt, :none, 2026, 12
+        deprecate :TencentCloudMachineCnt=, :none, 2026, 12
+        deprecate :AliCloudMachineCnt, :none, 2026, 12
+        deprecate :AliCloudMachineCnt=, :none, 2026, 12
+        deprecate :BaiduCloudMachineCnt, :none, 2026, 12
+        deprecate :BaiduCloudMachineCnt=, :none, 2026, 12
+        deprecate :IDCMachineCnt, :none, 2026, 12
+        deprecate :IDCMachineCnt=, :none, 2026, 12
+        deprecate :OtherCloudMachineCnt, :none, 2026, 12
+        deprecate :OtherCloudMachineCnt=, :none, 2026, 12
 
         def initialize(machinecnt=nil, tencentcloudmachinecnt=nil, alicloudmachinecnt=nil, baiducloudmachinecnt=nil, idcmachinecnt=nil, othercloudmachinecnt=nil, protectmachinecnt=nil, basemachinecnt=nil, specialtymachinecnt=nil, flagshipmachinecnt=nil, riskmachinecnt=nil, compareyesterdayriskmachinecnt=nil, compareyesterdaynotprotectmachinecnt=nil, compareyesterdaydeadlinemachinecnt=nil, deadlinemachinecnt=nil, notprotectmachinecnt=nil, lhgeneraldiscountcnt=nil, compareyesterdaymachinecnt=nil, machinedestroyafterofflinehours=nil, cloudfrom=nil, requestid=nil)
           @MachineCnt = machinecnt
@@ -28977,10 +28969,10 @@ module TencentCloud
 
         attr_accessor :Filters, :Fileds, :Fields, :Where
         extend Gem::Deprecate
-        deprecate :Fileds, :none, 2026, 11
-        deprecate :Fileds=, :none, 2026, 11
-        deprecate :Fields, :none, 2026, 11
-        deprecate :Fields=, :none, 2026, 11
+        deprecate :Fileds, :none, 2026, 12
+        deprecate :Fileds=, :none, 2026, 12
+        deprecate :Fields, :none, 2026, 12
+        deprecate :Fields=, :none, 2026, 12
 
         def initialize(filters=nil, fileds=nil, fields=nil, where=nil)
           @Filters = filters
@@ -31561,10 +31553,12 @@ module TencentCloud
         # @type SuggestScheme: String
         # @param RecentLoginList: <p>最近登录历史</p>
         # @type RecentLoginList: Array
+        # @param MachineType: <p>机器类型</p>
+        # @type MachineType: String
 
-        attr_accessor :Id, :Uuid, :MachineIp, :MachineName, :UserName, :SrcIp, :Status, :Country, :City, :Province, :LoginTime, :ModifyTime, :IsRiskArea, :IsRiskUser, :IsRiskTime, :IsRiskSrcIp, :RiskLevel, :Location, :Quuid, :Desc, :MachineExtraInfo, :Port, :IPAnalyse, :HitRule, :HitRuleName, :AlertCount, :FirstDiscoverTime, :LastDiscoverTime, :HarmDescribe, :SuggestScheme, :RecentLoginList
+        attr_accessor :Id, :Uuid, :MachineIp, :MachineName, :UserName, :SrcIp, :Status, :Country, :City, :Province, :LoginTime, :ModifyTime, :IsRiskArea, :IsRiskUser, :IsRiskTime, :IsRiskSrcIp, :RiskLevel, :Location, :Quuid, :Desc, :MachineExtraInfo, :Port, :IPAnalyse, :HitRule, :HitRuleName, :AlertCount, :FirstDiscoverTime, :LastDiscoverTime, :HarmDescribe, :SuggestScheme, :RecentLoginList, :MachineType
 
-        def initialize(id=nil, uuid=nil, machineip=nil, machinename=nil, username=nil, srcip=nil, status=nil, country=nil, city=nil, province=nil, logintime=nil, modifytime=nil, isriskarea=nil, isriskuser=nil, isrisktime=nil, isrisksrcip=nil, risklevel=nil, location=nil, quuid=nil, desc=nil, machineextrainfo=nil, port=nil, ipanalyse=nil, hitrule=nil, hitrulename=nil, alertcount=nil, firstdiscovertime=nil, lastdiscovertime=nil, harmdescribe=nil, suggestscheme=nil, recentloginlist=nil)
+        def initialize(id=nil, uuid=nil, machineip=nil, machinename=nil, username=nil, srcip=nil, status=nil, country=nil, city=nil, province=nil, logintime=nil, modifytime=nil, isriskarea=nil, isriskuser=nil, isrisktime=nil, isrisksrcip=nil, risklevel=nil, location=nil, quuid=nil, desc=nil, machineextrainfo=nil, port=nil, ipanalyse=nil, hitrule=nil, hitrulename=nil, alertcount=nil, firstdiscovertime=nil, lastdiscovertime=nil, harmdescribe=nil, suggestscheme=nil, recentloginlist=nil, machinetype=nil)
           @Id = id
           @Uuid = uuid
           @MachineIp = machineip
@@ -31596,6 +31590,7 @@ module TencentCloud
           @HarmDescribe = harmdescribe
           @SuggestScheme = suggestscheme
           @RecentLoginList = recentloginlist
+          @MachineType = machinetype
         end
 
         def deserialize(params)
@@ -31643,6 +31638,7 @@ module TencentCloud
               @RecentLoginList << recentloginitem_tmp
             end
           end
+          @MachineType = params['MachineType']
         end
       end
 

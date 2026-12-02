@@ -258,8 +258,8 @@ module TencentCloud
 
         attr_accessor :Commands, :StorageMounts, :EnvVars, :Docker, :OutputRedirect, :JobType, :TaskType
         extend Gem::Deprecate
-        deprecate :JobType, :none, 2026, 11
-        deprecate :JobType=, :none, 2026, 11
+        deprecate :JobType, :none, 2026, 12
+        deprecate :JobType=, :none, 2026, 12
 
         def initialize(commands=nil, storagemounts=nil, envvars=nil, docker=nil, outputredirect=nil, jobtype=nil, tasktype=nil)
           @Commands = commands
@@ -3947,12 +3947,18 @@ module TencentCloud
         # @param InstanceId: 节点实例ID。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceId: String
+        # @param PrivateIp: 节点内网IP。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PrivateIp: String
         # @param Zone: 节点所在可用区信息。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Zone: String
         # @param NodeState: 节点状态。<li>SUBMITTED：已完成提交。</li><li>CREATING：创建中。</li><li>CREATED：完成创建。</li><li>INITING：初始化中。</li><li>INIT_FAILED：初始化失败。</li><li>RUNNING：运行中。</li><li>DELETING：销毁中。</li>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NodeState: String
+        # @param HealthStatus: 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HealthStatus: String
         # @param ImageId: 镜像ID。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ImageId: String
@@ -3975,13 +3981,15 @@ module TencentCloud
         # @param CreateTime: 节点的创建时间
         # @type CreateTime: String
 
-        attr_accessor :ClusterId, :InstanceId, :Zone, :NodeState, :ImageId, :QueueName, :NodeRole, :NodeType, :NodeId, :NodeAllocateState, :NodeName, :CreateTime
+        attr_accessor :ClusterId, :InstanceId, :PrivateIp, :Zone, :NodeState, :HealthStatus, :ImageId, :QueueName, :NodeRole, :NodeType, :NodeId, :NodeAllocateState, :NodeName, :CreateTime
 
-        def initialize(clusterid=nil, instanceid=nil, zone=nil, nodestate=nil, imageid=nil, queuename=nil, noderole=nil, nodetype=nil, nodeid=nil, nodeallocatestate=nil, nodename=nil, createtime=nil)
+        def initialize(clusterid=nil, instanceid=nil, privateip=nil, zone=nil, nodestate=nil, healthstatus=nil, imageid=nil, queuename=nil, noderole=nil, nodetype=nil, nodeid=nil, nodeallocatestate=nil, nodename=nil, createtime=nil)
           @ClusterId = clusterid
           @InstanceId = instanceid
+          @PrivateIp = privateip
           @Zone = zone
           @NodeState = nodestate
+          @HealthStatus = healthstatus
           @ImageId = imageid
           @QueueName = queuename
           @NodeRole = noderole
@@ -3995,8 +4003,10 @@ module TencentCloud
         def deserialize(params)
           @ClusterId = params['ClusterId']
           @InstanceId = params['InstanceId']
+          @PrivateIp = params['PrivateIp']
           @Zone = params['Zone']
           @NodeState = params['NodeState']
+          @HealthStatus = params['HealthStatus']
           @ImageId = params['ImageId']
           @QueueName = params['QueueName']
           @NodeRole = params['NodeRole']

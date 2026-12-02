@@ -152,6 +152,8 @@ module TencentCloud
       class AIAgentCredentialLocation < TencentCloud::Common::AbstractModel
         # @param InstanceID: <p>实例 ID</p>
         # @type InstanceID: String
+        # @param InstanceName: <p>实例名称</p>
+        # @type InstanceName: String
         # @param ContainerID: <p>容器 ID</p>
         # @type ContainerID: String
         # @param Path: <p>凭据所在路径</p>
@@ -165,10 +167,11 @@ module TencentCloud
         # @param DelegateID: <p>凭据托管 ID</p>
         # @type DelegateID: Integer
 
-        attr_accessor :InstanceID, :ContainerID, :Path, :Line, :Content, :Status, :DelegateID
+        attr_accessor :InstanceID, :InstanceName, :ContainerID, :Path, :Line, :Content, :Status, :DelegateID
 
-        def initialize(instanceid=nil, containerid=nil, path=nil, line=nil, content=nil, status=nil, delegateid=nil)
+        def initialize(instanceid=nil, instancename=nil, containerid=nil, path=nil, line=nil, content=nil, status=nil, delegateid=nil)
           @InstanceID = instanceid
+          @InstanceName = instancename
           @ContainerID = containerid
           @Path = path
           @Line = line
@@ -179,6 +182,7 @@ module TencentCloud
 
         def deserialize(params)
           @InstanceID = params['InstanceID']
+          @InstanceName = params['InstanceName']
           @ContainerID = params['ContainerID']
           @Path = params['Path']
           @Line = params['Line']
@@ -7999,16 +8003,16 @@ module TencentCloud
 
         attr_accessor :AppID, :AssetId, :ContainerId, :ContainerName, :RunStatus, :NodeId, :NodeType, :PodUid, :PodName, :ImageId, :ImageName, :IsolateStatus, :RiskEventCriticalCount, :RiskEventHighCount, :RiskEventMiddleCount, :RiskEventLowCount, :CreateTime, :AlarmCount
         extend Gem::Deprecate
-        deprecate :AssetId, :none, 2026, 11
-        deprecate :AssetId=, :none, 2026, 11
-        deprecate :RiskEventCriticalCount, :none, 2026, 11
-        deprecate :RiskEventCriticalCount=, :none, 2026, 11
-        deprecate :RiskEventHighCount, :none, 2026, 11
-        deprecate :RiskEventHighCount=, :none, 2026, 11
-        deprecate :RiskEventMiddleCount, :none, 2026, 11
-        deprecate :RiskEventMiddleCount=, :none, 2026, 11
-        deprecate :RiskEventLowCount, :none, 2026, 11
-        deprecate :RiskEventLowCount=, :none, 2026, 11
+        deprecate :AssetId, :none, 2026, 12
+        deprecate :AssetId=, :none, 2026, 12
+        deprecate :RiskEventCriticalCount, :none, 2026, 12
+        deprecate :RiskEventCriticalCount=, :none, 2026, 12
+        deprecate :RiskEventHighCount, :none, 2026, 12
+        deprecate :RiskEventHighCount=, :none, 2026, 12
+        deprecate :RiskEventMiddleCount, :none, 2026, 12
+        deprecate :RiskEventMiddleCount=, :none, 2026, 12
+        deprecate :RiskEventLowCount, :none, 2026, 12
+        deprecate :RiskEventLowCount=, :none, 2026, 12
 
         def initialize(appid=nil, assetid=nil, containerid=nil, containername=nil, runstatus=nil, nodeid=nil, nodetype=nil, poduid=nil, podname=nil, imageid=nil, imagename=nil, isolatestatus=nil, riskeventcriticalcount=nil, riskeventhighcount=nil, riskeventmiddlecount=nil, riskeventlowcount=nil, createtime=nil, alarmcount=nil)
           @AppID = appid
@@ -8193,30 +8197,30 @@ module TencentCloud
 
         attr_accessor :AppID, :AssetId, :ClusterId, :ClusterName, :ClusterType, :AlarmEventCriticalCount, :AlarmEventHighCount, :AlarmEventMiddleCount, :AlarmEventLowCount, :RiskEventCriticalCount, :RiskEventHighCount, :RiskEventMiddleCount, :RiskEventLowCount, :NodeCount, :OfflineNodeCount, :UninstallNodeCount, :TotalCoresCount, :DefendCoresCount, :AuditLogSwitchStatus, :DefendStatus, :RunStatus, :Region, :Version, :LastAssetSyncTime, :LastRiskCheckTime, :RiskStatus, :Tags, :OwnerName, :FailMessage, :RunSubStatus, :AccessedStatus, :AccessedSubStatus, :ClusterCaMD5, :AssetSyncStatus, :RiskConfigCount, :AccessFailedMessage, :RegionName, :RegionNameEn, :UnboundUltimateNodeCount, :TagItems, :TagModifyInfo, :NormalNodeCount, :AuditLogFailedInfo
         extend Gem::Deprecate
-        deprecate :AssetId, :none, 2026, 11
-        deprecate :AssetId=, :none, 2026, 11
-        deprecate :AlarmEventCriticalCount, :none, 2026, 11
-        deprecate :AlarmEventCriticalCount=, :none, 2026, 11
-        deprecate :AlarmEventHighCount, :none, 2026, 11
-        deprecate :AlarmEventHighCount=, :none, 2026, 11
-        deprecate :AlarmEventMiddleCount, :none, 2026, 11
-        deprecate :AlarmEventMiddleCount=, :none, 2026, 11
-        deprecate :AlarmEventLowCount, :none, 2026, 11
-        deprecate :AlarmEventLowCount=, :none, 2026, 11
-        deprecate :RiskEventCriticalCount, :none, 2026, 11
-        deprecate :RiskEventCriticalCount=, :none, 2026, 11
-        deprecate :RiskEventHighCount, :none, 2026, 11
-        deprecate :RiskEventHighCount=, :none, 2026, 11
-        deprecate :RiskEventMiddleCount, :none, 2026, 11
-        deprecate :RiskEventMiddleCount=, :none, 2026, 11
-        deprecate :RiskEventLowCount, :none, 2026, 11
-        deprecate :RiskEventLowCount=, :none, 2026, 11
-        deprecate :DefendCoresCount, :none, 2026, 11
-        deprecate :DefendCoresCount=, :none, 2026, 11
-        deprecate :RiskConfigCount, :none, 2026, 11
-        deprecate :RiskConfigCount=, :none, 2026, 11
-        deprecate :AccessFailedMessage, :none, 2026, 11
-        deprecate :AccessFailedMessage=, :none, 2026, 11
+        deprecate :AssetId, :none, 2026, 12
+        deprecate :AssetId=, :none, 2026, 12
+        deprecate :AlarmEventCriticalCount, :none, 2026, 12
+        deprecate :AlarmEventCriticalCount=, :none, 2026, 12
+        deprecate :AlarmEventHighCount, :none, 2026, 12
+        deprecate :AlarmEventHighCount=, :none, 2026, 12
+        deprecate :AlarmEventMiddleCount, :none, 2026, 12
+        deprecate :AlarmEventMiddleCount=, :none, 2026, 12
+        deprecate :AlarmEventLowCount, :none, 2026, 12
+        deprecate :AlarmEventLowCount=, :none, 2026, 12
+        deprecate :RiskEventCriticalCount, :none, 2026, 12
+        deprecate :RiskEventCriticalCount=, :none, 2026, 12
+        deprecate :RiskEventHighCount, :none, 2026, 12
+        deprecate :RiskEventHighCount=, :none, 2026, 12
+        deprecate :RiskEventMiddleCount, :none, 2026, 12
+        deprecate :RiskEventMiddleCount=, :none, 2026, 12
+        deprecate :RiskEventLowCount, :none, 2026, 12
+        deprecate :RiskEventLowCount=, :none, 2026, 12
+        deprecate :DefendCoresCount, :none, 2026, 12
+        deprecate :DefendCoresCount=, :none, 2026, 12
+        deprecate :RiskConfigCount, :none, 2026, 12
+        deprecate :RiskConfigCount=, :none, 2026, 12
+        deprecate :AccessFailedMessage, :none, 2026, 12
+        deprecate :AccessFailedMessage=, :none, 2026, 12
 
         def initialize(appid=nil, assetid=nil, clusterid=nil, clustername=nil, clustertype=nil, alarmeventcriticalcount=nil, alarmeventhighcount=nil, alarmeventmiddlecount=nil, alarmeventlowcount=nil, riskeventcriticalcount=nil, riskeventhighcount=nil, riskeventmiddlecount=nil, riskeventlowcount=nil, nodecount=nil, offlinenodecount=nil, uninstallnodecount=nil, totalcorescount=nil, defendcorescount=nil, auditlogswitchstatus=nil, defendstatus=nil, runstatus=nil, region=nil, version=nil, lastassetsynctime=nil, lastriskchecktime=nil, riskstatus=nil, tags=nil, ownername=nil, failmessage=nil, runsubstatus=nil, accessedstatus=nil, accessedsubstatus=nil, clustercamd5=nil, assetsyncstatus=nil, riskconfigcount=nil, accessfailedmessage=nil, regionname=nil, regionnameen=nil, unboundultimatenodecount=nil, tagitems=nil, tagmodifyinfo=nil, normalnodecount=nil, auditlogfailedinfo=nil)
           @AppID = appid
@@ -8345,8 +8349,8 @@ module TencentCloud
 
         attr_accessor :AppID, :Name, :Label, :CreateTime, :AssetId, :UniqueID
         extend Gem::Deprecate
-        deprecate :AssetId, :none, 2026, 11
-        deprecate :AssetId=, :none, 2026, 11
+        deprecate :AssetId, :none, 2026, 12
+        deprecate :AssetId=, :none, 2026, 12
 
         def initialize(appid=nil, name=nil, label=nil, createtime=nil, assetid=nil, uniqueid=nil)
           @AppID = appid
@@ -8407,8 +8411,8 @@ module TencentCloud
 
         attr_accessor :AssetId, :AppID, :NodeId, :NodeName, :PublicIP, :InternalIP, :NodeType, :CoresCount, :Tags, :RunStatus, :IsNew, :UniqueID, :ClientStatus, :InstanceId
         extend Gem::Deprecate
-        deprecate :AssetId, :none, 2026, 11
-        deprecate :AssetId=, :none, 2026, 11
+        deprecate :AssetId, :none, 2026, 12
+        deprecate :AssetId=, :none, 2026, 12
 
         def initialize(assetid=nil, appid=nil, nodeid=nil, nodename=nil, publicip=nil, internalip=nil, nodetype=nil, corescount=nil, tags=nil, runstatus=nil, isnew=nil, uniqueid=nil, clientstatus=nil, instanceid=nil)
           @AssetId = assetid
@@ -8500,26 +8504,26 @@ module TencentCloud
 
         attr_accessor :AssetId, :AppID, :PodUid, :PodName, :PodIPs, :RunStatus, :DefendCoresCount, :NodeId, :NodeType, :WorkloadName, :WorkloadType, :Namespace, :CreateTime, :UniqueID, :RiskEventCriticalCount, :RiskEventHighCount, :RiskEventMiddleCount, :RiskEventLowCount, :AlarmEventCriticalCount, :AlarmEventHighCount, :AlarmEventMiddleCount, :AlarmEventLowCount, :ContainerList, :AlarmCount, :CoresCount
         extend Gem::Deprecate
-        deprecate :AssetId, :none, 2026, 11
-        deprecate :AssetId=, :none, 2026, 11
-        deprecate :DefendCoresCount, :none, 2026, 11
-        deprecate :DefendCoresCount=, :none, 2026, 11
-        deprecate :RiskEventCriticalCount, :none, 2026, 11
-        deprecate :RiskEventCriticalCount=, :none, 2026, 11
-        deprecate :RiskEventHighCount, :none, 2026, 11
-        deprecate :RiskEventHighCount=, :none, 2026, 11
-        deprecate :RiskEventMiddleCount, :none, 2026, 11
-        deprecate :RiskEventMiddleCount=, :none, 2026, 11
-        deprecate :RiskEventLowCount, :none, 2026, 11
-        deprecate :RiskEventLowCount=, :none, 2026, 11
-        deprecate :AlarmEventCriticalCount, :none, 2026, 11
-        deprecate :AlarmEventCriticalCount=, :none, 2026, 11
-        deprecate :AlarmEventHighCount, :none, 2026, 11
-        deprecate :AlarmEventHighCount=, :none, 2026, 11
-        deprecate :AlarmEventMiddleCount, :none, 2026, 11
-        deprecate :AlarmEventMiddleCount=, :none, 2026, 11
-        deprecate :AlarmEventLowCount, :none, 2026, 11
-        deprecate :AlarmEventLowCount=, :none, 2026, 11
+        deprecate :AssetId, :none, 2026, 12
+        deprecate :AssetId=, :none, 2026, 12
+        deprecate :DefendCoresCount, :none, 2026, 12
+        deprecate :DefendCoresCount=, :none, 2026, 12
+        deprecate :RiskEventCriticalCount, :none, 2026, 12
+        deprecate :RiskEventCriticalCount=, :none, 2026, 12
+        deprecate :RiskEventHighCount, :none, 2026, 12
+        deprecate :RiskEventHighCount=, :none, 2026, 12
+        deprecate :RiskEventMiddleCount, :none, 2026, 12
+        deprecate :RiskEventMiddleCount=, :none, 2026, 12
+        deprecate :RiskEventLowCount, :none, 2026, 12
+        deprecate :RiskEventLowCount=, :none, 2026, 12
+        deprecate :AlarmEventCriticalCount, :none, 2026, 12
+        deprecate :AlarmEventCriticalCount=, :none, 2026, 12
+        deprecate :AlarmEventHighCount, :none, 2026, 12
+        deprecate :AlarmEventHighCount=, :none, 2026, 12
+        deprecate :AlarmEventMiddleCount, :none, 2026, 12
+        deprecate :AlarmEventMiddleCount=, :none, 2026, 12
+        deprecate :AlarmEventLowCount, :none, 2026, 12
+        deprecate :AlarmEventLowCount=, :none, 2026, 12
 
         def initialize(assetid=nil, appid=nil, poduid=nil, podname=nil, podips=nil, runstatus=nil, defendcorescount=nil, nodeid=nil, nodetype=nil, workloadname=nil, workloadtype=nil, namespace=nil, createtime=nil, uniqueid=nil, riskeventcriticalcount=nil, riskeventhighcount=nil, riskeventmiddlecount=nil, riskeventlowcount=nil, alarmeventcriticalcount=nil, alarmeventhighcount=nil, alarmeventmiddlecount=nil, alarmeventlowcount=nil, containerlist=nil, alarmcount=nil, corescount=nil)
           @AssetId = assetid
@@ -8612,8 +8616,8 @@ module TencentCloud
 
         attr_accessor :AppID, :AssetId, :Name, :SelectorLabel, :Namespace, :CreateTime, :ServiceUniqueID, :ServiceType, :ClusterIP, :ExternalIP, :Ports
         extend Gem::Deprecate
-        deprecate :AssetId, :none, 2026, 11
-        deprecate :AssetId=, :none, 2026, 11
+        deprecate :AssetId, :none, 2026, 12
+        deprecate :AssetId=, :none, 2026, 12
 
         def initialize(appid=nil, assetid=nil, name=nil, selectorlabel=nil, namespace=nil, createtime=nil, serviceuniqueid=nil, servicetype=nil, clusterip=nil, externalip=nil, ports=nil)
           @AppID = appid
@@ -10297,8 +10301,8 @@ module TencentCloud
 
         attr_accessor :CategoryId, :CategoryName, :RuleSet
         extend Gem::Deprecate
-        deprecate :RuleSet, :none, 2026, 11
-        deprecate :RuleSet=, :none, 2026, 11
+        deprecate :RuleSet, :none, 2026, 12
+        deprecate :RuleSet=, :none, 2026, 12
 
         def initialize(categoryid=nil, categoryname=nil, ruleset=nil)
           @CategoryId = categoryid
@@ -12164,8 +12168,8 @@ module TencentCloud
 
         attr_accessor :MemberId, :ClusterAssetIds, :ClusterCaMD5List
         extend Gem::Deprecate
-        deprecate :ClusterAssetIds, :none, 2026, 11
-        deprecate :ClusterAssetIds=, :none, 2026, 11
+        deprecate :ClusterAssetIds, :none, 2026, 12
+        deprecate :ClusterAssetIds=, :none, 2026, 12
 
         def initialize(memberid=nil, clusterassetids=nil, clustercamd5list=nil)
           @MemberId = memberid
@@ -17518,8 +17522,8 @@ module TencentCloud
 
         attr_accessor :MemberId, :OperatedMemberId, :ClusterAssetIds, :ClusterCaMD5List
         extend Gem::Deprecate
-        deprecate :ClusterAssetIds, :none, 2026, 11
-        deprecate :ClusterAssetIds=, :none, 2026, 11
+        deprecate :ClusterAssetIds, :none, 2026, 12
+        deprecate :ClusterAssetIds=, :none, 2026, 12
 
         def initialize(memberid=nil, operatedmemberid=nil, clusterassetids=nil, clustercamd5list=nil)
           @MemberId = memberid
@@ -19796,10 +19800,10 @@ module TencentCloud
 
         attr_accessor :AILinkEnable, :RuleScopeDeep, :RuleScopeBalanced, :RuleScopePrecise, :Scope, :Quuids, :ExcludeQuuids, :AutoInclude, :TagIDs, :TCSSScope, :ClusterIDs, :ExcludeClusterIDs, :InstanceIds, :ExcludeInstanceIds, :RequestId
         extend Gem::Deprecate
-        deprecate :Quuids, :none, 2026, 11
-        deprecate :Quuids=, :none, 2026, 11
-        deprecate :ExcludeQuuids, :none, 2026, 11
-        deprecate :ExcludeQuuids=, :none, 2026, 11
+        deprecate :Quuids, :none, 2026, 12
+        deprecate :Quuids=, :none, 2026, 12
+        deprecate :ExcludeQuuids, :none, 2026, 12
+        deprecate :ExcludeQuuids=, :none, 2026, 12
 
         def initialize(ailinkenable=nil, rulescopedeep=nil, rulescopebalanced=nil, rulescopeprecise=nil, scope=nil, quuids=nil, excludequuids=nil, autoinclude=nil, tagids=nil, tcssscope=nil, clusterids=nil, excludeclusterids=nil, instanceids=nil, excludeinstanceids=nil, requestid=nil)
           @AILinkEnable = ailinkenable
@@ -27297,14 +27301,14 @@ module TencentCloud
 
         attr_accessor :AppID, :ContainerId, :Cmd, :CreateTime, :RunStatus, :IsolateStatus, :RiskEventCriticalCount, :RiskEventHighCount, :RiskEventMiddleCount, :RiskEventLowCount, :ImageName, :ImageId, :ImageSize, :ImageCreateTime, :NodeName, :NodeInternalIP, :NodeRunStatus, :Mounts, :NetworkName, :NetworkMode, :NetworkId, :EndpointId, :Gateway, :IPv4, :IPv6, :MAC, :ContainerName, :NodeInstanceId, :NodeType, :NodeUniqueID, :ClusterCaMD5, :EnableLinkImage, :RequestId
         extend Gem::Deprecate
-        deprecate :RiskEventCriticalCount, :none, 2026, 11
-        deprecate :RiskEventCriticalCount=, :none, 2026, 11
-        deprecate :RiskEventHighCount, :none, 2026, 11
-        deprecate :RiskEventHighCount=, :none, 2026, 11
-        deprecate :RiskEventMiddleCount, :none, 2026, 11
-        deprecate :RiskEventMiddleCount=, :none, 2026, 11
-        deprecate :RiskEventLowCount, :none, 2026, 11
-        deprecate :RiskEventLowCount=, :none, 2026, 11
+        deprecate :RiskEventCriticalCount, :none, 2026, 12
+        deprecate :RiskEventCriticalCount=, :none, 2026, 12
+        deprecate :RiskEventHighCount, :none, 2026, 12
+        deprecate :RiskEventHighCount=, :none, 2026, 12
+        deprecate :RiskEventMiddleCount, :none, 2026, 12
+        deprecate :RiskEventMiddleCount=, :none, 2026, 12
+        deprecate :RiskEventLowCount, :none, 2026, 12
+        deprecate :RiskEventLowCount=, :none, 2026, 12
 
         def initialize(appid=nil, containerid=nil, cmd=nil, createtime=nil, runstatus=nil, isolatestatus=nil, riskeventcriticalcount=nil, riskeventhighcount=nil, riskeventmiddlecount=nil, riskeventlowcount=nil, imagename=nil, imageid=nil, imagesize=nil, imagecreatetime=nil, nodename=nil, nodeinternalip=nil, noderunstatus=nil, mounts=nil, networkname=nil, networkmode=nil, networkid=nil, endpointid=nil, gateway=nil, ipv4=nil, ipv6=nil, mac=nil, containername=nil, nodeinstanceid=nil, nodetype=nil, nodeuniqueid=nil, clustercamd5=nil, enablelinkimage=nil, requestid=nil)
           @AppID = appid
@@ -27399,8 +27403,8 @@ module TencentCloud
 
         attr_accessor :ClusterAssetId, :MemberId, :Filter, :ClusterCaMD5
         extend Gem::Deprecate
-        deprecate :ClusterAssetId, :none, 2026, 11
-        deprecate :ClusterAssetId=, :none, 2026, 11
+        deprecate :ClusterAssetId, :none, 2026, 12
+        deprecate :ClusterAssetId=, :none, 2026, 12
 
         def initialize(clusterassetid=nil, memberid=nil, filter=nil, clustercamd5=nil)
           @ClusterAssetId = clusterassetid
@@ -27615,8 +27619,8 @@ module TencentCloud
 
         attr_accessor :ClusterAssetId, :MemberId, :ClusterCaMD5
         extend Gem::Deprecate
-        deprecate :ClusterAssetId, :none, 2026, 11
-        deprecate :ClusterAssetId=, :none, 2026, 11
+        deprecate :ClusterAssetId, :none, 2026, 12
+        deprecate :ClusterAssetId=, :none, 2026, 12
 
         def initialize(clusterassetid=nil, memberid=nil, clustercamd5=nil)
           @ClusterAssetId = clusterassetid
@@ -27790,8 +27794,8 @@ module TencentCloud
 
         attr_accessor :ClusterAssetId, :Filter, :MemberId, :ClusterCaMD5
         extend Gem::Deprecate
-        deprecate :ClusterAssetId, :none, 2026, 11
-        deprecate :ClusterAssetId=, :none, 2026, 11
+        deprecate :ClusterAssetId, :none, 2026, 12
+        deprecate :ClusterAssetId=, :none, 2026, 12
 
         def initialize(clusterassetid=nil, filter=nil, memberid=nil, clustercamd5=nil)
           @ClusterAssetId = clusterassetid
@@ -27855,8 +27859,8 @@ module TencentCloud
 
         attr_accessor :ClusterAssetId, :MemberId, :Filter, :ClusterCaMD5
         extend Gem::Deprecate
-        deprecate :ClusterAssetId, :none, 2026, 11
-        deprecate :ClusterAssetId=, :none, 2026, 11
+        deprecate :ClusterAssetId, :none, 2026, 12
+        deprecate :ClusterAssetId=, :none, 2026, 12
 
         def initialize(clusterassetid=nil, memberid=nil, filter=nil, clustercamd5=nil)
           @ClusterAssetId = clusterassetid
@@ -28198,8 +28202,8 @@ module TencentCloud
 
         attr_accessor :ClusterAssetId, :MemberId, :Filter, :ClusterCaMD5
         extend Gem::Deprecate
-        deprecate :ClusterAssetId, :none, 2026, 11
-        deprecate :ClusterAssetId=, :none, 2026, 11
+        deprecate :ClusterAssetId, :none, 2026, 12
+        deprecate :ClusterAssetId=, :none, 2026, 12
 
         def initialize(clusterassetid=nil, memberid=nil, filter=nil, clustercamd5=nil)
           @ClusterAssetId = clusterassetid
@@ -28269,8 +28273,8 @@ module TencentCloud
 
         attr_accessor :ClusterAssetId, :MemberId, :Filter, :ClusterCaMD5, :PodUniqueID
         extend Gem::Deprecate
-        deprecate :ClusterAssetId, :none, 2026, 11
-        deprecate :ClusterAssetId=, :none, 2026, 11
+        deprecate :ClusterAssetId, :none, 2026, 12
+        deprecate :ClusterAssetId=, :none, 2026, 12
 
         def initialize(clusterassetid=nil, memberid=nil, filter=nil, clustercamd5=nil, poduniqueid=nil)
           @ClusterAssetId = clusterassetid
@@ -28410,38 +28414,38 @@ module TencentCloud
 
         attr_accessor :TotalClusterCount, :AlarmClusterCount, :RiskClusterCount, :TotalNodeCount, :TotalCoreCount, :AlarmEventCount, :CriticalAlarmEventCount, :HighAlarmEventCount, :MiddleAlarmEventCount, :LowAlarmEventCount, :RiskEventCount, :CriticalRiskEventCount, :HighRiskEventCount, :MiddleRiskEventCount, :LowRiskEventCount, :UsedCoreQuota, :PurchasedCoreQuota, :ElasticCoreQuota, :UnprotectedCoreCount, :ProtectedCoreCount, :UnprotectedClusterCount, :ProtectedClusterCount, :TkeClusterCount, :SelfBuiltClusterCount, :CriticalAlarmClusterCount, :HighAlarmClusterCount, :CriticalRiskClusterCount, :HighRiskClusterCount, :UnboundUltimateNodeCount, :NormalNodeCount, :RequestId
         extend Gem::Deprecate
-        deprecate :AlarmClusterCount, :none, 2026, 11
-        deprecate :AlarmClusterCount=, :none, 2026, 11
-        deprecate :RiskClusterCount, :none, 2026, 11
-        deprecate :RiskClusterCount=, :none, 2026, 11
-        deprecate :AlarmEventCount, :none, 2026, 11
-        deprecate :AlarmEventCount=, :none, 2026, 11
-        deprecate :CriticalAlarmEventCount, :none, 2026, 11
-        deprecate :CriticalAlarmEventCount=, :none, 2026, 11
-        deprecate :HighAlarmEventCount, :none, 2026, 11
-        deprecate :HighAlarmEventCount=, :none, 2026, 11
-        deprecate :MiddleAlarmEventCount, :none, 2026, 11
-        deprecate :MiddleAlarmEventCount=, :none, 2026, 11
-        deprecate :LowAlarmEventCount, :none, 2026, 11
-        deprecate :LowAlarmEventCount=, :none, 2026, 11
-        deprecate :RiskEventCount, :none, 2026, 11
-        deprecate :RiskEventCount=, :none, 2026, 11
-        deprecate :CriticalRiskEventCount, :none, 2026, 11
-        deprecate :CriticalRiskEventCount=, :none, 2026, 11
-        deprecate :HighRiskEventCount, :none, 2026, 11
-        deprecate :HighRiskEventCount=, :none, 2026, 11
-        deprecate :MiddleRiskEventCount, :none, 2026, 11
-        deprecate :MiddleRiskEventCount=, :none, 2026, 11
-        deprecate :LowRiskEventCount, :none, 2026, 11
-        deprecate :LowRiskEventCount=, :none, 2026, 11
-        deprecate :CriticalAlarmClusterCount, :none, 2026, 11
-        deprecate :CriticalAlarmClusterCount=, :none, 2026, 11
-        deprecate :HighAlarmClusterCount, :none, 2026, 11
-        deprecate :HighAlarmClusterCount=, :none, 2026, 11
-        deprecate :CriticalRiskClusterCount, :none, 2026, 11
-        deprecate :CriticalRiskClusterCount=, :none, 2026, 11
-        deprecate :HighRiskClusterCount, :none, 2026, 11
-        deprecate :HighRiskClusterCount=, :none, 2026, 11
+        deprecate :AlarmClusterCount, :none, 2026, 12
+        deprecate :AlarmClusterCount=, :none, 2026, 12
+        deprecate :RiskClusterCount, :none, 2026, 12
+        deprecate :RiskClusterCount=, :none, 2026, 12
+        deprecate :AlarmEventCount, :none, 2026, 12
+        deprecate :AlarmEventCount=, :none, 2026, 12
+        deprecate :CriticalAlarmEventCount, :none, 2026, 12
+        deprecate :CriticalAlarmEventCount=, :none, 2026, 12
+        deprecate :HighAlarmEventCount, :none, 2026, 12
+        deprecate :HighAlarmEventCount=, :none, 2026, 12
+        deprecate :MiddleAlarmEventCount, :none, 2026, 12
+        deprecate :MiddleAlarmEventCount=, :none, 2026, 12
+        deprecate :LowAlarmEventCount, :none, 2026, 12
+        deprecate :LowAlarmEventCount=, :none, 2026, 12
+        deprecate :RiskEventCount, :none, 2026, 12
+        deprecate :RiskEventCount=, :none, 2026, 12
+        deprecate :CriticalRiskEventCount, :none, 2026, 12
+        deprecate :CriticalRiskEventCount=, :none, 2026, 12
+        deprecate :HighRiskEventCount, :none, 2026, 12
+        deprecate :HighRiskEventCount=, :none, 2026, 12
+        deprecate :MiddleRiskEventCount, :none, 2026, 12
+        deprecate :MiddleRiskEventCount=, :none, 2026, 12
+        deprecate :LowRiskEventCount, :none, 2026, 12
+        deprecate :LowRiskEventCount=, :none, 2026, 12
+        deprecate :CriticalAlarmClusterCount, :none, 2026, 12
+        deprecate :CriticalAlarmClusterCount=, :none, 2026, 12
+        deprecate :HighAlarmClusterCount, :none, 2026, 12
+        deprecate :HighAlarmClusterCount=, :none, 2026, 12
+        deprecate :CriticalRiskClusterCount, :none, 2026, 12
+        deprecate :CriticalRiskClusterCount=, :none, 2026, 12
+        deprecate :HighRiskClusterCount, :none, 2026, 12
+        deprecate :HighRiskClusterCount=, :none, 2026, 12
 
         def initialize(totalclustercount=nil, alarmclustercount=nil, riskclustercount=nil, totalnodecount=nil, totalcorecount=nil, alarmeventcount=nil, criticalalarmeventcount=nil, highalarmeventcount=nil, middlealarmeventcount=nil, lowalarmeventcount=nil, riskeventcount=nil, criticalriskeventcount=nil, highriskeventcount=nil, middleriskeventcount=nil, lowriskeventcount=nil, usedcorequota=nil, purchasedcorequota=nil, elasticcorequota=nil, unprotectedcorecount=nil, protectedcorecount=nil, unprotectedclustercount=nil, protectedclustercount=nil, tkeclustercount=nil, selfbuiltclustercount=nil, criticalalarmclustercount=nil, highalarmclustercount=nil, criticalriskclustercount=nil, highriskclustercount=nil, unboundultimatenodecount=nil, normalnodecount=nil, requestid=nil)
           @TotalClusterCount = totalclustercount
@@ -29955,8 +29959,8 @@ module TencentCloud
 
         attr_accessor :Total, :Data, :DataSet, :RequestId
         extend Gem::Deprecate
-        deprecate :Data, :none, 2026, 11
-        deprecate :Data=, :none, 2026, 11
+        deprecate :Data, :none, 2026, 12
+        deprecate :Data=, :none, 2026, 12
 
         def initialize(total=nil, data=nil, dataset=nil, requestid=nil)
           @Total = total
@@ -35373,13 +35377,16 @@ module TencentCloud
         # @type InstanceIds: Array
         # @param Filters: <p>筛选条件列表，与DescribeEdrAlertList保持一致。支持的Name取值及对应Values枚举：Status - string - 是否必填：否 - 告警状态。Values取值：PENDING（待处理）、WHITELISTED（已加白）、PROCESSED（已处理）、IGNORED（已忽略）Level - string - 是否必填：否 - 告警等级。Values取值：CRITICAL（严重）、HIGH（高危）、MEDIUM（中危）、LOW（低危）、INFO（提示）DetectMode - string - 是否必填：否 - 检测模式。Values取值：PRECISE（精准）、BALANCED（均衡）、DEEP（深度）AlertCategory - string - 是否必填：否 - 告警大类。Values取值：VIRUS_TROJAN（病毒木马）、ABNORMAL_LOGIN（异常登录）、HOST_BEHAVIOR（主机行为）、NETWORK_BEHAVIOR（网络行为）、AI_LINK_ENGINE（AI关联引擎）AlertSubType - string - 是否必填：否 - 告警子类型。Values取值：MALWARE_FILE（恶意文件）、MALWARE_PROCESS（恶意进程）、RISK_LOGIN（异常登录）、BRUTE_FORCE（密码破解）、DNS（恶意请求）、BASH（高危命令）、PRIV_ESCALATION（本地提权）、REVERSE_SHELL（反弹Shell）、NET_ATTACK（网络攻击）、VUL_DEFENCE（漏洞防御）、MEMORY_SHELL_INJECT（内存马注入）、MEMORY_SHELL_SCAN（内存马扫描）、MULTI_BEHAVIOR_ATTACK（多行为攻击）AttackStage - string - 是否必填：否 - ATT&amp;CK攻击阶段。Values取值：TA0001~TA0011、TA0040、TA0042、TA0043，空字符串表示未分类AlertSource - string - 是否必填：否 - 告警来源。Values取值：HOST（主机）StartTime - string - 是否必填：否 - 起始时间，格式YYYY-MM-DD HH:MM:SS，不传默认近180天EndTime - string - 是否必填：否 - 结束时间，格式YYYY-MM-DD HH:MM:SS，不传默认当前时间</p>
         # @type Filters: Array
+        # @param ResponseMode: <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>
+        # @type ResponseMode: String
 
-        attr_accessor :MemberId, :InstanceIds, :Filters
+        attr_accessor :MemberId, :InstanceIds, :Filters, :ResponseMode
 
-        def initialize(memberid=nil, instanceids=nil, filters=nil)
+        def initialize(memberid=nil, instanceids=nil, filters=nil, responsemode=nil)
           @MemberId = memberid
           @InstanceIds = instanceids
           @Filters = filters
+          @ResponseMode = responsemode
         end
 
         def deserialize(params)
@@ -35393,6 +35400,7 @@ module TencentCloud
               @Filters << edrfilters_tmp
             end
           end
+          @ResponseMode = params['ResponseMode']
         end
       end
 
@@ -52057,12 +52065,12 @@ module TencentCloud
 
         attr_accessor :UnprocessedRisk, :ConfigurationRisk, :BaselineDeviation, :LeakDetection, :SQLBehaviorAnomaly, :PermissionAnomaly, :LoginBehaviorAnomaly, :AttackSurfaceRisk, :AccountSensitiveOperation, :UnprocessedAlarm, :NumOfNewAlarmEvent, :NumOfNewConfigRisk, :AccountRisk, :ConfigRisk
         extend Gem::Deprecate
-        deprecate :ConfigurationRisk, :none, 2026, 11
-        deprecate :ConfigurationRisk=, :none, 2026, 11
-        deprecate :BaselineDeviation, :none, 2026, 11
-        deprecate :BaselineDeviation=, :none, 2026, 11
-        deprecate :LeakDetection, :none, 2026, 11
-        deprecate :LeakDetection=, :none, 2026, 11
+        deprecate :ConfigurationRisk, :none, 2026, 12
+        deprecate :ConfigurationRisk=, :none, 2026, 12
+        deprecate :BaselineDeviation, :none, 2026, 12
+        deprecate :BaselineDeviation=, :none, 2026, 12
+        deprecate :LeakDetection, :none, 2026, 12
+        deprecate :LeakDetection=, :none, 2026, 12
 
         def initialize(unprocessedrisk=nil, configurationrisk=nil, baselinedeviation=nil, leakdetection=nil, sqlbehavioranomaly=nil, permissionanomaly=nil, loginbehavioranomaly=nil, attacksurfacerisk=nil, accountsensitiveoperation=nil, unprocessedalarm=nil, numofnewalarmevent=nil, numofnewconfigrisk=nil, accountrisk=nil, configrisk=nil)
           @UnprocessedRisk = unprocessedrisk
@@ -52257,12 +52265,12 @@ module TencentCloud
 
         attr_accessor :Date, :UncontrolledAccount, :ConfigurationRisk, :BaselineRisk, :LeakDetectionRisk, :SQLBehaviorAnomaly, :PermissionAnomaly, :LoginBehaviorAnomaly, :AttackSurfaceRisk, :AccountSensitiveOperation
         extend Gem::Deprecate
-        deprecate :ConfigurationRisk, :none, 2026, 11
-        deprecate :ConfigurationRisk=, :none, 2026, 11
-        deprecate :BaselineRisk, :none, 2026, 11
-        deprecate :BaselineRisk=, :none, 2026, 11
-        deprecate :LeakDetectionRisk, :none, 2026, 11
-        deprecate :LeakDetectionRisk=, :none, 2026, 11
+        deprecate :ConfigurationRisk, :none, 2026, 12
+        deprecate :ConfigurationRisk=, :none, 2026, 12
+        deprecate :BaselineRisk, :none, 2026, 12
+        deprecate :BaselineRisk=, :none, 2026, 12
+        deprecate :LeakDetectionRisk, :none, 2026, 12
+        deprecate :LeakDetectionRisk=, :none, 2026, 12
 
         def initialize(date=nil, uncontrolledaccount=nil, configurationrisk=nil, baselinerisk=nil, leakdetectionrisk=nil, sqlbehavioranomaly=nil, permissionanomaly=nil, loginbehavioranomaly=nil, attacksurfacerisk=nil, accountsensitiveoperation=nil)
           @Date = date
@@ -54908,6 +54916,8 @@ module TencentCloud
       class HostAutoScaleConfig < TencentCloud::Common::AbstractModel
         # @param Switch: <p>主机自动扩容开关<br>枚举值：<br>ON：开启<br>OFF：关闭<br>补充说明：不传则不修改；映射底层自动加购开关 auto_repurchase_switch</p>
         # @type Switch: String
+        # @param Mode: <p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul>
+        # @type Mode: String
         # @param ProtectType: <p>扩容版本<br>枚举值：<br>PRO：专业版<br>ULTIMATE：旗舰版<br>补充说明：不传则不修改</p>
         # @type ProtectType: String
         # @param AssetRange: <p>扩容资产范围</p><p>枚举值：</p><ul><li>ALL： 全部资产</li><li>BY_TAG： 按标签扩容</li></ul>
@@ -54915,10 +54925,11 @@ module TencentCloud
         # @param TagIds: <p>标签ID列表</p>
         # @type TagIds: Array
 
-        attr_accessor :Switch, :ProtectType, :AssetRange, :TagIds
+        attr_accessor :Switch, :Mode, :ProtectType, :AssetRange, :TagIds
 
-        def initialize(switch=nil, protecttype=nil, assetrange=nil, tagids=nil)
+        def initialize(switch=nil, mode=nil, protecttype=nil, assetrange=nil, tagids=nil)
           @Switch = switch
+          @Mode = mode
           @ProtectType = protecttype
           @AssetRange = assetrange
           @TagIds = tagids
@@ -54926,6 +54937,7 @@ module TencentCloud
 
         def deserialize(params)
           @Switch = params['Switch']
+          @Mode = params['Mode']
           @ProtectType = params['ProtectType']
           @AssetRange = params['AssetRange']
           @TagIds = params['TagIds']
@@ -61129,10 +61141,10 @@ module TencentCloud
 
         attr_accessor :AILinkEnable, :MemberId, :RuleScopeDeep, :RuleScopeBalanced, :RuleScopePrecise, :Scope, :Quuids, :ExcludeQuuids, :AutoInclude, :TagIDs, :TCSSScope, :ClusterIDs, :ExcludeClusterIDs, :InstanceIds, :ExcludeInstanceIds
         extend Gem::Deprecate
-        deprecate :Quuids, :none, 2026, 11
-        deprecate :Quuids=, :none, 2026, 11
-        deprecate :ExcludeQuuids, :none, 2026, 11
-        deprecate :ExcludeQuuids=, :none, 2026, 11
+        deprecate :Quuids, :none, 2026, 12
+        deprecate :Quuids=, :none, 2026, 12
+        deprecate :ExcludeQuuids, :none, 2026, 12
+        deprecate :ExcludeQuuids=, :none, 2026, 12
 
         def initialize(ailinkenable=nil, memberid=nil, rulescopedeep=nil, rulescopebalanced=nil, rulescopeprecise=nil, scope=nil, quuids=nil, excludequuids=nil, autoinclude=nil, tagids=nil, tcssscope=nil, clusterids=nil, excludeclusterids=nil, instanceids=nil, excludeinstanceids=nil)
           @AILinkEnable = ailinkenable
@@ -62413,8 +62425,8 @@ module TencentCloud
 
         attr_accessor :DefendStatus, :UnbindHostLicense, :ClusterAssetIds, :OperatedMemberId, :MemberId, :ClusterCaMD5List
         extend Gem::Deprecate
-        deprecate :ClusterAssetIds, :none, 2026, 11
-        deprecate :ClusterAssetIds=, :none, 2026, 11
+        deprecate :ClusterAssetIds, :none, 2026, 12
+        deprecate :ClusterAssetIds=, :none, 2026, 12
 
         def initialize(defendstatus=nil, unbindhostlicense=nil, clusterassetids=nil, operatedmemberid=nil, memberid=nil, clustercamd5list=nil)
           @DefendStatus = defendstatus

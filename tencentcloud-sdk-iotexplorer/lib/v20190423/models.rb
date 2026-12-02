@@ -107,11 +107,11 @@ module TencentCloud
 
       # ActivateTWeCallLicense请求参数结构体
       class ActivateTWeCallLicenseRequest < TencentCloud::Common::AbstractModel
-        # @param PkgType: TWecall类型：0-体验套餐；1-基础版；3-高级版；
+        # @param PkgType: <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
         # @type PkgType: Integer
-        # @param MiniProgramAppId: 参数已弃用，不用传参
+        # @param MiniProgramAppId: <p>参数已弃用，不用传参</p>
         # @type MiniProgramAppId: String
-        # @param DeviceList: 设备列表
+        # @param DeviceList: <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
         # @type DeviceList: Array
 
         attr_accessor :PkgType, :MiniProgramAppId, :DeviceList
@@ -141,11 +141,11 @@ module TencentCloud
 
       # ActivateTWeCallLicense返回参数结构体
       class ActivateTWeCallLicenseResponse < TencentCloud::Common::AbstractModel
-        # @param DeviceList: 设备激活返回数据
+        # @param DeviceList: <p>设备激活返回数据</p>
         # @type DeviceList: Array
-        # @param FailureList: 设备激活失败返回数据
+        # @param FailureList: <p>设备激活失败返回数据</p>
         # @type FailureList: Array
-        # @param SuccessList: 设备激活成功返回数据
+        # @param SuccessList: <p>设备激活成功返回数据</p>
         # @type SuccessList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -9515,16 +9515,16 @@ module TencentCloud
 
       # 设备激活结果数据
       class DeviceActiveResult < TencentCloud::Common::AbstractModel
-        # @param ModelId: 模板ID
+        # @param ModelId: <p>模板ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ModelId: String
-        # @param Sn: SN信息
+        # @param Sn: <p>SN信息</p>
         # @type Sn: String
-        # @param ErrCode: 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+        # @param ErrCode: <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
         # @type ErrCode: Integer
-        # @param ErrMessage: 错误信息
+        # @param ErrMessage: <p>错误信息</p>
         # @type ErrMessage: String
-        # @param ExpireTime: 过期时间
+        # @param ExpireTime: <p>过期时间</p>
         # @type ExpireTime: Integer
 
         attr_accessor :ModelId, :Sn, :ErrCode, :ErrMessage, :ExpireTime

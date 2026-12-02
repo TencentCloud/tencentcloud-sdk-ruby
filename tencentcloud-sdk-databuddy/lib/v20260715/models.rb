@@ -1147,6 +1147,88 @@ module TencentCloud
         end
       end
 
+      # 字段信息
+      class ColVO < TencentCloud::Common::AbstractModel
+        # @param ColName: 字段名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColName: String
+        # @param ColAttributeType: 字段属性类型: 0-DIMENSION 1-MEASURE
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColAttributeType: Integer
+        # @param ColType: 字段类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColType: String
+        # @param ColDesc: 字段描述
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColDesc: String
+        # @param PartitionCol: 是否分区字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PartitionCol: Boolean
+        # @param DictCodeId: 字典表ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DictCodeId: String
+        # @param DictCodeName: 字典表中文名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DictCodeName: String
+        # @param TimePrecision: 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimePrecision: Integer
+        # @param DimensionName: 关联维度标识
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DimensionName: String
+        # @param DimensionLabel: 关联维度名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DimensionLabel: String
+        # @param Selected: 是否选中
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Selected: Boolean
+        # @param IsExpression: 是否表达式字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsExpression: Boolean
+        # @param Expression: 表达式
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Expression: String
+        # @param ExpressionId: 表达式字段ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExpressionId: String
+
+        attr_accessor :ColName, :ColAttributeType, :ColType, :ColDesc, :PartitionCol, :DictCodeId, :DictCodeName, :TimePrecision, :DimensionName, :DimensionLabel, :Selected, :IsExpression, :Expression, :ExpressionId
+
+        def initialize(colname=nil, colattributetype=nil, coltype=nil, coldesc=nil, partitioncol=nil, dictcodeid=nil, dictcodename=nil, timeprecision=nil, dimensionname=nil, dimensionlabel=nil, selected=nil, isexpression=nil, expression=nil, expressionid=nil)
+          @ColName = colname
+          @ColAttributeType = colattributetype
+          @ColType = coltype
+          @ColDesc = coldesc
+          @PartitionCol = partitioncol
+          @DictCodeId = dictcodeid
+          @DictCodeName = dictcodename
+          @TimePrecision = timeprecision
+          @DimensionName = dimensionname
+          @DimensionLabel = dimensionlabel
+          @Selected = selected
+          @IsExpression = isexpression
+          @Expression = expression
+          @ExpressionId = expressionid
+        end
+
+        def deserialize(params)
+          @ColName = params['ColName']
+          @ColAttributeType = params['ColAttributeType']
+          @ColType = params['ColType']
+          @ColDesc = params['ColDesc']
+          @PartitionCol = params['PartitionCol']
+          @DictCodeId = params['DictCodeId']
+          @DictCodeName = params['DictCodeName']
+          @TimePrecision = params['TimePrecision']
+          @DimensionName = params['DimensionName']
+          @DimensionLabel = params['DimensionLabel']
+          @Selected = params['Selected']
+          @IsExpression = params['IsExpression']
+          @Expression = params['Expression']
+          @ExpressionId = params['ExpressionId']
+        end
+      end
+
       # 字段简要信息，用于批量修改表字段描述时传入
       class ColumnBrief < TencentCloud::Common::AbstractModel
         # @param Name: 字段名称
@@ -3946,6 +4028,49 @@ module TencentCloud
         end
       end
 
+      # DeleteSemanticModel请求参数结构体
+      class DeleteSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param YamlContent: <p>YAML</p>
+        # @type YamlContent: String
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :YamlContent, :WorkspaceId
+
+        def initialize(yamlcontent=nil, workspaceid=nil)
+          @YamlContent = yamlcontent
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @YamlContent = params['YamlContent']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # DeleteSemanticModel返回参数结构体
+      class DeleteSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.YamlOpRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = YamlOpRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteTable请求参数结构体
       class DeleteTableRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名</p>
@@ -4467,6 +4592,329 @@ module TencentCloud
         end
       end
 
+      # 字典项
+      class DictItemVO < TencentCloud::Common::AbstractModel
+        # @param Key: 字典键
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Key: String
+        # @param Value: 字典值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
+      # 维度来源绑定。一个维度可关联多个表/逻辑视图字段，每条绑定描述该来源下的字段信息；物理表和逻辑视图均支持多个、可混合。多来源必须在同一个目录（catalog）下，数据源与目录来源统一取顶层 DimensionVO 对应字段
+      class DimensionSourceVO < TencentCloud::Common::AbstractModel
+        # @param Id: 绑定记录 ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param SourceCategory: 来源类型：0-数据表 1-逻辑视图
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceCategory: Integer
+        # @param Source: 来源表信息（SourceCategory=0 时有值），含库名/表名/catalog
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Source: :class:`Tencentcloud::Databuddy.v20260715.models.SourceVO`
+        # @param LogicalViewId: 逻辑视图 ID（SourceCategory=1 时有值）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewId: String
+        # @param LogicalViewName: 逻辑视图名称（SourceCategory=1 时有值）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewName: String
+        # @param ColName: 该来源下的维度字段名（各来源的列名可以不同）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColName: String
+        # @param ColType: 该来源下的字段类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColType: String
+        # @param ColDesc: 该来源下的字段描述
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColDesc: String
+        # @param Expression: 该来源下的虚拟字段表达式；非空即虚拟字段；多来源限定同一目录，数据源/目录来源见顶层 DimensionVO 对应字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Expression: String
+        # @param PartitionCol: 该来源下是否分区字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PartitionCol: Boolean
+        # @param PrimaryBinding: 是否主绑定：字典取值来源、旧协议单值字段（ColName、Source）的取值来源；SourceList 中恰有一条为 true
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PrimaryBinding: Boolean
+
+        attr_accessor :Id, :SourceCategory, :Source, :LogicalViewId, :LogicalViewName, :ColName, :ColType, :ColDesc, :Expression, :PartitionCol, :PrimaryBinding
+
+        def initialize(id=nil, sourcecategory=nil, source=nil, logicalviewid=nil, logicalviewname=nil, colname=nil, coltype=nil, coldesc=nil, expression=nil, partitioncol=nil, primarybinding=nil)
+          @Id = id
+          @SourceCategory = sourcecategory
+          @Source = source
+          @LogicalViewId = logicalviewid
+          @LogicalViewName = logicalviewname
+          @ColName = colname
+          @ColType = coltype
+          @ColDesc = coldesc
+          @Expression = expression
+          @PartitionCol = partitioncol
+          @PrimaryBinding = primarybinding
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @SourceCategory = params['SourceCategory']
+          unless params['Source'].nil?
+            @Source = SourceVO.new
+            @Source.deserialize(params['Source'])
+          end
+          @LogicalViewId = params['LogicalViewId']
+          @LogicalViewName = params['LogicalViewName']
+          @ColName = params['ColName']
+          @ColType = params['ColType']
+          @ColDesc = params['ColDesc']
+          @Expression = params['Expression']
+          @PartitionCol = params['PartitionCol']
+          @PrimaryBinding = params['PrimaryBinding']
+        end
+      end
+
+      # 维度类型参数
+      class DimensionTypeParamVO < TencentCloud::Common::AbstractModel
+        # @param WindowUnit: 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type WindowUnit: Integer
+        # @param TimeFormat: 时间格式
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeFormat: String
+        # @param TimePrecision: 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimePrecision: Integer
+        # @param DictCodeId: 字典表ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DictCodeId: String
+        # @param IsStart: 是否开始时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsStart: Boolean
+        # @param IsEnd: 是否结束时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsEnd: Boolean
+        # @param DictItems: 字典项列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DictItems: Array
+
+        attr_accessor :WindowUnit, :TimeFormat, :TimePrecision, :DictCodeId, :IsStart, :IsEnd, :DictItems
+
+        def initialize(windowunit=nil, timeformat=nil, timeprecision=nil, dictcodeid=nil, isstart=nil, isend=nil, dictitems=nil)
+          @WindowUnit = windowunit
+          @TimeFormat = timeformat
+          @TimePrecision = timeprecision
+          @DictCodeId = dictcodeid
+          @IsStart = isstart
+          @IsEnd = isend
+          @DictItems = dictitems
+        end
+
+        def deserialize(params)
+          @WindowUnit = params['WindowUnit']
+          @TimeFormat = params['TimeFormat']
+          @TimePrecision = params['TimePrecision']
+          @DictCodeId = params['DictCodeId']
+          @IsStart = params['IsStart']
+          @IsEnd = params['IsEnd']
+          unless params['DictItems'].nil?
+            @DictItems = []
+            params['DictItems'].each do |i|
+              dictitemvo_tmp = DictItemVO.new
+              dictitemvo_tmp.deserialize(i)
+              @DictItems << dictitemvo_tmp
+            end
+          end
+        end
+      end
+
+      # DisableSemanticModel请求参数结构体
+      class DisableSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param YamlContent: <p>YAML</p>
+        # @type YamlContent: String
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :YamlContent, :WorkspaceId
+
+        def initialize(yamlcontent=nil, workspaceid=nil)
+          @YamlContent = yamlcontent
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @YamlContent = params['YamlContent']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # DisableSemanticModel返回参数结构体
+      class DisableSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.YamlOpRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = YamlOpRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 节点关系
+      class EdgeRelationVO < TencentCloud::Common::AbstractModel
+        # @param SourceNodeColName: 来源字段名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceNodeColName: String
+        # @param TargetNodeColName: 目标字段名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TargetNodeColName: String
+        # @param RelationType: 关系类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RelationType: String
+
+        attr_accessor :SourceNodeColName, :TargetNodeColName, :RelationType
+
+        def initialize(sourcenodecolname=nil, targetnodecolname=nil, relationtype=nil)
+          @SourceNodeColName = sourcenodecolname
+          @TargetNodeColName = targetnodecolname
+          @RelationType = relationtype
+        end
+
+        def deserialize(params)
+          @SourceNodeColName = params['SourceNodeColName']
+          @TargetNodeColName = params['TargetNodeColName']
+          @RelationType = params['RelationType']
+        end
+      end
+
+      # 节点连接
+      class EdgeVO < TencentCloud::Common::AbstractModel
+        # @param EdgeId: 连接ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EdgeId: String
+        # @param SourceNodeId: 来源节点ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceNodeId: String
+        # @param SourceHandle: 来源handle
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceHandle: String
+        # @param TargetNodeId: 目标节点ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TargetNodeId: String
+        # @param TargetHandle: 目标handle
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TargetHandle: String
+        # @param EdgeRelationList: 关系列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EdgeRelationList: Array
+        # @param EdgeType: 连接类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EdgeType: String
+        # @param JoinName: join别名（YAML模型中joins[].name物化到edge的值；本体关系join_ref.name按此引用。非YAML创建或未命名时为空串）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type JoinName: String
+        # @param JoinDescription: join描述（YAML模型中joins[].description物化到edge的值，可为空串）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type JoinDescription: String
+
+        attr_accessor :EdgeId, :SourceNodeId, :SourceHandle, :TargetNodeId, :TargetHandle, :EdgeRelationList, :EdgeType, :JoinName, :JoinDescription
+
+        def initialize(edgeid=nil, sourcenodeid=nil, sourcehandle=nil, targetnodeid=nil, targethandle=nil, edgerelationlist=nil, edgetype=nil, joinname=nil, joindescription=nil)
+          @EdgeId = edgeid
+          @SourceNodeId = sourcenodeid
+          @SourceHandle = sourcehandle
+          @TargetNodeId = targetnodeid
+          @TargetHandle = targethandle
+          @EdgeRelationList = edgerelationlist
+          @EdgeType = edgetype
+          @JoinName = joinname
+          @JoinDescription = joindescription
+        end
+
+        def deserialize(params)
+          @EdgeId = params['EdgeId']
+          @SourceNodeId = params['SourceNodeId']
+          @SourceHandle = params['SourceHandle']
+          @TargetNodeId = params['TargetNodeId']
+          @TargetHandle = params['TargetHandle']
+          unless params['EdgeRelationList'].nil?
+            @EdgeRelationList = []
+            params['EdgeRelationList'].each do |i|
+              edgerelationvo_tmp = EdgeRelationVO.new
+              edgerelationvo_tmp.deserialize(i)
+              @EdgeRelationList << edgerelationvo_tmp
+            end
+          end
+          @EdgeType = params['EdgeType']
+          @JoinName = params['JoinName']
+          @JoinDescription = params['JoinDescription']
+        end
+      end
+
+      # EnableSemanticModel请求参数结构体
+      class EnableSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param YamlContent: <p>YAML</p>
+        # @type YamlContent: String
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+
+        attr_accessor :YamlContent, :WorkspaceId
+
+        def initialize(yamlcontent=nil, workspaceid=nil)
+          @YamlContent = yamlcontent
+          @WorkspaceId = workspaceid
+        end
+
+        def deserialize(params)
+          @YamlContent = params['YamlContent']
+          @WorkspaceId = params['WorkspaceId']
+        end
+      end
+
+      # EnableSemanticModel返回参数结构体
+      class EnableSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.YamlOpRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = YamlOpRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 实体类型元数据
       class EntityTypeMeta < TencentCloud::Common::AbstractModel
         # @param EntityType: 实体类型，参考 ListEntityTypeMetas 返回值为准
@@ -4504,6 +4952,128 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # ExportSemanticModel请求参数结构体
+      class ExportSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param SemanticModelId: <p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>
+        # @type SemanticModelId: String
+        # @param MetricId: <p>指标 ID，可通过 ListMetrics 接口获取</p>
+        # @type MetricId: String
+        # @param DimensionId: <p>维度 ID，可通过 ListDimensions 接口获取</p>
+        # @type DimensionId: String
+        # @param SemanticModelName: <p>语义模型名称</p>
+        # @type SemanticModelName: String
+        # @param MetricName: <p>指标名称</p>
+        # @type MetricName: String
+        # @param DimensionName: <p>维度名称</p>
+        # @type DimensionName: String
+        # @param EntityId: <p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>
+        # @type EntityId: String
+        # @param EntityName: <p>实体名称</p>
+        # @type EntityName: String
+
+        attr_accessor :WorkspaceId, :SemanticModelId, :MetricId, :DimensionId, :SemanticModelName, :MetricName, :DimensionName, :EntityId, :EntityName
+
+        def initialize(workspaceid=nil, semanticmodelid=nil, metricid=nil, dimensionid=nil, semanticmodelname=nil, metricname=nil, dimensionname=nil, entityid=nil, entityname=nil)
+          @WorkspaceId = workspaceid
+          @SemanticModelId = semanticmodelid
+          @MetricId = metricid
+          @DimensionId = dimensionid
+          @SemanticModelName = semanticmodelname
+          @MetricName = metricname
+          @DimensionName = dimensionname
+          @EntityId = entityid
+          @EntityName = entityname
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @SemanticModelId = params['SemanticModelId']
+          @MetricId = params['MetricId']
+          @DimensionId = params['DimensionId']
+          @SemanticModelName = params['SemanticModelName']
+          @MetricName = params['MetricName']
+          @DimensionName = params['DimensionName']
+          @EntityId = params['EntityId']
+          @EntityName = params['EntityName']
+        end
+      end
+
+      # ExportSemanticModel返回参数结构体
+      class ExportSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ExportYamlRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ExportYamlRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ExportYaml响应
+      class ExportYamlRsp < TencentCloud::Common::AbstractModel
+        # @param YamlContent: <p>YAML</p>
+        # @type YamlContent: String
+        # @param AssetType: <p>类型</p>
+        # @type AssetType: String
+        # @param AssetName: <p>名称</p>
+        # @type AssetName: String
+
+        attr_accessor :YamlContent, :AssetType, :AssetName
+
+        def initialize(yamlcontent=nil, assettype=nil, assetname=nil)
+          @YamlContent = yamlcontent
+          @AssetType = assettype
+          @AssetName = assetname
+        end
+
+        def deserialize(params)
+          @YamlContent = params['YamlContent']
+          @AssetType = params['AssetType']
+          @AssetName = params['AssetName']
+        end
+      end
+
+      # 表达式字段
+      class ExpressionVO < TencentCloud::Common::AbstractModel
+        # @param ColName: 字段名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColName: String
+        # @param ColType: 字段类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColType: String
+        # @param Expression: 表达式
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Expression: String
+
+        attr_accessor :ColName, :ColType, :Expression
+
+        def initialize(colname=nil, coltype=nil, expression=nil)
+          @ColName = colname
+          @ColType = coltype
+          @Expression = expression
+        end
+
+        def deserialize(params)
+          @ColName = params['ColName']
+          @ColType = params['ColType']
+          @Expression = params['Expression']
         end
       end
 
@@ -6289,6 +6859,73 @@ module TencentCloud
           unless params['Schema'].nil?
             @Schema = Schema.new
             @Schema.deserialize(params['Schema'])
+          end
+        end
+      end
+
+      # GetSemanticModel请求参数结构体
+      class GetSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param Id: <p>模型ID，可通过ListSemanticModel接口获取</p>
+        # @type Id: String
+        # @param Name: <p>模型名称</p>
+        # @type Name: String
+
+        attr_accessor :WorkspaceId, :Id, :Name
+
+        def initialize(workspaceid=nil, id=nil, name=nil)
+          @WorkspaceId = workspaceid
+          @Id = id
+          @Name = name
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @Id = params['Id']
+          @Name = params['Name']
+        end
+      end
+
+      # GetSemanticModel返回参数结构体
+      class GetSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GetSemanticModelRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GetSemanticModelRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # GetSemanticModel响应V4
+      class GetSemanticModelRsp < TencentCloud::Common::AbstractModel
+        # @param Model: 语义模型详情
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Model: :class:`Tencentcloud::Databuddy.v20260715.models.SemanticModelVO`
+
+        attr_accessor :Model
+
+        def initialize(model=nil)
+          @Model = model
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = SemanticModelVO.new
+            @Model.deserialize(params['Model'])
           end
         end
       end
@@ -9990,6 +10627,159 @@ module TencentCloud
         end
       end
 
+      # ListSemanticModels请求参数结构体
+      class ListSemanticModelsRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param IdList: <p>模型ID列表，通过ListSemanticModels接口获取</p>
+        # @type IdList: Array
+        # @param KeyWord: <p>关键词</p>
+        # @type KeyWord: String
+        # @param OwnerList: <p>负责人列表</p>
+        # @type OwnerList: Array
+        # @param UpdateUserList: <p>更新人列表</p>
+        # @type UpdateUserList: Array
+        # @param StartUpdateTime: <p>开始更新时间</p>
+        # @type StartUpdateTime: String
+        # @param EndUpdateTime: <p>结束更新时间</p>
+        # @type EndUpdateTime: String
+        # @param MetadataStatusList: <p>元数据状态列表</p>
+        # @type MetadataStatusList: Array
+        # @param OrderByUpdateTime: <p>排序方式</p>
+        # @type OrderByUpdateTime: String
+        # @param PageNumber: <p>页码</p><p>页码，从 1 开始</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>
+        # @type PageSize: Integer
+        # @param DatasourceId: <p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>
+        # @type DatasourceId: String
+        # @param FilterNullDatasource: <p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>
+        # @type FilterNullDatasource: Boolean
+        # @param CatalogSource: <p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>
+        # @type CatalogSource: String
+        # @param OrphanOnly: <p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>
+        # @type OrphanOnly: Boolean
+        # @param DomainIdList: <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
+        # @type DomainIdList: Array
+
+        attr_accessor :WorkspaceId, :IdList, :KeyWord, :OwnerList, :UpdateUserList, :StartUpdateTime, :EndUpdateTime, :MetadataStatusList, :OrderByUpdateTime, :PageNumber, :PageSize, :DatasourceId, :FilterNullDatasource, :CatalogSource, :OrphanOnly, :DomainIdList
+
+        def initialize(workspaceid=nil, idlist=nil, keyword=nil, ownerlist=nil, updateuserlist=nil, startupdatetime=nil, endupdatetime=nil, metadatastatuslist=nil, orderbyupdatetime=nil, pagenumber=nil, pagesize=nil, datasourceid=nil, filternulldatasource=nil, catalogsource=nil, orphanonly=nil, domainidlist=nil)
+          @WorkspaceId = workspaceid
+          @IdList = idlist
+          @KeyWord = keyword
+          @OwnerList = ownerlist
+          @UpdateUserList = updateuserlist
+          @StartUpdateTime = startupdatetime
+          @EndUpdateTime = endupdatetime
+          @MetadataStatusList = metadatastatuslist
+          @OrderByUpdateTime = orderbyupdatetime
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @DatasourceId = datasourceid
+          @FilterNullDatasource = filternulldatasource
+          @CatalogSource = catalogsource
+          @OrphanOnly = orphanonly
+          @DomainIdList = domainidlist
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @IdList = params['IdList']
+          @KeyWord = params['KeyWord']
+          @OwnerList = params['OwnerList']
+          @UpdateUserList = params['UpdateUserList']
+          @StartUpdateTime = params['StartUpdateTime']
+          @EndUpdateTime = params['EndUpdateTime']
+          @MetadataStatusList = params['MetadataStatusList']
+          @OrderByUpdateTime = params['OrderByUpdateTime']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @DatasourceId = params['DatasourceId']
+          @FilterNullDatasource = params['FilterNullDatasource']
+          @CatalogSource = params['CatalogSource']
+          @OrphanOnly = params['OrphanOnly']
+          @DomainIdList = params['DomainIdList']
+        end
+      end
+
+      # ListSemanticModels返回参数结构体
+      class ListSemanticModelsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.ListSemanticModelsRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = ListSemanticModelsRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ListSemanticModels响应
+      class ListSemanticModelsRsp < TencentCloud::Common::AbstractModel
+        # @param Models: 模型列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param TotalCount: 总数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param PageNumber: 页码
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PageNumber: Integer
+        # @param PageSize: 每页大小
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PageSize: Integer
+        # @param PublishTotalCount: 已发布总数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishTotalCount: Integer
+        # @param DisableTotalCount: 已下线总数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisableTotalCount: Integer
+        # @param TotalPageNumber: 满足查询条件的数据总页数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalPageNumber: Integer
+
+        attr_accessor :Models, :TotalCount, :PageNumber, :PageSize, :PublishTotalCount, :DisableTotalCount, :TotalPageNumber
+
+        def initialize(models=nil, totalcount=nil, pagenumber=nil, pagesize=nil, publishtotalcount=nil, disabletotalcount=nil, totalpagenumber=nil)
+          @Models = models
+          @TotalCount = totalcount
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @PublishTotalCount = publishtotalcount
+          @DisableTotalCount = disabletotalcount
+          @TotalPageNumber = totalpagenumber
+        end
+
+        def deserialize(params)
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              semanticmodelvo_tmp = SemanticModelVO.new
+              semanticmodelvo_tmp.deserialize(i)
+              @Models << semanticmodelvo_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @PublishTotalCount = params['PublishTotalCount']
+          @DisableTotalCount = params['DisableTotalCount']
+          @TotalPageNumber = params['TotalPageNumber']
+        end
+      end
+
       # ListTableNames请求参数结构体
       class ListTableNamesRequest < TencentCloud::Common::AbstractModel
         # @param CatalogName: <p>数据目录名，必填</p>
@@ -12001,6 +12791,205 @@ module TencentCloud
           @Status = params['Status']
           @ConnectionId = params['ConnectionId']
           @ConnectionName = params['ConnectionName']
+        end
+      end
+
+      # 节点数据
+      class NodeDataVO < TencentCloud::Common::AbstractModel
+        # @param DatasourceId: 数据源ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceId: String
+        # @param DatasourceName: 数据源名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceName: String
+        # @param CatalogName: 数据目录名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CatalogName: String
+        # @param DatabaseId: 库ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param DatabaseName: 库名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseName: String
+        # @param TableId: 表ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableId: String
+        # @param TableName: 表名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableName: String
+        # @param TableNameCn: 表中文名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableNameCn: String
+        # @param TableDesc: 表描述
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableDesc: String
+        # @param TableType: 表类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableType: String
+        # @param MainNode: 是否主表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MainNode: Boolean
+        # @param ColList: 字段列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColList: Array
+        # @param ExpressionList: 表达式列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExpressionList: Array
+        # @param AccessType: 接入类型: 0-PLATFORM
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AccessType: Integer
+        # @param SourceCategory: 来源类型: 0-数据表 1-逻辑视图
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceCategory: Integer
+        # @param LogicalViewId: 逻辑视图ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewId: String
+
+        attr_accessor :DatasourceId, :DatasourceName, :CatalogName, :DatabaseId, :DatabaseName, :TableId, :TableName, :TableNameCn, :TableDesc, :TableType, :MainNode, :ColList, :ExpressionList, :AccessType, :SourceCategory, :LogicalViewId
+
+        def initialize(datasourceid=nil, datasourcename=nil, catalogname=nil, databaseid=nil, databasename=nil, tableid=nil, tablename=nil, tablenamecn=nil, tabledesc=nil, tabletype=nil, mainnode=nil, collist=nil, expressionlist=nil, accesstype=nil, sourcecategory=nil, logicalviewid=nil)
+          @DatasourceId = datasourceid
+          @DatasourceName = datasourcename
+          @CatalogName = catalogname
+          @DatabaseId = databaseid
+          @DatabaseName = databasename
+          @TableId = tableid
+          @TableName = tablename
+          @TableNameCn = tablenamecn
+          @TableDesc = tabledesc
+          @TableType = tabletype
+          @MainNode = mainnode
+          @ColList = collist
+          @ExpressionList = expressionlist
+          @AccessType = accesstype
+          @SourceCategory = sourcecategory
+          @LogicalViewId = logicalviewid
+        end
+
+        def deserialize(params)
+          @DatasourceId = params['DatasourceId']
+          @DatasourceName = params['DatasourceName']
+          @CatalogName = params['CatalogName']
+          @DatabaseId = params['DatabaseId']
+          @DatabaseName = params['DatabaseName']
+          @TableId = params['TableId']
+          @TableName = params['TableName']
+          @TableNameCn = params['TableNameCn']
+          @TableDesc = params['TableDesc']
+          @TableType = params['TableType']
+          @MainNode = params['MainNode']
+          unless params['ColList'].nil?
+            @ColList = []
+            params['ColList'].each do |i|
+              colvo_tmp = ColVO.new
+              colvo_tmp.deserialize(i)
+              @ColList << colvo_tmp
+            end
+          end
+          unless params['ExpressionList'].nil?
+            @ExpressionList = []
+            params['ExpressionList'].each do |i|
+              expressionvo_tmp = ExpressionVO.new
+              expressionvo_tmp.deserialize(i)
+              @ExpressionList << expressionvo_tmp
+            end
+          end
+          @AccessType = params['AccessType']
+          @SourceCategory = params['SourceCategory']
+          @LogicalViewId = params['LogicalViewId']
+        end
+      end
+
+      # 节点树
+      class NodeTreeVO < TencentCloud::Common::AbstractModel
+        # @param NodeList: 节点列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeList: Array
+        # @param EdgeList: 连接列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EdgeList: Array
+
+        attr_accessor :NodeList, :EdgeList
+
+        def initialize(nodelist=nil, edgelist=nil)
+          @NodeList = nodelist
+          @EdgeList = edgelist
+        end
+
+        def deserialize(params)
+          unless params['NodeList'].nil?
+            @NodeList = []
+            params['NodeList'].each do |i|
+              nodevo_tmp = NodeVO.new
+              nodevo_tmp.deserialize(i)
+              @NodeList << nodevo_tmp
+            end
+          end
+          unless params['EdgeList'].nil?
+            @EdgeList = []
+            params['EdgeList'].each do |i|
+              edgevo_tmp = EdgeVO.new
+              edgevo_tmp.deserialize(i)
+              @EdgeList << edgevo_tmp
+            end
+          end
+        end
+      end
+
+      # 节点
+      class NodeVO < TencentCloud::Common::AbstractModel
+        # @param NodeId: 节点ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeId: String
+        # @param NodeType: 节点类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeType: String
+        # @param Position: 节点坐标
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Position: String
+        # @param NodeData: 节点数据
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeData: :class:`Tencentcloud::Databuddy.v20260715.models.NodeDataVO`
+
+        attr_accessor :NodeId, :NodeType, :Position, :NodeData
+
+        def initialize(nodeid=nil, nodetype=nil, position=nil, nodedata=nil)
+          @NodeId = nodeid
+          @NodeType = nodetype
+          @Position = position
+          @NodeData = nodedata
+        end
+
+        def deserialize(params)
+          @NodeId = params['NodeId']
+          @NodeType = params['NodeType']
+          @Position = params['Position']
+          unless params['NodeData'].nil?
+            @NodeData = NodeDataVO.new
+            @NodeData.deserialize(params['NodeData'])
+          end
+        end
+      end
+
+      # 偏移窗口
+      class OffsetWindowVO < TencentCloud::Common::AbstractModel
+        # @param OffsetWindowValue: 偏移窗口值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OffsetWindowValue: String
+        # @param OffsetWindowUnit: 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OffsetWindowUnit: Integer
+
+        attr_accessor :OffsetWindowValue, :OffsetWindowUnit
+
+        def initialize(offsetwindowvalue=nil, offsetwindowunit=nil)
+          @OffsetWindowValue = offsetwindowvalue
+          @OffsetWindowUnit = offsetwindowunit
+        end
+
+        def deserialize(params)
+          @OffsetWindowValue = params['OffsetWindowValue']
+          @OffsetWindowUnit = params['OffsetWindowUnit']
         end
       end
 
@@ -14020,6 +15009,277 @@ module TencentCloud
         end
       end
 
+      # 语义模型
+      class SemanticModelVO < TencentCloud::Common::AbstractModel
+        # @param Id: ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Name: 标识
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Description: 描述
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+        # @param Label: 名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Label: String
+        # @param MetadataStatus: 元数据状态: 3-草稿 1-已发布 2-已下线
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetadataStatus: Integer
+        # @param OwnerId: 负责人ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerId: String
+        # @param OwnerName: 负责人
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerName: String
+        # @param RelatedMetricIdList: 关联指标ID列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RelatedMetricIdList: Array
+        # @param RelatedMetricList: 关联指标列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RelatedMetricList: Array
+        # @param MainNode: 主节点
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MainNode: :class:`Tencentcloud::Databuddy.v20260715.models.SourceVO`
+        # @param NodeTree: 节点树
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeTree: :class:`Tencentcloud::Databuddy.v20260715.models.NodeTreeVO`
+        # @param PublishUserId: 发布人ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishUserId: String
+        # @param PublishUserName: 发布人
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishUserName: String
+        # @param PublishTime: 发布时间（毫秒时间戳）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishTime: String
+        # @param TenantId: 应用ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TenantId: String
+        # @param OwnerUserId: 主账号ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerUserId: String
+        # @param UserId: 子账号ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UserId: String
+        # @param UniqueId: 唯一ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UniqueId: String
+        # @param PermissionStatus: 读写权限: 0-只读 1-可读写
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PermissionStatus: Integer
+        # @param TableList: 表列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableList: Array
+        # @param YamlId: YAML ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type YamlId: String
+        # @param CreateSourceType: 创建来源类型: 0-表单创建 1-YAML创建
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateSourceType: Integer
+        # @param CreateUserId: 创建人ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateUserId: String
+        # @param CreateUserName: 创建人
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateUserName: String
+        # @param CreateTime: 创建时间（毫秒时间戳）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param UpdateUserId: 更新人ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateUserId: String
+        # @param UpdateUserName: 更新人
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateUserName: String
+        # @param UpdateTime: 更新时间（毫秒时间戳）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: String
+        # @param WorkspaceId: 工作空间ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type WorkspaceId: String
+        # @param WorkspaceName: 工作空间名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type WorkspaceName: String
+        # @param CatalogId: 目录ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CatalogId: String
+        # @param CatalogName: 目录名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CatalogName: String
+        # @param PermissionPoints: 权限点列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PermissionPoints: Array
+        # @param RelatedDimensionList: 关联维度列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RelatedDimensionList: Array
+        # @param Tags: 标签列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param LogicalViewList: 逻辑视图列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewList: Array
+        # @param CatalogSource: <p>目录来源：TCC / SETATS；直连场景为空串</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CatalogSource: String
+        # @param DatasourceType: 主表数据源类型：主表直连时为主表数据源类型（如 MYSQL / DORIS）；主表为逻辑视图时取主逻辑视图的数据源类型；平台接入（METALAKE / SETATS）或无主表时为空串
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceType: String
+
+        attr_accessor :Id, :Name, :Description, :Label, :MetadataStatus, :OwnerId, :OwnerName, :RelatedMetricIdList, :RelatedMetricList, :MainNode, :NodeTree, :PublishUserId, :PublishUserName, :PublishTime, :TenantId, :OwnerUserId, :UserId, :UniqueId, :PermissionStatus, :TableList, :YamlId, :CreateSourceType, :CreateUserId, :CreateUserName, :CreateTime, :UpdateUserId, :UpdateUserName, :UpdateTime, :WorkspaceId, :WorkspaceName, :CatalogId, :CatalogName, :PermissionPoints, :RelatedDimensionList, :Tags, :LogicalViewList, :CatalogSource, :DatasourceType
+
+        def initialize(id=nil, name=nil, description=nil, label=nil, metadatastatus=nil, ownerid=nil, ownername=nil, relatedmetricidlist=nil, relatedmetriclist=nil, mainnode=nil, nodetree=nil, publishuserid=nil, publishusername=nil, publishtime=nil, tenantid=nil, owneruserid=nil, userid=nil, uniqueid=nil, permissionstatus=nil, tablelist=nil, yamlid=nil, createsourcetype=nil, createuserid=nil, createusername=nil, createtime=nil, updateuserid=nil, updateusername=nil, updatetime=nil, workspaceid=nil, workspacename=nil, catalogid=nil, catalogname=nil, permissionpoints=nil, relateddimensionlist=nil, tags=nil, logicalviewlist=nil, catalogsource=nil, datasourcetype=nil)
+          @Id = id
+          @Name = name
+          @Description = description
+          @Label = label
+          @MetadataStatus = metadatastatus
+          @OwnerId = ownerid
+          @OwnerName = ownername
+          @RelatedMetricIdList = relatedmetricidlist
+          @RelatedMetricList = relatedmetriclist
+          @MainNode = mainnode
+          @NodeTree = nodetree
+          @PublishUserId = publishuserid
+          @PublishUserName = publishusername
+          @PublishTime = publishtime
+          @TenantId = tenantid
+          @OwnerUserId = owneruserid
+          @UserId = userid
+          @UniqueId = uniqueid
+          @PermissionStatus = permissionstatus
+          @TableList = tablelist
+          @YamlId = yamlid
+          @CreateSourceType = createsourcetype
+          @CreateUserId = createuserid
+          @CreateUserName = createusername
+          @CreateTime = createtime
+          @UpdateUserId = updateuserid
+          @UpdateUserName = updateusername
+          @UpdateTime = updatetime
+          @WorkspaceId = workspaceid
+          @WorkspaceName = workspacename
+          @CatalogId = catalogid
+          @CatalogName = catalogname
+          @PermissionPoints = permissionpoints
+          @RelatedDimensionList = relateddimensionlist
+          @Tags = tags
+          @LogicalViewList = logicalviewlist
+          @CatalogSource = catalogsource
+          @DatasourceType = datasourcetype
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Description = params['Description']
+          @Label = params['Label']
+          @MetadataStatus = params['MetadataStatus']
+          @OwnerId = params['OwnerId']
+          @OwnerName = params['OwnerName']
+          @RelatedMetricIdList = params['RelatedMetricIdList']
+          unless params['RelatedMetricList'].nil?
+            @RelatedMetricList = []
+            params['RelatedMetricList'].each do |i|
+              simplemetricvo_tmp = SimpleMetricVO.new
+              simplemetricvo_tmp.deserialize(i)
+              @RelatedMetricList << simplemetricvo_tmp
+            end
+          end
+          unless params['MainNode'].nil?
+            @MainNode = SourceVO.new
+            @MainNode.deserialize(params['MainNode'])
+          end
+          unless params['NodeTree'].nil?
+            @NodeTree = NodeTreeVO.new
+            @NodeTree.deserialize(params['NodeTree'])
+          end
+          @PublishUserId = params['PublishUserId']
+          @PublishUserName = params['PublishUserName']
+          @PublishTime = params['PublishTime']
+          @TenantId = params['TenantId']
+          @OwnerUserId = params['OwnerUserId']
+          @UserId = params['UserId']
+          @UniqueId = params['UniqueId']
+          @PermissionStatus = params['PermissionStatus']
+          unless params['TableList'].nil?
+            @TableList = []
+            params['TableList'].each do |i|
+              sourcevo_tmp = SourceVO.new
+              sourcevo_tmp.deserialize(i)
+              @TableList << sourcevo_tmp
+            end
+          end
+          @YamlId = params['YamlId']
+          @CreateSourceType = params['CreateSourceType']
+          @CreateUserId = params['CreateUserId']
+          @CreateUserName = params['CreateUserName']
+          @CreateTime = params['CreateTime']
+          @UpdateUserId = params['UpdateUserId']
+          @UpdateUserName = params['UpdateUserName']
+          @UpdateTime = params['UpdateTime']
+          @WorkspaceId = params['WorkspaceId']
+          @WorkspaceName = params['WorkspaceName']
+          @CatalogId = params['CatalogId']
+          @CatalogName = params['CatalogName']
+          @PermissionPoints = params['PermissionPoints']
+          unless params['RelatedDimensionList'].nil?
+            @RelatedDimensionList = []
+            params['RelatedDimensionList'].each do |i|
+              simpledimensionvo_tmp = SimpleDimensionVO.new
+              simpledimensionvo_tmp.deserialize(i)
+              @RelatedDimensionList << simpledimensionvo_tmp
+            end
+          end
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tagrefvo_tmp = TagRefVO.new
+              tagrefvo_tmp.deserialize(i)
+              @Tags << tagrefvo_tmp
+            end
+          end
+          unless params['LogicalViewList'].nil?
+            @LogicalViewList = []
+            params['LogicalViewList'].each do |i|
+              simplelogicalviewvo_tmp = SimpleLogicalViewVO.new
+              simplelogicalviewvo_tmp.deserialize(i)
+              @LogicalViewList << simplelogicalviewvo_tmp
+            end
+          end
+          @CatalogSource = params['CatalogSource']
+          @DatasourceType = params['DatasourceType']
+        end
+      end
+
+      # Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）
+      class SemanticSkippedOfflineItem < TencentCloud::Common::AbstractModel
+        # @param ItemType: <p>对象类型：METRIC / MODEL / DIMENSION / ENTITY</p>
+        # @type ItemType: String
+        # @param ItemId: <p>对象ID</p>
+        # @type ItemId: Integer
+        # @param ItemName: <p>对象名称（label优先，name兜底），用于前端展示</p>
+        # @type ItemName: String
+        # @param Reason: <p>跳过原因（如「当前用户没有该指标的Manage权限，已跳过下线」），面向前端提示的可读文案</p>
+        # @type Reason: String
+
+        attr_accessor :ItemType, :ItemId, :ItemName, :Reason
+
+        def initialize(itemtype=nil, itemid=nil, itemname=nil, reason=nil)
+          @ItemType = itemtype
+          @ItemId = itemid
+          @ItemName = itemname
+          @Reason = reason
+        end
+
+        def deserialize(params)
+          @ItemType = params['ItemType']
+          @ItemId = params['ItemId']
+          @ItemName = params['ItemName']
+          @Reason = params['Reason']
+        end
+      end
+
       # 会话任务状态单条结果
       class SessionStatusItem < TencentCloud::Common::AbstractModel
         # @param SessionId: 对话 Session ID
@@ -14064,6 +15324,273 @@ module TencentCloud
         end
       end
 
+      # 维度简要信息
+      class SimpleDimensionVO < TencentCloud::Common::AbstractModel
+        # @param Id: <p>维度ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Name: <p>维度标识</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Label: <p>维度标签</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Label: String
+        # @param Type: <p>维度类型: 0-普通维度 1-时间维度 2-字典维度</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: Integer
+        # @param Description: <p>维度描述</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+        # @param ColName: <p>维度字段名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColName: String
+        # @param TypeParam: <p>维度参数JSON</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TypeParam: :class:`Tencentcloud::Databuddy.v20260715.models.DimensionTypeParamVO`
+        # @param DictCodeId: <p>字典编码ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DictCodeId: String
+        # @param SourceId: <p>来源ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceId: String
+        # @param Source: <p>来源表信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Source: :class:`Tencentcloud::Databuddy.v20260715.models.SourceVO`
+        # @param OwnerId: <p>负责人ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerId: String
+        # @param Owner: <p>负责人名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Owner: String
+        # @param UpdateTime: <p>更新时间（毫秒时间戳）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: String
+        # @param LogicalViewId: <p>逻辑视图ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewId: String
+        # @param LogicalViewName: <p>逻辑视图名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewName: String
+        # @param SourceCategory: <p>来源类型: 0-数据表 1-逻辑视图</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceCategory: Integer
+        # @param HasColumnPermission: <p>是否有该维度的查询权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasColumnPermission: Boolean
+        # @param SourceList: 维度关联的全部来源字段（指标详情/模型详情的维度展示用），物理表和逻辑视图均支持多个、可混合
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceList: Array
+        # @param SourceCount: 关联来源数量（= SourceList 长度，单来源维度为 1）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceCount: Integer
+
+        attr_accessor :Id, :Name, :Label, :Type, :Description, :ColName, :TypeParam, :DictCodeId, :SourceId, :Source, :OwnerId, :Owner, :UpdateTime, :LogicalViewId, :LogicalViewName, :SourceCategory, :HasColumnPermission, :SourceList, :SourceCount
+
+        def initialize(id=nil, name=nil, label=nil, type=nil, description=nil, colname=nil, typeparam=nil, dictcodeid=nil, sourceid=nil, source=nil, ownerid=nil, owner=nil, updatetime=nil, logicalviewid=nil, logicalviewname=nil, sourcecategory=nil, hascolumnpermission=nil, sourcelist=nil, sourcecount=nil)
+          @Id = id
+          @Name = name
+          @Label = label
+          @Type = type
+          @Description = description
+          @ColName = colname
+          @TypeParam = typeparam
+          @DictCodeId = dictcodeid
+          @SourceId = sourceid
+          @Source = source
+          @OwnerId = ownerid
+          @Owner = owner
+          @UpdateTime = updatetime
+          @LogicalViewId = logicalviewid
+          @LogicalViewName = logicalviewname
+          @SourceCategory = sourcecategory
+          @HasColumnPermission = hascolumnpermission
+          @SourceList = sourcelist
+          @SourceCount = sourcecount
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Label = params['Label']
+          @Type = params['Type']
+          @Description = params['Description']
+          @ColName = params['ColName']
+          unless params['TypeParam'].nil?
+            @TypeParam = DimensionTypeParamVO.new
+            @TypeParam.deserialize(params['TypeParam'])
+          end
+          @DictCodeId = params['DictCodeId']
+          @SourceId = params['SourceId']
+          unless params['Source'].nil?
+            @Source = SourceVO.new
+            @Source.deserialize(params['Source'])
+          end
+          @OwnerId = params['OwnerId']
+          @Owner = params['Owner']
+          @UpdateTime = params['UpdateTime']
+          @LogicalViewId = params['LogicalViewId']
+          @LogicalViewName = params['LogicalViewName']
+          @SourceCategory = params['SourceCategory']
+          @HasColumnPermission = params['HasColumnPermission']
+          unless params['SourceList'].nil?
+            @SourceList = []
+            params['SourceList'].each do |i|
+              dimensionsourcevo_tmp = DimensionSourceVO.new
+              dimensionsourcevo_tmp.deserialize(i)
+              @SourceList << dimensionsourcevo_tmp
+            end
+          end
+          @SourceCount = params['SourceCount']
+        end
+      end
+
+      # 简要逻辑视图信息
+      class SimpleLogicalViewVO < TencentCloud::Common::AbstractModel
+        # @param Id: <p>逻辑视图ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Name: <p>逻辑视图名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Description: <p>逻辑视图描述</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+
+        attr_accessor :Id, :Name, :Description
+
+        def initialize(id=nil, name=nil, description=nil)
+          @Id = id
+          @Name = name
+          @Description = description
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Description = params['Description']
+        end
+      end
+
+      # 简要指标
+      class SimpleMetricVO < TencentCloud::Common::AbstractModel
+        # @param Id: 指标ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Name: 指标英文名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Label: 指标标签
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Label: String
+        # @param Description: 指标业务口径
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+        # @param CalculateDescription: 指标技术口径
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CalculateDescription: String
+        # @param Note: 指标备注
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Note: String
+        # @param MetricLevel: 指标等级: 0-未定义 1-T1 2-T2 3-T3
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricLevel: Integer
+        # @param Type: 指标类型: 0-简单指标 1-派生指标 2-转化指标 3-比例指标 4-累积指标等
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: Integer
+        # @param DevelopOwnerId: 技术负责人ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DevelopOwnerId: String
+        # @param DevelopOwnerName: 技术负责人名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DevelopOwnerName: String
+        # @param BusinessOwnerId: 业务负责人ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BusinessOwnerId: String
+        # @param BusinessOwnerName: 业务负责人名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BusinessOwnerName: String
+        # @param MetadataStatus: 元数据状态: 3-草稿 1-已发布 2-已下线
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetadataStatus: Integer
+        # @param Index: 指标首字母索引
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Index: String
+        # @param OffsetWindow: 偏移窗口
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OffsetWindow: :class:`Tencentcloud::Databuddy.v20260715.models.OffsetWindowVO`
+        # @param Filter: 指标过滤条件
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Filter: String
+        # @param SourceId: 来源ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceId: String
+        # @param RelatedSourceIdList: 依赖指标SourceId列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RelatedSourceIdList: Array
+        # @param LogicalViewId: <p>逻辑视图 ID（与 SourceId 二选一，SourceCategory=1 时有值）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogicalViewId: String
+        # @param SourceCategory: <p>来源类型：0-数据源表 1-逻辑视图</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceCategory: Integer
+        # @param RelatedLogicalViewIdList: <p>依赖的简单指标的 LogicalViewId 列表（仅衍生指标有值，与 RelatedSourceIdList 互补：衍生指标可同时依赖数据表指标和逻辑视图指标，前端需两个列表都读取才能拿到完整的依赖来源集合）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RelatedLogicalViewIdList: Array
+
+        attr_accessor :Id, :Name, :Label, :Description, :CalculateDescription, :Note, :MetricLevel, :Type, :DevelopOwnerId, :DevelopOwnerName, :BusinessOwnerId, :BusinessOwnerName, :MetadataStatus, :Index, :OffsetWindow, :Filter, :SourceId, :RelatedSourceIdList, :LogicalViewId, :SourceCategory, :RelatedLogicalViewIdList
+
+        def initialize(id=nil, name=nil, label=nil, description=nil, calculatedescription=nil, note=nil, metriclevel=nil, type=nil, developownerid=nil, developownername=nil, businessownerid=nil, businessownername=nil, metadatastatus=nil, index=nil, offsetwindow=nil, filter=nil, sourceid=nil, relatedsourceidlist=nil, logicalviewid=nil, sourcecategory=nil, relatedlogicalviewidlist=nil)
+          @Id = id
+          @Name = name
+          @Label = label
+          @Description = description
+          @CalculateDescription = calculatedescription
+          @Note = note
+          @MetricLevel = metriclevel
+          @Type = type
+          @DevelopOwnerId = developownerid
+          @DevelopOwnerName = developownername
+          @BusinessOwnerId = businessownerid
+          @BusinessOwnerName = businessownername
+          @MetadataStatus = metadatastatus
+          @Index = index
+          @OffsetWindow = offsetwindow
+          @Filter = filter
+          @SourceId = sourceid
+          @RelatedSourceIdList = relatedsourceidlist
+          @LogicalViewId = logicalviewid
+          @SourceCategory = sourcecategory
+          @RelatedLogicalViewIdList = relatedlogicalviewidlist
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Label = params['Label']
+          @Description = params['Description']
+          @CalculateDescription = params['CalculateDescription']
+          @Note = params['Note']
+          @MetricLevel = params['MetricLevel']
+          @Type = params['Type']
+          @DevelopOwnerId = params['DevelopOwnerId']
+          @DevelopOwnerName = params['DevelopOwnerName']
+          @BusinessOwnerId = params['BusinessOwnerId']
+          @BusinessOwnerName = params['BusinessOwnerName']
+          @MetadataStatus = params['MetadataStatus']
+          @Index = params['Index']
+          unless params['OffsetWindow'].nil?
+            @OffsetWindow = OffsetWindowVO.new
+            @OffsetWindow.deserialize(params['OffsetWindow'])
+          end
+          @Filter = params['Filter']
+          @SourceId = params['SourceId']
+          @RelatedSourceIdList = params['RelatedSourceIdList']
+          @LogicalViewId = params['LogicalViewId']
+          @SourceCategory = params['SourceCategory']
+          @RelatedLogicalViewIdList = params['RelatedLogicalViewIdList']
+        end
+      end
+
       # 单字段分区
       class SingleFieldPartitioning < TencentCloud::Common::AbstractModel
         # @param FieldName: 分区字段
@@ -14077,6 +15604,51 @@ module TencentCloud
 
         def deserialize(params)
           @FieldName = params['FieldName']
+        end
+      end
+
+      # 数据源
+      class SourceVO < TencentCloud::Common::AbstractModel
+        # @param Id: <p>ID</p>
+        # @type Id: String
+        # @param CatalogName: <p>目录名</p>
+        # @type CatalogName: String
+        # @param DatabaseName: <p>库名</p>
+        # @type DatabaseName: String
+        # @param TableName: <p>表名</p>
+        # @type TableName: String
+        # @param DatasourceId: <p>数据源 ID</p>
+        # @type DatasourceId: String
+        # @param TableType: <p>表类型。直连（AccessType=1）：数据源 ConnectionType（MYSQL / DORIS / ...）；非直连（AccessType=2）：TCC / SETATS</p>
+        # @type TableType: String
+        # @param AccessType: <p>接入类型：1=DIRECT（直连数据源）2=PLATFORM（非直连 / 平台接入）</p>
+        # @type AccessType: Integer
+        # @param DatasourceName: <p>数据源名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceName: String
+
+        attr_accessor :Id, :CatalogName, :DatabaseName, :TableName, :DatasourceId, :TableType, :AccessType, :DatasourceName
+
+        def initialize(id=nil, catalogname=nil, databasename=nil, tablename=nil, datasourceid=nil, tabletype=nil, accesstype=nil, datasourcename=nil)
+          @Id = id
+          @CatalogName = catalogname
+          @DatabaseName = databasename
+          @TableName = tablename
+          @DatasourceId = datasourceid
+          @TableType = tabletype
+          @AccessType = accesstype
+          @DatasourceName = datasourcename
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @CatalogName = params['CatalogName']
+          @DatabaseName = params['DatabaseName']
+          @TableName = params['TableName']
+          @DatasourceId = params['DatasourceId']
+          @TableType = params['TableType']
+          @AccessType = params['AccessType']
+          @DatasourceName = params['DatasourceName']
         end
       end
 
@@ -14621,6 +16193,43 @@ module TencentCloud
           @PolicyId = params['PolicyId']
           @PolicyName = params['PolicyName']
           @BindTime = params['BindTime']
+        end
+      end
+
+      # 标签引用
+      class TagRefVO < TencentCloud::Common::AbstractModel
+        # @param LabelId: 标签ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LabelId: String
+        # @param LabelValueId: 标签值ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LabelValueId: String
+        # @param LabelName: 标签名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LabelName: String
+        # @param LabelValue: 标签值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LabelValue: String
+        # @param Stale: 是否已失效
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Stale: Boolean
+
+        attr_accessor :LabelId, :LabelValueId, :LabelName, :LabelValue, :Stale
+
+        def initialize(labelid=nil, labelvalueid=nil, labelname=nil, labelvalue=nil, stale=nil)
+          @LabelId = labelid
+          @LabelValueId = labelvalueid
+          @LabelName = labelname
+          @LabelValue = labelvalue
+          @Stale = stale
+        end
+
+        def deserialize(params)
+          @LabelId = params['LabelId']
+          @LabelValueId = params['LabelValueId']
+          @LabelName = params['LabelName']
+          @LabelValue = params['LabelValue']
+          @Stale = params['Stale']
         end
       end
 
@@ -18964,6 +20573,171 @@ module TencentCloud
               @Tags << usertaginfo_tmp
             end
           end
+        end
+      end
+
+      # YAML操作详情
+      class YamlDetail < TencentCloud::Common::AbstractModel
+        # @param Name: 名称
+        # @type Name: String
+        # @param ItemType: 类型
+        # @type ItemType: String
+        # @param OperationType: 操作
+        # @type OperationType: String
+        # @param Success: 成功
+        # @type Success: Boolean
+        # @param ErrorMessage: 错误
+        # @type ErrorMessage: String
+        # @param Id: ID
+        # @type Id: String
+
+        attr_accessor :Name, :ItemType, :OperationType, :Success, :ErrorMessage, :Id
+
+        def initialize(name=nil, itemtype=nil, operationtype=nil, success=nil, errormessage=nil, id=nil)
+          @Name = name
+          @ItemType = itemtype
+          @OperationType = operationtype
+          @Success = success
+          @ErrorMessage = errormessage
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @ItemType = params['ItemType']
+          @OperationType = params['OperationType']
+          @Success = params['Success']
+          @ErrorMessage = params['ErrorMessage']
+          @Id = params['Id']
+        end
+      end
+
+      # YAML操作响应
+      class YamlOpRsp < TencentCloud::Common::AbstractModel
+        # @param Success: <p>成功</p>
+        # @type Success: Boolean
+        # @param Message: <p>消息</p>
+        # @type Message: String
+        # @param Summary: <p>汇总</p>
+        # @type Summary: :class:`Tencentcloud::Databuddy.v20260715.models.YamlSummary`
+        # @param Model: <p>模型</p>
+        # @type Model: :class:`Tencentcloud::Databuddy.v20260715.models.YamlDetail`
+        # @param Dimensions: <p>维度</p>
+        # @type Dimensions: Array
+        # @param Metrics: <p>指标</p>
+        # @type Metrics: Array
+        # @param Models: <p>模型操作结果列表（YAML 用 models 数组写法时回填；YAML 用 model 单数写法时该字段为空，请读 Model）。model 与 models 在同一 YAML 内互斥；多 models 允许同时携带 metrics（通过 model_ref 归属）/ dimensions（与 model 解耦）</p>
+        # @type Models: Array
+        # @param Entities: <p>实体操作结果列表（YAML 用 entities 数组写法时回填；YAML 用 entity 单数写法时该字段为空）。entity 与 entities 在同一 YAML 内互斥，不会同时出现</p>
+        # @type Entities: Array
+        # @param TaskId: <p>异步任务ID(Async=true时返回,同步为0)</p>
+        # @type TaskId: String
+        # @param TaskStatus: <p>任务状态 PENDING/RUNNING/SUCCESS/FAILED</p>
+        # @type TaskStatus: String
+        # @param ErrorMessage: <p>错误摘要(仅FAILED时非空)</p>
+        # @type ErrorMessage: String
+        # @param SkippedOfflineItems: <p>Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）。整体仍Success，这些对象未下线并在此逐项列出（含可读Reason）。同步/预算内异步等价响应均回填此字段。</p>
+        # @type SkippedOfflineItems: Array
+
+        attr_accessor :Success, :Message, :Summary, :Model, :Dimensions, :Metrics, :Models, :Entities, :TaskId, :TaskStatus, :ErrorMessage, :SkippedOfflineItems
+
+        def initialize(success=nil, message=nil, summary=nil, model=nil, dimensions=nil, metrics=nil, models=nil, entities=nil, taskid=nil, taskstatus=nil, errormessage=nil, skippedofflineitems=nil)
+          @Success = success
+          @Message = message
+          @Summary = summary
+          @Model = model
+          @Dimensions = dimensions
+          @Metrics = metrics
+          @Models = models
+          @Entities = entities
+          @TaskId = taskid
+          @TaskStatus = taskstatus
+          @ErrorMessage = errormessage
+          @SkippedOfflineItems = skippedofflineitems
+        end
+
+        def deserialize(params)
+          @Success = params['Success']
+          @Message = params['Message']
+          unless params['Summary'].nil?
+            @Summary = YamlSummary.new
+            @Summary.deserialize(params['Summary'])
+          end
+          unless params['Model'].nil?
+            @Model = YamlDetail.new
+            @Model.deserialize(params['Model'])
+          end
+          unless params['Dimensions'].nil?
+            @Dimensions = []
+            params['Dimensions'].each do |i|
+              yamldetail_tmp = YamlDetail.new
+              yamldetail_tmp.deserialize(i)
+              @Dimensions << yamldetail_tmp
+            end
+          end
+          unless params['Metrics'].nil?
+            @Metrics = []
+            params['Metrics'].each do |i|
+              yamldetail_tmp = YamlDetail.new
+              yamldetail_tmp.deserialize(i)
+              @Metrics << yamldetail_tmp
+            end
+          end
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              yamldetail_tmp = YamlDetail.new
+              yamldetail_tmp.deserialize(i)
+              @Models << yamldetail_tmp
+            end
+          end
+          unless params['Entities'].nil?
+            @Entities = []
+            params['Entities'].each do |i|
+              yamldetail_tmp = YamlDetail.new
+              yamldetail_tmp.deserialize(i)
+              @Entities << yamldetail_tmp
+            end
+          end
+          @TaskId = params['TaskId']
+          @TaskStatus = params['TaskStatus']
+          @ErrorMessage = params['ErrorMessage']
+          unless params['SkippedOfflineItems'].nil?
+            @SkippedOfflineItems = []
+            params['SkippedOfflineItems'].each do |i|
+              semanticskippedofflineitem_tmp = SemanticSkippedOfflineItem.new
+              semanticskippedofflineitem_tmp.deserialize(i)
+              @SkippedOfflineItems << semanticskippedofflineitem_tmp
+            end
+          end
+        end
+      end
+
+      # YAML操作汇总
+      class YamlSummary < TencentCloud::Common::AbstractModel
+        # @param TotalItems: 总数
+        # @type TotalItems: Integer
+        # @param SuccessCount: 成功
+        # @type SuccessCount: Integer
+        # @param FailedCount: 失败
+        # @type FailedCount: Integer
+        # @param OperationType: 操作类型
+        # @type OperationType: String
+
+        attr_accessor :TotalItems, :SuccessCount, :FailedCount, :OperationType
+
+        def initialize(totalitems=nil, successcount=nil, failedcount=nil, operationtype=nil)
+          @TotalItems = totalitems
+          @SuccessCount = successcount
+          @FailedCount = failedcount
+          @OperationType = operationtype
+        end
+
+        def deserialize(params)
+          @TotalItems = params['TotalItems']
+          @SuccessCount = params['SuccessCount']
+          @FailedCount = params['FailedCount']
+          @OperationType = params['OperationType']
         end
       end
 
