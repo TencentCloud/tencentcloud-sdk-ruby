@@ -207,6 +207,80 @@ module TencentCloud
         end
       end
 
+      # 通用返回结果
+      class AIGWCommonResult < TencentCloud::Common::AbstractModel
+        # @param Success: <p>是否成功</p>
+        # @type Success: Boolean
+
+        attr_accessor :Success
+
+        def initialize(success=nil)
+          @Success = success
+        end
+
+        def deserialize(params)
+          @Success = params['Success']
+        end
+      end
+
+      # AI 网关消费者组配额配置参考，仅为建议，不阻止保存。
+      class AIGWConsumerGroupAIQuotaAllocationResult < TencentCloud::Common::AbstractModel
+        # @param AllocatedQuota: <p>下级分支有效组织配额及本组全部直属成员的已启用配额配置合计。自定义和同步组织均不按 IsPrimary 筛选；按各分支第一层有效预算边界累计，中间节点无有效配额时继续向下展开，同一资源规则只计一次。不包含本组自身规则，不是实际用量。</p>
+        # @type AllocatedQuota: Integer
+        # @param SuggestedQuotaLimit: <p>建议可配置总限额。自定义和同步组织均按全部父路径寻找同类型、同周期的最近有效配额祖先，扣除各祖先其他分支和直属成员的有效分配后，取各路径建议值的最小值。排除当前子树原占用，仍能从其他分支到达的共享资源继续计入并去重。所有父路径均无有效祖先配额时省略，表示无上级限额约束；0 表示建议空间耗尽。不是可追加量，不作为保存校验。</p>
+        # @type SuggestedQuotaLimit: Integer
+
+        attr_accessor :AllocatedQuota, :SuggestedQuotaLimit
+
+        def initialize(allocatedquota=nil, suggestedquotalimit=nil)
+          @AllocatedQuota = allocatedquota
+          @SuggestedQuotaLimit = suggestedquotalimit
+        end
+
+        def deserialize(params)
+          @AllocatedQuota = params['AllocatedQuota']
+          @SuggestedQuotaLimit = params['SuggestedQuotaLimit']
+        end
+      end
+
+      # AI 网关消费者组关联配额列表及完整关系范围的告警统计。
+      class AIGWConsumerGroupAIQuotaListResult < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>筛选后、分页前的规则总数。</p>
+        # @type TotalCount: Integer
+        # @param DataList: <p>分页配额明细，空结果为 []。</p>
+        # @type DataList: Array
+        # @param AlarmStatistics: <p>关系范围及 QuotaType / PeriodUnit 筛选后的告警统计，不受 AlarmLevels 或分页影响。</p>
+        # @type AlarmStatistics: :class:`Tencentcloud::Cngw.v20230418.models.AIGWQuotaAlarmStatistics`
+        # @param OrganizationRevision: <p>当前组织目录版本的不透明摘要，仅用于诊断，不是保存参数或并发锁。</p>
+        # @type OrganizationRevision: String
+
+        attr_accessor :TotalCount, :DataList, :AlarmStatistics, :OrganizationRevision
+
+        def initialize(totalcount=nil, datalist=nil, alarmstatistics=nil, organizationrevision=nil)
+          @TotalCount = totalcount
+          @DataList = datalist
+          @AlarmStatistics = alarmstatistics
+          @OrganizationRevision = organizationrevision
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['DataList'].nil?
+            @DataList = []
+            params['DataList'].each do |i|
+              aigwquotarelationlistitem_tmp = AIGWQuotaRelationListItem.new
+              aigwquotarelationlistitem_tmp.deserialize(i)
+              @DataList << aigwquotarelationlistitem_tmp
+            end
+          end
+          unless params['AlarmStatistics'].nil?
+            @AlarmStatistics = AIGWQuotaAlarmStatistics.new
+            @AlarmStatistics.deserialize(params['AlarmStatistics'])
+          end
+          @OrganizationRevision = params['OrganizationRevision']
+        end
+      end
+
       # AI 网关中消费者组简要信息
       class AIGWConsumerGroupBrief < TencentCloud::Common::AbstractModel
         # @param Name: <p>消费者组名称</p>
@@ -351,6 +425,85 @@ module TencentCloud
         def deserialize(params)
           @HeaderName = params['HeaderName']
           @HeaderValue = params['HeaderValue']
+        end
+      end
+
+      # ES的配置
+      class AIGWESConfig < TencentCloud::Common::AbstractModel
+        # @param Host: <p>ip地址</p>
+        # @type Host: String
+        # @param Port: <p>端口</p>
+        # @type Port: Integer
+        # @param Username: <p>ES用户名</p>
+        # @type Username: String
+        # @param Password: <p>ES密码</p>
+        # @type Password: String
+        # @param ModelId: <p>ES推理模型Id</p>
+        # @type ModelId: String
+        # @param ESConfigId: <p>ES 配置ID</p>
+        # @type ESConfigId: String
+        # @param ESConfigName: <p>ES 配置名称</p>
+        # @type ESConfigName: String
+
+        attr_accessor :Host, :Port, :Username, :Password, :ModelId, :ESConfigId, :ESConfigName
+
+        def initialize(host=nil, port=nil, username=nil, password=nil, modelid=nil, esconfigid=nil, esconfigname=nil)
+          @Host = host
+          @Port = port
+          @Username = username
+          @Password = password
+          @ModelId = modelid
+          @ESConfigId = esconfigid
+          @ESConfigName = esconfigname
+        end
+
+        def deserialize(params)
+          @Host = params['Host']
+          @Port = params['Port']
+          @Username = params['Username']
+          @Password = params['Password']
+          @ModelId = params['ModelId']
+          @ESConfigId = params['ESConfigId']
+          @ESConfigName = params['ESConfigName']
+        end
+      end
+
+      # 精确缓存配置
+      class AIGWExactCacheConfig < TencentCloud::Common::AbstractModel
+        # @param Enable: <p>开启精确缓存</p>
+        # @type Enable: Boolean
+        # @param TTL: <p>缓存超时时间</p>
+        # @type TTL: Integer
+        # @param CacheKeyStrategy: <p>缓存策略</p>
+        # @type CacheKeyStrategy: String
+        # @param CacheKeyDimension: <p>缓存维度</p><p>枚举值：</p><ul><li>OnlyMessage： 仅消息</li><li>MessageWithTool： 消息和工具</li></ul>
+        # @type CacheKeyDimension: String
+        # @param MaxChainDepth: <p>最大对话深度</p>
+        # @type MaxChainDepth: Integer
+        # @param RedisConfig: <p>redis配置</p>
+        # @type RedisConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWRedisConfig`
+
+        attr_accessor :Enable, :TTL, :CacheKeyStrategy, :CacheKeyDimension, :MaxChainDepth, :RedisConfig
+
+        def initialize(enable=nil, ttl=nil, cachekeystrategy=nil, cachekeydimension=nil, maxchaindepth=nil, redisconfig=nil)
+          @Enable = enable
+          @TTL = ttl
+          @CacheKeyStrategy = cachekeystrategy
+          @CacheKeyDimension = cachekeydimension
+          @MaxChainDepth = maxchaindepth
+          @RedisConfig = redisconfig
+        end
+
+        def deserialize(params)
+          @Enable = params['Enable']
+          @TTL = params['TTL']
+          @CacheKeyStrategy = params['CacheKeyStrategy']
+          @CacheKeyDimension = params['CacheKeyDimension']
+          @MaxChainDepth = params['MaxChainDepth']
+          unless params['RedisConfig'].nil?
+            @RedisConfig = AIGWRedisConfig.new
+            @RedisConfig.deserialize(params['RedisConfig'])
+          end
         end
       end
 
@@ -728,6 +881,135 @@ module TencentCloud
           @Key = params['Key']
           @Value = params['Value']
           @Operator = params['Operator']
+        end
+      end
+
+      # 模型API 缓存配置
+      class AIGWLLMCacheConfig < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+        # @param ResourceName: <p>资源名称</p>
+        # @type ResourceName: String
+        # @param Enable: <p>是否启用</p>
+        # @type Enable: Boolean
+        # @param ExactCache: <p>精确缓存配置</p>
+        # @type ExactCache: :class:`Tencentcloud::Cngw.v20230418.models.AIGWExactCacheConfig`
+        # @param SemanticCache: <p>语义缓存配置</p>
+        # @type SemanticCache: :class:`Tencentcloud::Cngw.v20230418.models.AIGWSemanticCacheConfig`
+        # @param EnableCacheIsolation: <p>开启缓存隔离</p>
+        # @type EnableCacheIsolation: Boolean
+        # @param CacheIsolationDimension: <p>缓存隔离维度</p>
+        # @type CacheIsolationDimension: String
+        # @param CacheOnlySuccess: <p>仅缓存成功请求</p>
+        # @type CacheOnlySuccess: Boolean
+        # @param CacheHeaderIndicator: <p>缓存header标识</p>
+        # @type CacheHeaderIndicator: Boolean
+        # @param CacheTypes: <p>缓存类型列表</p>
+        # @type CacheTypes: Array
+        # @param CreateTime: <p>创建时间</p><p>参数格式：yyyy-MM-dd HH-mm-ss</p>
+        # @type CreateTime: String
+        # @param ModifyTime: <p>修改时间</p><p>参数格式：yyyy-MM-dd HH-mm-ss</p>
+        # @type ModifyTime: String
+
+        attr_accessor :GatewayId, :ResourceType, :ResourceId, :ResourceName, :Enable, :ExactCache, :SemanticCache, :EnableCacheIsolation, :CacheIsolationDimension, :CacheOnlySuccess, :CacheHeaderIndicator, :CacheTypes, :CreateTime, :ModifyTime
+
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil, resourcename=nil, enable=nil, exactcache=nil, semanticcache=nil, enablecacheisolation=nil, cacheisolationdimension=nil, cacheonlysuccess=nil, cacheheaderindicator=nil, cachetypes=nil, createtime=nil, modifytime=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+          @ResourceName = resourcename
+          @Enable = enable
+          @ExactCache = exactcache
+          @SemanticCache = semanticcache
+          @EnableCacheIsolation = enablecacheisolation
+          @CacheIsolationDimension = cacheisolationdimension
+          @CacheOnlySuccess = cacheonlysuccess
+          @CacheHeaderIndicator = cacheheaderindicator
+          @CacheTypes = cachetypes
+          @CreateTime = createtime
+          @ModifyTime = modifytime
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+          @ResourceName = params['ResourceName']
+          @Enable = params['Enable']
+          unless params['ExactCache'].nil?
+            @ExactCache = AIGWExactCacheConfig.new
+            @ExactCache.deserialize(params['ExactCache'])
+          end
+          unless params['SemanticCache'].nil?
+            @SemanticCache = AIGWSemanticCacheConfig.new
+            @SemanticCache.deserialize(params['SemanticCache'])
+          end
+          @EnableCacheIsolation = params['EnableCacheIsolation']
+          @CacheIsolationDimension = params['CacheIsolationDimension']
+          @CacheOnlySuccess = params['CacheOnlySuccess']
+          @CacheHeaderIndicator = params['CacheHeaderIndicator']
+          @CacheTypes = params['CacheTypes']
+          @CreateTime = params['CreateTime']
+          @ModifyTime = params['ModifyTime']
+        end
+      end
+
+      # 分页返回缓存测试配置
+      class AIGWLLMCacheConfigList < TencentCloud::Common::AbstractModel
+        # @param DataList: <p>数据列表</p>
+        # @type DataList: Array
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+
+        attr_accessor :DataList, :TotalCount
+
+        def initialize(datalist=nil, totalcount=nil)
+          @DataList = datalist
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          unless params['DataList'].nil?
+            @DataList = []
+            params['DataList'].each do |i|
+              aigwllmcacheconfig_tmp = AIGWLLMCacheConfig.new
+              aigwllmcacheconfig_tmp.deserialize(i)
+              @DataList << aigwllmcacheconfig_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+        end
+      end
+
+      # 缓存配置信息汇总
+      class AIGWLLMCacheConfigStatistics < TencentCloud::Common::AbstractModel
+        # @param EnabledCount: <p>启用的总数</p>
+        # @type EnabledCount: Integer
+        # @param ExactCacheCount: <p>精确缓存数量</p>
+        # @type ExactCacheCount: Integer
+        # @param SemanticCacheCount: <p>语义缓存数量</p>
+        # @type SemanticCacheCount: Integer
+        # @param TotalCount: <p>缓存配置总数</p>
+        # @type TotalCount: Integer
+
+        attr_accessor :EnabledCount, :ExactCacheCount, :SemanticCacheCount, :TotalCount
+
+        def initialize(enabledcount=nil, exactcachecount=nil, semanticcachecount=nil, totalcount=nil)
+          @EnabledCount = enabledcount
+          @ExactCacheCount = exactcachecount
+          @SemanticCacheCount = semanticcachecount
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          @EnabledCount = params['EnabledCount']
+          @ExactCacheCount = params['ExactCacheCount']
+          @SemanticCacheCount = params['SemanticCacheCount']
+          @TotalCount = params['TotalCount']
         end
       end
 
@@ -1990,6 +2272,26 @@ module TencentCloud
         end
       end
 
+      # 修改配额接口响应结构
+      class AIGWModifyAIQuotaResult < TencentCloud::Common::AbstractModel
+        # @param Success: <p>修改是否成功</p><p>枚举值：</p><ul><li>true： 修改成功</li><li>false： 修改失败</li></ul>
+        # @type Success: Boolean
+        # @param SourceChanged: <p>Source字段是否发生修改</p><p>枚举值：</p><ul><li>true： Source字段发生修改</li><li>false： Source字段未发生修改</li></ul><p>ConsumerGroup 规则始终返回 false。</p>
+        # @type SourceChanged: Boolean
+
+        attr_accessor :Success, :SourceChanged
+
+        def initialize(success=nil, sourcechanged=nil)
+          @Success = success
+          @SourceChanged = sourcechanged
+        end
+
+        def deserialize(params)
+          @Success = params['Success']
+          @SourceChanged = params['SourceChanged']
+        end
+      end
+
       # 资源端 OAuth2 认证插件配置
       class AIGWOAuthAuthPluginConfig < TencentCloud::Common::AbstractModel
         # @param HeaderNames: <p>取token的头部名称</p>
@@ -2279,6 +2581,34 @@ module TencentCloud
         end
       end
 
+      # AI 网关配额告警统计。统计维度支持消费者和消费者组，计数单位为已启用的配额规则条数。 当配额规则的作用域（Scope）为指定子资源（Specified）时，该规则的告警级别取其所有子资源中的最高告警级别，并以此级别计入对应的告警统计。
+      class AIGWQuotaAlarmStatistics < TencentCloud::Common::AbstractModel
+        # @param ExceededCount: <p>超限个数</p>
+        # @type ExceededCount: Integer
+        # @param NearLimitCount: <p>临近限制个数</p>
+        # @type NearLimitCount: Integer
+        # @param WarningCount: <p>预警个数</p>
+        # @type WarningCount: Integer
+        # @param TotalAlarmCount: <p>预警总数</p>
+        # @type TotalAlarmCount: Integer
+
+        attr_accessor :ExceededCount, :NearLimitCount, :WarningCount, :TotalAlarmCount
+
+        def initialize(exceededcount=nil, nearlimitcount=nil, warningcount=nil, totalalarmcount=nil)
+          @ExceededCount = exceededcount
+          @NearLimitCount = nearlimitcount
+          @WarningCount = warningcount
+          @TotalAlarmCount = totalalarmcount
+        end
+
+        def deserialize(params)
+          @ExceededCount = params['ExceededCount']
+          @NearLimitCount = params['NearLimitCount']
+          @WarningCount = params['WarningCount']
+          @TotalAlarmCount = params['TotalAlarmCount']
+        end
+      end
+
       # AI 网关配额详情
       class AIGWQuotaDetail < TencentCloud::Common::AbstractModel
         # @param Id: <p>id</p>
@@ -2416,6 +2746,107 @@ module TencentCloud
         end
       end
 
+      # AI 网关关联配额规则明细，含资源信息、实际用量及与当前组的关系。
+      class AIGWQuotaRelationListItem < TencentCloud::Common::AbstractModel
+        # @param Id: <p>Id</p>
+        # @type Id: String
+        # @param ResourceType: <p>资源类型：Consumer（消费者）或 ConsumerGroup（消费者组 / 组织节点）。</p>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源 ID。Consumer 传消费者 ID；ConsumerGroup 传组织视图中的消费者组 UUID，与 ConsumerGroupId 相同，不使用旧 cg-* ID、组织外部 ID或 Kong 内部消费者组 UUID。</p>
+        # @type ResourceId: String
+        # @param ResourceName: <p>资源名字</p><p>如消费者名字</p>
+        # @type ResourceName: String
+        # @param QuotaType: <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总 token</li><li>Cost： 成本</li></ul>
+        # @type QuotaType: String
+        # @param PeriodUnit: <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>
+        # @type PeriodUnit: String
+        # @param QuotaLimit: <p>配额</p>
+        # @type QuotaLimit: Integer
+        # @param Enabled: <p>启用</p>
+        # @type Enabled: Boolean
+        # @param CreateTime: <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type CreateTime: String
+        # @param ModifyTime: <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type ModifyTime: String
+        # @param Source: <p>规则来源：Manual（手动）、Default（消费者默认规则）、DefaultPolicy（默认策略模板）。ConsumerGroup 本期仅支持 Manual。</p>
+        # @type Source: String
+        # @param ExceedAction: <p>超限行为：Consumer 支持 Reject（拒绝请求）或 AllowOverage（允许超支）；ConsumerGroup 仅支持 Reject。</p>
+        # @type ExceedAction: String
+        # @param CacheHitStat: <p>缓存是否计入限额</p><p>枚举值：</p><ul><li>Full： 全量计入</li><li>Exclude： 不计入网关缓存命中部分</li></ul>
+        # @type CacheHitStat: String
+        # @param ConsumerGroupPath: <p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>
+        # @type ConsumerGroupPath: String
+        # @param ConsumerGroupActive: <p>消费者组是否有效。仅 ResourceType=ConsumerGroup 返回；组不存在或非 active 时为 false。与配额规则 Enabled 区分，字段省略与 false 含义不同。</p>
+        # @type ConsumerGroupActive: Boolean
+        # @param Used: <p>兼容用量字段。Cost 为向下取整的整数元；TotalToken 单位为 token；RequestCount 单位为次。精确显示优先使用 UsedExact。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+        # @type Used: Integer
+        # @param UsedExact: <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UsedExact: Float
+        # @param UsageRate: <p>使用率</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+        # @type UsageRate: Float
+        # @param AlarmLevel: <p>预警级别</p><p>枚举值：</p><ul><li>Normal： 正常</li><li>Warning： 预警</li><li>NearLimit： 临近超限</li><li>Exceeded： 超限</li></ul> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+        # @type AlarmLevel: String
+        # @param SecretKeyCount: <p>关联消费者密钥数量。ConsumerGroup 规则固定为 0。</p>
+        # @type SecretKeyCount: Integer
+        # @param RelationType: <p>规则所属资源与当前组的关系：Self、Ancestor、Descendant、DirectConsumer。</p>
+        # @type RelationType: String
+        # @param Depth: <p>确定性组织路径中的目录层级，不是相对当前组的距离。直属消费者取当前组层级。</p>
+        # @type Depth: Integer
+
+        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :CreateTime, :ModifyTime, :Source, :ExceedAction, :CacheHitStat, :ConsumerGroupPath, :ConsumerGroupActive, :Used, :UsedExact, :UsageRate, :AlarmLevel, :SecretKeyCount, :RelationType, :Depth
+
+        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, createtime=nil, modifytime=nil, source=nil, exceedaction=nil, cachehitstat=nil, consumergrouppath=nil, consumergroupactive=nil, used=nil, usedexact=nil, usagerate=nil, alarmlevel=nil, secretkeycount=nil, relationtype=nil, depth=nil)
+          @Id = id
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+          @ResourceName = resourcename
+          @QuotaType = quotatype
+          @PeriodUnit = periodunit
+          @QuotaLimit = quotalimit
+          @Enabled = enabled
+          @CreateTime = createtime
+          @ModifyTime = modifytime
+          @Source = source
+          @ExceedAction = exceedaction
+          @CacheHitStat = cachehitstat
+          @ConsumerGroupPath = consumergrouppath
+          @ConsumerGroupActive = consumergroupactive
+          @Used = used
+          @UsedExact = usedexact
+          @UsageRate = usagerate
+          @AlarmLevel = alarmlevel
+          @SecretKeyCount = secretkeycount
+          @RelationType = relationtype
+          @Depth = depth
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+          @ResourceName = params['ResourceName']
+          @QuotaType = params['QuotaType']
+          @PeriodUnit = params['PeriodUnit']
+          @QuotaLimit = params['QuotaLimit']
+          @Enabled = params['Enabled']
+          @CreateTime = params['CreateTime']
+          @ModifyTime = params['ModifyTime']
+          @Source = params['Source']
+          @ExceedAction = params['ExceedAction']
+          @CacheHitStat = params['CacheHitStat']
+          @ConsumerGroupPath = params['ConsumerGroupPath']
+          @ConsumerGroupActive = params['ConsumerGroupActive']
+          @Used = params['Used']
+          @UsedExact = params['UsedExact']
+          @UsageRate = params['UsageRate']
+          @AlarmLevel = params['AlarmLevel']
+          @SecretKeyCount = params['SecretKeyCount']
+          @RelationType = params['RelationType']
+          @Depth = params['Depth']
+        end
+      end
+
       # 配额规则中，某资源对象的指定子资源信息。如资源对象“模型服务”的“指定模型服务”的信息。当Scope=Specified 必填（1~50 项，msvc_id 不重复，QuotaLimit>0）；Scope=All 必须为空。
       class AIGWQuotaSubItem < TencentCloud::Common::AbstractModel
         # @param SubResourceId: <p>子资源 ID（如：模型服务 ID）</p>
@@ -2505,6 +2936,52 @@ module TencentCloud
 
         def deserialize(params)
           @ModelServiceName = params['ModelServiceName']
+        end
+      end
+
+      # 语义缓存配置
+      class AIGWSemanticCacheConfig < TencentCloud::Common::AbstractModel
+        # @param Enable: <p>开启语义缓存</p>
+        # @type Enable: Boolean
+        # @param SimilarityThreshold: <p>语义相似度</p>
+        # @type SimilarityThreshold: Float
+        # @param MaxTokenDistance: <p>最大token距离</p>
+        # @type MaxTokenDistance: Integer
+        # @param TTL: <p>缓存超时时间</p><p>单位：秒</p>
+        # @type TTL: Integer
+        # @param VDBConfig: <p>vdb 配置</p>
+        # @type VDBConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWVDBConfig`
+        # @param VectorStoreType: <p>语义缓存配置类型</p><p>枚举值：</p><ul><li>ES： ES</li><li>VDB： VDB</li></ul>
+        # @type VectorStoreType: String
+        # @param ESConfig: <p>ES 配置信息</p>
+        # @type ESConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWESConfig`
+
+        attr_accessor :Enable, :SimilarityThreshold, :MaxTokenDistance, :TTL, :VDBConfig, :VectorStoreType, :ESConfig
+
+        def initialize(enable=nil, similaritythreshold=nil, maxtokendistance=nil, ttl=nil, vdbconfig=nil, vectorstoretype=nil, esconfig=nil)
+          @Enable = enable
+          @SimilarityThreshold = similaritythreshold
+          @MaxTokenDistance = maxtokendistance
+          @TTL = ttl
+          @VDBConfig = vdbconfig
+          @VectorStoreType = vectorstoretype
+          @ESConfig = esconfig
+        end
+
+        def deserialize(params)
+          @Enable = params['Enable']
+          @SimilarityThreshold = params['SimilarityThreshold']
+          @MaxTokenDistance = params['MaxTokenDistance']
+          @TTL = params['TTL']
+          unless params['VDBConfig'].nil?
+            @VDBConfig = AIGWVDBConfig.new
+            @VDBConfig.deserialize(params['VDBConfig'])
+          end
+          @VectorStoreType = params['VectorStoreType']
+          unless params['ESConfig'].nil?
+            @ESConfig = AIGWESConfig.new
+            @ESConfig.deserialize(params['ESConfig'])
+          end
         end
       end
 
@@ -2739,6 +3216,46 @@ module TencentCloud
         end
       end
 
+      # vdb 配置信息
+      class AIGWVDBConfig < TencentCloud::Common::AbstractModel
+        # @param Host: <p>请求地址</p>
+        # @type Host: String
+        # @param ApiKey: <p>API key</p>
+        # @type ApiKey: String
+        # @param Database: <p>vdb 数据库</p>
+        # @type Database: String
+        # @param Account: <p>vdb 账号</p>
+        # @type Account: String
+        # @param Type: <p>向量数据库类型</p><p>枚举值：</p><ul><li>ExternalVDB： 固定为外部VDB集群</li></ul>
+        # @type Type: String
+        # @param VDBConfigId: <p>VDB 引用ID</p>
+        # @type VDBConfigId: String
+        # @param VDBConfigName: <p>VDB 引用配置名称</p>
+        # @type VDBConfigName: String
+
+        attr_accessor :Host, :ApiKey, :Database, :Account, :Type, :VDBConfigId, :VDBConfigName
+
+        def initialize(host=nil, apikey=nil, database=nil, account=nil, type=nil, vdbconfigid=nil, vdbconfigname=nil)
+          @Host = host
+          @ApiKey = apikey
+          @Database = database
+          @Account = account
+          @Type = type
+          @VDBConfigId = vdbconfigid
+          @VDBConfigName = vdbconfigname
+        end
+
+        def deserialize(params)
+          @Host = params['Host']
+          @ApiKey = params['ApiKey']
+          @Database = params['Database']
+          @Account = params['Account']
+          @Type = params['Type']
+          @VDBConfigId = params['VDBConfigId']
+          @VDBConfigName = params['VDBConfigName']
+        end
+      end
+
       # AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体
       class AddCloudNativeAPIGatewayConsumerGroupAuthRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例id</p>
@@ -2823,6 +3340,87 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ApplyCloudNativeAPIGatewayLLMCache请求参数结构体
+      class ApplyCloudNativeAPIGatewayLLMCacheRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+        # @param Enable: <p>是否开启</p>
+        # @type Enable: Boolean
+        # @param ExactCache: <p>精确缓存配置</p>
+        # @type ExactCache: :class:`Tencentcloud::Cngw.v20230418.models.AIGWExactCacheConfig`
+        # @param SemanticCache: <p>语义缓存配置</p>
+        # @type SemanticCache: :class:`Tencentcloud::Cngw.v20230418.models.AIGWSemanticCacheConfig`
+        # @param EnableCacheIsolation: <p>是否开启缓存隔离</p>
+        # @type EnableCacheIsolation: Boolean
+        # @param CacheIsolationDimension: <p>缓存隔离维度</p><p>枚举值：</p><ul><li>Consumer：按消费者隔离</li><li>ConsumerGroup：按消费者组隔离</li></ul>
+        # @type CacheIsolationDimension: String
+        # @param CacheOnlySuccess: <p>只缓存成功的请求</p>
+        # @type CacheOnlySuccess: Boolean
+        # @param CacheHeaderIndicator: <p>缓存请求头</p>
+        # @type CacheHeaderIndicator: Boolean
+
+        attr_accessor :GatewayId, :ResourceType, :ResourceId, :Enable, :ExactCache, :SemanticCache, :EnableCacheIsolation, :CacheIsolationDimension, :CacheOnlySuccess, :CacheHeaderIndicator
+
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil, enable=nil, exactcache=nil, semanticcache=nil, enablecacheisolation=nil, cacheisolationdimension=nil, cacheonlysuccess=nil, cacheheaderindicator=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+          @Enable = enable
+          @ExactCache = exactcache
+          @SemanticCache = semanticcache
+          @EnableCacheIsolation = enablecacheisolation
+          @CacheIsolationDimension = cacheisolationdimension
+          @CacheOnlySuccess = cacheonlysuccess
+          @CacheHeaderIndicator = cacheheaderindicator
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+          @Enable = params['Enable']
+          unless params['ExactCache'].nil?
+            @ExactCache = AIGWExactCacheConfig.new
+            @ExactCache.deserialize(params['ExactCache'])
+          end
+          unless params['SemanticCache'].nil?
+            @SemanticCache = AIGWSemanticCacheConfig.new
+            @SemanticCache.deserialize(params['SemanticCache'])
+          end
+          @EnableCacheIsolation = params['EnableCacheIsolation']
+          @CacheIsolationDimension = params['CacheIsolationDimension']
+          @CacheOnlySuccess = params['CacheOnlySuccess']
+          @CacheHeaderIndicator = params['CacheHeaderIndicator']
+        end
+      end
+
+      # ApplyCloudNativeAPIGatewayLLMCache返回参数结构体
+      class ApplyCloudNativeAPIGatewayLLMCacheResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>是否创建成功</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWCommonResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWCommonResult.new
+            @Result.deserialize(params['Result'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -3166,9 +3764,9 @@ module TencentCloud
 
       # 创建资源通用结果
       class CNAPIGwCreateCommonResult < TencentCloud::Common::AbstractModel
-        # @param ID: 对应的id 值
+        # @param ID: <p>对应的id 值</p>
         # @type ID: String
-        # @param Success: 是否成功
+        # @param Success: <p>是否成功</p>
         # @type Success: Boolean
 
         attr_accessor :ID, :Success
@@ -3730,6 +4328,58 @@ module TencentCloud
             end
           end
           @TotalCount = params['TotalCount']
+        end
+      end
+
+      # CheckCloudNativeAPIGatewayAIQuotaConflict请求参数结构体
+      class CheckCloudNativeAPIGatewayAIQuotaConflictRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>实例id</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>
+        # @type ResourceType: String
+        # @param QuotaType: <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总token</li><li>Cost： 成本</li></ul>
+        # @type QuotaType: String
+        # @param PeriodUnit: 配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。
+        # @type PeriodUnit: String
+        # @param ResourceId: <p>资源 ID。Consumer 传消费者 ID；ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
+        # @type ResourceId: String
+
+        attr_accessor :GatewayId, :ResourceType, :QuotaType, :PeriodUnit, :ResourceId
+
+        def initialize(gatewayid=nil, resourcetype=nil, quotatype=nil, periodunit=nil, resourceid=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @QuotaType = quotatype
+          @PeriodUnit = periodunit
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @QuotaType = params['QuotaType']
+          @PeriodUnit = params['PeriodUnit']
+          @ResourceId = params['ResourceId']
+        end
+      end
+
+      # CheckCloudNativeAPIGatewayAIQuotaConflict返回参数结构体
+      class CheckCloudNativeAPIGatewayAIQuotaConflictResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>是否冲突</p>
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -4628,6 +5278,104 @@ module TencentCloud
             end
           end
           @SyncStatus = params['SyncStatus']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayAIQuota请求参数结构体
+      class CreateCloudNativeAPIGatewayAIQuotaRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例 id</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ConsumerGroup： 消费者组 / 组织节点</li><li>ModelService： 模型服务</li></ul>
+        # @type ResourceType: String
+        # @param QuotaType: <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token总数</li><li>Cost： 成本</li></ul>
+        # @type QuotaType: String
+        # @param PeriodUnit: <p>配额周期</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li><li>Year： 年</li></ul>
+        # @type PeriodUnit: String
+        # @param ResourceId: <p>消费者 ID。ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
+        # @type ResourceId: String
+        # @param Enabled: <p>启动</p>
+        # @type Enabled: Boolean
+        # @param QuotaLimit: <p>配额</p>
+        # @type QuotaLimit: Integer
+        # @param ExceedAction: <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul><p>Scope=Specified场景，强制为Reject</p>
+        # @type ExceedAction: String
+        # @param CacheHitStat: <p>缓存是否计入</p>
+        # @type CacheHitStat: String
+        # @param Scope: <p>Consumer粒度下某配额资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某配额资源的全部子资源</li><li>Specified： 某配额资源的指定子资源</li></ul><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>
+        # @type Scope: String
+        # @param SubResourceType: <p>Consumer粒度下的配额资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+        # @type SubResourceType: String
+        # @param SubResources: <p>Consumer粒度下的配额资源的子资源信息列表</p>
+        # @type SubResources: Array
+        # @param SetExceedPercentage: <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+        # @type SetExceedPercentage: Boolean
+        # @param ExceedPercentage: <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
+        # @type ExceedPercentage: Integer
+
+        attr_accessor :GatewayId, :ResourceType, :QuotaType, :PeriodUnit, :ResourceId, :Enabled, :QuotaLimit, :ExceedAction, :CacheHitStat, :Scope, :SubResourceType, :SubResources, :SetExceedPercentage, :ExceedPercentage
+
+        def initialize(gatewayid=nil, resourcetype=nil, quotatype=nil, periodunit=nil, resourceid=nil, enabled=nil, quotalimit=nil, exceedaction=nil, cachehitstat=nil, scope=nil, subresourcetype=nil, subresources=nil, setexceedpercentage=nil, exceedpercentage=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @QuotaType = quotatype
+          @PeriodUnit = periodunit
+          @ResourceId = resourceid
+          @Enabled = enabled
+          @QuotaLimit = quotalimit
+          @ExceedAction = exceedaction
+          @CacheHitStat = cachehitstat
+          @Scope = scope
+          @SubResourceType = subresourcetype
+          @SubResources = subresources
+          @SetExceedPercentage = setexceedpercentage
+          @ExceedPercentage = exceedpercentage
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @QuotaType = params['QuotaType']
+          @PeriodUnit = params['PeriodUnit']
+          @ResourceId = params['ResourceId']
+          @Enabled = params['Enabled']
+          @QuotaLimit = params['QuotaLimit']
+          @ExceedAction = params['ExceedAction']
+          @CacheHitStat = params['CacheHitStat']
+          @Scope = params['Scope']
+          @SubResourceType = params['SubResourceType']
+          unless params['SubResources'].nil?
+            @SubResources = []
+            params['SubResources'].each do |i|
+              aigwquotasubitem_tmp = AIGWQuotaSubItem.new
+              aigwquotasubitem_tmp.deserialize(i)
+              @SubResources << aigwquotasubitem_tmp
+            end
+          end
+          @SetExceedPercentage = params['SetExceedPercentage']
+          @ExceedPercentage = params['ExceedPercentage']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayAIQuota返回参数结构体
+      class CreateCloudNativeAPIGatewayAIQuotaResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>创建结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CNAPIGwCreateCommonResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
         end
       end
 
@@ -6902,6 +7650,42 @@ module TencentCloud
         end
       end
 
+      # DeleteCloudNativeAPIGatewayAIQuota请求参数结构体
+      class DeleteCloudNativeAPIGatewayAIQuotaRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param Id: <p>配额id</p>
+        # @type Id: String
+
+        attr_accessor :GatewayId, :Id
+
+        def initialize(gatewayid=nil, id=nil)
+          @GatewayId = gatewayid
+          @Id = id
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayAIQuota返回参数结构体
+      class DeleteCloudNativeAPIGatewayAIQuotaResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteCloudNativeAPIGatewayAIServiceSource请求参数结构体
       class DeleteCloudNativeAPIGatewayAIServiceSourceRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>实例 ID</p>
@@ -7048,6 +7832,46 @@ module TencentCloud
 
       # DeleteCloudNativeAPIGatewayIPRestriction返回参数结构体
       class DeleteCloudNativeAPIGatewayIPRestrictionResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayLLMCache请求参数结构体
+      class DeleteCloudNativeAPIGatewayLLMCacheRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+
+        attr_accessor :GatewayId, :ResourceType, :ResourceId
+
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayLLMCache返回参数结构体
+      class DeleteCloudNativeAPIGatewayLLMCacheResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -7338,6 +8162,124 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAIGWConsumerGroupAIQuotaAllocation请求参数结构体
+      class DescribeAIGWConsumerGroupAIQuotaAllocationRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param ConsumerGroupId: <p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>
+        # @type ConsumerGroupId: String
+        # @param QuotaType: <p>配额类型：RequestCount、TotalToken、Cost。</p>
+        # @type QuotaType: String
+        # @param PeriodUnit: <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。</p>
+        # @type PeriodUnit: String
+
+        attr_accessor :GatewayId, :ConsumerGroupId, :QuotaType, :PeriodUnit
+
+        def initialize(gatewayid=nil, consumergroupid=nil, quotatype=nil, periodunit=nil)
+          @GatewayId = gatewayid
+          @ConsumerGroupId = consumergroupid
+          @QuotaType = quotatype
+          @PeriodUnit = periodunit
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ConsumerGroupId = params['ConsumerGroupId']
+          @QuotaType = params['QuotaType']
+          @PeriodUnit = params['PeriodUnit']
+        end
+      end
+
+      # DescribeAIGWConsumerGroupAIQuotaAllocation返回参数结构体
+      class DescribeAIGWConsumerGroupAIQuotaAllocationResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>查询消费者组配额分配建议结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWConsumerGroupAIQuotaAllocationResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWConsumerGroupAIQuotaAllocationResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAIGWConsumerGroupAIQuotaList请求参数结构体
+      class DescribeAIGWConsumerGroupAIQuotaListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param ConsumerGroupId: <p>当前消费者组的组织 UUID，与 ResourceType=ConsumerGroup 配额的 ResourceId 相同。</p>
+        # @type ConsumerGroupId: String
+        # @param RelationType: <p>关系范围。CurrentAndAncestors：当前组及沿全部父边可达的祖先；DescendantsAndDirectConsumers：沿全部子边可达的所有后代组，以及本组存在且未软删除的全部直属消费者，不含后代组成员。自定义和同步组织均不按 IsPrimary 筛选，重复资源按类型和 UUID 去重。</p>
+        # @type RelationType: String
+        # @param Limit: <p>每页规则数，必填，范围 1～100。</p>
+        # @type Limit: Integer
+        # @param QuotaType: <p>可选，RequestCount、TotalToken、Cost；省略查询全部类型。</p>
+        # @type QuotaType: String
+        # @param PeriodUnit: <p>配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。 可选，省略查询全部周期。</p>
+        # @type PeriodUnit: String
+        # @param AlarmLevels: <p>告警等级过滤，可选 Normal、Warning、NearLimit、Exceeded，最多 4 项。仅过滤列表，不影响全范围 AlarmStatistics。</p>
+        # @type AlarmLevels: Array
+        # @param Offset: <p>分页偏移量，可选，默认 0，不能小于 0。</p>
+        # @type Offset: Integer
+
+        attr_accessor :GatewayId, :ConsumerGroupId, :RelationType, :Limit, :QuotaType, :PeriodUnit, :AlarmLevels, :Offset
+
+        def initialize(gatewayid=nil, consumergroupid=nil, relationtype=nil, limit=nil, quotatype=nil, periodunit=nil, alarmlevels=nil, offset=nil)
+          @GatewayId = gatewayid
+          @ConsumerGroupId = consumergroupid
+          @RelationType = relationtype
+          @Limit = limit
+          @QuotaType = quotatype
+          @PeriodUnit = periodunit
+          @AlarmLevels = alarmlevels
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ConsumerGroupId = params['ConsumerGroupId']
+          @RelationType = params['RelationType']
+          @Limit = params['Limit']
+          @QuotaType = params['QuotaType']
+          @PeriodUnit = params['PeriodUnit']
+          @AlarmLevels = params['AlarmLevels']
+          @Offset = params['Offset']
+        end
+      end
+
+      # DescribeAIGWConsumerGroupAIQuotaList返回参数结构体
+      class DescribeAIGWConsumerGroupAIQuotaListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>查询消费者组关联配额列表结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWConsumerGroupAIQuotaListResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWConsumerGroupAIQuotaListResult.new
+            @Result.deserialize(params['Result'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -8248,6 +9190,139 @@ module TencentCloud
         def deserialize(params)
           unless params['Result'].nil?
             @Result = DescribeKongIpRestrictionResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMCacheList请求参数结构体
+      class DescribeCloudNativeAPIGatewayLLMCacheListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param Offset: <p>分页偏移量</p>
+        # @type Offset: Integer
+        # @param Limit: <p>分页大小</p>
+        # @type Limit: Integer
+
+        attr_accessor :GatewayId, :Offset, :Limit
+
+        def initialize(gatewayid=nil, offset=nil, limit=nil)
+          @GatewayId = gatewayid
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMCacheList返回参数结构体
+      class DescribeCloudNativeAPIGatewayLLMCacheListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>请求结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMCacheConfigList`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMCacheConfigList.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMCacheOverview请求参数结构体
+      class DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例</p>
+        # @type GatewayId: String
+
+        attr_accessor :GatewayId
+
+        def initialize(gatewayid=nil)
+          @GatewayId = gatewayid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMCacheOverview返回参数结构体
+      class DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>AI缓存配置汇总信息</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMCacheConfigStatistics`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMCacheConfigStatistics.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMCache请求参数结构体
+      class DescribeCloudNativeAPIGatewayLLMCacheRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+
+        attr_accessor :GatewayId, :ResourceType, :ResourceId
+
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMCache返回参数结构体
+      class DescribeCloudNativeAPIGatewayLLMCacheResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>AI缓存配置</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMCacheConfig`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMCacheConfig.new
             @Result.deserialize(params['Result'])
           end
           @RequestId = params['RequestId']
@@ -9607,8 +10682,8 @@ module TencentCloud
 
         attr_accessor :ID, :Name, :Methods, :Paths, :Hosts, :Protocols, :PreserveHost, :HttpsRedirectStatusCode, :StripPath, :CreatedTime, :ForceHttps, :ServiceName, :ServiceID, :DestinationPorts, :Headers, :RequestBuffering, :ResponseBuffering, :RegexPriority, :QueryStringParameters, :RouteSource, :Tags, :Timeout, :TimeoutSource
         extend Gem::Deprecate
-        deprecate :ForceHttps, :none, 2026, 11
-        deprecate :ForceHttps=, :none, 2026, 11
+        deprecate :ForceHttps, :none, 2026, 12
+        deprecate :ForceHttps=, :none, 2026, 12
 
         def initialize(id=nil, name=nil, methods=nil, paths=nil, hosts=nil, protocols=nil, preservehost=nil, httpsredirectstatuscode=nil, strippath=nil, createdtime=nil, forcehttps=nil, servicename=nil, serviceid=nil, destinationports=nil, headers=nil, requestbuffering=nil, responsebuffering=nil, regexpriority=nil, querystringparameters=nil, routesource=nil, tags=nil, timeout=nil, timeoutsource=nil)
           @ID = id
@@ -10215,7 +11290,7 @@ module TencentCloud
         # @type GatewayId: String
         # @param ModelAPIId: <p>模型 API ID</p>
         # @type ModelAPIId: String
-        # @param Enable: <p>是否启用 IP 黑白名单</p>
+        # @param Enable: <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
         # @type Enable: Boolean
         # @param RestrictionType: <p>限制类型</p><p>枚举值：</p><ul><li>whiteList： 白名单</li><li>blackList： 黑名单</li></ul>
         # @type RestrictionType: String
@@ -10257,6 +11332,100 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayAIQuota请求参数结构体
+      class ModifyCloudNativeAPIGatewayAIQuotaRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param Id: <p>配额id</p>
+        # @type Id: String
+        # @param QuotaType: <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： token 数</li><li>Cost： 成本</li></ul>
+        # @type QuotaType: String
+        # @param PeriodUnit: <p>配额周期单位</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li></ul>
+        # @type PeriodUnit: String
+        # @param QuotaLimit: <p>配额</p>
+        # @type QuotaLimit: Integer
+        # @param Enabled: <p>启用</p>
+        # @type Enabled: Boolean
+        # @param ExceedAction: <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
+        # @type ExceedAction: String
+        # @param CacheHitStat: <p>缓存是否计入</p>
+        # @type CacheHitStat: String
+        # @param Scope: <p>某资源的子资源范围</p><p>枚举值：</p><ul><li>All： 某资源的全部子资源</li><li>Specified： 某资源的指定子资源</li></ul><p>默认值：All</p><p>Scope 切换时必传（All / Specified）；不传表示不切换</p>
+        # @type Scope: String
+        # @param SubResourceType: <p>资源名称</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul>
+        # @type SubResourceType: String
+        # @param SubResources: <p>子资源信息</p>
+        # @type SubResources: Array
+        # @param SetExceedPercentage: <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+        # @type SetExceedPercentage: Boolean
+        # @param ExceedPercentage: <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
+        # @type ExceedPercentage: Integer
+
+        attr_accessor :GatewayId, :Id, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :ExceedAction, :CacheHitStat, :Scope, :SubResourceType, :SubResources, :SetExceedPercentage, :ExceedPercentage
+
+        def initialize(gatewayid=nil, id=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, exceedaction=nil, cachehitstat=nil, scope=nil, subresourcetype=nil, subresources=nil, setexceedpercentage=nil, exceedpercentage=nil)
+          @GatewayId = gatewayid
+          @Id = id
+          @QuotaType = quotatype
+          @PeriodUnit = periodunit
+          @QuotaLimit = quotalimit
+          @Enabled = enabled
+          @ExceedAction = exceedaction
+          @CacheHitStat = cachehitstat
+          @Scope = scope
+          @SubResourceType = subresourcetype
+          @SubResources = subresources
+          @SetExceedPercentage = setexceedpercentage
+          @ExceedPercentage = exceedpercentage
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+          @QuotaType = params['QuotaType']
+          @PeriodUnit = params['PeriodUnit']
+          @QuotaLimit = params['QuotaLimit']
+          @Enabled = params['Enabled']
+          @ExceedAction = params['ExceedAction']
+          @CacheHitStat = params['CacheHitStat']
+          @Scope = params['Scope']
+          @SubResourceType = params['SubResourceType']
+          unless params['SubResources'].nil?
+            @SubResources = []
+            params['SubResources'].each do |i|
+              aigwquotasubitem_tmp = AIGWQuotaSubItem.new
+              aigwquotasubitem_tmp.deserialize(i)
+              @SubResources << aigwquotasubitem_tmp
+            end
+          end
+          @SetExceedPercentage = params['SetExceedPercentage']
+          @ExceedPercentage = params['ExceedPercentage']
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayAIQuota返回参数结构体
+      class ModifyCloudNativeAPIGatewayAIQuotaResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>修改配额响应结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModifyAIQuotaResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWModifyAIQuotaResult.new
+            @Result.deserialize(params['Result'])
+          end
           @RequestId = params['RequestId']
         end
       end

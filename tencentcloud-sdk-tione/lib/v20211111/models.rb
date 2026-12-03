@@ -4278,6 +4278,8 @@ module TencentCloud
         # @type DataSource: String
         # @param CallbackUrl: <p>回调地址，用于创建/启动/停止训练任务的异步回调。回调格式&amp;内容详见：<a href="https://cloud.tencent.com/document/product/851/84292">[TI-ONE接口回调说明]</a></p>
         # @type CallbackUrl: String
+        # @param SchedulePolicy: <p>配置调度策略</p>
+        # @type SchedulePolicy: :class:`Tencentcloud::Tione.v20211111.models.SchedulePolicy`
         # @param EncodedStartCmdInfo: <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
         # @type EncodedStartCmdInfo: :class:`Tencentcloud::Tione.v20211111.models.EncodedStartCmdInfo`
         # @param CodeRepos: <p>代码仓库配置</p>
@@ -4293,9 +4295,9 @@ module TencentCloud
         # @param Queues: <p>队列ID</p>
         # @type Queues: Array
 
-        attr_accessor :Name, :ChargeType, :ResourceConfigInfos, :TiProjectId, :FrameworkName, :FrameworkVersion, :FrameworkEnvironment, :ResourceGroupId, :Tags, :ImageInfo, :CodePackagePath, :StartCmdInfo, :TrainingMode, :DataConfigs, :VpcId, :SubnetId, :Output, :LogConfig, :TuningParameters, :LogEnable, :Remark, :DataSource, :CallbackUrl, :EncodedStartCmdInfo, :CodeRepos, :ExposeNetworkConfig, :Envs, :TrainToolConfig, :ResourceSupplyAttribute, :Queues
+        attr_accessor :Name, :ChargeType, :ResourceConfigInfos, :TiProjectId, :FrameworkName, :FrameworkVersion, :FrameworkEnvironment, :ResourceGroupId, :Tags, :ImageInfo, :CodePackagePath, :StartCmdInfo, :TrainingMode, :DataConfigs, :VpcId, :SubnetId, :Output, :LogConfig, :TuningParameters, :LogEnable, :Remark, :DataSource, :CallbackUrl, :SchedulePolicy, :EncodedStartCmdInfo, :CodeRepos, :ExposeNetworkConfig, :Envs, :TrainToolConfig, :ResourceSupplyAttribute, :Queues
 
-        def initialize(name=nil, chargetype=nil, resourceconfiginfos=nil, tiprojectid=nil, frameworkname=nil, frameworkversion=nil, frameworkenvironment=nil, resourcegroupid=nil, tags=nil, imageinfo=nil, codepackagepath=nil, startcmdinfo=nil, trainingmode=nil, dataconfigs=nil, vpcid=nil, subnetid=nil, output=nil, logconfig=nil, tuningparameters=nil, logenable=nil, remark=nil, datasource=nil, callbackurl=nil, encodedstartcmdinfo=nil, coderepos=nil, exposenetworkconfig=nil, envs=nil, traintoolconfig=nil, resourcesupplyattribute=nil, queues=nil)
+        def initialize(name=nil, chargetype=nil, resourceconfiginfos=nil, tiprojectid=nil, frameworkname=nil, frameworkversion=nil, frameworkenvironment=nil, resourcegroupid=nil, tags=nil, imageinfo=nil, codepackagepath=nil, startcmdinfo=nil, trainingmode=nil, dataconfigs=nil, vpcid=nil, subnetid=nil, output=nil, logconfig=nil, tuningparameters=nil, logenable=nil, remark=nil, datasource=nil, callbackurl=nil, schedulepolicy=nil, encodedstartcmdinfo=nil, coderepos=nil, exposenetworkconfig=nil, envs=nil, traintoolconfig=nil, resourcesupplyattribute=nil, queues=nil)
           @Name = name
           @ChargeType = chargetype
           @ResourceConfigInfos = resourceconfiginfos
@@ -4319,6 +4321,7 @@ module TencentCloud
           @Remark = remark
           @DataSource = datasource
           @CallbackUrl = callbackurl
+          @SchedulePolicy = schedulepolicy
           @EncodedStartCmdInfo = encodedstartcmdinfo
           @CodeRepos = coderepos
           @ExposeNetworkConfig = exposenetworkconfig
@@ -4388,6 +4391,10 @@ module TencentCloud
           @Remark = params['Remark']
           @DataSource = params['DataSource']
           @CallbackUrl = params['CallbackUrl']
+          unless params['SchedulePolicy'].nil?
+            @SchedulePolicy = SchedulePolicy.new
+            @SchedulePolicy.deserialize(params['SchedulePolicy'])
+          end
           unless params['EncodedStartCmdInfo'].nil?
             @EncodedStartCmdInfo = EncodedStartCmdInfo.new
             @EncodedStartCmdInfo.deserialize(params['EncodedStartCmdInfo'])
@@ -22122,15 +22129,20 @@ module TencentCloud
         # @param PriorityClass: <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PriorityClass: String
+        # @param BackOffLimit: <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BackOffLimit: Integer
 
-        attr_accessor :PriorityClass
+        attr_accessor :PriorityClass, :BackOffLimit
 
-        def initialize(priorityclass=nil)
+        def initialize(priorityclass=nil, backofflimit=nil)
           @PriorityClass = priorityclass
+          @BackOffLimit = backofflimit
         end
 
         def deserialize(params)
           @PriorityClass = params['PriorityClass']
+          @BackOffLimit = params['BackOffLimit']
         end
       end
 

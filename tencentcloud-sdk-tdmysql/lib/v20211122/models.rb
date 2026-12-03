@@ -1976,12 +1976,16 @@ module TencentCloud
         # @type SSLStatus: String
         # @param Collation: <p>字符集的排序规则</p>
         # @type Collation: String
+        # @param OfflineTime: <p>过期时间</p>
+        # @type OfflineTime: String
+        # @param InstanceTotalDisk: <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+        # @type InstanceTotalDisk: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :InstanceName, :Zone, :VpcId, :SubnetId, :CreateVersion, :Vip, :Vport, :Status, :Disk, :StorageNodeNum, :InitParams, :ResourceTags, :CreateTime, :UpdateTime, :Replications, :FullReplications, :CharSet, :Node, :Region, :SpecCode, :InstanceId, :StatusDesc, :StorageNodeCpu, :StorageNodeMem, :RenewFlag, :PayMode, :ExpireAt, :IsolatedAt, :InstanceType, :StorageType, :Zones, :DiskUsage, :BinlogStatus, :AZMode, :StandbyFlag, :BinlogType, :TimingModifyInstanceFlag, :ColumnarNodeCpu, :ColumnarNodeMem, :ColumnarNodeNum, :ColumnarNodeDisk, :ColumnarNodeStorageType, :ColumnarNodeSpecCode, :ColumnarVip, :ColumnarVport, :IsSupportColumnar, :InstanceCategory, :SQLMode, :IsSwitchFullReplicationsEnable, :InstanceMode, :DumperVip, :DumperVport, :AutoScaleConfig, :TemplateId, :TemplateName, :AnalysisMode, :AnalysisRelationInfos, :AnalysisInstanceInfo, :MaintenanceWindow, :EncryptionEnable, :EncryptionKmsRegion, :AutoScaleConfigs, :SSLStatus, :Collation, :RequestId
+        attr_accessor :InstanceName, :Zone, :VpcId, :SubnetId, :CreateVersion, :Vip, :Vport, :Status, :Disk, :StorageNodeNum, :InitParams, :ResourceTags, :CreateTime, :UpdateTime, :Replications, :FullReplications, :CharSet, :Node, :Region, :SpecCode, :InstanceId, :StatusDesc, :StorageNodeCpu, :StorageNodeMem, :RenewFlag, :PayMode, :ExpireAt, :IsolatedAt, :InstanceType, :StorageType, :Zones, :DiskUsage, :BinlogStatus, :AZMode, :StandbyFlag, :BinlogType, :TimingModifyInstanceFlag, :ColumnarNodeCpu, :ColumnarNodeMem, :ColumnarNodeNum, :ColumnarNodeDisk, :ColumnarNodeStorageType, :ColumnarNodeSpecCode, :ColumnarVip, :ColumnarVport, :IsSupportColumnar, :InstanceCategory, :SQLMode, :IsSwitchFullReplicationsEnable, :InstanceMode, :DumperVip, :DumperVport, :AutoScaleConfig, :TemplateId, :TemplateName, :AnalysisMode, :AnalysisRelationInfos, :AnalysisInstanceInfo, :MaintenanceWindow, :EncryptionEnable, :EncryptionKmsRegion, :AutoScaleConfigs, :SSLStatus, :Collation, :OfflineTime, :InstanceTotalDisk, :RequestId
 
-        def initialize(instancename=nil, zone=nil, vpcid=nil, subnetid=nil, createversion=nil, vip=nil, vport=nil, status=nil, disk=nil, storagenodenum=nil, initparams=nil, resourcetags=nil, createtime=nil, updatetime=nil, replications=nil, fullreplications=nil, charset=nil, node=nil, region=nil, speccode=nil, instanceid=nil, statusdesc=nil, storagenodecpu=nil, storagenodemem=nil, renewflag=nil, paymode=nil, expireat=nil, isolatedat=nil, instancetype=nil, storagetype=nil, zones=nil, diskusage=nil, binlogstatus=nil, azmode=nil, standbyflag=nil, binlogtype=nil, timingmodifyinstanceflag=nil, columnarnodecpu=nil, columnarnodemem=nil, columnarnodenum=nil, columnarnodedisk=nil, columnarnodestoragetype=nil, columnarnodespeccode=nil, columnarvip=nil, columnarvport=nil, issupportcolumnar=nil, instancecategory=nil, sqlmode=nil, isswitchfullreplicationsenable=nil, instancemode=nil, dumpervip=nil, dumpervport=nil, autoscaleconfig=nil, templateid=nil, templatename=nil, analysismode=nil, analysisrelationinfos=nil, analysisinstanceinfo=nil, maintenancewindow=nil, encryptionenable=nil, encryptionkmsregion=nil, autoscaleconfigs=nil, sslstatus=nil, collation=nil, requestid=nil)
+        def initialize(instancename=nil, zone=nil, vpcid=nil, subnetid=nil, createversion=nil, vip=nil, vport=nil, status=nil, disk=nil, storagenodenum=nil, initparams=nil, resourcetags=nil, createtime=nil, updatetime=nil, replications=nil, fullreplications=nil, charset=nil, node=nil, region=nil, speccode=nil, instanceid=nil, statusdesc=nil, storagenodecpu=nil, storagenodemem=nil, renewflag=nil, paymode=nil, expireat=nil, isolatedat=nil, instancetype=nil, storagetype=nil, zones=nil, diskusage=nil, binlogstatus=nil, azmode=nil, standbyflag=nil, binlogtype=nil, timingmodifyinstanceflag=nil, columnarnodecpu=nil, columnarnodemem=nil, columnarnodenum=nil, columnarnodedisk=nil, columnarnodestoragetype=nil, columnarnodespeccode=nil, columnarvip=nil, columnarvport=nil, issupportcolumnar=nil, instancecategory=nil, sqlmode=nil, isswitchfullreplicationsenable=nil, instancemode=nil, dumpervip=nil, dumpervport=nil, autoscaleconfig=nil, templateid=nil, templatename=nil, analysismode=nil, analysisrelationinfos=nil, analysisinstanceinfo=nil, maintenancewindow=nil, encryptionenable=nil, encryptionkmsregion=nil, autoscaleconfigs=nil, sslstatus=nil, collation=nil, offlinetime=nil, instancetotaldisk=nil, requestid=nil)
           @InstanceName = instancename
           @Zone = zone
           @VpcId = vpcid
@@ -2046,6 +2050,8 @@ module TencentCloud
           @AutoScaleConfigs = autoscaleconfigs
           @SSLStatus = sslstatus
           @Collation = collation
+          @OfflineTime = offlinetime
+          @InstanceTotalDisk = instancetotaldisk
           @RequestId = requestid
         end
 
@@ -2158,6 +2164,8 @@ module TencentCloud
           end
           @SSLStatus = params['SSLStatus']
           @Collation = params['Collation']
+          @OfflineTime = params['OfflineTime']
+          @InstanceTotalDisk = params['InstanceTotalDisk']
           @RequestId = params['RequestId']
         end
       end
@@ -3187,6 +3195,62 @@ module TencentCloud
         end
       end
 
+      # DescribePasswordComplexity请求参数结构体
+      class DescribePasswordComplexityRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
+
+        attr_accessor :InstanceId
+
+        def initialize(instanceid=nil)
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribePasswordComplexity返回参数结构体
+      class DescribePasswordComplexityResponse < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
+        # @param Enable: <p>是否开启密码复杂度</p>
+        # @type Enable: Boolean
+        # @param MixedCaseCount: <p>大写和小写字符的最小长度</p>
+        # @type MixedCaseCount: Integer
+        # @param NumberCount: <p>数字字符的最小长度</p>
+        # @type NumberCount: Integer
+        # @param SpecialCharCount: <p>特殊字符的最小长度</p>
+        # @type SpecialCharCount: Integer
+        # @param Length: <p>密码的最小长度</p>
+        # @type Length: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :InstanceId, :Enable, :MixedCaseCount, :NumberCount, :SpecialCharCount, :Length, :RequestId
+
+        def initialize(instanceid=nil, enable=nil, mixedcasecount=nil, numbercount=nil, specialcharcount=nil, length=nil, requestid=nil)
+          @InstanceId = instanceid
+          @Enable = enable
+          @MixedCaseCount = mixedcasecount
+          @NumberCount = numbercount
+          @SpecialCharCount = specialcharcount
+          @Length = length
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @Enable = params['Enable']
+          @MixedCaseCount = params['MixedCaseCount']
+          @NumberCount = params['NumberCount']
+          @SpecialCharCount = params['SpecialCharCount']
+          @Length = params['Length']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeSaleInfo请求参数结构体
       class DescribeSaleInfoRequest < TencentCloud::Common::AbstractModel
         # @param SrcRegion: <p>灾备主实例地域</p>
@@ -3732,16 +3796,19 @@ module TencentCloud
         # @type PrimaryAZ: String
         # @param FullReplications: <p>全能型副本数，取值范围包括1-3</p>
         # @type FullReplications: Integer
+        # @param WaitSwitch: <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+        # @type WaitSwitch: Integer
 
-        attr_accessor :InstanceId, :StorageNodeNum, :Zones, :AZMode, :PrimaryAZ, :FullReplications
+        attr_accessor :InstanceId, :StorageNodeNum, :Zones, :AZMode, :PrimaryAZ, :FullReplications, :WaitSwitch
 
-        def initialize(instanceid=nil, storagenodenum=nil, zones=nil, azmode=nil, primaryaz=nil, fullreplications=nil)
+        def initialize(instanceid=nil, storagenodenum=nil, zones=nil, azmode=nil, primaryaz=nil, fullreplications=nil, waitswitch=nil)
           @InstanceId = instanceid
           @StorageNodeNum = storagenodenum
           @Zones = zones
           @AZMode = azmode
           @PrimaryAZ = primaryaz
           @FullReplications = fullreplications
+          @WaitSwitch = waitswitch
         end
 
         def deserialize(params)
@@ -3751,6 +3818,7 @@ module TencentCloud
           @AZMode = params['AZMode']
           @PrimaryAZ = params['PrimaryAZ']
           @FullReplications = params['FullReplications']
+          @WaitSwitch = params['WaitSwitch']
         end
       end
 
@@ -4049,30 +4117,30 @@ module TencentCloud
 
         attr_accessor :ComputeNodeNum, :Zone, :CreateVersion, :InitParams, :Status, :InstanceId, :StorageNodeNum, :ResourceTags, :InstanceName, :Cpu, :VpcId, :Mem, :Vip, :SubnetId, :Vport, :Disk, :CreateTime, :Region, :StatusDesc, :MCCpu, :MCMem, :ComputerNodeCpu, :ComputerNodeMem, :StorageNodeCpu, :StorageNodeMem, :MCNum, :RenewFlag, :PayMode, :AccountTag, :InstanceType, :StorageType, :DestroyedAt, :ExpireAt, :IsolatedAt, :IsolatedFrom, :Replications, :FullReplications, :AppId, :SubAccountUin, :Uin, :Zones, :Nodes, :BinlogStatus, :CdcNodeCpu, :CdcNodeMem, :CdcNodeNum, :AZMode, :StandbyFlag, :StandbySecondaryNum, :ColumnarNodeCpu, :ColumnarNodeMem, :ColumnarNodeNum, :ColumnarNodeDisk, :ColumnarNodeStorageType, :InstanceCategory, :ExclusiveClusterId, :SQLMode, :InstanceMode, :ClusterId, :AutoScaleConfig, :AnalysisMode, :AnalysisRelationInfos, :AnalysisInstanceInfo, :AutoScaleConfigs
         extend Gem::Deprecate
-        deprecate :ComputeNodeNum, :none, 2026, 11
-        deprecate :ComputeNodeNum=, :none, 2026, 11
-        deprecate :Cpu, :none, 2026, 11
-        deprecate :Cpu=, :none, 2026, 11
-        deprecate :Mem, :none, 2026, 11
-        deprecate :Mem=, :none, 2026, 11
-        deprecate :MCCpu, :none, 2026, 11
-        deprecate :MCCpu=, :none, 2026, 11
-        deprecate :MCMem, :none, 2026, 11
-        deprecate :MCMem=, :none, 2026, 11
-        deprecate :ComputerNodeCpu, :none, 2026, 11
-        deprecate :ComputerNodeCpu=, :none, 2026, 11
-        deprecate :ComputerNodeMem, :none, 2026, 11
-        deprecate :ComputerNodeMem=, :none, 2026, 11
-        deprecate :MCNum, :none, 2026, 11
-        deprecate :MCNum=, :none, 2026, 11
-        deprecate :CdcNodeCpu, :none, 2026, 11
-        deprecate :CdcNodeCpu=, :none, 2026, 11
-        deprecate :CdcNodeMem, :none, 2026, 11
-        deprecate :CdcNodeMem=, :none, 2026, 11
-        deprecate :CdcNodeNum, :none, 2026, 11
-        deprecate :CdcNodeNum=, :none, 2026, 11
-        deprecate :ClusterId, :none, 2026, 11
-        deprecate :ClusterId=, :none, 2026, 11
+        deprecate :ComputeNodeNum, :none, 2026, 12
+        deprecate :ComputeNodeNum=, :none, 2026, 12
+        deprecate :Cpu, :none, 2026, 12
+        deprecate :Cpu=, :none, 2026, 12
+        deprecate :Mem, :none, 2026, 12
+        deprecate :Mem=, :none, 2026, 12
+        deprecate :MCCpu, :none, 2026, 12
+        deprecate :MCCpu=, :none, 2026, 12
+        deprecate :MCMem, :none, 2026, 12
+        deprecate :MCMem=, :none, 2026, 12
+        deprecate :ComputerNodeCpu, :none, 2026, 12
+        deprecate :ComputerNodeCpu=, :none, 2026, 12
+        deprecate :ComputerNodeMem, :none, 2026, 12
+        deprecate :ComputerNodeMem=, :none, 2026, 12
+        deprecate :MCNum, :none, 2026, 12
+        deprecate :MCNum=, :none, 2026, 12
+        deprecate :CdcNodeCpu, :none, 2026, 12
+        deprecate :CdcNodeCpu=, :none, 2026, 12
+        deprecate :CdcNodeMem, :none, 2026, 12
+        deprecate :CdcNodeMem=, :none, 2026, 12
+        deprecate :CdcNodeNum, :none, 2026, 12
+        deprecate :CdcNodeNum=, :none, 2026, 12
+        deprecate :ClusterId, :none, 2026, 12
+        deprecate :ClusterId=, :none, 2026, 12
 
         def initialize(computenodenum=nil, zone=nil, createversion=nil, initparams=nil, status=nil, instanceid=nil, storagenodenum=nil, resourcetags=nil, instancename=nil, cpu=nil, vpcid=nil, mem=nil, vip=nil, subnetid=nil, vport=nil, disk=nil, createtime=nil, region=nil, statusdesc=nil, mccpu=nil, mcmem=nil, computernodecpu=nil, computernodemem=nil, storagenodecpu=nil, storagenodemem=nil, mcnum=nil, renewflag=nil, paymode=nil, accounttag=nil, instancetype=nil, storagetype=nil, destroyedat=nil, expireat=nil, isolatedat=nil, isolatedfrom=nil, replications=nil, fullreplications=nil, appid=nil, subaccountuin=nil, uin=nil, zones=nil, nodes=nil, binlogstatus=nil, cdcnodecpu=nil, cdcnodemem=nil, cdcnodenum=nil, azmode=nil, standbyflag=nil, standbysecondarynum=nil, columnarnodecpu=nil, columnarnodemem=nil, columnarnodenum=nil, columnarnodedisk=nil, columnarnodestoragetype=nil, instancecategory=nil, exclusiveclusterid=nil, sqlmode=nil, instancemode=nil, clusterid=nil, autoscaleconfig=nil, analysismode=nil, analysisrelationinfos=nil, analysisinstanceinfo=nil, autoscaleconfigs=nil)
           @ComputeNodeNum = computenodenum
@@ -4620,10 +4688,12 @@ module TencentCloud
         # @type PrimaryAZ: String
         # @param FullReplications: <p>全功能型副本数，取值范围1-3</p>
         # @type FullReplications: Integer
+        # @param WaitSwitch: <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+        # @type WaitSwitch: Integer
 
-        attr_accessor :InstanceId, :DryRun, :HybridNodeCpu, :HybridNodeMem, :HybridNodeNum, :Disk, :StorageType, :SpecCode, :Zones, :AZMode, :PrimaryAZ, :FullReplications
+        attr_accessor :InstanceId, :DryRun, :HybridNodeCpu, :HybridNodeMem, :HybridNodeNum, :Disk, :StorageType, :SpecCode, :Zones, :AZMode, :PrimaryAZ, :FullReplications, :WaitSwitch
 
-        def initialize(instanceid=nil, dryrun=nil, hybridnodecpu=nil, hybridnodemem=nil, hybridnodenum=nil, disk=nil, storagetype=nil, speccode=nil, zones=nil, azmode=nil, primaryaz=nil, fullreplications=nil)
+        def initialize(instanceid=nil, dryrun=nil, hybridnodecpu=nil, hybridnodemem=nil, hybridnodenum=nil, disk=nil, storagetype=nil, speccode=nil, zones=nil, azmode=nil, primaryaz=nil, fullreplications=nil, waitswitch=nil)
           @InstanceId = instanceid
           @DryRun = dryrun
           @HybridNodeCpu = hybridnodecpu
@@ -4636,6 +4706,7 @@ module TencentCloud
           @AZMode = azmode
           @PrimaryAZ = primaryaz
           @FullReplications = fullreplications
+          @WaitSwitch = waitswitch
         end
 
         def deserialize(params)
@@ -4651,6 +4722,7 @@ module TencentCloud
           @AZMode = params['AZMode']
           @PrimaryAZ = params['PrimaryAZ']
           @FullReplications = params['FullReplications']
+          @WaitSwitch = params['WaitSwitch']
         end
       end
 
@@ -4991,15 +5063,15 @@ module TencentCloud
 
       # ModifyInstanceNetwork请求参数结构体
       class ModifyInstanceNetworkRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param VpcId: 希望转到的VPC网络的VpcId
+        # @param VpcId: <p>希望转到的VPC网络的VpcId</p>
         # @type VpcId: String
-        # @param SubnetId: 希望转到的VPC网络的子网ID
+        # @param SubnetId: <p>希望转到的VPC网络的子网ID</p>
         # @type SubnetId: String
-        # @param VipReleaseDelay: VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+        # @param VipReleaseDelay: <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
         # @type VipReleaseDelay: Integer
-        # @param Vip: 指定vip变更，不填表示随机vip
+        # @param Vip: <p>指定vip变更，不填表示随机vip</p>
         # @type Vip: String
 
         attr_accessor :InstanceId, :VpcId, :SubnetId, :VipReleaseDelay, :Vip
@@ -5023,16 +5095,20 @@ module TencentCloud
 
       # ModifyInstanceNetwork返回参数结构体
       class ModifyInstanceNetworkResponse < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>异步任务id</p>
+        # @type FlowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :FlowId, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(flowid=nil, requestid=nil)
+          @FlowId = flowid
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @FlowId = params['FlowId']
           @RequestId = params['RequestId']
         end
       end
@@ -5125,6 +5201,62 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyPasswordComplexity请求参数结构体
+      class ModifyPasswordComplexityRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例名</p>
+        # @type InstanceId: String
+        # @param Enable: <p>是否开启密码复杂度</p>
+        # @type Enable: Boolean
+        # @param MixedCaseCount: <p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>
+        # @type MixedCaseCount: Integer
+        # @param NumberCount: <p>数字字符最小长度</p><p>取值范围：[1, 16]</p>
+        # @type NumberCount: Integer
+        # @param SpecialCharCount: <p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>
+        # @type SpecialCharCount: Integer
+        # @param Length: <p>密码最小长度</p><p>取值范围：[8, 64]</p>
+        # @type Length: Integer
+
+        attr_accessor :InstanceId, :Enable, :MixedCaseCount, :NumberCount, :SpecialCharCount, :Length
+
+        def initialize(instanceid=nil, enable=nil, mixedcasecount=nil, numbercount=nil, specialcharcount=nil, length=nil)
+          @InstanceId = instanceid
+          @Enable = enable
+          @MixedCaseCount = mixedcasecount
+          @NumberCount = numbercount
+          @SpecialCharCount = specialcharcount
+          @Length = length
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @Enable = params['Enable']
+          @MixedCaseCount = params['MixedCaseCount']
+          @NumberCount = params['NumberCount']
+          @SpecialCharCount = params['SpecialCharCount']
+          @Length = params['Length']
+        end
+      end
+
+      # ModifyPasswordComplexity返回参数结构体
+      class ModifyPasswordComplexityResponse < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>任务id</p>
+        # @type FlowId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FlowId, :RequestId
+
+        def initialize(flowid=nil, requestid=nil)
+          @FlowId = flowid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
           @RequestId = params['RequestId']
         end
       end
@@ -5992,16 +6124,19 @@ module TencentCloud
         # @type StorageNodeMem: Integer
         # @param StorageType: <p>磁盘类型，需要修改磁盘类型时传</p>
         # @type StorageType: String
+        # @param WaitSwitch: <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+        # @type WaitSwitch: Integer
 
-        attr_accessor :InstanceId, :SpecCode, :Disk, :StorageNodeCpu, :StorageNodeMem, :StorageType
+        attr_accessor :InstanceId, :SpecCode, :Disk, :StorageNodeCpu, :StorageNodeMem, :StorageType, :WaitSwitch
 
-        def initialize(instanceid=nil, speccode=nil, disk=nil, storagenodecpu=nil, storagenodemem=nil, storagetype=nil)
+        def initialize(instanceid=nil, speccode=nil, disk=nil, storagenodecpu=nil, storagenodemem=nil, storagetype=nil, waitswitch=nil)
           @InstanceId = instanceid
           @SpecCode = speccode
           @Disk = disk
           @StorageNodeCpu = storagenodecpu
           @StorageNodeMem = storagenodemem
           @StorageType = storagetype
+          @WaitSwitch = waitswitch
         end
 
         def deserialize(params)
@@ -6011,6 +6146,7 @@ module TencentCloud
           @StorageNodeCpu = params['StorageNodeCpu']
           @StorageNodeMem = params['StorageNodeMem']
           @StorageType = params['StorageType']
+          @WaitSwitch = params['WaitSwitch']
         end
       end
 

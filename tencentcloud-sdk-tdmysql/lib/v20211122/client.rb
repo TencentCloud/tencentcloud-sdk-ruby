@@ -725,6 +725,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询实例的密码复杂度
+
+        # @param request: Request instance for DescribePasswordComplexity.
+        # @type request: :class:`Tencentcloud::tdmysql::V20211122::DescribePasswordComplexityRequest`
+        # @rtype: :class:`Tencentcloud::tdmysql::V20211122::DescribePasswordComplexityResponse`
+        def DescribePasswordComplexity(request)
+          body = send_request('DescribePasswordComplexity', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePasswordComplexityResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口（DescribeSaleInfo）提供查询可用售卖地域功能
 
         # @param request: Request instance for DescribeSaleInfo.
@@ -1215,6 +1239,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyMaintenanceWindowResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改密码复杂度
+
+        # @param request: Request instance for ModifyPasswordComplexity.
+        # @type request: :class:`Tencentcloud::tdmysql::V20211122::ModifyPasswordComplexityRequest`
+        # @rtype: :class:`Tencentcloud::tdmysql::V20211122::ModifyPasswordComplexityResponse`
+        def ModifyPasswordComplexity(request)
+          body = send_request('ModifyPasswordComplexity', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyPasswordComplexityResponse.new
             model.deserialize(response['Response'])
             model
           else

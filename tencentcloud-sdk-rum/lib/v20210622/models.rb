@@ -9463,12 +9463,14 @@ module TencentCloud
         # @type TargetIps: Array
         # @param Probes: <p>每个目标的探测结果</p>
         # @type Probes: Array
+        # @param Os: <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+        # @type Os: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TaskId, :TaskName, :TaskSessionId, :StartTime, :SessionId, :Success, :AvgDuration, :Platform, :AppVersion, :Device, :NetType, :Operator, :Region, :TargetIps, :Probes, :RequestId
+        attr_accessor :TaskId, :TaskName, :TaskSessionId, :StartTime, :SessionId, :Success, :AvgDuration, :Platform, :AppVersion, :Device, :NetType, :Operator, :Region, :TargetIps, :Probes, :Os, :RequestId
 
-        def initialize(taskid=nil, taskname=nil, tasksessionid=nil, starttime=nil, sessionid=nil, success=nil, avgduration=nil, platform=nil, appversion=nil, device=nil, nettype=nil, operator=nil, region=nil, targetips=nil, probes=nil, requestid=nil)
+        def initialize(taskid=nil, taskname=nil, tasksessionid=nil, starttime=nil, sessionid=nil, success=nil, avgduration=nil, platform=nil, appversion=nil, device=nil, nettype=nil, operator=nil, region=nil, targetips=nil, probes=nil, os=nil, requestid=nil)
           @TaskId = taskid
           @TaskName = taskname
           @TaskSessionId = tasksessionid
@@ -9484,6 +9486,7 @@ module TencentCloud
           @Region = region
           @TargetIps = targetips
           @Probes = probes
+          @Os = os
           @RequestId = requestid
         end
 
@@ -9510,6 +9513,7 @@ module TencentCloud
               @Probes << dialprobe_tmp
             end
           end
+          @Os = params['Os']
           @RequestId = params['RequestId']
         end
       end
@@ -12403,10 +12407,12 @@ module TencentCloud
         # @type HasMTR: Boolean
         # @param SessionId: <p>所属用户会话 ID</p>
         # @type SessionId: String
+        # @param Os: <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+        # @type Os: String
 
-        attr_accessor :TaskId, :TaskName, :TaskSessionId, :StartTime, :Platform, :AppVersion, :Device, :NetType, :Operator, :Region, :TargetIps, :TargetIpGeo, :Success, :NotProbed, :AvgDuration, :HasMTR, :SessionId
+        attr_accessor :TaskId, :TaskName, :TaskSessionId, :StartTime, :Platform, :AppVersion, :Device, :NetType, :Operator, :Region, :TargetIps, :TargetIpGeo, :Success, :NotProbed, :AvgDuration, :HasMTR, :SessionId, :Os
 
-        def initialize(taskid=nil, taskname=nil, tasksessionid=nil, starttime=nil, platform=nil, appversion=nil, device=nil, nettype=nil, operator=nil, region=nil, targetips=nil, targetipgeo=nil, success=nil, notprobed=nil, avgduration=nil, hasmtr=nil, sessionid=nil)
+        def initialize(taskid=nil, taskname=nil, tasksessionid=nil, starttime=nil, platform=nil, appversion=nil, device=nil, nettype=nil, operator=nil, region=nil, targetips=nil, targetipgeo=nil, success=nil, notprobed=nil, avgduration=nil, hasmtr=nil, sessionid=nil, os=nil)
           @TaskId = taskid
           @TaskName = taskname
           @TaskSessionId = tasksessionid
@@ -12424,6 +12430,7 @@ module TencentCloud
           @AvgDuration = avgduration
           @HasMTR = hasmtr
           @SessionId = sessionid
+          @Os = os
         end
 
         def deserialize(params)
@@ -12451,6 +12458,7 @@ module TencentCloud
           @AvgDuration = params['AvgDuration']
           @HasMTR = params['HasMTR']
           @SessionId = params['SessionId']
+          @Os = params['Os']
         end
       end
 
@@ -12483,10 +12491,12 @@ module TencentCloud
         # @type Region: String
         # @param Operator: <p>目标 IP 所属运营商。与客户端运营商无关。无法解析时为未知。</p>
         # @type Operator: String
+        # @param Status: <p>目标探测状态。例如，ok 表示探测成功。</p>
+        # @type Status: String
 
-        attr_accessor :TargetIp, :PingSuccess, :Sent, :Received, :Loss, :Min, :Max, :Avg, :Protocol, :Domain, :SkipReason, :Region, :Operator
+        attr_accessor :TargetIp, :PingSuccess, :Sent, :Received, :Loss, :Min, :Max, :Avg, :Protocol, :Domain, :SkipReason, :Region, :Operator, :Status
 
-        def initialize(targetip=nil, pingsuccess=nil, sent=nil, received=nil, loss=nil, min=nil, max=nil, avg=nil, protocol=nil, domain=nil, skipreason=nil, region=nil, operator=nil)
+        def initialize(targetip=nil, pingsuccess=nil, sent=nil, received=nil, loss=nil, min=nil, max=nil, avg=nil, protocol=nil, domain=nil, skipreason=nil, region=nil, operator=nil, status=nil)
           @TargetIp = targetip
           @PingSuccess = pingsuccess
           @Sent = sent
@@ -12500,6 +12510,7 @@ module TencentCloud
           @SkipReason = skipreason
           @Region = region
           @Operator = operator
+          @Status = status
         end
 
         def deserialize(params)
@@ -12516,6 +12527,7 @@ module TencentCloud
           @SkipReason = params['SkipReason']
           @Region = params['Region']
           @Operator = params['Operator']
+          @Status = params['Status']
         end
       end
 

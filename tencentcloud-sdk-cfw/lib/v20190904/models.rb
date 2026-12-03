@@ -9149,76 +9149,60 @@ module TencentCloud
 
       # 边界防火墙公网IP开关列表
       class EdgeIpInfo < TencentCloud::Common::AbstractModel
-        # @param PublicIp: 公网IP
+        # @param PublicIp: <p>公网IP</p>
         # @type PublicIp: String
-        # @param PublicIpType: 公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP
+        # @param PublicIpType: <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
         # @type PublicIpType: Integer
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param InstanceName: 实例名
+        # @param InstanceName: <p>实例名</p>
         # @type InstanceName: String
-        # @param IntranetIp: 内网IP
+        # @param IntranetIp: <p>内网IP</p>
         # @type IntranetIp: String
-        # @param AssetType: 资产类型
+        # @param AssetType: <p>资产类型</p>
         # @type AssetType: String
-        # @param Region: 地域
+        # @param Region: <p>地域</p>
         # @type Region: String
-        # @param PortRiskCount: 风险端口数
+        # @param PortRiskCount: <p>风险端口数</p>
         # @type PortRiskCount: Integer
-        # @param LastScanTime: 最近扫描时间
+        # @param LastScanTime: <p>最近扫描时间</p>
         # @type LastScanTime: String
-        # @param IsRegionEip: 是否为region eip
-        # 0 不为region eip，不能选择串行
-        # 1 为region eip 可以选择串行
+        # @param IsRegionEip: <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
         # @type IsRegionEip: Integer
-        # @param VpcId: EIP 所关联的VPC
+        # @param VpcId: <p>EIP 所关联的VPC</p>
         # @type VpcId: String
-        # @param IsSerialRegion: 0: 该地域暂未支持串行
-        # 1: 该用户未在该地域配置串行带宽
-        # 2: 该用户已在该地域配置串行带宽，可以开启串行开关
-        # 3. 该地域可以支持串行，但是未部署公共集群
+        # @param IsSerialRegion: <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
         # @type IsSerialRegion: Integer
-        # @param IsPublicClb: 0: 不是公网CLB 可以开启串行开关
-        # 1: 是公网CLB 不可以开启串行开关
+        # @param IsPublicClb: <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
         # @type IsPublicClb: Integer
-        # @param EndpointBindEipNum: 0: 开启开关时提示要创建私有连接。
-        # 1: 关闭该开关时提示删除私有连接。
-        # 如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。
+        # @param EndpointBindEipNum: <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
         # @type EndpointBindEipNum: Integer
-        # @param ScanMode: 扫描深度
+        # @param ScanMode: <p>扫描深度</p>
         # @type ScanMode: String
-        # @param ScanStatus: 扫描状态
+        # @param ScanStatus: <p>扫描状态</p>
         # @type ScanStatus: Integer
-        # @param Status: 开关状态
-        # 0 : 关闭
-        # 1 : 开启
-        # 2 : 开启中
-        # 3 : 关闭中
-        # 4 : 异常
+        # @param Status: <p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
         # @type Status: Integer
-        # @param EndpointId: 私有连接ID
+        # @param EndpointId: <p>私有连接ID</p>
         # @type EndpointId: String
-        # @param EndpointIp: 私有连接IP
+        # @param EndpointIp: <p>私有连接IP</p>
         # @type EndpointIp: String
-        # @param SwitchMode: 0 : 旁路
-        # 1 : 串行
-        # 2 : 正在模式切换
+        # @param SwitchMode: <p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
         # @type SwitchMode: Integer
-        # @param SwitchWeight: 开关权重
+        # @param SwitchWeight: <p>开关权重</p>
         # @type SwitchWeight: Integer
-        # @param Domain: 域名化CLB的域名
+        # @param Domain: <p>域名化CLB的域名</p>
         # @type Domain: String
-        # @param OverUsedStatus: IP超量状态
+        # @param OverUsedStatus: <p>IP超量状态</p>
         # @type OverUsedStatus: Integer
-        # @param SwitchSupportType: 0 都不支持
-        # 1 支持旁路
-        # 2 支持串行
-        # 3 旁路串行都支持
+        # @param SwitchSupportType: <p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
         # @type SwitchSupportType: Integer
+        # @param EipChecked: <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+        # @type EipChecked: Integer
 
-        attr_accessor :PublicIp, :PublicIpType, :InstanceId, :InstanceName, :IntranetIp, :AssetType, :Region, :PortRiskCount, :LastScanTime, :IsRegionEip, :VpcId, :IsSerialRegion, :IsPublicClb, :EndpointBindEipNum, :ScanMode, :ScanStatus, :Status, :EndpointId, :EndpointIp, :SwitchMode, :SwitchWeight, :Domain, :OverUsedStatus, :SwitchSupportType
+        attr_accessor :PublicIp, :PublicIpType, :InstanceId, :InstanceName, :IntranetIp, :AssetType, :Region, :PortRiskCount, :LastScanTime, :IsRegionEip, :VpcId, :IsSerialRegion, :IsPublicClb, :EndpointBindEipNum, :ScanMode, :ScanStatus, :Status, :EndpointId, :EndpointIp, :SwitchMode, :SwitchWeight, :Domain, :OverUsedStatus, :SwitchSupportType, :EipChecked
 
-        def initialize(publicip=nil, publiciptype=nil, instanceid=nil, instancename=nil, intranetip=nil, assettype=nil, region=nil, portriskcount=nil, lastscantime=nil, isregioneip=nil, vpcid=nil, isserialregion=nil, ispublicclb=nil, endpointbindeipnum=nil, scanmode=nil, scanstatus=nil, status=nil, endpointid=nil, endpointip=nil, switchmode=nil, switchweight=nil, domain=nil, overusedstatus=nil, switchsupporttype=nil)
+        def initialize(publicip=nil, publiciptype=nil, instanceid=nil, instancename=nil, intranetip=nil, assettype=nil, region=nil, portriskcount=nil, lastscantime=nil, isregioneip=nil, vpcid=nil, isserialregion=nil, ispublicclb=nil, endpointbindeipnum=nil, scanmode=nil, scanstatus=nil, status=nil, endpointid=nil, endpointip=nil, switchmode=nil, switchweight=nil, domain=nil, overusedstatus=nil, switchsupporttype=nil, eipchecked=nil)
           @PublicIp = publicip
           @PublicIpType = publiciptype
           @InstanceId = instanceid
@@ -9243,6 +9227,7 @@ module TencentCloud
           @Domain = domain
           @OverUsedStatus = overusedstatus
           @SwitchSupportType = switchsupporttype
+          @EipChecked = eipchecked
         end
 
         def deserialize(params)
@@ -9270,6 +9255,7 @@ module TencentCloud
           @Domain = params['Domain']
           @OverUsedStatus = params['OverUsedStatus']
           @SwitchSupportType = params['SwitchSupportType']
+          @EipChecked = params['EipChecked']
         end
       end
 

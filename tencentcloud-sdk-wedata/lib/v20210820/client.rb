@@ -4544,6 +4544,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取不带字段信息的表元数据list
+
+        # @param request: Request instance for DescribeTableMetasWithoutColumn.
+        # @type request: :class:`Tencentcloud::wedata::V20210820::DescribeTableMetasWithoutColumnRequest`
+        # @rtype: :class:`Tencentcloud::wedata::V20210820::DescribeTableMetasWithoutColumnResponse`
+        def DescribeTableMetasWithoutColumn(request)
+          body = send_request('DescribeTableMetasWithoutColumn', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeTableMetasWithoutColumnResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询表的分区详情信息
 
         # @param request: Request instance for DescribeTablePartitions.

@@ -1092,6 +1092,38 @@ module TencentCloud
         end
       end
 
+      # DeleteBusinessResource请求参数结构体
+      class DeleteBusinessResourceRequest < TencentCloud::Common::AbstractModel
+        # @param ServiceId: <p>删除的业务资源id数组(只支持32位)</p>
+        # @type ServiceId: Array
+
+        attr_accessor :ServiceId
+
+        def initialize(serviceid=nil)
+          @ServiceId = serviceid
+        end
+
+        def deserialize(params)
+          @ServiceId = params['ServiceId']
+        end
+      end
+
+      # DeleteBusinessResource返回参数结构体
+      class DeleteBusinessResourceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteDeliveryServer请求参数结构体
       class DeleteDeliveryServerRequest < TencentCloud::Common::AbstractModel
         # @param ID: <p>服务器id</p>

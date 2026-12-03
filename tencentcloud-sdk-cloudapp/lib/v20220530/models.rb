@@ -274,13 +274,16 @@ module TencentCloud
         # @type DeploymentOutput: String
         # @param Metadata: <p>License 前端展示信息。key、value 形式，比如可传入，颁发机构：XXXX 有限公司</p>
         # @type Metadata: Array
+        # @param DosageType: <p>用量类型</p>
+        # @type DosageType: String
 
-        attr_accessor :Text, :DeploymentOutput, :Metadata
+        attr_accessor :Text, :DeploymentOutput, :Metadata, :DosageType
 
-        def initialize(text=nil, deploymentoutput=nil, metadata=nil)
+        def initialize(text=nil, deploymentoutput=nil, metadata=nil, dosagetype=nil)
           @Text = text
           @DeploymentOutput = deploymentoutput
           @Metadata = metadata
+          @DosageType = dosagetype
         end
 
         def deserialize(params)
@@ -294,6 +297,7 @@ module TencentCloud
               @Metadata << displaymetadata_tmp
             end
           end
+          @DosageType = params['DosageType']
         end
       end
 
@@ -319,34 +323,36 @@ module TencentCloud
 
       # 表示商品 SKU 的单个售卖参数
       class SaleParam < TencentCloud::Common::AbstractModel
-        # @param ParamKey: 售卖参数标识
+        # @param ParamKey: <p>售卖参数标识</p>
         # @type ParamKey: String
-        # @param ParamKeyName: 售卖参数的展示名称
+        # @param ParamKeyName: <p>售卖参数的展示名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ParamKeyName: String
-        # @param ParamId: 参数 Id
+        # @param ParamId: <p>参数 Id</p>
         # @type ParamId: String
-        # @param ParamValueId: 参数值 Id
+        # @param ParamValueId: <p>参数值 Id</p>
         # @type ParamValueId: String
-        # @param ParamValue: 售卖参数值，当ParamType=Quant时，该值有可能为Null
+        # @param ParamValue: <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ParamValue: String
-        # @param ParamValueName: 售卖参数值的展示名称
+        # @param ParamValueName: <p>售卖参数值的展示名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ParamValueName: String
-        # @param ParamType: 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+        # @param ParamType: <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ParamType: String
-        # @param ModuleId: 模块ID
+        # @param ModuleId: <p>模块ID</p>
         # @type ModuleId: String
-        # @param ModuleKey: 模块key
+        # @param ModuleKey: <p>模块key</p>
         # @type ModuleKey: String
-        # @param ModuleName: 模块名称
+        # @param ModuleName: <p>模块名称</p>
         # @type ModuleName: String
+        # @param ParamUnit: <p>规格单位</p>
+        # @type ParamUnit: String
 
-        attr_accessor :ParamKey, :ParamKeyName, :ParamId, :ParamValueId, :ParamValue, :ParamValueName, :ParamType, :ModuleId, :ModuleKey, :ModuleName
+        attr_accessor :ParamKey, :ParamKeyName, :ParamId, :ParamValueId, :ParamValue, :ParamValueName, :ParamType, :ModuleId, :ModuleKey, :ModuleName, :ParamUnit
 
-        def initialize(paramkey=nil, paramkeyname=nil, paramid=nil, paramvalueid=nil, paramvalue=nil, paramvaluename=nil, paramtype=nil, moduleid=nil, modulekey=nil, modulename=nil)
+        def initialize(paramkey=nil, paramkeyname=nil, paramid=nil, paramvalueid=nil, paramvalue=nil, paramvaluename=nil, paramtype=nil, moduleid=nil, modulekey=nil, modulename=nil, paramunit=nil)
           @ParamKey = paramkey
           @ParamKeyName = paramkeyname
           @ParamId = paramid
@@ -357,6 +363,7 @@ module TencentCloud
           @ModuleId = moduleid
           @ModuleKey = modulekey
           @ModuleName = modulename
+          @ParamUnit = paramunit
         end
 
         def deserialize(params)
@@ -370,6 +377,7 @@ module TencentCloud
           @ModuleId = params['ModuleId']
           @ModuleKey = params['ModuleKey']
           @ModuleName = params['ModuleName']
+          @ParamUnit = params['ParamUnit']
         end
       end
 

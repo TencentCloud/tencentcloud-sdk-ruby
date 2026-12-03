@@ -29,6 +29,8 @@ module TencentCloud
         end
 
 
+        # 产品规划
+
         # https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage
         # 多图像识别批改接口
 
@@ -54,6 +56,8 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 产品规划
+
         # 异步任务结果查询接口
 
         # @param request: Request instance for DescribeTask.
@@ -78,6 +82,8 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 产品规划
+
         # 纯文本英语作文批改
 
         # @param request: Request instance for ECC.
@@ -101,6 +107,8 @@ module TencentCloud
         rescue StandardError => e
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
+
+        # 产品规划
 
         # https://ecc.tencentcloudapi.com/?Action=EHOCR
         # 图像识别批改接口

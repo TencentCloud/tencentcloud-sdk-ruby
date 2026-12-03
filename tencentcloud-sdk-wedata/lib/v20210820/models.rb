@@ -18090,6 +18090,81 @@ module TencentCloud
         end
       end
 
+      # DescribeTableMetasWithoutColumn请求参数结构体
+      class DescribeTableMetasWithoutColumnRequest < TencentCloud::Common::AbstractModel
+        # @param PageNumber: <p>分页页码</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>分页大小</p>
+        # @type PageSize: Integer
+        # @param Filters: <p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>
+        # @type Filters: Array
+        # @param OrderFields: <p>排序字段</p>
+        # @type OrderFields: Array
+
+        attr_accessor :PageNumber, :PageSize, :Filters, :OrderFields
+
+        def initialize(pagenumber=nil, pagesize=nil, filters=nil, orderfields=nil)
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @Filters = filters
+          @OrderFields = orderfields
+        end
+
+        def deserialize(params)
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          unless params['OrderFields'].nil?
+            @OrderFields = []
+            params['OrderFields'].each do |i|
+              orderfield_tmp = OrderField.new
+              orderfield_tmp.deserialize(i)
+              @OrderFields << orderfield_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeTableMetasWithoutColumn返回参数结构体
+      class DescribeTableMetasWithoutColumnResponse < TencentCloud::Common::AbstractModel
+        # @param TableMetas: <p>表元数据</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableMetas: Array
+        # @param TotalCount: <p>总条数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TableMetas, :TotalCount, :RequestId
+
+        def initialize(tablemetas=nil, totalcount=nil, requestid=nil)
+          @TableMetas = tablemetas
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['TableMetas'].nil?
+            @TableMetas = []
+            params['TableMetas'].each do |i|
+              tablemetanocolumn_tmp = TableMetaNoColumn.new
+              tablemetanocolumn_tmp.deserialize(i)
+              @TableMetas << tablemetanocolumn_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeTablePartitions请求参数结构体
       class DescribeTablePartitionsRequest < TencentCloud::Common::AbstractModel
         # @param TableId: 表ID
@@ -22486,9 +22561,9 @@ module TencentCloud
 
       # 通用过滤器
       class Filter < TencentCloud::Common::AbstractModel
-        # @param Name: 过滤字段名称
+        # @param Name: <p>过滤字段名称</p>
         # @type Name: String
-        # @param Values: 过滤值列表
+        # @param Values: <p>过滤值列表</p>
         # @type Values: Array
 
         attr_accessor :Name, :Values
@@ -23760,19 +23835,19 @@ module TencentCloud
 
       # 数据源信息
       class GovDatasourceInfo < TencentCloud::Common::AbstractModel
-        # @param DatasourceId: 数据源id
+        # @param DatasourceId: <p>数据源id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DatasourceId: String
-        # @param DatasourceName: 数据源名称
+        # @param DatasourceName: <p>数据源名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DatasourceName: String
-        # @param DatasourceClusterId: 数据源集群ID
+        # @param DatasourceClusterId: <p>数据源集群ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DatasourceClusterId: String
-        # @param DatasourceUrn: 数据源urn
+        # @param DatasourceUrn: <p>数据源urn</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DatasourceUrn: String
-        # @param DatasourceEnv: 数据源环境
+        # @param DatasourceEnv: <p>数据源环境</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DatasourceEnv: String
 
@@ -38728,16 +38803,16 @@ module TencentCloud
 
       # 过去七天（不算当天）表的热度值
       class TableHeat < TencentCloud::Common::AbstractModel
-        # @param TableId: 表ID
+        # @param TableId: <p>表ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TableId: String
-        # @param DayTime: 统计日期
+        # @param DayTime: <p>统计日期</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DayTime: String
-        # @param Heat: 表热度
+        # @param Heat: <p>表热度</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Heat: Float
-        # @param MaxHeat: 表热度最大值
+        # @param MaxHeat: <p>表热度最大值</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxHeat: Float
 
@@ -39626,12 +39701,466 @@ module TencentCloud
         end
       end
 
+      # 表的元数据信息
+      class TableMetaNoColumn < TencentCloud::Common::AbstractModel
+        # @param TableId: <p>表的全局唯一ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableId: String
+        # @param TableName: <p>表名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableName: String
+        # @param TableOwnerName: <p>责任人</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableOwnerName: String
+        # @param DatasourceId: <p>数据源全局唯一ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceId: Integer
+        # @param ClusterName: <p>所属集群名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ClusterName: String
+        # @param DatasourceName: <p>数据源名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceName: String
+        # @param DatabaseName: <p>数据库名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseName: String
+        # @param TablePath: <p>表路径</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TablePath: String
+        # @param TableNameCn: <p>表中文名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableNameCn: String
+        # @param MetastoreId: <p>元数据租户ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetastoreId: Integer
+        # @param MetastoreType: <p>技术类型，可用值:HIVE,MYSQL,KAFKA, HBASE</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetastoreType: String
+        # @param Description: <p>表描述</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+        # @param ColumnSeparator: <p>列分隔符</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColumnSeparator: String
+        # @param StorageFormat: <p>存储格式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageFormat: String
+        # @param StorageSize: <p>存储量，字节数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageSize: Integer
+        # @param TableType: <p>表类型，如hive MANAGED_TABLE;EXTERNAL_TABLE</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableType: String
+        # @param CreateTime: <p>创建时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param ModifyTime: <p>最近数据变更时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModifyTime: String
+        # @param DdlModifyTime: <p>最近DDL变更时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DdlModifyTime: String
+        # @param LastAccessTime: <p>数据最后访问时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LastAccessTime: String
+        # @param ProjectName: <p>所属项目英文名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectName: String
+        # @param BizCatalogIds: <p>所属数据目录id（可能多个）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BizCatalogIds: Array
+        # @param BizCatalogNames: <p>所属数据目录（可能多个）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BizCatalogNames: Array
+        # @param HasFavorite: <p>true已收藏/false表示未收藏状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasFavorite: Boolean
+        # @param StorageSizeWithUnit: <p>存储量，已转为适合的单位展示</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageSizeWithUnit: String
+        # @param InstanceId: <p>数据源引擎的实例ID：如EMR集群实例ID/数据源实例ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceId: String
+        # @param TechnologyType: <p>数据来源技术类型：HIVE/MYSQL/HBASE/KAFKA等</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TechnologyType: String
+        # @param TableNameEn: <p>表英文名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableNameEn: String
+        # @param ProjectId: <p>项目Id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param Partitions: <p>Kafka Topic 分区数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Partitions: String
+        # @param ReplicationFactor: <p>Kafka Topic 副本数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReplicationFactor: String
+        # @param ProjectDisplayName: <p>所属项目英中文名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectDisplayName: String
+        # @param DataModifyTime: <p>数据最后修改时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataModifyTime: String
+        # @param ClusterId: <p>集群ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ClusterId: String
+        # @param HasAdminAuthority: <p>当前用户是否有管理员权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasAdminAuthority: Boolean
+        # @param DatasourceDisplayName: <p>数据源展示名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasourceDisplayName: String
+        # @param DatabaseId: <p>数据库ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param FavoriteCount: <p>租户下对表的收藏总次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FavoriteCount: Integer
+        # @param LikeCount: <p>租户下对表的点赞总次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LikeCount: Integer
+        # @param HasLike: <p>true已点赞/false表示未点赞状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasLike: Boolean
+        # @param TablePropertyScore: <p>表的资产评分</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TablePropertyScore: :class:`Tencentcloud::Wedata.v20210820.models.TablePropertyScore`
+        # @param TableHeat: <p>表的热度值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableHeat: :class:`Tencentcloud::Wedata.v20210820.models.TableHeat`
+        # @param OwnerProjectId: <p>数据源ownerProjectId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerProjectId: String
+        # @param TableOwnerId: <p>表负责人ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableOwnerId: String
+        # @param DataSourceCategory: <p>系统源-CLUSTER, DB-自定义源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataSourceCategory: String
+        # @param MetaCrawlType: <p>表采集类型<br>TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUAL_VIEW(虚拟视图), MATERIALIZED_VIEW(物化视图), LATERAL_VIEW, INDEX_TABLE(索引表), END_SELECT(查询结构), INSTANCE(中间临时表类型(数据血缘)), CDW(CDW表类型)</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetaCrawlType: String
+        # @param IsView: <p>是否视图</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsView: Boolean
+        # @param Location: <p>存储位置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Location: String
+        # @param LifeCycleTime: <p>生命周期</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LifeCycleTime: Integer
+        # @param IsPartitionTable: <p>判断是否是分区表1 是 0否</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsPartitionTable: Integer
+        # @param PartitionColumns: <p>分区字段 key</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PartitionColumns: Array
+        # @param DateFormat: <p>分区时间格式：yyyy-MM-dd</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DateFormat: String
+        # @param PartitionExpireDays: <p>生命周期-分区保留天数【分区保留策略时有效】</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PartitionExpireDays: Integer
+        # @param TableProperties: <p>表附属信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TableProperties: Array
+        # @param Environment: <p>环境，取值 prod或者 dev</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Environment: String
+        # @param Schema: <p>数据库模式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Schema: String
+        # @param CollectDatasourceList: <p>关联数据眼信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CollectDatasourceList: Array
+        # @param CollectJobId: <p>采集任务id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CollectJobId: String
+        # @param CollectJobName: <p>采集任务名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CollectJobName: String
+        # @param Urn: <p>数据源urn</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Urn: String
+        # @param HasBizPermission: <p>是否有修改业务权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasBizPermission: Boolean
+        # @param OwnerByEngine: <p>引擎侧创建人</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OwnerByEngine: String
+        # @param ErrorTips: <p>用户无映射账户，请先完成账户映射后再来申请。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorTips: String
+        # @param IfSupportCreateAndDDL: <p>是否支持select or ddl</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IfSupportCreateAndDDL: :class:`Tencentcloud::Wedata.v20210820.models.CreateAndDDLSupport`
+        # @param DataFromType: <p>资产来源 历史默认值都是CRAWLER</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataFromType: String
+        # @param EngineOwner: <p>引擎侧责任人</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EngineOwner: String
+        # @param DataLayerUuid: <p>数据分层UUID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataLayerUuid: String
+        # @param DataLayerName: <p>数据分层名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataLayerName: String
+        # @param ColumnCount: <p>字段数量</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColumnCount: Integer
+        # @param TablePermissionFlag: <p>权限标记</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TablePermissionFlag: Boolean
+        # @param AssetStatus: <p>资产状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AssetStatus: Integer
+        # @param AssetLevel: <p>资产等级</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AssetLevel: Integer
+        # @param AssetCode: <p>资产code</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AssetCode: String
+        # @param AssetAuditStatus: <p>审批状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AssetAuditStatus: String
+        # @param PublishedTime: <p>发布时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishedTime: String
+        # @param TagInfoList: <p>标签列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TagInfoList: Array
+        # @param LabelValueSelections: <p>标签值选择列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LabelValueSelections: Array
+        # @param Namespace: <p>命名空间 - 对应TC-Catalog</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Namespace: String
+        # @param MetaFrom: <p>Catalog来源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetaFrom: String
+        # @param EngineCreator: <p>引擎侧创建者</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EngineCreator: String
+        # @param ProjectStatus: <p>项目状态：0：禁用，1：启用，-3:禁用中，2：启用中</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectStatus: Integer
+
+        attr_accessor :TableId, :TableName, :TableOwnerName, :DatasourceId, :ClusterName, :DatasourceName, :DatabaseName, :TablePath, :TableNameCn, :MetastoreId, :MetastoreType, :Description, :ColumnSeparator, :StorageFormat, :StorageSize, :TableType, :CreateTime, :ModifyTime, :DdlModifyTime, :LastAccessTime, :ProjectName, :BizCatalogIds, :BizCatalogNames, :HasFavorite, :StorageSizeWithUnit, :InstanceId, :TechnologyType, :TableNameEn, :ProjectId, :Partitions, :ReplicationFactor, :ProjectDisplayName, :DataModifyTime, :ClusterId, :HasAdminAuthority, :DatasourceDisplayName, :DatabaseId, :FavoriteCount, :LikeCount, :HasLike, :TablePropertyScore, :TableHeat, :OwnerProjectId, :TableOwnerId, :DataSourceCategory, :MetaCrawlType, :IsView, :Location, :LifeCycleTime, :IsPartitionTable, :PartitionColumns, :DateFormat, :PartitionExpireDays, :TableProperties, :Environment, :Schema, :CollectDatasourceList, :CollectJobId, :CollectJobName, :Urn, :HasBizPermission, :OwnerByEngine, :ErrorTips, :IfSupportCreateAndDDL, :DataFromType, :EngineOwner, :DataLayerUuid, :DataLayerName, :ColumnCount, :TablePermissionFlag, :AssetStatus, :AssetLevel, :AssetCode, :AssetAuditStatus, :PublishedTime, :TagInfoList, :LabelValueSelections, :Namespace, :MetaFrom, :EngineCreator, :ProjectStatus
+
+        def initialize(tableid=nil, tablename=nil, tableownername=nil, datasourceid=nil, clustername=nil, datasourcename=nil, databasename=nil, tablepath=nil, tablenamecn=nil, metastoreid=nil, metastoretype=nil, description=nil, columnseparator=nil, storageformat=nil, storagesize=nil, tabletype=nil, createtime=nil, modifytime=nil, ddlmodifytime=nil, lastaccesstime=nil, projectname=nil, bizcatalogids=nil, bizcatalognames=nil, hasfavorite=nil, storagesizewithunit=nil, instanceid=nil, technologytype=nil, tablenameen=nil, projectid=nil, partitions=nil, replicationfactor=nil, projectdisplayname=nil, datamodifytime=nil, clusterid=nil, hasadminauthority=nil, datasourcedisplayname=nil, databaseid=nil, favoritecount=nil, likecount=nil, haslike=nil, tablepropertyscore=nil, tableheat=nil, ownerprojectid=nil, tableownerid=nil, datasourcecategory=nil, metacrawltype=nil, isview=nil, location=nil, lifecycletime=nil, ispartitiontable=nil, partitioncolumns=nil, dateformat=nil, partitionexpiredays=nil, tableproperties=nil, environment=nil, schema=nil, collectdatasourcelist=nil, collectjobid=nil, collectjobname=nil, urn=nil, hasbizpermission=nil, ownerbyengine=nil, errortips=nil, ifsupportcreateandddl=nil, datafromtype=nil, engineowner=nil, datalayeruuid=nil, datalayername=nil, columncount=nil, tablepermissionflag=nil, assetstatus=nil, assetlevel=nil, assetcode=nil, assetauditstatus=nil, publishedtime=nil, taginfolist=nil, labelvalueselections=nil, namespace=nil, metafrom=nil, enginecreator=nil, projectstatus=nil)
+          @TableId = tableid
+          @TableName = tablename
+          @TableOwnerName = tableownername
+          @DatasourceId = datasourceid
+          @ClusterName = clustername
+          @DatasourceName = datasourcename
+          @DatabaseName = databasename
+          @TablePath = tablepath
+          @TableNameCn = tablenamecn
+          @MetastoreId = metastoreid
+          @MetastoreType = metastoretype
+          @Description = description
+          @ColumnSeparator = columnseparator
+          @StorageFormat = storageformat
+          @StorageSize = storagesize
+          @TableType = tabletype
+          @CreateTime = createtime
+          @ModifyTime = modifytime
+          @DdlModifyTime = ddlmodifytime
+          @LastAccessTime = lastaccesstime
+          @ProjectName = projectname
+          @BizCatalogIds = bizcatalogids
+          @BizCatalogNames = bizcatalognames
+          @HasFavorite = hasfavorite
+          @StorageSizeWithUnit = storagesizewithunit
+          @InstanceId = instanceid
+          @TechnologyType = technologytype
+          @TableNameEn = tablenameen
+          @ProjectId = projectid
+          @Partitions = partitions
+          @ReplicationFactor = replicationfactor
+          @ProjectDisplayName = projectdisplayname
+          @DataModifyTime = datamodifytime
+          @ClusterId = clusterid
+          @HasAdminAuthority = hasadminauthority
+          @DatasourceDisplayName = datasourcedisplayname
+          @DatabaseId = databaseid
+          @FavoriteCount = favoritecount
+          @LikeCount = likecount
+          @HasLike = haslike
+          @TablePropertyScore = tablepropertyscore
+          @TableHeat = tableheat
+          @OwnerProjectId = ownerprojectid
+          @TableOwnerId = tableownerid
+          @DataSourceCategory = datasourcecategory
+          @MetaCrawlType = metacrawltype
+          @IsView = isview
+          @Location = location
+          @LifeCycleTime = lifecycletime
+          @IsPartitionTable = ispartitiontable
+          @PartitionColumns = partitioncolumns
+          @DateFormat = dateformat
+          @PartitionExpireDays = partitionexpiredays
+          @TableProperties = tableproperties
+          @Environment = environment
+          @Schema = schema
+          @CollectDatasourceList = collectdatasourcelist
+          @CollectJobId = collectjobid
+          @CollectJobName = collectjobname
+          @Urn = urn
+          @HasBizPermission = hasbizpermission
+          @OwnerByEngine = ownerbyengine
+          @ErrorTips = errortips
+          @IfSupportCreateAndDDL = ifsupportcreateandddl
+          @DataFromType = datafromtype
+          @EngineOwner = engineowner
+          @DataLayerUuid = datalayeruuid
+          @DataLayerName = datalayername
+          @ColumnCount = columncount
+          @TablePermissionFlag = tablepermissionflag
+          @AssetStatus = assetstatus
+          @AssetLevel = assetlevel
+          @AssetCode = assetcode
+          @AssetAuditStatus = assetauditstatus
+          @PublishedTime = publishedtime
+          @TagInfoList = taginfolist
+          @LabelValueSelections = labelvalueselections
+          @Namespace = namespace
+          @MetaFrom = metafrom
+          @EngineCreator = enginecreator
+          @ProjectStatus = projectstatus
+        end
+
+        def deserialize(params)
+          @TableId = params['TableId']
+          @TableName = params['TableName']
+          @TableOwnerName = params['TableOwnerName']
+          @DatasourceId = params['DatasourceId']
+          @ClusterName = params['ClusterName']
+          @DatasourceName = params['DatasourceName']
+          @DatabaseName = params['DatabaseName']
+          @TablePath = params['TablePath']
+          @TableNameCn = params['TableNameCn']
+          @MetastoreId = params['MetastoreId']
+          @MetastoreType = params['MetastoreType']
+          @Description = params['Description']
+          @ColumnSeparator = params['ColumnSeparator']
+          @StorageFormat = params['StorageFormat']
+          @StorageSize = params['StorageSize']
+          @TableType = params['TableType']
+          @CreateTime = params['CreateTime']
+          @ModifyTime = params['ModifyTime']
+          @DdlModifyTime = params['DdlModifyTime']
+          @LastAccessTime = params['LastAccessTime']
+          @ProjectName = params['ProjectName']
+          @BizCatalogIds = params['BizCatalogIds']
+          @BizCatalogNames = params['BizCatalogNames']
+          @HasFavorite = params['HasFavorite']
+          @StorageSizeWithUnit = params['StorageSizeWithUnit']
+          @InstanceId = params['InstanceId']
+          @TechnologyType = params['TechnologyType']
+          @TableNameEn = params['TableNameEn']
+          @ProjectId = params['ProjectId']
+          @Partitions = params['Partitions']
+          @ReplicationFactor = params['ReplicationFactor']
+          @ProjectDisplayName = params['ProjectDisplayName']
+          @DataModifyTime = params['DataModifyTime']
+          @ClusterId = params['ClusterId']
+          @HasAdminAuthority = params['HasAdminAuthority']
+          @DatasourceDisplayName = params['DatasourceDisplayName']
+          @DatabaseId = params['DatabaseId']
+          @FavoriteCount = params['FavoriteCount']
+          @LikeCount = params['LikeCount']
+          @HasLike = params['HasLike']
+          unless params['TablePropertyScore'].nil?
+            @TablePropertyScore = TablePropertyScore.new
+            @TablePropertyScore.deserialize(params['TablePropertyScore'])
+          end
+          unless params['TableHeat'].nil?
+            @TableHeat = TableHeat.new
+            @TableHeat.deserialize(params['TableHeat'])
+          end
+          @OwnerProjectId = params['OwnerProjectId']
+          @TableOwnerId = params['TableOwnerId']
+          @DataSourceCategory = params['DataSourceCategory']
+          @MetaCrawlType = params['MetaCrawlType']
+          @IsView = params['IsView']
+          @Location = params['Location']
+          @LifeCycleTime = params['LifeCycleTime']
+          @IsPartitionTable = params['IsPartitionTable']
+          @PartitionColumns = params['PartitionColumns']
+          @DateFormat = params['DateFormat']
+          @PartitionExpireDays = params['PartitionExpireDays']
+          unless params['TableProperties'].nil?
+            @TableProperties = []
+            params['TableProperties'].each do |i|
+              tablemetaproperty_tmp = TableMetaProperty.new
+              tablemetaproperty_tmp.deserialize(i)
+              @TableProperties << tablemetaproperty_tmp
+            end
+          end
+          @Environment = params['Environment']
+          @Schema = params['Schema']
+          unless params['CollectDatasourceList'].nil?
+            @CollectDatasourceList = []
+            params['CollectDatasourceList'].each do |i|
+              govdatasourceinfo_tmp = GovDatasourceInfo.new
+              govdatasourceinfo_tmp.deserialize(i)
+              @CollectDatasourceList << govdatasourceinfo_tmp
+            end
+          end
+          @CollectJobId = params['CollectJobId']
+          @CollectJobName = params['CollectJobName']
+          @Urn = params['Urn']
+          @HasBizPermission = params['HasBizPermission']
+          @OwnerByEngine = params['OwnerByEngine']
+          @ErrorTips = params['ErrorTips']
+          unless params['IfSupportCreateAndDDL'].nil?
+            @IfSupportCreateAndDDL = CreateAndDDLSupport.new
+            @IfSupportCreateAndDDL.deserialize(params['IfSupportCreateAndDDL'])
+          end
+          @DataFromType = params['DataFromType']
+          @EngineOwner = params['EngineOwner']
+          @DataLayerUuid = params['DataLayerUuid']
+          @DataLayerName = params['DataLayerName']
+          @ColumnCount = params['ColumnCount']
+          @TablePermissionFlag = params['TablePermissionFlag']
+          @AssetStatus = params['AssetStatus']
+          @AssetLevel = params['AssetLevel']
+          @AssetCode = params['AssetCode']
+          @AssetAuditStatus = params['AssetAuditStatus']
+          @PublishedTime = params['PublishedTime']
+          unless params['TagInfoList'].nil?
+            @TagInfoList = []
+            params['TagInfoList'].each do |i|
+              labeltag_tmp = LabelTag.new
+              labeltag_tmp.deserialize(i)
+              @TagInfoList << labeltag_tmp
+            end
+          end
+          unless params['LabelValueSelections'].nil?
+            @LabelValueSelections = []
+            params['LabelValueSelections'].each do |i|
+              labelvalueselection_tmp = LabelValueSelection.new
+              labelvalueselection_tmp.deserialize(i)
+              @LabelValueSelections << labelvalueselection_tmp
+            end
+          end
+          @Namespace = params['Namespace']
+          @MetaFrom = params['MetaFrom']
+          @EngineCreator = params['EngineCreator']
+          @ProjectStatus = params['ProjectStatus']
+        end
+      end
+
       # 表附加信息
       class TableMetaProperty < TencentCloud::Common::AbstractModel
-        # @param Key: 属性的key
+        # @param Key: <p>属性的key</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Key: String
-        # @param Value: 属性的值
+        # @param Value: <p>属性的值</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Value: String
 
@@ -39728,21 +40257,21 @@ module TencentCloud
 
       # 按天更新的表的资产评分
       class TablePropertyScore < TencentCloud::Common::AbstractModel
-        # @param TableId: 表ID
+        # @param TableId: <p>表ID</p>
         # @type TableId: String
-        # @param DayTime: 统计日期
+        # @param DayTime: <p>统计日期</p>
         # @type DayTime: String
-        # @param Integrity: 表完整性评分
+        # @param Integrity: <p>表完整性评分</p>
         # @type Integrity: Float
-        # @param Safety: 表保障性评分
+        # @param Safety: <p>表保障性评分</p>
         # @type Safety: Float
-        # @param Timeliness: 表及时性评分
+        # @param Timeliness: <p>表及时性评分</p>
         # @type Timeliness: Float
-        # @param Stability: 表稳定性评分
+        # @param Stability: <p>表稳定性评分</p>
         # @type Stability: Float
-        # @param Normative: 表规范性评分
+        # @param Normative: <p>表规范性评分</p>
         # @type Normative: Float
-        # @param Average: 资产评分平均分
+        # @param Average: <p>资产评分平均分</p>
         # @type Average: Float
 
         attr_accessor :TableId, :DayTime, :Integrity, :Safety, :Timeliness, :Stability, :Normative, :Average

@@ -245,7 +245,7 @@ module TencentCloud
         # @type ClusterName: String
         # @param BigArea: <p>部署大区标识。最大 32 字符。例如 CN 表示中国大陆。</p>
         # @type BigArea: String
-        # @param RegionId: <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+        # @param RegionId: <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
         # @type RegionId: String
 
         attr_accessor :ClusterName, :BigArea, :RegionId
@@ -285,32 +285,23 @@ module TencentCloud
 
       # AddDevice请求参数结构体
       class AddDeviceRequest < TencentCloud::Common::AbstractModel
-        # @param DeviceName: 新建设备的名称
+        # @param DeviceName: <p>新建设备的名称</p>
         # @type DeviceName: String
-        # @param Remark: 新建设备的备注
+        # @param Remark: <p>新建设备的备注</p>
         # @type Remark: String
-        # @param DataKey: 新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成
+        # @param DataKey: <p>新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成</p>
         # @type DataKey: String
-        # @param Encrypted: 是否设置预置密钥。
-        # true：设置预置密钥；
-        # false：不设置预置密钥。
+        # @param Encrypted: <p>是否设置预置密钥。<br>true：设置预置密钥；<br>false：不设置预置密钥。</p>
         # @type Encrypted: Boolean
-        # @param AccessScope: 接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。
-        # 具体含义：
-        # 公有云网关：即该设备只能接入公有云网关（就近接入）
-        # 自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）
-        # 公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）
+        # @param AccessScope: <p>接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。<br>具体含义：<br>公有云网关：即该设备只能接入公有云网关（就近接入）<br>自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）<br>公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）</p>
         # @type AccessScope: Integer
-        # @param LicensePayMode: license付费方式：
-        # 0，月度授权
-        # 1，永久授权
-        # 若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用
+        # @param LicensePayMode: <p>license付费方式：<br>0，月度授权<br>1，永久授权<br>若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用</p>
         # @type LicensePayMode: Integer
-        # @param GroupName: 设备分组名称，非必选，预留参数，需要分组时传入GroupId
+        # @param GroupName: <p>设备分组名称，非必选，预留参数，需要分组时传入GroupId</p>
         # @type GroupName: String
-        # @param GroupId: 设备分组ID，非必选，如果不填写则默认设备无分组
+        # @param GroupId: <p>设备分组ID，非必选，如果不填写则默认设备无分组</p>
         # @type GroupId: String
-        # @param FlowTrunc: 设备无流量包处理方式，0: 按量付费，1: 截断加速
+        # @param FlowTrunc: <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
         # @type FlowTrunc: Integer
 
         attr_accessor :DeviceName, :Remark, :DataKey, :Encrypted, :AccessScope, :LicensePayMode, :GroupName, :GroupId, :FlowTrunc
@@ -342,11 +333,11 @@ module TencentCloud
 
       # AddDevice返回参数结构体
       class AddDeviceResponse < TencentCloud::Common::AbstractModel
-        # @param DataKey: 经过加密算法加密后的base64格式密钥
+        # @param DataKey: <p>经过加密算法加密后的base64格式密钥</p>
         # @type DataKey: String
-        # @param DeviceId: 设备ID
+        # @param DeviceId: <p>设备ID</p>
         # @type DeviceId: String
-        # @param Signature: 签名字符串
+        # @param Signature: <p>签名字符串</p>
         # @type Signature: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -524,15 +515,15 @@ module TencentCloud
 
       # AddL3Conn请求参数结构体
       class AddL3ConnRequest < TencentCloud::Common::AbstractModel
-        # @param Cidr1: 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+        # @param Cidr1: <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
         # @type Cidr1: String
-        # @param Cidr2: 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+        # @param Cidr2: <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
         # @type Cidr2: String
-        # @param DeviceId1: CIDR1对应的设备ID
+        # @param DeviceId1: <p>CIDR1对应的设备ID</p>
         # @type DeviceId1: String
-        # @param DeviceId2: CIDR2对应的设备ID
+        # @param DeviceId2: <p>CIDR2对应的设备ID</p>
         # @type DeviceId2: String
-        # @param Description: 规则描述
+        # @param Description: <p>规则描述</p>
         # @type Description: String
 
         attr_accessor :Cidr1, :Cidr2, :DeviceId1, :DeviceId2, :Description
@@ -556,7 +547,7 @@ module TencentCloud
 
       # AddL3Conn返回参数结构体
       class AddL3ConnResponse < TencentCloud::Common::AbstractModel
-        # @param L3ConnId: 互通规则ID
+        # @param L3ConnId: <p>互通规则ID</p>
         # @type L3ConnId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -911,18 +902,18 @@ module TencentCloud
 
       # 目标IP信息
       class DestIpInfo < TencentCloud::Common::AbstractModel
-        # @param Time: 时间：s
+        # @param Time: <p>时间：s</p>
         # @type Time: String
-        # @param GatewayIp: 网关IP
+        # @param GatewayIp: <p>网关IP</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GatewayIp: String
-        # @param GatewaySite: 网关地址
+        # @param GatewaySite: <p>网关地址</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GatewaySite: String
-        # @param IpCount: 目标IP数量
+        # @param IpCount: <p>目标IP数量</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IpCount: Integer
-        # @param IpList: 目标IP列表
+        # @param IpList: <p>目标IP列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IpList: Array
 
@@ -1023,15 +1014,15 @@ module TencentCloud
 
       # 设备详细信息
       class DeviceDetails < TencentCloud::Common::AbstractModel
-        # @param DeviceBaseInfo: 设备基本信息
+        # @param DeviceBaseInfo: <p>设备基本信息</p>
         # @type DeviceBaseInfo: :class:`Tencentcloud::Mna.v20210119.models.DeviceBaseInfo`
-        # @param DeviceNetInfo: 设备网络信息
+        # @param DeviceNetInfo: <p>设备网络信息</p>
         # @type DeviceNetInfo: Array
-        # @param GatewaySite: 聚合服务器地址
+        # @param GatewaySite: <p>聚合服务器地址</p>
         # @type GatewaySite: String
-        # @param BusinessDownRate: 业务下行速率
+        # @param BusinessDownRate: <p>业务下行速率</p><p>单位：bps</p>
         # @type BusinessDownRate: Float
-        # @param BusinessUpRate: 业务上行速率
+        # @param BusinessUpRate: <p>业务上行速率</p><p>单位：bps</p>
         # @type BusinessUpRate: Float
 
         attr_accessor :DeviceBaseInfo, :DeviceNetInfo, :GatewaySite, :BusinessDownRate, :BusinessUpRate
@@ -1065,47 +1056,33 @@ module TencentCloud
 
       # 设备网络状态信息
       class DeviceNetInfo < TencentCloud::Common::AbstractModel
-        # @param Type: 网络类型：
-        # 0:数据
-        # 1:Wi-Fi
-        # 2:有线
+        # @param Type: <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
         # @type Type: Integer
-        # @param DataEnable: 启用/禁用
+        # @param DataEnable: <p>启用/禁用</p>
         # @type DataEnable: Boolean
-        # @param UploadLimit: 上行限速
+        # @param UploadLimit: <p>上行限速，单位bps</p>
         # @type UploadLimit: String
-        # @param DownloadLimit: 下行限速
+        # @param DownloadLimit: <p>下行限速，单位bps</p>
         # @type DownloadLimit: String
-        # @param DataRx: 接收实时速率
+        # @param DataRx: <p>接收实时速率</p><p>单位：bps</p>
         # @type DataRx: Integer
-        # @param DataTx: 发送实时速率
+        # @param DataTx: <p>发送实时速率</p><p>单位：bps</p>
         # @type DataTx: Integer
-        # @param Vendor: 运营商类型：
-        # 1: 中国移动；
-        # 2: 中国电信;
-        # 3: 中国联通
+        # @param Vendor: <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
         # @type Vendor: Integer
-        # @param State: 连接状态：
-        # 0:无连接
-        # 1:连接中
-        # 2:已连接
+        # @param State: <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
         # @type State: Integer
-        # @param PublicIp: 公网IP
+        # @param PublicIp: <p>公网IP</p>
         # @type PublicIp: String
-        # @param SignalStrength: 信号强度/单位：dbm
+        # @param SignalStrength: <p>信号强度/单位：dbm</p>
         # @type SignalStrength: Integer
-        # @param Rat: 数据网络类型：
-        # -1 ：无效值
-        # 2：2G
-        # 3：3G
-        # 4：4G
-        # 5：5G
+        # @param Rat: <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
         # @type Rat: Integer
-        # @param NetInfoName: 网卡名
+        # @param NetInfoName: <p>网卡名</p>
         # @type NetInfoName: String
-        # @param DownRate: 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+        # @param DownRate: <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
         # @type DownRate: Float
-        # @param UpRate: 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+        # @param UpRate: <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
         # @type UpRate: Float
 
         attr_accessor :Type, :DataEnable, :UploadLimit, :DownloadLimit, :DataRx, :DataTx, :Vendor, :State, :PublicIp, :SignalStrength, :Rat, :NetInfoName, :DownRate, :UpRate
@@ -2342,15 +2319,13 @@ module TencentCloud
 
       # GetGroupDetail请求参数结构体
       class GetGroupDetailRequest < TencentCloud::Common::AbstractModel
-        # @param GroupId: 分组ID
+        # @param GroupId: <p>分组ID</p>
         # @type GroupId: String
-        # @param PageSize: 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
-        # 示例值：1
+        # @param PageSize: <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         # @type PageSize: Integer
-        # @param PageNumber: 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
-        # 示例值：10
+        # @param PageNumber: <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         # @type PageNumber: Integer
-        # @param KeyWord: 搜索关键字
+        # @param KeyWord: <p>搜索关键字</p>
         # @type KeyWord: String
 
         attr_accessor :GroupId, :PageSize, :PageNumber, :KeyWord
@@ -2372,13 +2347,13 @@ module TencentCloud
 
       # GetGroupDetail返回参数结构体
       class GetGroupDetailResponse < TencentCloud::Common::AbstractModel
-        # @param GroupInfo: 分组基本信息
+        # @param GroupInfo: <p>分组基本信息</p>
         # @type GroupInfo: :class:`Tencentcloud::Mna.v20210119.models.GroupInfo`
-        # @param DeviceInfos: 分组中设备列表
+        # @param DeviceInfos: <p>分组中设备列表</p>
         # @type DeviceInfos: Array
-        # @param Length: 设备总记录条数
+        # @param Length: <p>设备总记录条数</p>
         # @type Length: Integer
-        # @param TotalPage: 总页数
+        # @param TotalPage: <p>总页数</p>
         # @type TotalPage: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2475,9 +2450,9 @@ module TencentCloud
 
       # GetHardwareInfo请求参数结构体
       class GetHardwareInfoRequest < TencentCloud::Common::AbstractModel
-        # @param Vendor: 厂商名称
+        # @param Vendor: <p>厂商名称</p>
         # @type Vendor: String
-        # @param SN: 设备SN序列号
+        # @param SN: <p>设备SN序列号</p>
         # @type SN: String
 
         attr_accessor :Vendor, :SN
@@ -2495,16 +2470,13 @@ module TencentCloud
 
       # GetHardwareInfo返回参数结构体
       class GetHardwareInfoResponse < TencentCloud::Common::AbstractModel
-        # @param LicensePayMode: license授权有效期
-        # 0：月度授权
-        # 1：永久授权
-        # -1：未知
+        # @param LicensePayMode: <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
         # @type LicensePayMode: Integer
-        # @param Payer: 付费方 0：客户付费 1：厂商付费
+        # @param Payer: <p>付费方 0：客户付费 1：厂商付费</p>
         # @type Payer: Integer
-        # @param SN: 硬件序列号
+        # @param SN: <p>硬件序列号</p>
         # @type SN: String
-        # @param Vendor: 厂商名称
+        # @param Vendor: <p>厂商名称</p>
         # @type Vendor: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2589,11 +2561,11 @@ module TencentCloud
 
       # GetL3ConnList请求参数结构体
       class GetL3ConnListRequest < TencentCloud::Common::AbstractModel
-        # @param PageSize: 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+        # @param PageSize: <p>每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         # @type PageSize: Integer
-        # @param PageNumber: 当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+        # @param PageNumber: <p>当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         # @type PageNumber: Integer
-        # @param DeviceId: 搜索分组的DeviceId，为空时匹配所有分组
+        # @param DeviceId: <p>搜索分组的DeviceId，为空时匹配所有分组</p>
         # @type DeviceId: String
 
         attr_accessor :PageSize, :PageNumber, :DeviceId
@@ -2613,11 +2585,11 @@ module TencentCloud
 
       # GetL3ConnList返回参数结构体
       class GetL3ConnListResponse < TencentCloud::Common::AbstractModel
-        # @param L3ConnList: 互通规则列表
+        # @param L3ConnList: <p>互通规则列表</p>
         # @type L3ConnList: Array
-        # @param Length: 设备总记录条数
+        # @param Length: <p>互通规则总条数</p>
         # @type Length: Integer
-        # @param TotalPage: 总页数
+        # @param TotalPage: <p>总页数</p>
         # @type TotalPage: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2648,13 +2620,13 @@ module TencentCloud
 
       # GetMonitorDataByName请求参数结构体
       class GetMonitorDataByNameRequest < TencentCloud::Common::AbstractModel
-        # @param DeviceName: 设备名称
+        # @param DeviceName: <p>设备名称</p>
         # @type DeviceName: String
-        # @param BeginTime: 开始时间
+        # @param BeginTime: <p>开始时间</p>
         # @type BeginTime: Integer
-        # @param EndTime: 结束时间
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: Integer
-        # @param GatewayType: 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+        # @param GatewayType: <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
         # @type GatewayType: Integer
 
         attr_accessor :DeviceName, :BeginTime, :EndTime, :GatewayType
@@ -2676,7 +2648,7 @@ module TencentCloud
 
       # GetMonitorDataByName返回参数结构体
       class GetMonitorDataByNameResponse < TencentCloud::Common::AbstractModel
-        # @param FilePath: 文件下载链接
+        # @param FilePath: <p>文件下载链接</p>
         # @type FilePath: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2698,9 +2670,9 @@ module TencentCloud
       class GetMultiFlowStatisticRequest < TencentCloud::Common::AbstractModel
         # @param DeviceIds: <p>设备id列表，单次最多请求10个设备</p>
         # @type DeviceIds: Array
-        # @param BeginTime: <p>1659514436</p>
+        # @param BeginTime: <p>开始时间</p>
         # @type BeginTime: Integer
-        # @param EndTime: <p>1659515000</p>
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: Integer
         # @param Type: <p>统计流量类型（1：上行流量，2：下行流量， 3: 上下行总和）</p>
         # @type Type: Integer
@@ -3006,7 +2978,7 @@ module TencentCloud
         # @type GatewayType: Integer
         # @param DeviceList: <p>设备ID列表，最多10个设备，下载多个设备流量和时使用，此时DeviceId可传&quot;-1&quot;</p>
         # @type DeviceList: Array
-        # @param GroupId: <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+        # @param GroupId: <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
         # @type GroupId: String
 
         attr_accessor :DeviceId, :BeginTime, :EndTime, :TimeGranularity, :AccessRegion, :GatewayType, :DeviceList, :GroupId
@@ -3549,33 +3521,19 @@ module TencentCloud
 
       # OrderFlowPackage请求参数结构体
       class OrderFlowPackageRequest < TencentCloud::Common::AbstractModel
-        # @param PackageType: 流量包规格类型。可取值如下：
-        # DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-        # DEVICE_3_FLOW_100G、
-        # DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-        # 档位也影响流量包可绑定的设备数量上限：
-        # 20G：最多绑定1个设备
-        # 50G：最多绑定2个设备
-        # 100G：最多绑定3个设备
-        # 500G：最多绑定5个设备
+        # @param PackageType: <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
         # @type PackageType: String
-        # @param DeviceList: 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-        # 20G：最多绑定1个设备
-        # 50G：最多绑定2个设备
-        # 100G：最多绑定3个设备
-        # 500G：最多绑定5个设备
+        # @param DeviceList: <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
         # @type DeviceList: Array
-        # @param AutoRenewFlag: 是否自动续费，该选项和流量截断冲突，只能开启一个
+        # @param AutoRenewFlag: <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
         # @type AutoRenewFlag: Boolean
-        # @param PackageRegion: 区域标识，0：中国境内，1：中国境外
+        # @param PackageRegion: <p>区域标识，0：中国境内，1：中国境外</p>
         # @type PackageRegion: Integer
-        # @param FlowTruncFlag: 是否开启流量截断功能，该选项和自动续费冲突
+        # @param FlowTruncFlag: <p>是否开启流量截断功能，该选项和自动续费冲突</p>
         # @type FlowTruncFlag: Boolean
-        # @param AutoVoucher: 是否自动选择代金券，默认false。
-        # 有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+        # @param AutoVoucher: <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
         # @type AutoVoucher: Boolean
-        # @param VoucherIds: 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-        # 注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+        # @param VoucherIds: <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
         # @type VoucherIds: Array
 
         attr_accessor :PackageType, :DeviceList, :AutoRenewFlag, :PackageRegion, :FlowTruncFlag, :AutoVoucher, :VoucherIds
@@ -3603,7 +3561,7 @@ module TencentCloud
 
       # OrderFlowPackage返回参数结构体
       class OrderFlowPackageResponse < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 流量包的唯一资源ID
+        # @param ResourceId: <p>流量包的唯一资源ID</p>
         # @type ResourceId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3788,11 +3746,11 @@ module TencentCloud
 
       # SetNotifyUrl请求参数结构体
       class SetNotifyUrlRequest < TencentCloud::Common::AbstractModel
-        # @param NotifyUrl: 告警通知回调url
+        # @param NotifyUrl: <p>告警通知回调url</p>
         # @type NotifyUrl: String
-        # @param CallbackKey: 告警通知回调key
+        # @param CallbackKey: <p>告警通知回调key</p>
         # @type CallbackKey: String
-        # @param AlarmValue: 流量包的告警阈值
+        # @param AlarmValue: <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
         # @type AlarmValue: Integer
 
         attr_accessor :NotifyUrl, :CallbackKey, :AlarmValue
@@ -3828,11 +3786,11 @@ module TencentCloud
 
       # 网卡流量指标数据
       class SlotNetInfo < TencentCloud::Common::AbstractModel
-        # @param NetInfoName: 网卡名
+        # @param NetInfoName: <p>网卡名</p>
         # @type NetInfoName: String
-        # @param PublicIP: 公网IP
+        # @param PublicIP: <p>公网IP</p>
         # @type PublicIP: String
-        # @param Current: 指标数据（bps/ms/%）
+        # @param Current: <p>指标数据</p>
         # @type Current: Float
 
         attr_accessor :NetInfoName, :PublicIP, :Current

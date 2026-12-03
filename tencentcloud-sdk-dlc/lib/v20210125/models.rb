@@ -991,15 +991,15 @@ module TencentCloud
 
       # AssignMangedTableProperties请求参数结构体
       class AssignMangedTablePropertiesRequest < TencentCloud::Common::AbstractModel
-        # @param TableBaseInfo: 表基本信息
+        # @param TableBaseInfo: <p>表基本信息</p>
         # @type TableBaseInfo: :class:`Tencentcloud::Dlc.v20210125.models.TableBaseInfo`
-        # @param Columns: 表字段信息
+        # @param Columns: <p>表字段信息</p>
         # @type Columns: Array
-        # @param Partitions: 表分区信息
+        # @param Partitions: <p>表分区信息</p>
         # @type Partitions: Array
-        # @param Properties: 表属性信息
+        # @param Properties: <p>表属性信息</p>
         # @type Properties: Array
-        # @param UpsertKeys: V2 upsert表 upsert键
+        # @param UpsertKeys: <p>V2 upsert表 upsert键</p>
         # @type UpsertKeys: Array
 
         attr_accessor :TableBaseInfo, :Columns, :Partitions, :Properties, :UpsertKeys
@@ -1047,7 +1047,7 @@ module TencentCloud
 
       # AssignMangedTableProperties返回参数结构体
       class AssignMangedTablePropertiesResponse < TencentCloud::Common::AbstractModel
-        # @param Properties: 分配的原生表表属性
+        # @param Properties: <p>分配的原生表表属性</p>
         # @type Properties: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -4348,8 +4348,8 @@ module TencentCloud
 
         attr_accessor :EngineType, :DataEngineName, :ClusterType, :Mode, :AutoResume, :MinClusters, :MaxClusters, :DefaultDataEngine, :CidrBlock, :Message, :Size, :PayMode, :TimeSpan, :TimeUnit, :AutoRenew, :Tags, :AutoSuspend, :CrontabResumeSuspend, :CrontabResumeSuspendStrategy, :EngineExecType, :MaxConcurrency, :TolerableQueueTime, :AutoSuspendTime, :ResourceType, :DataEngineConfigPairs, :ImageVersionName, :MainClusterName, :ElasticSwitch, :ElasticLimit, :SessionResourceTemplate, :AutoAuthorization, :EngineNetworkId, :EngineGeneration
         extend Gem::Deprecate
-        deprecate :DefaultDataEngine, :none, 2026, 11
-        deprecate :DefaultDataEngine=, :none, 2026, 11
+        deprecate :DefaultDataEngine, :none, 2026, 12
+        deprecate :DefaultDataEngine=, :none, 2026, 12
 
         def initialize(enginetype=nil, dataenginename=nil, clustertype=nil, mode=nil, autoresume=nil, minclusters=nil, maxclusters=nil, defaultdataengine=nil, cidrblock=nil, message=nil, size=nil, paymode=nil, timespan=nil, timeunit=nil, autorenew=nil, tags=nil, autosuspend=nil, crontabresumesuspend=nil, crontabresumesuspendstrategy=nil, engineexectype=nil, maxconcurrency=nil, tolerablequeuetime=nil, autosuspendtime=nil, resourcetype=nil, dataengineconfigpairs=nil, imageversionname=nil, mainclustername=nil, elasticswitch=nil, elasticlimit=nil, sessionresourcetemplate=nil, autoauthorization=nil, enginenetworkid=nil, enginegeneration=nil)
           @EngineType = enginetype
@@ -5396,10 +5396,14 @@ module TencentCloud
         # @type RunMode: String
         # @param WarehouseId: <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需可启动）；RunMode=JOB 时禁止传。</p>
         # @type WarehouseId: String
+        # @param JobSource: <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+        # @type JobSource: String
+        # @param SourceExtra: <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        # @type SourceExtra: String
 
-        attr_accessor :Name, :Description, :MajorType, :MinorType, :CheckpointLocation, :PartitionCode, :QueueName, :RuntimeCode, :SysCatalogVersion, :CustomProperties, :EnvVars, :RunMode, :WarehouseId
+        attr_accessor :Name, :Description, :MajorType, :MinorType, :CheckpointLocation, :PartitionCode, :QueueName, :RuntimeCode, :SysCatalogVersion, :CustomProperties, :EnvVars, :RunMode, :WarehouseId, :JobSource, :SourceExtra
 
-        def initialize(name=nil, description=nil, majortype=nil, minortype=nil, checkpointlocation=nil, partitioncode=nil, queuename=nil, runtimecode=nil, syscatalogversion=nil, customproperties=nil, envvars=nil, runmode=nil, warehouseid=nil)
+        def initialize(name=nil, description=nil, majortype=nil, minortype=nil, checkpointlocation=nil, partitioncode=nil, queuename=nil, runtimecode=nil, syscatalogversion=nil, customproperties=nil, envvars=nil, runmode=nil, warehouseid=nil, jobsource=nil, sourceextra=nil)
           @Name = name
           @Description = description
           @MajorType = majortype
@@ -5413,6 +5417,8 @@ module TencentCloud
           @EnvVars = envvars
           @RunMode = runmode
           @WarehouseId = warehouseid
+          @JobSource = jobsource
+          @SourceExtra = sourceextra
         end
 
         def deserialize(params)
@@ -5436,6 +5442,8 @@ module TencentCloud
           end
           @RunMode = params['RunMode']
           @WarehouseId = params['WarehouseId']
+          @JobSource = params['JobSource']
+          @SourceExtra = params['SourceExtra']
         end
       end
 
@@ -5463,15 +5471,23 @@ module TencentCloud
       class CreateJobFromDefinitionRequest < TencentCloud::Common::AbstractModel
         # @param JobDefinitionId: <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p>
         # @type JobDefinitionId: String
+        # @param JobSource: <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+        # @type JobSource: String
+        # @param SourceExtra: <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+        # @type SourceExtra: String
 
-        attr_accessor :JobDefinitionId
+        attr_accessor :JobDefinitionId, :JobSource, :SourceExtra
 
-        def initialize(jobdefinitionid=nil)
+        def initialize(jobdefinitionid=nil, jobsource=nil, sourceextra=nil)
           @JobDefinitionId = jobdefinitionid
+          @JobSource = jobsource
+          @SourceExtra = sourceextra
         end
 
         def deserialize(params)
           @JobDefinitionId = params['JobDefinitionId']
+          @JobSource = params['JobSource']
+          @SourceExtra = params['SourceExtra']
         end
       end
 
@@ -5509,6 +5525,10 @@ module TencentCloud
         # @type FlowId: String
         # @param ExecutionId: <p>工作流内部执行标识（长度 ≤64），同一 FlowId 下每次提交须唯一（如自增序号/UUID）。用于重复提交防重：同一账号下命中未删除的同 (FlowId, ExecutionId) 作业时返回 FailedOperation.FlowExecutionConflict。FlowId 非空时必填（SPARK_SQL 因 FlowId 必填而必填）。</p>
         # @type ExecutionId: String
+        # @param JobSource: <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+        # @type JobSource: String
+        # @param SourceExtra: <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        # @type SourceExtra: String
         # @param RunMode: <p>运行模式，必填。WAREHOUSE / JOB.</p>
         # @type RunMode: String
         # @param WarehouseId: <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需处于 RUNNING，或 STOPPED 且 AutoStart 开启（提交后冷启动拉起））；RunMode=JOB 时必须为空。</p>
@@ -5532,15 +5552,17 @@ module TencentCloud
         # @param Entrypoint: <p>入口点配置，必填。SPARK_SQL 时 Statement 必填（≤1MB）；SPARK_BATCH 时 Statement 或 EntryFile 至少其一（EntryFile 须匹配路径前缀白名单）。</p>
         # @type Entrypoint: :class:`Tencentcloud::Dlc.v20210125.models.EntrypointInfo`
 
-        attr_accessor :JobName, :CheckpointLocation, :MajorType, :MinorType, :FlowId, :ExecutionId, :RunMode, :WarehouseId, :RuntimeCode, :SysCatalogVersion, :PartitionCode, :QueueName, :Spec, :CustomProperties, :Dependencies, :EnvVars, :Entrypoint
+        attr_accessor :JobName, :CheckpointLocation, :MajorType, :MinorType, :FlowId, :ExecutionId, :JobSource, :SourceExtra, :RunMode, :WarehouseId, :RuntimeCode, :SysCatalogVersion, :PartitionCode, :QueueName, :Spec, :CustomProperties, :Dependencies, :EnvVars, :Entrypoint
 
-        def initialize(jobname=nil, checkpointlocation=nil, majortype=nil, minortype=nil, flowid=nil, executionid=nil, runmode=nil, warehouseid=nil, runtimecode=nil, syscatalogversion=nil, partitioncode=nil, queuename=nil, spec=nil, customproperties=nil, dependencies=nil, envvars=nil, entrypoint=nil)
+        def initialize(jobname=nil, checkpointlocation=nil, majortype=nil, minortype=nil, flowid=nil, executionid=nil, jobsource=nil, sourceextra=nil, runmode=nil, warehouseid=nil, runtimecode=nil, syscatalogversion=nil, partitioncode=nil, queuename=nil, spec=nil, customproperties=nil, dependencies=nil, envvars=nil, entrypoint=nil)
           @JobName = jobname
           @CheckpointLocation = checkpointlocation
           @MajorType = majortype
           @MinorType = minortype
           @FlowId = flowid
           @ExecutionId = executionid
+          @JobSource = jobsource
+          @SourceExtra = sourceextra
           @RunMode = runmode
           @WarehouseId = warehouseid
           @RuntimeCode = runtimecode
@@ -5561,6 +5583,8 @@ module TencentCloud
           @MinorType = params['MinorType']
           @FlowId = params['FlowId']
           @ExecutionId = params['ExecutionId']
+          @JobSource = params['JobSource']
+          @SourceExtra = params['SourceExtra']
           @RunMode = params['RunMode']
           @WarehouseId = params['WarehouseId']
           @RuntimeCode = params['RuntimeCode']
@@ -9830,9 +9854,9 @@ module TencentCloud
 
       # 数据治理规则
       class DataGovernPolicy < TencentCloud::Common::AbstractModel
-        # @param RuleType: 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+        # @param RuleType: <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
         # @type RuleType: String
-        # @param GovernEngine: 治理引擎
+        # @param GovernEngine: <p>治理引擎</p>
         # @type GovernEngine: String
 
         attr_accessor :RuleType, :GovernEngine
@@ -14110,16 +14134,20 @@ module TencentCloud
 
       # DescribeForbiddenTablePro返回参数结构体
       class DescribeForbiddenTableProResponse < TencentCloud::Common::AbstractModel
+        # @param ForbiddenTableProperties: <p>被禁用的表属性列表，该列表的属性不可进行增删改操作</p>
+        # @type ForbiddenTableProperties: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :ForbiddenTableProperties, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(forbiddentableproperties=nil, requestid=nil)
+          @ForbiddenTableProperties = forbiddentableproperties
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @ForbiddenTableProperties = params['ForbiddenTableProperties']
           @RequestId = params['RequestId']
         end
       end
@@ -20261,15 +20289,15 @@ module TencentCloud
 
       # GenerateCreateMangedTableSql请求参数结构体
       class GenerateCreateMangedTableSqlRequest < TencentCloud::Common::AbstractModel
-        # @param TableBaseInfo: 表基本信息
+        # @param TableBaseInfo: <p>表基本信息</p>
         # @type TableBaseInfo: :class:`Tencentcloud::Dlc.v20210125.models.TableBaseInfo`
-        # @param Columns: 表字段信息
+        # @param Columns: <p>表字段信息</p>
         # @type Columns: Array
-        # @param Partitions: 表分区信息
+        # @param Partitions: <p>表分区信息</p>
         # @type Partitions: Array
-        # @param Properties: 表属性信息
+        # @param Properties: <p>表属性信息</p>
         # @type Properties: Array
-        # @param UpsertKeys: V2 upsert表 upsert键
+        # @param UpsertKeys: <p>V2 upsert表 upsert键</p>
         # @type UpsertKeys: Array
 
         attr_accessor :TableBaseInfo, :Columns, :Partitions, :Properties, :UpsertKeys
@@ -20317,7 +20345,7 @@ module TencentCloud
 
       # GenerateCreateMangedTableSql返回参数结构体
       class GenerateCreateMangedTableSqlResponse < TencentCloud::Common::AbstractModel
-        # @param Execution: 创建托管存储内表sql语句描述
+        # @param Execution: <p>创建托管存储内表sql语句描述</p>
         # @type Execution: :class:`Tencentcloud::Dlc.v20210125.models.Execution`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -20340,15 +20368,15 @@ module TencentCloud
 
       # GenerateInternalTable请求参数结构体
       class GenerateInternalTableRequest < TencentCloud::Common::AbstractModel
-        # @param TableBaseInfo: 表基本信息
+        # @param TableBaseInfo: <p>表基本信息</p>
         # @type TableBaseInfo: :class:`Tencentcloud::Dlc.v20210125.models.TableBaseInfo`
-        # @param Columns: 字段信息
+        # @param Columns: <p>字段信息</p>
         # @type Columns: Array
-        # @param Partitions: 分区信息
+        # @param Partitions: <p>分区信息</p>
         # @type Partitions: Array
-        # @param Properties: 属性
+        # @param Properties: <p>属性</p>
         # @type Properties: Array
-        # @param UpsertKeys: V2 upsert表 upsert键
+        # @param UpsertKeys: <p>V2 upsert表 upsert键</p>
         # @type UpsertKeys: Array
 
         attr_accessor :TableBaseInfo, :Columns, :Partitions, :Properties, :UpsertKeys
@@ -20396,9 +20424,9 @@ module TencentCloud
 
       # GenerateInternalTable返回参数结构体
       class GenerateInternalTableResponse < TencentCloud::Common::AbstractModel
-        # @param Execution: 返回sql
+        # @param Execution: <p>返回sql</p>
         # @type Execution: :class:`Tencentcloud::Dlc.v20210125.models.Execution`
-        # @param IsTIcebergSql: 是否tciceberg
+        # @param IsTIcebergSql: <p>是否tciceberg</p>
         # @type IsTIcebergSql: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -29339,10 +29367,14 @@ module TencentCloud
         # @type RunMode: String
         # @param WarehouseId: <p>计算仓库 ID。仅目标 RunMode=WAREHOUSE 时可传（必填）；未传 RunMode 或目标为 JOB 时禁止传。</p>
         # @type WarehouseId: String
+        # @param JobSource: <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+        # @type JobSource: String
+        # @param SourceExtra: <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        # @type SourceExtra: String
 
-        attr_accessor :JobDefinitionId, :Name, :Description, :MajorType, :MinorType, :CheckpointLocation, :PartitionCode, :QueueName, :RuntimeCode, :SysCatalogVersion, :CustomProperties, :EnvVars, :RunMode, :WarehouseId
+        attr_accessor :JobDefinitionId, :Name, :Description, :MajorType, :MinorType, :CheckpointLocation, :PartitionCode, :QueueName, :RuntimeCode, :SysCatalogVersion, :CustomProperties, :EnvVars, :RunMode, :WarehouseId, :JobSource, :SourceExtra
 
-        def initialize(jobdefinitionid=nil, name=nil, description=nil, majortype=nil, minortype=nil, checkpointlocation=nil, partitioncode=nil, queuename=nil, runtimecode=nil, syscatalogversion=nil, customproperties=nil, envvars=nil, runmode=nil, warehouseid=nil)
+        def initialize(jobdefinitionid=nil, name=nil, description=nil, majortype=nil, minortype=nil, checkpointlocation=nil, partitioncode=nil, queuename=nil, runtimecode=nil, syscatalogversion=nil, customproperties=nil, envvars=nil, runmode=nil, warehouseid=nil, jobsource=nil, sourceextra=nil)
           @JobDefinitionId = jobdefinitionid
           @Name = name
           @Description = description
@@ -29357,6 +29389,8 @@ module TencentCloud
           @EnvVars = envvars
           @RunMode = runmode
           @WarehouseId = warehouseid
+          @JobSource = jobsource
+          @SourceExtra = sourceextra
         end
 
         def deserialize(params)
@@ -29381,6 +29415,8 @@ module TencentCloud
           end
           @RunMode = params['RunMode']
           @WarehouseId = params['WarehouseId']
+          @JobSource = params['JobSource']
+          @SourceExtra = params['SourceExtra']
         end
       end
 
@@ -33239,7 +33275,7 @@ module TencentCloud
 
       # 数据治理资源配置项
       class ResourceConf < TencentCloud::Common::AbstractModel
-        # @param Parallelism: 当为TCLake优化资源时，优化任务的并行度
+        # @param Parallelism: <p>当为TCLake优化资源时，优化任务的并行度</p>
         # @type Parallelism: Integer
 
         attr_accessor :Parallelism
@@ -34539,8 +34575,8 @@ module TencentCloud
 
         attr_accessor :LifecycleEnable, :Expiration, :DropTable, :ExpiredField, :ExpiredFieldFormat
         extend Gem::Deprecate
-        deprecate :DropTable, :none, 2026, 11
-        deprecate :DropTable=, :none, 2026, 11
+        deprecate :DropTable, :none, 2026, 12
+        deprecate :DropTable=, :none, 2026, 12
 
         def initialize(lifecycleenable=nil, expiration=nil, droptable=nil, expiredfield=nil, expiredfieldformat=nil)
           @LifecycleEnable = lifecycleenable
@@ -37613,10 +37649,12 @@ module TencentCloud
 
         attr_accessor :DatabaseName, :TableName, :DatasourceConnectionName, :TableComment, :Type, :TableFormat, :UserAlias, :UserSubUin, :GovernPolicy, :DbGovernPolicyIsDisable, :SmartPolicy, :PrimaryKeys
         extend Gem::Deprecate
-        deprecate :GovernPolicy, :none, 2026, 11
-        deprecate :GovernPolicy=, :none, 2026, 11
-        deprecate :DbGovernPolicyIsDisable, :none, 2026, 11
-        deprecate :DbGovernPolicyIsDisable=, :none, 2026, 11
+        deprecate :GovernPolicy, :none, 2026, 12
+        deprecate :GovernPolicy=, :none, 2026, 12
+        deprecate :DbGovernPolicyIsDisable, :none, 2026, 12
+        deprecate :DbGovernPolicyIsDisable=, :none, 2026, 12
+        deprecate :SmartPolicy, :none, 2026, 12
+        deprecate :SmartPolicy=, :none, 2026, 12
 
         def initialize(databasename=nil, tablename=nil, datasourceconnectionname=nil, tablecomment=nil, type=nil, tableformat=nil, useralias=nil, usersubuin=nil, governpolicy=nil, dbgovernpolicyisdisable=nil, smartpolicy=nil, primarykeys=nil)
           @DatabaseName = databasename
@@ -37729,34 +37767,34 @@ module TencentCloud
 
       # 查询表信息对象
       class TableResponseInfo < TencentCloud::Common::AbstractModel
-        # @param TableBaseInfo: 数据表基本信息。
+        # @param TableBaseInfo: <p>数据表基本信息。</p>
         # @type TableBaseInfo: :class:`Tencentcloud::Dlc.v20210125.models.TableBaseInfo`
-        # @param Columns: 数据表列信息。
+        # @param Columns: <p>数据表列信息。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Columns: Array
-        # @param Partitions: 数据表分块信息。
+        # @param Partitions: <p>数据表分块信息。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Partitions: Array
-        # @param Location: 数据存储路径。
+        # @param Location: <p>数据存储路径。</p>
         # @type Location: String
-        # @param Properties: 数据表属性信息。
+        # @param Properties: <p>数据表属性信息。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Properties: Array
-        # @param ModifiedTime: 数据表更新时间, 单位: ms。
+        # @param ModifiedTime: <p>数据表更新时间, 单位: ms。</p>
         # @type ModifiedTime: String
-        # @param CreateTime: 数据表创建时间,单位: ms。
+        # @param CreateTime: <p>数据表创建时间,单位: ms。</p>
         # @type CreateTime: String
-        # @param InputFormat: 数据格式。
+        # @param InputFormat: <p>数据格式。</p>
         # @type InputFormat: String
-        # @param StorageSize: 数据表存储大小（单位：Byte）
+        # @param StorageSize: <p>数据表存储大小（单位：Byte）</p>
         # @type StorageSize: Integer
-        # @param RecordCount: 数据表行数
+        # @param RecordCount: <p>数据表行数</p>
         # @type RecordCount: Integer
-        # @param MapMaterializedViewName: xxxx
+        # @param MapMaterializedViewName: <p>xxxx</p>
         # @type MapMaterializedViewName: String
-        # @param HeatValue: 访问热点
+        # @param HeatValue: <p>访问热点</p>
         # @type HeatValue: Integer
-        # @param InputFormatShort: InputFormat的缩写
+        # @param InputFormatShort: <p>InputFormat的缩写</p>
         # @type InputFormatShort: String
 
         attr_accessor :TableBaseInfo, :Columns, :Partitions, :Location, :Properties, :ModifiedTime, :CreateTime, :InputFormat, :StorageSize, :RecordCount, :MapMaterializedViewName, :HeatValue, :InputFormatShort

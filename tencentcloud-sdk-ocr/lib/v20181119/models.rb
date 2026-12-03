@@ -8414,6 +8414,156 @@ module TencentCloud
         end
       end
 
+      # QuestionAnswerAgent请求参数结构体
+      class QuestionAnswerAgentRequest < TencentCloud::Common::AbstractModel
+        # @param ImageBase64: <p>图片的 Base64 值，不包含 data: 前缀，解码后不超过 20MB。支持 PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、HEIF、TIFF 格式。ImageBase64 与 ImageUrl 至少需传入其一，都传入时以 ImageBase64 为准。</p>
+        # @type ImageBase64: String
+        # @param ImageUrl: <p>图片的 URL 地址，最大长度 2048 字符，图片下载时间不超过 3 秒。支持格式同 ImageBase64。建议图片存储于腾讯云，可保障更高的下载速度和稳定性。</p>
+        # @type ImageUrl: String
+        # @param EnableCropEnhance: <p>是否开启切边增强（含弯曲矫正与方向矫正）。默认为 true。关闭时不返回 ImagePreprocess 事件；开启后增强失败会自动使用原图继续处理，不影响结果返回。</p>
+        # @type EnableCropEnhance: Boolean
+        # @param EnableQuestionText: <p>是否补齐题干与作答应答原文。默认为 false。开启后会在 Complete 事件中补齐 Question 与 Answer 的文本内容，并额外返回 Struct 阶段的 Progress 事件，处理耗时相应增加。</p>
+        # @type EnableQuestionText: Boolean
+        # @param QuestionConfigMap: <p>题目信息输出配置。当前版本暂不生效，可省略。</p>
+        # @type QuestionConfigMap: :class:`Tencentcloud::Ocr.v20181119.models.QuestionConfig`
+
+        attr_accessor :ImageBase64, :ImageUrl, :EnableCropEnhance, :EnableQuestionText, :QuestionConfigMap
+
+        def initialize(imagebase64=nil, imageurl=nil, enablecropenhance=nil, enablequestiontext=nil, questionconfigmap=nil)
+          @ImageBase64 = imagebase64
+          @ImageUrl = imageurl
+          @EnableCropEnhance = enablecropenhance
+          @EnableQuestionText = enablequestiontext
+          @QuestionConfigMap = questionconfigmap
+        end
+
+        def deserialize(params)
+          @ImageBase64 = params['ImageBase64']
+          @ImageUrl = params['ImageUrl']
+          @EnableCropEnhance = params['EnableCropEnhance']
+          @EnableQuestionText = params['EnableQuestionText']
+          unless params['QuestionConfigMap'].nil?
+            @QuestionConfigMap = QuestionConfig.new
+            @QuestionConfigMap.deserialize(params['QuestionConfigMap'])
+          end
+        end
+      end
+
+      # QuestionAnswerAgent返回参数结构体
+      class QuestionAnswerAgentResponse < TencentCloud::Common::AbstractModel
+        # @param EventType: <p>事件类型</p><p>枚举值：</p><ul><li>Progress： 处理</li><li>ImagePreprocess： 图像切边增强</li><li>QuestionMarking： 试题批改</li></ul>
+        # @type EventType: String
+        # @param EventIndex: <p>从 0 递增，用于判断丢帧 / 乱序</p><p>枚举值：</p><ul><li>1： 事件处理顺序1</li><li>2： 事件处理顺序2</li></ul>
+        # @type EventIndex: String
+        # @param Stage: <p>标记当前处理的子阶段</p><p>枚举值：</p><ul><li>ImagePreprocess： 图像切题增强</li><li>Grading： 试题批改</li></ul>
+        # @type Stage: String
+        # @param Status: <p>任务状态</p><p>枚举值：</p><ul><li>Start： 开始</li><li>Complete： 完成</li><li>End： 结束</li></ul>
+        # @type Status: String
+        # @param DurationMs: <p>耗时(ms)</p><p>枚举值：</p><ul><li>852： 耗时852ms</li></ul>
+        # @type DurationMs: String
+        # @param ImageUrl: <p>图片/PDF的 Url 地址。</p><p>枚举值：</p><ul><li>https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/general/GeneralAccurateOCR/GeneralAccurateOCR1.jpg： 图片/PDF的 Url 地址</li></ul>
+        # @type ImageUrl: String
+        # @param Method: <p>方法名称</p><p>枚举值：</p><ul><li>CropEnhance： 图像切边增强</li></ul>
+        # @type Method: String
+        # @param Width: <p>预处理后图片宽度</p>
+        # @type Width: String
+        # @param Height: <p>预处理后图片高度</p>
+        # @type Height: String
+        # @param OrgWidth: <p>输入图片宽度</p>
+        # @type OrgWidth: String
+        # @param OrgHeight: <p>输入图片高度</p>
+        # @type OrgHeight: String
+        # @param Angle: <p>旋转角度</p>
+        # @type Angle: String
+        # @param Succeeded: <p>是否成功执行</p><p>枚举值：</p><ul><li>true： 成功</li></ul>
+        # @type Succeeded: String
+        # @param QuestionInfo: <p>切题详情</p>
+        # @type QuestionInfo: :class:`Tencentcloud::Ocr.v20181119.models.QuestionInfo`
+        # @param Timestamp: <p>时间戳（毫秒，UTC）</p><p>枚举值：</p><ul><li>1796283137005： 北京时间（UTC+8）：<strong>2026‑11‑02 11:32:17</strong></li></ul>
+        # @type Timestamp: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+        # @type RequestId: String
+
+        attr_accessor :EventType, :EventIndex, :Stage, :Status, :DurationMs, :ImageUrl, :Method, :Width, :Height, :OrgWidth, :OrgHeight, :Angle, :Succeeded, :QuestionInfo, :Timestamp, :RequestId
+
+        def initialize(eventtype=nil, eventindex=nil, stage=nil, status=nil, durationms=nil, imageurl=nil, method=nil, width=nil, height=nil, orgwidth=nil, orgheight=nil, angle=nil, succeeded=nil, questioninfo=nil, timestamp=nil, requestid=nil)
+          @EventType = eventtype
+          @EventIndex = eventindex
+          @Stage = stage
+          @Status = status
+          @DurationMs = durationms
+          @ImageUrl = imageurl
+          @Method = method
+          @Width = width
+          @Height = height
+          @OrgWidth = orgwidth
+          @OrgHeight = orgheight
+          @Angle = angle
+          @Succeeded = succeeded
+          @QuestionInfo = questioninfo
+          @Timestamp = timestamp
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EventType = params['EventType']
+          @EventIndex = params['EventIndex']
+          @Stage = params['Stage']
+          @Status = params['Status']
+          @DurationMs = params['DurationMs']
+          @ImageUrl = params['ImageUrl']
+          @Method = params['Method']
+          @Width = params['Width']
+          @Height = params['Height']
+          @OrgWidth = params['OrgWidth']
+          @OrgHeight = params['OrgHeight']
+          @Angle = params['Angle']
+          @Succeeded = params['Succeeded']
+          unless params['QuestionInfo'].nil?
+            @QuestionInfo = QuestionInfo.new
+            @QuestionInfo.deserialize(params['QuestionInfo'])
+          end
+          @Timestamp = params['Timestamp']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 题目信息输出配置
+      class QuestionConfig < TencentCloud::Common::AbstractModel
+        # @param KnowledgePoints: 是否输出每道题的知识点。默认为 false。
+        # @type KnowledgePoints: Boolean
+        # @param TrueAnswer: 是否输出每道题的正确答案。默认为 false。
+        # @type TrueAnswer: Boolean
+        # @param StepCorrection: 是否启用步骤级批改。默认为 false。
+        # @type StepCorrection: Boolean
+        # @param OutputSubQuestionsAndCoords: 是否输出子题题干与子题插图坐标。默认为 false。
+        # @type OutputSubQuestionsAndCoords: Boolean
+        # @param DisableAnswerAnalysis: 是否关闭答案解析输出。默认为 false。
+        # @type DisableAnswerAnalysis: Boolean
+        # @param UseCoordAssist: 是否启用坐标精调。默认为 false。
+        # @type UseCoordAssist: Boolean
+
+        attr_accessor :KnowledgePoints, :TrueAnswer, :StepCorrection, :OutputSubQuestionsAndCoords, :DisableAnswerAnalysis, :UseCoordAssist
+
+        def initialize(knowledgepoints=nil, trueanswer=nil, stepcorrection=nil, outputsubquestionsandcoords=nil, disableansweranalysis=nil, usecoordassist=nil)
+          @KnowledgePoints = knowledgepoints
+          @TrueAnswer = trueanswer
+          @StepCorrection = stepcorrection
+          @OutputSubQuestionsAndCoords = outputsubquestionsandcoords
+          @DisableAnswerAnalysis = disableansweranalysis
+          @UseCoordAssist = usecoordassist
+        end
+
+        def deserialize(params)
+          @KnowledgePoints = params['KnowledgePoints']
+          @TrueAnswer = params['TrueAnswer']
+          @StepCorrection = params['StepCorrection']
+          @OutputSubQuestionsAndCoords = params['OutputSubQuestionsAndCoords']
+          @DisableAnswerAnalysis = params['DisableAnswerAnalysis']
+          @UseCoordAssist = params['UseCoordAssist']
+        end
+      end
+
       # 试题识别结果
       class QuestionInfo < TencentCloud::Common::AbstractModel
         # @param Angle: <p>旋转角度</p>

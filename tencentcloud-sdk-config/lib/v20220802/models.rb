@@ -965,10 +965,14 @@ module TencentCloud
         # @type Control: Array
         # @param ResourceTypes: <p>资源类型</p>
         # @type ResourceTypes: Array
+        # @param DescriptionEn: <p>描述英文字段</p>
+        # @type DescriptionEn: String
+        # @param RuleNameEn: <p>规则名称英文字段</p>
+        # @type RuleNameEn: String
 
-        attr_accessor :Identifier, :RuleName, :Description, :RiskLevel, :CreateTime, :UpdateTime, :CompliancePackRules, :Control, :ResourceTypes
+        attr_accessor :Identifier, :RuleName, :Description, :RiskLevel, :CreateTime, :UpdateTime, :CompliancePackRules, :Control, :ResourceTypes, :DescriptionEn, :RuleNameEn
 
-        def initialize(identifier=nil, rulename=nil, description=nil, risklevel=nil, createtime=nil, updatetime=nil, compliancepackrules=nil, control=nil, resourcetypes=nil)
+        def initialize(identifier=nil, rulename=nil, description=nil, risklevel=nil, createtime=nil, updatetime=nil, compliancepackrules=nil, control=nil, resourcetypes=nil, descriptionen=nil, rulenameen=nil)
           @Identifier = identifier
           @RuleName = rulename
           @Description = description
@@ -978,6 +982,8 @@ module TencentCloud
           @CompliancePackRules = compliancepackrules
           @Control = control
           @ResourceTypes = resourcetypes
+          @DescriptionEn = descriptionen
+          @RuleNameEn = rulenameen
         end
 
         def deserialize(params)
@@ -1004,6 +1010,8 @@ module TencentCloud
             end
           end
           @ResourceTypes = params['ResourceTypes']
+          @DescriptionEn = params['DescriptionEn']
+          @RuleNameEn = params['RuleNameEn']
         end
       end
 
@@ -1092,26 +1100,35 @@ module TencentCloud
 
       # 资源类型信息
       class ConfigResource < TencentCloud::Common::AbstractModel
-        # @param Product: 产品
+        # @param Product: <p>产品</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Product: String
-        # @param ProductName: 产品名
+        # @param ProductName: <p>产品名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ProductName: String
-        # @param ResourceType: 资源类型
+        # @param ResourceType: <p>资源类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceType: String
-        # @param ResourceTypeName: 资源类型名
+        # @param ResourceTypeName: <p>资源类型名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceTypeName: String
+        # @param LinkUrl: <p>跳转链接</p>
+        # @type LinkUrl: String
+        # @param ResourceTypeNameEn: <p>资源类型英文字段</p>
+        # @type ResourceTypeNameEn: String
+        # @param ProductNameEn: <p>产品名称英文字段</p>
+        # @type ProductNameEn: String
 
-        attr_accessor :Product, :ProductName, :ResourceType, :ResourceTypeName
+        attr_accessor :Product, :ProductName, :ResourceType, :ResourceTypeName, :LinkUrl, :ResourceTypeNameEn, :ProductNameEn
 
-        def initialize(product=nil, productname=nil, resourcetype=nil, resourcetypename=nil)
+        def initialize(product=nil, productname=nil, resourcetype=nil, resourcetypename=nil, linkurl=nil, resourcetypenameen=nil, productnameen=nil)
           @Product = product
           @ProductName = productname
           @ResourceType = resourcetype
           @ResourceTypeName = resourcetypename
+          @LinkUrl = linkurl
+          @ResourceTypeNameEn = resourcetypenameen
+          @ProductNameEn = productnameen
         end
 
         def deserialize(params)
@@ -1119,6 +1136,9 @@ module TencentCloud
           @ProductName = params['ProductName']
           @ResourceType = params['ResourceType']
           @ResourceTypeName = params['ResourceTypeName']
+          @LinkUrl = params['LinkUrl']
+          @ResourceTypeNameEn = params['ResourceTypeNameEn']
+          @ProductNameEn = params['ProductNameEn']
         end
       end
 
@@ -2409,17 +2429,23 @@ module TencentCloud
         # @type RiskLevel: Integer
         # @param ConfigRules: <p>合规包规则列表</p>
         # @type ConfigRules: Array
+        # @param CompliancePackNameEn: <p>合规包名称英文字段</p>
+        # @type CompliancePackNameEn: String
+        # @param DescriptionEn: <p>描述英文字段</p>
+        # @type DescriptionEn: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :CompliancePackId, :CompliancePackName, :Description, :RiskLevel, :ConfigRules, :RequestId
+        attr_accessor :CompliancePackId, :CompliancePackName, :Description, :RiskLevel, :ConfigRules, :CompliancePackNameEn, :DescriptionEn, :RequestId
 
-        def initialize(compliancepackid=nil, compliancepackname=nil, description=nil, risklevel=nil, configrules=nil, requestid=nil)
+        def initialize(compliancepackid=nil, compliancepackname=nil, description=nil, risklevel=nil, configrules=nil, compliancepacknameen=nil, descriptionen=nil, requestid=nil)
           @CompliancePackId = compliancepackid
           @CompliancePackName = compliancepackname
           @Description = description
           @RiskLevel = risklevel
           @ConfigRules = configrules
+          @CompliancePackNameEn = compliancepacknameen
+          @DescriptionEn = descriptionen
           @RequestId = requestid
         end
 
@@ -2436,6 +2462,8 @@ module TencentCloud
               @ConfigRules << compliancepackruleformanage_tmp
             end
           end
+          @CompliancePackNameEn = params['CompliancePackNameEn']
+          @DescriptionEn = params['DescriptionEn']
           @RequestId = params['RequestId']
         end
       end
@@ -4263,29 +4291,34 @@ module TencentCloud
 
       # 系统合规包信息
       class SystemCompliancePack < TencentCloud::Common::AbstractModel
-        # @param CompliancePackId: 合规包ID
+        # @param CompliancePackId: <p>合规包ID</p>
         # @type CompliancePackId: String
-        # @param CompliancePackName: 名称
+        # @param CompliancePackName: <p>名称</p>
         # @type CompliancePackName: String
-        # @param Description: 描述
+        # @param Description: <p>描述</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Description: String
-        # @param RiskLevel: 合规包风险等级1：高风险。
-        # 2：中风险。
-        # 3：低风险。
+        # @param RiskLevel: <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
         # @type RiskLevel: Integer
-        # @param ConfigRules: 合规包规则信息
+        # @param ConfigRules: <p>合规包规则信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ConfigRules: Array
+        # @param CompliancePackNameEn: <p>合规包英文字段</p>
+        # @type CompliancePackNameEn: String
+        # @param DescriptionEn: <p>描述英文字段</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DescriptionEn: String
 
-        attr_accessor :CompliancePackId, :CompliancePackName, :Description, :RiskLevel, :ConfigRules
+        attr_accessor :CompliancePackId, :CompliancePackName, :Description, :RiskLevel, :ConfigRules, :CompliancePackNameEn, :DescriptionEn
 
-        def initialize(compliancepackid=nil, compliancepackname=nil, description=nil, risklevel=nil, configrules=nil)
+        def initialize(compliancepackid=nil, compliancepackname=nil, description=nil, risklevel=nil, configrules=nil, compliancepacknameen=nil, descriptionen=nil)
           @CompliancePackId = compliancepackid
           @CompliancePackName = compliancepackname
           @Description = description
           @RiskLevel = risklevel
           @ConfigRules = configrules
+          @CompliancePackNameEn = compliancepacknameen
+          @DescriptionEn = descriptionen
         end
 
         def deserialize(params)
@@ -4301,6 +4334,8 @@ module TencentCloud
               @ConfigRules << compliancepackruleformanage_tmp
             end
           end
+          @CompliancePackNameEn = params['CompliancePackNameEn']
+          @DescriptionEn = params['DescriptionEn']
         end
       end
 
@@ -4347,10 +4382,16 @@ module TencentCloud
         # @type ReferenceCount: Integer
         # @param IdentifierType: <p>规则类型</p>
         # @type IdentifierType: String
+        # @param RuleNameEn: <p>规则名称英文字段</p>
+        # @type RuleNameEn: String
+        # @param LabelEn: <p>标签英文字段</p>
+        # @type LabelEn: Array
+        # @param DescriptionEn: <p>描述英文字段</p>
+        # @type DescriptionEn: String
 
-        attr_accessor :Identifier, :RuleName, :InputParameter, :SourceCondition, :ResourceType, :Label, :RiskLevel, :ServiceFunction, :CreateTime, :UpdateTime, :TriggerType, :Description, :ReferenceCount, :IdentifierType
+        attr_accessor :Identifier, :RuleName, :InputParameter, :SourceCondition, :ResourceType, :Label, :RiskLevel, :ServiceFunction, :CreateTime, :UpdateTime, :TriggerType, :Description, :ReferenceCount, :IdentifierType, :RuleNameEn, :LabelEn, :DescriptionEn
 
-        def initialize(identifier=nil, rulename=nil, inputparameter=nil, sourcecondition=nil, resourcetype=nil, label=nil, risklevel=nil, servicefunction=nil, createtime=nil, updatetime=nil, triggertype=nil, description=nil, referencecount=nil, identifiertype=nil)
+        def initialize(identifier=nil, rulename=nil, inputparameter=nil, sourcecondition=nil, resourcetype=nil, label=nil, risklevel=nil, servicefunction=nil, createtime=nil, updatetime=nil, triggertype=nil, description=nil, referencecount=nil, identifiertype=nil, rulenameen=nil, labelen=nil, descriptionen=nil)
           @Identifier = identifier
           @RuleName = rulename
           @InputParameter = inputparameter
@@ -4365,6 +4406,9 @@ module TencentCloud
           @Description = description
           @ReferenceCount = referencecount
           @IdentifierType = identifiertype
+          @RuleNameEn = rulenameen
+          @LabelEn = labelen
+          @DescriptionEn = descriptionen
         end
 
         def deserialize(params)
@@ -4396,6 +4440,9 @@ module TencentCloud
           @Description = params['Description']
           @ReferenceCount = params['ReferenceCount']
           @IdentifierType = params['IdentifierType']
+          @RuleNameEn = params['RuleNameEn']
+          @LabelEn = params['LabelEn']
+          @DescriptionEn = params['DescriptionEn']
         end
       end
 
@@ -5126,30 +5173,36 @@ module TencentCloud
 
       # 资源类型
       class UserConfigResource < TencentCloud::Common::AbstractModel
-        # @param Product: 产品
+        # @param Product: <p>产品</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Product: String
-        # @param ProductName: 产品名
+        # @param ProductName: <p>产品名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ProductName: String
-        # @param ResourceType: 资源类型
+        # @param ResourceType: <p>资源类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceType: String
-        # @param ResourceTypeName: 资源类型名
+        # @param ResourceTypeName: <p>资源类型名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceTypeName: String
-        # @param UpdateTime: 更新时间
+        # @param UpdateTime: <p>更新时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UpdateTime: String
+        # @param ResourceTypeNameEn: <p>资源类型英文字段</p>
+        # @type ResourceTypeNameEn: String
+        # @param ProductNameEn: <p>产品名称英文字段</p>
+        # @type ProductNameEn: String
 
-        attr_accessor :Product, :ProductName, :ResourceType, :ResourceTypeName, :UpdateTime
+        attr_accessor :Product, :ProductName, :ResourceType, :ResourceTypeName, :UpdateTime, :ResourceTypeNameEn, :ProductNameEn
 
-        def initialize(product=nil, productname=nil, resourcetype=nil, resourcetypename=nil, updatetime=nil)
+        def initialize(product=nil, productname=nil, resourcetype=nil, resourcetypename=nil, updatetime=nil, resourcetypenameen=nil, productnameen=nil)
           @Product = product
           @ProductName = productname
           @ResourceType = resourcetype
           @ResourceTypeName = resourcetypename
           @UpdateTime = updatetime
+          @ResourceTypeNameEn = resourcetypenameen
+          @ProductNameEn = productnameen
         end
 
         def deserialize(params)
@@ -5158,6 +5211,8 @@ module TencentCloud
           @ResourceType = params['ResourceType']
           @ResourceTypeName = params['ResourceTypeName']
           @UpdateTime = params['UpdateTime']
+          @ResourceTypeNameEn = params['ResourceTypeNameEn']
+          @ProductNameEn = params['ProductNameEn']
         end
       end
 

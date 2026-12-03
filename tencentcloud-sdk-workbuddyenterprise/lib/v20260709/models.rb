@@ -570,21 +570,21 @@ module TencentCloud
 
       # CreateAgent请求参数结构体
       class CreateAgentRequest < TencentCloud::Common::AbstractModel
-        # @param AgentName: Agent 名称
+        # @param AgentName: <p>Agent 名称</p>
         # @type AgentName: String
-        # @param Description: Agent 描述
+        # @param Description: <p>Agent 描述</p>
         # @type Description: String
-        # @param AvatarUrl: 头像 URL
+        # @param AvatarUrl: <p>头像 URL</p>
         # @type AvatarUrl: String
-        # @param Model: 模型标识
+        # @param Model: <p>模型标识</p>
         # @type Model: String
-        # @param Manifest: Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+        # @param Manifest: <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
         # @type Manifest: String
-        # @param ConnectorSet: 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+        # @param ConnectorSet: <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
         # @type ConnectorSet: Array
-        # @param AccountId: 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+        # @param AccountId: <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
         # @type AccountId: String
-        # @param MemoryEnabled: 
+        # @param MemoryEnabled: <p>记忆开关</p>
         # @type MemoryEnabled: Boolean
 
         attr_accessor :AgentName, :Description, :AvatarUrl, :Model, :Manifest, :ConnectorSet, :AccountId, :MemoryEnabled
@@ -621,25 +621,25 @@ module TencentCloud
 
       # CreateAgent返回参数结构体
       class CreateAgentResponse < TencentCloud::Common::AbstractModel
-        # @param AgentId: Agent 业务 ID
+        # @param AgentId: <p>Agent 业务 ID</p>
         # @type AgentId: String
-        # @param AgentName: Agent 名称
+        # @param AgentName: <p>Agent 名称</p>
         # @type AgentName: String
-        # @param Description: Agent 描述
+        # @param Description: <p>Agent 描述</p>
         # @type Description: String
-        # @param AvatarUrl: 头像 URL
+        # @param AvatarUrl: <p>头像 URL</p>
         # @type AvatarUrl: String
-        # @param IsDebug: 是否调试 Agent
+        # @param IsDebug: <p>是否调试 Agent</p>
         # @type IsDebug: Boolean
-        # @param CreatedTime: 创建时间（RFC3339）
+        # @param CreatedTime: <p>创建时间（RFC3339）</p>
         # @type CreatedTime: String
-        # @param ModifiedTime: 更新时间（RFC3339）
+        # @param ModifiedTime: <p>更新时间（RFC3339）</p>
         # @type ModifiedTime: String
-        # @param RoutingSet: 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+        # @param RoutingSet: <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
         # @type RoutingSet: Array
-        # @param A2AConfig: A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+        # @param A2AConfig: <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
         # @type A2AConfig: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.A2AConfig`
-        # @param AccountId: 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+        # @param AccountId: <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
         # @type AccountId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3347,19 +3347,19 @@ module TencentCloud
 
       # ModifyAgentVersion请求参数结构体
       class ModifyAgentVersionRequest < TencentCloud::Common::AbstractModel
-        # @param AgentId: Agent 业务 ID
+        # @param AgentId: <p>Agent 业务 ID</p>
         # @type AgentId: String
-        # @param VersionId: 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+        # @param VersionId: <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
         # @type VersionId: String
-        # @param Manifest: Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+        # @param Manifest: <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
         # @type Manifest: String
-        # @param Model: 模型标识（可选）
+        # @param Model: <p>模型标识（可选）</p>
         # @type Model: String
-        # @param Description: 版本变更说明（可选）
+        # @param Description: <p>版本变更说明（可选）</p>
         # @type Description: String
-        # @param SandboxTemplateId: 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+        # @param SandboxTemplateId: <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
         # @type SandboxTemplateId: String
-        # @param ConnectorSet: 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+        # @param ConnectorSet: <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
         # @type ConnectorSet: Array
 
         attr_accessor :AgentId, :VersionId, :Manifest, :Model, :Description, :SandboxTemplateId, :ConnectorSet
@@ -3394,27 +3394,27 @@ module TencentCloud
 
       # ModifyAgentVersion返回参数结构体
       class ModifyAgentVersionResponse < TencentCloud::Common::AbstractModel
-        # @param VersionId: 版本 ID
+        # @param VersionId: <p>版本 ID</p>
         # @type VersionId: String
-        # @param AgentId: Agent 业务 ID
+        # @param AgentId: <p>Agent 业务 ID</p>
         # @type AgentId: String
-        # @param VersionName: 版本名称
+        # @param VersionName: <p>版本名称</p>
         # @type VersionName: String
-        # @param VersionType: 版本类型：DEFAULT / TEST / PROD
+        # @param VersionType: <p>版本类型：DEFAULT / TEST / PROD</p>
         # @type VersionType: String
-        # @param Description: 版本变更说明
+        # @param Description: <p>版本变更说明</p>
         # @type Description: String
-        # @param Model: 模型标识
+        # @param Model: <p>模型标识</p>
         # @type Model: String
-        # @param Manifest: Manifest v2.0 精简 manifest 原文（JSON 字符串）
+        # @param Manifest: <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
         # @type Manifest: String
-        # @param Status: 版本状态：DRAFT / ENABLED / DISABLED
+        # @param Status: <p>版本状态：DRAFT / ENABLED / DISABLED</p>
         # @type Status: String
-        # @param CreatedTime: 创建时间
+        # @param CreatedTime: <p>创建时间</p>
         # @type CreatedTime: String
-        # @param ModifiedTime: 更新时间
+        # @param ModifiedTime: <p>更新时间</p>
         # @type ModifiedTime: String
-        # @param SandboxTemplateId: 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+        # @param SandboxTemplateId: <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
         # @type SandboxTemplateId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

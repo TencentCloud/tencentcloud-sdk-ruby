@@ -155,7 +155,7 @@ module TencentCloud
 
       # 域名访问来源配置
       class AccessSourceSetting < TencentCloud::Common::AbstractModel
-        # @param SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li><li>WOA： 办公网请求</li></ul>
+        # @param SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
         # @type SourceType: String
         # @param Action: <p>来源请求状态</p><p>枚举值：</p><ul><li>OPEN： 放通</li><li>CLOSE： 拦截</li></ul>
         # @type Action: String
