@@ -2147,10 +2147,12 @@ module TencentCloud
         # @type PolicyBasedRoutingFlag: Boolean
         # @param ServiceLevelMode: <p>服务等级模式</p><p>枚举值：</p><ul><li>0： 云联网模式</li><li>1： 地域间模式</li></ul>
         # @type ServiceLevelMode: Integer
+        # @param PostpaidBillingStatus: <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+        # @type PostpaidBillingStatus: String
 
-        attr_accessor :CcnId, :CcnName, :CcnDescription, :InstanceCount, :CreateTime, :State, :QosLevel, :InstanceChargeType, :InstanceMeteringType, :BandwidthLimitType, :TagSet, :RoutePriorityFlag, :RouteTableCount, :RouteTableFlag, :IsSecurityLock, :RouteBroadcastPolicyFlag, :RouteECMPFlag, :RouteOverlapFlag, :TrafficMarkingPolicyFlag, :RouteSelectPolicyFlag, :DirectConnectAccelerateChannelFlag, :Ipv6Flag, :MrtbAggregatePolicyFlag, :MrtbPolicyValueFlag, :RouteTablePolicyValueCommunityFlag, :PolicyBasedRoutingFlag, :ServiceLevelMode
+        attr_accessor :CcnId, :CcnName, :CcnDescription, :InstanceCount, :CreateTime, :State, :QosLevel, :InstanceChargeType, :InstanceMeteringType, :BandwidthLimitType, :TagSet, :RoutePriorityFlag, :RouteTableCount, :RouteTableFlag, :IsSecurityLock, :RouteBroadcastPolicyFlag, :RouteECMPFlag, :RouteOverlapFlag, :TrafficMarkingPolicyFlag, :RouteSelectPolicyFlag, :DirectConnectAccelerateChannelFlag, :Ipv6Flag, :MrtbAggregatePolicyFlag, :MrtbPolicyValueFlag, :RouteTablePolicyValueCommunityFlag, :PolicyBasedRoutingFlag, :ServiceLevelMode, :PostpaidBillingStatus
 
-        def initialize(ccnid=nil, ccnname=nil, ccndescription=nil, instancecount=nil, createtime=nil, state=nil, qoslevel=nil, instancechargetype=nil, instancemeteringtype=nil, bandwidthlimittype=nil, tagset=nil, routepriorityflag=nil, routetablecount=nil, routetableflag=nil, issecuritylock=nil, routebroadcastpolicyflag=nil, routeecmpflag=nil, routeoverlapflag=nil, trafficmarkingpolicyflag=nil, routeselectpolicyflag=nil, directconnectacceleratechannelflag=nil, ipv6flag=nil, mrtbaggregatepolicyflag=nil, mrtbpolicyvalueflag=nil, routetablepolicyvaluecommunityflag=nil, policybasedroutingflag=nil, servicelevelmode=nil)
+        def initialize(ccnid=nil, ccnname=nil, ccndescription=nil, instancecount=nil, createtime=nil, state=nil, qoslevel=nil, instancechargetype=nil, instancemeteringtype=nil, bandwidthlimittype=nil, tagset=nil, routepriorityflag=nil, routetablecount=nil, routetableflag=nil, issecuritylock=nil, routebroadcastpolicyflag=nil, routeecmpflag=nil, routeoverlapflag=nil, trafficmarkingpolicyflag=nil, routeselectpolicyflag=nil, directconnectacceleratechannelflag=nil, ipv6flag=nil, mrtbaggregatepolicyflag=nil, mrtbpolicyvalueflag=nil, routetablepolicyvaluecommunityflag=nil, policybasedroutingflag=nil, servicelevelmode=nil, postpaidbillingstatus=nil)
           @CcnId = ccnid
           @CcnName = ccnname
           @CcnDescription = ccndescription
@@ -2178,6 +2180,7 @@ module TencentCloud
           @RouteTablePolicyValueCommunityFlag = routetablepolicyvaluecommunityflag
           @PolicyBasedRoutingFlag = policybasedroutingflag
           @ServiceLevelMode = servicelevelmode
+          @PostpaidBillingStatus = postpaidbillingstatus
         end
 
         def deserialize(params)
@@ -2215,6 +2218,7 @@ module TencentCloud
           @RouteTablePolicyValueCommunityFlag = params['RouteTablePolicyValueCommunityFlag']
           @PolicyBasedRoutingFlag = params['PolicyBasedRoutingFlag']
           @ServiceLevelMode = params['ServiceLevelMode']
+          @PostpaidBillingStatus = params['PostpaidBillingStatus']
         end
       end
 
@@ -17693,6 +17697,70 @@ module TencentCloud
         end
       end
 
+      # DescribeVpnGatewaySslServerLogs请求参数结构体
+      class DescribeVpnGatewaySslServerLogsRequest < TencentCloud::Common::AbstractModel
+        # @param SslVpnServerId: <p>SSL-VPN-SERVER实例ID。形如：vpns-f49l6u0z。</p>
+        # @type SslVpnServerId: String
+        # @param StartTime: <p>查询SSL-VPN-SERVER日志的开始时间；查询的起始时间，Unix 时间戳，单位：毫秒（ms）。</p>
+        # @type StartTime: Integer
+        # @param EndTime: <p>查询SSL-VPN-SERVER日志的结束时间；Unix 时间戳，单位：毫秒（ms）u200b，需晚于 StartTime。</p>
+        # @type EndTime: Integer
+        # @param Offset: <p>偏移量</p>
+        # @type Offset: Integer
+        # @param Limit: <p>请求对象个数</p>
+        # @type Limit: Integer
+        # @param Timezone: <p>时区信息，IANA 时区格式</p><p>默认值：Asia/Shanghai</p>
+        # @type Timezone: String
+
+        attr_accessor :SslVpnServerId, :StartTime, :EndTime, :Offset, :Limit, :Timezone
+
+        def initialize(sslvpnserverid=nil, starttime=nil, endtime=nil, offset=nil, limit=nil, timezone=nil)
+          @SslVpnServerId = sslvpnserverid
+          @StartTime = starttime
+          @EndTime = endtime
+          @Offset = offset
+          @Limit = limit
+          @Timezone = timezone
+        end
+
+        def deserialize(params)
+          @SslVpnServerId = params['SslVpnServerId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          @Timezone = params['Timezone']
+        end
+      end
+
+      # DescribeVpnGatewaySslServerLogs返回参数结构体
+      class DescribeVpnGatewaySslServerLogsResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>日志数量</p>
+        # @type TotalCount: Integer
+        # @param Logs: <p>日志</p>
+        # @type Logs: Array
+        # @param Timezone: <p>时区信息，IANA 时区格式</p>
+        # @type Timezone: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Logs, :Timezone, :RequestId
+
+        def initialize(totalcount=nil, logs=nil, timezone=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Logs = logs
+          @Timezone = timezone
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          @Logs = params['Logs']
+          @Timezone = params['Timezone']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeVpnGatewaySslServers请求参数结构体
       class DescribeVpnGatewaySslServersRequest < TencentCloud::Common::AbstractModel
         # @param Offset: 偏移量。
@@ -21916,19 +21984,19 @@ module TencentCloud
 
       # ModifyCcnAttribute请求参数结构体
       class ModifyCcnAttributeRequest < TencentCloud::Common::AbstractModel
-        # @param CcnId: CCN实例ID。形如：ccn-f49l6u0z。
+        # @param CcnId: <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
         # @type CcnId: String
-        # @param CcnName: CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+        # @param CcnName: <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
         # @type CcnName: String
-        # @param CcnDescription: CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+        # @param CcnDescription: <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
         # @type CcnDescription: String
-        # @param RouteECMPFlag: 是否开启等价路由功能。`False` 不开启，`True` 开启。
+        # @param RouteECMPFlag: <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         # @type RouteECMPFlag: Boolean
-        # @param RouteOverlapFlag: 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+        # @param RouteOverlapFlag: <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         # @type RouteOverlapFlag: Boolean
-        # @param TrafficMarkingPolicyFlag: 是否开启qos功能。`False` 不开启，`True` 开启。
+        # @param TrafficMarkingPolicyFlag: <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         # @type TrafficMarkingPolicyFlag: Boolean
-        # @param MixedBillingFlag: 是否切换为混合计费
+        # @param MixedBillingFlag: <p>是否切换为混合计费</p>
         # @type MixedBillingFlag: Boolean
 
         attr_accessor :CcnId, :CcnName, :CcnDescription, :RouteECMPFlag, :RouteOverlapFlag, :TrafficMarkingPolicyFlag, :MixedBillingFlag

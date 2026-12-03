@@ -16619,11 +16619,11 @@ module TencentCloud
 
       # ModifyClusterParam请求参数结构体
       class ModifyClusterParamRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param ParamList: 要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验
+        # @param ParamList: <p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>
         # @type ParamList: Array
-        # @param IsInMaintainPeriod: 维护期间执行-yes,立即执行-no
+        # @param IsInMaintainPeriod: <p>维护期间执行-yes,立即执行-no</p>
         # @type IsInMaintainPeriod: String
 
         attr_accessor :ClusterId, :ParamList, :IsInMaintainPeriod
@@ -16650,20 +16650,24 @@ module TencentCloud
 
       # ModifyClusterParam返回参数结构体
       class ModifyClusterParamResponse < TencentCloud::Common::AbstractModel
-        # @param AsyncRequestId: 异步请求Id，用于查询结果
+        # @param AsyncRequestId: <p>异步请求Id，用于查询结果</p>
         # @type AsyncRequestId: String
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :AsyncRequestId, :RequestId
+        attr_accessor :AsyncRequestId, :TaskId, :RequestId
 
-        def initialize(asyncrequestid=nil, requestid=nil)
+        def initialize(asyncrequestid=nil, taskid=nil, requestid=nil)
           @AsyncRequestId = asyncrequestid
+          @TaskId = taskid
           @RequestId = requestid
         end
 
         def deserialize(params)
           @AsyncRequestId = params['AsyncRequestId']
+          @TaskId = params['TaskId']
           @RequestId = params['RequestId']
         end
       end
@@ -17129,15 +17133,15 @@ module TencentCloud
 
       # ModifyInstanceParam请求参数结构体
       class ModifyInstanceParamRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param InstanceIds: 实例ID
+        # @param InstanceIds: <p>实例ID</p>
         # @type InstanceIds: Array
-        # @param ClusterParamList: 集群参数列表，例如 [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+        # @param ClusterParamList: <p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>
         # @type ClusterParamList: Array
-        # @param InstanceParamList: 实例参数列表，例如[{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+        # @param InstanceParamList: <p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>
         # @type InstanceParamList: Array
-        # @param IsInMaintainPeriod: yes：在运维时间窗内修改，no：立即执行（默认值）
+        # @param IsInMaintainPeriod: <p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>
         # @type IsInMaintainPeriod: String
 
         attr_accessor :ClusterId, :InstanceIds, :ClusterParamList, :InstanceParamList, :IsInMaintainPeriod
@@ -17175,19 +17179,23 @@ module TencentCloud
 
       # ModifyInstanceParam返回参数结构体
       class ModifyInstanceParamResponse < TencentCloud::Common::AbstractModel
-        # @param FlowId: 任务ID
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: Integer
+        # @param FlowId: <p>异步任务流ID</p>
         # @type FlowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :FlowId, :RequestId
+        attr_accessor :TaskId, :FlowId, :RequestId
 
-        def initialize(flowid=nil, requestid=nil)
+        def initialize(taskid=nil, flowid=nil, requestid=nil)
+          @TaskId = taskid
           @FlowId = flowid
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @TaskId = params['TaskId']
           @FlowId = params['FlowId']
           @RequestId = params['RequestId']
         end
@@ -21186,25 +21194,23 @@ module TencentCloud
 
       # RollBackCluster请求参数结构体
       class RollBackClusterRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param RollbackStrategy: 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+        # @param RollbackStrategy: <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
         # @type RollbackStrategy: String
-        # @param RollbackId: 备份文件ID。
-        # 回档策略为按备份文件回档时必填。
+        # @param RollbackId: <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
         # @type RollbackId: Integer
-        # @param ExpectTime: 期望回档时间。
-        # 回档策略为timeRollback按时间点回档时必填。
+        # @param ExpectTime: <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
         # @type ExpectTime: String
-        # @param ExpectTimeThresh: 期望阈值（已废弃）
+        # @param ExpectTimeThresh: <p>期望阈值（已废弃）</p>
         # @type ExpectTimeThresh: Integer
-        # @param RollbackDatabases: 回档数据库列表
+        # @param RollbackDatabases: <p>回档数据库列表</p>
         # @type RollbackDatabases: Array
-        # @param RollbackTables: 回档数据库表列表
+        # @param RollbackTables: <p>回档数据库表列表</p>
         # @type RollbackTables: Array
-        # @param RollbackMode: 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+        # @param RollbackMode: <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
         # @type RollbackMode: String
-        # @param VaultId: 保险箱id
+        # @param VaultId: <p>保险箱id</p>
         # @type VaultId: String
 
         attr_accessor :ClusterId, :RollbackStrategy, :RollbackId, :ExpectTime, :ExpectTimeThresh, :RollbackDatabases, :RollbackTables, :RollbackMode, :VaultId
@@ -21250,19 +21256,23 @@ module TencentCloud
 
       # RollBackCluster返回参数结构体
       class RollBackClusterResponse < TencentCloud::Common::AbstractModel
-        # @param FlowId: 任务流ID
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: Integer
+        # @param FlowId: <p>异步任务流ID</p>
         # @type FlowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :FlowId, :RequestId
+        attr_accessor :TaskId, :FlowId, :RequestId
 
-        def initialize(flowid=nil, requestid=nil)
+        def initialize(taskid=nil, flowid=nil, requestid=nil)
+          @TaskId = taskid
           @FlowId = flowid
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @TaskId = params['TaskId']
           @FlowId = params['FlowId']
           @RequestId = params['RequestId']
         end

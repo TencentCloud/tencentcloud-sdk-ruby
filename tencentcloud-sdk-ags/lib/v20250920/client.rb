@@ -396,6 +396,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建 Volume
+
+        # @param request: Request instance for CreateVolume.
+        # @type request: :class:`Tencentcloud::ags::V20250920::CreateVolumeRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::CreateVolumeResponse`
+        def CreateVolume(request)
+          body = send_request('CreateVolume', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateVolumeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建 VolumeTemplate
+
+        # @param request: Request instance for CreateVolumeTemplate.
+        # @type request: :class:`Tencentcloud::ags::V20250920::CreateVolumeTemplateRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::CreateVolumeTemplateResponse`
+        def CreateVolumeTemplate(request)
+          body = send_request('CreateVolumeTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateVolumeTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除API密钥。注意区别于腾讯云Secret ID Secret Key，本接口删除的是Agent Sandbox专用API key。
 
         # @param request: Request instance for DeleteAPIKey.
@@ -648,6 +696,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteSessionSpaceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除 Volume
+
+        # @param request: Request instance for DeleteVolume.
+        # @type request: :class:`Tencentcloud::ags::V20250920::DeleteVolumeRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::DeleteVolumeResponse`
+        def DeleteVolume(request)
+          body = send_request('DeleteVolume', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteVolumeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除 VolumeTemplate
+
+        # @param request: Request instance for DeleteVolumeTemplate.
+        # @type request: :class:`Tencentcloud::ags::V20250920::DeleteVolumeTemplateRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::DeleteVolumeTemplateResponse`
+        def DeleteVolumeTemplate(request)
+          body = send_request('DeleteVolumeTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteVolumeTemplateResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1292,6 +1388,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询 Volume 列表
+
+        # @param request: Request instance for DescribeVolumeList.
+        # @type request: :class:`Tencentcloud::ags::V20250920::DescribeVolumeListRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::DescribeVolumeListResponse`
+        def DescribeVolumeList(request)
+          body = send_request('DescribeVolumeList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeVolumeListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询 VolumeTemplate 列表
+
+        # @param request: Request instance for DescribeVolumeTemplateList.
+        # @type request: :class:`Tencentcloud::ags::V20250920::DescribeVolumeTemplateListRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::DescribeVolumeTemplateListResponse`
+        def DescribeVolumeTemplateList(request)
+          body = send_request('DescribeVolumeTemplateList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeVolumeTemplateListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取 Skill 包下载 URL。VersionId 与 Label 互斥；均省略时使用 Stable。响应包含 ResolvedVersionId，便于调用方回填。
 
         # @param request: Request instance for GetSkillPackageDownloadURL.
@@ -1711,6 +1855,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = UpdateSandboxToolResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新 Volume
+
+        # @param request: Request instance for UpdateVolume.
+        # @type request: :class:`Tencentcloud::ags::V20250920::UpdateVolumeRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::UpdateVolumeResponse`
+        def UpdateVolume(request)
+          body = send_request('UpdateVolume', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateVolumeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新 VolumeTemplate
+
+        # @param request: Request instance for UpdateVolumeTemplate.
+        # @type request: :class:`Tencentcloud::ags::V20250920::UpdateVolumeTemplateRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::UpdateVolumeTemplateResponse`
+        def UpdateVolumeTemplate(request)
+          body = send_request('UpdateVolumeTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateVolumeTemplateResponse.new
             model.deserialize(response['Response'])
             model
           else

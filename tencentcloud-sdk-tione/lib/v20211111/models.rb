@@ -45,6 +45,57 @@ module TencentCloud
         end
       end
 
+      # 调试推理结果
+      class AdjustmentInferenceResult < TencentCloud::Common::AbstractModel
+        # @param Status: 推理状态
+        # @type Status: String
+        # @param Error: 推理错误信息
+        # @type Error: String
+        # @param Responses: 待评测模型的回答，JSON字符串列表
+        # @type Responses: Array
+
+        attr_accessor :Status, :Error, :Responses
+
+        def initialize(status=nil, error=nil, responses=nil)
+          @Status = status
+          @Error = error
+          @Responses = responses
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          @Error = params['Error']
+          @Responses = params['Responses']
+        end
+      end
+
+      # 调试打分结果
+      class AdjustmentJudgeResult < TencentCloud::Common::AbstractModel
+        # @param Status: 当前数据集某一条数据打分状态
+        # @type Status: String
+        # @param PipelineDetailedResults: 打分各节点详情
+        # @type PipelineDetailedResults: :class:`Tencentcloud::Tione.v20211111.models.PipelineDetailedResults`
+        # @param Error: 打分失败的具体原因
+        # @type Error: String
+
+        attr_accessor :Status, :PipelineDetailedResults, :Error
+
+        def initialize(status=nil, pipelinedetailedresults=nil, error=nil)
+          @Status = status
+          @PipelineDetailedResults = pipelinedetailedresults
+          @Error = error
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          unless params['PipelineDetailedResults'].nil?
+            @PipelineDetailedResults = PipelineDetailedResults.new
+            @PipelineDetailedResults.deserialize(params['PipelineDetailedResults'])
+          end
+          @Error = params['Error']
+        end
+      end
+
       # 聚合后的公共算法版本
       class AggregatePublicAlgoVersion < TencentCloud::Common::AbstractModel
         # @param GroupName: 用于聚合的系列名字
@@ -69,6 +120,68 @@ module TencentCloud
               publicalgoversion_tmp = PublicAlgoVersion.new
               publicalgoversion_tmp.deserialize(i)
               @PublicAlgoVersions << publicalgoversion_tmp
+            end
+          end
+        end
+      end
+
+      # 聚合指标内容
+      class AggregatedMetric < TencentCloud::Common::AbstractModel
+        # @param Name: 聚合指标名称
+        # @type Name: String
+        # @param Method: 聚合方式
+        # @type Method: String
+        # @param DetailedMetrics: 聚合指标所包含的评测指标
+        # @type DetailedMetrics: Array
+
+        attr_accessor :Name, :Method, :DetailedMetrics
+
+        def initialize(name=nil, method=nil, detailedmetrics=nil)
+          @Name = name
+          @Method = method
+          @DetailedMetrics = detailedmetrics
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Method = params['Method']
+          unless params['DetailedMetrics'].nil?
+            @DetailedMetrics = []
+            params['DetailedMetrics'].each do |i|
+              detailedmetric_tmp = DetailedMetric.new
+              detailedmetric_tmp.deserialize(i)
+              @DetailedMetrics << detailedmetric_tmp
+            end
+          end
+        end
+      end
+
+      # 聚合指标配置
+      class AggregatedMetricConfig < TencentCloud::Common::AbstractModel
+        # @param AggregatedMetricConfigId: 聚合指标配置Id
+        # @type AggregatedMetricConfigId: String
+        # @param Name: 聚合指标配置名称
+        # @type Name: String
+        # @param AggregatedMetrics: 聚合指标
+        # @type AggregatedMetrics: Array
+
+        attr_accessor :AggregatedMetricConfigId, :Name, :AggregatedMetrics
+
+        def initialize(aggregatedmetricconfigid=nil, name=nil, aggregatedmetrics=nil)
+          @AggregatedMetricConfigId = aggregatedmetricconfigid
+          @Name = name
+          @AggregatedMetrics = aggregatedmetrics
+        end
+
+        def deserialize(params)
+          @AggregatedMetricConfigId = params['AggregatedMetricConfigId']
+          @Name = params['Name']
+          unless params['AggregatedMetrics'].nil?
+            @AggregatedMetrics = []
+            params['AggregatedMetrics'].each do |i|
+              aggregatedmetric_tmp = AggregatedMetric.new
+              aggregatedmetric_tmp.deserialize(i)
+              @AggregatedMetrics << aggregatedmetric_tmp
             end
           end
         end
@@ -326,6 +439,339 @@ module TencentCloud
         end
       end
 
+      # 评测第三方服务鉴权HTTP Header信息
+      class AuthorizationHTTPHeader < TencentCloud::Common::AbstractModel
+        # @param Key: 鉴权HTTP Header名称
+        # @type Key: String
+        # @param Value: 鉴权HTTP Header值
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
+      # 评测基线标准
+      class Baseline < TencentCloud::Common::AbstractModel
+        # @param BaselineId: 基线标准ID，编辑时需要填写
+        # @type BaselineId: String
+        # @param Source: 类别/来源：SUPPLIER(供应商)、OTHERS(其他)
+        # @type Source: String
+        # @param Name: 基线标准名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        # @type Name: String
+        # @param Category: 类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)
+        # @type Category: String
+        # @param Creator: 创建者信息
+        # @type Creator: :class:`Tencentcloud::Tione.v20211111.models.UserBriefInfo`
+        # @param AdministratorList: 负责人列表
+        # @type AdministratorList: Array
+        # @param Description: 备注，最大长度512
+        # @type Description: String
+        # @param UpdateTime: 更新时间
+        # @type UpdateTime: String
+        # @param ModelName: 模型名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        # @type ModelName: String
+        # @param SupplierName: 供应商名称，当Source为SUPPLIER时不为空，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        # @type SupplierName: String
+        # @param TaskId: 评测任务ID
+        # @type TaskId: String
+        # @param EvaluationSetBaselineList: 评测集基线指标的列表
+        # @type EvaluationSetBaselineList: Array
+        # @param CreateTime: 创建时间
+        # @type CreateTime: String
+        # @param Version: 模型版本；历史数据允许为空
+        # @type Version: String
+        # @param GPUType: 模型卡型；历史数据允许为空
+        # @type GPUType: String
+        # @param EvaluationModelInfoId: 配置管理中的模型 ID；与 SupplierId 同时非空表示 MANAGED，手工录入或历史数据允许为空
+        # @type EvaluationModelInfoId: String
+        # @param SupplierId: 配置管理中的供应商 ID；与 EvaluationModelInfoId 同时非空表示 MANAGED MANAGED 时后端使用配置覆盖 SupplierName、ModelName、Version 和 GPUType
+        # @type SupplierId: String
+
+        attr_accessor :BaselineId, :Source, :Name, :Category, :Creator, :AdministratorList, :Description, :UpdateTime, :ModelName, :SupplierName, :TaskId, :EvaluationSetBaselineList, :CreateTime, :Version, :GPUType, :EvaluationModelInfoId, :SupplierId
+
+        def initialize(baselineid=nil, source=nil, name=nil, category=nil, creator=nil, administratorlist=nil, description=nil, updatetime=nil, modelname=nil, suppliername=nil, taskid=nil, evaluationsetbaselinelist=nil, createtime=nil, version=nil, gputype=nil, evaluationmodelinfoid=nil, supplierid=nil)
+          @BaselineId = baselineid
+          @Source = source
+          @Name = name
+          @Category = category
+          @Creator = creator
+          @AdministratorList = administratorlist
+          @Description = description
+          @UpdateTime = updatetime
+          @ModelName = modelname
+          @SupplierName = suppliername
+          @TaskId = taskid
+          @EvaluationSetBaselineList = evaluationsetbaselinelist
+          @CreateTime = createtime
+          @Version = version
+          @GPUType = gputype
+          @EvaluationModelInfoId = evaluationmodelinfoid
+          @SupplierId = supplierid
+        end
+
+        def deserialize(params)
+          @BaselineId = params['BaselineId']
+          @Source = params['Source']
+          @Name = params['Name']
+          @Category = params['Category']
+          unless params['Creator'].nil?
+            @Creator = UserBriefInfo.new
+            @Creator.deserialize(params['Creator'])
+          end
+          unless params['AdministratorList'].nil?
+            @AdministratorList = []
+            params['AdministratorList'].each do |i|
+              userbriefinfo_tmp = UserBriefInfo.new
+              userbriefinfo_tmp.deserialize(i)
+              @AdministratorList << userbriefinfo_tmp
+            end
+          end
+          @Description = params['Description']
+          @UpdateTime = params['UpdateTime']
+          @ModelName = params['ModelName']
+          @SupplierName = params['SupplierName']
+          @TaskId = params['TaskId']
+          unless params['EvaluationSetBaselineList'].nil?
+            @EvaluationSetBaselineList = []
+            params['EvaluationSetBaselineList'].each do |i|
+              evaluationsetbaseline_tmp = EvaluationSetBaseline.new
+              evaluationsetbaseline_tmp.deserialize(i)
+              @EvaluationSetBaselineList << evaluationsetbaseline_tmp
+            end
+          end
+          @CreateTime = params['CreateTime']
+          @Version = params['Version']
+          @GPUType = params['GPUType']
+          @EvaluationModelInfoId = params['EvaluationModelInfoId']
+          @SupplierId = params['SupplierId']
+        end
+      end
+
+      # 基线对比概览中的基线摘要
+      class BaselineComparisonBrief < TencentCloud::Common::AbstractModel
+        # @param BaselineId: 基线ID
+        # @type BaselineId: String
+        # @param Name: 基线名称
+        # @type Name: String
+        # @param Category: 基线类别，只会是 QUALITY 或 EFFICIENCY；CAPABILITY 基线不参与对比
+        # @type Category: String
+        # @param UpdateTime: 基线更新时间
+        # @type UpdateTime: String
+
+        attr_accessor :BaselineId, :Name, :Category, :UpdateTime
+
+        def initialize(baselineid=nil, name=nil, category=nil, updatetime=nil)
+          @BaselineId = baselineid
+          @Name = name
+          @Category = category
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @BaselineId = params['BaselineId']
+          @Name = params['Name']
+          @Category = params['Category']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 基线对比中的评测项选项，含是否为已选基线的共同评测项及其指标选项
+      class BaselineComparisonEvaluationSetOption < TencentCloud::Common::AbstractModel
+        # @param Key: 效果基线的键为 Category + EvaluationSetId，性能基线额外包含 ConfigName
+        # @type Key: :class:`Tencentcloud::Tione.v20211111.models.ComparisonEvaluationSetKey`
+        # @param IsCommon: 是否为共同评测集；交集按评测类型分别计算 QUALITY 评测集在全部已选 QUALITY 基线中都存在即为共同，EFFICIENCY 同理 不做跨类型交集：已选基线可以同时含效果和性能基线，跨类型求交必然为空
+        # @type IsCommon: Boolean
+        # @param DefaultSelected: 每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+        # @type DefaultSelected: Boolean
+        # @param MetricOptions: 该评测项下的可选指标，按指标名升序
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricOptions: Array
+
+        attr_accessor :Key, :IsCommon, :DefaultSelected, :MetricOptions
+
+        def initialize(key=nil, iscommon=nil, defaultselected=nil, metricoptions=nil)
+          @Key = key
+          @IsCommon = iscommon
+          @DefaultSelected = defaultselected
+          @MetricOptions = metricoptions
+        end
+
+        def deserialize(params)
+          unless params['Key'].nil?
+            @Key = ComparisonEvaluationSetKey.new
+            @Key.deserialize(params['Key'])
+          end
+          @IsCommon = params['IsCommon']
+          @DefaultSelected = params['DefaultSelected']
+          unless params['MetricOptions'].nil?
+            @MetricOptions = []
+            params['MetricOptions'].each do |i|
+              baselinecomparisonmetricoption_tmp = BaselineComparisonMetricOption.new
+              baselinecomparisonmetricoption_tmp.deserialize(i)
+              @MetricOptions << baselinecomparisonmetricoption_tmp
+            end
+          end
+        end
+      end
+
+      # 基线对比中某个评测项下的可选指标
+      class BaselineComparisonMetricOption < TencentCloud::Common::AbstractModel
+        # @param Name: 指标名称
+        # @type Name: String
+        # @param Unit: 指标单位，基线对比中恒为空：基线只保存指标名、值和上下偏差 性能指标的单位按既有约定包含在指标名中，例如 "TTFT(s)"，前端从指标名读取
+        # @type Unit: String
+        # @param DefaultSelected: 恒为 true：可用指标即默认选中的指标，与所在评测集是否被默认选中无关 这样用户手工切到非共同评测集时前端仍有默认指标可用
+        # @type DefaultSelected: Boolean
+
+        attr_accessor :Name, :Unit, :DefaultSelected
+
+        def initialize(name=nil, unit=nil, defaultselected=nil)
+          @Name = name
+          @Unit = unit
+          @DefaultSelected = defaultselected
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Unit = params['Unit']
+          @DefaultSelected = params['DefaultSelected']
+        end
+      end
+
+      # 基线对比概览中按模型身份聚合的基线列表
+      class BaselineComparisonModelSummary < TencentCloud::Common::AbstractModel
+        # @param Model: 模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param Baselines: 该模型身份下的可对比基线，按更新时间降序、基线ID升序
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Baselines: Array
+
+        attr_accessor :Model, :Baselines
+
+        def initialize(model=nil, baselines=nil)
+          @Model = model
+          @Baselines = baselines
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          unless params['Baselines'].nil?
+            @Baselines = []
+            params['Baselines'].each do |i|
+              baselinecomparisonbrief_tmp = BaselineComparisonBrief.new
+              baselinecomparisonbrief_tmp.deserialize(i)
+              @Baselines << baselinecomparisonbrief_tmp
+            end
+          end
+        end
+      end
+
+      # 基线指标
+      class BaselineMetric < TencentCloud::Common::AbstractModel
+        # @param Name: 基线指标名，仅支持中英文、数字、下划线、短横，只能以中英文、数字开头，最大长度256
+        # @type Name: String
+        # @param Value: 指标值
+        # @type Value: Float
+        # @param UpperDeviation: 上偏差
+        # @type UpperDeviation: Float
+        # @param LowerDeviation: 下偏差
+        # @type LowerDeviation: Float
+
+        attr_accessor :Name, :Value, :UpperDeviation, :LowerDeviation
+
+        def initialize(name=nil, value=nil, upperdeviation=nil, lowerdeviation=nil)
+          @Name = name
+          @Value = value
+          @UpperDeviation = upperdeviation
+          @LowerDeviation = lowerdeviation
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Value = params['Value']
+          @UpperDeviation = params['UpperDeviation']
+          @LowerDeviation = params['LowerDeviation']
+        end
+      end
+
+      # 内置的评测数据集
+      class BuiltInEvaluationDataset < TencentCloud::Common::AbstractModel
+        # @param Id: 内置评测集 ID
+        # @type Id: String
+        # @param Name: 内置评测集名称
+        # @type Name: String
+        # @param Description: 内置评测集简介
+        # @type Description: String
+        # @param Samples: 内置评测集样例
+        # @type Samples: Array
+        # @param MetricIntros: 评测指标简介
+        # @type MetricIntros: Array
+
+        attr_accessor :Id, :Name, :Description, :Samples, :MetricIntros
+
+        def initialize(id=nil, name=nil, description=nil, samples=nil, metricintros=nil)
+          @Id = id
+          @Name = name
+          @Description = description
+          @Samples = samples
+          @MetricIntros = metricintros
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Description = params['Description']
+          unless params['Samples'].nil?
+            @Samples = []
+            params['Samples'].each do |i|
+              builtinevaluationdatasetitem_tmp = BuiltInEvaluationDatasetItem.new
+              builtinevaluationdatasetitem_tmp.deserialize(i)
+              @Samples << builtinevaluationdatasetitem_tmp
+            end
+          end
+          unless params['MetricIntros'].nil?
+            @MetricIntros = []
+            params['MetricIntros'].each do |i|
+              metricintro_tmp = MetricIntro.new
+              metricintro_tmp.deserialize(i)
+              @MetricIntros << metricintro_tmp
+            end
+          end
+        end
+      end
+
+      # 内置评测集数据
+      class BuiltInEvaluationDatasetItem < TencentCloud::Common::AbstractModel
+        # @param Content: 内置数据集原始题目文本
+        # @type Content: String
+        # @param GT: 标准答案
+        # @type GT: String
+
+        attr_accessor :Content, :GT
+
+        def initialize(content=nil, gt=nil)
+          @Content = content
+          @GT = gt
+        end
+
+        def deserialize(params)
+          @Content = params['Content']
+          @GT = params['GT']
+        end
+      end
+
       # CBS存储配置
       class CBSConfig < TencentCloud::Common::AbstractModel
         # @param VolumeSizeInGB: 存储大小
@@ -416,6 +862,72 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # 模型性能评测容量探测模式配置
+      class CapacityProbingConfig < TencentCloud::Common::AbstractModel
+        # @param TestMethod: 测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量）
+        # @type TestMethod: String
+        # @param StartConcurrency: 起始并发数
+        # @type StartConcurrency: Integer
+        # @param ConcurrencyIncrement: 递增步长
+        # @type ConcurrencyIncrement: Integer
+        # @param StepDurationInSeconds: 梯度时长（秒），每个梯度持续的时间
+        # @type StepDurationInSeconds: Integer
+        # @param InputTokenNumber: 输入长度（Token 数）
+        # @type InputTokenNumber: Integer
+        # @param OutputTokenNumber: 输出长度（Token 数）
+        # @type OutputTokenNumber: Integer
+        # @param WarmupConfig: 预热配置
+        # @type WarmupConfig: :class:`Tencentcloud::Tione.v20211111.models.WarmupConfig`
+        # @param StoppingCondition: 终止条件
+        # @type StoppingCondition: :class:`Tencentcloud::Tione.v20211111.models.EvaluationStoppingCondition`
+        # @param SendingStrategy: 发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+        # @type SendingStrategy: String
+        # @param TargetTPM: 目标 TPM，单位为万 TPM，例如 20 表示 200000 TPM
+        # @type TargetTPM: Float
+        # @param TPMProbeRatios: TPM 探测比例，例如 [0.5, 0.75, 1, 1.2] 表示探测达到 50%、75%、100%、120% 目标 TPM 时的性能表现
+        # @type TPMProbeRatios: Array
+        # @param TargetTPMInSeconds: 达到目标 TPM 后的持续压测时长（秒）
+        # @type TargetTPMInSeconds: Integer
+
+        attr_accessor :TestMethod, :StartConcurrency, :ConcurrencyIncrement, :StepDurationInSeconds, :InputTokenNumber, :OutputTokenNumber, :WarmupConfig, :StoppingCondition, :SendingStrategy, :TargetTPM, :TPMProbeRatios, :TargetTPMInSeconds
+
+        def initialize(testmethod=nil, startconcurrency=nil, concurrencyincrement=nil, stepdurationinseconds=nil, inputtokennumber=nil, outputtokennumber=nil, warmupconfig=nil, stoppingcondition=nil, sendingstrategy=nil, targettpm=nil, tpmproberatios=nil, targettpminseconds=nil)
+          @TestMethod = testmethod
+          @StartConcurrency = startconcurrency
+          @ConcurrencyIncrement = concurrencyincrement
+          @StepDurationInSeconds = stepdurationinseconds
+          @InputTokenNumber = inputtokennumber
+          @OutputTokenNumber = outputtokennumber
+          @WarmupConfig = warmupconfig
+          @StoppingCondition = stoppingcondition
+          @SendingStrategy = sendingstrategy
+          @TargetTPM = targettpm
+          @TPMProbeRatios = tpmproberatios
+          @TargetTPMInSeconds = targettpminseconds
+        end
+
+        def deserialize(params)
+          @TestMethod = params['TestMethod']
+          @StartConcurrency = params['StartConcurrency']
+          @ConcurrencyIncrement = params['ConcurrencyIncrement']
+          @StepDurationInSeconds = params['StepDurationInSeconds']
+          @InputTokenNumber = params['InputTokenNumber']
+          @OutputTokenNumber = params['OutputTokenNumber']
+          unless params['WarmupConfig'].nil?
+            @WarmupConfig = WarmupConfig.new
+            @WarmupConfig.deserialize(params['WarmupConfig'])
+          end
+          unless params['StoppingCondition'].nil?
+            @StoppingCondition = EvaluationStoppingCondition.new
+            @StoppingCondition.deserialize(params['StoppingCondition'])
+          end
+          @SendingStrategy = params['SendingStrategy']
+          @TargetTPM = params['TargetTPM']
+          @TPMProbeRatios = params['TPMProbeRatios']
+          @TargetTPMInSeconds = params['TargetTPMInSeconds']
         end
       end
 
@@ -531,6 +1043,587 @@ module TencentCloud
         end
       end
 
+      # 镜像 CLS AnonymousInfo（日志主题免鉴权配置）
+      class ClsAnonymousInfo < TencentCloud::Common::AbstractModel
+        # @param Operations: 操作列表，支持 trackLog 和 realtimeProducer
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Operations: Array
+        # @param Conditions: 条件列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Conditions: Array
+
+        attr_accessor :Operations, :Conditions
+
+        def initialize(operations=nil, conditions=nil)
+          @Operations = operations
+          @Conditions = conditions
+        end
+
+        def deserialize(params)
+          @Operations = params['Operations']
+          unless params['Conditions'].nil?
+            @Conditions = []
+            params['Conditions'].each do |i|
+              clsconditioninfo_tmp = ClsConditionInfo.new
+              clsconditioninfo_tmp.deserialize(i)
+              @Conditions << clsconditioninfo_tmp
+            end
+          end
+        end
+      end
+
+      # 镜像 CLS Column（统计分析结果列属性）
+      class ClsColumn < TencentCloud::Common::AbstractModel
+        # @param Name: 列的名字
+        # @type Name: String
+        # @param Type: 列的属性
+        # @type Type: String
+
+        attr_accessor :Name, :Type
+
+        def initialize(name=nil, type=nil)
+          @Name = name
+          @Type = type
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Type = params['Type']
+        end
+      end
+
+      # 镜像 CLS ConditionInfo（免鉴权条件）
+      class ClsConditionInfo < TencentCloud::Common::AbstractModel
+        # @param Attributes: 条件属性，目前只支持 VpcID
+        # @type Attributes: String
+        # @param Rule: 条件规则，1:等于，2:不等于
+        # @type Rule: Integer
+        # @param ConditionValue: 对应条件属性的值
+        # @type ConditionValue: String
+
+        attr_accessor :Attributes, :Rule, :ConditionValue
+
+        def initialize(attributes=nil, rule=nil, conditionvalue=nil)
+          @Attributes = attributes
+          @Rule = rule
+          @ConditionValue = conditionvalue
+        end
+
+        def deserialize(params)
+          @Attributes = params['Attributes']
+          @Rule = params['Rule']
+          @ConditionValue = params['ConditionValue']
+        end
+      end
+
+      # 镜像 CLS Filter
+      class ClsFilter < TencentCloud::Common::AbstractModel
+        # @param Key: 需要过滤的字段
+        # @type Key: String
+        # @param Values: 需要过滤的值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Values: Array
+
+        attr_accessor :Key, :Values
+
+        def initialize(key=nil, values=nil)
+          @Key = key
+          @Values = values
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Values = params['Values']
+        end
+      end
+
+      # 镜像 CLS HighLightItem（高亮）
+      class ClsHighLightItem < TencentCloud::Common::AbstractModel
+        # @param Key: 高亮的日志字段名称
+        # @type Key: String
+        # @param Values: 高亮的关键词
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Values: Array
+
+        attr_accessor :Key, :Values
+
+        def initialize(key=nil, values=nil)
+          @Key = key
+          @Values = values
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Values = params['Values']
+        end
+      end
+
+      # 镜像 CLS HistogramInfo
+      class ClsHistogramInfo < TencentCloud::Common::AbstractModel
+        # @param Count: 统计周期内的日志条数
+        # @type Count: Integer
+        # @param BTime: 按 period 取整后的 unix timestamp，单位毫秒
+        # @type BTime: Integer
+
+        attr_accessor :Count, :BTime
+
+        def initialize(count=nil, btime=nil)
+          @Count = count
+          @BTime = btime
+        end
+
+        def deserialize(params)
+          @Count = params['Count']
+          @BTime = params['BTime']
+        end
+      end
+
+      # 镜像 CLS LogInfo（一条原始日志）
+      class ClsLogInfo < TencentCloud::Common::AbstractModel
+        # @param Time: 日志时间，单位 ms
+        # @type Time: Integer
+        # @param TopicId: 日志主题 ID
+        # @type TopicId: String
+        # @param TopicName: 日志主题名称
+        # @type TopicName: String
+        # @param Source: 日志来源 IP
+        # @type Source: String
+        # @param FileName: 日志文件名称
+        # @type FileName: String
+        # @param PkgId: 日志上报请求包的 ID
+        # @type PkgId: String
+        # @param PkgLogId: 请求包内日志的 ID
+        # @type PkgLogId: String
+        # @param HighLights: 符合检索条件的关键词，用于高亮
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HighLights: Array
+        # @param LogJson: 日志内容的 Json 序列化字符串
+        # @type LogJson: String
+        # @param HostName: 日志来源主机名称
+        # @type HostName: String
+        # @param RawLog: 原始日志（仅在日志创建索引异常时有值）
+        # @type RawLog: String
+        # @param IndexStatus: 日志创建索引异常原因（仅在日志创建索引异常时有值）
+        # @type IndexStatus: String
+
+        attr_accessor :Time, :TopicId, :TopicName, :Source, :FileName, :PkgId, :PkgLogId, :HighLights, :LogJson, :HostName, :RawLog, :IndexStatus
+
+        def initialize(time=nil, topicid=nil, topicname=nil, source=nil, filename=nil, pkgid=nil, pkglogid=nil, highlights=nil, logjson=nil, hostname=nil, rawlog=nil, indexstatus=nil)
+          @Time = time
+          @TopicId = topicid
+          @TopicName = topicname
+          @Source = source
+          @FileName = filename
+          @PkgId = pkgid
+          @PkgLogId = pkglogid
+          @HighLights = highlights
+          @LogJson = logjson
+          @HostName = hostname
+          @RawLog = rawlog
+          @IndexStatus = indexstatus
+        end
+
+        def deserialize(params)
+          @Time = params['Time']
+          @TopicId = params['TopicId']
+          @TopicName = params['TopicName']
+          @Source = params['Source']
+          @FileName = params['FileName']
+          @PkgId = params['PkgId']
+          @PkgLogId = params['PkgLogId']
+          unless params['HighLights'].nil?
+            @HighLights = []
+            params['HighLights'].each do |i|
+              clshighlightitem_tmp = ClsHighLightItem.new
+              clshighlightitem_tmp.deserialize(i)
+              @HighLights << clshighlightitem_tmp
+            end
+          end
+          @LogJson = params['LogJson']
+          @HostName = params['HostName']
+          @RawLog = params['RawLog']
+          @IndexStatus = params['IndexStatus']
+        end
+      end
+
+      # 镜像 CLS LogItem（分析结果 KV）
+      class ClsLogItem < TencentCloud::Common::AbstractModel
+        # @param Key: 日志 Key
+        # @type Key: String
+        # @param Value: 日志 Value
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
+      # 镜像 CLS LogItems
+      class ClsLogItems < TencentCloud::Common::AbstractModel
+        # @param Data: 分析结果返回的 KV 数据对
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+
+        attr_accessor :Data
+
+        def initialize(data=nil)
+          @Data = data
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              clslogitem_tmp = ClsLogItem.new
+              clslogitem_tmp.deserialize(i)
+              @Data << clslogitem_tmp
+            end
+          end
+        end
+      end
+
+      # 镜像 CLS LogsetInfo（日志集）
+      class ClsLogsetInfo < TencentCloud::Common::AbstractModel
+        # @param LogsetId: 日志集 ID
+        # @type LogsetId: String
+        # @param LogsetName: 日志集名称
+        # @type LogsetName: String
+        # @param CreateTime: 创建时间，格式 YYYY-MM-DD HH:MM:SS
+        # @type CreateTime: String
+        # @param AssumerUin: 非空则表示创建该日志集的服务方 Uin
+        # @type AssumerUin: Integer
+        # @param AssumerName: 云产品标识
+        # @type AssumerName: String
+        # @param Tags: 日志集绑定的标签
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param TopicCount: 日志集下日志主题的数目
+        # @type TopicCount: Integer
+        # @param RoleName: 非空则表示创建该日志集的服务方角色
+        # @type RoleName: String
+        # @param MetricTopicCount: 日志集下指标主题的数目
+        # @type MetricTopicCount: Integer
+
+        attr_accessor :LogsetId, :LogsetName, :CreateTime, :AssumerUin, :AssumerName, :Tags, :TopicCount, :RoleName, :MetricTopicCount
+
+        def initialize(logsetid=nil, logsetname=nil, createtime=nil, assumeruin=nil, assumername=nil, tags=nil, topiccount=nil, rolename=nil, metrictopiccount=nil)
+          @LogsetId = logsetid
+          @LogsetName = logsetname
+          @CreateTime = createtime
+          @AssumerUin = assumeruin
+          @AssumerName = assumername
+          @Tags = tags
+          @TopicCount = topiccount
+          @RoleName = rolename
+          @MetricTopicCount = metrictopiccount
+        end
+
+        def deserialize(params)
+          @LogsetId = params['LogsetId']
+          @LogsetName = params['LogsetName']
+          @CreateTime = params['CreateTime']
+          @AssumerUin = params['AssumerUin']
+          @AssumerName = params['AssumerName']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              clstag_tmp = ClsTag.new
+              clstag_tmp.deserialize(i)
+              @Tags << clstag_tmp
+            end
+          end
+          @TopicCount = params['TopicCount']
+          @RoleName = params['RoleName']
+          @MetricTopicCount = params['MetricTopicCount']
+        end
+      end
+
+      # 镜像 CLS MultiTopicSearchInformation
+      class ClsMultiTopicSearchInformation < TencentCloud::Common::AbstractModel
+        # @param TopicId: 要检索分析的日志主题 ID
+        # @type TopicId: String
+        # @param Context: 透传上次接口返回的 Context 值
+        # @type Context: String
+
+        attr_accessor :TopicId, :Context
+
+        def initialize(topicid=nil, context=nil)
+          @TopicId = topicid
+          @Context = context
+        end
+
+        def deserialize(params)
+          @TopicId = params['TopicId']
+          @Context = params['Context']
+        end
+      end
+
+      # 镜像 CLS SearchLogErrors
+      class ClsSearchLogErrors < TencentCloud::Common::AbstractModel
+        # @param TopicId: 日志主题 ID
+        # @type TopicId: String
+        # @param ErrorMsg: 错误信息
+        # @type ErrorMsg: String
+        # @param ErrorCodeStr: 错误码
+        # @type ErrorCodeStr: String
+
+        attr_accessor :TopicId, :ErrorMsg, :ErrorCodeStr
+
+        def initialize(topicid=nil, errormsg=nil, errorcodestr=nil)
+          @TopicId = topicid
+          @ErrorMsg = errormsg
+          @ErrorCodeStr = errorcodestr
+        end
+
+        def deserialize(params)
+          @TopicId = params['TopicId']
+          @ErrorMsg = params['ErrorMsg']
+          @ErrorCodeStr = params['ErrorCodeStr']
+        end
+      end
+
+      # 镜像 CLS SearchLogInfos
+      class ClsSearchLogInfos < TencentCloud::Common::AbstractModel
+        # @param TopicId: 日志主题 ID
+        # @type TopicId: String
+        # @param Period: 日志存储生命周期
+        # @type Period: Integer
+        # @param Context: 透传本次接口返回的 Context 值
+        # @type Context: String
+
+        attr_accessor :TopicId, :Period, :Context
+
+        def initialize(topicid=nil, period=nil, context=nil)
+          @TopicId = topicid
+          @Period = period
+          @Context = context
+        end
+
+        def deserialize(params)
+          @TopicId = params['TopicId']
+          @Period = params['Period']
+          @Context = params['Context']
+        end
+      end
+
+      # 镜像 CLS SearchLogTopics（多日志主题检索信息）
+      class ClsSearchLogTopics < TencentCloud::Common::AbstractModel
+        # @param Errors: 多日志主题检索对应的错误信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Errors: Array
+        # @param Infos: 多日志主题检索各日志主题信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Infos: Array
+
+        attr_accessor :Errors, :Infos
+
+        def initialize(errors=nil, infos=nil)
+          @Errors = errors
+          @Infos = infos
+        end
+
+        def deserialize(params)
+          unless params['Errors'].nil?
+            @Errors = []
+            params['Errors'].each do |i|
+              clssearchlogerrors_tmp = ClsSearchLogErrors.new
+              clssearchlogerrors_tmp.deserialize(i)
+              @Errors << clssearchlogerrors_tmp
+            end
+          end
+          unless params['Infos'].nil?
+            @Infos = []
+            params['Infos'].each do |i|
+              clssearchloginfos_tmp = ClsSearchLogInfos.new
+              clssearchloginfos_tmp.deserialize(i)
+              @Infos << clssearchloginfos_tmp
+            end
+          end
+        end
+      end
+
+      # 镜像 CLS Tag
+      class ClsTag < TencentCloud::Common::AbstractModel
+        # @param Key: 标签键
+        # @type Key: String
+        # @param Value: 标签值
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
+      # 镜像 CLS TopicExtendInfo（日志主题扩展信息）
+      class ClsTopicExtendInfo < TencentCloud::Common::AbstractModel
+        # @param AnonymousAccess: 日志主题免鉴权配置信息
+        # @type AnonymousAccess: :class:`Tencentcloud::Tione.v20211111.models.ClsAnonymousInfo`
+
+        attr_accessor :AnonymousAccess
+
+        def initialize(anonymousaccess=nil)
+          @AnonymousAccess = anonymousaccess
+        end
+
+        def deserialize(params)
+          unless params['AnonymousAccess'].nil?
+            @AnonymousAccess = ClsAnonymousInfo.new
+            @AnonymousAccess.deserialize(params['AnonymousAccess'])
+          end
+        end
+      end
+
+      # 镜像 CLS TopicInfo（日志/指标主题）
+      class ClsTopicInfo < TencentCloud::Common::AbstractModel
+        # @param LogsetId: 日志集 ID
+        # @type LogsetId: String
+        # @param TopicId: 主题 ID
+        # @type TopicId: String
+        # @param TopicName: 主题名称
+        # @type TopicName: String
+        # @param PartitionCount: 主题分区个数
+        # @type PartitionCount: Integer
+        # @param Index: 主题是否开启索引
+        # @type Index: Boolean
+        # @param AssumerUin: 非空则表示创建该日志主题的服务方 Uin
+        # @type AssumerUin: Integer
+        # @param AssumerName: 云产品标识
+        # @type AssumerName: String
+        # @param CreateTime: 创建时间，格式 yyyy-MM-dd HH:mm:ss
+        # @type CreateTime: String
+        # @param Status: 主题是否开启采集
+        # @type Status: Boolean
+        # @param Tags: 主题绑定的标签信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param RoleName: 非空则表示创建该日志主题的服务方使用的角色
+        # @type RoleName: String
+        # @param AutoSplit: 该主题是否开启自动分裂
+        # @type AutoSplit: Boolean
+        # @param MaxSplitPartitions: 开启自动分裂时允许的最大分区数
+        # @type MaxSplitPartitions: Integer
+        # @param StorageType: 主题的存储类型，hot/cold
+        # @type StorageType: String
+        # @param Period: 生命周期，单位天
+        # @type Period: Integer
+        # @param SubAssumerName: 云产品二级标识
+        # @type SubAssumerName: String
+        # @param Describes: 主题描述
+        # @type Describes: String
+        # @param HotPeriod: 日志沉降标准存储生命周期，0 为未开启
+        # @type HotPeriod: Integer
+        # @param KeyId: kms-cls 服务秘钥 id
+        # @type KeyId: String
+        # @param BizType: 主题类型，0:日志主题，1:指标主题
+        # @type BizType: Integer
+        # @param IsWebTracking: 免鉴权开关
+        # @type IsWebTracking: Boolean
+        # @param Extends: 日志主题扩展信息
+        # @type Extends: :class:`Tencentcloud::Tione.v20211111.models.ClsTopicExtendInfo`
+        # @param TopicAsyncTaskID: 异步迁移任务 ID
+        # @type TopicAsyncTaskID: String
+        # @param MigrationStatus: 异步迁移状态
+        # @type MigrationStatus: Integer
+        # @param EffectiveDate: 异步迁移完成后预计生效日期
+        # @type EffectiveDate: String
+        # @param IsSourceFrom: 是否开启记录公网来源 ip 和服务端接收时间
+        # @type IsSourceFrom: Boolean
+        # @param BillingMode: 当前计费模式
+        # @type BillingMode: Integer
+        # @param NewBillingMode: 异步任务成功后的新计费模式
+        # @type NewBillingMode: Integer
+
+        attr_accessor :LogsetId, :TopicId, :TopicName, :PartitionCount, :Index, :AssumerUin, :AssumerName, :CreateTime, :Status, :Tags, :RoleName, :AutoSplit, :MaxSplitPartitions, :StorageType, :Period, :SubAssumerName, :Describes, :HotPeriod, :KeyId, :BizType, :IsWebTracking, :Extends, :TopicAsyncTaskID, :MigrationStatus, :EffectiveDate, :IsSourceFrom, :BillingMode, :NewBillingMode
+
+        def initialize(logsetid=nil, topicid=nil, topicname=nil, partitioncount=nil, index=nil, assumeruin=nil, assumername=nil, createtime=nil, status=nil, tags=nil, rolename=nil, autosplit=nil, maxsplitpartitions=nil, storagetype=nil, period=nil, subassumername=nil, describes=nil, hotperiod=nil, keyid=nil, biztype=nil, iswebtracking=nil, extends=nil, topicasynctaskid=nil, migrationstatus=nil, effectivedate=nil, issourcefrom=nil, billingmode=nil, newbillingmode=nil)
+          @LogsetId = logsetid
+          @TopicId = topicid
+          @TopicName = topicname
+          @PartitionCount = partitioncount
+          @Index = index
+          @AssumerUin = assumeruin
+          @AssumerName = assumername
+          @CreateTime = createtime
+          @Status = status
+          @Tags = tags
+          @RoleName = rolename
+          @AutoSplit = autosplit
+          @MaxSplitPartitions = maxsplitpartitions
+          @StorageType = storagetype
+          @Period = period
+          @SubAssumerName = subassumername
+          @Describes = describes
+          @HotPeriod = hotperiod
+          @KeyId = keyid
+          @BizType = biztype
+          @IsWebTracking = iswebtracking
+          @Extends = extends
+          @TopicAsyncTaskID = topicasynctaskid
+          @MigrationStatus = migrationstatus
+          @EffectiveDate = effectivedate
+          @IsSourceFrom = issourcefrom
+          @BillingMode = billingmode
+          @NewBillingMode = newbillingmode
+        end
+
+        def deserialize(params)
+          @LogsetId = params['LogsetId']
+          @TopicId = params['TopicId']
+          @TopicName = params['TopicName']
+          @PartitionCount = params['PartitionCount']
+          @Index = params['Index']
+          @AssumerUin = params['AssumerUin']
+          @AssumerName = params['AssumerName']
+          @CreateTime = params['CreateTime']
+          @Status = params['Status']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              clstag_tmp = ClsTag.new
+              clstag_tmp.deserialize(i)
+              @Tags << clstag_tmp
+            end
+          end
+          @RoleName = params['RoleName']
+          @AutoSplit = params['AutoSplit']
+          @MaxSplitPartitions = params['MaxSplitPartitions']
+          @StorageType = params['StorageType']
+          @Period = params['Period']
+          @SubAssumerName = params['SubAssumerName']
+          @Describes = params['Describes']
+          @HotPeriod = params['HotPeriod']
+          @KeyId = params['KeyId']
+          @BizType = params['BizType']
+          @IsWebTracking = params['IsWebTracking']
+          unless params['Extends'].nil?
+            @Extends = ClsTopicExtendInfo.new
+            @Extends.deserialize(params['Extends'])
+          end
+          @TopicAsyncTaskID = params['TopicAsyncTaskID']
+          @MigrationStatus = params['MigrationStatus']
+          @EffectiveDate = params['EffectiveDate']
+          @IsSourceFrom = params['IsSourceFrom']
+          @BillingMode = params['BillingMode']
+          @NewBillingMode = params['NewBillingMode']
+        end
+      end
+
       # 代码仓库配置
       class CodeRepoConfig < TencentCloud::Common::AbstractModel
         # @param Id: 代码仓库Id
@@ -548,6 +1641,601 @@ module TencentCloud
         def deserialize(params)
           @Id = params['Id']
           @TargetPath = params['TargetPath']
+        end
+      end
+
+      # 指定某个分组使用哪个执行记录作为当前对比对象
+      class ComparisonCurrentTaskSelection < TencentCloud::Common::AbstractModel
+        # @param Model: 模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        # @type Category: String
+        # @param EvaluationTemplateId: 评测模板ID，与模型身份、评测类别共同定位一个对比分组
+        # @type EvaluationTemplateId: String
+        # @param TaskId: 该分组使用的执行记录ID；必须落在该分组的候选执行记录里，否则报参数错误
+        # @type TaskId: String
+        # @param ModelIndex: 必须使用 Context 为当前 TaskId 返回的值，从 0 开始
+        # @type ModelIndex: Integer
+
+        attr_accessor :Model, :Category, :EvaluationTemplateId, :TaskId, :ModelIndex
+
+        def initialize(model=nil, category=nil, evaluationtemplateid=nil, taskid=nil, modelindex=nil)
+          @Model = model
+          @Category = category
+          @EvaluationTemplateId = evaluationtemplateid
+          @TaskId = taskid
+          @ModelIndex = modelindex
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          @Category = params['Category']
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+          @TaskId = params['TaskId']
+          @ModelIndex = params['ModelIndex']
+        end
+      end
+
+      # 对比中定位评测项的键；效果评测为类别加评测项ID，性能评测额外包含压测配置名称
+      class ComparisonEvaluationSetKey < TencentCloud::Common::AbstractModel
+        # @param Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        # @type Category: String
+        # @param EvaluationSetId: 评测项ID
+        # @type EvaluationSetId: String
+        # @param EvaluationSetName: 评测项名称，仅用于展示 同一评测项在不同历史基线中保存了不同名称时，取更新时间最新的基线中的名称
+        # @type EvaluationSetName: String
+        # @param ConfigName: 压测配置名称，用于区分同一评测集下的不同压测配置 性能评测填写；效果评测恒为空。历史数据没有配置名称时为空，按空配置参与比较
+        # @type ConfigName: String
+
+        attr_accessor :Category, :EvaluationSetId, :EvaluationSetName, :ConfigName
+
+        def initialize(category=nil, evaluationsetid=nil, evaluationsetname=nil, configname=nil)
+          @Category = category
+          @EvaluationSetId = evaluationsetid
+          @EvaluationSetName = evaluationsetname
+          @ConfigName = configname
+        end
+
+        def deserialize(params)
+          @Category = params['Category']
+          @EvaluationSetId = params['EvaluationSetId']
+          @EvaluationSetName = params['EvaluationSetName']
+          @ConfigName = params['ConfigName']
+        end
+      end
+
+      # 任务报告对比的评测项选项，含是否为共同评测项及其指标选项
+      class ComparisonEvaluationSetOption < TencentCloud::Common::AbstractModel
+        # @param Key: 效果评测的键为 Category 加评测项ID，性能评测额外包含压测配置名称
+        # @type Key: :class:`Tencentcloud::Tione.v20211111.models.ComparisonEvaluationSetKey`
+        # @param MetricOptions: 该评测项下的可选指标
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricOptions: Array
+        # @param IsCommon: 是否为共同评测集：该评测类型下全部已选模型的 CurrentTask 都存在这个评测集键 交集按评测类型分别计算，不跨类型求交，否则混选效果和性能基线时必然为空
+        # @type IsCommon: Boolean
+        # @param DefaultSelected: 每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+        # @type DefaultSelected: Boolean
+
+        attr_accessor :Key, :MetricOptions, :IsCommon, :DefaultSelected
+
+        def initialize(key=nil, metricoptions=nil, iscommon=nil, defaultselected=nil)
+          @Key = key
+          @MetricOptions = metricoptions
+          @IsCommon = iscommon
+          @DefaultSelected = defaultselected
+        end
+
+        def deserialize(params)
+          unless params['Key'].nil?
+            @Key = ComparisonEvaluationSetKey.new
+            @Key.deserialize(params['Key'])
+          end
+          unless params['MetricOptions'].nil?
+            @MetricOptions = []
+            params['MetricOptions'].each do |i|
+              comparisonmetricoption_tmp = ComparisonMetricOption.new
+              comparisonmetricoption_tmp.deserialize(i)
+              @MetricOptions << comparisonmetricoption_tmp
+            end
+          end
+          @IsCommon = params['IsCommon']
+          @DefaultSelected = params['DefaultSelected']
+        end
+      end
+
+      # 单个评测项下的对比指标结果
+      class ComparisonEvaluationSetResult < TencentCloud::Common::AbstractModel
+        # @param EvaluationSet: 该组指标所属的评测项
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.ComparisonEvaluationSetKey`
+        # @param Metrics: 该评测项下的指标取值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Metrics: Array
+
+        attr_accessor :EvaluationSet, :Metrics
+
+        def initialize(evaluationset=nil, metrics=nil)
+          @EvaluationSet = evaluationset
+          @Metrics = metrics
+        end
+
+        def deserialize(params)
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = ComparisonEvaluationSetKey.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+          unless params['Metrics'].nil?
+            @Metrics = []
+            params['Metrics'].each do |i|
+              comparisonmetricresult_tmp = ComparisonMetricResult.new
+              comparisonmetricresult_tmp.deserialize(i)
+              @Metrics << comparisonmetricresult_tmp
+            end
+          end
+        end
+      end
+
+      # 查询对比结果时指定的评测项及其指标名称
+      class ComparisonEvaluationSetSelection < TencentCloud::Common::AbstractModel
+        # @param EvaluationSet: 评测项键；其中 Category 必须与执行记录的评测类别一致，否则报参数错误
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.ComparisonEvaluationSetKey`
+        # @param MetricNames: 该评测项下要查询的指标名称；只返回请求指标与该评测项候选指标的交集
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricNames: Array
+
+        attr_accessor :EvaluationSet, :MetricNames
+
+        def initialize(evaluationset=nil, metricnames=nil)
+          @EvaluationSet = evaluationset
+          @MetricNames = metricnames
+        end
+
+        def deserialize(params)
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = ComparisonEvaluationSetKey.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+          @MetricNames = params['MetricNames']
+        end
+      end
+
+      # 任务报告对比中某个评测项下的可选指标
+      class ComparisonMetricOption < TencentCloud::Common::AbstractModel
+        # @param Name: 指标名称
+        # @type Name: String
+        # @param Unit: 指标单位；效果指标取落库结果里的单位，性能指标按既有约定含在指标名中，此时为空
+        # @type Unit: String
+
+        attr_accessor :Name, :Unit
+
+        def initialize(name=nil, unit=nil)
+          @Name = name
+          @Unit = unit
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Unit = params['Unit']
+        end
+      end
+
+      # 基线对比的扁平指标点，一条记录表示某基线在某评测项某指标上的取值
+      class ComparisonMetricPoint < TencentCloud::Common::AbstractModel
+        # @param BaselineId: 该指标点来自哪条基线
+        # @type BaselineId: String
+        # @param Model: 该基线的模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param EvaluationSet: 该指标点所属的评测项
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.ComparisonEvaluationSetKey`
+        # @param MetricName: 指标名称
+        # @type MetricName: String
+        # @param Value: 指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+        # @type Value: Float
+        # @param Unit: 指标单位，基线对比中恒为空，单位按既有约定包含在 MetricName 中
+        # @type Unit: String
+        # @param IsInvalid: 值是否缺失 true: 该基线在这个评测集下没有这个指标，Value 为零值，不能当作真实值 0 false: Value 是基线中保存的真实值
+        # @type IsInvalid: Boolean
+
+        attr_accessor :BaselineId, :Model, :EvaluationSet, :MetricName, :Value, :Unit, :IsInvalid
+
+        def initialize(baselineid=nil, model=nil, evaluationset=nil, metricname=nil, value=nil, unit=nil, isinvalid=nil)
+          @BaselineId = baselineid
+          @Model = model
+          @EvaluationSet = evaluationset
+          @MetricName = metricname
+          @Value = value
+          @Unit = unit
+          @IsInvalid = isinvalid
+        end
+
+        def deserialize(params)
+          @BaselineId = params['BaselineId']
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = ComparisonEvaluationSetKey.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+          @MetricName = params['MetricName']
+          @Value = params['Value']
+          @Unit = params['Unit']
+          @IsInvalid = params['IsInvalid']
+        end
+      end
+
+      # 单个指标的对比取值；缺失时 IsInvalid 为 true 且取值为零值
+      class ComparisonMetricResult < TencentCloud::Common::AbstractModel
+        # @param MetricName: 指标名称
+        # @type MetricName: String
+        # @param Value: 指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+        # @type Value: Float
+        # @param Unit: 指标单位；性能指标按既有约定含在指标名中，此时为空
+        # @type Unit: String
+        # @param IsInvalid: 值是否缺失 true: 请求的指标在结果中不存在，或性能结果文件缺失，Value 为零值 false: Value 是结果中的真实值
+        # @type IsInvalid: Boolean
+
+        attr_accessor :MetricName, :Value, :Unit, :IsInvalid
+
+        def initialize(metricname=nil, value=nil, unit=nil, isinvalid=nil)
+          @MetricName = metricname
+          @Value = value
+          @Unit = unit
+          @IsInvalid = isinvalid
+        end
+
+        def deserialize(params)
+          @MetricName = params['MetricName']
+          @Value = params['Value']
+          @Unit = params['Unit']
+          @IsInvalid = params['IsInvalid']
+        end
+      end
+
+      # 模型对比中的模型身份；供应商、模型名称、版本、卡型四个字段按原值共同确定一个模型
+      class ComparisonModelIdentity < TencentCloud::Common::AbstractModel
+        # @param SupplierName: 供应商名称，取基线中保存的快照，不读取配置管理中的模型当前值
+        # @type SupplierName: String
+        # @param ModelName: 模型名称
+        # @type ModelName: String
+        # @param Version: 模型版本，历史基线为空时按空值参与匹配，不与非空值合并
+        # @type Version: String
+        # @param GPUType: 模型卡型，历史基线为空时按空值参与匹配，不与非空值合并
+        # @type GPUType: String
+
+        attr_accessor :SupplierName, :ModelName, :Version, :GPUType
+
+        def initialize(suppliername=nil, modelname=nil, version=nil, gputype=nil)
+          @SupplierName = suppliername
+          @ModelName = modelname
+          @Version = version
+          @GPUType = gputype
+        end
+
+        def deserialize(params)
+          @SupplierName = params['SupplierName']
+          @ModelName = params['ModelName']
+          @Version = params['Version']
+          @GPUType = params['GPUType']
+        end
+      end
+
+      # 显式模板模式下某个模型身份选中的评测模板
+      class ComparisonModelTemplateSelection < TencentCloud::Common::AbstractModel
+        # @param Model: 模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param EvaluationTemplateIds: 显式选择；空列表表示该模型明确不选择任何模板
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationTemplateIds: Array
+
+        attr_accessor :Model, :EvaluationTemplateIds
+
+        def initialize(model=nil, evaluationtemplateids=nil)
+          @Model = model
+          @EvaluationTemplateIds = evaluationtemplateids
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          @EvaluationTemplateIds = params['EvaluationTemplateIds']
+        end
+      end
+
+      # 初始化模式下返回的模型身份及其关联的全部评测模板
+      class ComparisonModelTemplates < TencentCloud::Common::AbstractModel
+        # @param Model: 模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param Templates: 该模型身份关联的全部评测模板
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Templates: Array
+
+        attr_accessor :Model, :Templates
+
+        def initialize(model=nil, templates=nil)
+          @Model = model
+          @Templates = templates
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          unless params['Templates'].nil?
+            @Templates = []
+            params['Templates'].each do |i|
+              comparisontemplatebrief_tmp = ComparisonTemplateBrief.new
+              comparisontemplatebrief_tmp.deserialize(i)
+              @Templates << comparisontemplatebrief_tmp
+            end
+          end
+        end
+      end
+
+      # 按模型身份、评测类别和评测模板划分的对比分组，含当前执行记录与全部候选执行记录
+      class ComparisonTaskGroup < TencentCloud::Common::AbstractModel
+        # @param Model: 模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        # @type Category: String
+        # @param Template: 该分组使用的评测模板
+        # @type Template: :class:`Tencentcloud::Tione.v20211111.models.ComparisonTemplateBrief`
+        # @param CurrentTask: 当前用于对比的执行记录；请求未指定时取该分组排序第一的执行记录
+        # @type CurrentTask: :class:`Tencentcloud::Tione.v20211111.models.ComparisonTaskOption`
+        # @param Tasks: 当前分组全部有权限、状态为 COMPLETED 的 execution 元信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tasks: Array
+
+        attr_accessor :Model, :Category, :Template, :CurrentTask, :Tasks
+
+        def initialize(model=nil, category=nil, template=nil, currenttask=nil, tasks=nil)
+          @Model = model
+          @Category = category
+          @Template = template
+          @CurrentTask = currenttask
+          @Tasks = tasks
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          @Category = params['Category']
+          unless params['Template'].nil?
+            @Template = ComparisonTemplateBrief.new
+            @Template.deserialize(params['Template'])
+          end
+          unless params['CurrentTask'].nil?
+            @CurrentTask = ComparisonTaskOption.new
+            @CurrentTask.deserialize(params['CurrentTask'])
+          end
+          unless params['Tasks'].nil?
+            @Tasks = []
+            params['Tasks'].each do |i|
+              comparisontaskoption_tmp = ComparisonTaskOption.new
+              comparisontaskoption_tmp.deserialize(i)
+              @Tasks << comparisontaskoption_tmp
+            end
+          end
+        end
+      end
+
+      # 可选执行记录的元信息；同一模型在不同执行记录中的模型下标可以不同
+      class ComparisonTaskOption < TencentCloud::Common::AbstractModel
+        # @param TaskId: 执行记录ID
+        # @type TaskId: String
+        # @param MainTaskId: 该执行记录所属的逻辑任务ID
+        # @type MainTaskId: String
+        # @param ModelIndex: 是该 TaskId 中的模型下标，从 0 开始 同一模型在不同 execution 中的下标可以不同，前端必须原样回传，不能跨 execution 复用 与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+        # @type ModelIndex: Integer
+        # @param Model: 该执行记录中这个下标对应的模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        # @type Category: String
+        # @param EvaluationTemplateId: 该执行记录使用的评测模板ID
+        # @type EvaluationTemplateId: String
+        # @param EvaluationTemplateName: 评测模板名称快照，查不到时为空，由前端退回展示模板ID
+        # @type EvaluationTemplateName: String
+        # @param TaskName: 任务名称
+        # @type TaskName: String
+        # @param EndTime: 执行记录结束时间
+        # @type EndTime: String
+        # @param ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        # @type ExecutionSeq: Integer
+
+        attr_accessor :TaskId, :MainTaskId, :ModelIndex, :Model, :Category, :EvaluationTemplateId, :EvaluationTemplateName, :TaskName, :EndTime, :ExecutionSeq
+
+        def initialize(taskid=nil, maintaskid=nil, modelindex=nil, model=nil, category=nil, evaluationtemplateid=nil, evaluationtemplatename=nil, taskname=nil, endtime=nil, executionseq=nil)
+          @TaskId = taskid
+          @MainTaskId = maintaskid
+          @ModelIndex = modelindex
+          @Model = model
+          @Category = category
+          @EvaluationTemplateId = evaluationtemplateid
+          @EvaluationTemplateName = evaluationtemplatename
+          @TaskName = taskname
+          @EndTime = endtime
+          @ExecutionSeq = executionseq
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @MainTaskId = params['MainTaskId']
+          @ModelIndex = params['ModelIndex']
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          @Category = params['Category']
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+          @EvaluationTemplateName = params['EvaluationTemplateName']
+          @TaskName = params['TaskName']
+          @EndTime = params['EndTime']
+          @ExecutionSeq = params['ExecutionSeq']
+        end
+      end
+
+      # 单个执行记录中单个模型的对比结果
+      class ComparisonTaskResult < TencentCloud::Common::AbstractModel
+        # @param TaskId: 执行记录ID
+        # @type TaskId: String
+        # @param MainTaskId: 该执行记录所属的逻辑任务ID
+        # @type MainTaskId: String
+        # @param ModelIndex: 该执行记录中的模型下标，从 0 开始，与请求原样对应
+        # @type ModelIndex: Integer
+        # @param Model: 该下标对应的模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param EvaluationSetResults: 按评测项组织的指标结果
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSetResults: Array
+
+        attr_accessor :TaskId, :MainTaskId, :ModelIndex, :Model, :EvaluationSetResults
+
+        def initialize(taskid=nil, maintaskid=nil, modelindex=nil, model=nil, evaluationsetresults=nil)
+          @TaskId = taskid
+          @MainTaskId = maintaskid
+          @ModelIndex = modelindex
+          @Model = model
+          @EvaluationSetResults = evaluationsetresults
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @MainTaskId = params['MainTaskId']
+          @ModelIndex = params['ModelIndex']
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          unless params['EvaluationSetResults'].nil?
+            @EvaluationSetResults = []
+            params['EvaluationSetResults'].each do |i|
+              comparisonevaluationsetresult_tmp = ComparisonEvaluationSetResult.new
+              comparisonevaluationsetresult_tmp.deserialize(i)
+              @EvaluationSetResults << comparisonevaluationsetresult_tmp
+            end
+          end
+        end
+      end
+
+      # 查询对比结果时指定的执行记录、模型下标与评测项指标范围
+      class ComparisonTaskSelection < TencentCloud::Common::AbstractModel
+        # @param TaskId: 执行记录ID
+        # @type TaskId: String
+        # @param ModelIndex: 必须原样使用 Context 为当前 TaskId 返回的值，不能由前端计算或跨 execution 复用 从 0 开始，与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+        # @type ModelIndex: Integer
+        # @param EvaluationSetSelections: 该模型要查询的评测项与指标范围
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSetSelections: Array
+
+        attr_accessor :TaskId, :ModelIndex, :EvaluationSetSelections
+
+        def initialize(taskid=nil, modelindex=nil, evaluationsetselections=nil)
+          @TaskId = taskid
+          @ModelIndex = modelindex
+          @EvaluationSetSelections = evaluationsetselections
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @ModelIndex = params['ModelIndex']
+          unless params['EvaluationSetSelections'].nil?
+            @EvaluationSetSelections = []
+            params['EvaluationSetSelections'].each do |i|
+              comparisonevaluationsetselection_tmp = ComparisonEvaluationSetSelection.new
+              comparisonevaluationsetselection_tmp.deserialize(i)
+              @EvaluationSetSelections << comparisonevaluationsetselection_tmp
+            end
+          end
+        end
+      end
+
+      # 模型对比中的评测模板摘要
+      class ComparisonTemplateBrief < TencentCloud::Common::AbstractModel
+        # @param EvaluationTemplateId: 评测模板ID
+        # @type EvaluationTemplateId: String
+        # @param Name: 评测模板名称，取任务创建时的名称快照；模板改名或删除后仍按创建时的名称展示
+        # @type Name: String
+        # @param Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        # @type Category: String
+
+        attr_accessor :EvaluationTemplateId, :Name, :Category
+
+        def initialize(evaluationtemplateid=nil, name=nil, category=nil)
+          @EvaluationTemplateId = evaluationtemplateid
+          @Name = name
+          @Category = category
+        end
+
+        def deserialize(params)
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+          @Name = params['Name']
+          @Category = params['Category']
+        end
+      end
+
+      # 模型性能评测多并发模式配置
+      class ConcurrencyTestConfig < TencentCloud::Common::AbstractModel
+        # @param TestMethod: 测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量），默认 `BY_DURATION`
+        # @type TestMethod: String
+        # @param Concurrency: 并发数
+        # @type Concurrency: Array
+        # @param ContextLength: 上下文上限长度
+        # @type ContextLength: Integer
+        # @param InputTokenNumber: 输入长度（Token 数）
+        # @type InputTokenNumber: Integer
+        # @param OutputTokenNumber: 输出长度（Token 数）
+        # @type OutputTokenNumber: Integer
+        # @param DurationInSeconds: 评测持续时间（秒），TestMethod 为 `BY_DURATION` 时生效
+        # @type DurationInSeconds: Integer
+        # @param RequestNumber: 请求数（与并发数对应），TestMethod 为 `BY_REQUEST_COUNT` 时生效
+        # @type RequestNumber: Array
+        # @param WarmupConfig: 预热配置
+        # @type WarmupConfig: :class:`Tencentcloud::Tione.v20211111.models.WarmupConfig`
+        # @param StoppingCondition: 终止条件
+        # @type StoppingCondition: :class:`Tencentcloud::Tione.v20211111.models.EvaluationStoppingCondition`
+        # @param SendingStrategy: 发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+        # @type SendingStrategy: String
+
+        attr_accessor :TestMethod, :Concurrency, :ContextLength, :InputTokenNumber, :OutputTokenNumber, :DurationInSeconds, :RequestNumber, :WarmupConfig, :StoppingCondition, :SendingStrategy
+
+        def initialize(testmethod=nil, concurrency=nil, contextlength=nil, inputtokennumber=nil, outputtokennumber=nil, durationinseconds=nil, requestnumber=nil, warmupconfig=nil, stoppingcondition=nil, sendingstrategy=nil)
+          @TestMethod = testmethod
+          @Concurrency = concurrency
+          @ContextLength = contextlength
+          @InputTokenNumber = inputtokennumber
+          @OutputTokenNumber = outputtokennumber
+          @DurationInSeconds = durationinseconds
+          @RequestNumber = requestnumber
+          @WarmupConfig = warmupconfig
+          @StoppingCondition = stoppingcondition
+          @SendingStrategy = sendingstrategy
+        end
+
+        def deserialize(params)
+          @TestMethod = params['TestMethod']
+          @Concurrency = params['Concurrency']
+          @ContextLength = params['ContextLength']
+          @InputTokenNumber = params['InputTokenNumber']
+          @OutputTokenNumber = params['OutputTokenNumber']
+          @DurationInSeconds = params['DurationInSeconds']
+          @RequestNumber = params['RequestNumber']
+          unless params['WarmupConfig'].nil?
+            @WarmupConfig = WarmupConfig.new
+            @WarmupConfig.deserialize(params['WarmupConfig'])
+          end
+          unless params['StoppingCondition'].nil?
+            @StoppingCondition = EvaluationStoppingCondition.new
+            @StoppingCondition.deserialize(params['StoppingCondition'])
+          end
+          @SendingStrategy = params['SendingStrategy']
         end
       end
 
@@ -651,6 +2339,92 @@ module TencentCloud
           @Region = params['Region']
           @Paths = params['Paths']
           @MountParams = params['MountParams']
+        end
+      end
+
+      # CreateAggregatedMetricConfig请求参数结构体
+      class CreateAggregatedMetricConfigRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param AggregatedMetricConfig: 聚合指标配置
+        # @type AggregatedMetricConfig: :class:`Tencentcloud::Tione.v20211111.models.AggregatedMetricConfig`
+
+        attr_accessor :TiProjectId, :AggregatedMetricConfig
+
+        def initialize(tiprojectid=nil, aggregatedmetricconfig=nil)
+          @TiProjectId = tiprojectid
+          @AggregatedMetricConfig = aggregatedmetricconfig
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['AggregatedMetricConfig'].nil?
+            @AggregatedMetricConfig = AggregatedMetricConfig.new
+            @AggregatedMetricConfig.deserialize(params['AggregatedMetricConfig'])
+          end
+        end
+      end
+
+      # CreateAggregatedMetricConfig返回参数结构体
+      class CreateAggregatedMetricConfigResponse < TencentCloud::Common::AbstractModel
+        # @param AggregatedMetricConfigId: 聚合指标配置ID
+        # @type AggregatedMetricConfigId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AggregatedMetricConfigId, :RequestId
+
+        def initialize(aggregatedmetricconfigid=nil, requestid=nil)
+          @AggregatedMetricConfigId = aggregatedmetricconfigid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @AggregatedMetricConfigId = params['AggregatedMetricConfigId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateBaseline请求参数结构体
+      class CreateBaselineRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Baseline: <p>基线标准</p>
+        # @type Baseline: :class:`Tencentcloud::Tione.v20211111.models.Baseline`
+
+        attr_accessor :TiProjectId, :Baseline
+
+        def initialize(tiprojectid=nil, baseline=nil)
+          @TiProjectId = tiprojectid
+          @Baseline = baseline
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Baseline'].nil?
+            @Baseline = Baseline.new
+            @Baseline.deserialize(params['Baseline'])
+          end
+        end
+      end
+
+      # CreateBaseline返回参数结构体
+      class CreateBaselineResponse < TencentCloud::Common::AbstractModel
+        # @param BaselineId: <p>基线标准ID</p>
+        # @type BaselineId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BaselineId, :RequestId
+
+        def initialize(baselineid=nil, requestid=nil)
+          @BaselineId = baselineid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BaselineId = params['BaselineId']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -840,6 +2614,282 @@ module TencentCloud
 
         def deserialize(params)
           @DatasetId = params['DatasetId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEvaluationCustomSpec请求参数结构体
+      class CreateEvaluationCustomSpecRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param CustomSpec: 任务配置
+        # @type CustomSpec: :class:`Tencentcloud::Tione.v20211111.models.EvaluationCustomSpec`
+
+        attr_accessor :TiProjectId, :CustomSpec
+
+        def initialize(tiprojectid=nil, customspec=nil)
+          @TiProjectId = tiprojectid
+          @CustomSpec = customspec
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['CustomSpec'].nil?
+            @CustomSpec = EvaluationCustomSpec.new
+            @CustomSpec.deserialize(params['CustomSpec'])
+          end
+        end
+      end
+
+      # CreateEvaluationCustomSpec返回参数结构体
+      class CreateEvaluationCustomSpecResponse < TencentCloud::Common::AbstractModel
+        # @param SpecId: 用户任务配置ID
+        # @type SpecId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SpecId, :RequestId
+
+        def initialize(specid=nil, requestid=nil)
+          @SpecId = specid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SpecId = params['SpecId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEvaluationDatasetMetrics请求参数结构体
+      class CreateEvaluationDatasetMetricsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param DatasetMetricsId: ID指标和数据集
+        # @type DatasetMetricsId: String
+        # @param UserMetrics: 该数据集包含的指标配置
+        # @type UserMetrics: Array
+
+        attr_accessor :TiProjectId, :DatasetMetricsId, :UserMetrics
+
+        def initialize(tiprojectid=nil, datasetmetricsid=nil, usermetrics=nil)
+          @TiProjectId = tiprojectid
+          @DatasetMetricsId = datasetmetricsid
+          @UserMetrics = usermetrics
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @DatasetMetricsId = params['DatasetMetricsId']
+          unless params['UserMetrics'].nil?
+            @UserMetrics = []
+            params['UserMetrics'].each do |i|
+              evaluationmetricconfig_tmp = EvaluationMetricConfig.new
+              evaluationmetricconfig_tmp.deserialize(i)
+              @UserMetrics << evaluationmetricconfig_tmp
+            end
+          end
+        end
+      end
+
+      # CreateEvaluationDatasetMetrics返回参数结构体
+      class CreateEvaluationDatasetMetricsResponse < TencentCloud::Common::AbstractModel
+        # @param DatasetMetricsId: 该数据集-指标配置的ID
+        # @type DatasetMetricsId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatasetMetricsId, :RequestId
+
+        def initialize(datasetmetricsid=nil, requestid=nil)
+          @DatasetMetricsId = datasetmetricsid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatasetMetricsId = params['DatasetMetricsId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEvaluationJudgeTemplate请求参数结构体
+      class CreateEvaluationJudgeTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Name: 模板名称
+        # @type Name: String
+        # @param Content: 模板内容
+        # @type Content: String
+        # @param NodeType: 模板类型，包含前处理、后处理与打分三种类型
+        # @type NodeType: String
+
+        attr_accessor :TiProjectId, :Name, :Content, :NodeType
+
+        def initialize(tiprojectid=nil, name=nil, content=nil, nodetype=nil)
+          @TiProjectId = tiprojectid
+          @Name = name
+          @Content = content
+          @NodeType = nodetype
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @Name = params['Name']
+          @Content = params['Content']
+          @NodeType = params['NodeType']
+        end
+      end
+
+      # CreateEvaluationJudgeTemplate返回参数结构体
+      class CreateEvaluationJudgeTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param TemplateId: 打分模板ID
+        # @type TemplateId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TemplateId, :RequestId
+
+        def initialize(templateid=nil, requestid=nil)
+          @TemplateId = templateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEvaluationModelInfo请求参数结构体
+      class CreateEvaluationModelInfoRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Supplier: 供应商及其下的模型列表；ModelInfoList 至少一个元素
+        # @type Supplier: :class:`Tencentcloud::Tione.v20211111.models.Supplier`
+
+        attr_accessor :TiProjectId, :Supplier
+
+        def initialize(tiprojectid=nil, supplier=nil)
+          @TiProjectId = tiprojectid
+          @Supplier = supplier
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Supplier'].nil?
+            @Supplier = Supplier.new
+            @Supplier.deserialize(params['Supplier'])
+          end
+        end
+      end
+
+      # CreateEvaluationModelInfo返回参数结构体
+      class CreateEvaluationModelInfoResponse < TencentCloud::Common::AbstractModel
+        # @param SupplierId: 新建的供应商 ID
+        # @type SupplierId: String
+        # @param ModelInfoIds: 新建的模型 ID 列表，顺序与请求的 ModelInfoList 一致
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelInfoIds: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SupplierId, :ModelInfoIds, :RequestId
+
+        def initialize(supplierid=nil, modelinfoids=nil, requestid=nil)
+          @SupplierId = supplierid
+          @ModelInfoIds = modelinfoids
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SupplierId = params['SupplierId']
+          @ModelInfoIds = params['ModelInfoIds']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEvaluationSet请求参数结构体
+      class CreateEvaluationSetRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param EvaluationSet: <p>评测项</p>
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.EvaluationSet`
+
+        attr_accessor :TiProjectId, :EvaluationSet
+
+        def initialize(tiprojectid=nil, evaluationset=nil)
+          @TiProjectId = tiprojectid
+          @EvaluationSet = evaluationset
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = EvaluationSet.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+        end
+      end
+
+      # CreateEvaluationSet返回参数结构体
+      class CreateEvaluationSetResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationSetId: <p>评测项ID</p>
+        # @type EvaluationSetId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationSetId, :RequestId
+
+        def initialize(evaluationsetid=nil, requestid=nil)
+          @EvaluationSetId = evaluationsetid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationSetId = params['EvaluationSetId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEvaluationTemplate请求参数结构体
+      class CreateEvaluationTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param EvaluationTemplate: <p>评测模板</p>
+        # @type EvaluationTemplate: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTemplate`
+
+        attr_accessor :TiProjectId, :EvaluationTemplate
+
+        def initialize(tiprojectid=nil, evaluationtemplate=nil)
+          @TiProjectId = tiprojectid
+          @EvaluationTemplate = evaluationtemplate
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['EvaluationTemplate'].nil?
+            @EvaluationTemplate = EvaluationTemplate.new
+            @EvaluationTemplate.deserialize(params['EvaluationTemplate'])
+          end
+        end
+      end
+
+      # CreateEvaluationTemplate返回参数结构体
+      class CreateEvaluationTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationTemplateId: <p>评测模板ID</p>
+        # @type EvaluationTemplateId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationTemplateId, :RequestId
+
+        def initialize(evaluationtemplateid=nil, requestid=nil)
+          @EvaluationTemplateId = evaluationtemplateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationTemplateId = params['EvaluationTemplateId']
           @RequestId = params['RequestId']
         end
       end
@@ -1546,6 +3596,261 @@ module TencentCloud
         end
       end
 
+      # CreateObjectiveEvaluationDraft请求参数结构体
+      class CreateObjectiveEvaluationDraftRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务ID（如果是基于已创建的草稿进行编辑，保存时需要填写TaskId）
+        # @type TaskId: String
+        # @param Name: 用户创建草稿时需要提供名称，以重名校验
+        # @type Name: String
+        # @param Content: 草稿内容，完全由前端解析、控制的字符串，后端不作修改
+        # @type Content: String
+        # @param Tags: 标签
+        # @type Tags: Array
+
+        attr_accessor :TiProjectId, :TaskId, :Name, :Content, :Tags
+
+        def initialize(tiprojectid=nil, taskid=nil, name=nil, content=nil, tags=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Name = name
+          @Content = content
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @Name = params['Name']
+          @Content = params['Content']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+        end
+      end
+
+      # CreateObjectiveEvaluationDraft返回参数结构体
+      class CreateObjectiveEvaluationDraftResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateObjectiveEvaluation请求参数结构体
+      class CreateObjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Models: <p>模型配置</p>
+        # @type Models: Array
+        # @param Description: <p>描述</p>
+        # @type Description: String
+        # @param CreateSource: <p>创建来源</p>
+        # @type CreateSource: String
+        # @param ChargeType: <p>计费</p>
+        # @type ChargeType: String
+        # @param ResourceGroupId: <p>资源</p>
+        # @type ResourceGroupId: String
+        # @param Resources: <p>预付费资源</p>
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: <p>资源类型</p>
+        # @type InstanceType: String
+        # @param ResourceGroupName: <p>资源组名称</p>
+        # @type ResourceGroupName: String
+        # @param ResourceGroupSWType: <p>资源组类型</p>
+        # @type ResourceGroupSWType: String
+        # @param DeployType: <p>部署类型</p>
+        # @type DeployType: String
+        # @param InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        # @type InstancePerReplicas: Integer
+        # @param Tags: <p>标签</p>
+        # @type Tags: Array
+        # @param InputDatasets: <p>评测集</p>
+        # @type InputDatasets: Array
+        # @param InstanceTypeAlias: <p>后付费资源信息</p>
+        # @type InstanceTypeAlias: String
+        # @param TaskId: <p>草稿-&gt;任务需填写</p>
+        # @type TaskId: String
+        # @param Mode: <p>评测模式</p>
+        # @type Mode: String
+        # @param JobResource: <p>自定义评测模式评测集资源</p>
+        # @type JobResource: :class:`Tencentcloud::Tione.v20211111.models.EvaluationResource`
+        # @param EvaluationTemplate: <p>评测模板</p>
+        # @type EvaluationTemplate: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTemplate`
+        # @param Repetition: <p>评测次数</p>
+        # @type Repetition: Integer
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+
+        attr_accessor :TiProjectId, :Name, :Models, :Description, :CreateSource, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :ResourceGroupSWType, :DeployType, :InstancePerReplicas, :Tags, :InputDatasets, :InstanceTypeAlias, :TaskId, :Mode, :JobResource, :EvaluationTemplate, :Repetition, :ResourceSupplyAttribute
+
+        def initialize(tiprojectid=nil, name=nil, models=nil, description=nil, createsource=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, resourcegroupswtype=nil, deploytype=nil, instanceperreplicas=nil, tags=nil, inputdatasets=nil, instancetypealias=nil, taskid=nil, mode=nil, jobresource=nil, evaluationtemplate=nil, repetition=nil, resourcesupplyattribute=nil)
+          @TiProjectId = tiprojectid
+          @Name = name
+          @Models = models
+          @Description = description
+          @CreateSource = createsource
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @ResourceGroupSWType = resourcegroupswtype
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Tags = tags
+          @InputDatasets = inputdatasets
+          @InstanceTypeAlias = instancetypealias
+          @TaskId = taskid
+          @Mode = mode
+          @JobResource = jobresource
+          @EvaluationTemplate = evaluationtemplate
+          @Repetition = repetition
+          @ResourceSupplyAttribute = resourcesupplyattribute
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @Name = params['Name']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          @Description = params['Description']
+          @CreateSource = params['CreateSource']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          unless params['InputDatasets'].nil?
+            @InputDatasets = []
+            params['InputDatasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @InputDatasets << simplecfsconfig_tmp
+            end
+          end
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          @TaskId = params['TaskId']
+          @Mode = params['Mode']
+          unless params['JobResource'].nil?
+            @JobResource = EvaluationResource.new
+            @JobResource.deserialize(params['JobResource'])
+          end
+          unless params['EvaluationTemplate'].nil?
+            @EvaluationTemplate = EvaluationTemplate.new
+            @EvaluationTemplate.deserialize(params['EvaluationTemplate'])
+          end
+          @Repetition = params['Repetition']
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+        end
+      end
+
+      # CreateObjectiveEvaluation返回参数结构体
+      class CreateObjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreatePerformanceEvaluation请求参数结构体
+      class CreatePerformanceEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param PerformanceEvaluation: <p>性能评测配置</p>
+        # @type PerformanceEvaluation: :class:`Tencentcloud::Tione.v20211111.models.PerformanceEvaluation`
+
+        attr_accessor :TiProjectId, :PerformanceEvaluation
+
+        def initialize(tiprojectid=nil, performanceevaluation=nil)
+          @TiProjectId = tiprojectid
+          @PerformanceEvaluation = performanceevaluation
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['PerformanceEvaluation'].nil?
+            @PerformanceEvaluation = PerformanceEvaluation.new
+            @PerformanceEvaluation.deserialize(params['PerformanceEvaluation'])
+          end
+        end
+      end
+
+      # CreatePerformanceEvaluation返回参数结构体
+      class CreatePerformanceEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreatePresignedNotebookUrl请求参数结构体
       class CreatePresignedNotebookUrlRequest < TencentCloud::Common::AbstractModel
         # @param Id: Notebook ID
@@ -1626,6 +3931,136 @@ module TencentCloud
 
         def deserialize(params)
           @RoleId = params['RoleId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateSubjectiveEvaluation请求参数结构体
+      class CreateSubjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Models: <p>模型配置</p>
+        # @type Models: Array
+        # @param Description: <p>描述</p>
+        # @type Description: String
+        # @param ChargeType: <p>计费</p>
+        # @type ChargeType: String
+        # @param ResourceGroupId: <p>资源</p>
+        # @type ResourceGroupId: String
+        # @param Resources: <p>预付费资源</p>
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: <p>资源类型</p>
+        # @type InstanceType: String
+        # @param ResourceGroupName: <p>资源组名称</p>
+        # @type ResourceGroupName: String
+        # @param DeployType: <p>部署类型</p>
+        # @type DeployType: String
+        # @param InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        # @type InstancePerReplicas: Integer
+        # @param Tags: <p>标签</p>
+        # @type Tags: Array
+        # @param InputDatasets: <p>评测集</p>
+        # @type InputDatasets: Array
+        # @param InstanceTypeAlias: <p>后付费资源信息</p>
+        # @type InstanceTypeAlias: String
+        # @param Output: <p>评测输出配置</p>
+        # @type Output: :class:`Tencentcloud::Tione.v20211111.models.EvaluationOutput`
+        # @param ResourceGroupSWType: <p>资源组纳管/托管类型</p>
+        # @type ResourceGroupSWType: String
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+
+        attr_accessor :TiProjectId, :Name, :Models, :Description, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :DeployType, :InstancePerReplicas, :Tags, :InputDatasets, :InstanceTypeAlias, :Output, :ResourceGroupSWType, :ResourceSupplyAttribute
+
+        def initialize(tiprojectid=nil, name=nil, models=nil, description=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, deploytype=nil, instanceperreplicas=nil, tags=nil, inputdatasets=nil, instancetypealias=nil, output=nil, resourcegroupswtype=nil, resourcesupplyattribute=nil)
+          @TiProjectId = tiprojectid
+          @Name = name
+          @Models = models
+          @Description = description
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Tags = tags
+          @InputDatasets = inputdatasets
+          @InstanceTypeAlias = instancetypealias
+          @Output = output
+          @ResourceGroupSWType = resourcegroupswtype
+          @ResourceSupplyAttribute = resourcesupplyattribute
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @Name = params['Name']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          @Description = params['Description']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          unless params['InputDatasets'].nil?
+            @InputDatasets = []
+            params['InputDatasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @InputDatasets << simplecfsconfig_tmp
+            end
+          end
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          unless params['Output'].nil?
+            @Output = EvaluationOutput.new
+            @Output.deserialize(params['Output'])
+          end
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+        end
+      end
+
+      # CreateSubjectiveEvaluation返回参数结构体
+      class CreateSubjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
           @RequestId = params['RequestId']
         end
       end
@@ -2047,6 +4482,34 @@ module TencentCloud
           @MinReplicas = params['MinReplicas']
           @MaxReplicas = params['MaxReplicas']
           @ExcludeDates = params['ExcludeDates']
+        end
+      end
+
+      # 跨账号拉取配置
+      class CrossAccountConfig < TencentCloud::Common::AbstractModel
+        # @param Uin: 跨账号拉取时，被拉取日志所属账号的主账号 Uin
+        # @type Uin: String
+        # @param RoleName: 跨账号拉取时使用的角色名称
+        # @type RoleName: String
+        # @param RoleArn: 角色 ARN
+        # @type RoleArn: String
+        # @param ExternalId: 外部 ID
+        # @type ExternalId: String
+
+        attr_accessor :Uin, :RoleName, :RoleArn, :ExternalId
+
+        def initialize(uin=nil, rolename=nil, rolearn=nil, externalid=nil)
+          @Uin = uin
+          @RoleName = rolename
+          @RoleArn = rolearn
+          @ExternalId = externalid
+        end
+
+        def deserialize(params)
+          @Uin = params['Uin']
+          @RoleName = params['RoleName']
+          @RoleArn = params['RoleArn']
+          @ExternalId = params['ExternalId']
         end
       end
 
@@ -2729,6 +5192,87 @@ module TencentCloud
         end
       end
 
+      # 数据集名称-指标配置ID
+      class DatasetNameWithDatasetMetricsId < TencentCloud::Common::AbstractModel
+        # @param DatasetName: 数据集名称
+        # @type DatasetName: String
+        # @param DatasetMetricsId: 指标配置ID
+        # @type DatasetMetricsId: String
+
+        attr_accessor :DatasetName, :DatasetMetricsId
+
+        def initialize(datasetname=nil, datasetmetricsid=nil)
+          @DatasetName = datasetname
+          @DatasetMetricsId = datasetmetricsid
+        end
+
+        def deserialize(params)
+          @DatasetName = params['DatasetName']
+          @DatasetMetricsId = params['DatasetMetricsId']
+        end
+      end
+
+      # DatasetProgress
+      class DatasetProgress < TencentCloud::Common::AbstractModel
+        # @param DatasetCFSConfig: 数据集配置
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasetCFSConfig: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param ScoredCount: 已标注数量
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ScoredCount: Integer
+        # @param TotalCount: 总数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+
+        attr_accessor :DatasetCFSConfig, :ScoredCount, :TotalCount
+
+        def initialize(datasetcfsconfig=nil, scoredcount=nil, totalcount=nil)
+          @DatasetCFSConfig = datasetcfsconfig
+          @ScoredCount = scoredcount
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          unless params['DatasetCFSConfig'].nil?
+            @DatasetCFSConfig = SimpleCFSConfig.new
+            @DatasetCFSConfig.deserialize(params['DatasetCFSConfig'])
+          end
+          @ScoredCount = params['ScoredCount']
+          @TotalCount = params['TotalCount']
+        end
+      end
+
+      # DatasetWithResults
+      class DatasetWithResults < TencentCloud::Common::AbstractModel
+        # @param DatasetCFSConfig: 评测集路径信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasetCFSConfig: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param Outputs: 评测输出配置
+        # @type Outputs: Array
+
+        attr_accessor :DatasetCFSConfig, :Outputs
+
+        def initialize(datasetcfsconfig=nil, outputs=nil)
+          @DatasetCFSConfig = datasetcfsconfig
+          @Outputs = outputs
+        end
+
+        def deserialize(params)
+          unless params['DatasetCFSConfig'].nil?
+            @DatasetCFSConfig = SimpleCFSConfig.new
+            @DatasetCFSConfig.deserialize(params['DatasetCFSConfig'])
+          end
+          unless params['Outputs'].nil?
+            @Outputs = []
+            params['Outputs'].each do |i|
+              evaluationoutput_tmp = EvaluationOutput.new
+              evaluationoutput_tmp.deserialize(i)
+              @Outputs << evaluationoutput_tmp
+            end
+          end
+        end
+      end
+
       # 默认内网调用信息
       class DefaultInnerCallInfo < TencentCloud::Common::AbstractModel
         # @param VpcIds: 可以进行调用的VPC-ID
@@ -2765,6 +5309,78 @@ module TencentCloud
 
         def deserialize(params)
           @Host = params['Host']
+        end
+      end
+
+      # DeleteAggregatedMetricConfig请求参数结构体
+      class DeleteAggregatedMetricConfigRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param AggregatedMetricConfigId: 聚合指标配置ID
+        # @type AggregatedMetricConfigId: String
+
+        attr_accessor :TiProjectId, :AggregatedMetricConfigId
+
+        def initialize(tiprojectid=nil, aggregatedmetricconfigid=nil)
+          @TiProjectId = tiprojectid
+          @AggregatedMetricConfigId = aggregatedmetricconfigid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @AggregatedMetricConfigId = params['AggregatedMetricConfigId']
+        end
+      end
+
+      # DeleteAggregatedMetricConfig返回参数结构体
+      class DeleteAggregatedMetricConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteBaseline请求参数结构体
+      class DeleteBaselineRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param BaselineId: <p>基线标准ID</p>
+        # @type BaselineId: String
+
+        attr_accessor :TiProjectId, :BaselineId
+
+        def initialize(tiprojectid=nil, baselineid=nil)
+          @TiProjectId = tiprojectid
+          @BaselineId = baselineid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @BaselineId = params['BaselineId']
+        end
+      end
+
+      # DeleteBaseline返回参数结构体
+      class DeleteBaselineResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
         end
       end
 
@@ -2844,6 +5460,186 @@ module TencentCloud
 
         def deserialize(params)
           @DatasetId = params['DatasetId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEvaluationCustomSpec请求参数结构体
+      class DeleteEvaluationCustomSpecRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param SpecId: 任务配置ID
+        # @type SpecId: String
+
+        attr_accessor :TiProjectId, :SpecId
+
+        def initialize(tiprojectid=nil, specid=nil)
+          @TiProjectId = tiprojectid
+          @SpecId = specid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @SpecId = params['SpecId']
+        end
+      end
+
+      # DeleteEvaluationCustomSpec返回参数结构体
+      class DeleteEvaluationCustomSpecResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEvaluationJudgeTemplate请求参数结构体
+      class DeleteEvaluationJudgeTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TemplateId: 打分模板ID
+        # @type TemplateId: String
+
+        attr_accessor :TiProjectId, :TemplateId
+
+        def initialize(tiprojectid=nil, templateid=nil)
+          @TiProjectId = tiprojectid
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # DeleteEvaluationJudgeTemplate返回参数结构体
+      class DeleteEvaluationJudgeTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEvaluationModelInfo请求参数结构体
+      class DeleteEvaluationModelInfoRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param SupplierId: 待删除的供应商 ID；其下所属模型一并删除
+        # @type SupplierId: String
+
+        attr_accessor :TiProjectId, :SupplierId
+
+        def initialize(tiprojectid=nil, supplierid=nil)
+          @TiProjectId = tiprojectid
+          @SupplierId = supplierid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @SupplierId = params['SupplierId']
+        end
+      end
+
+      # DeleteEvaluationModelInfo返回参数结构体
+      class DeleteEvaluationModelInfoResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEvaluationSet请求参数结构体
+      class DeleteEvaluationSetRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param EvaluationSetId: <p>评测项ID</p>
+        # @type EvaluationSetId: String
+
+        attr_accessor :TiProjectId, :EvaluationSetId
+
+        def initialize(tiprojectid=nil, evaluationsetid=nil)
+          @TiProjectId = tiprojectid
+          @EvaluationSetId = evaluationsetid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @EvaluationSetId = params['EvaluationSetId']
+        end
+      end
+
+      # DeleteEvaluationSet返回参数结构体
+      class DeleteEvaluationSetResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEvaluationTemplate请求参数结构体
+      class DeleteEvaluationTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param EvaluationTemplateId: <p>评测模板ID</p>
+        # @type EvaluationTemplateId: String
+
+        attr_accessor :TiProjectId, :EvaluationTemplateId
+
+        def initialize(tiprojectid=nil, evaluationtemplateid=nil)
+          @TiProjectId = tiprojectid
+          @EvaluationTemplateId = evaluationtemplateid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+        end
+      end
+
+      # DeleteEvaluationTemplate返回参数结构体
+      class DeleteEvaluationTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -3079,6 +5875,78 @@ module TencentCloud
         end
       end
 
+      # DeleteObjectiveEvaluation请求参数结构体
+      class DeleteObjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DeleteObjectiveEvaluation返回参数结构体
+      class DeleteObjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeletePerformanceEvaluation请求参数结构体
+      class DeletePerformanceEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DeletePerformanceEvaluation返回参数结构体
+      class DeletePerformanceEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteRole请求参数结构体
       class DeleteRoleRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -3101,6 +5969,42 @@ module TencentCloud
 
       # DeleteRole返回参数结构体
       class DeleteRoleResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteSubjectiveEvaluation请求参数结构体
+      class DeleteSubjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DeleteSubjectiveEvaluation返回参数结构体
+      class DeleteSubjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -3235,6 +6139,84 @@ module TencentCloud
         end
       end
 
+      # DeleteUploadedAggregatedMetricsFile请求参数结构体
+      class DeleteUploadedAggregatedMetricsFileRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param File: 已上传的文件
+        # @type File: :class:`Tencentcloud::Tione.v20211111.models.EvaluationFile`
+
+        attr_accessor :TiProjectId, :File
+
+        def initialize(tiprojectid=nil, file=nil)
+          @TiProjectId = tiprojectid
+          @File = file
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['File'].nil?
+            @File = EvaluationFile.new
+            @File.deserialize(params['File'])
+          end
+        end
+      end
+
+      # DeleteUploadedAggregatedMetricsFile返回参数结构体
+      class DeleteUploadedAggregatedMetricsFileResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteUploadedDatasetMetricsFile请求参数结构体
+      class DeleteUploadedDatasetMetricsFileRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param File: 已上传的文件
+        # @type File: :class:`Tencentcloud::Tione.v20211111.models.EvaluationFile`
+
+        attr_accessor :TiProjectId, :File
+
+        def initialize(tiprojectid=nil, file=nil)
+          @TiProjectId = tiprojectid
+          @File = file
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['File'].nil?
+            @File = EvaluationFile.new
+            @File.deserialize(params['File'])
+          end
+        end
+      end
+
+      # DeleteUploadedDatasetMetricsFile返回参数结构体
+      class DeleteUploadedDatasetMetricsFileResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeAccessRules请求参数结构体
       class DescribeAccessRulesRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -3311,6 +6293,140 @@ module TencentCloud
               @OutsideAccessRules << accessrule_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAggregatedMetricConfigs请求参数结构体
+      class DescribeAggregatedMetricConfigsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeAggregatedMetricConfigs返回参数结构体
+      class DescribeAggregatedMetricConfigsResponse < TencentCloud::Common::AbstractModel
+        # @param AggregatedMetricConfigs: 聚合指标配置
+        # @type AggregatedMetricConfigs: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AggregatedMetricConfigs, :RequestId
+
+        def initialize(aggregatedmetricconfigs=nil, requestid=nil)
+          @AggregatedMetricConfigs = aggregatedmetricconfigs
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AggregatedMetricConfigs'].nil?
+            @AggregatedMetricConfigs = []
+            params['AggregatedMetricConfigs'].each do |i|
+              aggregatedmetricconfig_tmp = AggregatedMetricConfig.new
+              aggregatedmetricconfig_tmp.deserialize(i)
+              @AggregatedMetricConfigs << aggregatedmetricconfig_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAggregatedMetricsFilesCredential请求参数结构体
+      class DescribeAggregatedMetricsFilesCredentialRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeAggregatedMetricsFilesCredential返回参数结构体
+      class DescribeAggregatedMetricsFilesCredentialResponse < TencentCloud::Common::AbstractModel
+        # @param TempFolder: 临时COS目录
+        # @type TempFolder: String
+        # @param TempBucket: 临时COS桶
+        # @type TempBucket: String
+        # @param TempCosCredential: 临时COS凭证
+        # @type TempCosCredential: :class:`Tencentcloud::Tione.v20211111.models.EvaluationCOSCredential`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TempFolder, :TempBucket, :TempCosCredential, :RequestId
+
+        def initialize(tempfolder=nil, tempbucket=nil, tempcoscredential=nil, requestid=nil)
+          @TempFolder = tempfolder
+          @TempBucket = tempbucket
+          @TempCosCredential = tempcoscredential
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TempFolder = params['TempFolder']
+          @TempBucket = params['TempBucket']
+          unless params['TempCosCredential'].nil?
+            @TempCosCredential = EvaluationCOSCredential.new
+            @TempCosCredential.deserialize(params['TempCosCredential'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAggregatedMetricsOutputFile请求参数结构体
+      class DescribeAggregatedMetricsOutputFileRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param CSVContent: 聚合指标对比结果内容
+        # @type CSVContent: String
+        # @param FileName: 对比结果文件名称
+        # @type FileName: String
+
+        attr_accessor :TiProjectId, :CSVContent, :FileName
+
+        def initialize(tiprojectid=nil, csvcontent=nil, filename=nil)
+          @TiProjectId = tiprojectid
+          @CSVContent = csvcontent
+          @FileName = filename
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @CSVContent = params['CSVContent']
+          @FileName = params['FileName']
+        end
+      end
+
+      # DescribeAggregatedMetricsOutputFile返回参数结构体
+      class DescribeAggregatedMetricsOutputFileResponse < TencentCloud::Common::AbstractModel
+        # @param DownloadURL: 聚合指标对比结果下载链接
+        # @type DownloadURL: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DownloadURL, :RequestId
+
+        def initialize(downloadurl=nil, requestid=nil)
+          @DownloadURL = downloadurl
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DownloadURL = params['DownloadURL']
           @RequestId = params['RequestId']
         end
       end
@@ -3397,6 +6513,211 @@ module TencentCloud
               @TaskList << annotationtaskinfo_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeBaselineComparisonData请求参数结构体
+      class DescribeBaselineComparisonDataRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param BaselineIds: 已选基线；必须全部存在、全部有读取权限且类别都是 QUALITY 或 EFFICIENCY 【后端校验】任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+        # @type BaselineIds: Array
+
+        attr_accessor :TiProjectId, :BaselineIds
+
+        def initialize(tiprojectid=nil, baselineids=nil)
+          @TiProjectId = tiprojectid
+          @BaselineIds = baselineids
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @BaselineIds = params['BaselineIds']
+        end
+      end
+
+      # DescribeBaselineComparisonData返回参数结构体
+      class DescribeBaselineComparisonDataResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationSets: 按评测类型分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测集置顶
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSets: Array
+        # @param MetricPoints: 全部已选基线在上述评测集和指标上的原始值 雷达图、柱状图、基准模型差值和效果聚合指标由前端计算，后端不保存选择
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricPoints: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationSets, :MetricPoints, :RequestId
+
+        def initialize(evaluationsets=nil, metricpoints=nil, requestid=nil)
+          @EvaluationSets = evaluationsets
+          @MetricPoints = metricpoints
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['EvaluationSets'].nil?
+            @EvaluationSets = []
+            params['EvaluationSets'].each do |i|
+              baselinecomparisonevaluationsetoption_tmp = BaselineComparisonEvaluationSetOption.new
+              baselinecomparisonevaluationsetoption_tmp.deserialize(i)
+              @EvaluationSets << baselinecomparisonevaluationsetoption_tmp
+            end
+          end
+          unless params['MetricPoints'].nil?
+            @MetricPoints = []
+            params['MetricPoints'].each do |i|
+              comparisonmetricpoint_tmp = ComparisonMetricPoint.new
+              comparisonmetricpoint_tmp.deserialize(i)
+              @MetricPoints << comparisonmetricpoint_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeBaselineComparisonOverview请求参数结构体
+      class DescribeBaselineComparisonOverviewRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: Filter.Name 仅支持 ModelName
+        # @type Filters: Array
+
+        attr_accessor :TiProjectId, :Filters
+
+        def initialize(tiprojectid=nil, filters=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeBaselineComparisonOverview返回参数结构体
+      class DescribeBaselineComparisonOverviewResponse < TencentCloud::Common::AbstractModel
+        # @param ModelCount: 去重后的模型身份数
+        # @type ModelCount: Integer
+        # @param BaselineCount: 可对比基线数
+        # @type BaselineCount: Integer
+        # @param EvaluationSetCount: 去重后的评测集键数
+        # @type EvaluationSetCount: Integer
+        # @param MetricCount: 去重后的评测集键加指标名组合数，同名指标分属不同评测集时分别计数
+        # @type MetricCount: Integer
+        # @param Models: 按模型身份聚合的基线摘要，按模型名称、供应商、版本、卡型升序
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ModelCount, :BaselineCount, :EvaluationSetCount, :MetricCount, :Models, :RequestId
+
+        def initialize(modelcount=nil, baselinecount=nil, evaluationsetcount=nil, metriccount=nil, models=nil, requestid=nil)
+          @ModelCount = modelcount
+          @BaselineCount = baselinecount
+          @EvaluationSetCount = evaluationsetcount
+          @MetricCount = metriccount
+          @Models = models
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ModelCount = params['ModelCount']
+          @BaselineCount = params['BaselineCount']
+          @EvaluationSetCount = params['EvaluationSetCount']
+          @MetricCount = params['MetricCount']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              baselinecomparisonmodelsummary_tmp = BaselineComparisonModelSummary.new
+              baselinecomparisonmodelsummary_tmp.deserialize(i)
+              @Models << baselinecomparisonmodelsummary_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeBaselineList请求参数结构体
+      class DescribeBaselineListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: <p>筛选条件</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移量</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每次请求的量</p>
+        # @type Limit: Integer
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeBaselineList返回参数结构体
+      class DescribeBaselineListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总量</p>
+        # @type TotalCount: Integer
+        # @param BaselineList: <p>基线标准列表</p>
+        # @type BaselineList: Array
+        # @param SupplierList: <p>供应商列表</p>
+        # @type SupplierList: Array
+        # @param ModelNameList: <p>模型名称列表</p>
+        # @type ModelNameList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :BaselineList, :SupplierList, :ModelNameList, :RequestId
+
+        def initialize(totalcount=nil, baselinelist=nil, supplierlist=nil, modelnamelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @BaselineList = baselinelist
+          @SupplierList = supplierlist
+          @ModelNameList = modelnamelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['BaselineList'].nil?
+            @BaselineList = []
+            params['BaselineList'].each do |i|
+              baseline_tmp = Baseline.new
+              baseline_tmp.deserialize(i)
+              @BaselineList << baseline_tmp
+            end
+          end
+          @SupplierList = params['SupplierList']
+          @ModelNameList = params['ModelNameList']
           @RequestId = params['RequestId']
         end
       end
@@ -3820,6 +7141,580 @@ module TencentCloud
         end
       end
 
+      # DescribeComparisonResults请求参数结构体
+      class DescribeComparisonResultsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param ObjectiveEvaluationIds: 指定用户选了哪些客观评测任务
+        # @type ObjectiveEvaluationIds: Array
+        # @param SubjectiveEvaluationIds: 指定用户选了哪些主观评测任务
+        # @type SubjectiveEvaluationIds: Array
+        # @param EvaluationSuites: 指定客观评测选了哪些开源数据集
+        # @type EvaluationSuites: Array
+        # @param SubjectiveDatasets: 指定主观评测选了哪些评测集
+        # @type SubjectiveDatasets: Array
+        # @param ModelsForObjevals: 指定客观评测选了哪些模型
+        # @type ModelsForObjevals: Array
+        # @param ModelsForSubevals: 指定主观评测选了哪些模型
+        # @type ModelsForSubevals: Array
+        # @param Reset: 是否重置
+        # @type Reset: Boolean
+
+        attr_accessor :TiProjectId, :ObjectiveEvaluationIds, :SubjectiveEvaluationIds, :EvaluationSuites, :SubjectiveDatasets, :ModelsForObjevals, :ModelsForSubevals, :Reset
+
+        def initialize(tiprojectid=nil, objectiveevaluationids=nil, subjectiveevaluationids=nil, evaluationsuites=nil, subjectivedatasets=nil, modelsforobjevals=nil, modelsforsubevals=nil, reset=nil)
+          @TiProjectId = tiprojectid
+          @ObjectiveEvaluationIds = objectiveevaluationids
+          @SubjectiveEvaluationIds = subjectiveevaluationids
+          @EvaluationSuites = evaluationsuites
+          @SubjectiveDatasets = subjectivedatasets
+          @ModelsForObjevals = modelsforobjevals
+          @ModelsForSubevals = modelsforsubevals
+          @Reset = reset
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @ObjectiveEvaluationIds = params['ObjectiveEvaluationIds']
+          @SubjectiveEvaluationIds = params['SubjectiveEvaluationIds']
+          @EvaluationSuites = params['EvaluationSuites']
+          unless params['SubjectiveDatasets'].nil?
+            @SubjectiveDatasets = []
+            params['SubjectiveDatasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @SubjectiveDatasets << simplecfsconfig_tmp
+            end
+          end
+          unless params['ModelsForObjevals'].nil?
+            @ModelsForObjevals = []
+            params['ModelsForObjevals'].each do |i|
+              whichmodel_tmp = WhichModel.new
+              whichmodel_tmp.deserialize(i)
+              @ModelsForObjevals << whichmodel_tmp
+            end
+          end
+          unless params['ModelsForSubevals'].nil?
+            @ModelsForSubevals = []
+            params['ModelsForSubevals'].each do |i|
+              whichmodel_tmp = WhichModel.new
+              whichmodel_tmp.deserialize(i)
+              @ModelsForSubevals << whichmodel_tmp
+            end
+          end
+          @Reset = params['Reset']
+        end
+      end
+
+      # DescribeComparisonResults返回参数结构体
+      class DescribeComparisonResultsResponse < TencentCloud::Common::AbstractModel
+        # @param ObjevalCompResults: 客观评测对比结果
+        # @type ObjevalCompResults: Array
+        # @param SubevalCompResults: 主观评测对比结果
+        # @type SubevalCompResults: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ObjevalCompResults, :SubevalCompResults, :RequestId
+
+        def initialize(objevalcompresults=nil, subevalcompresults=nil, requestid=nil)
+          @ObjevalCompResults = objevalcompresults
+          @SubevalCompResults = subevalcompresults
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ObjevalCompResults'].nil?
+            @ObjevalCompResults = []
+            params['ObjevalCompResults'].each do |i|
+              objevalcompresult_tmp = ObjevalCompResult.new
+              objevalcompresult_tmp.deserialize(i)
+              @ObjevalCompResults << objevalcompresult_tmp
+            end
+          end
+          unless params['SubevalCompResults'].nil?
+            @SubevalCompResults = []
+            params['SubevalCompResults'].each do |i|
+              subevalcompresult_tmp = SubevalCompResult.new
+              subevalcompresult_tmp.deserialize(i)
+              @SubevalCompResults << subevalcompresult_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeComparisonsOutputs请求参数结构体
+      class DescribeComparisonsOutputsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param ObjectiveEvaluationIds: 指定用户选了哪些客观评测任务
+        # @type ObjectiveEvaluationIds: Array
+        # @param SubjectiveEvaluationIds: 指定用户选了哪些主观评测任务
+        # @type SubjectiveEvaluationIds: Array
+        # @param EvaluationSuites: 指定客观评测选了哪些开源数据集
+        # @type EvaluationSuites: Array
+        # @param SubjectiveDatasets: 指定主观评测选了哪些评测集
+        # @type SubjectiveDatasets: Array
+        # @param ModelsForObjevals: 指定客观评测选了哪些模型
+        # @type ModelsForObjevals: Array
+        # @param ModelsForSubevals: 指定主观评测选了哪些模型
+        # @type ModelsForSubevals: Array
+
+        attr_accessor :TiProjectId, :ObjectiveEvaluationIds, :SubjectiveEvaluationIds, :EvaluationSuites, :SubjectiveDatasets, :ModelsForObjevals, :ModelsForSubevals
+
+        def initialize(tiprojectid=nil, objectiveevaluationids=nil, subjectiveevaluationids=nil, evaluationsuites=nil, subjectivedatasets=nil, modelsforobjevals=nil, modelsforsubevals=nil)
+          @TiProjectId = tiprojectid
+          @ObjectiveEvaluationIds = objectiveevaluationids
+          @SubjectiveEvaluationIds = subjectiveevaluationids
+          @EvaluationSuites = evaluationsuites
+          @SubjectiveDatasets = subjectivedatasets
+          @ModelsForObjevals = modelsforobjevals
+          @ModelsForSubevals = modelsforsubevals
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @ObjectiveEvaluationIds = params['ObjectiveEvaluationIds']
+          @SubjectiveEvaluationIds = params['SubjectiveEvaluationIds']
+          @EvaluationSuites = params['EvaluationSuites']
+          unless params['SubjectiveDatasets'].nil?
+            @SubjectiveDatasets = []
+            params['SubjectiveDatasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @SubjectiveDatasets << simplecfsconfig_tmp
+            end
+          end
+          unless params['ModelsForObjevals'].nil?
+            @ModelsForObjevals = []
+            params['ModelsForObjevals'].each do |i|
+              whichmodel_tmp = WhichModel.new
+              whichmodel_tmp.deserialize(i)
+              @ModelsForObjevals << whichmodel_tmp
+            end
+          end
+          unless params['ModelsForSubevals'].nil?
+            @ModelsForSubevals = []
+            params['ModelsForSubevals'].each do |i|
+              whichmodel_tmp = WhichModel.new
+              whichmodel_tmp.deserialize(i)
+              @ModelsForSubevals << whichmodel_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeComparisonsOutputs返回参数结构体
+      class DescribeComparisonsOutputsResponse < TencentCloud::Common::AbstractModel
+        # @param DownloadURL: 下载链接
+        # @type DownloadURL: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DownloadURL, :RequestId
+
+        def initialize(downloadurl=nil, requestid=nil)
+          @DownloadURL = downloadurl
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DownloadURL = params['DownloadURL']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCrossAccountLogHistogram请求参数结构体
+      class DescribeCrossAccountLogHistogramRequest < TencentCloud::Common::AbstractModel
+        # @param Config: 跨账号 CLS 拉取公共配置
+        # @type Config: :class:`Tencentcloud::Tione.v20211111.models.UserLogConfig`
+        # @param From: 要查询的日志的起始时间，Unix 时间戳，单位 ms
+        # @type From: Integer
+        # @param To: 要查询的日志的结束时间，Unix 时间戳，单位 ms
+        # @type To: Integer
+        # @param Query: 检索分析语句
+        # @type Query: String
+        # @param TopicId: 要查询的日志主题 ID
+        # @type TopicId: String
+        # @param Interval: 时间间隔，单位 ms，限制 (To-From)/Interval <= 200
+        # @type Interval: Integer
+        # @param SyntaxRule: 检索语法规则，0:Lucene，1:CQL（默认 0）
+        # @type SyntaxRule: Integer
+
+        attr_accessor :Config, :From, :To, :Query, :TopicId, :Interval, :SyntaxRule
+
+        def initialize(config=nil, from=nil, to=nil, query=nil, topicid=nil, interval=nil, syntaxrule=nil)
+          @Config = config
+          @From = from
+          @To = to
+          @Query = query
+          @TopicId = topicid
+          @Interval = interval
+          @SyntaxRule = syntaxrule
+        end
+
+        def deserialize(params)
+          unless params['Config'].nil?
+            @Config = UserLogConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          @From = params['From']
+          @To = params['To']
+          @Query = params['Query']
+          @TopicId = params['TopicId']
+          @Interval = params['Interval']
+          @SyntaxRule = params['SyntaxRule']
+        end
+      end
+
+      # DescribeCrossAccountLogHistogram返回参数结构体
+      class DescribeCrossAccountLogHistogramResponse < TencentCloud::Common::AbstractModel
+        # @param Interval: 统计周期，单位 ms
+        # @type Interval: Integer
+        # @param TotalCount: 命中关键字的日志总条数
+        # @type TotalCount: Integer
+        # @param HistogramInfos: 周期内统计结果详情
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HistogramInfos: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Interval, :TotalCount, :HistogramInfos, :RequestId
+
+        def initialize(interval=nil, totalcount=nil, histograminfos=nil, requestid=nil)
+          @Interval = interval
+          @TotalCount = totalcount
+          @HistogramInfos = histograminfos
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Interval = params['Interval']
+          @TotalCount = params['TotalCount']
+          unless params['HistogramInfos'].nil?
+            @HistogramInfos = []
+            params['HistogramInfos'].each do |i|
+              clshistograminfo_tmp = ClsHistogramInfo.new
+              clshistograminfo_tmp.deserialize(i)
+              @HistogramInfos << clshistograminfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCrossAccountLogs请求参数结构体
+      class DescribeCrossAccountLogsRequest < TencentCloud::Common::AbstractModel
+        # @param Config: 跨账号 CLS 拉取公共配置
+        # @type Config: :class:`Tencentcloud::Tione.v20211111.models.UserLogConfig`
+        # @param From: 要检索分析的日志的起始时间，Unix 时间戳（毫秒）
+        # @type From: Integer
+        # @param To: 要检索分析的日志的结束时间，Unix 时间戳（毫秒）
+        # @type To: Integer
+        # @param QueryString: 检索分析语句，最大长度 12KB
+        # @type QueryString: String
+        # @param QuerySyntax: 检索语法规则，0:Lucene，1:CQL（默认 1）
+        # @type QuerySyntax: Integer
+        # @param TopicId: 单个日志主题 ID（与 Topics 二选一）
+        # @type TopicId: String
+        # @param Topics: 多日志主题列表（与 TopicId 二选一），最大 50 个
+        # @type Topics: Array
+        # @param Sort: 原始日志按时间排序返回，asc/desc，默认 desc
+        # @type Sort: String
+        # @param Limit: 单次查询返回的原始日志条数，默认 100，最大 1000
+        # @type Limit: Integer
+        # @param Offset: 查询原始日志的偏移量，默认 0
+        # @type Offset: Integer
+        # @param Context: 透传上次接口返回的 Context 值
+        # @type Context: String
+        # @param SamplingRate: 统计分析采样率，默认 1（不采样）
+        # @type SamplingRate: Float
+        # @param UseNewAnalysis: true 使用新的检索结果返回方式（AnalysisRecords/Columns）
+        # @type UseNewAnalysis: Boolean
+        # @param HighLight: 是否高亮符合检索条件的关键词
+        # @type HighLight: Boolean
+
+        attr_accessor :Config, :From, :To, :QueryString, :QuerySyntax, :TopicId, :Topics, :Sort, :Limit, :Offset, :Context, :SamplingRate, :UseNewAnalysis, :HighLight
+
+        def initialize(config=nil, from=nil, to=nil, querystring=nil, querysyntax=nil, topicid=nil, topics=nil, sort=nil, limit=nil, offset=nil, context=nil, samplingrate=nil, usenewanalysis=nil, highlight=nil)
+          @Config = config
+          @From = from
+          @To = to
+          @QueryString = querystring
+          @QuerySyntax = querysyntax
+          @TopicId = topicid
+          @Topics = topics
+          @Sort = sort
+          @Limit = limit
+          @Offset = offset
+          @Context = context
+          @SamplingRate = samplingrate
+          @UseNewAnalysis = usenewanalysis
+          @HighLight = highlight
+        end
+
+        def deserialize(params)
+          unless params['Config'].nil?
+            @Config = UserLogConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          @From = params['From']
+          @To = params['To']
+          @QueryString = params['QueryString']
+          @QuerySyntax = params['QuerySyntax']
+          @TopicId = params['TopicId']
+          unless params['Topics'].nil?
+            @Topics = []
+            params['Topics'].each do |i|
+              clsmultitopicsearchinformation_tmp = ClsMultiTopicSearchInformation.new
+              clsmultitopicsearchinformation_tmp.deserialize(i)
+              @Topics << clsmultitopicsearchinformation_tmp
+            end
+          end
+          @Sort = params['Sort']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          @Context = params['Context']
+          @SamplingRate = params['SamplingRate']
+          @UseNewAnalysis = params['UseNewAnalysis']
+          @HighLight = params['HighLight']
+        end
+      end
+
+      # DescribeCrossAccountLogs返回参数结构体
+      class DescribeCrossAccountLogsResponse < TencentCloud::Common::AbstractModel
+        # @param Context: 透传本次接口返回的 Context 值
+        # @type Context: String
+        # @param ListOver: 符合检索条件的日志是否已全部返回
+        # @type ListOver: Boolean
+        # @param Analysis: 返回的是否为统计分析（SQL）结果
+        # @type Analysis: Boolean
+        # @param Results: 匹配检索条件的原始日志
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Results: Array
+        # @param ColNames: 日志统计分析结果的列名（UseNewAnalysis 为 false 时生效）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ColNames: Array
+        # @param AnalysisResults: 日志统计分析结果（UseNewAnalysis 为 false 时生效）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AnalysisResults: Array
+        # @param AnalysisRecords: 日志统计分析结果（UseNewAnalysis 为 true 时生效）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AnalysisRecords: Array
+        # @param Columns: 日志统计分析结果的列属性（UseNewAnalysis 为 true 时生效）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Columns: Array
+        # @param SamplingRate: 本次统计分析使用的采样率
+        # @type SamplingRate: Float
+        # @param Topics: 多日志主题检索时，各日志主题的基本信息
+        # @type Topics: :class:`Tencentcloud::Tione.v20211111.models.ClsSearchLogTopics`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Context, :ListOver, :Analysis, :Results, :ColNames, :AnalysisResults, :AnalysisRecords, :Columns, :SamplingRate, :Topics, :RequestId
+
+        def initialize(context=nil, listover=nil, analysis=nil, results=nil, colnames=nil, analysisresults=nil, analysisrecords=nil, columns=nil, samplingrate=nil, topics=nil, requestid=nil)
+          @Context = context
+          @ListOver = listover
+          @Analysis = analysis
+          @Results = results
+          @ColNames = colnames
+          @AnalysisResults = analysisresults
+          @AnalysisRecords = analysisrecords
+          @Columns = columns
+          @SamplingRate = samplingrate
+          @Topics = topics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Context = params['Context']
+          @ListOver = params['ListOver']
+          @Analysis = params['Analysis']
+          unless params['Results'].nil?
+            @Results = []
+            params['Results'].each do |i|
+              clsloginfo_tmp = ClsLogInfo.new
+              clsloginfo_tmp.deserialize(i)
+              @Results << clsloginfo_tmp
+            end
+          end
+          @ColNames = params['ColNames']
+          unless params['AnalysisResults'].nil?
+            @AnalysisResults = []
+            params['AnalysisResults'].each do |i|
+              clslogitems_tmp = ClsLogItems.new
+              clslogitems_tmp.deserialize(i)
+              @AnalysisResults << clslogitems_tmp
+            end
+          end
+          @AnalysisRecords = params['AnalysisRecords']
+          unless params['Columns'].nil?
+            @Columns = []
+            params['Columns'].each do |i|
+              clscolumn_tmp = ClsColumn.new
+              clscolumn_tmp.deserialize(i)
+              @Columns << clscolumn_tmp
+            end
+          end
+          @SamplingRate = params['SamplingRate']
+          unless params['Topics'].nil?
+            @Topics = ClsSearchLogTopics.new
+            @Topics.deserialize(params['Topics'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCrossAccountLogsets请求参数结构体
+      class DescribeCrossAccountLogsetsRequest < TencentCloud::Common::AbstractModel
+        # @param Config: 跨账号 CLS 拉取公共配置
+        # @type Config: :class:`Tencentcloud::Tione.v20211111.models.UserLogConfig`
+        # @param Filters: 过滤条件，支持 logsetName/logsetId/tagKey 等
+        # @type Filters: Array
+        # @param Offset: 分页的偏移量，默认值为 0
+        # @type Offset: Integer
+        # @param Limit: 分页单页的限制数目，默认值为 20，最大值 100
+        # @type Limit: Integer
+
+        attr_accessor :Config, :Filters, :Offset, :Limit
+
+        def initialize(config=nil, filters=nil, offset=nil, limit=nil)
+          @Config = config
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          unless params['Config'].nil?
+            @Config = UserLogConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              clsfilter_tmp = ClsFilter.new
+              clsfilter_tmp.deserialize(i)
+              @Filters << clsfilter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeCrossAccountLogsets返回参数结构体
+      class DescribeCrossAccountLogsetsResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 分页的总数目
+        # @type TotalCount: Integer
+        # @param Logsets: 日志集列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Logsets: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Logsets, :RequestId
+
+        def initialize(totalcount=nil, logsets=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Logsets = logsets
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Logsets'].nil?
+            @Logsets = []
+            params['Logsets'].each do |i|
+              clslogsetinfo_tmp = ClsLogsetInfo.new
+              clslogsetinfo_tmp.deserialize(i)
+              @Logsets << clslogsetinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCrossAccountTopics请求参数结构体
+      class DescribeCrossAccountTopicsRequest < TencentCloud::Common::AbstractModel
+        # @param Config: 跨账号 CLS 拉取公共配置
+        # @type Config: :class:`Tencentcloud::Tione.v20211111.models.UserLogConfig`
+        # @param Filters: 过滤条件，支持 topicName/logsetName/topicId/logsetId/tagKey 等
+        # @type Filters: Array
+        # @param Offset: 分页的偏移量，默认值为 0
+        # @type Offset: Integer
+        # @param Limit: 分页单页限制数目，默认值为 20，最大值 100
+        # @type Limit: Integer
+        # @param PreciseSearch: 控制 Filters 相关字段是否精确匹配
+        # @type PreciseSearch: Integer
+        # @param BizType: 主题类型，0:日志主题（默认），1:指标主题
+        # @type BizType: Integer
+
+        attr_accessor :Config, :Filters, :Offset, :Limit, :PreciseSearch, :BizType
+
+        def initialize(config=nil, filters=nil, offset=nil, limit=nil, precisesearch=nil, biztype=nil)
+          @Config = config
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @PreciseSearch = precisesearch
+          @BizType = biztype
+        end
+
+        def deserialize(params)
+          unless params['Config'].nil?
+            @Config = UserLogConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              clsfilter_tmp = ClsFilter.new
+              clsfilter_tmp.deserialize(i)
+              @Filters << clsfilter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          @PreciseSearch = params['PreciseSearch']
+          @BizType = params['BizType']
+        end
+      end
+
+      # DescribeCrossAccountTopics返回参数结构体
+      class DescribeCrossAccountTopicsResponse < TencentCloud::Common::AbstractModel
+        # @param Topics: 主题列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Topics: Array
+        # @param TotalCount: 总数目
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Topics, :TotalCount, :RequestId
+
+        def initialize(topics=nil, totalcount=nil, requestid=nil)
+          @Topics = topics
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Topics'].nil?
+            @Topics = []
+            params['Topics'].each do |i|
+              clstopicinfo_tmp = ClsTopicInfo.new
+              clstopicinfo_tmp.deserialize(i)
+              @Topics << clstopicinfo_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeDataSource请求参数结构体
       class DescribeDataSourceRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -3948,6 +7843,53 @@ module TencentCloud
         end
       end
 
+      # DescribeDatasetMetricsFilesCredential请求参数结构体
+      class DescribeDatasetMetricsFilesCredentialRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeDatasetMetricsFilesCredential返回参数结构体
+      class DescribeDatasetMetricsFilesCredentialResponse < TencentCloud::Common::AbstractModel
+        # @param TempFolder: 临时COS目录
+        # @type TempFolder: String
+        # @param TempBucket: 临时COS桶
+        # @type TempBucket: String
+        # @param TempCosCredential: 临时COS凭证
+        # @type TempCosCredential: :class:`Tencentcloud::Tione.v20211111.models.EvaluationCOSCredential`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TempFolder, :TempBucket, :TempCosCredential, :RequestId
+
+        def initialize(tempfolder=nil, tempbucket=nil, tempcoscredential=nil, requestid=nil)
+          @TempFolder = tempfolder
+          @TempBucket = tempbucket
+          @TempCosCredential = tempcoscredential
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TempFolder = params['TempFolder']
+          @TempBucket = params['TempBucket']
+          unless params['TempCosCredential'].nil?
+            @TempCosCredential = EvaluationCOSCredential.new
+            @TempCosCredential.deserialize(params['TempCosCredential'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeDatasets请求参数结构体
       class DescribeDatasetsRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -4052,6 +7994,1135 @@ module TencentCloud
           end
           @DatasetIdNums = params['DatasetIdNums']
           @CFSNotReady = params['CFSNotReady']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationBuiltInDatasets请求参数结构体
+      class DescribeEvaluationBuiltInDatasetsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeEvaluationBuiltInDatasets返回参数结构体
+      class DescribeEvaluationBuiltInDatasetsResponse < TencentCloud::Common::AbstractModel
+        # @param ObjevalEntries: <p>内置的客观评测集</p>
+        # @type ObjevalEntries: Array
+        # @param BuiltInEvaluationDatasetList: <p>内置性能评测集配置</p>
+        # @type BuiltInEvaluationDatasetList: Array
+        # @param PerformanceEvaluationConfigList: <p>性能评测配置</p>
+        # @type PerformanceEvaluationConfigList: Array
+        # @param PerformanceEvaluationMetricGroupList: <p>性能评测指标组</p>
+        # @type PerformanceEvaluationMetricGroupList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ObjevalEntries, :BuiltInEvaluationDatasetList, :PerformanceEvaluationConfigList, :PerformanceEvaluationMetricGroupList, :RequestId
+
+        def initialize(objevalentries=nil, builtinevaluationdatasetlist=nil, performanceevaluationconfiglist=nil, performanceevaluationmetricgrouplist=nil, requestid=nil)
+          @ObjevalEntries = objevalentries
+          @BuiltInEvaluationDatasetList = builtinevaluationdatasetlist
+          @PerformanceEvaluationConfigList = performanceevaluationconfiglist
+          @PerformanceEvaluationMetricGroupList = performanceevaluationmetricgrouplist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ObjevalEntries'].nil?
+            @ObjevalEntries = []
+            params['ObjevalEntries'].each do |i|
+              evaluationdatasetcategoryentry_tmp = EvaluationDatasetCategoryEntry.new
+              evaluationdatasetcategoryentry_tmp.deserialize(i)
+              @ObjevalEntries << evaluationdatasetcategoryentry_tmp
+            end
+          end
+          unless params['BuiltInEvaluationDatasetList'].nil?
+            @BuiltInEvaluationDatasetList = []
+            params['BuiltInEvaluationDatasetList'].each do |i|
+              builtinevaluationdataset_tmp = BuiltInEvaluationDataset.new
+              builtinevaluationdataset_tmp.deserialize(i)
+              @BuiltInEvaluationDatasetList << builtinevaluationdataset_tmp
+            end
+          end
+          unless params['PerformanceEvaluationConfigList'].nil?
+            @PerformanceEvaluationConfigList = []
+            params['PerformanceEvaluationConfigList'].each do |i|
+              performanceevaluationconfig_tmp = PerformanceEvaluationConfig.new
+              performanceevaluationconfig_tmp.deserialize(i)
+              @PerformanceEvaluationConfigList << performanceevaluationconfig_tmp
+            end
+          end
+          unless params['PerformanceEvaluationMetricGroupList'].nil?
+            @PerformanceEvaluationMetricGroupList = []
+            params['PerformanceEvaluationMetricGroupList'].each do |i|
+              performanceevaluationmetricgroup_tmp = PerformanceEvaluationMetricGroup.new
+              performanceevaluationmetricgroup_tmp.deserialize(i)
+              @PerformanceEvaluationMetricGroupList << performanceevaluationmetricgroup_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationComparisonContext请求参数结构体
+      class DescribeEvaluationComparisonContextRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Models: 初始化模式使用；与 ModelTemplateSelections 必须且只能填写一个
+        # @type Models: Array
+        # @param ModelTemplateSelections: 显式模板模式使用；与 Models 必须且只能填写一个
+        # @type ModelTemplateSelections: Array
+        # @param CurrentTasks: 可选；未指定的分组使用最新 completed execution
+        # @type CurrentTasks: Array
+
+        attr_accessor :TiProjectId, :Models, :ModelTemplateSelections, :CurrentTasks
+
+        def initialize(tiprojectid=nil, models=nil, modeltemplateselections=nil, currenttasks=nil)
+          @TiProjectId = tiprojectid
+          @Models = models
+          @ModelTemplateSelections = modeltemplateselections
+          @CurrentTasks = currenttasks
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              comparisonmodelidentity_tmp = ComparisonModelIdentity.new
+              comparisonmodelidentity_tmp.deserialize(i)
+              @Models << comparisonmodelidentity_tmp
+            end
+          end
+          unless params['ModelTemplateSelections'].nil?
+            @ModelTemplateSelections = []
+            params['ModelTemplateSelections'].each do |i|
+              comparisonmodeltemplateselection_tmp = ComparisonModelTemplateSelection.new
+              comparisonmodeltemplateselection_tmp.deserialize(i)
+              @ModelTemplateSelections << comparisonmodeltemplateselection_tmp
+            end
+          end
+          unless params['CurrentTasks'].nil?
+            @CurrentTasks = []
+            params['CurrentTasks'].each do |i|
+              comparisoncurrenttaskselection_tmp = ComparisonCurrentTaskSelection.new
+              comparisoncurrenttaskselection_tmp.deserialize(i)
+              @CurrentTasks << comparisoncurrenttaskselection_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeEvaluationComparisonContext返回参数结构体
+      class DescribeEvaluationComparisonContextResponse < TencentCloud::Common::AbstractModel
+        # @param ModelTemplates: 各模型身份关联的评测模板清单
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelTemplates: Array
+        # @param TaskGroups: 按模型身份、评测类别和评测模板划分的对比分组
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskGroups: Array
+        # @param EvaluationSets: 评测项选项，只针对各分组的 CurrentTask 计算 按评测类别分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测项置顶
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSets: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ModelTemplates, :TaskGroups, :EvaluationSets, :RequestId
+
+        def initialize(modeltemplates=nil, taskgroups=nil, evaluationsets=nil, requestid=nil)
+          @ModelTemplates = modeltemplates
+          @TaskGroups = taskgroups
+          @EvaluationSets = evaluationsets
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ModelTemplates'].nil?
+            @ModelTemplates = []
+            params['ModelTemplates'].each do |i|
+              comparisonmodeltemplates_tmp = ComparisonModelTemplates.new
+              comparisonmodeltemplates_tmp.deserialize(i)
+              @ModelTemplates << comparisonmodeltemplates_tmp
+            end
+          end
+          unless params['TaskGroups'].nil?
+            @TaskGroups = []
+            params['TaskGroups'].each do |i|
+              comparisontaskgroup_tmp = ComparisonTaskGroup.new
+              comparisontaskgroup_tmp.deserialize(i)
+              @TaskGroups << comparisontaskgroup_tmp
+            end
+          end
+          unless params['EvaluationSets'].nil?
+            @EvaluationSets = []
+            params['EvaluationSets'].each do |i|
+              comparisonevaluationsetoption_tmp = ComparisonEvaluationSetOption.new
+              comparisonevaluationsetoption_tmp.deserialize(i)
+              @EvaluationSets << comparisonevaluationsetoption_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationComparisonModelList请求参数结构体
+      class DescribeEvaluationComparisonModelListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测、BOTH 为两类都要
+        # @type Category: String
+        # @param Filters: Filter.Name 支持 ModelName、EvaluationTemplateId；筛选在服务端聚合与分页之前生效， TotalCount 同样是筛选后的总数
+        # @type Filters: Array
+        # @param Offset: 偏移量，作用于聚合后的模型身份
+        # @type Offset: Integer
+        # @param Limit: 返回数量，作用于聚合后的模型身份
+        # @type Limit: Integer
+
+        attr_accessor :TiProjectId, :Category, :Filters, :Offset, :Limit
+
+        def initialize(tiprojectid=nil, category=nil, filters=nil, offset=nil, limit=nil)
+          @TiProjectId = tiprojectid
+          @Category = category
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @Category = params['Category']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeEvaluationComparisonModelList返回参数结构体
+      class DescribeEvaluationComparisonModelListResponse < TencentCloud::Common::AbstractModel
+        # @param Statistics: 权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+        # @type Statistics: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTaskStatistics`
+        # @param TotalCount: 筛选后去重的模型身份总数
+        # @type TotalCount: Integer
+        # @param Models: 模型列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Statistics, :TotalCount, :Models, :RequestId
+
+        def initialize(statistics=nil, totalcount=nil, models=nil, requestid=nil)
+          @Statistics = statistics
+          @TotalCount = totalcount
+          @Models = models
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Statistics'].nil?
+            @Statistics = EvaluationTaskStatistics.new
+            @Statistics.deserialize(params['Statistics'])
+          end
+          @TotalCount = params['TotalCount']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evaluationcomparisonmodelsummary_tmp = EvaluationComparisonModelSummary.new
+              evaluationcomparisonmodelsummary_tmp.deserialize(i)
+              @Models << evaluationcomparisonmodelsummary_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationComparisonResults请求参数结构体
+      class DescribeEvaluationComparisonResultsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Selections: 上限 20：性能结果需要按 execution 下载并解压结果文件，无上限会打死接口
+        # @type Selections: Array
+
+        attr_accessor :TiProjectId, :Selections
+
+        def initialize(tiprojectid=nil, selections=nil)
+          @TiProjectId = tiprojectid
+          @Selections = selections
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Selections'].nil?
+            @Selections = []
+            params['Selections'].each do |i|
+              comparisontaskselection_tmp = ComparisonTaskSelection.new
+              comparisontaskselection_tmp.deserialize(i)
+              @Selections << comparisontaskselection_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeEvaluationComparisonResults返回参数结构体
+      class DescribeEvaluationComparisonResultsResponse < TencentCloud::Common::AbstractModel
+        # @param Results: 每个执行记录加模型下标一项
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Results: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Results, :RequestId
+
+        def initialize(results=nil, requestid=nil)
+          @Results = results
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Results'].nil?
+            @Results = []
+            params['Results'].each do |i|
+              comparisontaskresult_tmp = ComparisonTaskResult.new
+              comparisontaskresult_tmp.deserialize(i)
+              @Results << comparisontaskresult_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationCustomSpecList请求参数结构体
+      class DescribeEvaluationCustomSpecListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: 过滤
+        # @type Filters: Array
+        # @param Offset: 偏移量
+        # @type Offset: Integer
+        # @param Limit: 获取量
+        # @type Limit: Integer
+        # @param TagFilters: 标签过滤
+        # @type TagFilters: Array
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit, :TagFilters
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil, tagfilters=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @TagFilters = tagfilters
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeEvaluationCustomSpecList返回参数结构体
+      class DescribeEvaluationCustomSpecListResponse < TencentCloud::Common::AbstractModel
+        # @param CustomSpecList: 任务配置
+        # @type CustomSpecList: Array
+        # @param TotalCount: 总量
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CustomSpecList, :TotalCount, :RequestId
+
+        def initialize(customspeclist=nil, totalcount=nil, requestid=nil)
+          @CustomSpecList = customspeclist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['CustomSpecList'].nil?
+            @CustomSpecList = []
+            params['CustomSpecList'].each do |i|
+              evaluationcustomspec_tmp = EvaluationCustomSpec.new
+              evaluationcustomspec_tmp.deserialize(i)
+              @CustomSpecList << evaluationcustomspec_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationDatasetMetrics请求参数结构体
+      class DescribeEvaluationDatasetMetricsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param DatasetMetricsId: 数据集-指标配置ID
+        # @type DatasetMetricsId: String
+
+        attr_accessor :TiProjectId, :DatasetMetricsId
+
+        def initialize(tiprojectid=nil, datasetmetricsid=nil)
+          @TiProjectId = tiprojectid
+          @DatasetMetricsId = datasetmetricsid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @DatasetMetricsId = params['DatasetMetricsId']
+        end
+      end
+
+      # DescribeEvaluationDatasetMetrics返回参数结构体
+      class DescribeEvaluationDatasetMetricsResponse < TencentCloud::Common::AbstractModel
+        # @param UserMetrics: 该数据集包含的指标配置
+        # @type UserMetrics: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :UserMetrics, :RequestId
+
+        def initialize(usermetrics=nil, requestid=nil)
+          @UserMetrics = usermetrics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['UserMetrics'].nil?
+            @UserMetrics = []
+            params['UserMetrics'].each do |i|
+              evaluationmetricconfig_tmp = EvaluationMetricConfig.new
+              evaluationmetricconfig_tmp.deserialize(i)
+              @UserMetrics << evaluationmetricconfig_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentAsyncResponse请求参数结构体
+      class DescribeEvaluationJudgeAdjustmentAsyncResponseRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param InferenceId: 调试推理任务ID
+        # @type InferenceId: String
+
+        attr_accessor :TiProjectId, :InferenceId
+
+        def initialize(tiprojectid=nil, inferenceid=nil)
+          @TiProjectId = tiprojectid
+          @InferenceId = inferenceid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @InferenceId = params['InferenceId']
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentAsyncResponse返回参数结构体
+      class DescribeEvaluationJudgeAdjustmentAsyncResponseResponse < TencentCloud::Common::AbstractModel
+        # @param AdjustmentInferenceResults: 调试推理结果
+        # @type AdjustmentInferenceResults: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AdjustmentInferenceResults, :RequestId
+
+        def initialize(adjustmentinferenceresults=nil, requestid=nil)
+          @AdjustmentInferenceResults = adjustmentinferenceresults
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AdjustmentInferenceResults'].nil?
+            @AdjustmentInferenceResults = []
+            params['AdjustmentInferenceResults'].each do |i|
+              adjustmentinferenceresult_tmp = AdjustmentInferenceResult.new
+              adjustmentinferenceresult_tmp.deserialize(i)
+              @AdjustmentInferenceResults << adjustmentinferenceresult_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentAsyncScore请求参数结构体
+      class DescribeEvaluationJudgeAdjustmentAsyncScoreRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param AdjustmentId: 调试打分任务ID
+        # @type AdjustmentId: String
+
+        attr_accessor :TiProjectId, :AdjustmentId
+
+        def initialize(tiprojectid=nil, adjustmentid=nil)
+          @TiProjectId = tiprojectid
+          @AdjustmentId = adjustmentid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @AdjustmentId = params['AdjustmentId']
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentAsyncScore返回参数结构体
+      class DescribeEvaluationJudgeAdjustmentAsyncScoreResponse < TencentCloud::Common::AbstractModel
+        # @param AdjustmentJudgeResults: 调试打分结果
+        # @type AdjustmentJudgeResults: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AdjustmentJudgeResults, :RequestId
+
+        def initialize(adjustmentjudgeresults=nil, requestid=nil)
+          @AdjustmentJudgeResults = adjustmentjudgeresults
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AdjustmentJudgeResults'].nil?
+            @AdjustmentJudgeResults = []
+            params['AdjustmentJudgeResults'].each do |i|
+              adjustmentjudgeresult_tmp = AdjustmentJudgeResult.new
+              adjustmentjudgeresult_tmp.deserialize(i)
+              @AdjustmentJudgeResults << adjustmentjudgeresult_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentResponse请求参数结构体
+      class DescribeEvaluationJudgeAdjustmentResponseRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Model: 调试推理待评测模型配置详情
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.EvalModel`
+        # @param Data: 调试推理数据
+        # @type Data: Array
+        # @param Dataset: 数据集详情
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+
+        attr_accessor :TiProjectId, :Model, :Data, :Dataset
+
+        def initialize(tiprojectid=nil, model=nil, data=nil, dataset=nil)
+          @TiProjectId = tiprojectid
+          @Model = model
+          @Data = data
+          @Dataset = dataset
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Model'].nil?
+            @Model = EvalModel.new
+            @Model.deserialize(params['Model'])
+          end
+          @Data = params['Data']
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentResponse返回参数结构体
+      class DescribeEvaluationJudgeAdjustmentResponseResponse < TencentCloud::Common::AbstractModel
+        # @param InferenceId: 调试推理任务ID
+        # @type InferenceId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :InferenceId, :RequestId
+
+        def initialize(inferenceid=nil, requestid=nil)
+          @InferenceId = inferenceid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @InferenceId = params['InferenceId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentScore请求参数结构体
+      class DescribeEvaluationJudgeAdjustmentScoreRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param UserMetrics: 调试评测指标配置
+        # @type UserMetrics: :class:`Tencentcloud::Tione.v20211111.models.EvaluationMetricConfig`
+        # @param ScoringInputs: 调试打分数据+推理结果组合的列表
+        # @type ScoringInputs: Array
+        # @param Dataset: 数据集详情
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+
+        attr_accessor :TiProjectId, :UserMetrics, :ScoringInputs, :Dataset
+
+        def initialize(tiprojectid=nil, usermetrics=nil, scoringinputs=nil, dataset=nil)
+          @TiProjectId = tiprojectid
+          @UserMetrics = usermetrics
+          @ScoringInputs = scoringinputs
+          @Dataset = dataset
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['UserMetrics'].nil?
+            @UserMetrics = EvaluationMetricConfig.new
+            @UserMetrics.deserialize(params['UserMetrics'])
+          end
+          unless params['ScoringInputs'].nil?
+            @ScoringInputs = []
+            params['ScoringInputs'].each do |i|
+              scoringinput_tmp = ScoringInput.new
+              scoringinput_tmp.deserialize(i)
+              @ScoringInputs << scoringinput_tmp
+            end
+          end
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+        end
+      end
+
+      # DescribeEvaluationJudgeAdjustmentScore返回参数结构体
+      class DescribeEvaluationJudgeAdjustmentScoreResponse < TencentCloud::Common::AbstractModel
+        # @param AdjustmentId: 调试打分任务ID
+        # @type AdjustmentId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AdjustmentId, :RequestId
+
+        def initialize(adjustmentid=nil, requestid=nil)
+          @AdjustmentId = adjustmentid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @AdjustmentId = params['AdjustmentId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationJudgeTemplateContent请求参数结构体
+      class DescribeEvaluationJudgeTemplateContentRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TemplateId: 打分模板ID
+        # @type TemplateId: String
+        # @param Type: 打分模板类型：BUILT_IN 内置 USER 用户创建
+        # @type Type: String
+
+        attr_accessor :TiProjectId, :TemplateId, :Type
+
+        def initialize(tiprojectid=nil, templateid=nil, type=nil)
+          @TiProjectId = tiprojectid
+          @TemplateId = templateid
+          @Type = type
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TemplateId = params['TemplateId']
+          @Type = params['Type']
+        end
+      end
+
+      # DescribeEvaluationJudgeTemplateContent返回参数结构体
+      class DescribeEvaluationJudgeTemplateContentResponse < TencentCloud::Common::AbstractModel
+        # @param Content: 打分模板内容
+        # @type Content: String
+        # @param RelatedTemplateInfos: 相关联的模板信息
+        # @type RelatedTemplateInfos: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Content, :RelatedTemplateInfos, :RequestId
+
+        def initialize(content=nil, relatedtemplateinfos=nil, requestid=nil)
+          @Content = content
+          @RelatedTemplateInfos = relatedtemplateinfos
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Content = params['Content']
+          unless params['RelatedTemplateInfos'].nil?
+            @RelatedTemplateInfos = []
+            params['RelatedTemplateInfos'].each do |i|
+              judgetemplateinfo_tmp = JudgeTemplateInfo.new
+              judgetemplateinfo_tmp.deserialize(i)
+              @RelatedTemplateInfos << judgetemplateinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationJudgeTemplateList请求参数结构体
+      class DescribeEvaluationJudgeTemplateListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param NodeType: 模板类型
+        # @type NodeType: String
+
+        attr_accessor :TiProjectId, :NodeType
+
+        def initialize(tiprojectid=nil, nodetype=nil)
+          @TiProjectId = tiprojectid
+          @NodeType = nodetype
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @NodeType = params['NodeType']
+        end
+      end
+
+      # DescribeEvaluationJudgeTemplateList返回参数结构体
+      class DescribeEvaluationJudgeTemplateListResponse < TencentCloud::Common::AbstractModel
+        # @param BuiltInTemplates: 内置打分模板信息
+        # @type BuiltInTemplates: Array
+        # @param UserTemplates: 用户打分模板信息
+        # @type UserTemplates: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BuiltInTemplates, :UserTemplates, :RequestId
+
+        def initialize(builtintemplates=nil, usertemplates=nil, requestid=nil)
+          @BuiltInTemplates = builtintemplates
+          @UserTemplates = usertemplates
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['BuiltInTemplates'].nil?
+            @BuiltInTemplates = []
+            params['BuiltInTemplates'].each do |i|
+              judgetemplateinfo_tmp = JudgeTemplateInfo.new
+              judgetemplateinfo_tmp.deserialize(i)
+              @BuiltInTemplates << judgetemplateinfo_tmp
+            end
+          end
+          unless params['UserTemplates'].nil?
+            @UserTemplates = []
+            params['UserTemplates'].each do |i|
+              judgetemplateinfo_tmp = JudgeTemplateInfo.new
+              judgetemplateinfo_tmp.deserialize(i)
+              @UserTemplates << judgetemplateinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationModelInfoList请求参数结构体
+      class DescribeEvaluationModelInfoListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Mode: 查询视图：BY_SUPPLIER 按供应商聚合，BY_MODEL 按模型记录平铺
+        # @type Mode: String
+        # @param Filters: Filter.Name: - Supplier 供应商名称 - ModelName 模型名称 - SupplierId 供应商ID - ModelInfoId 模型ID
+        # @type Filters: Array
+        # @param Offset: 分页偏移量，默认 0
+        # @type Offset: Integer
+        # @param Limit: 分页大小，取值范围 (0, 1000]
+        # @type Limit: Integer
+
+        attr_accessor :TiProjectId, :Mode, :Filters, :Offset, :Limit
+
+        def initialize(tiprojectid=nil, mode=nil, filters=nil, offset=nil, limit=nil)
+          @TiProjectId = tiprojectid
+          @Mode = mode
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @Mode = params['Mode']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeEvaluationModelInfoList返回参数结构体
+      class DescribeEvaluationModelInfoListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: BY_SUPPLIER 模式按供应商计数，BY_MODEL 模式按模型记录计数
+        # @type TotalCount: Integer
+        # @param SupplierList: 供应商视图；仅在 BY_SUPPLIER 模式返回；AuthorizationHTTPHeader.Value 永不返回
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SupplierList: Array
+        # @param ModelList: 模型视图；仅在 BY_MODEL 模式返回
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelList: Array
+        # @param GPUTypeHistoryList: 当前项目历史录入过的卡型候选，不是固定枚举
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GPUTypeHistoryList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :SupplierList, :ModelList, :GPUTypeHistoryList, :RequestId
+
+        def initialize(totalcount=nil, supplierlist=nil, modellist=nil, gputypehistorylist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @SupplierList = supplierlist
+          @ModelList = modellist
+          @GPUTypeHistoryList = gputypehistorylist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['SupplierList'].nil?
+            @SupplierList = []
+            params['SupplierList'].each do |i|
+              supplier_tmp = Supplier.new
+              supplier_tmp.deserialize(i)
+              @SupplierList << supplier_tmp
+            end
+          end
+          unless params['ModelList'].nil?
+            @ModelList = []
+            params['ModelList'].each do |i|
+              evaluationmodelview_tmp = EvaluationModelView.new
+              evaluationmodelview_tmp.deserialize(i)
+              @ModelList << evaluationmodelview_tmp
+            end
+          end
+          @GPUTypeHistoryList = params['GPUTypeHistoryList']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationPathName请求参数结构体
+      class DescribeEvaluationPathNameRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param MaterialType: 要查询的物料类型
+        # @type MaterialType: String
+        # @param CFSConfig: CFS信息
+        # @type CFSConfig: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+
+        attr_accessor :TiProjectId, :MaterialType, :CFSConfig
+
+        def initialize(tiprojectid=nil, materialtype=nil, cfsconfig=nil)
+          @TiProjectId = tiprojectid
+          @MaterialType = materialtype
+          @CFSConfig = cfsconfig
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @MaterialType = params['MaterialType']
+          unless params['CFSConfig'].nil?
+            @CFSConfig = SimpleCFSConfig.new
+            @CFSConfig.deserialize(params['CFSConfig'])
+          end
+        end
+      end
+
+      # DescribeEvaluationPathName返回参数结构体
+      class DescribeEvaluationPathNameResponse < TencentCloud::Common::AbstractModel
+        # @param Name: 名称
+        # @type Name: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Name, :RequestId
+
+        def initialize(name=nil, requestid=nil)
+          @Name = name
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationSetList请求参数结构体
+      class DescribeEvaluationSetListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: <p>筛选条件</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移量</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每次请求的量</p>
+        # @type Limit: Integer
+        # @param Source: <p>来源</p>
+        # @type Source: String
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit, :Source
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil, source=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @Source = source
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          @Source = params['Source']
+        end
+      end
+
+      # DescribeEvaluationSetList返回参数结构体
+      class DescribeEvaluationSetListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总量</p>
+        # @type TotalCount: Integer
+        # @param EvaluationSetList: <p>评测项列表</p>
+        # @type EvaluationSetList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :EvaluationSetList, :RequestId
+
+        def initialize(totalcount=nil, evaluationsetlist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @EvaluationSetList = evaluationsetlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['EvaluationSetList'].nil?
+            @EvaluationSetList = []
+            params['EvaluationSetList'].each do |i|
+              evaluationset_tmp = EvaluationSet.new
+              evaluationset_tmp.deserialize(i)
+              @EvaluationSetList << evaluationset_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationSummaries请求参数结构体
+      class DescribeEvaluationSummariesRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TrainTaskId: 训练ID
+        # @type TrainTaskId: String
+        # @param TrainInstanceId: 训练实例ID
+        # @type TrainInstanceId: String
+
+        attr_accessor :TiProjectId, :TrainTaskId, :TrainInstanceId
+
+        def initialize(tiprojectid=nil, traintaskid=nil, traininstanceid=nil)
+          @TiProjectId = tiprojectid
+          @TrainTaskId = traintaskid
+          @TrainInstanceId = traininstanceid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TrainTaskId = params['TrainTaskId']
+          @TrainInstanceId = params['TrainInstanceId']
+        end
+      end
+
+      # DescribeEvaluationSummaries返回参数结构体
+      class DescribeEvaluationSummariesResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationSummaries: 评测结果
+        # @type EvaluationSummaries: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationSummaries, :RequestId
+
+        def initialize(evaluationsummaries=nil, requestid=nil)
+          @EvaluationSummaries = evaluationsummaries
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['EvaluationSummaries'].nil?
+            @EvaluationSummaries = []
+            params['EvaluationSummaries'].each do |i|
+              evaluationsummary_tmp = EvaluationSummary.new
+              evaluationsummary_tmp.deserialize(i)
+              @EvaluationSummaries << evaluationsummary_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationTemplateList请求参数结构体
+      class DescribeEvaluationTemplateListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: <p>筛选条件</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移量</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每次请求的量</p>
+        # @type Limit: Integer
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeEvaluationTemplateList返回参数结构体
+      class DescribeEvaluationTemplateListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总量</p>
+        # @type TotalCount: Integer
+        # @param EvaluationTemplateList: <p>评测模板列表</p>
+        # @type EvaluationTemplateList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :EvaluationTemplateList, :RequestId
+
+        def initialize(totalcount=nil, evaluationtemplatelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @EvaluationTemplateList = evaluationtemplatelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['EvaluationTemplateList'].nil?
+            @EvaluationTemplateList = []
+            params['EvaluationTemplateList'].each do |i|
+              evaluationtemplate_tmp = EvaluationTemplate.new
+              evaluationtemplate_tmp.deserialize(i)
+              @EvaluationTemplateList << evaluationtemplate_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeEvaluationsMetrics请求参数结构体
+      class DescribeEvaluationsMetricsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskIds: 任务ID
+        # @type TaskIds: Array
+        # @param SavedSpec: 聚合指标页面前端保存的信息
+        # @type SavedSpec: String
+
+        attr_accessor :TiProjectId, :TaskIds, :SavedSpec
+
+        def initialize(tiprojectid=nil, taskids=nil, savedspec=nil)
+          @TiProjectId = tiprojectid
+          @TaskIds = taskids
+          @SavedSpec = savedspec
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskIds = params['TaskIds']
+          @SavedSpec = params['SavedSpec']
+        end
+      end
+
+      # DescribeEvaluationsMetrics返回参数结构体
+      class DescribeEvaluationsMetricsResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationModelMetrics: 所有任务相关联的评测指标
+        # @type EvaluationModelMetrics: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationModelMetrics, :RequestId
+
+        def initialize(evaluationmodelmetrics=nil, requestid=nil)
+          @EvaluationModelMetrics = evaluationmodelmetrics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['EvaluationModelMetrics'].nil?
+            @EvaluationModelMetrics = []
+            params['EvaluationModelMetrics'].each do |i|
+              evaluationmodelmetrics_tmp = EvaluationModelMetrics.new
+              evaluationmodelmetrics_tmp.deserialize(i)
+              @EvaluationModelMetrics << evaluationmodelmetrics_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -4243,6 +9314,341 @@ module TencentCloud
               @FrameworkTemplates << infertemplategroup_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeJudgeTemplateHints请求参数结构体
+      class DescribeJudgeTemplateHintsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeJudgeTemplateHints返回参数结构体
+      class DescribeJudgeTemplateHintsResponse < TencentCloud::Common::AbstractModel
+        # @param Hints: 打分模板输入提示
+        # @type Hints: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Hints, :RequestId
+
+        def initialize(hints=nil, requestid=nil)
+          @Hints = hints
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Hints'].nil?
+            @Hints = []
+            params['Hints'].each do |i|
+              judgetemplatehint_tmp = JudgeTemplateHint.new
+              judgetemplatehint_tmp.deserialize(i)
+              @Hints << judgetemplatehint_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeJudgedDatum请求参数结构体
+      class DescribeJudgedDatumRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+        # @param DatasetIndex: <p>评测集索引，从1开始</p>
+        # @type DatasetIndex: Integer
+        # @param Filters: <p>Name: Status     // - ALL:全部     // - FAILED:失败     // - SUCCEEDED:成功</p>
+        # @type Filters: Array
+        # @param Offset: <p>第几条（由于是offset故从0开始）</p>
+        # @type Offset: Integer
+        # @param MetricScoreRangeFilter: <p>评测指标分数范围筛选条件</p>
+        # @type MetricScoreRangeFilter: :class:`Tencentcloud::Tione.v20211111.models.MetricScoreRange`
+
+        attr_accessor :TiProjectId, :TaskId, :DatasetIndex, :Filters, :Offset, :MetricScoreRangeFilter
+
+        def initialize(tiprojectid=nil, taskid=nil, datasetindex=nil, filters=nil, offset=nil, metricscorerangefilter=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @DatasetIndex = datasetindex
+          @Filters = filters
+          @Offset = offset
+          @MetricScoreRangeFilter = metricscorerangefilter
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @DatasetIndex = params['DatasetIndex']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          unless params['MetricScoreRangeFilter'].nil?
+            @MetricScoreRangeFilter = MetricScoreRange.new
+            @MetricScoreRangeFilter.deserialize(params['MetricScoreRangeFilter'])
+          end
+        end
+      end
+
+      # DescribeJudgedDatum返回参数结构体
+      class DescribeJudgedDatumResponse < TencentCloud::Common::AbstractModel
+        # @param Type: <p>数据类型</p><ul><li>BUILT_IN_OBJDS: 内置客观评测集：返回BuiltInEvaluationDatasetItem字段</li><li>USER: 用户评测集：返回Data字段</li></ul>
+        # @type Type: String
+        # @param Data: <p>在框1的“数据预览”里，按需求展示成：role为user的列表元素<br><pre><code>    [role:user] 1+1=?    [role:user] 1+2=?</code></pre></p><p>在框2里，展示每个字段，并且messages不做过滤，格式类似框1</p>
+        # @type Data: String
+        # @param BuiltInEvaluationDatasetItem: <p>内置评测集数据</p>
+        # @type BuiltInEvaluationDatasetItem: :class:`Tencentcloud::Tione.v20211111.models.BuiltInEvaluationDatasetItem`
+        # @param TotalCount: <p>本数据集最多包含多少条数据（后续传入的 DatumIndex 需要小于等于该值）</p>
+        # @type TotalCount: Integer
+        # @param FailedCount: <p>失败条数</p>
+        # @type FailedCount: Integer
+        # @param DatumIndex: <p>该条数据实际为第几条数据，用于进一步请求打分详情</p>
+        # @type DatumIndex: Integer
+        # @param MetricScoreRangeList: <p>评测指标分数范围筛选条件</p>
+        # @type MetricScoreRangeList: Array
+        # @param FilteredTotalCount: <p>分数范围过滤后的数据总数</p>
+        # @type FilteredTotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Type, :Data, :BuiltInEvaluationDatasetItem, :TotalCount, :FailedCount, :DatumIndex, :MetricScoreRangeList, :FilteredTotalCount, :RequestId
+
+        def initialize(type=nil, data=nil, builtinevaluationdatasetitem=nil, totalcount=nil, failedcount=nil, datumindex=nil, metricscorerangelist=nil, filteredtotalcount=nil, requestid=nil)
+          @Type = type
+          @Data = data
+          @BuiltInEvaluationDatasetItem = builtinevaluationdatasetitem
+          @TotalCount = totalcount
+          @FailedCount = failedcount
+          @DatumIndex = datumindex
+          @MetricScoreRangeList = metricscorerangelist
+          @FilteredTotalCount = filteredtotalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Data = params['Data']
+          unless params['BuiltInEvaluationDatasetItem'].nil?
+            @BuiltInEvaluationDatasetItem = BuiltInEvaluationDatasetItem.new
+            @BuiltInEvaluationDatasetItem.deserialize(params['BuiltInEvaluationDatasetItem'])
+          end
+          @TotalCount = params['TotalCount']
+          @FailedCount = params['FailedCount']
+          @DatumIndex = params['DatumIndex']
+          unless params['MetricScoreRangeList'].nil?
+            @MetricScoreRangeList = []
+            params['MetricScoreRangeList'].each do |i|
+              metricscorerange_tmp = MetricScoreRange.new
+              metricscorerange_tmp.deserialize(i)
+              @MetricScoreRangeList << metricscorerange_tmp
+            end
+          end
+          @FilteredTotalCount = params['FilteredTotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeJudgedDatumScoringDetail请求参数结构体
+      class DescribeJudgedDatumScoringDetailRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param ModelNames: 选择的模型的名称
+        # @type ModelNames: Array
+        # @param DatasetIndex: 评测集索引，从1开始
+        # @type DatasetIndex: Integer
+        # @param DatumIndex: 该条数据是第几条，从1开始
+        # @type DatumIndex: Integer
+        # @param MetricName: 评测指标名
+        # @type MetricName: String
+
+        attr_accessor :TiProjectId, :TaskId, :ModelNames, :DatasetIndex, :DatumIndex, :MetricName
+
+        def initialize(tiprojectid=nil, taskid=nil, modelnames=nil, datasetindex=nil, datumindex=nil, metricname=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @ModelNames = modelnames
+          @DatasetIndex = datasetindex
+          @DatumIndex = datumindex
+          @MetricName = metricname
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @ModelNames = params['ModelNames']
+          @DatasetIndex = params['DatasetIndex']
+          @DatumIndex = params['DatumIndex']
+          @MetricName = params['MetricName']
+        end
+      end
+
+      # DescribeJudgedDatumScoringDetail返回参数结构体
+      class DescribeJudgedDatumScoringDetailResponse < TencentCloud::Common::AbstractModel
+        # @param Details: 模型输出与打分详情
+        # @type Details: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Details, :RequestId
+
+        def initialize(details=nil, requestid=nil)
+          @Details = details
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Details'].nil?
+            @Details = []
+            params['Details'].each do |i|
+              judgeddetail_tmp = JudgedDetail.new
+              judgeddetail_tmp.deserialize(i)
+              @Details << judgeddetail_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLLMAPIConnectivity请求参数结构体
+      class DescribeLLMAPIConnectivityRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param ThirdPartyAPIInfo: <p>评测第三方url及鉴权信息</p>
+        # @type ThirdPartyAPIInfo: :class:`Tencentcloud::Tione.v20211111.models.ThirdPartyAPIInfo`
+        # @param InferParam: <p>评测时所需推理参数</p>
+        # @type InferParam: String
+        # @param ModelName: <p>模型名称</p>
+        # @type ModelName: String
+        # @param SupplierId: 配置管理模式的供应商 ID；与 ModelInfoId 同时填写，后端读取保存的鉴权信息
+        # @type SupplierId: String
+        # @param ModelInfoId: 配置管理模式的模型 ID；与 SupplierId 同时填写
+        # @type ModelInfoId: String
+
+        attr_accessor :TiProjectId, :ThirdPartyAPIInfo, :InferParam, :ModelName, :SupplierId, :ModelInfoId
+
+        def initialize(tiprojectid=nil, thirdpartyapiinfo=nil, inferparam=nil, modelname=nil, supplierid=nil, modelinfoid=nil)
+          @TiProjectId = tiprojectid
+          @ThirdPartyAPIInfo = thirdpartyapiinfo
+          @InferParam = inferparam
+          @ModelName = modelname
+          @SupplierId = supplierid
+          @ModelInfoId = modelinfoid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['ThirdPartyAPIInfo'].nil?
+            @ThirdPartyAPIInfo = ThirdPartyAPIInfo.new
+            @ThirdPartyAPIInfo.deserialize(params['ThirdPartyAPIInfo'])
+          end
+          @InferParam = params['InferParam']
+          @ModelName = params['ModelName']
+          @SupplierId = params['SupplierId']
+          @ModelInfoId = params['ModelInfoId']
+        end
+      end
+
+      # DescribeLLMAPIConnectivity返回参数结构体
+      class DescribeLLMAPIConnectivityResponse < TencentCloud::Common::AbstractModel
+        # @param Status: <p>访问状态</p>
+        # @type Status: String
+        # @param Message: <p>针对Status进一步说明</p>
+        # @type Message: String
+        # @param Hint: <p>提示内容，前端进一步提示</p>
+        # @type Hint: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Status, :Message, :Hint, :RequestId
+
+        def initialize(status=nil, message=nil, hint=nil, requestid=nil)
+          @Status = status
+          @Message = message
+          @Hint = hint
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          @Message = params['Message']
+          @Hint = params['Hint']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLatestComparisonEvaluations请求参数结构体
+      class DescribeLatestComparisonEvaluationsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeLatestComparisonEvaluations返回参数结构体
+      class DescribeLatestComparisonEvaluationsResponse < TencentCloud::Common::AbstractModel
+        # @param ObjectiveEvaluations: 所选的客观评测列表
+        # @type ObjectiveEvaluations: Array
+        # @param SubjectiveEvaluations: 所选的主观评测列表
+        # @type SubjectiveEvaluations: Array
+        # @param SavedSpec: 保存的聚合指标页面信息
+        # @type SavedSpec: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ObjectiveEvaluations, :SubjectiveEvaluations, :SavedSpec, :RequestId
+
+        def initialize(objectiveevaluations=nil, subjectiveevaluations=nil, savedspec=nil, requestid=nil)
+          @ObjectiveEvaluations = objectiveevaluations
+          @SubjectiveEvaluations = subjectiveevaluations
+          @SavedSpec = savedspec
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ObjectiveEvaluations'].nil?
+            @ObjectiveEvaluations = []
+            params['ObjectiveEvaluations'].each do |i|
+              objectiveevaluation_tmp = ObjectiveEvaluation.new
+              objectiveevaluation_tmp.deserialize(i)
+              @ObjectiveEvaluations << objectiveevaluation_tmp
+            end
+          end
+          unless params['SubjectiveEvaluations'].nil?
+            @SubjectiveEvaluations = []
+            params['SubjectiveEvaluations'].each do |i|
+              subjectiveevaluation_tmp = SubjectiveEvaluation.new
+              subjectiveevaluation_tmp.deserialize(i)
+              @SubjectiveEvaluations << subjectiveevaluation_tmp
+            end
+          end
+          @SavedSpec = params['SavedSpec']
           @RequestId = params['RequestId']
         end
       end
@@ -5141,6 +10547,937 @@ module TencentCloud
         end
       end
 
+      # DescribeObjectiveEvaluationDraft请求参数结构体
+      class DescribeObjectiveEvaluationDraftRequest < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TaskId, :TiProjectId
+
+        def initialize(taskid=nil, tiprojectid=nil)
+          @TaskId = taskid
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationDraft返回参数结构体
+      class DescribeObjectiveEvaluationDraftResponse < TencentCloud::Common::AbstractModel
+        # @param Name: 评测名称
+        # @type Name: String
+        # @param Content: 草稿内容
+        # @type Content: String
+        # @param Tags: 该任务的Tag
+        # @type Tags: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Name, :Content, :Tags, :RequestId
+
+        def initialize(name=nil, content=nil, tags=nil, requestid=nil)
+          @Name = name
+          @Content = content
+          @Tags = tags
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Content = params['Content']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationMetrics请求参数结构体
+      class DescribeObjectiveEvaluationMetricsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationMetrics返回参数结构体
+      class DescribeObjectiveEvaluationMetricsResponse < TencentCloud::Common::AbstractModel
+        # @param ModelMetrics: 所有模型在所有数据集下的所有指标及权重
+        # @type ModelMetrics: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ModelMetrics, :RequestId
+
+        def initialize(modelmetrics=nil, requestid=nil)
+          @ModelMetrics = modelmetrics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ModelMetrics'].nil?
+            @ModelMetrics = []
+            params['ModelMetrics'].each do |i|
+              modelmetrics_tmp = ModelMetrics.new
+              modelmetrics_tmp.deserialize(i)
+              @ModelMetrics << modelmetrics_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationOutputs请求参数结构体
+      class DescribeObjectiveEvaluationOutputsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationOutputs返回参数结构体
+      class DescribeObjectiveEvaluationOutputsResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationCosUrl: 下载链接
+        # @type EvaluationCosUrl: String
+        # @param Name: 评测名称
+        # @type Name: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationCosUrl, :Name, :RequestId
+
+        def initialize(evaluationcosurl=nil, name=nil, requestid=nil)
+          @EvaluationCosUrl = evaluationcosurl
+          @Name = name
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationCosUrl = params['EvaluationCosUrl']
+          @Name = params['Name']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationProgress请求参数结构体
+      class DescribeObjectiveEvaluationProgressRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationProgress返回参数结构体
+      class DescribeObjectiveEvaluationProgressResponse < TencentCloud::Common::AbstractModel
+        # @param Progress: 评测进度
+        # @type Progress: Float
+        # @param Events:  评测进度详情
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Events: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Progress, :Events, :RequestId
+
+        def initialize(progress=nil, events=nil, requestid=nil)
+          @Progress = progress
+          @Events = events
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Progress = params['Progress']
+          unless params['Events'].nil?
+            @Events = []
+            params['Events'].each do |i|
+              objevalevent_tmp = ObjevalEvent.new
+              objevalevent_tmp.deserialize(i)
+              @Events << objevalevent_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeObjectiveEvaluation请求参数结构体
+      class DescribeObjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeObjectiveEvaluation返回参数结构体
+      class DescribeObjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param Models: <p>模型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param Datasets: <p>评测集</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Datasets: Array
+        # @param Name: <p>评测名称</p>
+        # @type Name: String
+        # @param Status: <p>状态</p>
+        # @type Status: String
+        # @param LogParams: <p>日志查询参数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogParams: Array
+        # @param Tags: <p>标签</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param Description: <p>描述</p>
+        # @type Description: String
+        # @param ChargeType: <p>计费</p>
+        # @type ChargeType: String
+        # @param ResourceGroupId: <p>资源</p>
+        # @type ResourceGroupId: String
+        # @param Resources: <p>预付费资源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: <p>资源类型</p>
+        # @type InstanceType: String
+        # @param ResourceGroupName: <p>资源组名称</p>
+        # @type ResourceGroupName: String
+        # @param DeployType: <p>部署类型</p>
+        # @type DeployType: String
+        # @param InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        # @type InstancePerReplicas: Integer
+        # @param Uin: <p>Uin</p>
+        # @type Uin: String
+        # @param SubUin: <p>SubUin</p>
+        # @type SubUin: String
+        # @param SubUinName: <p>SubUinName</p>
+        # @type SubUinName: String
+        # @param Region: <p>Region</p>
+        # @type Region: String
+        # @param ResourceGroupSWType: <p>纳管类型信息</p>
+        # @type ResourceGroupSWType: String
+        # @param CreateTime: <p>创建时间，RFC3339</p>
+        # @type CreateTime: String
+        # @param InstanceTypeAlias: <p>后付费资源信息</p>
+        # @type InstanceTypeAlias: String
+        # @param CreateSource: <p>TRAIN</p>
+        # @type CreateSource: String
+        # @param Functionality: <p>评测任务创建时的版本，决定评测任务可展示的内容</p>
+        # @type Functionality: String
+        # @param DetailedStatuses: <p>模型-评测集详细状态，同ObjevalEvent</p>
+        # @type DetailedStatuses: Array
+        # @param Mode: <p>评测模式</p>
+        # @type Mode: String
+        # @param JobResource: <p>评测脚本资源</p>
+        # @type JobResource: :class:`Tencentcloud::Tione.v20211111.models.EvaluationResource`
+        # @param EvaluationTemplate: <p>评测模板</p>
+        # @type EvaluationTemplate: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTemplate`
+        # @param MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        # @type MainTaskId: String
+        # @param ExecutionSeq: 当前 execution 序号
+        # @type ExecutionSeq: Integer
+        # @param EndTime: 当前 execution 进入终态的时间，RFC3339
+        # @type EndTime: String
+        # @param IsLatest: 当前 execution 是否为最新
+        # @type IsLatest: Boolean
+        # @param ExecutionRecords: 同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExecutionRecords: Array
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Models, :Datasets, :Name, :Status, :LogParams, :Tags, :Description, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :DeployType, :InstancePerReplicas, :Uin, :SubUin, :SubUinName, :Region, :ResourceGroupSWType, :CreateTime, :InstanceTypeAlias, :CreateSource, :Functionality, :DetailedStatuses, :Mode, :JobResource, :EvaluationTemplate, :MainTaskId, :ExecutionSeq, :EndTime, :IsLatest, :ExecutionRecords, :ResourceSupplyAttribute, :RequestId
+
+        def initialize(models=nil, datasets=nil, name=nil, status=nil, logparams=nil, tags=nil, description=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, deploytype=nil, instanceperreplicas=nil, uin=nil, subuin=nil, subuinname=nil, region=nil, resourcegroupswtype=nil, createtime=nil, instancetypealias=nil, createsource=nil, functionality=nil, detailedstatuses=nil, mode=nil, jobresource=nil, evaluationtemplate=nil, maintaskid=nil, executionseq=nil, endtime=nil, islatest=nil, executionrecords=nil, resourcesupplyattribute=nil, requestid=nil)
+          @Models = models
+          @Datasets = datasets
+          @Name = name
+          @Status = status
+          @LogParams = logparams
+          @Tags = tags
+          @Description = description
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @Region = region
+          @ResourceGroupSWType = resourcegroupswtype
+          @CreateTime = createtime
+          @InstanceTypeAlias = instancetypealias
+          @CreateSource = createsource
+          @Functionality = functionality
+          @DetailedStatuses = detailedstatuses
+          @Mode = mode
+          @JobResource = jobresource
+          @EvaluationTemplate = evaluationtemplate
+          @MainTaskId = maintaskid
+          @ExecutionSeq = executionseq
+          @EndTime = endtime
+          @IsLatest = islatest
+          @ExecutionRecords = executionrecords
+          @ResourceSupplyAttribute = resourcesupplyattribute
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          unless params['Datasets'].nil?
+            @Datasets = []
+            params['Datasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @Datasets << simplecfsconfig_tmp
+            end
+          end
+          @Name = params['Name']
+          @Status = params['Status']
+          unless params['LogParams'].nil?
+            @LogParams = []
+            params['LogParams'].each do |i|
+              logparam_tmp = LogParam.new
+              logparam_tmp.deserialize(i)
+              @LogParams << logparam_tmp
+            end
+          end
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @Description = params['Description']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @Region = params['Region']
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          @CreateTime = params['CreateTime']
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          @CreateSource = params['CreateSource']
+          @Functionality = params['Functionality']
+          unless params['DetailedStatuses'].nil?
+            @DetailedStatuses = []
+            params['DetailedStatuses'].each do |i|
+              evaluationmodeldetailedstatus_tmp = EvaluationModelDetailedStatus.new
+              evaluationmodeldetailedstatus_tmp.deserialize(i)
+              @DetailedStatuses << evaluationmodeldetailedstatus_tmp
+            end
+          end
+          @Mode = params['Mode']
+          unless params['JobResource'].nil?
+            @JobResource = EvaluationResource.new
+            @JobResource.deserialize(params['JobResource'])
+          end
+          unless params['EvaluationTemplate'].nil?
+            @EvaluationTemplate = EvaluationTemplate.new
+            @EvaluationTemplate.deserialize(params['EvaluationTemplate'])
+          end
+          @MainTaskId = params['MainTaskId']
+          @ExecutionSeq = params['ExecutionSeq']
+          @EndTime = params['EndTime']
+          @IsLatest = params['IsLatest']
+          unless params['ExecutionRecords'].nil?
+            @ExecutionRecords = []
+            params['ExecutionRecords'].each do |i|
+              executionrecord_tmp = ExecutionRecord.new
+              executionrecord_tmp.deserialize(i)
+              @ExecutionRecords << executionrecord_tmp
+            end
+          end
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeObjectiveEvaluationReuseCandidates请求参数结构体
+      class DescribeObjectiveEvaluationReuseCandidatesRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: TaskId 永远表示精确 execution id；复用候选查询不使用 TaskId/MainTaskId 作为筛选条件 Filter.Name: Status DatasetName ModelName Mode 复用候选按 execution × model × dataset 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+        # @type Filters: Array
+        # @param TagFilters: 标签过滤条件
+        # @type TagFilters: Array
+        # @param Offset: 分页偏移量
+        # @type Offset: Integer
+        # @param Limit: 分页大小
+        # @type Limit: Integer
+
+        attr_accessor :TiProjectId, :Filters, :TagFilters, :Offset, :Limit
+
+        def initialize(tiprojectid=nil, filters=nil, tagfilters=nil, offset=nil, limit=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @TagFilters = tagfilters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeObjectiveEvaluationReuseCandidates返回参数结构体
+      class DescribeObjectiveEvaluationReuseCandidatesResponse < TencentCloud::Common::AbstractModel
+        # @param TotalTaskCount: 命中的逻辑任务总数（MainTaskId 去重后）
+        # @type TotalTaskCount: Integer
+        # @param CountsByDataset: 按数据集聚合的逻辑任务数量
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CountsByDataset: Array
+        # @param Candidates: 当前页的 execution 候选，供用户选择具体 execution 复用
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Candidates: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalTaskCount, :CountsByDataset, :Candidates, :RequestId
+
+        def initialize(totaltaskcount=nil, countsbydataset=nil, candidates=nil, requestid=nil)
+          @TotalTaskCount = totaltaskcount
+          @CountsByDataset = countsbydataset
+          @Candidates = candidates
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalTaskCount = params['TotalTaskCount']
+          unless params['CountsByDataset'].nil?
+            @CountsByDataset = []
+            params['CountsByDataset'].each do |i|
+              evaluationcountbydataset_tmp = EvaluationCountByDataset.new
+              evaluationcountbydataset_tmp.deserialize(i)
+              @CountsByDataset << evaluationcountbydataset_tmp
+            end
+          end
+          unless params['Candidates'].nil?
+            @Candidates = []
+            params['Candidates'].each do |i|
+              objectiveevaluationreusecandidate_tmp = ObjectiveEvaluationReuseCandidate.new
+              objectiveevaluationreusecandidate_tmp.deserialize(i)
+              @Candidates << objectiveevaluationreusecandidate_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeObjectiveEvaluations请求参数结构体
+      class DescribeObjectiveEvaluationsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: 过滤
+        # @type Filters: Array
+        # @param Offset: Offset
+        # @type Offset: Integer
+        # @param Limit: Limit
+        # @type Limit: Integer
+        # @param TagFilters: 标签过滤
+        # @type TagFilters: Array
+        # @param DetailLevel: 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+        # @type DetailLevel: String
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit, :TagFilters, :DetailLevel
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil, tagfilters=nil, detaillevel=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @TagFilters = tagfilters
+          @DetailLevel = detaillevel
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
+          @DetailLevel = params['DetailLevel']
+        end
+      end
+
+      # DescribeObjectiveEvaluations返回参数结构体
+      class DescribeObjectiveEvaluationsResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 总数
+        # @type TotalCount: Integer
+        # @param Evaluations: 评测列表
+        # @type Evaluations: Array
+        # @param Statistics: 权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+        # @type Statistics: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTaskStatistics`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Evaluations, :Statistics, :RequestId
+
+        def initialize(totalcount=nil, evaluations=nil, statistics=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Evaluations = evaluations
+          @Statistics = statistics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Evaluations'].nil?
+            @Evaluations = []
+            params['Evaluations'].each do |i|
+              objectiveevaluation_tmp = ObjectiveEvaluation.new
+              objectiveevaluation_tmp.deserialize(i)
+              @Evaluations << objectiveevaluation_tmp
+            end
+          end
+          unless params['Statistics'].nil?
+            @Statistics = EvaluationTaskStatistics.new
+            @Statistics.deserialize(params['Statistics'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePerformanceEvaluationList请求参数结构体
+      class DescribePerformanceEvaluationListRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: <p>过滤条件</p>
+        # @type Filters: Array
+        # @param Offset: <p>分页</p>
+        # @type Offset: Integer
+        # @param Limit: <p>查询任务数量</p>
+        # @type Limit: Integer
+        # @param TagFilters: <p>标签过滤条件</p>
+        # @type TagFilters: Array
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit, :TagFilters
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil, tagfilters=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @TagFilters = tagfilters
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
+        end
+      end
+
+      # DescribePerformanceEvaluationList返回参数结构体
+      class DescribePerformanceEvaluationListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>任务总数</p>
+        # @type TotalCount: Integer
+        # @param PerformanceEvaluationList: <p>任务详情</p>
+        # @type PerformanceEvaluationList: Array
+        # @param Statistics: <p>逻辑数据任务</p>
+        # @type Statistics: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTaskStatistics`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :PerformanceEvaluationList, :Statistics, :RequestId
+
+        def initialize(totalcount=nil, performanceevaluationlist=nil, statistics=nil, requestid=nil)
+          @TotalCount = totalcount
+          @PerformanceEvaluationList = performanceevaluationlist
+          @Statistics = statistics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['PerformanceEvaluationList'].nil?
+            @PerformanceEvaluationList = []
+            params['PerformanceEvaluationList'].each do |i|
+              performanceevaluation_tmp = PerformanceEvaluation.new
+              performanceevaluation_tmp.deserialize(i)
+              @PerformanceEvaluationList << performanceevaluation_tmp
+            end
+          end
+          unless params['Statistics'].nil?
+            @Statistics = EvaluationTaskStatistics.new
+            @Statistics.deserialize(params['Statistics'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePerformanceEvaluationMetrics请求参数结构体
+      class DescribePerformanceEvaluationMetricsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+        # @param SkipTimeSeriesMetrics: 为 true 时跳过时序数据，响应不返回 TimeSeriesMetrics
+        # @type SkipTimeSeriesMetrics: Boolean
+        # @param FilterObservedMetrics: 为 true 时结合各配置的 ObservedMetrics 过滤，只返回被观察的指标； 某配置 ObservedMetrics 为空时该配置不过滤（返回全量）
+        # @type FilterObservedMetrics: Boolean
+
+        attr_accessor :TiProjectId, :TaskId, :SkipTimeSeriesMetrics, :FilterObservedMetrics
+
+        def initialize(tiprojectid=nil, taskid=nil, skiptimeseriesmetrics=nil, filterobservedmetrics=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @SkipTimeSeriesMetrics = skiptimeseriesmetrics
+          @FilterObservedMetrics = filterobservedmetrics
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @SkipTimeSeriesMetrics = params['SkipTimeSeriesMetrics']
+          @FilterObservedMetrics = params['FilterObservedMetrics']
+        end
+      end
+
+      # DescribePerformanceEvaluationMetrics返回参数结构体
+      class DescribePerformanceEvaluationMetricsResponse < TencentCloud::Common::AbstractModel
+        # @param ModelMetrics: <p>模型压测结果</p>
+        # @type ModelMetrics: Array
+        # @param ModelMetricConclusionConfigList: <p>模型压测结论</p>
+        # @type ModelMetricConclusionConfigList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ModelMetrics, :ModelMetricConclusionConfigList, :RequestId
+
+        def initialize(modelmetrics=nil, modelmetricconclusionconfiglist=nil, requestid=nil)
+          @ModelMetrics = modelmetrics
+          @ModelMetricConclusionConfigList = modelmetricconclusionconfiglist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ModelMetrics'].nil?
+            @ModelMetrics = []
+            params['ModelMetrics'].each do |i|
+              performancemodelmetrics_tmp = PerformanceModelMetrics.new
+              performancemodelmetrics_tmp.deserialize(i)
+              @ModelMetrics << performancemodelmetrics_tmp
+            end
+          end
+          unless params['ModelMetricConclusionConfigList'].nil?
+            @ModelMetricConclusionConfigList = []
+            params['ModelMetricConclusionConfigList'].each do |i|
+              modelmetricconclusionconfig_tmp = ModelMetricConclusionConfig.new
+              modelmetricconclusionconfig_tmp.deserialize(i)
+              @ModelMetricConclusionConfigList << modelmetricconclusionconfig_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePerformanceEvaluationOutputs请求参数结构体
+      class DescribePerformanceEvaluationOutputsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribePerformanceEvaluationOutputs返回参数结构体
+      class DescribePerformanceEvaluationOutputsResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationCosUrl: <p>下载链接</p>
+        # @type EvaluationCosUrl: String
+        # @param Name: <p>评测名称</p>
+        # @type Name: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationCosUrl, :Name, :RequestId
+
+        def initialize(evaluationcosurl=nil, name=nil, requestid=nil)
+          @EvaluationCosUrl = evaluationcosurl
+          @Name = name
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationCosUrl = params['EvaluationCosUrl']
+          @Name = params['Name']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePerformanceEvaluation请求参数结构体
+      class DescribePerformanceEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 执行记录 ID（execution id），指定要查看的 execution
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribePerformanceEvaluation返回参数结构体
+      class DescribePerformanceEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param PerformanceEvaluation: 性能评测详情
+        # @type PerformanceEvaluation: :class:`Tencentcloud::Tione.v20211111.models.PerformanceEvaluation`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :PerformanceEvaluation, :RequestId
+
+        def initialize(performanceevaluation=nil, requestid=nil)
+          @PerformanceEvaluation = performanceevaluation
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['PerformanceEvaluation'].nil?
+            @PerformanceEvaluation = PerformanceEvaluation.new
+            @PerformanceEvaluation.deserialize(params['PerformanceEvaluation'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePerformanceEvaluationReuseCandidates请求参数结构体
+      class DescribePerformanceEvaluationReuseCandidatesRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: Filter.Name: - Status - ConfigName 压测配置名称（PerformanceEvaluationConfig.Name） - ModelName 复用候选按 execution × model × config 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+        # @type Filters: Array
+        # @param TagFilters: 标签过滤条件
+        # @type TagFilters: Array
+        # @param Offset: 分页偏移量
+        # @type Offset: Integer
+        # @param Limit: 分页大小
+        # @type Limit: Integer
+
+        attr_accessor :TiProjectId, :Filters, :TagFilters, :Offset, :Limit
+
+        def initialize(tiprojectid=nil, filters=nil, tagfilters=nil, offset=nil, limit=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @TagFilters = tagfilters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribePerformanceEvaluationReuseCandidates返回参数结构体
+      class DescribePerformanceEvaluationReuseCandidatesResponse < TencentCloud::Common::AbstractModel
+        # @param TotalTaskCount: 命中的逻辑任务总数（MainTaskId 去重后）
+        # @type TotalTaskCount: Integer
+        # @param CountsByDataset: 按压测配置名称聚合的逻辑任务数量（字段名沿用通用结构）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CountsByDataset: Array
+        # @param Candidates: 当前页的 execution 候选，供用户选择具体 execution 复用
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Candidates: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalTaskCount, :CountsByDataset, :Candidates, :RequestId
+
+        def initialize(totaltaskcount=nil, countsbydataset=nil, candidates=nil, requestid=nil)
+          @TotalTaskCount = totaltaskcount
+          @CountsByDataset = countsbydataset
+          @Candidates = candidates
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalTaskCount = params['TotalTaskCount']
+          unless params['CountsByDataset'].nil?
+            @CountsByDataset = []
+            params['CountsByDataset'].each do |i|
+              evaluationcountbydataset_tmp = EvaluationCountByDataset.new
+              evaluationcountbydataset_tmp.deserialize(i)
+              @CountsByDataset << evaluationcountbydataset_tmp
+            end
+          end
+          unless params['Candidates'].nil?
+            @Candidates = []
+            params['Candidates'].each do |i|
+              performanceevaluationreusecandidate_tmp = PerformanceEvaluationReuseCandidate.new
+              performanceevaluationreusecandidate_tmp.deserialize(i)
+              @Candidates << performanceevaluationreusecandidate_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribePlatformImages请求参数结构体
       class DescribePlatformImagesRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -5599,6 +11936,105 @@ module TencentCloud
         end
       end
 
+      # DescribeScoringDetail请求参数结构体
+      class DescribeScoringDetailRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+        # @param Filters: 过滤
+        # @type Filters: Array
+        # @param Index: 不包含筛选条件的绝对序号——这是总体的第几条: 从1开始
+        # @type Index: Integer
+        # @param Direction: 基于Index和Filters的上一条、下一条
+        # @type Direction: String
+
+        attr_accessor :TiProjectId, :TaskId, :Filters, :Index, :Direction
+
+        def initialize(tiprojectid=nil, taskid=nil, filters=nil, index=nil, direction=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Filters = filters
+          @Index = index
+          @Direction = direction
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              evalfilter_tmp = EvalFilter.new
+              evalfilter_tmp.deserialize(i)
+              @Filters << evalfilter_tmp
+            end
+          end
+          @Index = params['Index']
+          @Direction = params['Direction']
+        end
+      end
+
+      # DescribeScoringDetail返回参数结构体
+      class DescribeScoringDetailResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: TaskId
+        # @type TaskId: String
+        # @param Filters: 用户请求时的过滤器
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Filters: Array
+        # @param DatasetProgress:  此刻各数据集的打分情况
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasetProgress: Array
+        # @param Index: 返回的是第几条
+        # @type Index: Integer
+        # @param ScoreInfo: prompt、response和打分
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ScoreInfo: :class:`Tencentcloud::Tione.v20211111.models.ScoreInfo`
+        # @param Tip: Tip 提示
+        # @type Tip: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :Filters, :DatasetProgress, :Index, :ScoreInfo, :Tip, :RequestId
+
+        def initialize(taskid=nil, filters=nil, datasetprogress=nil, index=nil, scoreinfo=nil, tip=nil, requestid=nil)
+          @TaskId = taskid
+          @Filters = filters
+          @DatasetProgress = datasetprogress
+          @Index = index
+          @ScoreInfo = scoreinfo
+          @Tip = tip
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              evalfilter_tmp = EvalFilter.new
+              evalfilter_tmp.deserialize(i)
+              @Filters << evalfilter_tmp
+            end
+          end
+          unless params['DatasetProgress'].nil?
+            @DatasetProgress = []
+            params['DatasetProgress'].each do |i|
+              datasetprogress_tmp = DatasetProgress.new
+              datasetprogress_tmp.deserialize(i)
+              @DatasetProgress << datasetprogress_tmp
+            end
+          end
+          @Index = params['Index']
+          unless params['ScoreInfo'].nil?
+            @ScoreInfo = ScoreInfo.new
+            @ScoreInfo.deserialize(params['ScoreInfo'])
+          end
+          @Tip = params['Tip']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeSubAccountLinuxUserInfos请求参数结构体
       class DescribeSubAccountLinuxUserInfosRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -5661,6 +12097,403 @@ module TencentCloud
             end
           end
           @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluationOutputs请求参数结构体
+      class DescribeSubjectiveEvaluationOutputsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluationOutputs返回参数结构体
+      class DescribeSubjectiveEvaluationOutputsResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationCosUrl: 下载链接
+        # @type EvaluationCosUrl: String
+        # @param Name: 评测名称
+        # @type Name: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationCosUrl, :Name, :RequestId
+
+        def initialize(evaluationcosurl=nil, name=nil, requestid=nil)
+          @EvaluationCosUrl = evaluationcosurl
+          @Name = name
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationCosUrl = params['EvaluationCosUrl']
+          @Name = params['Name']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluationProgress请求参数结构体
+      class DescribeSubjectiveEvaluationProgressRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluationProgress返回参数结构体
+      class DescribeSubjectiveEvaluationProgressResponse < TencentCloud::Common::AbstractModel
+        # @param Progress: 评测进度
+        # @type Progress: Float
+        # @param Events: 评测详细进度
+        # @type Events: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Progress, :Events, :RequestId
+
+        def initialize(progress=nil, events=nil, requestid=nil)
+          @Progress = progress
+          @Events = events
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Progress = params['Progress']
+          unless params['Events'].nil?
+            @Events = []
+            params['Events'].each do |i|
+              subjectiveevaluationevent_tmp = SubjectiveEvaluationEvent.new
+              subjectiveevaluationevent_tmp.deserialize(i)
+              @Events << subjectiveevaluationevent_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluation请求参数结构体
+      class DescribeSubjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluation返回参数结构体
+      class DescribeSubjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param ModelProgress: 模型与标注、得分
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelProgress: Array
+        # @param DatasetAndResults: 评测集及其对应推理结果信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasetAndResults: Array
+        # @param Name: 评测名称
+        # @type Name: String
+        # @param Status: 评测状态
+        # @type Status: String
+        # @param LogParams: 日志查询参数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogParams: Array
+        # @param Tags: 标签
+        # @type Tags: Array
+        # @param Description: 描述
+        # @type Description: String
+        # @param ChargeType: 计费
+        # @type ChargeType: String
+        # @param ResourceGroupId: 资源
+        # @type ResourceGroupId: String
+        # @param Resources: 预付费资源
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: 资源类型
+        # @type InstanceType: String
+        # @param ResourceGroupName: 资源组名称
+        # @type ResourceGroupName: String
+        # @param DeployType: 部署类型
+        # @type DeployType: String
+        # @param InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        # @type InstancePerReplicas: Integer
+        # @param Uin: Uin
+        # @type Uin: String
+        # @param SubUin: SubUin
+        # @type SubUin: String
+        # @param SubUinName: SubUinName
+        # @type SubUinName: String
+        # @param Region: Region
+        # @type Region: String
+        # @param Models: 模型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param Datasets: 评测集
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Datasets: Array
+        # @param ResourceGroupSWType: 纳管类型信息
+        # @type ResourceGroupSWType: String
+        # @param CreateTime: 创建时间，RFC3339
+        # @type CreateTime: String
+        # @param InstanceTypeAlias: 后付费资源信息
+        # @type InstanceTypeAlias: String
+        # @param Output: 评测输出配置
+        # @type Output: :class:`Tencentcloud::Tione.v20211111.models.EvaluationOutput`
+        # @param MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        # @type MainTaskId: String
+        # @param ExecutionSeq: 当前 execution 序号
+        # @type ExecutionSeq: Integer
+        # @param EndTime: 当前 execution 进入终态的时间，RFC3339
+        # @type EndTime: String
+        # @param IsLatest: 当前 execution 是否为最新
+        # @type IsLatest: Boolean
+        # @param ExecutionRecords: 同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExecutionRecords: Array
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ModelProgress, :DatasetAndResults, :Name, :Status, :LogParams, :Tags, :Description, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :DeployType, :InstancePerReplicas, :Uin, :SubUin, :SubUinName, :Region, :Models, :Datasets, :ResourceGroupSWType, :CreateTime, :InstanceTypeAlias, :Output, :MainTaskId, :ExecutionSeq, :EndTime, :IsLatest, :ExecutionRecords, :ResourceSupplyAttribute, :RequestId
+
+        def initialize(modelprogress=nil, datasetandresults=nil, name=nil, status=nil, logparams=nil, tags=nil, description=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, deploytype=nil, instanceperreplicas=nil, uin=nil, subuin=nil, subuinname=nil, region=nil, models=nil, datasets=nil, resourcegroupswtype=nil, createtime=nil, instancetypealias=nil, output=nil, maintaskid=nil, executionseq=nil, endtime=nil, islatest=nil, executionrecords=nil, resourcesupplyattribute=nil, requestid=nil)
+          @ModelProgress = modelprogress
+          @DatasetAndResults = datasetandresults
+          @Name = name
+          @Status = status
+          @LogParams = logparams
+          @Tags = tags
+          @Description = description
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @Region = region
+          @Models = models
+          @Datasets = datasets
+          @ResourceGroupSWType = resourcegroupswtype
+          @CreateTime = createtime
+          @InstanceTypeAlias = instancetypealias
+          @Output = output
+          @MainTaskId = maintaskid
+          @ExecutionSeq = executionseq
+          @EndTime = endtime
+          @IsLatest = islatest
+          @ExecutionRecords = executionrecords
+          @ResourceSupplyAttribute = resourcesupplyattribute
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ModelProgress'].nil?
+            @ModelProgress = []
+            params['ModelProgress'].each do |i|
+              modelprogress_tmp = ModelProgress.new
+              modelprogress_tmp.deserialize(i)
+              @ModelProgress << modelprogress_tmp
+            end
+          end
+          unless params['DatasetAndResults'].nil?
+            @DatasetAndResults = []
+            params['DatasetAndResults'].each do |i|
+              datasetwithresults_tmp = DatasetWithResults.new
+              datasetwithresults_tmp.deserialize(i)
+              @DatasetAndResults << datasetwithresults_tmp
+            end
+          end
+          @Name = params['Name']
+          @Status = params['Status']
+          unless params['LogParams'].nil?
+            @LogParams = []
+            params['LogParams'].each do |i|
+              logparam_tmp = LogParam.new
+              logparam_tmp.deserialize(i)
+              @LogParams << logparam_tmp
+            end
+          end
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @Description = params['Description']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @Region = params['Region']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          unless params['Datasets'].nil?
+            @Datasets = []
+            params['Datasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @Datasets << simplecfsconfig_tmp
+            end
+          end
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          @CreateTime = params['CreateTime']
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          unless params['Output'].nil?
+            @Output = EvaluationOutput.new
+            @Output.deserialize(params['Output'])
+          end
+          @MainTaskId = params['MainTaskId']
+          @ExecutionSeq = params['ExecutionSeq']
+          @EndTime = params['EndTime']
+          @IsLatest = params['IsLatest']
+          unless params['ExecutionRecords'].nil?
+            @ExecutionRecords = []
+            params['ExecutionRecords'].each do |i|
+              executionrecord_tmp = ExecutionRecord.new
+              executionrecord_tmp.deserialize(i)
+              @ExecutionRecords << executionrecord_tmp
+            end
+          end
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeSubjectiveEvaluations请求参数结构体
+      class DescribeSubjectiveEvaluationsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Filters: 过滤
+        # @type Filters: Array
+        # @param Offset: Offset
+        # @type Offset: Integer
+        # @param Limit: Limit
+        # @type Limit: Integer
+        # @param TagFilters: 标签过滤
+        # @type TagFilters: Array
+        # @param DetailLevel: 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+        # @type DetailLevel: String
+
+        attr_accessor :TiProjectId, :Filters, :Offset, :Limit, :TagFilters, :DetailLevel
+
+        def initialize(tiprojectid=nil, filters=nil, offset=nil, limit=nil, tagfilters=nil, detaillevel=nil)
+          @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @TagFilters = tagfilters
+          @DetailLevel = detaillevel
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
+          @DetailLevel = params['DetailLevel']
+        end
+      end
+
+      # DescribeSubjectiveEvaluations返回参数结构体
+      class DescribeSubjectiveEvaluationsResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 总数
+        # @type TotalCount: Integer
+        # @param Evaluations: 评测列表
+        # @type Evaluations: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Evaluations, :RequestId
+
+        def initialize(totalcount=nil, evaluations=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Evaluations = evaluations
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Evaluations'].nil?
+            @Evaluations = []
+            params['Evaluations'].each do |i|
+              subjectiveevaluation_tmp = SubjectiveEvaluation.new
+              subjectiveevaluation_tmp.deserialize(i)
+              @Evaluations << subjectiveevaluation_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -6002,6 +12835,196 @@ module TencentCloud
         end
       end
 
+      # DescribeUploadedAggregatedMetricsConfig请求参数结构体
+      class DescribeUploadedAggregatedMetricsConfigRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeUploadedAggregatedMetricsConfig返回参数结构体
+      class DescribeUploadedAggregatedMetricsConfigResponse < TencentCloud::Common::AbstractModel
+        # @param AggregatedMetricConfigs: 聚合指标配置情况
+        # @type AggregatedMetricConfigs: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AggregatedMetricConfigs, :RequestId
+
+        def initialize(aggregatedmetricconfigs=nil, requestid=nil)
+          @AggregatedMetricConfigs = aggregatedmetricconfigs
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AggregatedMetricConfigs'].nil?
+            @AggregatedMetricConfigs = []
+            params['AggregatedMetricConfigs'].each do |i|
+              aggregatedmetricconfig_tmp = AggregatedMetricConfig.new
+              aggregatedmetricconfig_tmp.deserialize(i)
+              @AggregatedMetricConfigs << aggregatedmetricconfig_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeUploadedAggregatedMetricsFiles请求参数结构体
+      class DescribeUploadedAggregatedMetricsFilesRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeUploadedAggregatedMetricsFiles返回参数结构体
+      class DescribeUploadedAggregatedMetricsFilesResponse < TencentCloud::Common::AbstractModel
+        # @param JudgeConfig: 打分配置文件
+        # @type JudgeConfig: :class:`Tencentcloud::Tione.v20211111.models.EvaluationFile`
+        # @param Related: 其他文件
+        # @type Related: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JudgeConfig, :Related, :RequestId
+
+        def initialize(judgeconfig=nil, related=nil, requestid=nil)
+          @JudgeConfig = judgeconfig
+          @Related = related
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['JudgeConfig'].nil?
+            @JudgeConfig = EvaluationFile.new
+            @JudgeConfig.deserialize(params['JudgeConfig'])
+          end
+          unless params['Related'].nil?
+            @Related = []
+            params['Related'].each do |i|
+              evaluationfile_tmp = EvaluationFile.new
+              evaluationfile_tmp.deserialize(i)
+              @Related << evaluationfile_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeUploadedDatasetMetricsConfig请求参数结构体
+      class DescribeUploadedDatasetMetricsConfigRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param DatasetNames: 用户已选择的数据集名称
+        # @type DatasetNames: Array
+
+        attr_accessor :TiProjectId, :DatasetNames
+
+        def initialize(tiprojectid=nil, datasetnames=nil)
+          @TiProjectId = tiprojectid
+          @DatasetNames = datasetnames
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @DatasetNames = params['DatasetNames']
+        end
+      end
+
+      # DescribeUploadedDatasetMetricsConfig返回参数结构体
+      class DescribeUploadedDatasetMetricsConfigResponse < TencentCloud::Common::AbstractModel
+        # @param DatasetMetricsIds: 指标配置情况
+        # @type DatasetMetricsIds: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatasetMetricsIds, :RequestId
+
+        def initialize(datasetmetricsids=nil, requestid=nil)
+          @DatasetMetricsIds = datasetmetricsids
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['DatasetMetricsIds'].nil?
+            @DatasetMetricsIds = []
+            params['DatasetMetricsIds'].each do |i|
+              datasetnamewithdatasetmetricsid_tmp = DatasetNameWithDatasetMetricsId.new
+              datasetnamewithdatasetmetricsid_tmp.deserialize(i)
+              @DatasetMetricsIds << datasetnamewithdatasetmetricsid_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeUploadedDatasetMetricsFiles请求参数结构体
+      class DescribeUploadedDatasetMetricsFilesRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :TiProjectId
+
+        def initialize(tiprojectid=nil)
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DescribeUploadedDatasetMetricsFiles返回参数结构体
+      class DescribeUploadedDatasetMetricsFilesResponse < TencentCloud::Common::AbstractModel
+        # @param JudgeConfig: 打分配置文件
+        # @type JudgeConfig: :class:`Tencentcloud::Tione.v20211111.models.EvaluationFile`
+        # @param Related: 其他文件
+        # @type Related: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JudgeConfig, :Related, :RequestId
+
+        def initialize(judgeconfig=nil, related=nil, requestid=nil)
+          @JudgeConfig = judgeconfig
+          @Related = related
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['JudgeConfig'].nil?
+            @JudgeConfig = EvaluationFile.new
+            @JudgeConfig.deserialize(params['JudgeConfig'])
+          end
+          unless params['Related'].nil?
+            @Related = []
+            params['Related'].each do |i|
+              evaluationfile_tmp = EvaluationFile.new
+              evaluationfile_tmp.deserialize(i)
+              @Related << evaluationfile_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeWorkspaceMembers请求参数结构体
       class DescribeWorkspaceMembersRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -6311,6 +13334,26 @@ module TencentCloud
         end
       end
 
+      # 聚合指标所包含的数据集及其对应的评测指标
+      class DetailedMetric < TencentCloud::Common::AbstractModel
+        # @param DatasetName: 数据集名称
+        # @type DatasetName: String
+        # @param MetricNames: 评测指标名称
+        # @type MetricNames: Array
+
+        attr_accessor :DatasetName, :MetricNames
+
+        def initialize(datasetname=nil, metricnames=nil)
+          @DatasetName = datasetname
+          @MetricNames = metricnames
+        end
+
+        def deserialize(params)
+          @DatasetName = params['DatasetName']
+          @MetricNames = params['MetricNames']
+        end
+      end
+
       # 设备对应的镜像信息
       class DeviceImageInfo < TencentCloud::Common::AbstractModel
         # @param DeviceType: 设备类型, 支持GPU等
@@ -6450,6 +13493,1305 @@ module TencentCloud
         end
       end
 
+      # EvalFilter
+      class EvalFilter < TencentCloud::Common::AbstractModel
+        # @param Name: 过滤字段名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Values: 过滤字段取值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Values: Array
+        # @param Negative: 是否开启反向查询
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Negative: Boolean
+        # @param Fuzzy: 是否开启模糊匹配
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Fuzzy: Boolean
+
+        attr_accessor :Name, :Values, :Negative, :Fuzzy
+
+        def initialize(name=nil, values=nil, negative=nil, fuzzy=nil)
+          @Name = name
+          @Values = values
+          @Negative = negative
+          @Fuzzy = fuzzy
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Values = params['Values']
+          @Negative = params['Negative']
+          @Fuzzy = params['Fuzzy']
+        end
+      end
+
+      # EvalModel
+      class EvalModel < TencentCloud::Common::AbstractModel
+        # @param ModelCFSConfig: <p>模型通过CFS路径指定</p>
+        # @type ModelCFSConfig: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param PublicAlgo: <p>内置大模型</p>
+        # @type PublicAlgo: :class:`Tencentcloud::Tione.v20211111.models.PublicAlgo`
+        # @param InferParam: <p>推理超参</p>
+        # @type InferParam: String
+        # @param ModelServiceCommand: <p>推理服务启动参数</p>
+        # @type ModelServiceCommand: String
+        # @param ModelServiceEnvs: <p>推理服务环境变量</p>
+        # @type ModelServiceEnvs: Array
+        # @param EvaluationFrameworkEnvs: <p>评测脚本环境变量</p>
+        # @type EvaluationFrameworkEnvs: Array
+        # @param SystemPrompt: <p>评测 system prompt</p>
+        # @type SystemPrompt: String
+        # @param Name: <p>模型名称（如果有）</p>
+        # @type Name: String
+        # @param ModelServiceAPIInfo: <p>模型服务调用信息</p>
+        # @type ModelServiceAPIInfo: :class:`Tencentcloud::Tione.v20211111.models.ModelServiceAPIInfo`
+        # @param ThirdPartyAPIInfo: <p>第三方API调用信息</p>
+        # @type ThirdPartyAPIInfo: :class:`Tencentcloud::Tione.v20211111.models.ThirdPartyAPIInfo`
+        # @param PublicDataSource: <p>数据源</p>
+        # @type PublicDataSource: :class:`Tencentcloud::Tione.v20211111.models.PublicDataSourceFS`
+        # @param GooseFSx: <p>GooseFSx文件系统配置</p>
+        # @type GooseFSx: :class:`Tencentcloud::Tione.v20211111.models.GooseFSx`
+        # @param CosPathInfo: <p>COS物料</p>
+        # @type CosPathInfo: :class:`Tencentcloud::Tione.v20211111.models.CosPathInfo`
+        # @param InferredResultsAsModel: <p>评测集中推理结果作为模型的输出</p>
+        # @type InferredResultsAsModel: :class:`Tencentcloud::Tione.v20211111.models.InferredResultsAsModel`
+        # @param MetricsReuseSpecs: <p>指标复用的配置</p>
+        # @type MetricsReuseSpecs: Array
+        # @param ModelServiceImageInfo: <p>推理服务的镜像</p>
+        # @type ModelServiceImageInfo: :class:`Tencentcloud::Tione.v20211111.models.ImageInfo`
+        # @param GooseFSSource: <p>GooseFS配置</p>
+        # @type GooseFSSource: :class:`Tencentcloud::Tione.v20211111.models.GooseFS`
+        # @param BaselineIdList: 本模型在本次评测中关联的基线标准 ID；填写时校验基线是否存在
+        # @type BaselineIdList: Array
+        # @param SupplierName: 供应商名称；MANAGED 模式可不传，由后端从配置覆盖
+        # @type SupplierName: String
+        # @param GooseFSxClientClusterId: GooseFSx 客户端集群 ID；PublicDataSource 底层为 GooseFSx 时填写，与训练保持一致
+        # @type GooseFSxClientClusterId: String
+        # @param Version: 模型版本；历史数据和非页面调用允许为空
+        # @type Version: String
+        # @param GPUType: 模型卡型；历史数据和非页面调用允许为空
+        # @type GPUType: String
+        # @param ModelSource: 模型信息来源；空字符串兼容历史调用；MANAGED 仅支持效果评测和性能评测
+        # @type ModelSource: String
+        # @param EvaluationModelInfoId: 配置管理中的模型 ID；MANAGED 时与 SupplierId 同时必填
+        # @type EvaluationModelInfoId: String
+        # @param SupplierId: 配置管理中的供应商 ID；MANAGED 时与 EvaluationModelInfoId 同时必填 MANAGED 模式下，后端使用配置覆盖 Name、Version、GPUType、SupplierName 和 ThirdPartyAPIInfo
+        # @type SupplierId: String
+
+        attr_accessor :ModelCFSConfig, :PublicAlgo, :InferParam, :ModelServiceCommand, :ModelServiceEnvs, :EvaluationFrameworkEnvs, :SystemPrompt, :Name, :ModelServiceAPIInfo, :ThirdPartyAPIInfo, :PublicDataSource, :GooseFSx, :CosPathInfo, :InferredResultsAsModel, :MetricsReuseSpecs, :ModelServiceImageInfo, :GooseFSSource, :BaselineIdList, :SupplierName, :GooseFSxClientClusterId, :Version, :GPUType, :ModelSource, :EvaluationModelInfoId, :SupplierId
+
+        def initialize(modelcfsconfig=nil, publicalgo=nil, inferparam=nil, modelservicecommand=nil, modelserviceenvs=nil, evaluationframeworkenvs=nil, systemprompt=nil, name=nil, modelserviceapiinfo=nil, thirdpartyapiinfo=nil, publicdatasource=nil, goosefsx=nil, cospathinfo=nil, inferredresultsasmodel=nil, metricsreusespecs=nil, modelserviceimageinfo=nil, goosefssource=nil, baselineidlist=nil, suppliername=nil, goosefsxclientclusterid=nil, version=nil, gputype=nil, modelsource=nil, evaluationmodelinfoid=nil, supplierid=nil)
+          @ModelCFSConfig = modelcfsconfig
+          @PublicAlgo = publicalgo
+          @InferParam = inferparam
+          @ModelServiceCommand = modelservicecommand
+          @ModelServiceEnvs = modelserviceenvs
+          @EvaluationFrameworkEnvs = evaluationframeworkenvs
+          @SystemPrompt = systemprompt
+          @Name = name
+          @ModelServiceAPIInfo = modelserviceapiinfo
+          @ThirdPartyAPIInfo = thirdpartyapiinfo
+          @PublicDataSource = publicdatasource
+          @GooseFSx = goosefsx
+          @CosPathInfo = cospathinfo
+          @InferredResultsAsModel = inferredresultsasmodel
+          @MetricsReuseSpecs = metricsreusespecs
+          @ModelServiceImageInfo = modelserviceimageinfo
+          @GooseFSSource = goosefssource
+          @BaselineIdList = baselineidlist
+          @SupplierName = suppliername
+          @GooseFSxClientClusterId = goosefsxclientclusterid
+          @Version = version
+          @GPUType = gputype
+          @ModelSource = modelsource
+          @EvaluationModelInfoId = evaluationmodelinfoid
+          @SupplierId = supplierid
+        end
+
+        def deserialize(params)
+          unless params['ModelCFSConfig'].nil?
+            @ModelCFSConfig = SimpleCFSConfig.new
+            @ModelCFSConfig.deserialize(params['ModelCFSConfig'])
+          end
+          unless params['PublicAlgo'].nil?
+            @PublicAlgo = PublicAlgo.new
+            @PublicAlgo.deserialize(params['PublicAlgo'])
+          end
+          @InferParam = params['InferParam']
+          @ModelServiceCommand = params['ModelServiceCommand']
+          unless params['ModelServiceEnvs'].nil?
+            @ModelServiceEnvs = []
+            params['ModelServiceEnvs'].each do |i|
+              evaluationmodelserviceenv_tmp = EvaluationModelServiceEnv.new
+              evaluationmodelserviceenv_tmp.deserialize(i)
+              @ModelServiceEnvs << evaluationmodelserviceenv_tmp
+            end
+          end
+          unless params['EvaluationFrameworkEnvs'].nil?
+            @EvaluationFrameworkEnvs = []
+            params['EvaluationFrameworkEnvs'].each do |i|
+              evaluationframeworkenv_tmp = EvaluationFrameworkEnv.new
+              evaluationframeworkenv_tmp.deserialize(i)
+              @EvaluationFrameworkEnvs << evaluationframeworkenv_tmp
+            end
+          end
+          @SystemPrompt = params['SystemPrompt']
+          @Name = params['Name']
+          unless params['ModelServiceAPIInfo'].nil?
+            @ModelServiceAPIInfo = ModelServiceAPIInfo.new
+            @ModelServiceAPIInfo.deserialize(params['ModelServiceAPIInfo'])
+          end
+          unless params['ThirdPartyAPIInfo'].nil?
+            @ThirdPartyAPIInfo = ThirdPartyAPIInfo.new
+            @ThirdPartyAPIInfo.deserialize(params['ThirdPartyAPIInfo'])
+          end
+          unless params['PublicDataSource'].nil?
+            @PublicDataSource = PublicDataSourceFS.new
+            @PublicDataSource.deserialize(params['PublicDataSource'])
+          end
+          unless params['GooseFSx'].nil?
+            @GooseFSx = GooseFSx.new
+            @GooseFSx.deserialize(params['GooseFSx'])
+          end
+          unless params['CosPathInfo'].nil?
+            @CosPathInfo = CosPathInfo.new
+            @CosPathInfo.deserialize(params['CosPathInfo'])
+          end
+          unless params['InferredResultsAsModel'].nil?
+            @InferredResultsAsModel = InferredResultsAsModel.new
+            @InferredResultsAsModel.deserialize(params['InferredResultsAsModel'])
+          end
+          unless params['MetricsReuseSpecs'].nil?
+            @MetricsReuseSpecs = []
+            params['MetricsReuseSpecs'].each do |i|
+              metricsreusespec_tmp = MetricsReuseSpec.new
+              metricsreusespec_tmp.deserialize(i)
+              @MetricsReuseSpecs << metricsreusespec_tmp
+            end
+          end
+          unless params['ModelServiceImageInfo'].nil?
+            @ModelServiceImageInfo = ImageInfo.new
+            @ModelServiceImageInfo.deserialize(params['ModelServiceImageInfo'])
+          end
+          unless params['GooseFSSource'].nil?
+            @GooseFSSource = GooseFS.new
+            @GooseFSSource.deserialize(params['GooseFSSource'])
+          end
+          @BaselineIdList = params['BaselineIdList']
+          @SupplierName = params['SupplierName']
+          @GooseFSxClientClusterId = params['GooseFSxClientClusterId']
+          @Version = params['Version']
+          @GPUType = params['GPUType']
+          @ModelSource = params['ModelSource']
+          @EvaluationModelInfoId = params['EvaluationModelInfoId']
+          @SupplierId = params['SupplierId']
+        end
+      end
+
+      # 待评测模型服务的模型配置（名称、版本、卡型）
+      class EvalModelInfo < TencentCloud::Common::AbstractModel
+        # @param Name: 模型名称
+        # @type Name: String
+        # @param Version: 模型版本
+        # @type Version: String
+        # @param GPUType: 模型部署使用的卡型
+        # @type GPUType: String
+        # @param Description: 模型描述
+        # @type Description: String
+        # @param ModelInfoId: 创建响应和查询响应返回；单独修改模型时必填
+        # @type ModelInfoId: String
+        # @param SupplierId: 查询响应返回；单独修改模型时用于校验所属供应商
+        # @type SupplierId: String
+        # @param Creator: 创建者
+        # @type Creator: :class:`Tencentcloud::Tione.v20211111.models.UserBriefInfo`
+        # @param UpdateTime: 更新时间
+        # @type UpdateTime: String
+        # @param CreateTime: 创建时间
+        # @type CreateTime: String
+
+        attr_accessor :Name, :Version, :GPUType, :Description, :ModelInfoId, :SupplierId, :Creator, :UpdateTime, :CreateTime
+
+        def initialize(name=nil, version=nil, gputype=nil, description=nil, modelinfoid=nil, supplierid=nil, creator=nil, updatetime=nil, createtime=nil)
+          @Name = name
+          @Version = version
+          @GPUType = gputype
+          @Description = description
+          @ModelInfoId = modelinfoid
+          @SupplierId = supplierid
+          @Creator = creator
+          @UpdateTime = updatetime
+          @CreateTime = createtime
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Version = params['Version']
+          @GPUType = params['GPUType']
+          @Description = params['Description']
+          @ModelInfoId = params['ModelInfoId']
+          @SupplierId = params['SupplierId']
+          unless params['Creator'].nil?
+            @Creator = UserBriefInfo.new
+            @Creator.deserialize(params['Creator'])
+          end
+          @UpdateTime = params['UpdateTime']
+          @CreateTime = params['CreateTime']
+        end
+      end
+
+      # COS临时Credential
+      class EvaluationCOSCredential < TencentCloud::Common::AbstractModel
+        # @param TempSecretId: 临时SecretId
+        # @type TempSecretId: String
+        # @param TempSecretKey: 临时SecretKey
+        # @type TempSecretKey: String
+        # @param Token: 临时token
+        # @type Token: String
+        # @param ExpiredTime: 有效期时长
+        # @type ExpiredTime: Integer
+        # @param StartTime: 有效期开始时间
+        # @type StartTime: Integer
+        # @param Expiration: 过期时间
+        # @type Expiration: String
+
+        attr_accessor :TempSecretId, :TempSecretKey, :Token, :ExpiredTime, :StartTime, :Expiration
+
+        def initialize(tempsecretid=nil, tempsecretkey=nil, token=nil, expiredtime=nil, starttime=nil, expiration=nil)
+          @TempSecretId = tempsecretid
+          @TempSecretKey = tempsecretkey
+          @Token = token
+          @ExpiredTime = expiredtime
+          @StartTime = starttime
+          @Expiration = expiration
+        end
+
+        def deserialize(params)
+          @TempSecretId = params['TempSecretId']
+          @TempSecretKey = params['TempSecretKey']
+          @Token = params['Token']
+          @ExpiredTime = params['ExpiredTime']
+          @StartTime = params['StartTime']
+          @Expiration = params['Expiration']
+        end
+      end
+
+      # 任务报告对比的模型列表项，按模型身份聚合模板任务的统计与模板清单
+      class EvaluationComparisonModelSummary < TencentCloud::Common::AbstractModel
+        # @param Model: 模型身份
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.ComparisonModelIdentity`
+        # @param Categories: 该模型身份出现过的评测类别，去重
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Categories: Array
+        # @param TaskCount: 按 MainTaskId 去重后的逻辑任务数
+        # @type TaskCount: Integer
+        # @param CompletedTaskCount: latest execution 状态为 COMPLETED 的逻辑任务数
+        # @type CompletedTaskCount: Integer
+        # @param LatestEvaluationTime: 该模型身份下已完成执行记录的最近结束时间
+        # @type LatestEvaluationTime: String
+        # @param Templates: 该模型身份关联过的评测模板，按评测类别加模板ID去重，名称取最近一次快照
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Templates: Array
+
+        attr_accessor :Model, :Categories, :TaskCount, :CompletedTaskCount, :LatestEvaluationTime, :Templates
+
+        def initialize(model=nil, categories=nil, taskcount=nil, completedtaskcount=nil, latestevaluationtime=nil, templates=nil)
+          @Model = model
+          @Categories = categories
+          @TaskCount = taskcount
+          @CompletedTaskCount = completedtaskcount
+          @LatestEvaluationTime = latestevaluationtime
+          @Templates = templates
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = ComparisonModelIdentity.new
+            @Model.deserialize(params['Model'])
+          end
+          @Categories = params['Categories']
+          @TaskCount = params['TaskCount']
+          @CompletedTaskCount = params['CompletedTaskCount']
+          @LatestEvaluationTime = params['LatestEvaluationTime']
+          unless params['Templates'].nil?
+            @Templates = []
+            params['Templates'].each do |i|
+              comparisontemplatebrief_tmp = ComparisonTemplateBrief.new
+              comparisontemplatebrief_tmp.deserialize(i)
+              @Templates << comparisontemplatebrief_tmp
+            end
+          end
+        end
+      end
+
+      # 评测按数据集返回的数量
+      class EvaluationCountByDataset < TencentCloud::Common::AbstractModel
+        # @param DatasetName: 数据集名称
+        # @type DatasetName: String
+        # @param TotalCount: 总数量
+        # @type TotalCount: Integer
+
+        attr_accessor :DatasetName, :TotalCount
+
+        def initialize(datasetname=nil, totalcount=nil)
+          @DatasetName = datasetname
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          @DatasetName = params['DatasetName']
+          @TotalCount = params['TotalCount']
+        end
+      end
+
+      # 评测任务配置
+      class EvaluationCustomSpec < TencentCloud::Common::AbstractModel
+        # @param SpecId: ID
+        # @type SpecId: String
+        # @param Name: 名称
+        # @type Name: String
+        # @param Uin: 创建者主账号
+        # @type Uin: String
+        # @param SubUin: 创建者子账号
+        # @type SubUin: String
+        # @param SubUinName: 创建者名称
+        # @type SubUinName: String
+        # @param CreateTime: 创建时间（RFC3339）
+        # @type CreateTime: String
+        # @param UpdateTime: 更新时间（RFC3339）
+        # @type UpdateTime: String
+        # @param Tags: 标签
+        # @type Tags: Array
+        # @param ImageInfo: 镜像
+        # @type ImageInfo: :class:`Tencentcloud::Tione.v20211111.models.ImageInfo`
+        # @param StartCommand: 启动命令
+        # @type StartCommand: String
+        # @param Envs: 环境变量
+        # @type Envs: Array
+        # @param MountSpecs: 挂载配置
+        # @type MountSpecs: Array
+        # @param Description: 用户备注
+        # @type Description: String
+        # @param TiProjectId: 资源所属工作空间 ID，默认空间为 "0"；仅列表查询返回，创建与编辑时忽略本字段
+        # @type TiProjectId: String
+
+        attr_accessor :SpecId, :Name, :Uin, :SubUin, :SubUinName, :CreateTime, :UpdateTime, :Tags, :ImageInfo, :StartCommand, :Envs, :MountSpecs, :Description, :TiProjectId
+
+        def initialize(specid=nil, name=nil, uin=nil, subuin=nil, subuinname=nil, createtime=nil, updatetime=nil, tags=nil, imageinfo=nil, startcommand=nil, envs=nil, mountspecs=nil, description=nil, tiprojectid=nil)
+          @SpecId = specid
+          @Name = name
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+          @Tags = tags
+          @ImageInfo = imageinfo
+          @StartCommand = startcommand
+          @Envs = envs
+          @MountSpecs = mountspecs
+          @Description = description
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @SpecId = params['SpecId']
+          @Name = params['Name']
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          unless params['ImageInfo'].nil?
+            @ImageInfo = ImageInfo.new
+            @ImageInfo.deserialize(params['ImageInfo'])
+          end
+          @StartCommand = params['StartCommand']
+          unless params['Envs'].nil?
+            @Envs = []
+            params['Envs'].each do |i|
+              evaluationframeworkenv_tmp = EvaluationFrameworkEnv.new
+              evaluationframeworkenv_tmp.deserialize(i)
+              @Envs << evaluationframeworkenv_tmp
+            end
+          end
+          unless params['MountSpecs'].nil?
+            @MountSpecs = []
+            params['MountSpecs'].each do |i|
+              evaluationmountspec_tmp = EvaluationMountSpec.new
+              evaluationmountspec_tmp.deserialize(i)
+              @MountSpecs << evaluationmountspec_tmp
+            end
+          end
+          @Description = params['Description']
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # 评测内置数据集类别
+      class EvaluationDatasetCategoryEntry < TencentCloud::Common::AbstractModel
+        # @param Category: 评测集类别
+        # @type Category: String
+        # @param ObjectiveDatasets: 内置客观评测集
+        # @type ObjectiveDatasets: Array
+        # @param Entries: 子类别
+        # @type Entries: Array
+
+        attr_accessor :Category, :ObjectiveDatasets, :Entries
+
+        def initialize(category=nil, objectivedatasets=nil, entries=nil)
+          @Category = category
+          @ObjectiveDatasets = objectivedatasets
+          @Entries = entries
+        end
+
+        def deserialize(params)
+          @Category = params['Category']
+          unless params['ObjectiveDatasets'].nil?
+            @ObjectiveDatasets = []
+            params['ObjectiveDatasets'].each do |i|
+              builtinevaluationdataset_tmp = BuiltInEvaluationDataset.new
+              builtinevaluationdataset_tmp.deserialize(i)
+              @ObjectiveDatasets << builtinevaluationdataset_tmp
+            end
+          end
+          unless params['Entries'].nil?
+            @Entries = []
+            params['Entries'].each do |i|
+              evaluationdatasetcategoryentry_tmp = EvaluationDatasetCategoryEntry.new
+              evaluationdatasetcategoryentry_tmp.deserialize(i)
+              @Entries << evaluationdatasetcategoryentry_tmp
+            end
+          end
+        end
+      end
+
+      # 评测任务的模型下数据集是否已评测的状态
+      class EvaluationDatasetDetailedStatus < TencentCloud::Common::AbstractModel
+        # @param DatasetName: 数据集名称
+        # @type DatasetName: String
+        # @param DatasetIndex: 数据集索引，从1开始
+        # @type DatasetIndex: Integer
+        # @param Status: 评测状态，和ObjevalEvent保持一致
+        # @type Status: String
+
+        attr_accessor :DatasetName, :DatasetIndex, :Status
+
+        def initialize(datasetname=nil, datasetindex=nil, status=nil)
+          @DatasetName = datasetname
+          @DatasetIndex = datasetindex
+          @Status = status
+        end
+
+        def deserialize(params)
+          @DatasetName = params['DatasetName']
+          @DatasetIndex = params['DatasetIndex']
+          @Status = params['Status']
+        end
+      end
+
+      # 评测时间附属信息
+      class EvaluationEventAttachment < TencentCloud::Common::AbstractModel
+        # @param Type: 附属信息类别
+        # @type Type: String
+        # @param ObjectiveMetrics: 客观评测指标
+        # @type ObjectiveMetrics: Array
+        # @param JudgedMetrics: 如果 Type == `JudgedMetrics`，则返回自动评测指标数组
+        # @type JudgedMetrics: Array
+
+        attr_accessor :Type, :ObjectiveMetrics, :JudgedMetrics
+
+        def initialize(type=nil, objectivemetrics=nil, judgedmetrics=nil)
+          @Type = type
+          @ObjectiveMetrics = objectivemetrics
+          @JudgedMetrics = judgedmetrics
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          unless params['ObjectiveMetrics'].nil?
+            @ObjectiveMetrics = []
+            params['ObjectiveMetrics'].each do |i|
+              objectivemetric_tmp = ObjectiveMetric.new
+              objectivemetric_tmp.deserialize(i)
+              @ObjectiveMetrics << objectivemetric_tmp
+            end
+          end
+          unless params['JudgedMetrics'].nil?
+            @JudgedMetrics = []
+            params['JudgedMetrics'].each do |i|
+              judgedmetric_tmp = JudgedMetric.new
+              judgedmetric_tmp.deserialize(i)
+              @JudgedMetrics << judgedmetric_tmp
+            end
+          end
+        end
+      end
+
+      # 评测文件
+      class EvaluationFile < TencentCloud::Common::AbstractModel
+        # @param Name: 评测文件名
+        # @type Name: String
+
+        attr_accessor :Name
+
+        def initialize(name=nil)
+          @Name = name
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+        end
+      end
+
+      # 评测脚本运行环境变量
+      class EvaluationFrameworkEnv < TencentCloud::Common::AbstractModel
+        # @param Name: 环境变量名
+        # @type Name: String
+        # @param Value: 环境变量值
+        # @type Value: String
+
+        attr_accessor :Name, :Value
+
+        def initialize(name=nil, value=nil)
+          @Name = name
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Value = params['Value']
+        end
+      end
+
+      # 评测指标的定义
+      class EvaluationMetricConfig < TencentCloud::Common::AbstractModel
+        # @param Name: 指标名
+        # @type Name: String
+        # @param Pipeline: 打分节点
+        # @type Pipeline: Array
+
+        attr_accessor :Name, :Pipeline
+
+        def initialize(name=nil, pipeline=nil)
+          @Name = name
+          @Pipeline = pipeline
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          unless params['Pipeline'].nil?
+            @Pipeline = []
+            params['Pipeline'].each do |i|
+              pipelineitem_tmp = PipelineItem.new
+              pipelineitem_tmp.deserialize(i)
+              @Pipeline << pipelineitem_tmp
+            end
+          end
+        end
+      end
+
+      # 评测任务的模型是否已评测的状态
+      class EvaluationModelDetailedStatus < TencentCloud::Common::AbstractModel
+        # @param ModelName: 模型名
+        # @type ModelName: String
+        # @param ModelIndex: 模型索引，从1开始
+        # @type ModelIndex: Integer
+        # @param Status: 该模型的评测状态，和ObjevalEvent保持一致
+        # @type Status: String
+        # @param DatasetStatuses: 模型下数据集的评测状态
+        # @type DatasetStatuses: Array
+
+        attr_accessor :ModelName, :ModelIndex, :Status, :DatasetStatuses
+
+        def initialize(modelname=nil, modelindex=nil, status=nil, datasetstatuses=nil)
+          @ModelName = modelname
+          @ModelIndex = modelindex
+          @Status = status
+          @DatasetStatuses = datasetstatuses
+        end
+
+        def deserialize(params)
+          @ModelName = params['ModelName']
+          @ModelIndex = params['ModelIndex']
+          @Status = params['Status']
+          unless params['DatasetStatuses'].nil?
+            @DatasetStatuses = []
+            params['DatasetStatuses'].each do |i|
+              evaluationdatasetdetailedstatus_tmp = EvaluationDatasetDetailedStatus.new
+              evaluationdatasetdetailedstatus_tmp.deserialize(i)
+              @DatasetStatuses << evaluationdatasetdetailedstatus_tmp
+            end
+          end
+        end
+      end
+
+      # 评测任务相关的评测指标
+      class EvaluationModelMetrics < TencentCloud::Common::AbstractModel
+        # @param ModelMetrics: 评测任务相关的评测指标
+        # @type ModelMetrics: Array
+
+        attr_accessor :ModelMetrics
+
+        def initialize(modelmetrics=nil)
+          @ModelMetrics = modelmetrics
+        end
+
+        def deserialize(params)
+          unless params['ModelMetrics'].nil?
+            @ModelMetrics = []
+            params['ModelMetrics'].each do |i|
+              modelmetrics_tmp = ModelMetrics.new
+              modelmetrics_tmp.deserialize(i)
+              @ModelMetrics << modelmetrics_tmp
+            end
+          end
+        end
+      end
+
+      # 评测用于创建在线服务的环境变量
+      class EvaluationModelServiceEnv < TencentCloud::Common::AbstractModel
+        # @param Name: 环境变量名
+        # @type Name: String
+        # @param Value: 环境变量值
+        # @type Value: String
+
+        attr_accessor :Name, :Value
+
+        def initialize(name=nil, value=nil)
+          @Name = name
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Value = params['Value']
+        end
+      end
+
+      # 模型视图中的非敏感供应商摘要
+      class EvaluationModelSupplierBrief < TencentCloud::Common::AbstractModel
+        # @param SupplierId: 供应商 ID
+        # @type SupplierId: String
+        # @param Name: 供应商名称
+        # @type Name: String
+        # @param URL: 供应商服务地址
+        # @type URL: String
+        # @param PathSuffix: 调用对话补全的 Path
+        # @type PathSuffix: String
+        # @param AdministratorList: 供应商负责人列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AdministratorList: Array
+
+        attr_accessor :SupplierId, :Name, :URL, :PathSuffix, :AdministratorList
+
+        def initialize(supplierid=nil, name=nil, url=nil, pathsuffix=nil, administratorlist=nil)
+          @SupplierId = supplierid
+          @Name = name
+          @URL = url
+          @PathSuffix = pathsuffix
+          @AdministratorList = administratorlist
+        end
+
+        def deserialize(params)
+          @SupplierId = params['SupplierId']
+          @Name = params['Name']
+          @URL = params['URL']
+          @PathSuffix = params['PathSuffix']
+          unless params['AdministratorList'].nil?
+            @AdministratorList = []
+            params['AdministratorList'].each do |i|
+              userbriefinfo_tmp = UserBriefInfo.new
+              userbriefinfo_tmp.deserialize(i)
+              @AdministratorList << userbriefinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 按模型维度展示的配置管理记录
+      class EvaluationModelView < TencentCloud::Common::AbstractModel
+        # @param ModelInfo: 模型配置
+        # @type ModelInfo: :class:`Tencentcloud::Tione.v20211111.models.EvalModelInfo`
+        # @param Supplier: 该模型所属供应商的非敏感摘要
+        # @type Supplier: :class:`Tencentcloud::Tione.v20211111.models.EvaluationModelSupplierBrief`
+
+        attr_accessor :ModelInfo, :Supplier
+
+        def initialize(modelinfo=nil, supplier=nil)
+          @ModelInfo = modelinfo
+          @Supplier = supplier
+        end
+
+        def deserialize(params)
+          unless params['ModelInfo'].nil?
+            @ModelInfo = EvalModelInfo.new
+            @ModelInfo.deserialize(params['ModelInfo'])
+          end
+          unless params['Supplier'].nil?
+            @Supplier = EvaluationModelSupplierBrief.new
+            @Supplier.deserialize(params['Supplier'])
+          end
+        end
+      end
+
+      # 评测挂载路径配置
+      class EvaluationMountSpec < TencentCloud::Common::AbstractModel
+        # @param MappingPath: <p>挂载路径</p>
+        # @type MappingPath: String
+        # @param Type: <p>类型</p>
+        # @type Type: String
+        # @param PublicDataSource: <p>数据源</p>
+        # @type PublicDataSource: :class:`Tencentcloud::Tione.v20211111.models.PublicDataSourceFS`
+        # @param GooseFSx: <p>GooseFSx配置</p>
+        # @type GooseFSx: :class:`Tencentcloud::Tione.v20211111.models.GooseFSx`
+        # @param PublicDataset: <p>数据集配置</p>
+        # @type PublicDataset: :class:`Tencentcloud::Tione.v20211111.models.DataSetConfig`
+        # @param CosPathInfo: <p>COS配置</p>
+        # @type CosPathInfo: :class:`Tencentcloud::Tione.v20211111.models.CosPathInfo`
+        # @param GooseFSSource: <p>GooseFS配置</p>
+        # @type GooseFSSource: :class:`Tencentcloud::Tione.v20211111.models.GooseFS`
+        # @param GooseFSxClientClusterId: <p>用于 PublicDataset 和 PublicDataSource 中底层为 GooseFSx 的情况</p>
+        # @type GooseFSxClientClusterId: String
+        # @param ReadOnly: <p>是否只读</p>
+        # @type ReadOnly: Boolean
+
+        attr_accessor :MappingPath, :Type, :PublicDataSource, :GooseFSx, :PublicDataset, :CosPathInfo, :GooseFSSource, :GooseFSxClientClusterId, :ReadOnly
+
+        def initialize(mappingpath=nil, type=nil, publicdatasource=nil, goosefsx=nil, publicdataset=nil, cospathinfo=nil, goosefssource=nil, goosefsxclientclusterid=nil, readonly=nil)
+          @MappingPath = mappingpath
+          @Type = type
+          @PublicDataSource = publicdatasource
+          @GooseFSx = goosefsx
+          @PublicDataset = publicdataset
+          @CosPathInfo = cospathinfo
+          @GooseFSSource = goosefssource
+          @GooseFSxClientClusterId = goosefsxclientclusterid
+          @ReadOnly = readonly
+        end
+
+        def deserialize(params)
+          @MappingPath = params['MappingPath']
+          @Type = params['Type']
+          unless params['PublicDataSource'].nil?
+            @PublicDataSource = PublicDataSourceFS.new
+            @PublicDataSource.deserialize(params['PublicDataSource'])
+          end
+          unless params['GooseFSx'].nil?
+            @GooseFSx = GooseFSx.new
+            @GooseFSx.deserialize(params['GooseFSx'])
+          end
+          unless params['PublicDataset'].nil?
+            @PublicDataset = DataSetConfig.new
+            @PublicDataset.deserialize(params['PublicDataset'])
+          end
+          unless params['CosPathInfo'].nil?
+            @CosPathInfo = CosPathInfo.new
+            @CosPathInfo.deserialize(params['CosPathInfo'])
+          end
+          unless params['GooseFSSource'].nil?
+            @GooseFSSource = GooseFS.new
+            @GooseFSSource.deserialize(params['GooseFSSource'])
+          end
+          @GooseFSxClientClusterId = params['GooseFSxClientClusterId']
+          @ReadOnly = params['ReadOnly']
+        end
+      end
+
+      # 大模型评测输出配置
+      class EvaluationOutput < TencentCloud::Common::AbstractModel
+        # @param Type: <p>输出配置的类型，例如<br>&quot;&quot;: CFS<br>&quot;PUBLIC_DATA_SOURCE&quot;: 数据源<br>&quot;GOOSEFSX&quot;: GooseFSx<br>&quot;COS&quot;: COS</p>
+        # @type Type: String
+        # @param Id: <p>相关输出底层配置的ID</p>
+        # @type Id: String
+        # @param Path: <p>相关输出底层配置的路径</p>
+        # @type Path: String
+        # @param CosPathInfo: <p>当Type填COS时，填写本字段</p>
+        # @type CosPathInfo: :class:`Tencentcloud::Tione.v20211111.models.CosPathInfo`
+        # @param GooseFSSource: <p>GooseFS配置</p>
+        # @type GooseFSSource: :class:`Tencentcloud::Tione.v20211111.models.GooseFS`
+        # @param GooseFSx: GooseFSx 配置
+        # @type GooseFSx: :class:`Tencentcloud::Tione.v20211111.models.GooseFSx`
+        # @param GooseFSxClientClusterId: GooseFSx 客户端集群 ID，输出到公有数据源且底层为 GooseFSx 时填写
+        # @type GooseFSxClientClusterId: String
+
+        attr_accessor :Type, :Id, :Path, :CosPathInfo, :GooseFSSource, :GooseFSx, :GooseFSxClientClusterId
+
+        def initialize(type=nil, id=nil, path=nil, cospathinfo=nil, goosefssource=nil, goosefsx=nil, goosefsxclientclusterid=nil)
+          @Type = type
+          @Id = id
+          @Path = path
+          @CosPathInfo = cospathinfo
+          @GooseFSSource = goosefssource
+          @GooseFSx = goosefsx
+          @GooseFSxClientClusterId = goosefsxclientclusterid
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Id = params['Id']
+          @Path = params['Path']
+          unless params['CosPathInfo'].nil?
+            @CosPathInfo = CosPathInfo.new
+            @CosPathInfo.deserialize(params['CosPathInfo'])
+          end
+          unless params['GooseFSSource'].nil?
+            @GooseFSSource = GooseFS.new
+            @GooseFSSource.deserialize(params['GooseFSSource'])
+          end
+          unless params['GooseFSx'].nil?
+            @GooseFSx = GooseFSx.new
+            @GooseFSx.deserialize(params['GooseFSx'])
+          end
+          @GooseFSxClientClusterId = params['GooseFSxClientClusterId']
+        end
+      end
+
+      # 评测资源结构体
+      class EvaluationResource < TencentCloud::Common::AbstractModel
+        # @param ChargeType: 计费与资源
+        # @type ChargeType: String
+        # @param ResourceGroupId: 计费与资源
+        # @type ResourceGroupId: String
+        # @param ResourceGroupName: 资源组名称
+        # @type ResourceGroupName: String
+        # @param Resources: 计费与资源
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: 资源类型
+        # @type InstanceType: String
+        # @param InstanceTypeAlias: 后付费资源信息
+        # @type InstanceTypeAlias: String
+        # @param InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        # @type InstancePerReplicas: Integer
+        # @param DeployType: 部署类型
+        # @type DeployType: String
+        # @param ResourceGroupSWType: 资源组类型
+        # @type ResourceGroupSWType: String
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+
+        attr_accessor :ChargeType, :ResourceGroupId, :ResourceGroupName, :Resources, :InstanceType, :InstanceTypeAlias, :InstancePerReplicas, :DeployType, :ResourceGroupSWType, :ResourceSupplyAttribute
+
+        def initialize(chargetype=nil, resourcegroupid=nil, resourcegroupname=nil, resources=nil, instancetype=nil, instancetypealias=nil, instanceperreplicas=nil, deploytype=nil, resourcegroupswtype=nil, resourcesupplyattribute=nil)
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @ResourceGroupName = resourcegroupname
+          @Resources = resources
+          @InstanceType = instancetype
+          @InstanceTypeAlias = instancetypealias
+          @InstancePerReplicas = instanceperreplicas
+          @DeployType = deploytype
+          @ResourceGroupSWType = resourcegroupswtype
+          @ResourceSupplyAttribute = resourcesupplyattribute
+        end
+
+        def deserialize(params)
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          @ResourceGroupName = params['ResourceGroupName']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          @DeployType = params['DeployType']
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+        end
+      end
+
+      # 评测项
+      class EvaluationSet < TencentCloud::Common::AbstractModel
+        # @param EvaluationSetId: 评测集ID
+        # @type EvaluationSetId: String
+        # @param Mode: 评测模式
+        # @type Mode: String
+        # @param Name: 名称
+        # @type Name: String
+        # @param Dataset: 评测集
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param Creator: 创建者
+        # @type Creator: :class:`Tencentcloud::Tione.v20211111.models.UserBriefInfo`
+        # @param AdministratorList: 负责人
+        # @type AdministratorList: Array
+        # @param Description: 备注
+        # @type Description: String
+        # @param KeywordList: 评测集标签
+        # @type KeywordList: Array
+        # @param UpdateTime: 更新时间
+        # @type UpdateTime: String
+        # @param CreateTime: 创建时间
+        # @type CreateTime: String
+        # @param Source: 来源
+        # @type Source: String
+        # @param ResourceRemark: 资源说明，示例：推荐 CPU 4核、内存 8G
+        # @type ResourceRemark: String
+        # @param Category: 类型
+        # @type Category: String
+        # @param PerformanceEvaluationMetricNameList: 用于记录性能评测的评测项中用户关注的指标
+        # @type PerformanceEvaluationMetricNameList: Array
+        # @param DatasetStatus: 数据集就绪状态；CLS 日志数据回放评测项创建后，日志数据在后台异步拉取，本字段反映拉取进度 "PULLING": 数据集拉取中（尚未就绪） "READY":   数据集已就绪 "FAILED":  数据集拉取失败
+        # @type DatasetStatus: String
+        # @param DatasetFailureReason: DatasetStatus 为 `FAILED` 时的失败原因
+        # @type DatasetFailureReason: String
+
+        attr_accessor :EvaluationSetId, :Mode, :Name, :Dataset, :Creator, :AdministratorList, :Description, :KeywordList, :UpdateTime, :CreateTime, :Source, :ResourceRemark, :Category, :PerformanceEvaluationMetricNameList, :DatasetStatus, :DatasetFailureReason
+
+        def initialize(evaluationsetid=nil, mode=nil, name=nil, dataset=nil, creator=nil, administratorlist=nil, description=nil, keywordlist=nil, updatetime=nil, createtime=nil, source=nil, resourceremark=nil, category=nil, performanceevaluationmetricnamelist=nil, datasetstatus=nil, datasetfailurereason=nil)
+          @EvaluationSetId = evaluationsetid
+          @Mode = mode
+          @Name = name
+          @Dataset = dataset
+          @Creator = creator
+          @AdministratorList = administratorlist
+          @Description = description
+          @KeywordList = keywordlist
+          @UpdateTime = updatetime
+          @CreateTime = createtime
+          @Source = source
+          @ResourceRemark = resourceremark
+          @Category = category
+          @PerformanceEvaluationMetricNameList = performanceevaluationmetricnamelist
+          @DatasetStatus = datasetstatus
+          @DatasetFailureReason = datasetfailurereason
+        end
+
+        def deserialize(params)
+          @EvaluationSetId = params['EvaluationSetId']
+          @Mode = params['Mode']
+          @Name = params['Name']
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+          unless params['Creator'].nil?
+            @Creator = UserBriefInfo.new
+            @Creator.deserialize(params['Creator'])
+          end
+          unless params['AdministratorList'].nil?
+            @AdministratorList = []
+            params['AdministratorList'].each do |i|
+              userbriefinfo_tmp = UserBriefInfo.new
+              userbriefinfo_tmp.deserialize(i)
+              @AdministratorList << userbriefinfo_tmp
+            end
+          end
+          @Description = params['Description']
+          @KeywordList = params['KeywordList']
+          @UpdateTime = params['UpdateTime']
+          @CreateTime = params['CreateTime']
+          @Source = params['Source']
+          @ResourceRemark = params['ResourceRemark']
+          @Category = params['Category']
+          unless params['PerformanceEvaluationMetricNameList'].nil?
+            @PerformanceEvaluationMetricNameList = []
+            params['PerformanceEvaluationMetricNameList'].each do |i|
+              metricintro_tmp = MetricIntro.new
+              metricintro_tmp.deserialize(i)
+              @PerformanceEvaluationMetricNameList << metricintro_tmp
+            end
+          end
+          @DatasetStatus = params['DatasetStatus']
+          @DatasetFailureReason = params['DatasetFailureReason']
+        end
+      end
+
+      # 评测集的基线标准
+      class EvaluationSetBaseline < TencentCloud::Common::AbstractModel
+        # @param EvaluationSetId: 评测项ID
+        # @type EvaluationSetId: String
+        # @param Name: 评测项名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        # @type Name: String
+        # @param BaselineMetricList: 基线指标列表，至少1个元素；每个元素的名称不重复，且名称集合等于对应评测项的Dataset.MetricNames
+        # @type BaselineMetricList: Array
+        # @param ConfigName: 压测配置名称，取 PerformanceEvaluationConfig.Name 性能基线用于区分同一评测项下的多组压测配置，例如“并发10-短文本”和“并发50-长文本” 【后端校验】1. Category 为 EFFICIENCY 以外的基线必须为空; 2. 历史性能基线为空时按空配置参与对比
+        # @type ConfigName: String
+
+        attr_accessor :EvaluationSetId, :Name, :BaselineMetricList, :ConfigName
+
+        def initialize(evaluationsetid=nil, name=nil, baselinemetriclist=nil, configname=nil)
+          @EvaluationSetId = evaluationsetid
+          @Name = name
+          @BaselineMetricList = baselinemetriclist
+          @ConfigName = configname
+        end
+
+        def deserialize(params)
+          @EvaluationSetId = params['EvaluationSetId']
+          @Name = params['Name']
+          unless params['BaselineMetricList'].nil?
+            @BaselineMetricList = []
+            params['BaselineMetricList'].each do |i|
+              baselinemetric_tmp = BaselineMetric.new
+              baselinemetric_tmp.deserialize(i)
+              @BaselineMetricList << baselinemetric_tmp
+            end
+          end
+          @ConfigName = params['ConfigName']
+        end
+      end
+
+      # 评测项变更的部分
+      class EvaluationSetReference < TencentCloud::Common::AbstractModel
+        # @param EvaluationSetId: 评测项ID
+        # @type EvaluationSetId: String
+        # @param Dataset: 针对评测项进行了修改的部分
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param Source: 评测项来源
+        # @type Source: String
+
+        attr_accessor :EvaluationSetId, :Dataset, :Source
+
+        def initialize(evaluationsetid=nil, dataset=nil, source=nil)
+          @EvaluationSetId = evaluationsetid
+          @Dataset = dataset
+          @Source = source
+        end
+
+        def deserialize(params)
+          @EvaluationSetId = params['EvaluationSetId']
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+          @Source = params['Source']
+        end
+      end
+
+      # 模型性能评测停止条件
+      class EvaluationStoppingCondition < TencentCloud::Common::AbstractModel
+        # @param MaxConcurrency: 最大并发数，达到后停止（容量探测模式下生效）
+        # @type MaxConcurrency: Integer
+        # @param MaxDurationInSeconds: 最大运行时长（秒），达到后停止
+        # @type MaxDurationInSeconds: Integer
+        # @param MaxFailureRate: 最大失败率（0~1），达到后停止，例如 0.1 表示 10%
+        # @type MaxFailureRate: Float
+        # @param MinOutputThroughput: token 最低生成速度，单位为 token/s，达到后停止
+        # @type MinOutputThroughput: Float
+        # @param Conditions: 其他终止条件列表，采用 key-value 结构，满足任一条件即触发停止
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Conditions: Array
+
+        attr_accessor :MaxConcurrency, :MaxDurationInSeconds, :MaxFailureRate, :MinOutputThroughput, :Conditions
+
+        def initialize(maxconcurrency=nil, maxdurationinseconds=nil, maxfailurerate=nil, minoutputthroughput=nil, conditions=nil)
+          @MaxConcurrency = maxconcurrency
+          @MaxDurationInSeconds = maxdurationinseconds
+          @MaxFailureRate = maxfailurerate
+          @MinOutputThroughput = minoutputthroughput
+          @Conditions = conditions
+        end
+
+        def deserialize(params)
+          @MaxConcurrency = params['MaxConcurrency']
+          @MaxDurationInSeconds = params['MaxDurationInSeconds']
+          @MaxFailureRate = params['MaxFailureRate']
+          @MinOutputThroughput = params['MinOutputThroughput']
+          unless params['Conditions'].nil?
+            @Conditions = []
+            params['Conditions'].each do |i|
+              stoppingconditionitem_tmp = StoppingConditionItem.new
+              stoppingconditionitem_tmp.deserialize(i)
+              @Conditions << stoppingconditionitem_tmp
+            end
+          end
+        end
+      end
+
+      # EvaluationSummary
+      class EvaluationSummary < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务id
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskId: String
+        # @param EvaluationType: 评测类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationType: String
+        # @param CreateTime: 创建时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param ObjectiveMetrics: 客观评测指标
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ObjectiveMetrics: Array
+        # @param SubjectiveMetrics: 主观评测指标
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubjectiveMetrics: Array
+        # @param TaskName: 评测名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskName: String
+
+        attr_accessor :TaskId, :EvaluationType, :CreateTime, :ObjectiveMetrics, :SubjectiveMetrics, :TaskName
+
+        def initialize(taskid=nil, evaluationtype=nil, createtime=nil, objectivemetrics=nil, subjectivemetrics=nil, taskname=nil)
+          @TaskId = taskid
+          @EvaluationType = evaluationtype
+          @CreateTime = createtime
+          @ObjectiveMetrics = objectivemetrics
+          @SubjectiveMetrics = subjectivemetrics
+          @TaskName = taskname
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @EvaluationType = params['EvaluationType']
+          @CreateTime = params['CreateTime']
+          unless params['ObjectiveMetrics'].nil?
+            @ObjectiveMetrics = []
+            params['ObjectiveMetrics'].each do |i|
+              objectivemetric_tmp = ObjectiveMetric.new
+              objectivemetric_tmp.deserialize(i)
+              @ObjectiveMetrics << objectivemetric_tmp
+            end
+          end
+          unless params['SubjectiveMetrics'].nil?
+            @SubjectiveMetrics = []
+            params['SubjectiveMetrics'].each do |i|
+              subjectivemetric_tmp = SubjectiveMetric.new
+              subjectivemetric_tmp.deserialize(i)
+              @SubjectiveMetrics << subjectivemetric_tmp
+            end
+          end
+          @TaskName = params['TaskName']
+        end
+      end
+
+      # 评测列表顶部的逻辑任务统计；统计单位是逻辑任务的 latest execution，不受列表筛选和分页影响
+      class EvaluationTaskStatistics < TencentCloud::Common::AbstractModel
+        # @param TotalTaskCount: 权限范围内的逻辑任务总数
+        # @type TotalTaskCount: Integer
+        # @param CompletedTaskCount: latest execution 状态为 COMPLETED 的逻辑任务数
+        # @type CompletedTaskCount: Integer
+        # @param EvaluatingTaskCount: latest execution 状态为 EVALUATING 的逻辑任务数
+        # @type EvaluatingTaskCount: Integer
+        # @param TemplateTaskCount: latest execution 由评测模板创建的逻辑任务数
+        # @type TemplateTaskCount: Integer
+
+        attr_accessor :TotalTaskCount, :CompletedTaskCount, :EvaluatingTaskCount, :TemplateTaskCount
+
+        def initialize(totaltaskcount=nil, completedtaskcount=nil, evaluatingtaskcount=nil, templatetaskcount=nil)
+          @TotalTaskCount = totaltaskcount
+          @CompletedTaskCount = completedtaskcount
+          @EvaluatingTaskCount = evaluatingtaskcount
+          @TemplateTaskCount = templatetaskcount
+        end
+
+        def deserialize(params)
+          @TotalTaskCount = params['TotalTaskCount']
+          @CompletedTaskCount = params['CompletedTaskCount']
+          @EvaluatingTaskCount = params['EvaluatingTaskCount']
+          @TemplateTaskCount = params['TemplateTaskCount']
+        end
+      end
+
+      # 评测模板
+      class EvaluationTemplate < TencentCloud::Common::AbstractModel
+        # @param EvaluationTemplateId: <p>评测模板ID</p>
+        # @type EvaluationTemplateId: String
+        # @param Category: <p>类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)</p>
+        # @type Category: String
+        # @param Name: <p>评测模板名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头</p>
+        # @type Name: String
+        # @param EvaluationSetReferenceList: <p>【入参】评测模板对评测集的引用，以及独立出来可修改的部分</p>
+        # @type EvaluationSetReferenceList: Array
+        # @param EvaluationSetList: <p>【出参】评测项列表</p>
+        # @type EvaluationSetList: Array
+        # @param Creator: <p>创建者信息</p>
+        # @type Creator: :class:`Tencentcloud::Tione.v20211111.models.UserBriefInfo`
+        # @param AdministratorList: <p>负责人列表</p>
+        # @type AdministratorList: Array
+        # @param Description: <p>备注，最大长度512</p>
+        # @type Description: String
+        # @param UpdateTime: <p>更新时间</p>
+        # @type UpdateTime: String
+        # @param Repetition: <p>重复运行次数</p>
+        # @type Repetition: Integer
+        # @param CreateTime: <p>创建时间</p>
+        # @type CreateTime: String
+        # @param PerformanceEvaluationConfigList: <p>评测配置</p>
+        # @type PerformanceEvaluationConfigList: Array
+        # @param JobResource: <p>评测使用资源</p>
+        # @type JobResource: :class:`Tencentcloud::Tione.v20211111.models.EvaluationResource`
+
+        attr_accessor :EvaluationTemplateId, :Category, :Name, :EvaluationSetReferenceList, :EvaluationSetList, :Creator, :AdministratorList, :Description, :UpdateTime, :Repetition, :CreateTime, :PerformanceEvaluationConfigList, :JobResource
+
+        def initialize(evaluationtemplateid=nil, category=nil, name=nil, evaluationsetreferencelist=nil, evaluationsetlist=nil, creator=nil, administratorlist=nil, description=nil, updatetime=nil, repetition=nil, createtime=nil, performanceevaluationconfiglist=nil, jobresource=nil)
+          @EvaluationTemplateId = evaluationtemplateid
+          @Category = category
+          @Name = name
+          @EvaluationSetReferenceList = evaluationsetreferencelist
+          @EvaluationSetList = evaluationsetlist
+          @Creator = creator
+          @AdministratorList = administratorlist
+          @Description = description
+          @UpdateTime = updatetime
+          @Repetition = repetition
+          @CreateTime = createtime
+          @PerformanceEvaluationConfigList = performanceevaluationconfiglist
+          @JobResource = jobresource
+        end
+
+        def deserialize(params)
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+          @Category = params['Category']
+          @Name = params['Name']
+          unless params['EvaluationSetReferenceList'].nil?
+            @EvaluationSetReferenceList = []
+            params['EvaluationSetReferenceList'].each do |i|
+              evaluationsetreference_tmp = EvaluationSetReference.new
+              evaluationsetreference_tmp.deserialize(i)
+              @EvaluationSetReferenceList << evaluationsetreference_tmp
+            end
+          end
+          unless params['EvaluationSetList'].nil?
+            @EvaluationSetList = []
+            params['EvaluationSetList'].each do |i|
+              evaluationset_tmp = EvaluationSet.new
+              evaluationset_tmp.deserialize(i)
+              @EvaluationSetList << evaluationset_tmp
+            end
+          end
+          unless params['Creator'].nil?
+            @Creator = UserBriefInfo.new
+            @Creator.deserialize(params['Creator'])
+          end
+          unless params['AdministratorList'].nil?
+            @AdministratorList = []
+            params['AdministratorList'].each do |i|
+              userbriefinfo_tmp = UserBriefInfo.new
+              userbriefinfo_tmp.deserialize(i)
+              @AdministratorList << userbriefinfo_tmp
+            end
+          end
+          @Description = params['Description']
+          @UpdateTime = params['UpdateTime']
+          @Repetition = params['Repetition']
+          @CreateTime = params['CreateTime']
+          unless params['PerformanceEvaluationConfigList'].nil?
+            @PerformanceEvaluationConfigList = []
+            params['PerformanceEvaluationConfigList'].each do |i|
+              performanceevaluationconfig_tmp = PerformanceEvaluationConfig.new
+              performanceevaluationconfig_tmp.deserialize(i)
+              @PerformanceEvaluationConfigList << performanceevaluationconfig_tmp
+            end
+          end
+          unless params['JobResource'].nil?
+            @JobResource = EvaluationResource.new
+            @JobResource.deserialize(params['JobResource'])
+          end
+        end
+      end
+
       # K8s的Event
       class Event < TencentCloud::Common::AbstractModel
         # @param Id: 事件的id
@@ -6515,6 +14857,42 @@ module TencentCloud
 
         def deserialize(params)
           @Command = params['Command']
+        end
+      end
+
+      # 逻辑任务下的一次执行记录摘要
+      class ExecutionRecord < TencentCloud::Common::AbstractModel
+        # @param TaskId: 执行记录 ID（execution id）；切换详情及调用具体能力时使用
+        # @type TaskId: String
+        # @param ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        # @type ExecutionSeq: Integer
+        # @param CreateTime: 本次执行创建/启动时间，RFC3339
+        # @type CreateTime: String
+        # @param EndTime: 本次执行进入终态的时间，RFC3339；未终态时为空
+        # @type EndTime: String
+        # @param Status: 本次执行状态，枚举值与同类型列表项 Status 一致
+        # @type Status: String
+        # @param IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        # @type IsLatest: Boolean
+
+        attr_accessor :TaskId, :ExecutionSeq, :CreateTime, :EndTime, :Status, :IsLatest
+
+        def initialize(taskid=nil, executionseq=nil, createtime=nil, endtime=nil, status=nil, islatest=nil)
+          @TaskId = taskid
+          @ExecutionSeq = executionseq
+          @CreateTime = createtime
+          @EndTime = endtime
+          @Status = status
+          @IsLatest = islatest
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @ExecutionSeq = params['ExecutionSeq']
+          @CreateTime = params['CreateTime']
+          @EndTime = params['EndTime']
+          @Status = params['Status']
+          @IsLatest = params['IsLatest']
         end
       end
 
@@ -7178,6 +15556,22 @@ module TencentCloud
         end
       end
 
+      # 评测集中推理结果作为模型输出的评测集集合
+      class InferredResultsAsModel < TencentCloud::Common::AbstractModel
+        # @param RelatedDatasetNames: 包含推理结果的评测集名称
+        # @type RelatedDatasetNames: Array
+
+        attr_accessor :RelatedDatasetNames
+
+        def initialize(relateddatasetnames=nil)
+          @RelatedDatasetNames = relateddatasetnames
+        end
+
+        def deserialize(params)
+          @RelatedDatasetNames = params['RelatedDatasetNames']
+        end
+      end
+
       # 私有连接通道信息
       class IngressPrivateLinkInfo < TencentCloud::Common::AbstractModel
         # @param VpcId: 用户VpcId
@@ -7409,6 +15803,223 @@ module TencentCloud
         end
       end
 
+      # 裁判模型配置
+      class JudgeModel < TencentCloud::Common::AbstractModel
+        # @param Name: 裁判模型名
+        # @type Name: String
+        # @param Source: 裁判模型API来源：
+        # MS：在线服务
+        # URL：第三方URL
+        # @type Source: String
+        # @param ModelServiceAPIInfo: 在线服务调用信息
+        # @type ModelServiceAPIInfo: :class:`Tencentcloud::Tione.v20211111.models.ModelServiceAPIInfo`
+        # @param ThirdPartyAPIInfo: 第三方URL调用信息
+        # @type ThirdPartyAPIInfo: :class:`Tencentcloud::Tione.v20211111.models.ThirdPartyAPIInfo`
+        # @param GenerationParams: 裁判模型的调用参数，JSON
+        # @type GenerationParams: String
+        # @param JudgeTemplateContent: 裁判模型打分模板内容
+        # @type JudgeTemplateContent: String
+        # @param SystemPrompt: 调用裁判员模型的SystemPrompt
+        # @type SystemPrompt: String
+        # @param TemplateId: 如果用户从页面创建，本字段记录了打分模板是从哪个内置/自定义打分模板创建的
+        # @type TemplateId: String
+
+        attr_accessor :Name, :Source, :ModelServiceAPIInfo, :ThirdPartyAPIInfo, :GenerationParams, :JudgeTemplateContent, :SystemPrompt, :TemplateId
+
+        def initialize(name=nil, source=nil, modelserviceapiinfo=nil, thirdpartyapiinfo=nil, generationparams=nil, judgetemplatecontent=nil, systemprompt=nil, templateid=nil)
+          @Name = name
+          @Source = source
+          @ModelServiceAPIInfo = modelserviceapiinfo
+          @ThirdPartyAPIInfo = thirdpartyapiinfo
+          @GenerationParams = generationparams
+          @JudgeTemplateContent = judgetemplatecontent
+          @SystemPrompt = systemprompt
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Source = params['Source']
+          unless params['ModelServiceAPIInfo'].nil?
+            @ModelServiceAPIInfo = ModelServiceAPIInfo.new
+            @ModelServiceAPIInfo.deserialize(params['ModelServiceAPIInfo'])
+          end
+          unless params['ThirdPartyAPIInfo'].nil?
+            @ThirdPartyAPIInfo = ThirdPartyAPIInfo.new
+            @ThirdPartyAPIInfo.deserialize(params['ThirdPartyAPIInfo'])
+          end
+          @GenerationParams = params['GenerationParams']
+          @JudgeTemplateContent = params['JudgeTemplateContent']
+          @SystemPrompt = params['SystemPrompt']
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # 裁判模型打分详情
+      class JudgeModelDetail < TencentCloud::Common::AbstractModel
+        # @param Prompt: Prompt输入
+        # @type Prompt: String
+        # @param Response: 对应需求单区域3节点1的“模型评价”
+        # @type Response: String
+        # @param Error: 错误信息
+        # @type Error: String
+        # @param JudgeName: 裁判模型名称
+        # @type JudgeName: String
+
+        attr_accessor :Prompt, :Response, :Error, :JudgeName
+
+        def initialize(prompt=nil, response=nil, error=nil, judgename=nil)
+          @Prompt = prompt
+          @Response = response
+          @Error = error
+          @JudgeName = judgename
+        end
+
+        def deserialize(params)
+          @Prompt = params['Prompt']
+          @Response = params['Response']
+          @Error = params['Error']
+          @JudgeName = params['JudgeName']
+        end
+      end
+
+      # 打分模板输入提示
+      class JudgeTemplateHint < TencentCloud::Common::AbstractModel
+        # @param Hint: 提示字段
+        # @type Hint: String
+        # @param Description: 提示描述
+        # @type Description: String
+
+        attr_accessor :Hint, :Description
+
+        def initialize(hint=nil, description=nil)
+          @Hint = hint
+          @Description = description
+        end
+
+        def deserialize(params)
+          @Hint = params['Hint']
+          @Description = params['Description']
+        end
+      end
+
+      # 裁判模型打分模板信息
+      class JudgeTemplateInfo < TencentCloud::Common::AbstractModel
+        # @param Name: 名称
+        # @type Name: String
+        # @param TemplateId: 打分模板ID
+        # @type TemplateId: String
+        # @param NodeType: 模板类型
+        # @type NodeType: String
+        # @param Content: 模板内容
+        # @type Content: String
+
+        attr_accessor :Name, :TemplateId, :NodeType, :Content
+
+        def initialize(name=nil, templateid=nil, nodetype=nil, content=nil)
+          @Name = name
+          @TemplateId = templateid
+          @NodeType = nodetype
+          @Content = content
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @TemplateId = params['TemplateId']
+          @NodeType = params['NodeType']
+          @Content = params['Content']
+        end
+      end
+
+      # 模型的回答与打分详情
+      class JudgedDetail < TencentCloud::Common::AbstractModel
+        # @param Request: 待评测模型的输入，JSON字符串。例如：
+        # ```json
+        # {
+        #       "messages":[
+        #            {"role":"system","content":"xxx"},
+        #            {"role":"user","content":"1+1=?"},
+        #            {"role":"assistant","content":"2"},
+        #            {"role":"user","content":"1+2=?"},
+        #            {"role":"assistant","content":"3"}],
+        #       "seed":123
+        # }
+        # ```
+        # @type Request: String
+        # @param PipelineDetailedResults: 裁判模型打分详情
+        # @type PipelineDetailedResults: :class:`Tencentcloud::Tione.v20211111.models.PipelineDetailedResults`
+        # @param Responses: 待评测模型的回答，JSON字符串列表
+        # @type Responses: Array
+
+        attr_accessor :Request, :PipelineDetailedResults, :Responses
+
+        def initialize(request=nil, pipelinedetailedresults=nil, responses=nil)
+          @Request = request
+          @PipelineDetailedResults = pipelinedetailedresults
+          @Responses = responses
+        end
+
+        def deserialize(params)
+          @Request = params['Request']
+          unless params['PipelineDetailedResults'].nil?
+            @PipelineDetailedResults = PipelineDetailedResults.new
+            @PipelineDetailedResults.deserialize(params['PipelineDetailedResults'])
+          end
+          @Responses = params['Responses']
+        end
+      end
+
+      # 指标
+      class JudgedMetric < TencentCloud::Common::AbstractModel
+        # @param Name: <p>指标名</p>
+        # @type Name: String
+        # @param Value: <p>指标值</p>
+        # @type Value: Float
+        # @param IsInvalid: <p>值是否无效</p>
+        # @type IsInvalid: Boolean
+        # @param Unit: <p>单位</p>
+        # @type Unit: String
+
+        attr_accessor :Name, :Value, :IsInvalid, :Unit
+
+        def initialize(name=nil, value=nil, isinvalid=nil, unit=nil)
+          @Name = name
+          @Value = value
+          @IsInvalid = isinvalid
+          @Unit = unit
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Value = params['Value']
+          @IsInvalid = params['IsInvalid']
+          @Unit = params['Unit']
+        end
+      end
+
+      # 指标和权重
+      class JudgedMetricAndWeight < TencentCloud::Common::AbstractModel
+        # @param Metric: 模型在该数据集下的一个评测指标
+        # @type Metric: :class:`Tencentcloud::Tione.v20211111.models.JudgedMetric`
+        # @param Weight: 该指标的权重
+        # @type Weight: Float
+
+        attr_accessor :Metric, :Weight
+
+        def initialize(metric=nil, weight=nil)
+          @Metric = metric
+          @Weight = weight
+        end
+
+        def deserialize(params)
+          unless params['Metric'].nil?
+            @Metric = JudgedMetric.new
+            @Metric.deserialize(params['Metric'])
+          end
+          @Weight = params['Weight']
+        end
+      end
+
       # 描述label详细信息
       class LabelValue < TencentCloud::Common::AbstractModel
         # @param LabelName: 标签名称
@@ -7510,6 +16121,141 @@ module TencentCloud
           @Timestamp = params['Timestamp']
           @PkgId = params['PkgId']
           @PkgLogId = params['PkgLogId']
+        end
+      end
+
+      # 评测日志参数
+      class LogParam < TencentCloud::Common::AbstractModel
+        # @param Service: 查询用字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Service: String
+        # @param ServiceId: 查询用字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServiceId: String
+        # @param InstanceType: 查询用字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceType: String
+        # @param InstanceId: 查询用字段
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceId: String
+        # @param StartTime: 查询起始时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StartTime: String
+
+        attr_accessor :Service, :ServiceId, :InstanceType, :InstanceId, :StartTime
+
+        def initialize(service=nil, serviceid=nil, instancetype=nil, instanceid=nil, starttime=nil)
+          @Service = service
+          @ServiceId = serviceid
+          @InstanceType = instancetype
+          @InstanceId = instanceid
+          @StartTime = starttime
+        end
+
+        def deserialize(params)
+          @Service = params['Service']
+          @ServiceId = params['ServiceId']
+          @InstanceType = params['InstanceType']
+          @InstanceId = params['InstanceId']
+          @StartTime = params['StartTime']
+        end
+      end
+
+      # CLS 日志数据拉取配置
+      class LogPullConfig < TencentCloud::Common::AbstractModel
+        # @param PullMode: <p>拉取方式</p>
+        # @type PullMode: String
+        # @param CrossAccountConfig: <p>跨账号拉取配置 【后端校验】 PullMode == <code>CROSS_ACCOUNT</code> 时必填</p>
+        # @type CrossAccountConfig: :class:`Tencentcloud::Tione.v20211111.models.CrossAccountConfig`
+        # @param LogStartTime: <p>日志时间范围起始，RFC3339 格式，如 <code>2026-04-01T10:00:00+08:00</code></p>
+        # @type LogStartTime: String
+        # @param LogEndTime: <p>日志时间范围结束，RFC3339 格式，如 <code>2026-04-01T11:00:00+08:00</code></p>
+        # @type LogEndTime: String
+        # @param FilterQuery: <p>筛选条件，JSON 格式的字符串，用于过滤需要拉取的日志</p>
+        # @type FilterQuery: String
+        # @param LogSetId: <p>日志集 ID（CLS LogSet）</p>
+        # @type LogSetId: String
+        # @param LogTopicId: <p>日志主题 ID（CLS LogTopic）</p>
+        # @type LogTopicId: String
+        # @param LogTotalNumber: <p>拉取到的日志总条数</p>
+        # @type LogTotalNumber: String
+        # @param Region: <p>CLS 日志所在地域（如 &#39;ap-guangzhou&#39; 广州、&#39;ap-shanghai&#39; 上海）</p>
+        # @type Region: String
+
+        attr_accessor :PullMode, :CrossAccountConfig, :LogStartTime, :LogEndTime, :FilterQuery, :LogSetId, :LogTopicId, :LogTotalNumber, :Region
+
+        def initialize(pullmode=nil, crossaccountconfig=nil, logstarttime=nil, logendtime=nil, filterquery=nil, logsetid=nil, logtopicid=nil, logtotalnumber=nil, region=nil)
+          @PullMode = pullmode
+          @CrossAccountConfig = crossaccountconfig
+          @LogStartTime = logstarttime
+          @LogEndTime = logendtime
+          @FilterQuery = filterquery
+          @LogSetId = logsetid
+          @LogTopicId = logtopicid
+          @LogTotalNumber = logtotalnumber
+          @Region = region
+        end
+
+        def deserialize(params)
+          @PullMode = params['PullMode']
+          unless params['CrossAccountConfig'].nil?
+            @CrossAccountConfig = CrossAccountConfig.new
+            @CrossAccountConfig.deserialize(params['CrossAccountConfig'])
+          end
+          @LogStartTime = params['LogStartTime']
+          @LogEndTime = params['LogEndTime']
+          @FilterQuery = params['FilterQuery']
+          @LogSetId = params['LogSetId']
+          @LogTopicId = params['LogTopicId']
+          @LogTotalNumber = params['LogTotalNumber']
+          @Region = params['Region']
+        end
+      end
+
+      # CLS 日志数据回放模式配置
+      class LogReplayConfig < TencentCloud::Common::AbstractModel
+        # @param WarmupRatio: 预热比例，范围 [0, 1]，例如 0.1 表示用前 10% 的回放数据进行预热
+        # @type WarmupRatio: Float
+        # @param ReplayMode: 回放模式 "BY_TIMESTAMP":  按时间戳回放，按日志原始时间间隔还原真实流量节奏 "BY_CONCURRENCY": 多并发回放，以固定并发回放日志请求 "BY_SESSION_ID": 按 session id 回放，按会话粒度组织并回放请求
+        # @type ReplayMode: String
+        # @param SessionIdField: 数据集中 session id 对应的字段名
+        # @type SessionIdField: String
+        # @param TimestampField: 数据集中时间戳对应的字段名
+        # @type TimestampField: String
+        # @param RequestBodyField: 数据集中请求体对应的字段名
+        # @type RequestBodyField: String
+        # @param MaxConcurrency: 并发上限
+        # @type MaxConcurrency: Integer
+        # @param StoppingCondition: 终止条件
+        # @type StoppingCondition: :class:`Tencentcloud::Tione.v20211111.models.EvaluationStoppingCondition`
+        # @param DynamicConcurrencyControl: 动态控制并发的配置，JSON 格式的字符串 根据运行时指标动态调整并发，目前仅支持 ttft、tpm 两类指标，填写示例：{"ttft": 2.0, "tpm": 100000}
+        # @type DynamicConcurrencyControl: String
+
+        attr_accessor :WarmupRatio, :ReplayMode, :SessionIdField, :TimestampField, :RequestBodyField, :MaxConcurrency, :StoppingCondition, :DynamicConcurrencyControl
+
+        def initialize(warmupratio=nil, replaymode=nil, sessionidfield=nil, timestampfield=nil, requestbodyfield=nil, maxconcurrency=nil, stoppingcondition=nil, dynamicconcurrencycontrol=nil)
+          @WarmupRatio = warmupratio
+          @ReplayMode = replaymode
+          @SessionIdField = sessionidfield
+          @TimestampField = timestampfield
+          @RequestBodyField = requestbodyfield
+          @MaxConcurrency = maxconcurrency
+          @StoppingCondition = stoppingcondition
+          @DynamicConcurrencyControl = dynamicconcurrencycontrol
+        end
+
+        def deserialize(params)
+          @WarmupRatio = params['WarmupRatio']
+          @ReplayMode = params['ReplayMode']
+          @SessionIdField = params['SessionIdField']
+          @TimestampField = params['TimestampField']
+          @RequestBodyField = params['RequestBodyField']
+          @MaxConcurrency = params['MaxConcurrency']
+          unless params['StoppingCondition'].nil?
+            @StoppingCondition = EvaluationStoppingCondition.new
+            @StoppingCondition.deserialize(params['StoppingCondition'])
+          end
+          @DynamicConcurrencyControl = params['DynamicConcurrencyControl']
         end
       end
 
@@ -7620,6 +16366,26 @@ module TencentCloud
         end
       end
 
+      # 多并发模式，在模型下，选指标的哪个并发作为最终结果
+      class MetricConcurrencyConfig < TencentCloud::Common::AbstractModel
+        # @param Name: 指标名
+        # @type Name: String
+        # @param Concurrency: 选定的并发数
+        # @type Concurrency: Integer
+
+        attr_accessor :Name, :Concurrency
+
+        def initialize(name=nil, concurrency=nil)
+          @Name = name
+          @Concurrency = concurrency
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Concurrency = params['Concurrency']
+        end
+      end
+
       # 指标数据
       class MetricData < TencentCloud::Common::AbstractModel
         # @param TaskId: 训练任务id
@@ -7670,6 +16436,97 @@ module TencentCloud
               @Points << datapoint_tmp
             end
           end
+        end
+      end
+
+      # 评测指标简介
+      class MetricIntro < TencentCloud::Common::AbstractModel
+        # @param Name: 指标名称
+        # @type Name: String
+        # @param Description: 指标简介
+        # @type Description: String
+        # @param Unit: 指标单位
+        # @type Unit: String
+
+        attr_accessor :Name, :Description, :Unit
+
+        def initialize(name=nil, description=nil, unit=nil)
+          @Name = name
+          @Description = description
+          @Unit = unit
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Description = params['Description']
+          @Unit = params['Unit']
+        end
+      end
+
+      # 评测数据集-评测指标分数范围
+      class MetricScoreRange < TencentCloud::Common::AbstractModel
+        # @param Name: <p>评测指标名称</p>
+        # @type Name: String
+        # @param Min: <p>该评测指标下最小评分值</p>
+        # @type Min: Float
+        # @param Max: <p>该评测指标下最大评分值</p>
+        # @type Max: Float
+
+        attr_accessor :Name, :Min, :Max
+
+        def initialize(name=nil, min=nil, max=nil)
+          @Name = name
+          @Min = min
+          @Max = max
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Min = params['Min']
+          @Max = params['Max']
+        end
+      end
+
+      # 评测复用指标的配置
+      class MetricsReuseSpec < TencentCloud::Common::AbstractModel
+        # @param TaskId: 评测ID
+        # @type TaskId: String
+        # @param TaskName: 评测名称
+        # @type TaskName: String
+        # @param ModelName: 被复用的模型名称
+        # @type ModelName: String
+        # @param DatasetName: 被复用的数据集名称
+        # @type DatasetName: String
+        # @param Attachments: 用户复用的指标
+        # @type Attachments: Array
+        # @param PerformanceEvaluationConfigName: 性能评测复用：复用该任务下该模型的哪个压测配置（PerformanceEvaluationConfig.Name）的全部结果
+        # @type PerformanceEvaluationConfigName: String
+
+        attr_accessor :TaskId, :TaskName, :ModelName, :DatasetName, :Attachments, :PerformanceEvaluationConfigName
+
+        def initialize(taskid=nil, taskname=nil, modelname=nil, datasetname=nil, attachments=nil, performanceevaluationconfigname=nil)
+          @TaskId = taskid
+          @TaskName = taskname
+          @ModelName = modelname
+          @DatasetName = datasetname
+          @Attachments = attachments
+          @PerformanceEvaluationConfigName = performanceevaluationconfigname
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          @ModelName = params['ModelName']
+          @DatasetName = params['DatasetName']
+          unless params['Attachments'].nil?
+            @Attachments = []
+            params['Attachments'].each do |i|
+              evaluationeventattachment_tmp = EvaluationEventAttachment.new
+              evaluationeventattachment_tmp.deserialize(i)
+              @Attachments << evaluationeventattachment_tmp
+            end
+          end
+          @PerformanceEvaluationConfigName = params['PerformanceEvaluationConfigName']
         end
       end
 
@@ -7964,6 +16821,65 @@ module TencentCloud
         end
       end
 
+      # 模型-数据集-指标
+      class ModelDatasetMetrics < TencentCloud::Common::AbstractModel
+        # @param DatasetIndex: 评测集索引，从1开始
+        # @type DatasetIndex: Integer
+        # @param DatasetScore: 该模型在该数据集上的分数
+        # @type DatasetScore: Float
+        # @param IsScoreInvalid: 该分数是否无效
+        # @type IsScoreInvalid: Boolean
+        # @param DatasetWeight: 这个评测集占模型总分的权重，0~1的数字
+        # @type DatasetWeight: Float
+        # @param MetricsAndWeights: 该模型在该数据集下的所有指标和权重
+        # @type MetricsAndWeights: Array
+        # @param FailureCode: 失败的错误码
+        # @type FailureCode: String
+        # @param FailureReason: 失败的错误信息
+        # @type FailureReason: String
+        # @param Status: 透传对应模型、对应数据集的（Subject 为 `MODEL_DATASET`） Event 的 Status
+        # @type Status: String
+        # @param DatasetName: 数据集名称
+        # @type DatasetName: String
+        # @param DatasetType: 数据集类型
+        # @type DatasetType: String
+
+        attr_accessor :DatasetIndex, :DatasetScore, :IsScoreInvalid, :DatasetWeight, :MetricsAndWeights, :FailureCode, :FailureReason, :Status, :DatasetName, :DatasetType
+
+        def initialize(datasetindex=nil, datasetscore=nil, isscoreinvalid=nil, datasetweight=nil, metricsandweights=nil, failurecode=nil, failurereason=nil, status=nil, datasetname=nil, datasettype=nil)
+          @DatasetIndex = datasetindex
+          @DatasetScore = datasetscore
+          @IsScoreInvalid = isscoreinvalid
+          @DatasetWeight = datasetweight
+          @MetricsAndWeights = metricsandweights
+          @FailureCode = failurecode
+          @FailureReason = failurereason
+          @Status = status
+          @DatasetName = datasetname
+          @DatasetType = datasettype
+        end
+
+        def deserialize(params)
+          @DatasetIndex = params['DatasetIndex']
+          @DatasetScore = params['DatasetScore']
+          @IsScoreInvalid = params['IsScoreInvalid']
+          @DatasetWeight = params['DatasetWeight']
+          unless params['MetricsAndWeights'].nil?
+            @MetricsAndWeights = []
+            params['MetricsAndWeights'].each do |i|
+              judgedmetricandweight_tmp = JudgedMetricAndWeight.new
+              judgedmetricandweight_tmp.deserialize(i)
+              @MetricsAndWeights << judgedmetricandweight_tmp
+            end
+          end
+          @FailureCode = params['FailureCode']
+          @FailureReason = params['FailureReason']
+          @Status = params['Status']
+          @DatasetName = params['DatasetName']
+          @DatasetType = params['DatasetType']
+        end
+      end
+
       # 模型描述信息
       class ModelInfo < TencentCloud::Common::AbstractModel
         # @param ModelVersionId: <p>模型版本id, DescribeTrainingModelVersion查询模型接口时的id<br>自动学习类型的模型填写自动学习的任务id</p>
@@ -8066,6 +16982,178 @@ module TencentCloud
         end
       end
 
+      # 模型名为<ModelName>的模型，指标选哪些并发作为最终结果
+      class ModelMetricConclusionConfig < TencentCloud::Common::AbstractModel
+        # @param ModelName: 模型名称
+        # @type ModelName: String
+        # @param ModelPerfConfigList: 该模型下的压测配置结论
+        # @type ModelPerfConfigList: Array
+
+        attr_accessor :ModelName, :ModelPerfConfigList
+
+        def initialize(modelname=nil, modelperfconfiglist=nil)
+          @ModelName = modelname
+          @ModelPerfConfigList = modelperfconfiglist
+        end
+
+        def deserialize(params)
+          @ModelName = params['ModelName']
+          unless params['ModelPerfConfigList'].nil?
+            @ModelPerfConfigList = []
+            params['ModelPerfConfigList'].each do |i|
+              modelperfconfig_tmp = ModelPerfConfig.new
+              modelperfconfig_tmp.deserialize(i)
+              @ModelPerfConfigList << modelperfconfig_tmp
+            end
+          end
+        end
+      end
+
+      # 模型的指标
+      class ModelMetrics < TencentCloud::Common::AbstractModel
+        # @param ModelIndex: 模型索引，从1开始
+        # @type ModelIndex: Integer
+        # @param DatasetScores: 该模型在所有数据集下的所有指标
+        # @type DatasetScores: Array
+        # @param ModelScore: 模型的分数
+        # @type ModelScore: Float
+        # @param IsScoreInvalid: 该分数是否**无效**
+        # @type IsScoreInvalid: Boolean
+        # @param ModelName: 模型名称
+        # @type ModelName: String
+        # @param FirstCompletionTime: 模型完成第一个评测集的时间
+        # @type FirstCompletionTime: String
+
+        attr_accessor :ModelIndex, :DatasetScores, :ModelScore, :IsScoreInvalid, :ModelName, :FirstCompletionTime
+
+        def initialize(modelindex=nil, datasetscores=nil, modelscore=nil, isscoreinvalid=nil, modelname=nil, firstcompletiontime=nil)
+          @ModelIndex = modelindex
+          @DatasetScores = datasetscores
+          @ModelScore = modelscore
+          @IsScoreInvalid = isscoreinvalid
+          @ModelName = modelname
+          @FirstCompletionTime = firstcompletiontime
+        end
+
+        def deserialize(params)
+          @ModelIndex = params['ModelIndex']
+          unless params['DatasetScores'].nil?
+            @DatasetScores = []
+            params['DatasetScores'].each do |i|
+              modeldatasetmetrics_tmp = ModelDatasetMetrics.new
+              modeldatasetmetrics_tmp.deserialize(i)
+              @DatasetScores << modeldatasetmetrics_tmp
+            end
+          end
+          @ModelScore = params['ModelScore']
+          @IsScoreInvalid = params['IsScoreInvalid']
+          @ModelName = params['ModelName']
+          @FirstCompletionTime = params['FirstCompletionTime']
+        end
+      end
+
+      # 性能评测中模型的压测配置结论
+      class ModelPerfConfig < TencentCloud::Common::AbstractModel
+        # @param ConfigName: 压测配置名称，对应 PerformanceEvaluationConfig.Name
+        # @type ConfigName: String
+        # @param MetricConcurrencyConfigList: 各指标选定的并发
+        # @type MetricConcurrencyConfigList: Array
+
+        attr_accessor :ConfigName, :MetricConcurrencyConfigList
+
+        def initialize(configname=nil, metricconcurrencyconfiglist=nil)
+          @ConfigName = configname
+          @MetricConcurrencyConfigList = metricconcurrencyconfiglist
+        end
+
+        def deserialize(params)
+          @ConfigName = params['ConfigName']
+          unless params['MetricConcurrencyConfigList'].nil?
+            @MetricConcurrencyConfigList = []
+            params['MetricConcurrencyConfigList'].each do |i|
+              metricconcurrencyconfig_tmp = MetricConcurrencyConfig.new
+              metricconcurrencyconfig_tmp.deserialize(i)
+              @MetricConcurrencyConfigList << metricconcurrencyconfig_tmp
+            end
+          end
+        end
+      end
+
+      # ModelProgress
+      class ModelProgress < TencentCloud::Common::AbstractModel
+        # @param Model: 模型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.EvalModel`
+        # @param ScoredCount: 已标注数量
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ScoredCount: Integer
+        # @param TotalCount: 总数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param Score: 人工标注得分
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Score: Float
+
+        attr_accessor :Model, :ScoredCount, :TotalCount, :Score
+
+        def initialize(model=nil, scoredcount=nil, totalcount=nil, score=nil)
+          @Model = model
+          @ScoredCount = scoredcount
+          @TotalCount = totalcount
+          @Score = score
+        end
+
+        def deserialize(params)
+          unless params['Model'].nil?
+            @Model = EvalModel.new
+            @Model.deserialize(params['Model'])
+          end
+          @ScoredCount = params['ScoredCount']
+          @TotalCount = params['TotalCount']
+          @Score = params['Score']
+        end
+      end
+
+      # 评测在线服务API调用信息
+      class ModelServiceAPIInfo < TencentCloud::Common::AbstractModel
+        # @param ServiceGroupId: 服务组ID
+        # @type ServiceGroupId: String
+        # @param ServiceGroupName: 服务组名称
+        # @type ServiceGroupName: String
+        # @param ServiceId: 服务ID
+        # @type ServiceId: String
+        # @param ServiceVersion: 服务版本
+        # @type ServiceVersion: String
+        # @param URLPrefix: URL前缀
+        # @type URLPrefix: String
+        # @param PathSuffix: 路径后缀
+        # @type PathSuffix: String
+        # @param AuthToken: 鉴权Token
+        # @type AuthToken: String
+
+        attr_accessor :ServiceGroupId, :ServiceGroupName, :ServiceId, :ServiceVersion, :URLPrefix, :PathSuffix, :AuthToken
+
+        def initialize(servicegroupid=nil, servicegroupname=nil, serviceid=nil, serviceversion=nil, urlprefix=nil, pathsuffix=nil, authtoken=nil)
+          @ServiceGroupId = servicegroupid
+          @ServiceGroupName = servicegroupname
+          @ServiceId = serviceid
+          @ServiceVersion = serviceversion
+          @URLPrefix = urlprefix
+          @PathSuffix = pathsuffix
+          @AuthToken = authtoken
+        end
+
+        def deserialize(params)
+          @ServiceGroupId = params['ServiceGroupId']
+          @ServiceGroupName = params['ServiceGroupName']
+          @ServiceId = params['ServiceId']
+          @ServiceVersion = params['ServiceVersion']
+          @URLPrefix = params['URLPrefix']
+          @PathSuffix = params['PathSuffix']
+          @AuthToken = params['AuthToken']
+        end
+      end
+
       # 模型来源
       class ModelSource < TencentCloud::Common::AbstractModel
         # @param Source: 来源
@@ -8133,6 +17221,181 @@ module TencentCloud
             @ReasoningImageInfo = ImageInfo.new
             @ReasoningImageInfo.deserialize(params['ReasoningImageInfo'])
           end
+        end
+      end
+
+      # ModifyBaseline请求参数结构体
+      class ModifyBaselineRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Baseline: <p>基线标准</p>
+        # @type Baseline: :class:`Tencentcloud::Tione.v20211111.models.Baseline`
+
+        attr_accessor :TiProjectId, :Baseline
+
+        def initialize(tiprojectid=nil, baseline=nil)
+          @TiProjectId = tiprojectid
+          @Baseline = baseline
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Baseline'].nil?
+            @Baseline = Baseline.new
+            @Baseline.deserialize(params['Baseline'])
+          end
+        end
+      end
+
+      # ModifyBaseline返回参数结构体
+      class ModifyBaselineResponse < TencentCloud::Common::AbstractModel
+        # @param BaselineId: <p>基线标准ID</p>
+        # @type BaselineId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BaselineId, :RequestId
+
+        def initialize(baselineid=nil, requestid=nil)
+          @BaselineId = baselineid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BaselineId = params['BaselineId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyEvaluationModelInfo请求参数结构体
+      class ModifyEvaluationModelInfoRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Supplier: 按供应商维度编辑时填写；与 ModelInfo 必须且只能填写一个
+        # @type Supplier: :class:`Tencentcloud::Tione.v20211111.models.Supplier`
+        # @param ModelInfo: 单独编辑模型时填写；与 Supplier 必须且只能填写一个
+        # @type ModelInfo: :class:`Tencentcloud::Tione.v20211111.models.EvalModelInfo`
+
+        attr_accessor :TiProjectId, :Supplier, :ModelInfo
+
+        def initialize(tiprojectid=nil, supplier=nil, modelinfo=nil)
+          @TiProjectId = tiprojectid
+          @Supplier = supplier
+          @ModelInfo = modelinfo
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['Supplier'].nil?
+            @Supplier = Supplier.new
+            @Supplier.deserialize(params['Supplier'])
+          end
+          unless params['ModelInfo'].nil?
+            @ModelInfo = EvalModelInfo.new
+            @ModelInfo.deserialize(params['ModelInfo'])
+          end
+        end
+      end
+
+      # ModifyEvaluationModelInfo返回参数结构体
+      class ModifyEvaluationModelInfoResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyEvaluationSet请求参数结构体
+      class ModifyEvaluationSetRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param EvaluationSet: <p>评测项</p>
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.EvaluationSet`
+
+        attr_accessor :TiProjectId, :EvaluationSet
+
+        def initialize(tiprojectid=nil, evaluationset=nil)
+          @TiProjectId = tiprojectid
+          @EvaluationSet = evaluationset
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = EvaluationSet.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+        end
+      end
+
+      # ModifyEvaluationSet返回参数结构体
+      class ModifyEvaluationSetResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationSetId: <p>评测项ID</p>
+        # @type EvaluationSetId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationSetId, :RequestId
+
+        def initialize(evaluationsetid=nil, requestid=nil)
+          @EvaluationSetId = evaluationsetid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationSetId = params['EvaluationSetId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyEvaluationTemplate请求参数结构体
+      class ModifyEvaluationTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param EvaluationTemplate: <p>评测模板</p>
+        # @type EvaluationTemplate: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTemplate`
+
+        attr_accessor :TiProjectId, :EvaluationTemplate
+
+        def initialize(tiprojectid=nil, evaluationtemplate=nil)
+          @TiProjectId = tiprojectid
+          @EvaluationTemplate = evaluationtemplate
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['EvaluationTemplate'].nil?
+            @EvaluationTemplate = EvaluationTemplate.new
+            @EvaluationTemplate.deserialize(params['EvaluationTemplate'])
+          end
+        end
+      end
+
+      # ModifyEvaluationTemplate返回参数结构体
+      class ModifyEvaluationTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param EvaluationTemplateId: <p>评测模板ID</p>
+        # @type EvaluationTemplateId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvaluationTemplateId, :RequestId
+
+        def initialize(evaluationtemplateid=nil, requestid=nil)
+          @EvaluationTemplateId = evaluationtemplateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -8691,6 +17954,386 @@ module TencentCloud
         end
       end
 
+      # ModifyObjectiveEvaluationMetricsWeights请求参数结构体
+      class ModifyObjectiveEvaluationMetricsWeightsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param DatasetWeights: 数据集与指标权重
+        # @type DatasetWeights: Array
+
+        attr_accessor :TiProjectId, :TaskId, :DatasetWeights
+
+        def initialize(tiprojectid=nil, taskid=nil, datasetweights=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @DatasetWeights = datasetweights
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          unless params['DatasetWeights'].nil?
+            @DatasetWeights = []
+            params['DatasetWeights'].each do |i|
+              weightsofdataset_tmp = WeightsOfDataset.new
+              weightsofdataset_tmp.deserialize(i)
+              @DatasetWeights << weightsofdataset_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyObjectiveEvaluationMetricsWeights返回参数结构体
+      class ModifyObjectiveEvaluationMetricsWeightsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyObjectiveEvaluationName请求参数结构体
+      class ModifyObjectiveEvaluationNameRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param Name: 任务名称
+        # @type Name: String
+
+        attr_accessor :TiProjectId, :TaskId, :Name
+
+        def initialize(tiprojectid=nil, taskid=nil, name=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Name = name
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyObjectiveEvaluationName返回参数结构体
+      class ModifyObjectiveEvaluationNameResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyObjectiveEvaluation请求参数结构体
+      class ModifyObjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param InputDatasets: <p>评测集</p>
+        # @type InputDatasets: Array
+        # @param Models: <p>模型配置</p>
+        # @type Models: Array
+        # @param Description: <p>描述</p>
+        # @type Description: String
+        # @param CreateSource: <p>创建来源</p>
+        # @type CreateSource: String
+        # @param ChargeType: <p>计费</p>
+        # @type ChargeType: String
+        # @param ResourceGroupId: <p>资源</p>
+        # @type ResourceGroupId: String
+        # @param Resources: <p>预付费资源</p>
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: <p>资源类型</p>
+        # @type InstanceType: String
+        # @param ResourceGroupName: <p>资源组名称</p>
+        # @type ResourceGroupName: String
+        # @param DeployType: <p>部署类型</p>
+        # @type DeployType: String
+        # @param InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        # @type InstancePerReplicas: Integer
+        # @param Tags: <p>标签</p>
+        # @type Tags: Array
+        # @param InstanceTypeAlias: <p>后付费资源信息</p>
+        # @type InstanceTypeAlias: String
+        # @param JobResource: <p>评测脚本资源</p>
+        # @type JobResource: :class:`Tencentcloud::Tione.v20211111.models.EvaluationResource`
+        # @param Mode: <p>评测模式</p>
+        # @type Mode: String
+        # @param ResourceGroupSWType: <p>资源组类型</p>
+        # @type ResourceGroupSWType: String
+        # @param EvaluationTemplate: <p>评测模板</p>
+        # @type EvaluationTemplate: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTemplate`
+        # @param Repetition: <p>评测次数（默认为1）</p>
+        # @type Repetition: Integer
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+
+        attr_accessor :TaskId, :TiProjectId, :Name, :InputDatasets, :Models, :Description, :CreateSource, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :DeployType, :InstancePerReplicas, :Tags, :InstanceTypeAlias, :JobResource, :Mode, :ResourceGroupSWType, :EvaluationTemplate, :Repetition, :ResourceSupplyAttribute
+
+        def initialize(taskid=nil, tiprojectid=nil, name=nil, inputdatasets=nil, models=nil, description=nil, createsource=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, deploytype=nil, instanceperreplicas=nil, tags=nil, instancetypealias=nil, jobresource=nil, mode=nil, resourcegroupswtype=nil, evaluationtemplate=nil, repetition=nil, resourcesupplyattribute=nil)
+          @TaskId = taskid
+          @TiProjectId = tiprojectid
+          @Name = name
+          @InputDatasets = inputdatasets
+          @Models = models
+          @Description = description
+          @CreateSource = createsource
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Tags = tags
+          @InstanceTypeAlias = instancetypealias
+          @JobResource = jobresource
+          @Mode = mode
+          @ResourceGroupSWType = resourcegroupswtype
+          @EvaluationTemplate = evaluationtemplate
+          @Repetition = repetition
+          @ResourceSupplyAttribute = resourcesupplyattribute
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TiProjectId = params['TiProjectId']
+          @Name = params['Name']
+          unless params['InputDatasets'].nil?
+            @InputDatasets = []
+            params['InputDatasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @InputDatasets << simplecfsconfig_tmp
+            end
+          end
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          @Description = params['Description']
+          @CreateSource = params['CreateSource']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          unless params['JobResource'].nil?
+            @JobResource = EvaluationResource.new
+            @JobResource.deserialize(params['JobResource'])
+          end
+          @Mode = params['Mode']
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          unless params['EvaluationTemplate'].nil?
+            @EvaluationTemplate = EvaluationTemplate.new
+            @EvaluationTemplate.deserialize(params['EvaluationTemplate'])
+          end
+          @Repetition = params['Repetition']
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+        end
+      end
+
+      # ModifyObjectiveEvaluation返回参数结构体
+      class ModifyObjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyObjevalTags请求参数结构体
+      class ModifyObjevalTagsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 评测ID
+        # @type TaskId: String
+        # @param Tags: 标签
+        # @type Tags: Array
+
+        attr_accessor :TiProjectId, :TaskId, :Tags
+
+        def initialize(tiprojectid=nil, taskid=nil, tags=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyObjevalTags返回参数结构体
+      class ModifyObjevalTagsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyPerformanceEvaluationConclusionConfig请求参数结构体
+      class ModifyPerformanceEvaluationConclusionConfigRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+        # @param ModelMetricConclusionConfigList: <p>性能评测模型整体结论</p>
+        # @type ModelMetricConclusionConfigList: Array
+
+        attr_accessor :TiProjectId, :TaskId, :ModelMetricConclusionConfigList
+
+        def initialize(tiprojectid=nil, taskid=nil, modelmetricconclusionconfiglist=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @ModelMetricConclusionConfigList = modelmetricconclusionconfiglist
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          unless params['ModelMetricConclusionConfigList'].nil?
+            @ModelMetricConclusionConfigList = []
+            params['ModelMetricConclusionConfigList'].each do |i|
+              modelmetricconclusionconfig_tmp = ModelMetricConclusionConfig.new
+              modelmetricconclusionconfig_tmp.deserialize(i)
+              @ModelMetricConclusionConfigList << modelmetricconclusionconfig_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyPerformanceEvaluationConclusionConfig返回参数结构体
+      class ModifyPerformanceEvaluationConclusionConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyPerformanceEvaluation请求参数结构体
+      class ModifyPerformanceEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param PerformanceEvaluation: <p>压测配置</p>
+        # @type PerformanceEvaluation: :class:`Tencentcloud::Tione.v20211111.models.PerformanceEvaluation`
+        # @param ModificationField: <p>接口修改内容</p>
+        # @type ModificationField: :class:`Tencentcloud::Tione.v20211111.models.PerformanceEvaluation`
+
+        attr_accessor :TiProjectId, :PerformanceEvaluation, :ModificationField
+
+        def initialize(tiprojectid=nil, performanceevaluation=nil, modificationfield=nil)
+          @TiProjectId = tiprojectid
+          @PerformanceEvaluation = performanceevaluation
+          @ModificationField = modificationfield
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          unless params['PerformanceEvaluation'].nil?
+            @PerformanceEvaluation = PerformanceEvaluation.new
+            @PerformanceEvaluation.deserialize(params['PerformanceEvaluation'])
+          end
+          unless params['ModificationField'].nil?
+            @ModificationField = PerformanceEvaluation.new
+            @ModificationField.deserialize(params['ModificationField'])
+          end
+        end
+      end
+
+      # ModifyPerformanceEvaluation返回参数结构体
+      class ModifyPerformanceEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyRoleAccessRules请求参数结构体
       class ModifyRoleAccessRulesRequest < TencentCloud::Common::AbstractModel
 
@@ -8857,6 +18500,223 @@ module TencentCloud
             @ServiceGroup = ServiceGroup.new
             @ServiceGroup.deserialize(params['ServiceGroup'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifySubevalTags请求参数结构体
+      class ModifySubevalTagsRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 评测ID
+        # @type TaskId: String
+        # @param Tags: 标签
+        # @type Tags: Array
+
+        attr_accessor :TiProjectId, :TaskId, :Tags
+
+        def initialize(tiprojectid=nil, taskid=nil, tags=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+        end
+      end
+
+      # ModifySubevalTags返回参数结构体
+      class ModifySubevalTagsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifySubjectiveEvaluationName请求参数结构体
+      class ModifySubjectiveEvaluationNameRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param Name: 任务名称
+        # @type Name: String
+
+        attr_accessor :TiProjectId, :TaskId, :Name
+
+        def initialize(tiprojectid=nil, taskid=nil, name=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Name = name
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifySubjectiveEvaluationName返回参数结构体
+      class ModifySubjectiveEvaluationNameResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifySubjectiveEvaluation请求参数结构体
+      class ModifySubjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param Name: 名称
+        # @type Name: String
+        # @param InputDatasets: 评测集
+        # @type InputDatasets: Array
+        # @param Models: 模型配置
+        # @type Models: Array
+        # @param Output: 评测输出配置
+        # @type Output: :class:`Tencentcloud::Tione.v20211111.models.EvaluationOutput`
+        # @param Description: 描述
+        # @type Description: String
+        # @param ChargeType: 计费
+        # @type ChargeType: String
+        # @param ResourceGroupId: 资源
+        # @type ResourceGroupId: String
+        # @param Resources: 预付费资源
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: 资源类型
+        # @type InstanceType: String
+        # @param ResourceGroupName: 资源组名称
+        # @type ResourceGroupName: String
+        # @param DeployType: 部署类型
+        # @type DeployType: String
+        # @param InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        # @type InstancePerReplicas: Integer
+        # @param Tags: 标签
+        # @type Tags: Array
+        # @param InstanceTypeAlias: 后付费资源信息
+        # @type InstanceTypeAlias: String
+        # @param ResourceGroupSWType: 资源组软件类型
+        # @type ResourceGroupSWType: String
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+
+        attr_accessor :TaskId, :TiProjectId, :Name, :InputDatasets, :Models, :Output, :Description, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :DeployType, :InstancePerReplicas, :Tags, :InstanceTypeAlias, :ResourceGroupSWType, :ResourceSupplyAttribute
+
+        def initialize(taskid=nil, tiprojectid=nil, name=nil, inputdatasets=nil, models=nil, output=nil, description=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, deploytype=nil, instanceperreplicas=nil, tags=nil, instancetypealias=nil, resourcegroupswtype=nil, resourcesupplyattribute=nil)
+          @TaskId = taskid
+          @TiProjectId = tiprojectid
+          @Name = name
+          @InputDatasets = inputdatasets
+          @Models = models
+          @Output = output
+          @Description = description
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Tags = tags
+          @InstanceTypeAlias = instancetypealias
+          @ResourceGroupSWType = resourcegroupswtype
+          @ResourceSupplyAttribute = resourcesupplyattribute
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TiProjectId = params['TiProjectId']
+          @Name = params['Name']
+          unless params['InputDatasets'].nil?
+            @InputDatasets = []
+            params['InputDatasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @InputDatasets << simplecfsconfig_tmp
+            end
+          end
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          unless params['Output'].nil?
+            @Output = EvaluationOutput.new
+            @Output.deserialize(params['Output'])
+          end
+          @Description = params['Description']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+        end
+      end
+
+      # ModifySubjectiveEvaluation返回参数结构体
+      class ModifySubjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -9589,6 +19449,519 @@ module TencentCloud
         end
       end
 
+      # Evaluation
+      class ObjectiveEvaluation < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskId: String
+        # @param Name: 评测名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Progress: 进度
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Progress: Float
+        # @param Status: 状态
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param FailureReason:  失败原因
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureReason: String
+        # @param CreateTime: 创建时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param ChargeType: 计费与资源
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ChargeType: String
+        # @param ResourceGroupId: 计费与资源
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceGroupId: String
+        # @param Resources: 计费与资源
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: 资源类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceType: String
+        # @param ResourceGroupName: 资源组名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceGroupName: String
+        # @param FailureCode: 错误码
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureCode: String
+        # @param BillingInfo: 计费信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BillingInfo: String
+        # @param BusinessStatus: 计费状态
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BusinessStatus: String
+        # @param Models: 评测的模型列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param Datasets: 评测集
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Datasets: Array
+        # @param EvaluationSuites: 评测的开源数据集
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSuites: Array
+        # @param Tags: 标签
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param ResourceGroupSWType: 资源组类型
+        # @type ResourceGroupSWType: String
+        # @param DurationInSeconds: 已运行时长（秒）
+        # @type DurationInSeconds: Integer
+        # @param DeployType: 部署类型
+        # @type DeployType: String
+        # @param InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        # @type InstancePerReplicas: Integer
+        # @param Uin: Uin
+        # @type Uin: String
+        # @param SubUin: SubUin
+        # @type SubUin: String
+        # @param SubUinName: SubUinName
+        # @type SubUinName: String
+        # @param Region: Region
+        # @type Region: String
+        # @param Events: 评测进度详情
+        # @type Events: Array
+        # @param InstanceTypeAlias: 后付费资源信息
+        # @type InstanceTypeAlias: String
+        # @param CreateSource: TRAIN
+        # @type CreateSource: String
+        # @param JudgingProgress: 评测进度
+        # @type JudgingProgress: Float
+        # @param FirstCompletionTime: 模型第一个评测集完成的时间
+        # @type FirstCompletionTime: String
+        # @param Mode: 评测模式
+        # @type Mode: String
+        # @param JobResource: 评测脚本资源
+        # @type JobResource: :class:`Tencentcloud::Tione.v20211111.models.EvaluationResource`
+        # @param EvaluationTemplate: 评测模板，当 Mode == EVALUATION_TEMPLATE 时返回
+        # @type EvaluationTemplate: :class:`Tencentcloud::Tione.v20211111.models.EvaluationTemplate`
+        # @param MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        # @type MainTaskId: String
+        # @param ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        # @type ExecutionSeq: Integer
+        # @param EndTime: 本次 execution 进入终态的时间，RFC3339；未终态时为空
+        # @type EndTime: String
+        # @param IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        # @type IsLatest: Boolean
+        # @param ExecutionRecords: 同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExecutionRecords: Array
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+        # @param TiProjectId: 资源所属工作空间 ID，默认空间为 "0"
+        # @type TiProjectId: String
+
+        attr_accessor :TaskId, :Name, :Progress, :Status, :FailureReason, :CreateTime, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :FailureCode, :BillingInfo, :BusinessStatus, :Models, :Datasets, :EvaluationSuites, :Tags, :ResourceGroupSWType, :DurationInSeconds, :DeployType, :InstancePerReplicas, :Uin, :SubUin, :SubUinName, :Region, :Events, :InstanceTypeAlias, :CreateSource, :JudgingProgress, :FirstCompletionTime, :Mode, :JobResource, :EvaluationTemplate, :MainTaskId, :ExecutionSeq, :EndTime, :IsLatest, :ExecutionRecords, :ResourceSupplyAttribute, :TiProjectId
+
+        def initialize(taskid=nil, name=nil, progress=nil, status=nil, failurereason=nil, createtime=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, failurecode=nil, billinginfo=nil, businessstatus=nil, models=nil, datasets=nil, evaluationsuites=nil, tags=nil, resourcegroupswtype=nil, durationinseconds=nil, deploytype=nil, instanceperreplicas=nil, uin=nil, subuin=nil, subuinname=nil, region=nil, events=nil, instancetypealias=nil, createsource=nil, judgingprogress=nil, firstcompletiontime=nil, mode=nil, jobresource=nil, evaluationtemplate=nil, maintaskid=nil, executionseq=nil, endtime=nil, islatest=nil, executionrecords=nil, resourcesupplyattribute=nil, tiprojectid=nil)
+          @TaskId = taskid
+          @Name = name
+          @Progress = progress
+          @Status = status
+          @FailureReason = failurereason
+          @CreateTime = createtime
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @FailureCode = failurecode
+          @BillingInfo = billinginfo
+          @BusinessStatus = businessstatus
+          @Models = models
+          @Datasets = datasets
+          @EvaluationSuites = evaluationsuites
+          @Tags = tags
+          @ResourceGroupSWType = resourcegroupswtype
+          @DurationInSeconds = durationinseconds
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @Region = region
+          @Events = events
+          @InstanceTypeAlias = instancetypealias
+          @CreateSource = createsource
+          @JudgingProgress = judgingprogress
+          @FirstCompletionTime = firstcompletiontime
+          @Mode = mode
+          @JobResource = jobresource
+          @EvaluationTemplate = evaluationtemplate
+          @MainTaskId = maintaskid
+          @ExecutionSeq = executionseq
+          @EndTime = endtime
+          @IsLatest = islatest
+          @ExecutionRecords = executionrecords
+          @ResourceSupplyAttribute = resourcesupplyattribute
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Name = params['Name']
+          @Progress = params['Progress']
+          @Status = params['Status']
+          @FailureReason = params['FailureReason']
+          @CreateTime = params['CreateTime']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @FailureCode = params['FailureCode']
+          @BillingInfo = params['BillingInfo']
+          @BusinessStatus = params['BusinessStatus']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          unless params['Datasets'].nil?
+            @Datasets = []
+            params['Datasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @Datasets << simplecfsconfig_tmp
+            end
+          end
+          @EvaluationSuites = params['EvaluationSuites']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          @DurationInSeconds = params['DurationInSeconds']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @Region = params['Region']
+          unless params['Events'].nil?
+            @Events = []
+            params['Events'].each do |i|
+              objevalevent_tmp = ObjevalEvent.new
+              objevalevent_tmp.deserialize(i)
+              @Events << objevalevent_tmp
+            end
+          end
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          @CreateSource = params['CreateSource']
+          @JudgingProgress = params['JudgingProgress']
+          @FirstCompletionTime = params['FirstCompletionTime']
+          @Mode = params['Mode']
+          unless params['JobResource'].nil?
+            @JobResource = EvaluationResource.new
+            @JobResource.deserialize(params['JobResource'])
+          end
+          unless params['EvaluationTemplate'].nil?
+            @EvaluationTemplate = EvaluationTemplate.new
+            @EvaluationTemplate.deserialize(params['EvaluationTemplate'])
+          end
+          @MainTaskId = params['MainTaskId']
+          @ExecutionSeq = params['ExecutionSeq']
+          @EndTime = params['EndTime']
+          @IsLatest = params['IsLatest']
+          unless params['ExecutionRecords'].nil?
+            @ExecutionRecords = []
+            params['ExecutionRecords'].each do |i|
+              executionrecord_tmp = ExecutionRecord.new
+              executionrecord_tmp.deserialize(i)
+              @ExecutionRecords << executionrecord_tmp
+            end
+          end
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # 自动评测复用候选
+      class ObjectiveEvaluationReuseCandidate < TencentCloud::Common::AbstractModel
+        # @param MainTaskId: 逻辑任务 ID
+        # @type MainTaskId: String
+        # @param TaskId: 执行记录 ID（execution id）
+        # @type TaskId: String
+        # @param TaskName: 逻辑任务名称
+        # @type TaskName: String
+        # @param ModelName: 命中的模型名
+        # @type ModelName: String
+        # @param DatasetName: 命中的数据集名
+        # @type DatasetName: String
+        # @param Status: execution 状态
+        # @type Status: String
+        # @param CreateTime: execution 创建时间，RFC3339
+        # @type CreateTime: String
+        # @param EndTime: execution 完成时间，RFC3339；未终态时为空
+        # @type EndTime: String
+        # @param ExecutionSeq: execution 序号
+        # @type ExecutionSeq: Integer
+        # @param IsLatest: 是否为当前逻辑任务的最新 execution
+        # @type IsLatest: Boolean
+        # @param Attachments: 该 execution 在该模型和数据集下可复用的指标
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Attachments: Array
+
+        attr_accessor :MainTaskId, :TaskId, :TaskName, :ModelName, :DatasetName, :Status, :CreateTime, :EndTime, :ExecutionSeq, :IsLatest, :Attachments
+
+        def initialize(maintaskid=nil, taskid=nil, taskname=nil, modelname=nil, datasetname=nil, status=nil, createtime=nil, endtime=nil, executionseq=nil, islatest=nil, attachments=nil)
+          @MainTaskId = maintaskid
+          @TaskId = taskid
+          @TaskName = taskname
+          @ModelName = modelname
+          @DatasetName = datasetname
+          @Status = status
+          @CreateTime = createtime
+          @EndTime = endtime
+          @ExecutionSeq = executionseq
+          @IsLatest = islatest
+          @Attachments = attachments
+        end
+
+        def deserialize(params)
+          @MainTaskId = params['MainTaskId']
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          @ModelName = params['ModelName']
+          @DatasetName = params['DatasetName']
+          @Status = params['Status']
+          @CreateTime = params['CreateTime']
+          @EndTime = params['EndTime']
+          @ExecutionSeq = params['ExecutionSeq']
+          @IsLatest = params['IsLatest']
+          unless params['Attachments'].nil?
+            @Attachments = []
+            params['Attachments'].each do |i|
+              evaluationeventattachment_tmp = EvaluationEventAttachment.new
+              evaluationeventattachment_tmp.deserialize(i)
+              @Attachments << evaluationeventattachment_tmp
+            end
+          end
+        end
+      end
+
+      # ObjectiveMetric
+      class ObjectiveMetric < TencentCloud::Common::AbstractModel
+        # @param DatasetFilepath: 数据集文件路径
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatasetFilepath: String
+        # @param Name: 指标名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Value: 指标值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Float
+        # @param EvaluationSuite: 客观评测集
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSuite: String
+        # @param Unit: 指标单位
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Unit: String
+
+        attr_accessor :DatasetFilepath, :Name, :Value, :EvaluationSuite, :Unit
+
+        def initialize(datasetfilepath=nil, name=nil, value=nil, evaluationsuite=nil, unit=nil)
+          @DatasetFilepath = datasetfilepath
+          @Name = name
+          @Value = value
+          @EvaluationSuite = evaluationsuite
+          @Unit = unit
+        end
+
+        def deserialize(params)
+          @DatasetFilepath = params['DatasetFilepath']
+          @Name = params['Name']
+          @Value = params['Value']
+          @EvaluationSuite = params['EvaluationSuite']
+          @Unit = params['Unit']
+        end
+      end
+
+      # 客观评测对比表格数据点
+      class ObjevalCompMetric < TencentCloud::Common::AbstractModel
+        # @param TaskId: 当前数据是哪个任务评出来的（ID）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskId: String
+        # @param TaskName: 当前数据是哪个任务评出来的（任务名）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskName: String
+        # @param Model: 当前数据是任务的哪个模型评出来的：行名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.EvalModel`
+        # @param EvaluationSuite: 当前数据是任务的哪个开源数据集评出来的：列名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvaluationSuite: String
+        # @param Value: 当前数据的值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Float
+
+        attr_accessor :TaskId, :TaskName, :Model, :EvaluationSuite, :Value
+
+        def initialize(taskid=nil, taskname=nil, model=nil, evaluationsuite=nil, value=nil)
+          @TaskId = taskid
+          @TaskName = taskname
+          @Model = model
+          @EvaluationSuite = evaluationsuite
+          @Value = value
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          unless params['Model'].nil?
+            @Model = EvalModel.new
+            @Model.deserialize(params['Model'])
+          end
+          @EvaluationSuite = params['EvaluationSuite']
+          @Value = params['Value']
+        end
+      end
+
+      # 客观评测对比数据
+      class ObjevalCompResult < TencentCloud::Common::AbstractModel
+        # @param MetricName: 当前是哪个指标对应的数据
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricName: String
+        # @param ObjevalCompMetrics: 客观评测对比表格数据点
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ObjevalCompMetrics: Array
+
+        attr_accessor :MetricName, :ObjevalCompMetrics
+
+        def initialize(metricname=nil, objevalcompmetrics=nil)
+          @MetricName = metricname
+          @ObjevalCompMetrics = objevalcompmetrics
+        end
+
+        def deserialize(params)
+          @MetricName = params['MetricName']
+          unless params['ObjevalCompMetrics'].nil?
+            @ObjevalCompMetrics = []
+            params['ObjevalCompMetrics'].each do |i|
+              objevalcompmetric_tmp = ObjevalCompMetric.new
+              objevalcompmetric_tmp.deserialize(i)
+              @ObjevalCompMetrics << objevalcompmetric_tmp
+            end
+          end
+        end
+      end
+
+      # 评测详细进度
+      class ObjevalEvent < TencentCloud::Common::AbstractModel
+        # @param Subject: <p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+        # @type Subject: String
+        # @param Status: <p>状态</p>
+        # @type Status: String
+        # @param ModelIndex: <p>关于哪个模型（从 1 开始）</p>
+        # @type ModelIndex: Integer
+        # @param DatasetIndex: <p>关于哪个评测集（从 1 开始）</p>
+        # @type DatasetIndex: Integer
+        # @param TotalCount: <p>进度的总量</p>
+        # @type TotalCount: Integer
+        # @param FinishedCount: <p>进度的已完成量</p>
+        # @type FinishedCount: Integer
+        # @param StartTime: <p>事件开始时间</p>
+        # @type StartTime: String
+        # @param EndTime: <p>事件结束时间</p>
+        # @type EndTime: String
+        # @param DurationInSeconds: <p>已持续时长（秒）</p>
+        # @type DurationInSeconds: Integer
+        # @param RemainingDurationInSeconds: <p>预估剩余时长（秒）</p>
+        # @type RemainingDurationInSeconds: Integer
+        # @param Attachments: <p>评测时间附属信息</p>
+        # @type Attachments: Array
+        # @param Dataset: <p>评测集</p>
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param JudgedCount: <p>客观评测用户自定义评测集裁判员模型打分进度</p>
+        # @type JudgedCount: Integer
+        # @param InferenceFailureCount: <p>推理失败数量</p>
+        # @type InferenceFailureCount: Integer
+        # @param JudgingFailureCount: <p>打分失败数量</p>
+        # @type JudgingFailureCount: Integer
+        # @param JobMode: <p>评测运行的模式</p>
+        # @type JobMode: String
+        # @param Model: <p>评测相关的模型</p>
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.EvalModel`
+        # @param FailureCode: <p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+        # @type FailureCode: String
+        # @param FailureReason: <p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+        # @type FailureReason: String
+
+        attr_accessor :Subject, :Status, :ModelIndex, :DatasetIndex, :TotalCount, :FinishedCount, :StartTime, :EndTime, :DurationInSeconds, :RemainingDurationInSeconds, :Attachments, :Dataset, :JudgedCount, :InferenceFailureCount, :JudgingFailureCount, :JobMode, :Model, :FailureCode, :FailureReason
+
+        def initialize(subject=nil, status=nil, modelindex=nil, datasetindex=nil, totalcount=nil, finishedcount=nil, starttime=nil, endtime=nil, durationinseconds=nil, remainingdurationinseconds=nil, attachments=nil, dataset=nil, judgedcount=nil, inferencefailurecount=nil, judgingfailurecount=nil, jobmode=nil, model=nil, failurecode=nil, failurereason=nil)
+          @Subject = subject
+          @Status = status
+          @ModelIndex = modelindex
+          @DatasetIndex = datasetindex
+          @TotalCount = totalcount
+          @FinishedCount = finishedcount
+          @StartTime = starttime
+          @EndTime = endtime
+          @DurationInSeconds = durationinseconds
+          @RemainingDurationInSeconds = remainingdurationinseconds
+          @Attachments = attachments
+          @Dataset = dataset
+          @JudgedCount = judgedcount
+          @InferenceFailureCount = inferencefailurecount
+          @JudgingFailureCount = judgingfailurecount
+          @JobMode = jobmode
+          @Model = model
+          @FailureCode = failurecode
+          @FailureReason = failurereason
+        end
+
+        def deserialize(params)
+          @Subject = params['Subject']
+          @Status = params['Status']
+          @ModelIndex = params['ModelIndex']
+          @DatasetIndex = params['DatasetIndex']
+          @TotalCount = params['TotalCount']
+          @FinishedCount = params['FinishedCount']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @DurationInSeconds = params['DurationInSeconds']
+          @RemainingDurationInSeconds = params['RemainingDurationInSeconds']
+          unless params['Attachments'].nil?
+            @Attachments = []
+            params['Attachments'].each do |i|
+              evaluationeventattachment_tmp = EvaluationEventAttachment.new
+              evaluationeventattachment_tmp.deserialize(i)
+              @Attachments << evaluationeventattachment_tmp
+            end
+          end
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+          @JudgedCount = params['JudgedCount']
+          @InferenceFailureCount = params['InferenceFailureCount']
+          @JudgingFailureCount = params['JudgingFailureCount']
+          @JobMode = params['JobMode']
+          unless params['Model'].nil?
+            @Model = EvalModel.new
+            @Model.deserialize(params['Model'])
+          end
+          @FailureCode = params['FailureCode']
+          @FailureReason = params['FailureReason']
+        end
+      end
+
       # 操作者信息
       class OperatorInfo < TencentCloud::Common::AbstractModel
         # @param SubUin: <p>操作者子账号 UIN</p>
@@ -9634,6 +20007,593 @@ module TencentCloud
         def deserialize(params)
           @Name = params['Name']
           @Value = params['Value']
+        end
+      end
+
+      # 单个模型在单个压测配置下的评测结果
+      class PerformanceConfigMetrics < TencentCloud::Common::AbstractModel
+        # @param ConfigName: <p>压测配置名称</p>
+        # @type ConfigName: String
+        # @param Status: <p>该配置下的评测状态</p><p>枚举值：</p><ul><li>COMPLETED： 配置任务完成</li></ul>
+        # @type Status: String
+        # @param FailureCode: <p>失败时的错误码</p>
+        # @type FailureCode: String
+        # @param FailureReason: <p>失败后的详细错误信息</p>
+        # @type FailureReason: String
+        # @param Mode: <p>该配置的评测模式</p><p>枚举值：</p><ul><li>CONCURRENCY_TEST： 多并发压测</li></ul>
+        # @type Mode: String
+        # @param StageMetrics: <p>各阶段（并发数/梯度）的指标结果</p>
+        # @type StageMetrics: Array
+        # @param DurationInSeconds: <p>配置压测执行时长</p>
+        # @type DurationInSeconds: Integer
+        # @param ReplayComparison: 仅 LOG_REPLAY 模式有值：本次回放结果与 CLS 原始日志记录值的聚合对比
+        # @type ReplayComparison: :class:`Tencentcloud::Tione.v20211111.models.ReplayComparison`
+
+        attr_accessor :ConfigName, :Status, :FailureCode, :FailureReason, :Mode, :StageMetrics, :DurationInSeconds, :ReplayComparison
+
+        def initialize(configname=nil, status=nil, failurecode=nil, failurereason=nil, mode=nil, stagemetrics=nil, durationinseconds=nil, replaycomparison=nil)
+          @ConfigName = configname
+          @Status = status
+          @FailureCode = failurecode
+          @FailureReason = failurereason
+          @Mode = mode
+          @StageMetrics = stagemetrics
+          @DurationInSeconds = durationinseconds
+          @ReplayComparison = replaycomparison
+        end
+
+        def deserialize(params)
+          @ConfigName = params['ConfigName']
+          @Status = params['Status']
+          @FailureCode = params['FailureCode']
+          @FailureReason = params['FailureReason']
+          @Mode = params['Mode']
+          unless params['StageMetrics'].nil?
+            @StageMetrics = []
+            params['StageMetrics'].each do |i|
+              performancestagemetrics_tmp = PerformanceStageMetrics.new
+              performancestagemetrics_tmp.deserialize(i)
+              @StageMetrics << performancestagemetrics_tmp
+            end
+          end
+          @DurationInSeconds = params['DurationInSeconds']
+          unless params['ReplayComparison'].nil?
+            @ReplayComparison = ReplayComparison.new
+            @ReplayComparison.deserialize(params['ReplayComparison'])
+          end
+        end
+      end
+
+      # 模型性能评测任务结构体
+      class PerformanceEvaluation < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+        # @param Name: <p>任务名称</p>
+        # @type Name: String
+        # @param Models: <p>模型配置</p>
+        # @type Models: Array
+        # @param Description: <p>任务描述</p>
+        # @type Description: String
+        # @param PerformanceEvaluationConfigList: <p>压测配置</p>
+        # @type PerformanceEvaluationConfigList: Array
+        # @param JobResource: <p>任务资源</p>
+        # @type JobResource: :class:`Tencentcloud::Tione.v20211111.models.EvaluationResource`
+        # @param EvaluationTemplateId: <p>评测配置模版ID</p>
+        # @type EvaluationTemplateId: String
+        # @param Status: <p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 评测失败</li></ul>
+        # @type Status: String
+        # @param DurationInSeconds: <p>运行时长</p><p>单位：秒</p>
+        # @type DurationInSeconds: Integer
+        # @param FailureReason: <p>失败原因</p>
+        # @type FailureReason: String
+        # @param FailureCode: <p>失败错误码</p>
+        # @type FailureCode: String
+        # @param CreateTime: <p>创建时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        # @type CreateTime: String
+        # @param UpdateTime: <p>更新时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        # @type UpdateTime: String
+        # @param Events: <p>评测事件详情</p>
+        # @type Events: Array
+        # @param LogParams: <p>日志查询参数</p>
+        # @type LogParams: Array
+        # @param Uin: <p>用户uin</p>
+        # @type Uin: String
+        # @param SubUin: <p>用户subuin</p>
+        # @type SubUin: String
+        # @param SubUinName: <p>用户subuin名称</p>
+        # @type SubUinName: String
+        # @param Region: <p>地域</p>
+        # @type Region: String
+        # @param Mode: <p>评测模式</p><p>枚举值：</p><ul><li>EVALUATION_TEMPLATE：  从评测模板创建</li></ul>
+        # @type Mode: String
+        # @param BillingInfo: <p>计费详情</p>
+        # @type BillingInfo: String
+        # @param BusinessStatus: <p>计费状态</p>
+        # @type BusinessStatus: String
+        # @param MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        # @type MainTaskId: String
+        # @param ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        # @type ExecutionSeq: Integer
+        # @param EndTime: 本次 execution 进入终态的时间，RFC3339；未终态时为空
+        # @type EndTime: String
+        # @param IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        # @type IsLatest: Boolean
+        # @param ExecutionRecords: 同逻辑任务下全部 execution 摘要；详情接口返回，列表仅当请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExecutionRecords: Array
+
+        attr_accessor :TaskId, :Name, :Models, :Description, :PerformanceEvaluationConfigList, :JobResource, :EvaluationTemplateId, :Status, :DurationInSeconds, :FailureReason, :FailureCode, :CreateTime, :UpdateTime, :Events, :LogParams, :Uin, :SubUin, :SubUinName, :Region, :Mode, :BillingInfo, :BusinessStatus, :MainTaskId, :ExecutionSeq, :EndTime, :IsLatest, :ExecutionRecords
+
+        def initialize(taskid=nil, name=nil, models=nil, description=nil, performanceevaluationconfiglist=nil, jobresource=nil, evaluationtemplateid=nil, status=nil, durationinseconds=nil, failurereason=nil, failurecode=nil, createtime=nil, updatetime=nil, events=nil, logparams=nil, uin=nil, subuin=nil, subuinname=nil, region=nil, mode=nil, billinginfo=nil, businessstatus=nil, maintaskid=nil, executionseq=nil, endtime=nil, islatest=nil, executionrecords=nil)
+          @TaskId = taskid
+          @Name = name
+          @Models = models
+          @Description = description
+          @PerformanceEvaluationConfigList = performanceevaluationconfiglist
+          @JobResource = jobresource
+          @EvaluationTemplateId = evaluationtemplateid
+          @Status = status
+          @DurationInSeconds = durationinseconds
+          @FailureReason = failurereason
+          @FailureCode = failurecode
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+          @Events = events
+          @LogParams = logparams
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @Region = region
+          @Mode = mode
+          @BillingInfo = billinginfo
+          @BusinessStatus = businessstatus
+          @MainTaskId = maintaskid
+          @ExecutionSeq = executionseq
+          @EndTime = endtime
+          @IsLatest = islatest
+          @ExecutionRecords = executionrecords
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Name = params['Name']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          @Description = params['Description']
+          unless params['PerformanceEvaluationConfigList'].nil?
+            @PerformanceEvaluationConfigList = []
+            params['PerformanceEvaluationConfigList'].each do |i|
+              performanceevaluationconfig_tmp = PerformanceEvaluationConfig.new
+              performanceevaluationconfig_tmp.deserialize(i)
+              @PerformanceEvaluationConfigList << performanceevaluationconfig_tmp
+            end
+          end
+          unless params['JobResource'].nil?
+            @JobResource = EvaluationResource.new
+            @JobResource.deserialize(params['JobResource'])
+          end
+          @EvaluationTemplateId = params['EvaluationTemplateId']
+          @Status = params['Status']
+          @DurationInSeconds = params['DurationInSeconds']
+          @FailureReason = params['FailureReason']
+          @FailureCode = params['FailureCode']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+          unless params['Events'].nil?
+            @Events = []
+            params['Events'].each do |i|
+              objevalevent_tmp = ObjevalEvent.new
+              objevalevent_tmp.deserialize(i)
+              @Events << objevalevent_tmp
+            end
+          end
+          unless params['LogParams'].nil?
+            @LogParams = []
+            params['LogParams'].each do |i|
+              logparam_tmp = LogParam.new
+              logparam_tmp.deserialize(i)
+              @LogParams << logparam_tmp
+            end
+          end
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @Region = params['Region']
+          @Mode = params['Mode']
+          @BillingInfo = params['BillingInfo']
+          @BusinessStatus = params['BusinessStatus']
+          @MainTaskId = params['MainTaskId']
+          @ExecutionSeq = params['ExecutionSeq']
+          @EndTime = params['EndTime']
+          @IsLatest = params['IsLatest']
+          unless params['ExecutionRecords'].nil?
+            @ExecutionRecords = []
+            params['ExecutionRecords'].each do |i|
+              executionrecord_tmp = ExecutionRecord.new
+              executionrecord_tmp.deserialize(i)
+              @ExecutionRecords << executionrecord_tmp
+            end
+          end
+        end
+      end
+
+      # 模型性能评测配置
+      class PerformanceEvaluationConfig < TencentCloud::Common::AbstractModel
+        # @param Name: <p>性能评测配置名称</p>
+        # @type Name: String
+        # @param Mode: <p>性能评测模式</p>
+        # @type Mode: String
+        # @param ConcurrencyTestConfig: <p>多并发模式配置</p>
+        # @type ConcurrencyTestConfig: :class:`Tencentcloud::Tione.v20211111.models.ConcurrencyTestConfig`
+        # @param CapacityProbeConfig: <p>容量探测配置</p>
+        # @type CapacityProbeConfig: :class:`Tencentcloud::Tione.v20211111.models.CapacityProbingConfig`
+        # @param ObservedMetrics: <p>指标名列表</p>
+        # @type ObservedMetrics: Array
+        # @param EvaluationSet: <p>评测集</p>
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.EvaluationSet`
+        # @param DatasetSource: <p>评测集来源</p>
+        # @type DatasetSource: String
+        # @param TokenizerPath: <p>Tokenizer路径</p>
+        # @type TokenizerPath: String
+        # @param InferenceParams: <p>推理超参</p>
+        # @type InferenceParams: String
+        # @param LogReplayConfig: CLS 日志数据回放模式配置 【后端校验】Mode = LOG_REPLAY 时必填
+        # @type LogReplayConfig: :class:`Tencentcloud::Tione.v20211111.models.LogReplayConfig`
+
+        attr_accessor :Name, :Mode, :ConcurrencyTestConfig, :CapacityProbeConfig, :ObservedMetrics, :EvaluationSet, :DatasetSource, :TokenizerPath, :InferenceParams, :LogReplayConfig
+
+        def initialize(name=nil, mode=nil, concurrencytestconfig=nil, capacityprobeconfig=nil, observedmetrics=nil, evaluationset=nil, datasetsource=nil, tokenizerpath=nil, inferenceparams=nil, logreplayconfig=nil)
+          @Name = name
+          @Mode = mode
+          @ConcurrencyTestConfig = concurrencytestconfig
+          @CapacityProbeConfig = capacityprobeconfig
+          @ObservedMetrics = observedmetrics
+          @EvaluationSet = evaluationset
+          @DatasetSource = datasetsource
+          @TokenizerPath = tokenizerpath
+          @InferenceParams = inferenceparams
+          @LogReplayConfig = logreplayconfig
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Mode = params['Mode']
+          unless params['ConcurrencyTestConfig'].nil?
+            @ConcurrencyTestConfig = ConcurrencyTestConfig.new
+            @ConcurrencyTestConfig.deserialize(params['ConcurrencyTestConfig'])
+          end
+          unless params['CapacityProbeConfig'].nil?
+            @CapacityProbeConfig = CapacityProbingConfig.new
+            @CapacityProbeConfig.deserialize(params['CapacityProbeConfig'])
+          end
+          @ObservedMetrics = params['ObservedMetrics']
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = EvaluationSet.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+          @DatasetSource = params['DatasetSource']
+          @TokenizerPath = params['TokenizerPath']
+          @InferenceParams = params['InferenceParams']
+          unless params['LogReplayConfig'].nil?
+            @LogReplayConfig = LogReplayConfig.new
+            @LogReplayConfig.deserialize(params['LogReplayConfig'])
+          end
+        end
+      end
+
+      # 模型性能评测指标组
+      class PerformanceEvaluationMetricGroup < TencentCloud::Common::AbstractModel
+        # @param Name: 指标组名称，例如 `TTFT（首Token耗时）`
+        # @type Name: String
+        # @param MetricIntros: 指标简介，包含指标名、介绍和指标单位
+        # @type MetricIntros: Array
+
+        attr_accessor :Name, :MetricIntros
+
+        def initialize(name=nil, metricintros=nil)
+          @Name = name
+          @MetricIntros = metricintros
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          unless params['MetricIntros'].nil?
+            @MetricIntros = []
+            params['MetricIntros'].each do |i|
+              metricintro_tmp = MetricIntro.new
+              metricintro_tmp.deserialize(i)
+              @MetricIntros << metricintro_tmp
+            end
+          end
+        end
+      end
+
+      # 性能评测复用候选
+      class PerformanceEvaluationReuseCandidate < TencentCloud::Common::AbstractModel
+        # @param MainTaskId: 逻辑任务 ID
+        # @type MainTaskId: String
+        # @param TaskId: 执行记录 ID（execution id）
+        # @type TaskId: String
+        # @param TaskName: 逻辑任务名称
+        # @type TaskName: String
+        # @param ModelName: 命中的模型名
+        # @type ModelName: String
+        # @param DatasetName: 命中的数据集名
+        # @type DatasetName: String
+        # @param Status: execution 状态
+        # @type Status: String
+        # @param CreateTime: execution 创建时间，RFC3339
+        # @type CreateTime: String
+        # @param EndTime: execution 完成时间，RFC3339；未终态时为空
+        # @type EndTime: String
+        # @param ExecutionSeq: execution 序号
+        # @type ExecutionSeq: Integer
+        # @param IsLatest: 是否为当前逻辑任务的最新 execution
+        # @type IsLatest: Boolean
+        # @param Metrics: 该 execution 在该模型和数据集下可复用的指标
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Metrics: Array
+
+        attr_accessor :MainTaskId, :TaskId, :TaskName, :ModelName, :DatasetName, :Status, :CreateTime, :EndTime, :ExecutionSeq, :IsLatest, :Metrics
+
+        def initialize(maintaskid=nil, taskid=nil, taskname=nil, modelname=nil, datasetname=nil, status=nil, createtime=nil, endtime=nil, executionseq=nil, islatest=nil, metrics=nil)
+          @MainTaskId = maintaskid
+          @TaskId = taskid
+          @TaskName = taskname
+          @ModelName = modelname
+          @DatasetName = datasetname
+          @Status = status
+          @CreateTime = createtime
+          @EndTime = endtime
+          @ExecutionSeq = executionseq
+          @IsLatest = islatest
+          @Metrics = metrics
+        end
+
+        def deserialize(params)
+          @MainTaskId = params['MainTaskId']
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          @ModelName = params['ModelName']
+          @DatasetName = params['DatasetName']
+          @Status = params['Status']
+          @CreateTime = params['CreateTime']
+          @EndTime = params['EndTime']
+          @ExecutionSeq = params['ExecutionSeq']
+          @IsLatest = params['IsLatest']
+          unless params['Metrics'].nil?
+            @Metrics = []
+            params['Metrics'].each do |i|
+              judgedmetric_tmp = JudgedMetric.new
+              judgedmetric_tmp.deserialize(i)
+              @Metrics << judgedmetric_tmp
+            end
+          end
+        end
+      end
+
+      # 模型性能评测指标
+      class PerformanceModelMetrics < TencentCloud::Common::AbstractModel
+        # @param ModelName: 模型名称
+        # @type ModelName: String
+        # @param ConfigMetrics: 该模型在各压测配置下的指标结果
+        # @type ConfigMetrics: Array
+
+        attr_accessor :ModelName, :ConfigMetrics
+
+        def initialize(modelname=nil, configmetrics=nil)
+          @ModelName = modelname
+          @ConfigMetrics = configmetrics
+        end
+
+        def deserialize(params)
+          @ModelName = params['ModelName']
+          unless params['ConfigMetrics'].nil?
+            @ConfigMetrics = []
+            params['ConfigMetrics'].each do |i|
+              performanceconfigmetrics_tmp = PerformanceConfigMetrics.new
+              performanceconfigmetrics_tmp.deserialize(i)
+              @ConfigMetrics << performanceconfigmetrics_tmp
+            end
+          end
+        end
+      end
+
+      # 性能评测单个阶段（并发数/梯度）的评测结果
+      class PerformanceStageMetrics < TencentCloud::Common::AbstractModel
+        # @param Concurrency: <p>并发数</p>
+        # @type Concurrency: Integer
+        # @param StageIndex: <p>评测配置并发阶段下标</p>
+        # @type StageIndex: Integer
+        # @param Status: <p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 失败</li></ul>
+        # @type Status: String
+        # @param Metrics: <p>性能指标列表</p>
+        # @type Metrics: Array
+        # @param TimeSeriesMetrics: <p>时序数据</p>
+        # @type TimeSeriesMetrics: Array
+        # @param Load: <p>负载阶段</p>
+        # @type Load: Float
+        # @param StartTime: <p>开始时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        # @type EndTime: String
+
+        attr_accessor :Concurrency, :StageIndex, :Status, :Metrics, :TimeSeriesMetrics, :Load, :StartTime, :EndTime
+
+        def initialize(concurrency=nil, stageindex=nil, status=nil, metrics=nil, timeseriesmetrics=nil, load=nil, starttime=nil, endtime=nil)
+          @Concurrency = concurrency
+          @StageIndex = stageindex
+          @Status = status
+          @Metrics = metrics
+          @TimeSeriesMetrics = timeseriesmetrics
+          @Load = load
+          @StartTime = starttime
+          @EndTime = endtime
+        end
+
+        def deserialize(params)
+          @Concurrency = params['Concurrency']
+          @StageIndex = params['StageIndex']
+          @Status = params['Status']
+          unless params['Metrics'].nil?
+            @Metrics = []
+            params['Metrics'].each do |i|
+              judgedmetric_tmp = JudgedMetric.new
+              judgedmetric_tmp.deserialize(i)
+              @Metrics << judgedmetric_tmp
+            end
+          end
+          unless params['TimeSeriesMetrics'].nil?
+            @TimeSeriesMetrics = []
+            params['TimeSeriesMetrics'].each do |i|
+              performancetimeseriespoint_tmp = PerformanceTimeSeriesPoint.new
+              performancetimeseriespoint_tmp.deserialize(i)
+              @TimeSeriesMetrics << performancetimeseriespoint_tmp
+            end
+          end
+          @Load = params['Load']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+        end
+      end
+
+      # 性能评测时序数据点
+      class PerformanceTimeSeriesPoint < TencentCloud::Common::AbstractModel
+        # @param Timestamp: 数据点时间戳，RFC3339 格式，如 `2026-04-01T10:00:30+08:00`
+        # @type Timestamp: String
+        # @param ElapsedSeconds: 距离评测开始的秒数
+        # @type ElapsedSeconds: Integer
+        # @param Metrics: 该时刻的各项指标值
+        # @type Metrics: Array
+
+        attr_accessor :Timestamp, :ElapsedSeconds, :Metrics
+
+        def initialize(timestamp=nil, elapsedseconds=nil, metrics=nil)
+          @Timestamp = timestamp
+          @ElapsedSeconds = elapsedseconds
+          @Metrics = metrics
+        end
+
+        def deserialize(params)
+          @Timestamp = params['Timestamp']
+          @ElapsedSeconds = params['ElapsedSeconds']
+          unless params['Metrics'].nil?
+            @Metrics = []
+            params['Metrics'].each do |i|
+              judgedmetric_tmp = JudgedMetric.new
+              judgedmetric_tmp.deserialize(i)
+              @Metrics << judgedmetric_tmp
+            end
+          end
+        end
+      end
+
+      # 针对当前评测集、当前评测指标的某一条数据的打分详情
+      class PipelineDetailedResults < TencentCloud::Common::AbstractModel
+        # @param Score: 分数
+        # @type Score: Float
+        # @param PipelineItemResults: 裁判模型打分详情
+        # @type PipelineItemResults: Array
+
+        attr_accessor :Score, :PipelineItemResults
+
+        def initialize(score=nil, pipelineitemresults=nil)
+          @Score = score
+          @PipelineItemResults = pipelineitemresults
+        end
+
+        def deserialize(params)
+          @Score = params['Score']
+          unless params['PipelineItemResults'].nil?
+            @PipelineItemResults = []
+            params['PipelineItemResults'].each do |i|
+              pipelineitemresult_tmp = PipelineItemResult.new
+              pipelineitemresult_tmp.deserialize(i)
+              @PipelineItemResults << pipelineitemresult_tmp
+            end
+          end
+        end
+      end
+
+      # 裁判模型打分阶段。之所以使用 Type 区别类型，而不是使用不同的数据结构，是为了便于算法人员批量配置。
+      class PipelineItem < TencentCloud::Common::AbstractModel
+        # @param Type: PREPROCESS 前处理     JUDGE_MODEL 裁判员模型
+        # POSTPROCESS 后处理
+        # @type Type: String
+        # @param FileContent: （前处理/后处理的）脚本内容
+        # @type FileContent: String
+        # @param JudgeModel: 裁判模型配置
+        # @type JudgeModel: :class:`Tencentcloud::Tione.v20211111.models.JudgeModel`
+        # @param TemplateId: 处理脚本模板ID
+        # @type TemplateId: String
+
+        attr_accessor :Type, :FileContent, :JudgeModel, :TemplateId
+
+        def initialize(type=nil, filecontent=nil, judgemodel=nil, templateid=nil)
+          @Type = type
+          @FileContent = filecontent
+          @JudgeModel = judgemodel
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @FileContent = params['FileContent']
+          unless params['JudgeModel'].nil?
+            @JudgeModel = JudgeModel.new
+            @JudgeModel.deserialize(params['JudgeModel'])
+          end
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # 针对当前评测集、当前评测指标的某一条数据的每个阶段处理过程
+      class PipelineItemResult < TencentCloud::Common::AbstractModel
+        # @param Type: Type 步骤类型
+        # - PREPROCESS： 前处理
+        # - JUDGE_MODEL：裁判模型打分
+        # - POSTPROCESS：后处理
+        # @type Type: String
+        # @param PreProcessDetail: 前处理详情
+        # @type PreProcessDetail: :class:`Tencentcloud::Tione.v20211111.models.PreProcessDetail`
+        # @param JudgeModelDetail: 裁判模型打分详情
+        # @type JudgeModelDetail: :class:`Tencentcloud::Tione.v20211111.models.JudgeModelDetail`
+        # @param PostProcessDetail: 后处理详情
+        # @type PostProcessDetail: :class:`Tencentcloud::Tione.v20211111.models.PostProcessDetail`
+        # @param IsDefault: 该结果是否是平台默认添加的步骤而产生的
+        # @type IsDefault: Boolean
+
+        attr_accessor :Type, :PreProcessDetail, :JudgeModelDetail, :PostProcessDetail, :IsDefault
+
+        def initialize(type=nil, preprocessdetail=nil, judgemodeldetail=nil, postprocessdetail=nil, isdefault=nil)
+          @Type = type
+          @PreProcessDetail = preprocessdetail
+          @JudgeModelDetail = judgemodeldetail
+          @PostProcessDetail = postprocessdetail
+          @IsDefault = isdefault
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          unless params['PreProcessDetail'].nil?
+            @PreProcessDetail = PreProcessDetail.new
+            @PreProcessDetail.deserialize(params['PreProcessDetail'])
+          end
+          unless params['JudgeModelDetail'].nil?
+            @JudgeModelDetail = JudgeModelDetail.new
+            @JudgeModelDetail.deserialize(params['JudgeModelDetail'])
+          end
+          unless params['PostProcessDetail'].nil?
+            @PostProcessDetail = PostProcessDetail.new
+            @PostProcessDetail.deserialize(params['PostProcessDetail'])
+          end
+          @IsDefault = params['IsDefault']
         end
       end
 
@@ -9908,6 +20868,46 @@ module TencentCloud
         end
       end
 
+      # 评测后处理步骤详情
+      class PostProcessDetail < TencentCloud::Common::AbstractModel
+        # @param Result: 结果
+        # @type Result: String
+        # @param Error: 错误信息
+        # @type Error: String
+
+        attr_accessor :Result, :Error
+
+        def initialize(result=nil, error=nil)
+          @Result = result
+          @Error = error
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @Error = params['Error']
+        end
+      end
+
+      # 评测前处理步骤详情
+      class PreProcessDetail < TencentCloud::Common::AbstractModel
+        # @param Result: 结果
+        # @type Result: String
+        # @param Error: 错误信息
+        # @type Error: String
+
+        attr_accessor :Result, :Error
+
+        def initialize(result=nil, error=nil)
+          @Result = result
+          @Error = error
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @Error = params['Error']
+        end
+      end
+
       # 预制镜像详情
       class PresetImageInfo < TencentCloud::Common::AbstractModel
         # @param ImageId: <p>镜像id</p>
@@ -10156,6 +21156,38 @@ module TencentCloud
             @TCPSocket.deserialize(params['TCPSocket'])
           end
           @ActionType = params['ActionType']
+        end
+      end
+
+      # PublicAlgo
+      class PublicAlgo < TencentCloud::Common::AbstractModel
+        # @param GroupName: Llama3 系列模型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GroupName: String
+        # @param PublicAlgoVersionId: llama_3_8b_chat-v1
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublicAlgoVersionId: String
+        # @param Version: v1
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Version: String
+        # @param PublicAlgoGroupId: llama_3_8b_chat
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublicAlgoGroupId: String
+
+        attr_accessor :GroupName, :PublicAlgoVersionId, :Version, :PublicAlgoGroupId
+
+        def initialize(groupname=nil, publicalgoversionid=nil, version=nil, publicalgogroupid=nil)
+          @GroupName = groupname
+          @PublicAlgoVersionId = publicalgoversionid
+          @Version = version
+          @PublicAlgoGroupId = publicalgogroupid
+        end
+
+        def deserialize(params)
+          @GroupName = params['GroupName']
+          @PublicAlgoVersionId = params['PublicAlgoVersionId']
+          @Version = params['Version']
+          @PublicAlgoGroupId = params['PublicAlgoGroupId']
         end
       end
 
@@ -10466,6 +21498,30 @@ module TencentCloud
           @CreateTime = params['CreateTime']
           @TaskDetail = params['TaskDetail']
           @Product = params['Product']
+        end
+      end
+
+      # LOG_REPLAY 回放结果与 CLS 原始日志的聚合对比
+      class ReplayComparison < TencentCloud::Common::AbstractModel
+        # @param Metrics: 扁平化的对比指标，Name 编码「<指标> <维度> <统计量>」，例如： "Output Tokens Diff P90"、"Latency Replay Mean"、"TTFT Reference Max" 指标：Output Tokens / Input Tokens / Latency / TTFT / TPOT / Cache Hit Rate 维度：Replay（回放）/ Reference（CLS 原始）/ Diff（差值） 统计量：Count / Mean / Min / Max / AbsMean（仅 Diff）/ P10 / P50 / P75 / P90 / P95 / P99
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Metrics: Array
+
+        attr_accessor :Metrics
+
+        def initialize(metrics=nil)
+          @Metrics = metrics
+        end
+
+        def deserialize(params)
+          unless params['Metrics'].nil?
+            @Metrics = []
+            params['Metrics'].each do |i|
+              judgedmetric_tmp = JudgedMetric.new
+              judgedmetric_tmp.deserialize(i)
+              @Metrics << judgedmetric_tmp
+            end
+          end
         end
       end
 
@@ -10880,6 +21936,38 @@ module TencentCloud
         end
       end
 
+      # ResponseScore
+      class ResponseScore < TencentCloud::Common::AbstractModel
+        # @param Key: model 1
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Key: String
+        # @param Response: 回答
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Response: String
+        # @param IsScored: 是否打分
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsScored: Boolean
+        # @param Score: 打分
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Score: Float
+
+        attr_accessor :Key, :Response, :IsScored, :Score
+
+        def initialize(key=nil, response=nil, isscored=nil, score=nil)
+          @Key = key
+          @Response = response
+          @IsScored = isscored
+          @Score = score
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Response = params['Response']
+          @IsScored = params['IsScored']
+          @Score = params['Score']
+        end
+      end
+
       # 角色简要信息
       class RoleBriefInfo < TencentCloud::Common::AbstractModel
         # @param RoleId: <p>角色id</p>
@@ -11099,6 +22187,60 @@ module TencentCloud
         def deserialize(params)
           @Name = params['Name']
           @Type = params['Type']
+        end
+      end
+
+      # ScoreInfo
+      class ScoreInfo < TencentCloud::Common::AbstractModel
+        # @param Prompt: 评测集的提示
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Prompt: String
+        # @param StandardResponse: 评测集的标准响应
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StandardResponse: String
+        # @param ResponseScores: 打分
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResponseScores: Array
+
+        attr_accessor :Prompt, :StandardResponse, :ResponseScores
+
+        def initialize(prompt=nil, standardresponse=nil, responsescores=nil)
+          @Prompt = prompt
+          @StandardResponse = standardresponse
+          @ResponseScores = responsescores
+        end
+
+        def deserialize(params)
+          @Prompt = params['Prompt']
+          @StandardResponse = params['StandardResponse']
+          unless params['ResponseScores'].nil?
+            @ResponseScores = []
+            params['ResponseScores'].each do |i|
+              responsescore_tmp = ResponseScore.new
+              responsescore_tmp.deserialize(i)
+              @ResponseScores << responsescore_tmp
+            end
+          end
+        end
+      end
+
+      # 评测调试时，单条数据和相关信息
+      class ScoringInput < TencentCloud::Common::AbstractModel
+        # @param Data: 数据集的一条输入
+        # @type Data: String
+        # @param Responses: 该数据的推理结果
+        # @type Responses: Array
+
+        attr_accessor :Data, :Responses
+
+        def initialize(data=nil, responses=nil)
+          @Data = data
+          @Responses = responses
+        end
+
+        def deserialize(params)
+          @Data = params['Data']
+          @Responses = params['Responses']
         end
       end
 
@@ -12006,6 +23148,108 @@ module TencentCloud
         end
       end
 
+      # 评测CFS数据结构
+      class SimpleCFSConfig < TencentCloud::Common::AbstractModel
+        # @param Id: <p>cfs的实例的ID</p>
+        # @type Id: String
+        # @param Path: <p>存储的路径</p>
+        # @type Path: String
+        # @param Type: <p>评测集类型</p>
+        # @type Type: String
+        # @param Name: <p>评测集名称</p>
+        # @type Name: String
+        # @param InferParam: <p>本评测集使用时的推理参数</p>
+        # @type InferParam: String
+        # @param JudgingFrameworkEnvs: <p>裁判模型打分代码环境变量</p>
+        # @type JudgingFrameworkEnvs: Array
+        # @param DatasetMetricsId: <p>数据集-指标配置的ID（非内置评测集必传）</p>
+        # @type DatasetMetricsId: String
+        # @param MetricNames: <p>本数据集已配置的指标的指标名：后端返回用</p>
+        # @type MetricNames: Array
+        # @param CosPathInfo: <p>COS物料</p>
+        # @type CosPathInfo: :class:`Tencentcloud::Tione.v20211111.models.CosPathInfo`
+        # @param InferredForModels: <p>评测集包含推理结果的模型名称</p>
+        # @type InferredForModels: Array
+        # @param CustomSpec: <p>自定义评测任务配置</p>
+        # @type CustomSpec: :class:`Tencentcloud::Tione.v20211111.models.EvaluationCustomSpec`
+        # @param FileRelativePaths: <p>待评测的文件名，为空默认为评测目录下所有文件</p>
+        # @type FileRelativePaths: Array
+        # @param GooseFSSource: <p>GooseFS配置</p>
+        # @type GooseFSSource: :class:`Tencentcloud::Tione.v20211111.models.GooseFS`
+        # @param GooseFSx: GooseFSx 配置
+        # @type GooseFSx: :class:`Tencentcloud::Tione.v20211111.models.GooseFSx`
+        # @param GooseFSxClientClusterId: GooseFSx 客户端集群 ID
+        # @type GooseFSxClientClusterId: String
+        # @param LogPullConfig: CLS 日志数据拉取配置 【后端校验】Type = `CLS_LOG` 时必填；拉取结果保存到本 Input 的 CosPathInfo
+        # @type LogPullConfig: :class:`Tencentcloud::Tione.v20211111.models.LogPullConfig`
+        # @param LogPullTargetStorageType: CLS 日志数据拉取目标存储类型 【后端校验】Type = `CLS_LOG` 时必填
+        # @type LogPullTargetStorageType: String
+
+        attr_accessor :Id, :Path, :Type, :Name, :InferParam, :JudgingFrameworkEnvs, :DatasetMetricsId, :MetricNames, :CosPathInfo, :InferredForModels, :CustomSpec, :FileRelativePaths, :GooseFSSource, :GooseFSx, :GooseFSxClientClusterId, :LogPullConfig, :LogPullTargetStorageType
+
+        def initialize(id=nil, path=nil, type=nil, name=nil, inferparam=nil, judgingframeworkenvs=nil, datasetmetricsid=nil, metricnames=nil, cospathinfo=nil, inferredformodels=nil, customspec=nil, filerelativepaths=nil, goosefssource=nil, goosefsx=nil, goosefsxclientclusterid=nil, logpullconfig=nil, logpulltargetstoragetype=nil)
+          @Id = id
+          @Path = path
+          @Type = type
+          @Name = name
+          @InferParam = inferparam
+          @JudgingFrameworkEnvs = judgingframeworkenvs
+          @DatasetMetricsId = datasetmetricsid
+          @MetricNames = metricnames
+          @CosPathInfo = cospathinfo
+          @InferredForModels = inferredformodels
+          @CustomSpec = customspec
+          @FileRelativePaths = filerelativepaths
+          @GooseFSSource = goosefssource
+          @GooseFSx = goosefsx
+          @GooseFSxClientClusterId = goosefsxclientclusterid
+          @LogPullConfig = logpullconfig
+          @LogPullTargetStorageType = logpulltargetstoragetype
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Path = params['Path']
+          @Type = params['Type']
+          @Name = params['Name']
+          @InferParam = params['InferParam']
+          unless params['JudgingFrameworkEnvs'].nil?
+            @JudgingFrameworkEnvs = []
+            params['JudgingFrameworkEnvs'].each do |i|
+              evaluationframeworkenv_tmp = EvaluationFrameworkEnv.new
+              evaluationframeworkenv_tmp.deserialize(i)
+              @JudgingFrameworkEnvs << evaluationframeworkenv_tmp
+            end
+          end
+          @DatasetMetricsId = params['DatasetMetricsId']
+          @MetricNames = params['MetricNames']
+          unless params['CosPathInfo'].nil?
+            @CosPathInfo = CosPathInfo.new
+            @CosPathInfo.deserialize(params['CosPathInfo'])
+          end
+          @InferredForModels = params['InferredForModels']
+          unless params['CustomSpec'].nil?
+            @CustomSpec = EvaluationCustomSpec.new
+            @CustomSpec.deserialize(params['CustomSpec'])
+          end
+          @FileRelativePaths = params['FileRelativePaths']
+          unless params['GooseFSSource'].nil?
+            @GooseFSSource = GooseFS.new
+            @GooseFSSource.deserialize(params['GooseFSSource'])
+          end
+          unless params['GooseFSx'].nil?
+            @GooseFSx = GooseFSx.new
+            @GooseFSx.deserialize(params['GooseFSx'])
+          end
+          @GooseFSxClientClusterId = params['GooseFSxClientClusterId']
+          unless params['LogPullConfig'].nil?
+            @LogPullConfig = LogPullConfig.new
+            @LogPullConfig.deserialize(params['LogPullConfig'])
+          end
+          @LogPullTargetStorageType = params['LogPullTargetStorageType']
+        end
+      end
+
       # 智能路由完整对象（挂在 ServiceGroup 的 44 号）
       class SmartRouter < TencentCloud::Common::AbstractModel
         # @param Enabled: 智能路由开关状态（true=已开启，false=未开启/已停止）
@@ -12520,6 +23764,114 @@ module TencentCloud
         end
       end
 
+      # StopObjectiveEvaluation请求参数结构体
+      class StopObjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # StopObjectiveEvaluation返回参数结构体
+      class StopObjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # StopPerformanceEvaluation请求参数结构体
+      class StopPerformanceEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # StopPerformanceEvaluation返回参数结构体
+      class StopPerformanceEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # StopSubjectiveEvaluation请求参数结构体
+      class StopSubjectiveEvaluationRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+
+        attr_accessor :TiProjectId, :TaskId
+
+        def initialize(tiprojectid=nil, taskid=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # StopSubjectiveEvaluation返回参数结构体
+      class StopSubjectiveEvaluationResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # StopTrainingTask请求参数结构体
       class StopTrainingTaskRequest < TencentCloud::Common::AbstractModel
         # @param Id: 训练任务ID
@@ -12553,6 +23905,26 @@ module TencentCloud
 
         def deserialize(params)
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 单条终止条件（key-value 结构）
+      class StoppingConditionItem < TencentCloud::Common::AbstractModel
+        # @param Key: 指标名，达到对应 Value 阈值后停止，常见取值： "MaxTTFT":              最大 TTFT（秒） "MaxTPOT":              最大 TPOT（秒） "MaxE2E":               最大 E2E（秒）
+        # @type Key: String
+        # @param Value: 该指标对应的阈值
+        # @type Value: Float
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
         end
       end
 
@@ -12617,6 +23989,529 @@ module TencentCloud
           @LinuxUserName = params['LinuxUserName']
           @EnableRootLogin = params['EnableRootLogin']
           @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 主观评测对比表格数据点
+      class SubevalCompMetric < TencentCloud::Common::AbstractModel
+        # @param TaskId: 当前数据是哪个任务评出来的（ID）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskId: String
+        # @param TaskName: 当前数据是哪个任务评出来的（任务名）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskName: String
+        # @param Model: 当前数据是任务的哪个模型评出来的：行名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.EvalModel`
+        # @param Dataset: 当前数据是任务的哪个CFS的数据集评出来的：列名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param Value: 当前数据的值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Float
+
+        attr_accessor :TaskId, :TaskName, :Model, :Dataset, :Value
+
+        def initialize(taskid=nil, taskname=nil, model=nil, dataset=nil, value=nil)
+          @TaskId = taskid
+          @TaskName = taskname
+          @Model = model
+          @Dataset = dataset
+          @Value = value
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          unless params['Model'].nil?
+            @Model = EvalModel.new
+            @Model.deserialize(params['Model'])
+          end
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+          @Value = params['Value']
+        end
+      end
+
+      # 主观评测对比数据
+      class SubevalCompResult < TencentCloud::Common::AbstractModel
+        # @param MetricName: 当前是哪个指标对应的数据
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricName: String
+        # @param SubevalCompMetrics: 主观评测对比表格数据点
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubevalCompMetrics: Array
+
+        attr_accessor :MetricName, :SubevalCompMetrics
+
+        def initialize(metricname=nil, subevalcompmetrics=nil)
+          @MetricName = metricname
+          @SubevalCompMetrics = subevalcompmetrics
+        end
+
+        def deserialize(params)
+          @MetricName = params['MetricName']
+          unless params['SubevalCompMetrics'].nil?
+            @SubevalCompMetrics = []
+            params['SubevalCompMetrics'].each do |i|
+              subevalcompmetric_tmp = SubevalCompMetric.new
+              subevalcompmetric_tmp.deserialize(i)
+              @SubevalCompMetrics << subevalcompmetric_tmp
+            end
+          end
+        end
+      end
+
+      # Evaluation
+      class SubjectiveEvaluation < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskId: String
+        # @param Name: <p>评测名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Progress: <p>进度</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Progress: Float
+        # @param Status: <p>状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param FailureReason: <p>失败原因</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureReason: String
+        # @param CreateTime: <p>创建时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param ChargeType: <p>计费与资源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ChargeType: String
+        # @param ResourceGroupId: <p>计费与资源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceGroupId: String
+        # @param Resources: <p>计费与资源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Resources: :class:`Tencentcloud::Tione.v20211111.models.ResourceInfo`
+        # @param InstanceType: <p>资源类型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceType: String
+        # @param ResourceGroupName: <p>资源组名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceGroupName: String
+        # @param FailureCode: <p>错误码</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureCode: String
+        # @param BillingInfo: <p>计费信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BillingInfo: String
+        # @param BusinessStatus: <p>计费状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BusinessStatus: String
+        # @param Models: <p>评测的模型列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Models: Array
+        # @param Datasets: <p>评测集</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Datasets: Array
+        # @param Tags: <p>标签</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param ResourceGroupSWType: <p>资源组类型</p>
+        # @type ResourceGroupSWType: String
+        # @param DeployType: <p>部署类型</p>
+        # @type DeployType: String
+        # @param InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        # @type InstancePerReplicas: Integer
+        # @param Uin: <p>Uin</p>
+        # @type Uin: String
+        # @param SubUin: <p>SubUin</p>
+        # @type SubUin: String
+        # @param SubUinName: <p>SubUinName</p>
+        # @type SubUinName: String
+        # @param Region: <p>Region</p>
+        # @type Region: String
+        # @param InstanceTypeAlias: <p>后付费资源信息</p>
+        # @type InstanceTypeAlias: String
+        # @param DurationInSeconds: <p>已运行时长（秒）</p>
+        # @type DurationInSeconds: Integer
+        # @param RemainingDurationInSeconds: <p>估算剩余时长<br>如果EndTime存在且不为空，则 DurationInSeconds := time.Now() - StartTime<br>否则为估算剩余时长</p>
+        # @type RemainingDurationInSeconds: Integer
+        # @param Events: <p>评测进度详情</p>
+        # @type Events: Array
+        # @param FirstCompletionTime: <p>模型第一个评测集完成的时间</p>
+        # @type FirstCompletionTime: String
+        # @param MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        # @type MainTaskId: String
+        # @param ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        # @type ExecutionSeq: Integer
+        # @param EndTime: 本次 execution 进入终态的时间，RFC3339；未终态时为空
+        # @type EndTime: String
+        # @param IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        # @type IsLatest: Boolean
+        # @param ExecutionRecords: 同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExecutionRecords: Array
+        # @param ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+        # @param TiProjectId: 资源所属工作空间 ID，默认空间为 "0"
+        # @type TiProjectId: String
+
+        attr_accessor :TaskId, :Name, :Progress, :Status, :FailureReason, :CreateTime, :ChargeType, :ResourceGroupId, :Resources, :InstanceType, :ResourceGroupName, :FailureCode, :BillingInfo, :BusinessStatus, :Models, :Datasets, :Tags, :ResourceGroupSWType, :DeployType, :InstancePerReplicas, :Uin, :SubUin, :SubUinName, :Region, :InstanceTypeAlias, :DurationInSeconds, :RemainingDurationInSeconds, :Events, :FirstCompletionTime, :MainTaskId, :ExecutionSeq, :EndTime, :IsLatest, :ExecutionRecords, :ResourceSupplyAttribute, :TiProjectId
+
+        def initialize(taskid=nil, name=nil, progress=nil, status=nil, failurereason=nil, createtime=nil, chargetype=nil, resourcegroupid=nil, resources=nil, instancetype=nil, resourcegroupname=nil, failurecode=nil, billinginfo=nil, businessstatus=nil, models=nil, datasets=nil, tags=nil, resourcegroupswtype=nil, deploytype=nil, instanceperreplicas=nil, uin=nil, subuin=nil, subuinname=nil, region=nil, instancetypealias=nil, durationinseconds=nil, remainingdurationinseconds=nil, events=nil, firstcompletiontime=nil, maintaskid=nil, executionseq=nil, endtime=nil, islatest=nil, executionrecords=nil, resourcesupplyattribute=nil, tiprojectid=nil)
+          @TaskId = taskid
+          @Name = name
+          @Progress = progress
+          @Status = status
+          @FailureReason = failurereason
+          @CreateTime = createtime
+          @ChargeType = chargetype
+          @ResourceGroupId = resourcegroupid
+          @Resources = resources
+          @InstanceType = instancetype
+          @ResourceGroupName = resourcegroupname
+          @FailureCode = failurecode
+          @BillingInfo = billinginfo
+          @BusinessStatus = businessstatus
+          @Models = models
+          @Datasets = datasets
+          @Tags = tags
+          @ResourceGroupSWType = resourcegroupswtype
+          @DeployType = deploytype
+          @InstancePerReplicas = instanceperreplicas
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @Region = region
+          @InstanceTypeAlias = instancetypealias
+          @DurationInSeconds = durationinseconds
+          @RemainingDurationInSeconds = remainingdurationinseconds
+          @Events = events
+          @FirstCompletionTime = firstcompletiontime
+          @MainTaskId = maintaskid
+          @ExecutionSeq = executionseq
+          @EndTime = endtime
+          @IsLatest = islatest
+          @ExecutionRecords = executionrecords
+          @ResourceSupplyAttribute = resourcesupplyattribute
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Name = params['Name']
+          @Progress = params['Progress']
+          @Status = params['Status']
+          @FailureReason = params['FailureReason']
+          @CreateTime = params['CreateTime']
+          @ChargeType = params['ChargeType']
+          @ResourceGroupId = params['ResourceGroupId']
+          unless params['Resources'].nil?
+            @Resources = ResourceInfo.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @InstanceType = params['InstanceType']
+          @ResourceGroupName = params['ResourceGroupName']
+          @FailureCode = params['FailureCode']
+          @BillingInfo = params['BillingInfo']
+          @BusinessStatus = params['BusinessStatus']
+          unless params['Models'].nil?
+            @Models = []
+            params['Models'].each do |i|
+              evalmodel_tmp = EvalModel.new
+              evalmodel_tmp.deserialize(i)
+              @Models << evalmodel_tmp
+            end
+          end
+          unless params['Datasets'].nil?
+            @Datasets = []
+            params['Datasets'].each do |i|
+              simplecfsconfig_tmp = SimpleCFSConfig.new
+              simplecfsconfig_tmp.deserialize(i)
+              @Datasets << simplecfsconfig_tmp
+            end
+          end
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @ResourceGroupSWType = params['ResourceGroupSWType']
+          @DeployType = params['DeployType']
+          @InstancePerReplicas = params['InstancePerReplicas']
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @Region = params['Region']
+          @InstanceTypeAlias = params['InstanceTypeAlias']
+          @DurationInSeconds = params['DurationInSeconds']
+          @RemainingDurationInSeconds = params['RemainingDurationInSeconds']
+          unless params['Events'].nil?
+            @Events = []
+            params['Events'].each do |i|
+              objevalevent_tmp = ObjevalEvent.new
+              objevalevent_tmp.deserialize(i)
+              @Events << objevalevent_tmp
+            end
+          end
+          @FirstCompletionTime = params['FirstCompletionTime']
+          @MainTaskId = params['MainTaskId']
+          @ExecutionSeq = params['ExecutionSeq']
+          @EndTime = params['EndTime']
+          @IsLatest = params['IsLatest']
+          unless params['ExecutionRecords'].nil?
+            @ExecutionRecords = []
+            params['ExecutionRecords'].each do |i|
+              executionrecord_tmp = ExecutionRecord.new
+              executionrecord_tmp.deserialize(i)
+              @ExecutionRecords << executionrecord_tmp
+            end
+          end
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # 评测详细进度
+      class SubjectiveEvaluationEvent < TencentCloud::Common::AbstractModel
+        # @param Subject: <p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+        # @type Subject: String
+        # @param Status: <p>状态</p>
+        # @type Status: String
+        # @param ModelIndex: <p>关于哪个模型（从 1 开始）</p>
+        # @type ModelIndex: Integer
+        # @param DatasetIndex: <p>关于哪个评测集（从 1 开始）</p>
+        # @type DatasetIndex: Integer
+        # @param TotalCount: <p>进度的总量</p>
+        # @type TotalCount: Integer
+        # @param FinishedCount: <p>进度的已完成量</p>
+        # @type FinishedCount: Integer
+        # @param StartTime: <p>事件开始时间</p>
+        # @type StartTime: String
+        # @param EndTime: <p>事件结束时间</p>
+        # @type EndTime: String
+        # @param DurationInSeconds: <p>已持续时长（秒）</p>
+        # @type DurationInSeconds: Integer
+        # @param RemainingDurationInSeconds: <p>预估剩余时长（秒）</p>
+        # @type RemainingDurationInSeconds: Integer
+        # @param Attachments: <p>评测时间附属信息</p>
+        # @type Attachments: Array
+        # @param Dataset: <p>评测集</p>
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param Model: <p>模型</p>
+        # @type Model: :class:`Tencentcloud::Tione.v20211111.models.EvalModel`
+        # @param JobMode: <p>任务模式</p>
+        # @type JobMode: String
+        # @param FailureCode: <p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+        # @type FailureCode: String
+        # @param FailureReason: <p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+        # @type FailureReason: String
+
+        attr_accessor :Subject, :Status, :ModelIndex, :DatasetIndex, :TotalCount, :FinishedCount, :StartTime, :EndTime, :DurationInSeconds, :RemainingDurationInSeconds, :Attachments, :Dataset, :Model, :JobMode, :FailureCode, :FailureReason
+
+        def initialize(subject=nil, status=nil, modelindex=nil, datasetindex=nil, totalcount=nil, finishedcount=nil, starttime=nil, endtime=nil, durationinseconds=nil, remainingdurationinseconds=nil, attachments=nil, dataset=nil, model=nil, jobmode=nil, failurecode=nil, failurereason=nil)
+          @Subject = subject
+          @Status = status
+          @ModelIndex = modelindex
+          @DatasetIndex = datasetindex
+          @TotalCount = totalcount
+          @FinishedCount = finishedcount
+          @StartTime = starttime
+          @EndTime = endtime
+          @DurationInSeconds = durationinseconds
+          @RemainingDurationInSeconds = remainingdurationinseconds
+          @Attachments = attachments
+          @Dataset = dataset
+          @Model = model
+          @JobMode = jobmode
+          @FailureCode = failurecode
+          @FailureReason = failurereason
+        end
+
+        def deserialize(params)
+          @Subject = params['Subject']
+          @Status = params['Status']
+          @ModelIndex = params['ModelIndex']
+          @DatasetIndex = params['DatasetIndex']
+          @TotalCount = params['TotalCount']
+          @FinishedCount = params['FinishedCount']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @DurationInSeconds = params['DurationInSeconds']
+          @RemainingDurationInSeconds = params['RemainingDurationInSeconds']
+          unless params['Attachments'].nil?
+            @Attachments = []
+            params['Attachments'].each do |i|
+              evaluationeventattachment_tmp = EvaluationEventAttachment.new
+              evaluationeventattachment_tmp.deserialize(i)
+              @Attachments << evaluationeventattachment_tmp
+            end
+          end
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+          unless params['Model'].nil?
+            @Model = EvalModel.new
+            @Model.deserialize(params['Model'])
+          end
+          @JobMode = params['JobMode']
+          @FailureCode = params['FailureCode']
+          @FailureReason = params['FailureReason']
+        end
+      end
+
+      # SubjectiveMetric
+      class SubjectiveMetric < TencentCloud::Common::AbstractModel
+        # @param Value: 指标值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Float
+
+        attr_accessor :Value
+
+        def initialize(value=nil)
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Value = params['Value']
+        end
+      end
+
+      # SubmitEvaluationScore请求参数结构体
+      class SubmitEvaluationScoreRequest < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+        # @param TaskId: 任务id
+        # @type TaskId: String
+        # @param Index: 总体的第几条
+        # @type Index: Integer
+        # @param Scores: 打分
+        # @type Scores: Array
+
+        attr_accessor :TiProjectId, :TaskId, :Index, :Scores
+
+        def initialize(tiprojectid=nil, taskid=nil, index=nil, scores=nil)
+          @TiProjectId = tiprojectid
+          @TaskId = taskid
+          @Index = index
+          @Scores = scores
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TaskId = params['TaskId']
+          @Index = params['Index']
+          @Scores = params['Scores']
+        end
+      end
+
+      # SubmitEvaluationScore返回参数结构体
+      class SubmitEvaluationScoreResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务id
+        # @type TaskId: String
+        # @param Index: 总体的第几条
+        # @type Index: Integer
+        # @param Scores: 打分
+        # @type Scores: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :Index, :Scores, :RequestId
+
+        def initialize(taskid=nil, index=nil, scores=nil, requestid=nil)
+          @TaskId = taskid
+          @Index = index
+          @Scores = scores
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Index = params['Index']
+          @Scores = params['Scores']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 待评测模型服务的供应商配置；查询响应只返回 AuthorizationHTTPHeader.Key，不返回 Value
+      class Supplier < TencentCloud::Common::AbstractModel
+        # @param Name: 供应商名称
+        # @type Name: String
+        # @param URL: 供应商服务地址
+        # @type URL: String
+        # @param PathSuffix: 调用对话补全的 Path 自1.9.9.4起本参数生效
+        # @type PathSuffix: String
+        # @param AuthorizationHTTPHeader: 查询响应仅返回 Key，不返回 Value。 修改时 Key 非空且 Value 为空表示保留原 Value，Key 与 Value 都为空表示清空鉴权。
+        # @type AuthorizationHTTPHeader: :class:`Tencentcloud::Tione.v20211111.models.AuthorizationHTTPHeader`
+        # @param AdministratorList: 负责人列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AdministratorList: Array
+        # @param ModelInfoList: 该供应商下的模型配置列表，至少一个元素
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelInfoList: Array
+        # @param SupplierId: 创建响应和查询响应返回；修改供应商时必填
+        # @type SupplierId: String
+        # @param Creator: 创建者
+        # @type Creator: :class:`Tencentcloud::Tione.v20211111.models.UserBriefInfo`
+        # @param UpdateTime: 更新时间
+        # @type UpdateTime: String
+        # @param CreateTime: 创建时间
+        # @type CreateTime: String
+
+        attr_accessor :Name, :URL, :PathSuffix, :AuthorizationHTTPHeader, :AdministratorList, :ModelInfoList, :SupplierId, :Creator, :UpdateTime, :CreateTime
+
+        def initialize(name=nil, url=nil, pathsuffix=nil, authorizationhttpheader=nil, administratorlist=nil, modelinfolist=nil, supplierid=nil, creator=nil, updatetime=nil, createtime=nil)
+          @Name = name
+          @URL = url
+          @PathSuffix = pathsuffix
+          @AuthorizationHTTPHeader = authorizationhttpheader
+          @AdministratorList = administratorlist
+          @ModelInfoList = modelinfolist
+          @SupplierId = supplierid
+          @Creator = creator
+          @UpdateTime = updatetime
+          @CreateTime = createtime
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @URL = params['URL']
+          @PathSuffix = params['PathSuffix']
+          unless params['AuthorizationHTTPHeader'].nil?
+            @AuthorizationHTTPHeader = AuthorizationHTTPHeader.new
+            @AuthorizationHTTPHeader.deserialize(params['AuthorizationHTTPHeader'])
+          end
+          unless params['AdministratorList'].nil?
+            @AdministratorList = []
+            params['AdministratorList'].each do |i|
+              userbriefinfo_tmp = UserBriefInfo.new
+              userbriefinfo_tmp.deserialize(i)
+              @AdministratorList << userbriefinfo_tmp
+            end
+          end
+          unless params['ModelInfoList'].nil?
+            @ModelInfoList = []
+            params['ModelInfoList'].each do |i|
+              evalmodelinfo_tmp = EvalModelInfo.new
+              evalmodelinfo_tmp.deserialize(i)
+              @ModelInfoList << evalmodelinfo_tmp
+            end
+          end
+          @SupplierId = params['SupplierId']
+          unless params['Creator'].nil?
+            @Creator = UserBriefInfo.new
+            @Creator.deserialize(params['Creator'])
+          end
+          @UpdateTime = params['UpdateTime']
+          @CreateTime = params['CreateTime']
         end
       end
 
@@ -12702,6 +24597,33 @@ module TencentCloud
         def deserialize(params)
           @TagKey = params['TagKey']
           @TagValues = params['TagValues']
+        end
+      end
+
+      # 评测第三方模型API信息
+      class ThirdPartyAPIInfo < TencentCloud::Common::AbstractModel
+        # @param URL: 第三方URL
+        # @type URL: String
+        # @param AuthorizationHTTPHeader: 评测第三方服务鉴权HTTP Header信息
+        # @type AuthorizationHTTPHeader: :class:`Tencentcloud::Tione.v20211111.models.AuthorizationHTTPHeader`
+        # @param PathSuffix: 调用对话补全的 Path
+        # @type PathSuffix: String
+
+        attr_accessor :URL, :AuthorizationHTTPHeader, :PathSuffix
+
+        def initialize(url=nil, authorizationhttpheader=nil, pathsuffix=nil)
+          @URL = url
+          @AuthorizationHTTPHeader = authorizationhttpheader
+          @PathSuffix = pathsuffix
+        end
+
+        def deserialize(params)
+          @URL = params['URL']
+          unless params['AuthorizationHTTPHeader'].nil?
+            @AuthorizationHTTPHeader = AuthorizationHTTPHeader.new
+            @AuthorizationHTTPHeader.deserialize(params['AuthorizationHTTPHeader'])
+          end
+          @PathSuffix = params['PathSuffix']
         end
       end
 
@@ -13557,6 +25479,33 @@ module TencentCloud
         end
       end
 
+      # 跨账号 CLS 拉取的公共配置（PullMode / 账号配置 / 地域）
+      class UserLogConfig < TencentCloud::Common::AbstractModel
+        # @param PullMode: 拉取模式
+        # @type PullMode: String
+        # @param CrossAccountConfig: 跨账号拉取配置 【后端校验】 PullMode == `CROSS_ACCOUNT` 时必填
+        # @type CrossAccountConfig: :class:`Tencentcloud::Tione.v20211111.models.CrossAccountConfig`
+        # @param Region: 跨账号拉取的 CLS 地域
+        # @type Region: String
+
+        attr_accessor :PullMode, :CrossAccountConfig, :Region
+
+        def initialize(pullmode=nil, crossaccountconfig=nil, region=nil)
+          @PullMode = pullmode
+          @CrossAccountConfig = crossaccountconfig
+          @Region = region
+        end
+
+        def deserialize(params)
+          @PullMode = params['PullMode']
+          unless params['CrossAccountConfig'].nil?
+            @CrossAccountConfig = CrossAccountConfig.new
+            @CrossAccountConfig.deserialize(params['CrossAccountConfig'])
+          end
+          @Region = params['Region']
+        end
+      end
+
       # 用户+角色信息
       class UserRoleInfo < TencentCloud::Common::AbstractModel
         # @param SubUin: <p>子账号</p>
@@ -13627,6 +25576,63 @@ module TencentCloud
         end
       end
 
+      # 模型评测预热配置
+      class WarmupConfig < TencentCloud::Common::AbstractModel
+        # @param WarmupDurationInSeconds: 预热时长（秒）
+        # @type WarmupDurationInSeconds: Integer
+        # @param WarmupConcurrency: 预热并发数
+        # @type WarmupConcurrency: Integer
+        # @param WarmupDataset: 预热数据集
+        # @type WarmupDataset: :class:`Tencentcloud::Tione.v20211111.models.WarmupDataset`
+
+        attr_accessor :WarmupDurationInSeconds, :WarmupConcurrency, :WarmupDataset
+
+        def initialize(warmupdurationinseconds=nil, warmupconcurrency=nil, warmupdataset=nil)
+          @WarmupDurationInSeconds = warmupdurationinseconds
+          @WarmupConcurrency = warmupconcurrency
+          @WarmupDataset = warmupdataset
+        end
+
+        def deserialize(params)
+          @WarmupDurationInSeconds = params['WarmupDurationInSeconds']
+          @WarmupConcurrency = params['WarmupConcurrency']
+          unless params['WarmupDataset'].nil?
+            @WarmupDataset = WarmupDataset.new
+            @WarmupDataset.deserialize(params['WarmupDataset'])
+          end
+        end
+      end
+
+      # 模型性能评测预热数据集
+      class WarmupDataset < TencentCloud::Common::AbstractModel
+        # @param Source: 预热数据来源，`INPUT` 使用 Dataset 字段，`EVALUATION_SET` 使用 EvaluationSet 字段，`RANDOM` 使用随机数据
+        # @type Source: String
+        # @param Dataset: 预热数据集输入，Source 为 `INPUT` 时填写
+        # @type Dataset: :class:`Tencentcloud::Tione.v20211111.models.SimpleCFSConfig`
+        # @param EvaluationSet: 预热使用的评测项，Source 为 `EVALUATION_SET` 时填写
+        # @type EvaluationSet: :class:`Tencentcloud::Tione.v20211111.models.EvaluationSet`
+
+        attr_accessor :Source, :Dataset, :EvaluationSet
+
+        def initialize(source=nil, dataset=nil, evaluationset=nil)
+          @Source = source
+          @Dataset = dataset
+          @EvaluationSet = evaluationset
+        end
+
+        def deserialize(params)
+          @Source = params['Source']
+          unless params['Dataset'].nil?
+            @Dataset = SimpleCFSConfig.new
+            @Dataset.deserialize(params['Dataset'])
+          end
+          unless params['EvaluationSet'].nil?
+            @EvaluationSet = EvaluationSet.new
+            @EvaluationSet.deserialize(params['EvaluationSet'])
+          end
+        end
+      end
+
       # 服务的权重
       class WeightEntry < TencentCloud::Common::AbstractModel
         # @param ServiceId: 服务id
@@ -13644,6 +25650,79 @@ module TencentCloud
         def deserialize(params)
           @ServiceId = params['ServiceId']
           @Weight = params['Weight']
+        end
+      end
+
+      # 指标和权重
+      class WeightOfMetric < TencentCloud::Common::AbstractModel
+        # @param MetricName: 指标名
+        # @type MetricName: String
+        # @param Weight: 指标的权重
+        # @type Weight: Float
+
+        attr_accessor :MetricName, :Weight
+
+        def initialize(metricname=nil, weight=nil)
+          @MetricName = metricname
+          @Weight = weight
+        end
+
+        def deserialize(params)
+          @MetricName = params['MetricName']
+          @Weight = params['Weight']
+        end
+      end
+
+      # 数据集与指标权重
+      class WeightsOfDataset < TencentCloud::Common::AbstractModel
+        # @param DatasetIndex: 评测集索引，从1开始
+        # @type DatasetIndex: Integer
+        # @param Weight: 该评测集分数占整体分数的权重
+        # @type Weight: Float
+        # @param MetricsWeights: 指标的名称和权重
+        # @type MetricsWeights: Array
+
+        attr_accessor :DatasetIndex, :Weight, :MetricsWeights
+
+        def initialize(datasetindex=nil, weight=nil, metricsweights=nil)
+          @DatasetIndex = datasetindex
+          @Weight = weight
+          @MetricsWeights = metricsweights
+        end
+
+        def deserialize(params)
+          @DatasetIndex = params['DatasetIndex']
+          @Weight = params['Weight']
+          unless params['MetricsWeights'].nil?
+            @MetricsWeights = []
+            params['MetricsWeights'].each do |i|
+              weightofmetric_tmp = WeightOfMetric.new
+              weightofmetric_tmp.deserialize(i)
+              @MetricsWeights << weightofmetric_tmp
+            end
+          end
+        end
+      end
+
+      # 使用WhichModel来指定是哪个任务评测的第几个模型（因为多个任务可能评了同一个模型，被当作不同模型对待——见需求单评论）https://tapd.woa.com/tapd_fe/20421924/story/detail/1020421924118674103
+      class WhichModel < TencentCloud::Common::AbstractModel
+        # @param TaskId: 指定选的这个模型是哪个任务评测的
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskId: String
+        # @param ModelIndex: 指定选的这个模型是这个任务评测的第几个模型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelIndex: Integer
+
+        attr_accessor :TaskId, :ModelIndex
+
+        def initialize(taskid=nil, modelindex=nil)
+          @TaskId = taskid
+          @ModelIndex = modelindex
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @ModelIndex = params['ModelIndex']
         end
       end
 

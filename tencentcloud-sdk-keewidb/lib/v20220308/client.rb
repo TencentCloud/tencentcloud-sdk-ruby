@@ -150,7 +150,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+        # 本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
 
         # @param request: Request instance for CreateInstanceAccount.
         # @type request: :class:`Tencentcloud::keewidb::V20220308::CreateInstanceAccountRequest`
@@ -198,7 +198,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+        # 本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
 
         # @param request: Request instance for DeleteInstanceAccount.
         # @type request: :class:`Tencentcloud::keewidb::V20220308::DeleteInstanceAccountRequest`
@@ -294,7 +294,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 本接口（DescribeInstanceAccount）用于查看实例账号信息。
+        # 本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
 
         # @param request: Request instance for DescribeInstanceAccount.
         # @type request: :class:`Tencentcloud::keewidb::V20220308::DescribeInstanceAccountRequest`
@@ -726,6 +726,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+
+        # @param request: Request instance for DisableReplicaReadonly.
+        # @type request: :class:`Tencentcloud::keewidb::V20220308::DisableReplicaReadonlyRequest`
+        # @rtype: :class:`Tencentcloud::keewidb::V20220308::DisableReplicaReadonlyResponse`
+        def DisableReplicaReadonly(request)
+          body = send_request('DisableReplicaReadonly', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DisableReplicaReadonlyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口(DisassociateSecurityGroups)用于安全组批量解绑实例。
 
         # @param request: Request instance for DisassociateSecurityGroups.
@@ -736,6 +760,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DisassociateSecurityGroupsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+
+        # @param request: Request instance for EnableReplicaReadonly.
+        # @type request: :class:`Tencentcloud::keewidb::V20220308::EnableReplicaReadonlyRequest`
+        # @rtype: :class:`Tencentcloud::keewidb::V20220308::EnableReplicaReadonlyResponse`
+        def EnableReplicaReadonly(request)
+          body = send_request('EnableReplicaReadonly', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = EnableReplicaReadonlyResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -846,7 +894,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 本接口（ModifyInstanceAccount）用于修改实例账号。
+        # 本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
 
         # @param request: Request instance for ModifyInstanceAccount.
         # @type request: :class:`Tencentcloud::keewidb::V20220308::ModifyInstanceAccountRequest`

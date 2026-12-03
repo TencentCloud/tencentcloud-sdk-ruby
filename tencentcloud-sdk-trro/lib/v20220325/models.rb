@@ -1317,9 +1317,9 @@ module TencentCloud
 
       # DescribeProjectList请求参数结构体
       class DescribeProjectListRequest < TencentCloud::Common::AbstractModel
-        # @param PageSize: 每页返回的最大项目数量，不填默认为10
+        # @param PageSize: <p>每页返回的最大项目数量，不填默认为10</p>
         # @type PageSize: Integer
-        # @param PageNumber: 当前页码，不填默认为1（首页）
+        # @param PageNumber: <p>当前页码，不填默认为1（首页）</p>
         # @type PageNumber: Integer
 
         attr_accessor :PageSize, :PageNumber
@@ -1337,11 +1337,11 @@ module TencentCloud
 
       # DescribeProjectList返回参数结构体
       class DescribeProjectListResponse < TencentCloud::Common::AbstractModel
-        # @param Projects: 项目信息数组
+        # @param Projects: <p>项目信息数组</p>
         # @type Projects: Array
-        # @param Total: 项目总数
+        # @param Total: <p>项目总数</p>
         # @type Total: Integer
-        # @param Num: 本次返回的项目数
+        # @param Num: <p>本次返回的项目数</p>
         # @type Num: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1959,15 +1959,15 @@ module TencentCloud
 
       # GetLicenses请求参数结构体
       class GetLicensesRequest < TencentCloud::Common::AbstractModel
-        # @param PageNum: 页码
+        # @param PageNum: <p>页码</p>
         # @type PageNum: Integer
-        # @param PageSize: 页面数量
+        # @param PageSize: <p>页面数量</p>
         # @type PageSize: Integer
-        # @param ProjectId: projectId
+        # @param ProjectId: <p>项目id</p>
         # @type ProjectId: String
-        # @param DeviceId: DeviceId
+        # @param DeviceId: <p>设备id</p>
         # @type DeviceId: String
-        # @param Status: license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+        # @param Status: <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
         # @type Status: Integer
 
         attr_accessor :PageNum, :PageSize, :ProjectId, :DeviceId, :Status
@@ -1991,9 +1991,9 @@ module TencentCloud
 
       # GetLicenses返回参数结构体
       class GetLicensesResponse < TencentCloud::Common::AbstractModel
-        # @param Licenses: license列表
+        # @param Licenses: <p>license列表</p>
         # @type Licenses: Array
-        # @param TotalCount: license列表项数量
+        # @param TotalCount: <p>license列表项数量</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2022,13 +2022,13 @@ module TencentCloud
 
       # GetTotalDuration请求参数结构体
       class GetTotalDurationRequest < TencentCloud::Common::AbstractModel
-        # @param StartTime: 开始时间
+        # @param StartTime: <p>开始时间</p>
         # @type StartTime: Integer
-        # @param EndTime: 结束时间
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: Integer
-        # @param ProjectId: 项目id
+        # @param ProjectId: <p>项目id</p>
         # @type ProjectId: String
-        # @param DeviceId: 设备id，不传查全部
+        # @param DeviceId: <p>设备id，不传查全部</p>
         # @type DeviceId: String
 
         attr_accessor :StartTime, :EndTime, :ProjectId, :DeviceId
@@ -2050,33 +2050,33 @@ module TencentCloud
 
       # GetTotalDuration返回参数结构体
       class GetTotalDurationResponse < TencentCloud::Common::AbstractModel
-        # @param Voice: 语音:min
+        # @param Voice: <p>语音:min</p>
         # @type Voice: Integer
-        # @param SD: 标清:min
+        # @param SD: <p>标清:min</p>
         # @type SD: Integer
-        # @param HD: 高清:min
+        # @param HD: <p>高清:min</p>
         # @type HD: Integer
-        # @param FHD: 超高清:min
+        # @param FHD: <p>超高清:min</p>
         # @type FHD: Integer
-        # @param TwoK: 2k:min
+        # @param TwoK: <p>2k:min</p>
         # @type TwoK: Integer
-        # @param FourK: 4k:min
+        # @param FourK: <p>4k:min</p>
         # @type FourK: Integer
-        # @param Online: 在线时长:min
+        # @param Online: <p>在线时长:min</p>
         # @type Online: Integer
-        # @param MultiSD: 多网标清:min
+        # @param MultiSD: <p>多网标清:min</p>
         # @type MultiSD: Integer
-        # @param MultiHD: 多网高清:min
+        # @param MultiHD: <p>多网高清:min</p>
         # @type MultiHD: Integer
-        # @param MultiFHD: 多网超高清:min
+        # @param MultiFHD: <p>多网超高清:min</p>
         # @type MultiFHD: Integer
-        # @param MultiTwoK: 多网2k:min
+        # @param MultiTwoK: <p>多网2k:min</p>
         # @type MultiTwoK: Integer
-        # @param MultiFourK: 多网4k:min
+        # @param MultiFourK: <p>多网4k:min</p>
         # @type MultiFourK: Integer
-        # @param MultiOnline: 多网在线时长:min
+        # @param MultiOnline: <p>多网在线时长:min</p>
         # @type MultiOnline: Integer
-        # @param DeductDuration: 总抵扣时长:min
+        # @param DeductDuration: <p>总抵扣时长:min</p>
         # @type DeductDuration: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2302,15 +2302,15 @@ module TencentCloud
 
       # ModifyPolicy请求参数结构体
       class ModifyPolicyRequest < TencentCloud::Common::AbstractModel
-        # @param ProjectId: 修改权限配置的项目ID
+        # @param ProjectId: <p>修改权限配置的项目ID</p>
         # @type ProjectId: String
-        # @param RemoteDeviceId: 修改权限配置的远端设备ID
+        # @param RemoteDeviceId: <p>修改权限配置的远端设备ID</p>
         # @type RemoteDeviceId: String
-        # @param FieldDeviceIds: 权限修改涉及的现场设备ID数组
+        # @param FieldDeviceIds: <p>权限修改涉及的现场设备ID数组</p>
         # @type FieldDeviceIds: Array
-        # @param PolicyMode: 修改的目标权限模式，black为黑名单，white为白名单
+        # @param PolicyMode: <p>修改的目标权限模式，black为黑名单，white为白名单</p>
         # @type PolicyMode: String
-        # @param ModifyMode: 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+        # @param ModifyMode: <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
         # @type ModifyMode: String
 
         attr_accessor :ProjectId, :RemoteDeviceId, :FieldDeviceIds, :PolicyMode, :ModifyMode
@@ -2334,9 +2334,9 @@ module TencentCloud
 
       # ModifyPolicy返回参数结构体
       class ModifyPolicyResponse < TencentCloud::Common::AbstractModel
-        # @param FailedInsertIds: 添加关联失败的现场设备ID列表
+        # @param FailedInsertIds: <p>添加关联失败的现场设备ID列表</p>
         # @type FailedInsertIds: Array
-        # @param FailedDeleteIds: 解除关联失败的现场设备ID列表
+        # @param FailedDeleteIds: <p>解除关联失败的现场设备ID列表</p>
         # @type FailedDeleteIds: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2358,13 +2358,13 @@ module TencentCloud
 
       # ModifyProject请求参数结构体
       class ModifyProjectRequest < TencentCloud::Common::AbstractModel
-        # @param ProjectId: 目标修改项目的项目ID
+        # @param ProjectId: <p>项目ID</p>
         # @type ProjectId: String
-        # @param ProjectName: 修改后的项目名称，不填则不修改
+        # @param ProjectName: <p>修改后的项目名称，不填则不修改</p>
         # @type ProjectName: String
-        # @param ProjectDescription: 修改后的项目描述，不填则不修改
+        # @param ProjectDescription: <p>修改后的项目描述，不填则不修改</p>
         # @type ProjectDescription: String
-        # @param PolicyMode: 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+        # @param PolicyMode: <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
         # @type PolicyMode: String
 
         attr_accessor :ProjectId, :ProjectName, :ProjectDescription, :PolicyMode

@@ -203,6 +203,38 @@ module TencentCloud
         end
       end
 
+      # AgentCbs 配置
+      class AgentCbsSource < TencentCloud::Common::AbstractModel
+        # @param Capacity: <p>AgentCbs 数据盘容量</p>
+        # @type Capacity: String
+
+        attr_accessor :Capacity
+
+        def initialize(capacity=nil)
+          @Capacity = capacity
+        end
+
+        def deserialize(params)
+          @Capacity = params['Capacity']
+        end
+      end
+
+      # AgentCbs 配置
+      class AgentCbsSpec < TencentCloud::Common::AbstractModel
+        # @param Capacity: <p>AgentCBS 数据盘容量。</p><p>参数格式：无前导零的正整数加 Gi 后缀。</p><p>入参限制：容量须符合支持的容量档位；新建模板时不得超过账号在当前地域的生效上限。</p>
+        # @type Capacity: String
+
+        attr_accessor :Capacity
+
+        def initialize(capacity=nil)
+          @Capacity = capacity
+        end
+
+        def deserialize(params)
+          @Capacity = params['Capacity']
+        end
+      end
+
       # AppendEvent请求参数结构体
       class AppendEventRequest < TencentCloud::Common::AbstractModel
         # @param SpaceId: <p>会话所属空间 ID。</p>
@@ -218,8 +250,8 @@ module TencentCloud
 
         attr_accessor :SpaceId, :UserId, :SessionId, :Event, :AgentId
         extend Gem::Deprecate
-        deprecate :AgentId, :none, 2026, 11
-        deprecate :AgentId=, :none, 2026, 11
+        deprecate :AgentId, :none, 2026, 12
+        deprecate :AgentId=, :none, 2026, 12
 
         def initialize(spaceid=nil, userid=nil, sessionid=nil, event=nil, agentid=nil)
           @SpaceId = spaceid
@@ -399,6 +431,50 @@ module TencentCloud
         def deserialize(params)
           @Add = params['Add']
           @Drop = params['Drop']
+        end
+      end
+
+      # CFS 存储源配置
+      class CfsSource < TencentCloud::Common::AbstractModel
+        # @param FileSystemId: CFS 文件系统 ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FileSystemId: String
+        # @param Path: 已固化的 CFS 路径，不包含模板变量
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Path: String
+
+        attr_accessor :FileSystemId, :Path
+
+        def initialize(filesystemid=nil, path=nil)
+          @FileSystemId = filesystemid
+          @Path = path
+        end
+
+        def deserialize(params)
+          @FileSystemId = params['FileSystemId']
+          @Path = params['Path']
+        end
+      end
+
+      # CFS 存储模板；PathPattern 表达派生规则
+      class CfsSpec < TencentCloud::Common::AbstractModel
+        # @param FileSystemId: <p>CFS 或 Agent CFS 文件系统 ID。</p><p>参数格式：以 cfs- 开头。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FileSystemId: String
+        # @param PathPattern: <p>CFS 文件系统内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PathPattern: String
+
+        attr_accessor :FileSystemId, :PathPattern
+
+        def initialize(filesystemid=nil, pathpattern=nil)
+          @FileSystemId = filesystemid
+          @PathPattern = pathpattern
+        end
+
+        def deserialize(params)
+          @FileSystemId = params['FileSystemId']
+          @PathPattern = params['PathPattern']
         end
       end
 
@@ -1060,6 +1136,60 @@ module TencentCloud
         end
       end
 
+      # COS 存储源配置
+      class CosSource < TencentCloud::Common::AbstractModel
+        # @param Endpoint: COS 访问 Endpoint
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Endpoint: String
+        # @param BucketName: COS Bucket 名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BucketName: String
+        # @param BucketPath: 已固化的 COS Bucket 路径，不包含模板变量
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BucketPath: String
+
+        attr_accessor :Endpoint, :BucketName, :BucketPath
+
+        def initialize(endpoint=nil, bucketname=nil, bucketpath=nil)
+          @Endpoint = endpoint
+          @BucketName = bucketname
+          @BucketPath = bucketpath
+        end
+
+        def deserialize(params)
+          @Endpoint = params['Endpoint']
+          @BucketName = params['BucketName']
+          @BucketPath = params['BucketPath']
+        end
+      end
+
+      # COS 存储模板；BucketPathPattern 表达派生规则
+      class CosSpec < TencentCloud::Common::AbstractModel
+        # @param Endpoint: <p>COS 访问域名。</p><p>填写 default 时，系统生成默认访问域名。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Endpoint: String
+        # @param BucketName: <p>COS 存储桶名称。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BucketName: String
+        # @param BucketPathPattern: <p>COS 存储桶内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BucketPathPattern: String
+
+        attr_accessor :Endpoint, :BucketName, :BucketPathPattern
+
+        def initialize(endpoint=nil, bucketname=nil, bucketpathpattern=nil)
+          @Endpoint = endpoint
+          @BucketName = bucketname
+          @BucketPathPattern = bucketpathpattern
+        end
+
+        def deserialize(params)
+          @Endpoint = params['Endpoint']
+          @BucketName = params['BucketName']
+          @BucketPathPattern = params['BucketPathPattern']
+        end
+      end
+
       # 沙箱实例对象存储挂载配置
       class CosStorageSource < TencentCloud::Common::AbstractModel
         # @param Endpoint: 对象存储访问域名
@@ -1707,8 +1837,8 @@ module TencentCloud
 
         attr_accessor :SpaceId, :UserId, :AgentId, :SessionId, :Title, :State, :Metadata
         extend Gem::Deprecate
-        deprecate :AgentId, :none, 2026, 11
-        deprecate :AgentId=, :none, 2026, 11
+        deprecate :AgentId, :none, 2026, 12
+        deprecate :AgentId=, :none, 2026, 12
 
         def initialize(spaceid=nil, userid=nil, agentid=nil, sessionid=nil, title=nil, state=nil, metadata=nil)
           @SpaceId = spaceid
@@ -1814,6 +1944,150 @@ module TencentCloud
             @SessionSpace = SessionSpaceInfo.new
             @SessionSpace.deserialize(params['SessionSpace'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateVolume请求参数结构体
+      class CreateVolumeRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeName: <p>数据卷名称</p>
+        # @type VolumeName: String
+        # @param AccessMode: <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+        # @type AccessMode: String
+        # @param StorageType: <p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>
+        # @type StorageType: String
+        # @param Storage: <p>Volume 的真实存储信息</p>
+        # @type Storage: :class:`Tencentcloud::Ags.v20250920.models.Storage`
+        # @param Tags: <p>标签</p>
+        # @type Tags: Array
+        # @param ClientToken: <p>幂等 Token，最长 64 字符</p>
+        # @type ClientToken: String
+        # @param StorageRoleArn: <p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>
+        # @type StorageRoleArn: String
+
+        attr_accessor :VolumeName, :AccessMode, :StorageType, :Storage, :Tags, :ClientToken, :StorageRoleArn
+
+        def initialize(volumename=nil, accessmode=nil, storagetype=nil, storage=nil, tags=nil, clienttoken=nil, storagerolearn=nil)
+          @VolumeName = volumename
+          @AccessMode = accessmode
+          @StorageType = storagetype
+          @Storage = storage
+          @Tags = tags
+          @ClientToken = clienttoken
+          @StorageRoleArn = storagerolearn
+        end
+
+        def deserialize(params)
+          @VolumeName = params['VolumeName']
+          @AccessMode = params['AccessMode']
+          @StorageType = params['StorageType']
+          unless params['Storage'].nil?
+            @Storage = Storage.new
+            @Storage.deserialize(params['Storage'])
+          end
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @ClientToken = params['ClientToken']
+          @StorageRoleArn = params['StorageRoleArn']
+        end
+      end
+
+      # CreateVolume返回参数结构体
+      class CreateVolumeResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateVolumeTemplate请求参数结构体
+      class CreateVolumeTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeTemplateName: <p>volume 模板名称</p>
+        # @type VolumeTemplateName: String
+        # @param AccessMode: <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+        # @type AccessMode: String
+        # @param ReclaimPolicy: <p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>
+        # @type ReclaimPolicy: String
+        # @param StorageSpec: <p>模板存储规格；内部类型字段与 StorageType 一致</p>
+        # @type StorageSpec: :class:`Tencentcloud::Ags.v20250920.models.StorageSpec`
+        # @param StorageType: <p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>
+        # @type StorageType: String
+        # @param VolumeNamePattern: <p>派生 Volume 名称模板，可包含 ${reuse_key}</p>
+        # @type VolumeNamePattern: String
+        # @param DefaultCapacity: <p>预留容量字段，COS/CFS 不生效</p>
+        # @type DefaultCapacity: String
+        # @param StorageRoleArn: <p>访问底层存储使用的角色 ARN</p>
+        # @type StorageRoleArn: String
+        # @param Tags: <p>资源标签</p>
+        # @type Tags: Array
+        # @param ClientToken: <p>幂等 Token，最长 64 字符</p>
+        # @type ClientToken: String
+
+        attr_accessor :VolumeTemplateName, :AccessMode, :ReclaimPolicy, :StorageSpec, :StorageType, :VolumeNamePattern, :DefaultCapacity, :StorageRoleArn, :Tags, :ClientToken
+
+        def initialize(volumetemplatename=nil, accessmode=nil, reclaimpolicy=nil, storagespec=nil, storagetype=nil, volumenamepattern=nil, defaultcapacity=nil, storagerolearn=nil, tags=nil, clienttoken=nil)
+          @VolumeTemplateName = volumetemplatename
+          @AccessMode = accessmode
+          @ReclaimPolicy = reclaimpolicy
+          @StorageSpec = storagespec
+          @StorageType = storagetype
+          @VolumeNamePattern = volumenamepattern
+          @DefaultCapacity = defaultcapacity
+          @StorageRoleArn = storagerolearn
+          @Tags = tags
+          @ClientToken = clienttoken
+        end
+
+        def deserialize(params)
+          @VolumeTemplateName = params['VolumeTemplateName']
+          @AccessMode = params['AccessMode']
+          @ReclaimPolicy = params['ReclaimPolicy']
+          unless params['StorageSpec'].nil?
+            @StorageSpec = StorageSpec.new
+            @StorageSpec.deserialize(params['StorageSpec'])
+          end
+          @StorageType = params['StorageType']
+          @VolumeNamePattern = params['VolumeNamePattern']
+          @DefaultCapacity = params['DefaultCapacity']
+          @StorageRoleArn = params['StorageRoleArn']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @ClientToken = params['ClientToken']
+        end
+      end
+
+      # CreateVolumeTemplate返回参数结构体
+      class CreateVolumeTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -2327,8 +2601,8 @@ module TencentCloud
 
         attr_accessor :SpaceId, :UserId, :SessionId, :AgentId
         extend Gem::Deprecate
-        deprecate :AgentId, :none, 2026, 11
-        deprecate :AgentId=, :none, 2026, 11
+        deprecate :AgentId, :none, 2026, 12
+        deprecate :AgentId=, :none, 2026, 12
 
         def initialize(spaceid=nil, userid=nil, sessionid=nil, agentid=nil)
           @SpaceId = spaceid
@@ -2379,6 +2653,78 @@ module TencentCloud
 
       # DeleteSessionSpace返回参数结构体
       class DeleteSessionSpaceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteVolume请求参数结构体
+      class DeleteVolumeRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeId: <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+        # @type VolumeId: String
+        # @param VolumeName: <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+        # @type VolumeName: String
+
+        attr_accessor :VolumeId, :VolumeName
+
+        def initialize(volumeid=nil, volumename=nil)
+          @VolumeId = volumeid
+          @VolumeName = volumename
+        end
+
+        def deserialize(params)
+          @VolumeId = params['VolumeId']
+          @VolumeName = params['VolumeName']
+        end
+      end
+
+      # DeleteVolume返回参数结构体
+      class DeleteVolumeResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteVolumeTemplate请求参数结构体
+      class DeleteVolumeTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeTemplateId: <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+        # @type VolumeTemplateId: String
+        # @param VolumeTemplateName: <p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>
+        # @type VolumeTemplateName: String
+
+        attr_accessor :VolumeTemplateId, :VolumeTemplateName
+
+        def initialize(volumetemplateid=nil, volumetemplatename=nil)
+          @VolumeTemplateId = volumetemplateid
+          @VolumeTemplateName = volumetemplatename
+        end
+
+        def deserialize(params)
+          @VolumeTemplateId = params['VolumeTemplateId']
+          @VolumeTemplateName = params['VolumeTemplateName']
+        end
+      end
+
+      # DeleteVolumeTemplate返回参数结构体
+      class DeleteVolumeTemplateResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -2719,8 +3065,8 @@ module TencentCloud
 
         attr_accessor :SpaceId, :UserId, :SessionId, :AgentId, :Author, :AfterTimestamp, :Offset, :Limit
         extend Gem::Deprecate
-        deprecate :AgentId, :none, 2026, 11
-        deprecate :AgentId=, :none, 2026, 11
+        deprecate :AgentId, :none, 2026, 12
+        deprecate :AgentId=, :none, 2026, 12
 
         def initialize(spaceid=nil, userid=nil, sessionid=nil, agentid=nil, author=nil, aftertimestamp=nil, offset=nil, limit=nil)
           @SpaceId = spaceid
@@ -3956,8 +4302,8 @@ module TencentCloud
 
         attr_accessor :SpaceId, :UserId, :SessionId, :AgentId, :NumRecentEvents, :AfterTimestamp
         extend Gem::Deprecate
-        deprecate :AgentId, :none, 2026, 11
-        deprecate :AgentId=, :none, 2026, 11
+        deprecate :AgentId, :none, 2026, 12
+        deprecate :AgentId=, :none, 2026, 12
 
         def initialize(spaceid=nil, userid=nil, sessionid=nil, agentid=nil, numrecentevents=nil, aftertimestamp=nil)
           @SpaceId = spaceid
@@ -4121,8 +4467,8 @@ module TencentCloud
 
         attr_accessor :SpaceId, :AgentIds, :UserIds, :Offset, :Limit, :SessionIds, :Filters
         extend Gem::Deprecate
-        deprecate :AgentIds, :none, 2026, 11
-        deprecate :AgentIds=, :none, 2026, 11
+        deprecate :AgentIds, :none, 2026, 12
+        deprecate :AgentIds=, :none, 2026, 12
 
         def initialize(spaceid=nil, agentids=nil, userids=nil, offset=nil, limit=nil, sessionids=nil, filters=nil)
           @SpaceId = spaceid
@@ -4179,6 +4525,146 @@ module TencentCloud
               @Sessions << sessioninfo_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeVolumeList请求参数结构体
+      class DescribeVolumeListRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeIds: <p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>
+        # @type VolumeIds: Array
+        # @param VolumeNames: <p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>
+        # @type VolumeNames: Array
+        # @param Filters: <p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>
+        # @type Filters: Array
+        # @param Offset: <p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>
+        # @type Offset: Integer
+        # @param Limit: <p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>
+        # @type Limit: Integer
+
+        attr_accessor :VolumeIds, :VolumeNames, :Filters, :Offset, :Limit
+
+        def initialize(volumeids=nil, volumenames=nil, filters=nil, offset=nil, limit=nil)
+          @VolumeIds = volumeids
+          @VolumeNames = volumenames
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @VolumeIds = params['VolumeIds']
+          @VolumeNames = params['VolumeNames']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeVolumeList返回参数结构体
+      class DescribeVolumeListResponse < TencentCloud::Common::AbstractModel
+        # @param VolumeSet: <p>当前分页中符合过滤条件且调用者有权限访问的数据卷列表。</p><p>按创建时间降序排列；创建时间相同时按数据卷 ID 降序排列。无匹配数据时返回空列表。</p>
+        # @type VolumeSet: Array
+        # @param TotalCount: <p>符合过滤条件且调用者有权限访问的 Volume 总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :VolumeSet, :TotalCount, :RequestId
+
+        def initialize(volumeset=nil, totalcount=nil, requestid=nil)
+          @VolumeSet = volumeset
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['VolumeSet'].nil?
+            @VolumeSet = []
+            params['VolumeSet'].each do |i|
+              volume_tmp = Volume.new
+              volume_tmp.deserialize(i)
+              @VolumeSet << volume_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeVolumeTemplateList请求参数结构体
+      class DescribeVolumeTemplateListRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeTemplateIds: <p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>
+        # @type VolumeTemplateIds: Array
+        # @param VolumeTemplateNames: <p>VolumeTemplate 名称精确过滤列表</p>
+        # @type VolumeTemplateNames: Array
+        # @param Filters: <p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>
+        # @type Filters: Array
+        # @param Offset: <p>分页偏移量，从 0 开始，默认值为 0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>单次返回数量，默认值为 20，最大值为 100</p>
+        # @type Limit: Integer
+
+        attr_accessor :VolumeTemplateIds, :VolumeTemplateNames, :Filters, :Offset, :Limit
+
+        def initialize(volumetemplateids=nil, volumetemplatenames=nil, filters=nil, offset=nil, limit=nil)
+          @VolumeTemplateIds = volumetemplateids
+          @VolumeTemplateNames = volumetemplatenames
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @VolumeTemplateIds = params['VolumeTemplateIds']
+          @VolumeTemplateNames = params['VolumeTemplateNames']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeVolumeTemplateList返回参数结构体
+      class DescribeVolumeTemplateListResponse < TencentCloud::Common::AbstractModel
+        # @param VolumeTemplateSet: <p>模板列表</p>
+        # @type VolumeTemplateSet: Array
+        # @param TotalCount: <p>符合过滤条件且调用者有权限访问的 VolumeTemplate 总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :VolumeTemplateSet, :TotalCount, :RequestId
+
+        def initialize(volumetemplateset=nil, totalcount=nil, requestid=nil)
+          @VolumeTemplateSet = volumetemplateset
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['VolumeTemplateSet'].nil?
+            @VolumeTemplateSet = []
+            params['VolumeTemplateSet'].each do |i|
+              volumetemplate_tmp = VolumeTemplate.new
+              volumetemplate_tmp.deserialize(i)
+              @VolumeTemplateSet << volumetemplate_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end
@@ -6031,8 +6517,8 @@ module TencentCloud
 
         attr_accessor :SessionId, :SpaceId, :State, :Metadata, :AgentId, :UserId, :Title, :EventCount, :CreateTime, :UpdateTime
         extend Gem::Deprecate
-        deprecate :AgentId, :none, 2026, 11
-        deprecate :AgentId=, :none, 2026, 11
+        deprecate :AgentId, :none, 2026, 12
+        deprecate :AgentId=, :none, 2026, 12
 
         def initialize(sessionid=nil, spaceid=nil, state=nil, metadata=nil, agentid=nil, userid=nil, title=nil, eventcount=nil, createtime=nil, updatetime=nil)
           @SessionId = sessionid
@@ -6266,6 +6752,41 @@ module TencentCloud
         end
       end
 
+      # Volume 真实存储信息；Cos、Cfs 等类型字段必须且只能设置一个
+      class Storage < TencentCloud::Common::AbstractModel
+        # @param Cos: <p>真实 COS 存储来源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Cos: :class:`Tencentcloud::Ags.v20250920.models.CosSource`
+        # @param Cfs: <p>真实 CFS 存储来源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Cfs: :class:`Tencentcloud::Ags.v20250920.models.CfsSource`
+        # @param AgentCbs: <p>AgentCBS 配置</p>
+        # @type AgentCbs: :class:`Tencentcloud::Ags.v20250920.models.AgentCbsSource`
+
+        attr_accessor :Cos, :Cfs, :AgentCbs
+
+        def initialize(cos=nil, cfs=nil, agentcbs=nil)
+          @Cos = cos
+          @Cfs = cfs
+          @AgentCbs = agentcbs
+        end
+
+        def deserialize(params)
+          unless params['Cos'].nil?
+            @Cos = CosSource.new
+            @Cos.deserialize(params['Cos'])
+          end
+          unless params['Cfs'].nil?
+            @Cfs = CfsSource.new
+            @Cfs.deserialize(params['Cfs'])
+          end
+          unless params['AgentCbs'].nil?
+            @AgentCbs = AgentCbsSource.new
+            @AgentCbs.deserialize(params['AgentCbs'])
+          end
+        end
+      end
+
       # 沙箱工具中实例存储挂载配置
       class StorageMount < TencentCloud::Common::AbstractModel
         # @param Name: <p>存储挂载配置名称</p>
@@ -6350,6 +6871,41 @@ module TencentCloud
           unless params['AgentBucket'].nil?
             @AgentBucket = AgentBucketStorageSource.new
             @AgentBucket.deserialize(params['AgentBucket'])
+          end
+        end
+      end
+
+      # VolumeTemplate 存储规格；Cos、Cfs 等类型字段必须且只能设置一个
+      class StorageSpec < TencentCloud::Common::AbstractModel
+        # @param Cos: <p>COS 模板存储规格。</p><p>入参限制：StorageType 为 Cos 时使用，与 Cfs、AgentCbs 互斥。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Cos: :class:`Tencentcloud::Ags.v20250920.models.CosSpec`
+        # @param Cfs: <p>CFS 模板存储规格。</p><p>入参限制：StorageType 为 Cfs 时使用，与 Cos、AgentCbs 互斥。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Cfs: :class:`Tencentcloud::Ags.v20250920.models.CfsSpec`
+        # @param AgentCbs: <p>AgentCBS 模板存储规格。</p><p>入参限制：StorageType 为 AgentCbs 时使用，与 Cos、Cfs 互斥。</p>
+        # @type AgentCbs: :class:`Tencentcloud::Ags.v20250920.models.AgentCbsSpec`
+
+        attr_accessor :Cos, :Cfs, :AgentCbs
+
+        def initialize(cos=nil, cfs=nil, agentcbs=nil)
+          @Cos = cos
+          @Cfs = cfs
+          @AgentCbs = agentcbs
+        end
+
+        def deserialize(params)
+          unless params['Cos'].nil?
+            @Cos = CosSpec.new
+            @Cos.deserialize(params['Cos'])
+          end
+          unless params['Cfs'].nil?
+            @Cfs = CfsSpec.new
+            @Cfs.deserialize(params['Cfs'])
+          end
+          unless params['AgentCbs'].nil?
+            @AgentCbs = AgentCbsSpec.new
+            @AgentCbs.deserialize(params['AgentCbs'])
           end
         end
       end
@@ -6831,6 +7387,104 @@ module TencentCloud
         end
       end
 
+      # UpdateVolume请求参数结构体
+      class UpdateVolumeRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeId: <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+        # @type VolumeId: String
+        # @param Tags: <p>标签</p>
+        # @type Tags: Array
+        # @param VolumeName: <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+        # @type VolumeName: String
+
+        attr_accessor :VolumeId, :Tags, :VolumeName
+
+        def initialize(volumeid=nil, tags=nil, volumename=nil)
+          @VolumeId = volumeid
+          @Tags = tags
+          @VolumeName = volumename
+        end
+
+        def deserialize(params)
+          @VolumeId = params['VolumeId']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @VolumeName = params['VolumeName']
+        end
+      end
+
+      # UpdateVolume返回参数结构体
+      class UpdateVolumeResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # UpdateVolumeTemplate请求参数结构体
+      class UpdateVolumeTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param VolumeTemplateId: <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+        # @type VolumeTemplateId: String
+        # @param Tags: <p>标签</p>
+        # @type Tags: Array
+        # @param DefaultCapacity: <p>默认容量</p>
+        # @type DefaultCapacity: String
+        # @param VolumeTemplateName: <p>Template 名称</p><p>和VolumeTemplateId 二选一</p>
+        # @type VolumeTemplateName: String
+
+        attr_accessor :VolumeTemplateId, :Tags, :DefaultCapacity, :VolumeTemplateName
+
+        def initialize(volumetemplateid=nil, tags=nil, defaultcapacity=nil, volumetemplatename=nil)
+          @VolumeTemplateId = volumetemplateid
+          @Tags = tags
+          @DefaultCapacity = defaultcapacity
+          @VolumeTemplateName = volumetemplatename
+        end
+
+        def deserialize(params)
+          @VolumeTemplateId = params['VolumeTemplateId']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @DefaultCapacity = params['DefaultCapacity']
+          @VolumeTemplateName = params['VolumeTemplateName']
+        end
+      end
+
+      # UpdateVolumeTemplate返回参数结构体
+      class UpdateVolumeTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 沙箱工具VPC相关配置
       class VPCConfig < TencentCloud::Common::AbstractModel
         # @param SubnetIds: <p>VPC子网ID列表</p>
@@ -6848,6 +7502,102 @@ module TencentCloud
         def deserialize(params)
           @SubnetIds = params['SubnetIds']
           @SecurityGroupIds = params['SecurityGroupIds']
+        end
+      end
+
+      # 沙箱存储
+      class Volume < TencentCloud::Common::AbstractModel
+        # @param VolumeId: <p>数据卷唯一标识。</p><p>参数格式：以 vol- 开头，后接 UUID 字符串。</p><p>请使用接口返回的完整 ID。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeId: String
+        # @param VolumeName: <p>Volume 名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeName: String
+        # @param AccessMode: <p>数据卷访问模式。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一个数据卷同一时间仅允许一个沙箱实例读写挂载。</li><li>ReadWriteMany： 允许多个沙箱实例同时读写挂载同一个数据卷。</li><li>ReadOnlyMany： 允许多个沙箱实例同时只读挂载同一个数据卷。</li></ul><p>访问模式约束同一个数据卷的并发挂载能力。AgentCBS 数据卷使用 ReadWriteOnce。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AccessMode: String
+        # @param ReclaimPolicy: <p>数据卷回收策略。</p><p>枚举值：</p><ul><li>Retain： 沙箱实例停止后保留数据卷。</li><li>Delete： 沙箱实例停止后自动删除模板派生的 ReadWriteOnce 数据卷记录；不会删除 COS/CFS 底层数据。</li></ul><p>独立创建的数据卷使用 Retain；模板派生数据卷继承模板策略。ReadWriteMany 和 ReadOnlyMany 数据卷不会因单个实例停止而自动回收。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReclaimPolicy: String
+        # @param Status: <p>数据卷生命周期状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可供引用和挂载。</li><li>DELETING： 删除中。</li><li>DELETED： 已删除。</li><li>FAILED： 创建失败。</li></ul><p>该字段不区分已挂载和未挂载；ReadWriteOnce 数据卷的当前挂载实例见 MountedInstanceId。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param StorageType: <p>数据卷存储类型。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储，包含 AgentCFS。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Storage 中的对应成员与该值一致。AgentCFS 使用 Cfs 类型。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageType: String
+        # @param Storage: <p>真实存储信息；内部类型字段与 StorageType 一致</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Storage: :class:`Tencentcloud::Ags.v20250920.models.Storage`
+        # @param VolumeTemplateId: <p>派生数据卷的来源存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p><p>仅模板派生的数据卷返回；独立创建的数据卷不返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeTemplateId: String
+        # @param ReuseKey: <p>模板派生数据卷实际使用的复用键。</p><p>与来源模板共同标识派生卷的复用身份，独立创建的数据卷不返回。未显式指定复用键时，ReadWriteOnce 使用系统生成的唯一键，ReadWriteMany 和 ReadOnlyMany 使用 <code>__shared__</code>。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReuseKey: String
+        # @param Capacity: <p>AgentCBS 数据盘容量。</p><p>参数格式：正整数后接 Gi，不包含前导零。</p><p>仅 AgentCbs 类型使用该字段；COS/CFS 数据卷不返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Capacity: String
+        # @param Tags: <p>Standalone 自有标签；派生 Volume 投影模板标签</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param CreatedAt: <p>数据卷创建时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedAt: String
+        # @param UpdatedAt: <p>数据卷更新时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdatedAt: String
+        # @param StorageRoleArn: <p>数据卷预留的存储访问角色 ARN。</p><p>当前仅保存并返回该配置，不作为数据卷存储凭证来源；实际凭证仍使用 SandboxTool.RoleArn。未配置时不返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageRoleArn: String
+        # @param MountedInstanceId: <p>当前挂载该 ReadWriteOnce 数据卷的沙箱实例 ID。</p><p>未挂载或访问模式不是 ReadWriteOnce 时不返回。</p>
+        # @type MountedInstanceId: String
+
+        attr_accessor :VolumeId, :VolumeName, :AccessMode, :ReclaimPolicy, :Status, :StorageType, :Storage, :VolumeTemplateId, :ReuseKey, :Capacity, :Tags, :CreatedAt, :UpdatedAt, :StorageRoleArn, :MountedInstanceId
+
+        def initialize(volumeid=nil, volumename=nil, accessmode=nil, reclaimpolicy=nil, status=nil, storagetype=nil, storage=nil, volumetemplateid=nil, reusekey=nil, capacity=nil, tags=nil, createdat=nil, updatedat=nil, storagerolearn=nil, mountedinstanceid=nil)
+          @VolumeId = volumeid
+          @VolumeName = volumename
+          @AccessMode = accessmode
+          @ReclaimPolicy = reclaimpolicy
+          @Status = status
+          @StorageType = storagetype
+          @Storage = storage
+          @VolumeTemplateId = volumetemplateid
+          @ReuseKey = reusekey
+          @Capacity = capacity
+          @Tags = tags
+          @CreatedAt = createdat
+          @UpdatedAt = updatedat
+          @StorageRoleArn = storagerolearn
+          @MountedInstanceId = mountedinstanceid
+        end
+
+        def deserialize(params)
+          @VolumeId = params['VolumeId']
+          @VolumeName = params['VolumeName']
+          @AccessMode = params['AccessMode']
+          @ReclaimPolicy = params['ReclaimPolicy']
+          @Status = params['Status']
+          @StorageType = params['StorageType']
+          unless params['Storage'].nil?
+            @Storage = Storage.new
+            @Storage.deserialize(params['Storage'])
+          end
+          @VolumeTemplateId = params['VolumeTemplateId']
+          @ReuseKey = params['ReuseKey']
+          @Capacity = params['Capacity']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @CreatedAt = params['CreatedAt']
+          @UpdatedAt = params['UpdatedAt']
+          @StorageRoleArn = params['StorageRoleArn']
+          @MountedInstanceId = params['MountedInstanceId']
         end
       end
 
@@ -6870,6 +7620,93 @@ module TencentCloud
         def deserialize(params)
           @VolumeName = params['VolumeName']
           @VolumeId = params['VolumeId']
+        end
+      end
+
+      # 沙箱存储模板
+      class VolumeTemplate < TencentCloud::Common::AbstractModel
+        # @param VolumeTemplateId: <p>存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeTemplateId: String
+        # @param VolumeTemplateName: <p>存储模板名称。</p><p>参数格式：仅支持小写字母、数字、连字符（-）和下划线（_），且必须以小写字母或数字开头。</p><p>入参限制：长度为 1～128 个字符；同一账号内未删除的模板名称不可重复。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeTemplateName: String
+        # @param AccessMode: <p>派生数据卷的访问模式。</p><p>入参限制：AgentCBS 仅支持 ReadWriteOnce。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一数据卷同一时间仅允许一个沙箱实例挂载，可读写。</li><li>ReadWriteMany： 支持多个沙箱实例读写。</li><li>ReadOnlyMany： 支持多个沙箱实例只读挂载。</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AccessMode: String
+        # @param ReclaimPolicy: <p>派生数据卷的回收策略。</p><p>入参限制：AgentCBS 仅支持 Retain。</p><p>枚举值：</p><ul><li>Retain： 实例停止后保留数据卷。</li><li>Delete： 实例停止后回收其使用的派生 ReadWriteOnce 数据卷记录，不删除 COS/CFS 中的实际数据。</li></ul><p>ReadWriteMany 和 ReadOnlyMany 数据卷不随单个实例停止自动回收。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReclaimPolicy: String
+        # @param Status: <p>存储模板状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可用。</li><li>DELETING： 删除中。</li><li>FAILED： 创建失败。</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param StorageSpec: <p>存储模板的存储规格。</p><p>入参限制：Cos、Cfs、AgentCbs 必须且只能设置一个，并与 StorageType 对应。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageSpec: :class:`Tencentcloud::Ags.v20250920.models.StorageSpec`
+        # @param StorageType: <p>存储类型。</p><p>入参限制：StorageSpec 中对应类型的字段必须与本字段一致。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Agent CFS 同样使用 Cfs 类型。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageType: String
+        # @param VolumeNamePattern: <p>派生数据卷的名称模板。</p><p>参数格式：支持 ${reuse_key} 变量，不支持其他变量。新建模板的派生卷名称为“模板名称-替换复用键后的名称模板”。</p><p>入参限制：最长 256 个字符。新建存储模板时必须且只能包含一次 ${reuse_key}；最终派生的数据卷名称不得超过 128 个字符。</p><p>历史模板仍兼容原有命名规则。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeNamePattern: String
+        # @param DefaultCapacity: <p>AgentCBS 模板的兼容容量字段。</p><p>参数格式：AgentCBS 容量使用无前导零的正整数加 Gi 后缀。</p><p>入参限制：创建 AgentCBS 模板时应使用 StorageSpec.AgentCbs.Capacity；同时填写本字段时，两者必须一致。</p><p>更新时可通过本字段调整模板容量，仅影响此后新生成的数据卷，复用已有数据卷时容量不变。COS/CFS 不使用本字段限制容量。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultCapacity: String
+        # @param StorageRoleArn: <p>预留的存储访问角色 ARN。</p><p>入参限制：AgentCBS 不支持填写本字段。</p><p>当前不作为挂载鉴权角色的来源。COS 挂载使用沙箱工具的 RoleArn。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageRoleArn: String
+        # @param Tags: <p>存储模板的资源标签。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+        # @param CreatedAt: <p>存储模板创建时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedAt: String
+        # @param UpdatedAt: <p>存储模板更新时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdatedAt: String
+
+        attr_accessor :VolumeTemplateId, :VolumeTemplateName, :AccessMode, :ReclaimPolicy, :Status, :StorageSpec, :StorageType, :VolumeNamePattern, :DefaultCapacity, :StorageRoleArn, :Tags, :CreatedAt, :UpdatedAt
+
+        def initialize(volumetemplateid=nil, volumetemplatename=nil, accessmode=nil, reclaimpolicy=nil, status=nil, storagespec=nil, storagetype=nil, volumenamepattern=nil, defaultcapacity=nil, storagerolearn=nil, tags=nil, createdat=nil, updatedat=nil)
+          @VolumeTemplateId = volumetemplateid
+          @VolumeTemplateName = volumetemplatename
+          @AccessMode = accessmode
+          @ReclaimPolicy = reclaimpolicy
+          @Status = status
+          @StorageSpec = storagespec
+          @StorageType = storagetype
+          @VolumeNamePattern = volumenamepattern
+          @DefaultCapacity = defaultcapacity
+          @StorageRoleArn = storagerolearn
+          @Tags = tags
+          @CreatedAt = createdat
+          @UpdatedAt = updatedat
+        end
+
+        def deserialize(params)
+          @VolumeTemplateId = params['VolumeTemplateId']
+          @VolumeTemplateName = params['VolumeTemplateName']
+          @AccessMode = params['AccessMode']
+          @ReclaimPolicy = params['ReclaimPolicy']
+          @Status = params['Status']
+          unless params['StorageSpec'].nil?
+            @StorageSpec = StorageSpec.new
+            @StorageSpec.deserialize(params['StorageSpec'])
+          end
+          @StorageType = params['StorageType']
+          @VolumeNamePattern = params['VolumeNamePattern']
+          @DefaultCapacity = params['DefaultCapacity']
+          @StorageRoleArn = params['StorageRoleArn']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          @CreatedAt = params['CreatedAt']
+          @UpdatedAt = params['UpdatedAt']
         end
       end
 

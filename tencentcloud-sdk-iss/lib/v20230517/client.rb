@@ -392,6 +392,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+
+        # @param request: Request instance for ControlCloudRecord.
+        # @type request: :class:`Tencentcloud::iss::V20230517::ControlCloudRecordRequest`
+        # @rtype: :class:`Tencentcloud::iss::V20230517::ControlCloudRecordResponse`
+        def ControlCloudRecord(request)
+          body = send_request('ControlCloudRecord', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ControlCloudRecordResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 用于设备通道云台控制，包括转动、变倍、变焦、光圈等。
 
         # @param request: Request instance for ControlDevicePTZ.

@@ -1675,6 +1675,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除字幕热词模板。
+
+        # @param request: Request instance for DeleteCustomDictTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::DeleteCustomDictTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DeleteCustomDictTemplateResponse`
+        def DeleteCustomDictTemplate(request)
+          body = send_request('DeleteCustomDictTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteCustomDictTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 调用该接口，用于删除已有的数字人直播间里面的话术。
 
         # @param request: Request instance for DeleteLiveAvatarCloneFigure.
@@ -2289,6 +2313,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteScreenshotTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除字幕模板。
+
+        # @param request: Request instance for DeleteSubtitleTemplate.
+        # @type request: :class:`Tencentcloud::live::V20180801::DeleteSubtitleTemplateRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DeleteSubtitleTemplateResponse`
+        def DeleteSubtitleTemplate(request)
+          body = send_request('DeleteSubtitleTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteSubtitleTemplateResponse.new
             model.deserialize(response['Response'])
             model
           else

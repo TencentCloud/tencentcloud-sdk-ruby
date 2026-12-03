@@ -3401,8 +3401,8 @@ module TencentCloud
 
         attr_accessor :ProjectId, :AlarmRegularName, :TaskId, :Id, :TaskType, :MonitorType
         extend Gem::Deprecate
-        deprecate :TaskId, :none, 2026, 11
-        deprecate :TaskId=, :none, 2026, 11
+        deprecate :TaskId, :none, 2026, 12
+        deprecate :TaskId=, :none, 2026, 12
 
         def initialize(projectid=nil, alarmregularname=nil, taskid=nil, id=nil, tasktype=nil, monitortype=nil)
           @ProjectId = projectid
@@ -11900,12 +11900,12 @@ module TencentCloud
 
         attr_accessor :ProjectId, :Category, :PageNumber, :PageSize, :EventName, :EventType, :EventSubType, :EventBroadcastType, :Status, :CreationTimeStart, :CreationTimeEnd, :EventTriggeredTimeStart, :EventTriggeredTimeEnd, :LogTimeStart, :LogTimeEnd, :Dimension, :TimeToLive, :SortItem, :SortType, :ConsumeCount
         extend Gem::Deprecate
-        deprecate :EventType, :none, 2026, 11
-        deprecate :EventType=, :none, 2026, 11
-        deprecate :EventBroadcastType, :none, 2026, 11
-        deprecate :EventBroadcastType=, :none, 2026, 11
-        deprecate :Status, :none, 2026, 11
-        deprecate :Status=, :none, 2026, 11
+        deprecate :EventType, :none, 2026, 12
+        deprecate :EventType=, :none, 2026, 12
+        deprecate :EventBroadcastType, :none, 2026, 12
+        deprecate :EventBroadcastType=, :none, 2026, 12
+        deprecate :Status, :none, 2026, 12
+        deprecate :Status=, :none, 2026, 12
 
         def initialize(projectid=nil, category=nil, pagenumber=nil, pagesize=nil, eventname=nil, eventtype=nil, eventsubtype=nil, eventbroadcasttype=nil, status=nil, creationtimestart=nil, creationtimeend=nil, eventtriggeredtimestart=nil, eventtriggeredtimeend=nil, logtimestart=nil, logtimeend=nil, dimension=nil, timetolive=nil, sortitem=nil, sorttype=nil, consumecount=nil)
           @ProjectId = projectid
@@ -20198,8 +20198,8 @@ module TencentCloud
 
         attr_accessor :DimType, :Count, :QualityDim
         extend Gem::Deprecate
-        deprecate :DimType, :none, 2026, 11
-        deprecate :DimType=, :none, 2026, 11
+        deprecate :DimType, :none, 2026, 12
+        deprecate :DimType=, :none, 2026, 12
 
         def initialize(dimtype=nil, count=nil, qualitydim=nil)
           @DimType = dimtype
@@ -24545,63 +24545,72 @@ module TencentCloud
 
       # 实例生命周期详情
       class InstanceLifeCycleOpsDto < TencentCloud::Common::AbstractModel
-        # @param TaskId: 任务id
+        # @param TaskId: <p>任务id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TaskId: String
-        # @param TaskName: 任务名
+        # @param TaskName: <p>任务名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TaskName: String
-        # @param CurRunDate: 数据时间
+        # @param CurRunDate: <p>数据时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CurRunDate: String
-        # @param LifeRound: 实例生命次数
+        # @param LifeRound: <p>实例生命次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type LifeRound: Integer
-        # @param RunType: 运行类型 重跑/补录/周期/非周期
+        # @param RunType: <p>运行类型 重跑/补录/周期/非周期</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RunType: String
-        # @param Tries: 重跑次数
+        # @param Tries: <p>重跑次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Tries: Integer
-        # @param InstanceLifeDetailDtoList: 实例生命周期
+        # @param InstanceLifeDetailDtoList: <p>实例生命周期</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceLifeDetailDtoList: Array
-        # @param RunnerState: Runner运行状态
+        # @param RunnerState: <p>Runner运行状态</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RunnerState: String
-        # @param ErrorDesc: 错误码
+        # @param ErrorDesc: <p>错误码</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ErrorDesc: String
-        # @param ErrorCodeLevel: 错误告警级别
+        # @param ErrorCodeLevel: <p>错误告警级别</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ErrorCodeLevel: String
-        # @param InstanceLogListOpsDto: 实例日志简略信息
+        # @param InstanceLogListOpsDto: <p>实例日志简略信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceLogListOpsDto: :class:`Tencentcloud::Wedata.v20210820.models.InstanceLogInfo`
-        # @param InstanceState: 实例状态
+        # @param InstanceState: <p>实例状态</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceState: String
-        # @param ScheduleRunType: 调度运行方式, 0: 周期调度, 1: 空跑调度
+        # @param ScheduleRunType: <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ScheduleRunType: Integer
-        # @param ExecutionJobId: 统一执行平台，下发执行Id
+        # @param ExecutionJobId: <p>统一执行平台，下发执行Id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ExecutionJobId: String
-        # @param InstanceRunType: 实例运行类型: 0: 普通运行, 1: 空跑运行
+        # @param InstanceRunType: <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceRunType: Integer
-        # @param TotalLifeRound: 实例当前总生命周期数
+        # @param TotalLifeRound: <p>实例当前总生命周期数</p>
         # @type TotalLifeRound: Integer
-        # @param TaskType: 任务类型
+        # @param TaskType: <p>任务类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TaskType: :class:`Tencentcloud::Wedata.v20210820.models.TaskTypeOpsDto`
-        # @param ResourceGroup: 资源组id
+        # @param ResourceGroup: <p>资源组id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceGroup: String
+        # @param ServerlessResourceSpec: <p>Serverless 资源规格（CU）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServerlessResourceSpec: String
+        # @param ServerlessImageId: <p>Serverless 镜像 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServerlessImageId: String
+        # @param ServerlessImageName: <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServerlessImageName: String
 
-        attr_accessor :TaskId, :TaskName, :CurRunDate, :LifeRound, :RunType, :Tries, :InstanceLifeDetailDtoList, :RunnerState, :ErrorDesc, :ErrorCodeLevel, :InstanceLogListOpsDto, :InstanceState, :ScheduleRunType, :ExecutionJobId, :InstanceRunType, :TotalLifeRound, :TaskType, :ResourceGroup
+        attr_accessor :TaskId, :TaskName, :CurRunDate, :LifeRound, :RunType, :Tries, :InstanceLifeDetailDtoList, :RunnerState, :ErrorDesc, :ErrorCodeLevel, :InstanceLogListOpsDto, :InstanceState, :ScheduleRunType, :ExecutionJobId, :InstanceRunType, :TotalLifeRound, :TaskType, :ResourceGroup, :ServerlessResourceSpec, :ServerlessImageId, :ServerlessImageName
 
-        def initialize(taskid=nil, taskname=nil, currundate=nil, liferound=nil, runtype=nil, tries=nil, instancelifedetaildtolist=nil, runnerstate=nil, errordesc=nil, errorcodelevel=nil, instanceloglistopsdto=nil, instancestate=nil, scheduleruntype=nil, executionjobid=nil, instanceruntype=nil, totalliferound=nil, tasktype=nil, resourcegroup=nil)
+        def initialize(taskid=nil, taskname=nil, currundate=nil, liferound=nil, runtype=nil, tries=nil, instancelifedetaildtolist=nil, runnerstate=nil, errordesc=nil, errorcodelevel=nil, instanceloglistopsdto=nil, instancestate=nil, scheduleruntype=nil, executionjobid=nil, instanceruntype=nil, totalliferound=nil, tasktype=nil, resourcegroup=nil, serverlessresourcespec=nil, serverlessimageid=nil, serverlessimagename=nil)
           @TaskId = taskid
           @TaskName = taskname
           @CurRunDate = currundate
@@ -24620,6 +24629,9 @@ module TencentCloud
           @TotalLifeRound = totalliferound
           @TaskType = tasktype
           @ResourceGroup = resourcegroup
+          @ServerlessResourceSpec = serverlessresourcespec
+          @ServerlessImageId = serverlessimageid
+          @ServerlessImageName = serverlessimagename
         end
 
         def deserialize(params)
@@ -24654,6 +24666,9 @@ module TencentCloud
             @TaskType.deserialize(params['TaskType'])
           end
           @ResourceGroup = params['ResourceGroup']
+          @ServerlessResourceSpec = params['ServerlessResourceSpec']
+          @ServerlessImageId = params['ServerlessImageId']
+          @ServerlessImageName = params['ServerlessImageName']
         end
       end
 
@@ -25090,8 +25105,8 @@ module TencentCloud
 
         attr_accessor :LogInfo, :YarnLogInfo, :DataLogInfo, :ThirdTaskRunLogInfo, :ThirdTaskLogUrlDesc, :LineCount, :ExtInfo, :IsEnd, :FileSize, :MatchedBrokerIp, :ExecutionExtendedProps, :LogDiagnosisRules
         extend Gem::Deprecate
-        deprecate :LogDiagnosisRules, :none, 2026, 11
-        deprecate :LogDiagnosisRules=, :none, 2026, 11
+        deprecate :LogDiagnosisRules, :none, 2026, 12
+        deprecate :LogDiagnosisRules=, :none, 2026, 12
 
         def initialize(loginfo=nil, yarnloginfo=nil, dataloginfo=nil, thirdtaskrunloginfo=nil, thirdtasklogurldesc=nil, linecount=nil, extinfo=nil, isend=nil, filesize=nil, matchedbrokerip=nil, executionextendedprops=nil, logdiagnosisrules=nil)
           @LogInfo = loginfo
@@ -30136,8 +30151,8 @@ module TencentCloud
 
         attr_accessor :ProjectId, :TaskId, :DelayTime, :StartupTime, :SelfDepend, :StartTime, :EndTime, :TaskAction, :CycleType, :CycleStep, :CrontabExpression, :ExecutionStartTime, :ExecutionEndTime, :TaskName, :RetryWait, :TryLimit, :Retriable, :RunPriority, :TaskExt, :ResourceGroup, :YarnQueue, :BrokerIp, :InCharge, :Notes, :TaskParamInfos, :SourceServer, :TargetServer, :DependencyWorkflow, :DependencyConfigDTOs, :ExecutionTTL, :ScriptChange, :InChargeIds
         extend Gem::Deprecate
-        deprecate :InCharge, :none, 2026, 11
-        deprecate :InCharge=, :none, 2026, 11
+        deprecate :InCharge, :none, 2026, 12
+        deprecate :InCharge=, :none, 2026, 12
 
         def initialize(projectid=nil, taskid=nil, delaytime=nil, startuptime=nil, selfdepend=nil, starttime=nil, endtime=nil, taskaction=nil, cycletype=nil, cyclestep=nil, crontabexpression=nil, executionstarttime=nil, executionendtime=nil, taskname=nil, retrywait=nil, trylimit=nil, retriable=nil, runpriority=nil, taskext=nil, resourcegroup=nil, yarnqueue=nil, brokerip=nil, incharge=nil, notes=nil, taskparaminfos=nil, sourceserver=nil, targetserver=nil, dependencyworkflow=nil, dependencyconfigdtos=nil, executionttl=nil, scriptchange=nil, inchargeids=nil)
           @ProjectId = projectid
@@ -32928,12 +32943,12 @@ module TencentCloud
 
         attr_accessor :ProjectId, :Name, :EventSubType, :TimeToLive, :TimeUnit, :Owner, :Description, :EventType, :EventBroadcastType, :DimensionFormat, :ValidConsumeCount
         extend Gem::Deprecate
-        deprecate :EventType, :none, 2026, 11
-        deprecate :EventType=, :none, 2026, 11
-        deprecate :EventBroadcastType, :none, 2026, 11
-        deprecate :EventBroadcastType=, :none, 2026, 11
-        deprecate :DimensionFormat, :none, 2026, 11
-        deprecate :DimensionFormat=, :none, 2026, 11
+        deprecate :EventType, :none, 2026, 12
+        deprecate :EventType=, :none, 2026, 12
+        deprecate :EventBroadcastType, :none, 2026, 12
+        deprecate :EventBroadcastType=, :none, 2026, 12
+        deprecate :DimensionFormat, :none, 2026, 12
+        deprecate :DimensionFormat=, :none, 2026, 12
 
         def initialize(projectid=nil, name=nil, eventsubtype=nil, timetolive=nil, timeunit=nil, owner=nil, description=nil, eventtype=nil, eventbroadcasttype=nil, dimensionformat=nil, validconsumecount=nil)
           @ProjectId = projectid

@@ -1196,11 +1196,11 @@ module TencentCloud
 
       # DescribeRabbitMQServerlessQueueDetail请求参数结构体
       class DescribeRabbitMQServerlessQueueDetailRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例Id
+        # @param InstanceId: <p>实例Id</p>
         # @type InstanceId: String
-        # @param VirtualHost: Vhost参数
+        # @param VirtualHost: <p>Vhost参数</p>
         # @type VirtualHost: String
-        # @param QueueName: 队列名称
+        # @param QueueName: <p>队列名称</p>
         # @type QueueName: String
 
         attr_accessor :InstanceId, :VirtualHost, :QueueName
@@ -1220,72 +1220,74 @@ module TencentCloud
 
       # DescribeRabbitMQServerlessQueueDetail返回参数结构体
       class DescribeRabbitMQServerlessQueueDetailResponse < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例id
+        # @param InstanceId: <p>实例id</p>
         # @type InstanceId: String
-        # @param VirtualHost: Vhost参数
+        # @param VirtualHost: <p>Vhost参数</p>
         # @type VirtualHost: String
-        # @param QueueName: 队列名称
+        # @param QueueName: <p>队列名称</p>
         # @type QueueName: String
-        # @param QueueType: 队列类型,取值classic或quorum
+        # @param QueueType: <p>队列类型,取值classic或quorum</p>
         # @type QueueType: String
-        # @param Consumers: 在线消费者数量
+        # @param Consumers: <p>在线消费者数量</p>
         # @type Consumers: Integer
-        # @param Durable: 持久标记
+        # @param Durable: <p>持久标记</p>
         # @type Durable: Boolean
-        # @param AutoDelete: 自动清除
+        # @param AutoDelete: <p>自动清除</p>
         # @type AutoDelete: Boolean
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
-        # @param MessageTTL: MessageTTL参数,classic类型专用
+        # @param MessageTTL: <p>MessageTTL参数,classic类型专用</p>
         # @type MessageTTL: Integer
-        # @param AutoExpire: AutoExpire参数
+        # @param AutoExpire: <p>AutoExpire参数</p>
         # @type AutoExpire: Integer
-        # @param MaxLength: MaxLength参数
+        # @param MaxLength: <p>MaxLength参数</p>
         # @type MaxLength: Integer
-        # @param MaxLengthBytes: MaxLengthBytes参数
+        # @param MaxLengthBytes: <p>MaxLengthBytes参数</p>
         # @type MaxLengthBytes: Integer
-        # @param DeliveryLimit: DeliveryLimit参数,quorum类型专用
+        # @param DeliveryLimit: <p>DeliveryLimit参数,quorum类型专用</p>
         # @type DeliveryLimit: Integer
-        # @param OverflowBehaviour: OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+        # @param OverflowBehaviour: <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
         # @type OverflowBehaviour: String
-        # @param DeadLetterExchange: DeadLetterExchange参数
+        # @param DeadLetterExchange: <p>DeadLetterExchange参数</p>
         # @type DeadLetterExchange: String
-        # @param DeadLetterRoutingKey: DeadLetterRoutingKey参数
+        # @param DeadLetterRoutingKey: <p>DeadLetterRoutingKey参数</p>
         # @type DeadLetterRoutingKey: String
-        # @param SingleActiveConsumer: SingleActiveConsumer参数
+        # @param SingleActiveConsumer: <p>SingleActiveConsumer参数</p>
         # @type SingleActiveConsumer: Boolean
-        # @param MaximumPriority: MaximumPriority参数,classic类型专用
+        # @param MaximumPriority: <p>MaximumPriority参数,classic类型专用</p>
         # @type MaximumPriority: Integer
-        # @param LazyMode: LazyMode参数,classic类型专用
+        # @param LazyMode: <p>LazyMode参数,classic类型专用</p>
         # @type LazyMode: Boolean
-        # @param MasterLocator: MasterLocator参数,classic类型专用
+        # @param MasterLocator: <p>MasterLocator参数,classic类型专用</p>
         # @type MasterLocator: String
-        # @param MaxInMemoryLength: MaxInMemoryLength参数,quorum类型专用
+        # @param MaxInMemoryLength: <p>MaxInMemoryLength参数,quorum类型专用</p>
         # @type MaxInMemoryLength: Integer
-        # @param MaxInMemoryBytes: MaxInMemoryBytes参数,quorum类型专用
+        # @param MaxInMemoryBytes: <p>MaxInMemoryBytes参数,quorum类型专用</p>
         # @type MaxInMemoryBytes: Integer
-        # @param CreateTime: 创建时间戳,单位秒
+        # @param CreateTime: <p>创建时间戳,单位秒</p>
         # @type CreateTime: Integer
-        # @param Node: 节点
+        # @param Node: <p>节点</p>
         # @type Node: String
-        # @param DeadLetterStrategy: 仲裁队列死信一致性策略
+        # @param DeadLetterStrategy: <p>仲裁队列死信一致性策略</p>
         # @type DeadLetterStrategy: String
-        # @param QueueLeaderLocator: 仲裁队列的领导者选举策略
+        # @param QueueLeaderLocator: <p>仲裁队列的领导者选举策略</p>
         # @type QueueLeaderLocator: String
-        # @param QuorumInitialGroupSize: 仲裁队列的初始副本组大小
+        # @param QuorumInitialGroupSize: <p>仲裁队列的初始副本组大小</p>
         # @type QuorumInitialGroupSize: Integer
-        # @param Exclusive: 是否为独占队列
+        # @param Exclusive: <p>是否为独占队列</p>
         # @type Exclusive: Boolean
-        # @param Policy: 生效的策略名
+        # @param Policy: <p>生效的策略名</p>
         # @type Policy: String
-        # @param Arguments: 扩展参数 key-value
+        # @param Arguments: <p>扩展参数 key-value</p>
         # @type Arguments: String
+        # @param ConsumerTimeout: <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+        # @type ConsumerTimeout: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :InstanceId, :VirtualHost, :QueueName, :QueueType, :Consumers, :Durable, :AutoDelete, :Remark, :MessageTTL, :AutoExpire, :MaxLength, :MaxLengthBytes, :DeliveryLimit, :OverflowBehaviour, :DeadLetterExchange, :DeadLetterRoutingKey, :SingleActiveConsumer, :MaximumPriority, :LazyMode, :MasterLocator, :MaxInMemoryLength, :MaxInMemoryBytes, :CreateTime, :Node, :DeadLetterStrategy, :QueueLeaderLocator, :QuorumInitialGroupSize, :Exclusive, :Policy, :Arguments, :RequestId
+        attr_accessor :InstanceId, :VirtualHost, :QueueName, :QueueType, :Consumers, :Durable, :AutoDelete, :Remark, :MessageTTL, :AutoExpire, :MaxLength, :MaxLengthBytes, :DeliveryLimit, :OverflowBehaviour, :DeadLetterExchange, :DeadLetterRoutingKey, :SingleActiveConsumer, :MaximumPriority, :LazyMode, :MasterLocator, :MaxInMemoryLength, :MaxInMemoryBytes, :CreateTime, :Node, :DeadLetterStrategy, :QueueLeaderLocator, :QuorumInitialGroupSize, :Exclusive, :Policy, :Arguments, :ConsumerTimeout, :RequestId
 
-        def initialize(instanceid=nil, virtualhost=nil, queuename=nil, queuetype=nil, consumers=nil, durable=nil, autodelete=nil, remark=nil, messagettl=nil, autoexpire=nil, maxlength=nil, maxlengthbytes=nil, deliverylimit=nil, overflowbehaviour=nil, deadletterexchange=nil, deadletterroutingkey=nil, singleactiveconsumer=nil, maximumpriority=nil, lazymode=nil, masterlocator=nil, maxinmemorylength=nil, maxinmemorybytes=nil, createtime=nil, node=nil, deadletterstrategy=nil, queueleaderlocator=nil, quoruminitialgroupsize=nil, exclusive=nil, policy=nil, arguments=nil, requestid=nil)
+        def initialize(instanceid=nil, virtualhost=nil, queuename=nil, queuetype=nil, consumers=nil, durable=nil, autodelete=nil, remark=nil, messagettl=nil, autoexpire=nil, maxlength=nil, maxlengthbytes=nil, deliverylimit=nil, overflowbehaviour=nil, deadletterexchange=nil, deadletterroutingkey=nil, singleactiveconsumer=nil, maximumpriority=nil, lazymode=nil, masterlocator=nil, maxinmemorylength=nil, maxinmemorybytes=nil, createtime=nil, node=nil, deadletterstrategy=nil, queueleaderlocator=nil, quoruminitialgroupsize=nil, exclusive=nil, policy=nil, arguments=nil, consumertimeout=nil, requestid=nil)
           @InstanceId = instanceid
           @VirtualHost = virtualhost
           @QueueName = queuename
@@ -1316,6 +1318,7 @@ module TencentCloud
           @Exclusive = exclusive
           @Policy = policy
           @Arguments = arguments
+          @ConsumerTimeout = consumertimeout
           @RequestId = requestid
         end
 
@@ -1350,6 +1353,7 @@ module TencentCloud
           @Exclusive = params['Exclusive']
           @Policy = params['Policy']
           @Arguments = params['Arguments']
+          @ConsumerTimeout = params['ConsumerTimeout']
           @RequestId = params['RequestId']
         end
       end
@@ -1498,23 +1502,19 @@ module TencentCloud
 
       # DescribeRabbitMQServerlessVirtualHost请求参数结构体
       class DescribeRabbitMQServerlessVirtualHostRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群实例Id
+        # @param InstanceId: <p>集群实例Id</p>
         # @type InstanceId: String
-        # @param VirtualHost: vhost名,不传则查询全部
+        # @param VirtualHost: <p>vhost名,不传则查询全部</p>
         # @type VirtualHost: String
-        # @param Offset: 分页Offset
+        # @param Offset: <p>分页Offset</p>
         # @type Offset: Integer
-        # @param Limit: 分页Limit
+        # @param Limit: <p>分页Limit</p>
         # @type Limit: Integer
-        # @param Filters: search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+        # @param Filters: <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
         # @type Filters: :class:`Tencentcloud::Trabbit.v20230418.models.Filter`
-        # @param SortElement: 排序依据的字段：
-        # MessageHeapCount - 消息堆积数；
-        # MessageRateInOut - 生产消费速率之和；
-        # MessageRateIn - 生产速率；
-        # MessageRateOut - 消费速率；
+        # @param SortElement: <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
         # @type SortElement: String
-        # @param SortOrder: 排序顺序，ascend 或 descend
+        # @param SortOrder: <p>排序顺序，asc或 desc</p>
         # @type SortOrder: String
 
         attr_accessor :InstanceId, :VirtualHost, :Offset, :Limit, :Filters, :SortElement, :SortOrder
@@ -1545,9 +1545,9 @@ module TencentCloud
 
       # DescribeRabbitMQServerlessVirtualHost返回参数结构体
       class DescribeRabbitMQServerlessVirtualHostResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 返回vhost数量
+        # @param TotalCount: <p>返回vhost数量</p>
         # @type TotalCount: Integer
-        # @param VirtualHostList: vhost详情列表
+        # @param VirtualHostList: <p>vhost详情列表</p>
         # @type VirtualHostList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1849,24 +1849,28 @@ module TencentCloud
 
       # ModifyRabbitMQServerlessQueue请求参数结构体
       class ModifyRabbitMQServerlessQueueRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例Id
+        # @param InstanceId: <p>实例Id</p>
         # @type InstanceId: String
-        # @param VirtualHost: Vhost参数
+        # @param VirtualHost: <p>Vhost参数</p>
         # @type VirtualHost: String
-        # @param QueueName: 队列名称
+        # @param QueueName: <p>队列名称</p>
         # @type QueueName: String
-        # @param Remark: 新修改的备注
+        # @param Remark: <p>新修改的备注</p>
         # @type Remark: String
-        # @param MessageTTL: MessageTTL参数单位ms,classic类型专用
+        # @param MessageTTL: <p>MessageTTL参数单位ms,classic类型专用</p>
         # @type MessageTTL: Integer
-        # @param DeadLetterExchange: DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+        # @param DeadLetterExchange: <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
         # @type DeadLetterExchange: String
-        # @param DeadLetterRoutingKey: DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+        # @param DeadLetterRoutingKey: <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
         # @type DeadLetterRoutingKey: String
+        # @param DeliveryLimit: <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+        # @type DeliveryLimit: Integer
+        # @param ConsumerTimeout: <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+        # @type ConsumerTimeout: Integer
 
-        attr_accessor :InstanceId, :VirtualHost, :QueueName, :Remark, :MessageTTL, :DeadLetterExchange, :DeadLetterRoutingKey
+        attr_accessor :InstanceId, :VirtualHost, :QueueName, :Remark, :MessageTTL, :DeadLetterExchange, :DeadLetterRoutingKey, :DeliveryLimit, :ConsumerTimeout
 
-        def initialize(instanceid=nil, virtualhost=nil, queuename=nil, remark=nil, messagettl=nil, deadletterexchange=nil, deadletterroutingkey=nil)
+        def initialize(instanceid=nil, virtualhost=nil, queuename=nil, remark=nil, messagettl=nil, deadletterexchange=nil, deadletterroutingkey=nil, deliverylimit=nil, consumertimeout=nil)
           @InstanceId = instanceid
           @VirtualHost = virtualhost
           @QueueName = queuename
@@ -1874,6 +1878,8 @@ module TencentCloud
           @MessageTTL = messagettl
           @DeadLetterExchange = deadletterexchange
           @DeadLetterRoutingKey = deadletterroutingkey
+          @DeliveryLimit = deliverylimit
+          @ConsumerTimeout = consumertimeout
         end
 
         def deserialize(params)
@@ -1884,12 +1890,14 @@ module TencentCloud
           @MessageTTL = params['MessageTTL']
           @DeadLetterExchange = params['DeadLetterExchange']
           @DeadLetterRoutingKey = params['DeadLetterRoutingKey']
+          @DeliveryLimit = params['DeliveryLimit']
+          @ConsumerTimeout = params['ConsumerTimeout']
         end
       end
 
       # ModifyRabbitMQServerlessQueue返回参数结构体
       class ModifyRabbitMQServerlessQueueResponse < TencentCloud::Common::AbstractModel
-        # @param QueueName: 队列名称
+        # @param QueueName: <p>队列名称</p>
         # @type QueueName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2152,10 +2160,14 @@ module TencentCloud
         # @type MaxRedeliverCount: Integer
         # @param ConsumerTimeout: <p>消费超时时间，单位min</p>
         # @type ConsumerTimeout: Integer
+        # @param StoreEncryptEnabled: <p>存储加密是否开启</p>
+        # @type StoreEncryptEnabled: Boolean
+        # @param KmsKeyId: <p>开启的情况下使用的kmskeyid</p>
+        # @type KmsKeyId: String
 
-        attr_accessor :ClusterId, :ClusterName, :Region, :CreateTime, :Remark, :Vpcs, :ZoneIds, :VirtualHostNumber, :QueueNumber, :MessagePublishRate, :MessageStackNumber, :ExpireTime, :ChannelNumber, :ConnectionNumber, :ConsumerNumber, :ExchangeNumber, :ExceptionInformation, :ClusterStatus, :AutoRenewFlag, :MirrorQueuePolicyFlag, :MessageConsumeRate, :ClusterVersion, :PayMode, :InstanceType, :MessageRetainTime, :SendReceiveRatio, :TraceTime, :Tags, :ElasticTpsFlag, :ElasticTpsRatio, :MaxRedeliverCount, :ConsumerTimeout
+        attr_accessor :ClusterId, :ClusterName, :Region, :CreateTime, :Remark, :Vpcs, :ZoneIds, :VirtualHostNumber, :QueueNumber, :MessagePublishRate, :MessageStackNumber, :ExpireTime, :ChannelNumber, :ConnectionNumber, :ConsumerNumber, :ExchangeNumber, :ExceptionInformation, :ClusterStatus, :AutoRenewFlag, :MirrorQueuePolicyFlag, :MessageConsumeRate, :ClusterVersion, :PayMode, :InstanceType, :MessageRetainTime, :SendReceiveRatio, :TraceTime, :Tags, :ElasticTpsFlag, :ElasticTpsRatio, :MaxRedeliverCount, :ConsumerTimeout, :StoreEncryptEnabled, :KmsKeyId
 
-        def initialize(clusterid=nil, clustername=nil, region=nil, createtime=nil, remark=nil, vpcs=nil, zoneids=nil, virtualhostnumber=nil, queuenumber=nil, messagepublishrate=nil, messagestacknumber=nil, expiretime=nil, channelnumber=nil, connectionnumber=nil, consumernumber=nil, exchangenumber=nil, exceptioninformation=nil, clusterstatus=nil, autorenewflag=nil, mirrorqueuepolicyflag=nil, messageconsumerate=nil, clusterversion=nil, paymode=nil, instancetype=nil, messageretaintime=nil, sendreceiveratio=nil, tracetime=nil, tags=nil, elastictpsflag=nil, elastictpsratio=nil, maxredelivercount=nil, consumertimeout=nil)
+        def initialize(clusterid=nil, clustername=nil, region=nil, createtime=nil, remark=nil, vpcs=nil, zoneids=nil, virtualhostnumber=nil, queuenumber=nil, messagepublishrate=nil, messagestacknumber=nil, expiretime=nil, channelnumber=nil, connectionnumber=nil, consumernumber=nil, exchangenumber=nil, exceptioninformation=nil, clusterstatus=nil, autorenewflag=nil, mirrorqueuepolicyflag=nil, messageconsumerate=nil, clusterversion=nil, paymode=nil, instancetype=nil, messageretaintime=nil, sendreceiveratio=nil, tracetime=nil, tags=nil, elastictpsflag=nil, elastictpsratio=nil, maxredelivercount=nil, consumertimeout=nil, storeencryptenabled=nil, kmskeyid=nil)
           @ClusterId = clusterid
           @ClusterName = clustername
           @Region = region
@@ -2188,6 +2200,8 @@ module TencentCloud
           @ElasticTpsRatio = elastictpsratio
           @MaxRedeliverCount = maxredelivercount
           @ConsumerTimeout = consumertimeout
+          @StoreEncryptEnabled = storeencryptenabled
+          @KmsKeyId = kmskeyid
         end
 
         def deserialize(params)
@@ -2237,6 +2251,8 @@ module TencentCloud
           @ElasticTpsRatio = params['ElasticTpsRatio']
           @MaxRedeliverCount = params['MaxRedeliverCount']
           @ConsumerTimeout = params['ConsumerTimeout']
+          @StoreEncryptEnabled = params['StoreEncryptEnabled']
+          @KmsKeyId = params['KmsKeyId']
         end
       end
 
@@ -2621,25 +2637,37 @@ module TencentCloud
 
       # 公网访问信息
       class RabbitMQServerlessAccessInfo < TencentCloud::Common::AbstractModel
-        # @param PublicAccessEndpoint: 公网域名
+        # @param PublicAccessEndpoint: <p>公网域名</p>
         # @type PublicAccessEndpoint: String
-        # @param PublicDataStreamStatus: 公网状态
+        # @param PublicDataStreamStatus: <p>公网状态</p>
         # @type PublicDataStreamStatus: String
-        # @param PublicClbId: 公网CLB实例ID
+        # @param PublicClbId: <p>公网CLB实例ID</p>
         # @type PublicClbId: String
+        # @param TlsPublicClbId: <p>tls端口绑定的clb</p>
+        # @type TlsPublicClbId: String
+        # @param TlsPublicAccessEndpoint: <p>tls公网接入点</p>
+        # @type TlsPublicAccessEndpoint: String
+        # @param TlsPublicDataStreamStatus: <p>tls公网接入点状态</p>
+        # @type TlsPublicDataStreamStatus: String
 
-        attr_accessor :PublicAccessEndpoint, :PublicDataStreamStatus, :PublicClbId
+        attr_accessor :PublicAccessEndpoint, :PublicDataStreamStatus, :PublicClbId, :TlsPublicClbId, :TlsPublicAccessEndpoint, :TlsPublicDataStreamStatus
 
-        def initialize(publicaccessendpoint=nil, publicdatastreamstatus=nil, publicclbid=nil)
+        def initialize(publicaccessendpoint=nil, publicdatastreamstatus=nil, publicclbid=nil, tlspublicclbid=nil, tlspublicaccessendpoint=nil, tlspublicdatastreamstatus=nil)
           @PublicAccessEndpoint = publicaccessendpoint
           @PublicDataStreamStatus = publicdatastreamstatus
           @PublicClbId = publicclbid
+          @TlsPublicClbId = tlspublicclbid
+          @TlsPublicAccessEndpoint = tlspublicaccessendpoint
+          @TlsPublicDataStreamStatus = tlspublicdatastreamstatus
         end
 
         def deserialize(params)
           @PublicAccessEndpoint = params['PublicAccessEndpoint']
           @PublicDataStreamStatus = params['PublicDataStreamStatus']
           @PublicClbId = params['PublicClbId']
+          @TlsPublicClbId = params['TlsPublicClbId']
+          @TlsPublicAccessEndpoint = params['TlsPublicAccessEndpoint']
+          @TlsPublicDataStreamStatus = params['TlsPublicDataStreamStatus']
         end
       end
 
@@ -2685,54 +2713,56 @@ module TencentCloud
 
       # rabbitmq serverless 实例
       class RabbitMQServerlessInstance < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例Id
+        # @param InstanceId: <p>实例Id</p>
         # @type InstanceId: String
-        # @param InstanceName: 实例名称
+        # @param InstanceName: <p>实例名称</p>
         # @type InstanceName: String
-        # @param InstanceVersion: 实例版本号
+        # @param InstanceVersion: <p>实例版本号</p>
         # @type InstanceVersion: String
-        # @param Status: 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+        # @param Status: <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
         # @type Status: Integer
-        # @param MaxTps: TPS
+        # @param MaxTps: <p>TPS</p>
         # @type MaxTps: Integer
-        # @param MaxBandWidth: 带宽
+        # @param MaxBandWidth: <p>带宽</p>
         # @type MaxBandWidth: Integer
-        # @param ExpireTime: 集群过期时间
+        # @param ExpireTime: <p>集群过期时间</p>
         # @type ExpireTime: Integer
-        # @param AutoRenewFlag: 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+        # @param AutoRenewFlag: <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
         # @type AutoRenewFlag: Integer
-        # @param PayMode: 0-后付费，1-预付费
+        # @param PayMode: <p>0-后付费，1-预付费</p>
         # @type PayMode: Integer
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
-        # @param SpecName: 集群规格
+        # @param SpecName: <p>集群规格</p>
         # @type SpecName: String
-        # @param ExceptionInformation: 异常信息
+        # @param ExceptionInformation: <p>异常信息</p>
         # @type ExceptionInformation: String
-        # @param PublicAccessEndpoint: 公网接入点
+        # @param PublicAccessEndpoint: <p>公网接入点</p>
         # @type PublicAccessEndpoint: String
-        # @param Vpcs: 私有网络接入点
+        # @param Vpcs: <p>私有网络接入点</p>
         # @type Vpcs: Array
-        # @param ClusterStatus: 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+        # @param ClusterStatus: <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
         # @type ClusterStatus: Integer
-        # @param InstanceType: 集群类型：1
+        # @param InstanceType: <p>集群类型：1</p>
         # @type InstanceType: Integer
-        # @param CreateTime: 过期时间
+        # @param CreateTime: <p>过期时间</p>
         # @type CreateTime: Integer
-        # @param NodeCount: 为了兼容托管版，固定值 0
+        # @param NodeCount: <p>为了兼容托管版，固定值 0</p>
         # @type NodeCount: Integer
-        # @param MaxStorage: 为了兼容托管版，固定值 0
+        # @param MaxStorage: <p>为了兼容托管版，固定值 0</p>
         # @type MaxStorage: Integer
-        # @param IsolatedTime: 隔离时间
+        # @param IsolatedTime: <p>隔离时间</p>
         # @type IsolatedTime: Integer
-        # @param ServerlessExt: Serverless 扩展字段
+        # @param ServerlessExt: <p>Serverless 扩展字段</p>
         # @type ServerlessExt: String
-        # @param Tags: 实例标签列表
+        # @param Tags: <p>实例标签列表</p>
         # @type Tags: Array
+        # @param TlsPublicAccessEndpoint: <p>公网TLS接入点</p>
+        # @type TlsPublicAccessEndpoint: String
 
-        attr_accessor :InstanceId, :InstanceName, :InstanceVersion, :Status, :MaxTps, :MaxBandWidth, :ExpireTime, :AutoRenewFlag, :PayMode, :Remark, :SpecName, :ExceptionInformation, :PublicAccessEndpoint, :Vpcs, :ClusterStatus, :InstanceType, :CreateTime, :NodeCount, :MaxStorage, :IsolatedTime, :ServerlessExt, :Tags
+        attr_accessor :InstanceId, :InstanceName, :InstanceVersion, :Status, :MaxTps, :MaxBandWidth, :ExpireTime, :AutoRenewFlag, :PayMode, :Remark, :SpecName, :ExceptionInformation, :PublicAccessEndpoint, :Vpcs, :ClusterStatus, :InstanceType, :CreateTime, :NodeCount, :MaxStorage, :IsolatedTime, :ServerlessExt, :Tags, :TlsPublicAccessEndpoint
 
-        def initialize(instanceid=nil, instancename=nil, instanceversion=nil, status=nil, maxtps=nil, maxbandwidth=nil, expiretime=nil, autorenewflag=nil, paymode=nil, remark=nil, specname=nil, exceptioninformation=nil, publicaccessendpoint=nil, vpcs=nil, clusterstatus=nil, instancetype=nil, createtime=nil, nodecount=nil, maxstorage=nil, isolatedtime=nil, serverlessext=nil, tags=nil)
+        def initialize(instanceid=nil, instancename=nil, instanceversion=nil, status=nil, maxtps=nil, maxbandwidth=nil, expiretime=nil, autorenewflag=nil, paymode=nil, remark=nil, specname=nil, exceptioninformation=nil, publicaccessendpoint=nil, vpcs=nil, clusterstatus=nil, instancetype=nil, createtime=nil, nodecount=nil, maxstorage=nil, isolatedtime=nil, serverlessext=nil, tags=nil, tlspublicaccessendpoint=nil)
           @InstanceId = instanceid
           @InstanceName = instancename
           @InstanceVersion = instanceversion
@@ -2755,6 +2785,7 @@ module TencentCloud
           @IsolatedTime = isolatedtime
           @ServerlessExt = serverlessext
           @Tags = tags
+          @TlsPublicAccessEndpoint = tlspublicaccessendpoint
         end
 
         def deserialize(params)
@@ -2794,6 +2825,7 @@ module TencentCloud
               @Tags << rabbitmqserverlesstag_tmp
             end
           end
+          @TlsPublicAccessEndpoint = params['TlsPublicAccessEndpoint']
         end
       end
 

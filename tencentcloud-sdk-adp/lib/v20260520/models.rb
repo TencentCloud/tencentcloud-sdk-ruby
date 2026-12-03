@@ -4084,6 +4084,50 @@ module TencentCloud
         end
       end
 
+      # 消息斜杠命令
+      class CommandExecutionInfo < TencentCloud::Common::AbstractModel
+        # @param Args: <p>命令参数；一期为空</p>
+        # @type Args: String
+        # @param Name: <p>命令名，一期仅支持 goal</p>
+        # @type Name: String
+        # @param Status: <p>命令执行状态</p><p>枚举值：</p><ul><li>0： 未指定</li><li>1： 执行中：创建目标后进入执行状态</li><li>2： 已暂停：用户停止生成</li><li>3： 已完成：模型标记目标已达成</li><li>4： 已阻塞：模型标记遇到阻塞或系统熔断</li><li>5： 预算耗尽：执行步数预算耗尽</li><li>6： 失败：Run 执行出错或被审核中断</li></ul>
+        # @type Status: Integer
+        # @param Reason: <p>命令结束原因</p>
+        # @type Reason: String
+        # @param Round: <p>命令运行步数</p>
+        # @type Round: Integer
+        # @param StartTime: <p>命令开始时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type StartTime: String
+        # @param EndTime: <p>命令结束时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type EndTime: String
+        # @param ElapsedMs: <p>命令耗时（毫秒）</p>
+        # @type ElapsedMs: String
+
+        attr_accessor :Args, :Name, :Status, :Reason, :Round, :StartTime, :EndTime, :ElapsedMs
+
+        def initialize(args=nil, name=nil, status=nil, reason=nil, round=nil, starttime=nil, endtime=nil, elapsedms=nil)
+          @Args = args
+          @Name = name
+          @Status = status
+          @Reason = reason
+          @Round = round
+          @StartTime = starttime
+          @EndTime = endtime
+          @ElapsedMs = elapsedms
+        end
+
+        def deserialize(params)
+          @Args = params['Args']
+          @Name = params['Name']
+          @Status = params['Status']
+          @Reason = params['Reason']
+          @Round = params['Round']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @ElapsedMs = params['ElapsedMs']
+        end
+      end
+
       # ComplexBilling
       class ComplexBilling < TencentCloud::Common::AbstractModel
         # @param ComplexList: <p>复合计费列表</p>
@@ -4528,6 +4572,9 @@ module TencentCloud
         # @param File: <p>文件信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type File: :class:`Tencentcloud::Adp.v20260520.models.ConversationFileInfo`
+        # @param McpApp: <p>MCP-APP调用信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type McpApp: :class:`Tencentcloud::Adp.v20260520.models.ConversationMcpApp`
         # @param OptionCardList: <p>选项卡列表</p>
         # @type OptionCardList: Array
         # @param OptionCards: <p>选项卡列表</p>
@@ -4562,13 +4609,13 @@ module TencentCloud
         # @param WorkflowInput: <p>工作流输入参数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WorkflowInput: String
-        # @param McpApp: <p>MCP-APP调用信息</p>
+        # @param SecureInput: <p>安全输入组件</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type McpApp: :class:`Tencentcloud::Adp.v20260520.models.ConversationMcpApp`
+        # @type SecureInput: :class:`Tencentcloud::Adp.v20260520.models.ConversationSecureInput`
 
-        attr_accessor :Text, :Type, :CustomParamList, :CustomParams, :CustomVariablesData, :EnterpriseCharts, :File, :OptionCardList, :OptionCards, :OptionMode, :Questionnaire, :QuoteInfoList, :QuoteInfos, :ReferenceList, :References, :RelatedRecordId, :TaskList, :Tasks, :Widget, :WidgetAction, :WorkflowInput, :McpApp
+        attr_accessor :Text, :Type, :CustomParamList, :CustomParams, :CustomVariablesData, :EnterpriseCharts, :File, :McpApp, :OptionCardList, :OptionCards, :OptionMode, :Questionnaire, :QuoteInfoList, :QuoteInfos, :ReferenceList, :References, :RelatedRecordId, :TaskList, :Tasks, :Widget, :WidgetAction, :WorkflowInput, :SecureInput
 
-        def initialize(text=nil, type=nil, customparamlist=nil, customparams=nil, customvariablesdata=nil, enterprisecharts=nil, file=nil, optioncardlist=nil, optioncards=nil, optionmode=nil, questionnaire=nil, quoteinfolist=nil, quoteinfos=nil, referencelist=nil, references=nil, relatedrecordid=nil, tasklist=nil, tasks=nil, widget=nil, widgetaction=nil, workflowinput=nil, mcpapp=nil)
+        def initialize(text=nil, type=nil, customparamlist=nil, customparams=nil, customvariablesdata=nil, enterprisecharts=nil, file=nil, mcpapp=nil, optioncardlist=nil, optioncards=nil, optionmode=nil, questionnaire=nil, quoteinfolist=nil, quoteinfos=nil, referencelist=nil, references=nil, relatedrecordid=nil, tasklist=nil, tasks=nil, widget=nil, widgetaction=nil, workflowinput=nil, secureinput=nil)
           @Text = text
           @Type = type
           @CustomParamList = customparamlist
@@ -4576,6 +4623,7 @@ module TencentCloud
           @CustomVariablesData = customvariablesdata
           @EnterpriseCharts = enterprisecharts
           @File = file
+          @McpApp = mcpapp
           @OptionCardList = optioncardlist
           @OptionCards = optioncards
           @OptionMode = optionmode
@@ -4590,7 +4638,7 @@ module TencentCloud
           @Widget = widget
           @WidgetAction = widgetaction
           @WorkflowInput = workflowinput
-          @McpApp = mcpapp
+          @SecureInput = secureinput
         end
 
         def deserialize(params)
@@ -4603,6 +4651,10 @@ module TencentCloud
           unless params['File'].nil?
             @File = ConversationFileInfo.new
             @File.deserialize(params['File'])
+          end
+          unless params['McpApp'].nil?
+            @McpApp = ConversationMcpApp.new
+            @McpApp.deserialize(params['McpApp'])
           end
           @OptionCardList = params['OptionCardList']
           @OptionCards = params['OptionCards']
@@ -4669,9 +4721,9 @@ module TencentCloud
             @WidgetAction.deserialize(params['WidgetAction'])
           end
           @WorkflowInput = params['WorkflowInput']
-          unless params['McpApp'].nil?
-            @McpApp = ConversationMcpApp.new
-            @McpApp.deserialize(params['McpApp'])
+          unless params['SecureInput'].nil?
+            @SecureInput = ConversationSecureInput.new
+            @SecureInput.deserialize(params['SecureInput'])
           end
         end
       end
@@ -4778,22 +4830,22 @@ module TencentCloud
         # @type FileType: String
         # @param FileUrl: <p>文件下载链接</p>
         # @type FileUrl: String
-        # @param LocalPath: <p>文件在沙箱中的原始路径</p>
-        # @type LocalPath: String
         # @param AuditStatus: <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
         # @type AuditStatus: Integer
+        # @param LocalPath: <p>文件在沙箱中的原始路径</p>
+        # @type LocalPath: String
 
-        attr_accessor :CreateTime, :DocId, :FileName, :FileSize, :FileType, :FileUrl, :LocalPath, :AuditStatus
+        attr_accessor :CreateTime, :DocId, :FileName, :FileSize, :FileType, :FileUrl, :AuditStatus, :LocalPath
 
-        def initialize(createtime=nil, docid=nil, filename=nil, filesize=nil, filetype=nil, fileurl=nil, localpath=nil, auditstatus=nil)
+        def initialize(createtime=nil, docid=nil, filename=nil, filesize=nil, filetype=nil, fileurl=nil, auditstatus=nil, localpath=nil)
           @CreateTime = createtime
           @DocId = docid
           @FileName = filename
           @FileSize = filesize
           @FileType = filetype
           @FileUrl = fileurl
-          @LocalPath = localpath
           @AuditStatus = auditstatus
+          @LocalPath = localpath
         end
 
         def deserialize(params)
@@ -4803,8 +4855,8 @@ module TencentCloud
           @FileSize = params['FileSize']
           @FileType = params['FileType']
           @FileUrl = params['FileUrl']
-          @LocalPath = params['LocalPath']
           @AuditStatus = params['AuditStatus']
+          @LocalPath = params['LocalPath']
         end
       end
 
@@ -4943,12 +4995,18 @@ module TencentCloud
         # @type CanFeedback: Boolean
         # @param CanRate: <p>是否可以点赞点踩</p>
         # @type CanRate: Boolean
+        # @param CommandExecutionInfo: <p>命令执行信息</p>
+        # @type CommandExecutionInfo: Array
         # @param EndTime: <p>消息处理开始时间戳（毫秒）</p>
         # @type EndTime: String
         # @param HasRead: <p>是否已读</p>
         # @type HasRead: Boolean
         # @param IsModelGenerated: <p>是否大模型生成</p>
         # @type IsModelGenerated: Boolean
+        # @param IsSubAgent: <p>是否是子 Agent 的消息</p>
+        # @type IsSubAgent: Boolean
+        # @param IsTeammate: <p>是否是 Agent Team 模式下的 teammate 成员</p>
+        # @type IsTeammate: Boolean
         # @param ReasonList: <p>用户反馈标签列表</p>
         # @type ReasonList: Array
         # @param ReplyMethod: <p>回复方式</p>
@@ -4957,20 +5015,18 @@ module TencentCloud
         # @type Score: Integer
         # @param SubAgentRunId: <p>子 Agent 运行 Id</p>
         # @type SubAgentRunId: String
-        # @param IsSubAgent: <p>是否是子 Agent 的消息</p>
-        # @type IsSubAgent: Boolean
         # @param SubAgentThreadId: <p>子 Agent 线程 ID</p>
         # @type SubAgentThreadId: String
-        # @param IsTeammate: <p>是否是 Agent Team 模式下的 teammate 成员</p>
-        # @type IsTeammate: Boolean
         # @param TeammateName: <p>Agent Team 模式下的 teammate 名称</p>
         # @type TeammateName: String
         # @param WorkflowNodeName: <p>工作流节点名称</p>
         # @type WorkflowNodeName: String
+        # @param ToolDescription: <p>工具描述</p>
+        # @type ToolDescription: String
 
-        attr_accessor :AgentIcon, :AgentName, :Elapsed, :ParentMessageId, :RelatedRecordId, :StartTime, :ToolIcon, :ToolName, :TraceId, :CanFeedback, :CanRate, :EndTime, :HasRead, :IsModelGenerated, :ReasonList, :ReplyMethod, :Score, :SubAgentRunId, :IsSubAgent, :SubAgentThreadId, :IsTeammate, :TeammateName, :WorkflowNodeName
+        attr_accessor :AgentIcon, :AgentName, :Elapsed, :ParentMessageId, :RelatedRecordId, :StartTime, :ToolIcon, :ToolName, :TraceId, :CanFeedback, :CanRate, :CommandExecutionInfo, :EndTime, :HasRead, :IsModelGenerated, :IsSubAgent, :IsTeammate, :ReasonList, :ReplyMethod, :Score, :SubAgentRunId, :SubAgentThreadId, :TeammateName, :WorkflowNodeName, :ToolDescription
 
-        def initialize(agenticon=nil, agentname=nil, elapsed=nil, parentmessageid=nil, relatedrecordid=nil, starttime=nil, toolicon=nil, toolname=nil, traceid=nil, canfeedback=nil, canrate=nil, endtime=nil, hasread=nil, ismodelgenerated=nil, reasonlist=nil, replymethod=nil, score=nil, subagentrunid=nil, issubagent=nil, subagentthreadid=nil, isteammate=nil, teammatename=nil, workflownodename=nil)
+        def initialize(agenticon=nil, agentname=nil, elapsed=nil, parentmessageid=nil, relatedrecordid=nil, starttime=nil, toolicon=nil, toolname=nil, traceid=nil, canfeedback=nil, canrate=nil, commandexecutioninfo=nil, endtime=nil, hasread=nil, ismodelgenerated=nil, issubagent=nil, isteammate=nil, reasonlist=nil, replymethod=nil, score=nil, subagentrunid=nil, subagentthreadid=nil, teammatename=nil, workflownodename=nil, tooldescription=nil)
           @AgentIcon = agenticon
           @AgentName = agentname
           @Elapsed = elapsed
@@ -4982,18 +5038,20 @@ module TencentCloud
           @TraceId = traceid
           @CanFeedback = canfeedback
           @CanRate = canrate
+          @CommandExecutionInfo = commandexecutioninfo
           @EndTime = endtime
           @HasRead = hasread
           @IsModelGenerated = ismodelgenerated
+          @IsSubAgent = issubagent
+          @IsTeammate = isteammate
           @ReasonList = reasonlist
           @ReplyMethod = replymethod
           @Score = score
           @SubAgentRunId = subagentrunid
-          @IsSubAgent = issubagent
           @SubAgentThreadId = subagentthreadid
-          @IsTeammate = isteammate
           @TeammateName = teammatename
           @WorkflowNodeName = workflownodename
+          @ToolDescription = tooldescription
         end
 
         def deserialize(params)
@@ -5008,18 +5066,27 @@ module TencentCloud
           @TraceId = params['TraceId']
           @CanFeedback = params['CanFeedback']
           @CanRate = params['CanRate']
+          unless params['CommandExecutionInfo'].nil?
+            @CommandExecutionInfo = []
+            params['CommandExecutionInfo'].each do |i|
+              commandexecutioninfo_tmp = CommandExecutionInfo.new
+              commandexecutioninfo_tmp.deserialize(i)
+              @CommandExecutionInfo << commandexecutioninfo_tmp
+            end
+          end
           @EndTime = params['EndTime']
           @HasRead = params['HasRead']
           @IsModelGenerated = params['IsModelGenerated']
+          @IsSubAgent = params['IsSubAgent']
+          @IsTeammate = params['IsTeammate']
           @ReasonList = params['ReasonList']
           @ReplyMethod = params['ReplyMethod']
           @Score = params['Score']
           @SubAgentRunId = params['SubAgentRunId']
-          @IsSubAgent = params['IsSubAgent']
           @SubAgentThreadId = params['SubAgentThreadId']
-          @IsTeammate = params['IsTeammate']
           @TeammateName = params['TeammateName']
           @WorkflowNodeName = params['WorkflowNodeName']
+          @ToolDescription = params['ToolDescription']
         end
       end
 
@@ -5362,6 +5429,65 @@ module TencentCloud
         def deserialize(params)
           @ResetTime = params['ResetTime']
           @ResetThroughRecordId = params['ResetThroughRecordId']
+        end
+      end
+
+      # 安全输入组件
+      class ConversationSecureInput < TencentCloud::Common::AbstractModel
+        # @param Title: <p>安全输入组件标题</p>
+        # @type Title: String
+        # @param ItemList: <p>安全输入项</p>
+        # @type ItemList: Array
+
+        attr_accessor :Title, :ItemList
+
+        def initialize(title=nil, itemlist=nil)
+          @Title = title
+          @ItemList = itemlist
+        end
+
+        def deserialize(params)
+          @Title = params['Title']
+          unless params['ItemList'].nil?
+            @ItemList = []
+            params['ItemList'].each do |i|
+              conversationsecureinputitem_tmp = ConversationSecureInputItem.new
+              conversationsecureinputitem_tmp.deserialize(i)
+              @ItemList << conversationsecureinputitem_tmp
+            end
+          end
+        end
+      end
+
+      # 安全输入项目
+      class ConversationSecureInputItem < TencentCloud::Common::AbstractModel
+        # @param Key: <p>安全输入项Key</p>
+        # @type Key: String
+        # @param Label: <p>安全输入项显示名称</p>
+        # @type Label: String
+        # @param Description: <p>安全输入项描述</p>
+        # @type Description: String
+        # @param Value: <p>安全输入项值</p>
+        # @type Value: String
+        # @param IsRequired: <p>是否必填</p>
+        # @type IsRequired: Boolean
+
+        attr_accessor :Key, :Label, :Description, :Value, :IsRequired
+
+        def initialize(key=nil, label=nil, description=nil, value=nil, isrequired=nil)
+          @Key = key
+          @Label = label
+          @Description = description
+          @Value = value
+          @IsRequired = isrequired
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Label = params['Label']
+          @Description = params['Description']
+          @Value = params['Value']
+          @IsRequired = params['IsRequired']
         end
       end
 
@@ -6933,7 +7059,7 @@ module TencentCloud
 
       # 数据库检索配置
       class DBRetrievalConfig < TencentCloud::Common::AbstractModel
-        # @param Enabled: <p>是否启用</p>
+        # @param Enabled: 是否启用
         # @type Enabled: Boolean
 
         attr_accessor :Enabled
@@ -10881,6 +11007,53 @@ module TencentCloud
         end
       end
 
+      # DescribeResourceUsageList请求参数结构体
+      class DescribeResourceUsageListRequest < TencentCloud::Common::AbstractModel
+        # @param SpaceId: <p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>
+        # @type SpaceId: String
+
+        attr_accessor :SpaceId
+
+        def initialize(spaceid=nil)
+          @SpaceId = spaceid
+        end
+
+        def deserialize(params)
+          @SpaceId = params['SpaceId']
+        end
+      end
+
+      # DescribeResourceUsageList返回参数结构体
+      class DescribeResourceUsageListResponse < TencentCloud::Common::AbstractModel
+        # @param ResourceUsage: <p>各项资源的配额与用量；每条记录均带资源类型（ResourceType）与计量单位（ResourceUnit），未购买的资源配额为 0</p>
+        # @type ResourceUsage: Array
+        # @param TotalCount: <p>包数量</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ResourceUsage, :TotalCount, :RequestId
+
+        def initialize(resourceusage=nil, totalcount=nil, requestid=nil)
+          @ResourceUsage = resourceusage
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ResourceUsage'].nil?
+            @ResourceUsage = []
+            params['ResourceUsage'].each do |i|
+              resourceusage_tmp = ResourceUsage.new
+              resourceusage_tmp.deserialize(i)
+              @ResourceUsage << resourceusage_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeSkillCategoryList请求参数结构体
       class DescribeSkillCategoryListRequest < TencentCloud::Common::AbstractModel
 
@@ -12129,11 +12302,11 @@ module TencentCloud
 
       # 文档检索配置
       class DocRetrievalConfig < TencentCloud::Common::AbstractModel
-        # @param Confidence: <p>置信度阈值</p>
+        # @param Confidence: 置信度阈值
         # @type Confidence: Float
-        # @param Enabled: <p>是否启用</p>
+        # @param Enabled: 是否启用
         # @type Enabled: Boolean
-        # @param TopN: <p>返回前 N 条</p>
+        # @param TopN: 返回前 N 条
         # @type TopN: Integer
 
         attr_accessor :Confidence, :Enabled, :TopN
@@ -12423,7 +12596,7 @@ module TencentCloud
 
       # 时效性检索增强配置
       class ExpirationAwareness < TencentCloud::Common::AbstractModel
-        # @param Enabled: <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+        # @param Enabled: 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
         # @type Enabled: Boolean
 
         attr_accessor :Enabled
@@ -12779,7 +12952,7 @@ module TencentCloud
 
       # 最终 rerank 配置
       class FinalRerankConfig < TencentCloud::Common::AbstractModel
-        # @param ModelName: <p>模型名称</p>
+        # @param ModelName: 模型名称
         # @type ModelName: String
 
         attr_accessor :ModelName
@@ -12790,6 +12963,22 @@ module TencentCloud
 
         def deserialize(params)
           @ModelName = params['ModelName']
+        end
+      end
+
+      # 定义工具的默认值
+      class FixedValue < TencentCloud::Common::AbstractModel
+        # @param Value: <p>固定值</p>
+        # @type Value: String
+
+        attr_accessor :Value
+
+        def initialize(value=nil)
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Value = params['Value']
         end
       end
 
@@ -12815,7 +13004,7 @@ module TencentCloud
 
       # GraphRAG 配置
       class GraphRAG < TencentCloud::Common::AbstractModel
-        # @param Enabled: <p>是否启用</p>
+        # @param Enabled: 是否启用
         # @type Enabled: Boolean
 
         attr_accessor :Enabled
@@ -13170,29 +13359,29 @@ module TencentCloud
 
       # 单个知识库检索配置
       class KBRetrievalConfig < TencentCloud::Common::AbstractModel
-        # @param DbRetrievalConfig: <p>数据库检索配置</p>
+        # @param DbRetrievalConfig: 数据库检索配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DbRetrievalConfig: :class:`Tencentcloud::Adp.v20260520.models.DBRetrievalConfig`
-        # @param DocRetrievalConfig: <p>文档检索配置</p>
+        # @param DocRetrievalConfig: 文档检索配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DocRetrievalConfig: :class:`Tencentcloud::Adp.v20260520.models.DocRetrievalConfig`
-        # @param KbId: <p>知识库 ID</p>
+        # @param KbId: 知识库 ID
         # @type KbId: String
-        # @param OptionConfig: <p>检索可选配置</p>
+        # @param OptionConfig: 检索可选配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type OptionConfig: :class:`Tencentcloud::Adp.v20260520.models.RetrievalOption`
-        # @param QaRetrievalConfig: <p>QA 检索配置</p>
+        # @param QaRetrievalConfig: QA 检索配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type QaRetrievalConfig: :class:`Tencentcloud::Adp.v20260520.models.QARetrievalConfig`
-        # @param RerankConfig: <p>rerank 配置</p>
+        # @param RerankConfig: rerank 配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RerankConfig: :class:`Tencentcloud::Adp.v20260520.models.RerankConfig`
-        # @param SearchFilterConfig: <p>检索过滤配置</p>
+        # @param SearchFilterConfig: 检索过滤配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SearchFilterConfig: :class:`Tencentcloud::Adp.v20260520.models.SearchFilterConfig`
-        # @param StrategyType: <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+        # @param StrategyType: 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
         # @type StrategyType: Integer
-        # @param TextToSqlModel: <p>text2sql 模型</p>
+        # @param TextToSqlModel: text2sql 模型
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TextToSqlModel: :class:`Tencentcloud::Adp.v20260520.models.ModelDetailInfo`
 
@@ -16375,6 +16564,36 @@ module TencentCloud
         end
       end
 
+      # 工具入参配置
+      class ParamValueConfig < TencentCloud::Common::AbstractModel
+        # @param ParamValueSource: <p>参数配置来源</p><p>取值范围：[0, 2]</p><p>默认值：1</p><p>用户指定数据来源</p>
+        # @type ParamValueSource: Integer
+        # @param FixedValue: <p>用户指定数据</p>
+        # @type FixedValue: :class:`Tencentcloud::Adp.v20260520.models.FixedValue`
+        # @param SystemVariable: <p>系统参数来源</p>
+        # @type SystemVariable: :class:`Tencentcloud::Adp.v20260520.models.SystemVariable`
+
+        attr_accessor :ParamValueSource, :FixedValue, :SystemVariable
+
+        def initialize(paramvaluesource=nil, fixedvalue=nil, systemvariable=nil)
+          @ParamValueSource = paramvaluesource
+          @FixedValue = fixedvalue
+          @SystemVariable = systemvariable
+        end
+
+        def deserialize(params)
+          @ParamValueSource = params['ParamValueSource']
+          unless params['FixedValue'].nil?
+            @FixedValue = FixedValue.new
+            @FixedValue.deserialize(params['FixedValue'])
+          end
+          unless params['SystemVariable'].nil?
+            @SystemVariable = SystemVariable.new
+            @SystemVariable.deserialize(params['SystemVariable'])
+          end
+        end
+      end
+
       # PauseAppTrigger请求参数结构体
       class PauseAppTriggerRequest < TencentCloud::Common::AbstractModel
         # @param AppId: <p>应用ID</p>
@@ -16596,22 +16815,26 @@ module TencentCloud
 
       # MCP插件参数信息
       class PluginParam < TencentCloud::Common::AbstractModel
-        # @param IsGlobalHidden: 参数配置是否隐藏不可见
+        # @param IsGlobalHidden: <p>参数配置是否隐藏不可见</p>
         # @type IsGlobalHidden: Boolean
-        # @param IsRequired: 参数是否必填
+        # @param IsRequired: <p>参数是否必填</p>
         # @type IsRequired: Boolean
-        # @param Name: 参数名称
+        # @param Name: <p>参数名称</p>
         # @type Name: String
-        # @param Value: 参数值
+        # @param Value: <p>参数值</p>
         # @type Value: String
+        # @param DefaultValueConfig: <p>默认值配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultValueConfig: :class:`Tencentcloud::Adp.v20260520.models.ParamValueConfig`
 
-        attr_accessor :IsGlobalHidden, :IsRequired, :Name, :Value
+        attr_accessor :IsGlobalHidden, :IsRequired, :Name, :Value, :DefaultValueConfig
 
-        def initialize(isglobalhidden=nil, isrequired=nil, name=nil, value=nil)
+        def initialize(isglobalhidden=nil, isrequired=nil, name=nil, value=nil, defaultvalueconfig=nil)
           @IsGlobalHidden = isglobalhidden
           @IsRequired = isrequired
           @Name = name
           @Value = value
+          @DefaultValueConfig = defaultvalueconfig
         end
 
         def deserialize(params)
@@ -16619,6 +16842,10 @@ module TencentCloud
           @IsRequired = params['IsRequired']
           @Name = params['Name']
           @Value = params['Value']
+          unless params['DefaultValueConfig'].nil?
+            @DefaultValueConfig = ParamValueConfig.new
+            @DefaultValueConfig.deserialize(params['DefaultValueConfig'])
+          end
         end
       end
 
@@ -17385,11 +17612,11 @@ module TencentCloud
 
       # QA 检索配置
       class QARetrievalConfig < TencentCloud::Common::AbstractModel
-        # @param Confidence: <p>置信度阈值</p>
+        # @param Confidence: 置信度阈值
         # @type Confidence: Float
-        # @param Enabled: <p>是否启用</p>
+        # @param Enabled: 是否启用
         # @type Enabled: Boolean
-        # @param TopN: <p>返回前 N 条</p>
+        # @param TopN: 返回前 N 条
         # @type TopN: Integer
 
         attr_accessor :Confidence, :Enabled, :TopN
@@ -17879,10 +18106,13 @@ module TencentCloud
         # @type SubParams: Array
         # @param Type: <table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>PARAM_TYPE_STRING</td><td>0</td><td>字符串</td></tr><tr><td>PARAM_TYPE_INT</td><td>1</td><td>整数</td></tr><tr><td>PARAM_TYPE_FLOAT</td><td>2</td><td>浮点数</td></tr><tr><td>PARAM_TYPE_BOOL</td><td>3</td><td>布尔值</td></tr><tr><td>PARAM_TYPE_OBJECT</td><td>4</td><td>对象</td></tr><tr><td>PARAM_TYPE_ARRAY_STRING</td><td>5</td><td>字符串数组</td></tr><tr><td>PARAM_TYPE_ARRAY_INT</td><td>6</td><td>整数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_FLOAT</td><td>7</td><td>浮点数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_BOOL</td><td>8</td><td>布尔值数组</td></tr><tr><td>PARAM_TYPE_ARRAY_OBJECT</td><td>9</td><td>对象数组</td></tr><tr><td>PARAM_TYPE_ARRAY_ARRAY</td><td>20</td><td>数组嵌套</td></tr><tr><td>PARAM_TYPE_NULL</td><td>99</td><td>空值</td></tr><tr><td>PARAM_TYPE_UNSPECIFIED</td><td>100</td><td>未指定类型，用于OneOf和AnyOf场景</td></tr></tbody></table>
         # @type Type: Integer
+        # @param DefaultValueConfig: <p>默认值配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultValueConfig: :class:`Tencentcloud::Adp.v20260520.models.ParamValueConfig`
 
-        attr_accessor :AnyOf, :DefaultValue, :Description, :IsGlobalHidden, :IsRequired, :Name, :OneOf, :SubParams, :Type
+        attr_accessor :AnyOf, :DefaultValue, :Description, :IsGlobalHidden, :IsRequired, :Name, :OneOf, :SubParams, :Type, :DefaultValueConfig
 
-        def initialize(anyof=nil, defaultvalue=nil, description=nil, isglobalhidden=nil, isrequired=nil, name=nil, oneof=nil, subparams=nil, type=nil)
+        def initialize(anyof=nil, defaultvalue=nil, description=nil, isglobalhidden=nil, isrequired=nil, name=nil, oneof=nil, subparams=nil, type=nil, defaultvalueconfig=nil)
           @AnyOf = anyof
           @DefaultValue = defaultvalue
           @Description = description
@@ -17892,6 +18122,7 @@ module TencentCloud
           @OneOf = oneof
           @SubParams = subparams
           @Type = type
+          @DefaultValueConfig = defaultvalueconfig
         end
 
         def deserialize(params)
@@ -17925,14 +18156,18 @@ module TencentCloud
             end
           end
           @Type = params['Type']
+          unless params['DefaultValueConfig'].nil?
+            @DefaultValueConfig = ParamValueConfig.new
+            @DefaultValueConfig.deserialize(params['DefaultValueConfig'])
+          end
         end
       end
 
       # 重排配置
       class RerankConfig < TencentCloud::Common::AbstractModel
-        # @param Enabled: <p>是否启用</p>
+        # @param Enabled: 是否启用
         # @type Enabled: Boolean
-        # @param ModelName: <p>模型名称</p>
+        # @param ModelName: 模型名称
         # @type ModelName: String
 
         attr_accessor :Enabled, :ModelName
@@ -18080,6 +18315,46 @@ module TencentCloud
         end
       end
 
+      # 单项计费资源的配额与用量
+      class ResourceUsage < TencentCloud::Common::AbstractModel
+        # @param ExpiringQuota: <p>最近7天即将到期的额度</p><p>单位：无</p><p>默认值：0</p>
+        # @type ExpiringQuota: Float
+        # @param Quota: <p>配额上限；未购买时为 0；IsUnlimited 为 true 时该值无意义</p>
+        # @type Quota: Float
+        # @param Unit: <p>计量单位，同时决定 Quota/Used 的取值范围；枚举值：RESOURCE_UNIT_COUNT(1) 个、RESOURCE_UNIT_BYTE(2) 字节、RESOURCE_UNIT_PU(3) PU（仅此单位允许小数）、RESOURCE_UNIT_QPM(4) 次/分钟、RESOURCE_UNIT_TPM(5) token/分钟、RESOURCE_UNIT_CONCURRENCY(6) 并发路数、RESOURCE_UNIT_COMPUTE_UNIT(7) 计算单元</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>RESOURCE_UNIT_UNSPECIFIED</td><td>0</td><td>未指定</td></tr><tr><td>RESOURCE_UNIT_COUNT</td><td>1</td><td>个（成员、空间、应用、共享知识库数量等）</td></tr><tr><td>RESOURCE_UNIT_BYTE</td><td>2</td><td>字节（知识库容量、云盘容量）</td></tr><tr><td>RESOURCE_UNIT_PU</td><td>3</td><td>PU</td></tr><tr><td>RESOURCE_UNIT_QPM</td><td>4</td><td>次/分钟（应用接口 QPM）</td></tr><tr><td>RESOURCE_UNIT_TPM</td><td>5</td><td>token/分钟（专属 TPM）</td></tr><tr><td>RESOURCE_UNIT_CONCURRENCY</td><td>6</td><td>并发路数（专属并发）</td></tr><tr><td>RESOURCE_UNIT_COMPUTE_UNIT</td><td>7</td><td>计算单元（专属算力）</td></tr></tbody></table>
+        # @type Unit: Integer
+        # @param Used: <p>已用量；规格型资源（专属并发/专属 TPM/专属算力/应用接口 QPM）无用量概念，恒为 -1</p>
+        # @type Used: Float
+        # @param ResourceType: <p>计费资源类型</p><p>枚举值：</p><ul><li>1： 套餐包</li><li>2： PU（资源包 PU / PU 扩容包）</li><li>3： 空间数量（工作空间扩容包）</li><li>4： 成员数量（坐席包，基础账号）</li><li>5： 知识库存储容量（知识库扩容包）</li><li>6： 共享知识库数量（知识库数量扩容包）</li><li>7： 应用数量（应用数量扩容包）</li><li>8：  云盘存储容量（云盘容量扩容包）</li><li>9： 应用接口 QPM（应用接口 QPM 并发扩容包）</li><li>10： 专属并发（规格型，无用量）</li><li>11：  专属 TPM（规格型，无用量）</li><li>12： 专属算力/计算单元（规格型，无用量）</li></ul>
+        # @type ResourceType: Integer
+        # @param SendQuota: <p>赠送额度</p><p>单位：无</p><p>默认值：0</p><p>单位：无</p>
+        # @type SendQuota: Float
+        # @param PlanQuota: <p>套餐包额度</p><p>单位：无</p><p>默认值：0</p>
+        # @type PlanQuota: Float
+
+        attr_accessor :ExpiringQuota, :Quota, :Unit, :Used, :ResourceType, :SendQuota, :PlanQuota
+
+        def initialize(expiringquota=nil, quota=nil, unit=nil, used=nil, resourcetype=nil, sendquota=nil, planquota=nil)
+          @ExpiringQuota = expiringquota
+          @Quota = quota
+          @Unit = unit
+          @Used = used
+          @ResourceType = resourcetype
+          @SendQuota = sendquota
+          @PlanQuota = planquota
+        end
+
+        def deserialize(params)
+          @ExpiringQuota = params['ExpiringQuota']
+          @Quota = params['Quota']
+          @Unit = params['Unit']
+          @Used = params['Used']
+          @ResourceType = params['ResourceType']
+          @SendQuota = params['SendQuota']
+          @PlanQuota = params['PlanQuota']
+        end
+      end
+
       # ResponseParam
       class ResponseParam < TencentCloud::Common::AbstractModel
         # @param Description: <p>变量描述</p>
@@ -18216,13 +18491,13 @@ module TencentCloud
 
       # 检索可选配置
       class RetrievalOption < TencentCloud::Common::AbstractModel
-        # @param ExpirationAwareness: <p>时效性检索增强配置</p>
+        # @param ExpirationAwareness: 时效性检索增强配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ExpirationAwareness: :class:`Tencentcloud::Adp.v20260520.models.ExpirationAwareness`
-        # @param GraphRag: <p>GraphRAG配置</p>
+        # @param GraphRag: GraphRAG配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GraphRag: :class:`Tencentcloud::Adp.v20260520.models.GraphRAG`
-        # @param TableEnhancement: <p>表格增强配置</p>
+        # @param TableEnhancement: 表格增强配置
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TableEnhancement: :class:`Tencentcloud::Adp.v20260520.models.TableEnhancement`
 
@@ -18492,14 +18767,18 @@ module TencentCloud
         # @type KnowledgeType: Integer
         # @param RecallCount: <p>最终返回结果数</p>
         # @type RecallCount: Integer
+        # @param GraphDecomposeModel: <p>图谱问题分解模型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GraphDecomposeModel: :class:`Tencentcloud::Adp.v20260520.models.ModelDetailInfo`
 
-        attr_accessor :FinalRerankConfig, :KbRetrievalList, :KnowledgeType, :RecallCount
+        attr_accessor :FinalRerankConfig, :KbRetrievalList, :KnowledgeType, :RecallCount, :GraphDecomposeModel
 
-        def initialize(finalrerankconfig=nil, kbretrievallist=nil, knowledgetype=nil, recallcount=nil)
+        def initialize(finalrerankconfig=nil, kbretrievallist=nil, knowledgetype=nil, recallcount=nil, graphdecomposemodel=nil)
           @FinalRerankConfig = finalrerankconfig
           @KbRetrievalList = kbretrievallist
           @KnowledgeType = knowledgetype
           @RecallCount = recallcount
+          @GraphDecomposeModel = graphdecomposemodel
         end
 
         def deserialize(params)
@@ -18517,6 +18796,10 @@ module TencentCloud
           end
           @KnowledgeType = params['KnowledgeType']
           @RecallCount = params['RecallCount']
+          unless params['GraphDecomposeModel'].nil?
+            @GraphDecomposeModel = ModelDetailInfo.new
+            @GraphDecomposeModel.deserialize(params['GraphDecomposeModel'])
+          end
         end
       end
 
@@ -18555,33 +18838,37 @@ module TencentCloud
         # @type Domain: Integer
         # @param VisitorId: <p>访客 ID</p>
         # @type VisitorId: String
+        # @param SpaceId: <p>空间 ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :CallSource, :Domain, :VisitorId
+        attr_accessor :CallSource, :Domain, :VisitorId, :SpaceId
 
-        def initialize(callsource=nil, domain=nil, visitorid=nil)
+        def initialize(callsource=nil, domain=nil, visitorid=nil, spaceid=nil)
           @CallSource = callsource
           @Domain = domain
           @VisitorId = visitorid
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
           @CallSource = params['CallSource']
           @Domain = params['Domain']
           @VisitorId = params['VisitorId']
+          @SpaceId = params['SpaceId']
         end
       end
 
       # 检索过滤
       class SearchFilter < TencentCloud::Common::AbstractModel
-        # @param FilterType: <p>检索过滤类型<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></tbody></table></p>
+        # @param FilterType: 检索过滤类型<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></table>
         # @type FilterType: Integer
-        # @param FilterValueList: <p>过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID</p>
+        # @param FilterValueList: 过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID
         # @type FilterValueList: Array
-        # @param LabelId: <p>用户自定义标签 ID</p>
+        # @param LabelId: 用户自定义标签 ID
         # @type LabelId: String
-        # @param LogicOp: <p>逻辑运算符：AND 或 OR<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></tbody></table></p>
+        # @param LogicOp: 逻辑运算符：AND 或 OR<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></table>
         # @type LogicOp: Integer
-        # @param SearchFilterList: <p>嵌套检索过滤</p>
+        # @param SearchFilterList: 嵌套检索过滤
         # @type SearchFilterList: Array
 
         attr_accessor :FilterType, :FilterValueList, :LabelId, :LogicOp, :SearchFilterList
@@ -18612,9 +18899,9 @@ module TencentCloud
 
       # 检索过滤配置
       class SearchFilterConfig < TencentCloud::Common::AbstractModel
-        # @param OnlyRetrievalSelectedLabel: <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+        # @param OnlyRetrievalSelectedLabel: 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
         # @type OnlyRetrievalSelectedLabel: Boolean
-        # @param SearchFilter: <p>检索过滤</p>
+        # @param SearchFilter: 检索过滤
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SearchFilter: :class:`Tencentcloud::Adp.v20260520.models.SearchFilter`
 
@@ -19662,7 +19949,7 @@ module TencentCloud
 
       # 表格增强配置
       class TableEnhancement < TencentCloud::Common::AbstractModel
-        # @param Enabled: <p>是否启用</p>
+        # @param Enabled: 是否启用
         # @type Enabled: Boolean
 
         attr_accessor :Enabled

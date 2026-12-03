@@ -7930,6 +7930,26 @@ module TencentCloud
         end
       end
 
+      # 多云主机资产统计
+      class CloudMachineInfo < TencentCloud::Common::AbstractModel
+        # @param CloudFromEnum: <p>云服务商枚举</p>
+        # @type CloudFromEnum: String
+        # @param Count: <p>主机数量</p>
+        # @type Count: Integer
+
+        attr_accessor :CloudFromEnum, :Count
+
+        def initialize(cloudfromenum=nil, count=nil)
+          @CloudFromEnum = cloudfromenum
+          @Count = count
+        end
+
+        def deserialize(params)
+          @CloudFromEnum = params['CloudFromEnum']
+          @Count = params['Count']
+        end
+      end
+
       # 集群基线策略
       class ClusterBaselinePolicy < TencentCloud::Common::AbstractModel
         # @param PolicyID: <p>基线策略 ID。</p>
@@ -26172,6 +26192,77 @@ module TencentCloud
           @Location = params['Location']
           @ISP = params['ISP']
           @IsBelongTencent = params['IsBelongTencent']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCWPSummary请求参数结构体
+      class DescribeCWPSummaryRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeCWPSummary返回参数结构体
+      class DescribeCWPSummaryResponse < TencentCloud::Common::AbstractModel
+        # @param ExposedMachineCount: <p>暴露机器数量</p>
+        # @type ExposedMachineCount: Integer
+        # @param UninstalledAgentCount: <p>未安装主机安全Agent的机器数量</p>
+        # @type UninstalledAgentCount: Integer
+        # @param OfflineAgentCount: <p>Agent已离线的机器数量</p>
+        # @type OfflineAgentCount: Integer
+        # @param UnauthorizedAgentCount: <p>基础版的机器数量</p>
+        # @type UnauthorizedAgentCount: Integer
+        # @param NewMachineCount: <p>新机器数量（最近15天）</p>
+        # @type NewMachineCount: Integer
+        # @param NotProtectedCount: <p>未防护机器数量</p>
+        # @type NotProtectedCount: Integer
+        # @param CloudMachineInfo: <p>多云主机统计</p>
+        # @type CloudMachineInfo: Array
+        # @param LeftQuota: <p>剩余配额</p>
+        # @type LeftQuota: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ExposedMachineCount, :UninstalledAgentCount, :OfflineAgentCount, :UnauthorizedAgentCount, :NewMachineCount, :NotProtectedCount, :CloudMachineInfo, :LeftQuota, :RequestId
+
+        def initialize(exposedmachinecount=nil, uninstalledagentcount=nil, offlineagentcount=nil, unauthorizedagentcount=nil, newmachinecount=nil, notprotectedcount=nil, cloudmachineinfo=nil, leftquota=nil, requestid=nil)
+          @ExposedMachineCount = exposedmachinecount
+          @UninstalledAgentCount = uninstalledagentcount
+          @OfflineAgentCount = offlineagentcount
+          @UnauthorizedAgentCount = unauthorizedagentcount
+          @NewMachineCount = newmachinecount
+          @NotProtectedCount = notprotectedcount
+          @CloudMachineInfo = cloudmachineinfo
+          @LeftQuota = leftquota
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ExposedMachineCount = params['ExposedMachineCount']
+          @UninstalledAgentCount = params['UninstalledAgentCount']
+          @OfflineAgentCount = params['OfflineAgentCount']
+          @UnauthorizedAgentCount = params['UnauthorizedAgentCount']
+          @NewMachineCount = params['NewMachineCount']
+          @NotProtectedCount = params['NotProtectedCount']
+          unless params['CloudMachineInfo'].nil?
+            @CloudMachineInfo = []
+            params['CloudMachineInfo'].each do |i|
+              cloudmachineinfo_tmp = CloudMachineInfo.new
+              cloudmachineinfo_tmp.deserialize(i)
+              @CloudMachineInfo << cloudmachineinfo_tmp
+            end
+          end
+          @LeftQuota = params['LeftQuota']
           @RequestId = params['RequestId']
         end
       end

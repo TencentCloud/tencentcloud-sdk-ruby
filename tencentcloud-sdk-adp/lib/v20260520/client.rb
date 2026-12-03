@@ -2262,6 +2262,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源
+
+        # @param request: Request instance for DescribeResourceUsageList.
+        # @type request: :class:`Tencentcloud::adp::V20260520::DescribeResourceUsageListRequest`
+        # @rtype: :class:`Tencentcloud::adp::V20260520::DescribeResourceUsageListResponse`
+        def DescribeResourceUsageList(request)
+          body = send_request('DescribeResourceUsageList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeResourceUsageListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询 Skill 分类列表
 
         # @param request: Request instance for DescribeSkillCategoryList.

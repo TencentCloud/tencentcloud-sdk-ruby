@@ -22671,20 +22671,28 @@ module TencentCloud
 
       # 图片擦除参数
       class ImageEraseConfig < TencentCloud::Common::AbstractModel
-        # @param ImageEraseLogo: 图标擦除配置。
+        # @param ImageEraseLogo: <p>图标擦除配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ImageEraseLogo: :class:`Tencentcloud::Mps.v20190612.models.ImageEraseLogoConfig`
+        # @param ImageEraseObject: <p>通用图像物体擦除</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ImageEraseObject: :class:`Tencentcloud::Mps.v20190612.models.ImageEraseObjectConfig`
 
-        attr_accessor :ImageEraseLogo
+        attr_accessor :ImageEraseLogo, :ImageEraseObject
 
-        def initialize(imageeraselogo=nil)
+        def initialize(imageeraselogo=nil, imageeraseobject=nil)
           @ImageEraseLogo = imageeraselogo
+          @ImageEraseObject = imageeraseobject
         end
 
         def deserialize(params)
           unless params['ImageEraseLogo'].nil?
             @ImageEraseLogo = ImageEraseLogoConfig.new
             @ImageEraseLogo.deserialize(params['ImageEraseLogo'])
+          end
+          unless params['ImageEraseObject'].nil?
+            @ImageEraseObject = ImageEraseObjectConfig.new
+            @ImageEraseObject.deserialize(params['ImageEraseObject'])
           end
         end
       end
@@ -22728,6 +22736,37 @@ module TencentCloud
           @DetectTypes = params['DetectTypes']
           @EraseStrength = params['EraseStrength']
           @WatermarkType = params['WatermarkType']
+        end
+      end
+
+      # 图像通用物体擦除配置
+      class ImageEraseObjectConfig < TencentCloud::Common::AbstractModel
+        # @param Switch: <p>能力配置开关，可选值：</p><p>ON：开启；<br>OFF：关闭。<br>默认值：ON。</p>
+        # @type Switch: String
+        # @param MaskInfo: <p>涂抹擦除的mask文件输入信息</p>
+        # @type MaskInfo: :class:`Tencentcloud::Mps.v20190612.models.MediaInputInfo`
+        # @param Model: <p>不同擦除能力的模型档位，可选值：</p><p>枚举值：</p><p>erase-lite： 偏向擦除速度和性价比<br>erase-flash： 偏向擦除效果</p>
+        # @type Model: String
+        # @param ErasePrompt: <p>当需要进行场景化自动擦除，设定需要擦除的对象。</p>
+        # @type ErasePrompt: String
+
+        attr_accessor :Switch, :MaskInfo, :Model, :ErasePrompt
+
+        def initialize(switch=nil, maskinfo=nil, model=nil, eraseprompt=nil)
+          @Switch = switch
+          @MaskInfo = maskinfo
+          @Model = model
+          @ErasePrompt = eraseprompt
+        end
+
+        def deserialize(params)
+          @Switch = params['Switch']
+          unless params['MaskInfo'].nil?
+            @MaskInfo = MediaInputInfo.new
+            @MaskInfo.deserialize(params['MaskInfo'])
+          end
+          @Model = params['Model']
+          @ErasePrompt = params['ErasePrompt']
         end
       end
 
@@ -35821,7 +35860,7 @@ module TencentCloud
 
       # SubmitHunyuan3DTask请求参数结构体
       class SubmitHunyuan3DTaskRequest < TencentCloud::Common::AbstractModel
-        # @param ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+        # @param ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
         # @type ModelVersion: String
         # @param Prompt: <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
         # @type Prompt: String

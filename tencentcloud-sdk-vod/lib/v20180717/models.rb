@@ -1862,12 +1862,11 @@ module TencentCloud
 
       # 语音关键词识别输出。
       class AiRecognitionTaskAsrWordsResultOutput < TencentCloud::Common::AbstractModel
-        # @param ResultSet: 语音关键词识别结果集。
-        # <font color=red>注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。
+        # @param ResultSet: <p>语音关键词识别结果集。<br><font color="red">注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。</p>
         # @type ResultSet: Array
-        # @param ResultSetFileUrl: 语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。
+        # @param ResultSetFileUrl: <p>语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。</p>
         # @type ResultSetFileUrl: String
-        # @param ResultSetFileUrlExpireTime: 语音关键词识别结果集文件 URL 失效时间，使用  [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        # @param ResultSetFileUrlExpireTime: <p>语音关键词识别结果集文件 URL 失效时间，使用  <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         # @type ResultSetFileUrlExpireTime: String
 
         attr_accessor :ResultSet, :ResultSetFileUrl, :ResultSetFileUrlExpireTime

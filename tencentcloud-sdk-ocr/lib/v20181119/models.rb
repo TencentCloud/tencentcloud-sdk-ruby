@@ -7197,7 +7197,7 @@ module TencentCloud
         # @type FileType: Integer
         # @param ResultType: <p>输出格式。</p><p>1：json格式</p><p>2：markdown格式</p><p>3：xml格式</p><p>9：json+markdown+xml格式</p><p></p><p>默认值：9</p>
         # @type ResultType: Integer
-        # @param EnableSubImg: <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+        # @param EnableSubImg: <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
         # @type EnableSubImg: Boolean
         # @param PageRange: <p>需要识别的页码范围，单次调用最多支持300页。</p><p>参数格式：1-10</p>
         # @type PageRange: String
@@ -7233,18 +7233,37 @@ module TencentCloud
       class MultimodalDocParseResponse < TencentCloud::Common::AbstractModel
         # @param ResultUrl: <p>结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。</p>
         # @type ResultUrl: String
+        # @param FailedPages: <p>解析失败的页码列表。</p>
+        # @type FailedPages: Array
+        # @param SuccessPageNum: <p>解析成功页数。</p>
+        # @type SuccessPageNum: Integer
+        # @param FailPageNum: <p>解析失败页数。</p>
+        # @type FailPageNum: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ResultUrl, :RequestId
+        attr_accessor :ResultUrl, :FailedPages, :SuccessPageNum, :FailPageNum, :RequestId
 
-        def initialize(resulturl=nil, requestid=nil)
+        def initialize(resulturl=nil, failedpages=nil, successpagenum=nil, failpagenum=nil, requestid=nil)
           @ResultUrl = resulturl
+          @FailedPages = failedpages
+          @SuccessPageNum = successpagenum
+          @FailPageNum = failpagenum
           @RequestId = requestid
         end
 
         def deserialize(params)
           @ResultUrl = params['ResultUrl']
+          unless params['FailedPages'].nil?
+            @FailedPages = []
+            params['FailedPages'].each do |i|
+              reconstructdocumentfailedpage_tmp = ReconstructDocumentFailedPage.new
+              reconstructdocumentfailedpage_tmp.deserialize(i)
+              @FailedPages << reconstructdocumentfailedpage_tmp
+            end
+          end
+          @SuccessPageNum = params['SuccessPageNum']
+          @FailPageNum = params['FailPageNum']
           @RequestId = params['RequestId']
         end
       end
@@ -9513,14 +9532,17 @@ module TencentCloud
         # @type PdfPageNumber: Integer
         # @param UseNewModel: <p>是否使用新模型</p><p>枚举值：</p><ul><li>false： 使用当前默认模型，耗时短且支持坐标返回</li><li>true： 使用新模型，复杂表格识别效果更好，耗时稍长</li></ul><p>默认值：false</p>
         # @type UseNewModel: Boolean
+        # @param EnableTableCellCoord: <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+        # @type EnableTableCellCoord: Boolean
 
-        attr_accessor :ImageBase64, :ImageUrl, :PdfPageNumber, :UseNewModel
+        attr_accessor :ImageBase64, :ImageUrl, :PdfPageNumber, :UseNewModel, :EnableTableCellCoord
 
-        def initialize(imagebase64=nil, imageurl=nil, pdfpagenumber=nil, usenewmodel=nil)
+        def initialize(imagebase64=nil, imageurl=nil, pdfpagenumber=nil, usenewmodel=nil, enabletablecellcoord=nil)
           @ImageBase64 = imagebase64
           @ImageUrl = imageurl
           @PdfPageNumber = pdfpagenumber
           @UseNewModel = usenewmodel
+          @EnableTableCellCoord = enabletablecellcoord
         end
 
         def deserialize(params)
@@ -9528,6 +9550,7 @@ module TencentCloud
           @ImageUrl = params['ImageUrl']
           @PdfPageNumber = params['PdfPageNumber']
           @UseNewModel = params['UseNewModel']
+          @EnableTableCellCoord = params['EnableTableCellCoord']
         end
       end
 
@@ -11536,7 +11559,7 @@ module TencentCloud
         # @type FileBase64: String
         # @param ResultType: <p>输出格式。<br>1：json格式<br>2：markdown格式<br>3：xml格式<br>9：json+markdown+xml格式</p>
         # @type ResultType: Integer
-        # @param EnableSubImg: <p>是否开启子图提取，默认为 false。</p>
+        # @param EnableSubImg: <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
         # @type EnableSubImg: Boolean
         # @param FileStartPageNumber: <p>文档的起始页码。用来指定识别的起始页码，识别的页码包含当前值，不填时默认从文档第一页开始解析。本参数与 FileEndPageNumber 可分开填写，也可只填其中一个。</p>
         # @type FileStartPageNumber: Integer

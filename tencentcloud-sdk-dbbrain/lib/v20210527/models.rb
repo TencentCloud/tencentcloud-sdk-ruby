@@ -2476,6 +2476,58 @@ module TencentCloud
         end
       end
 
+      # CreateTableSpaceDataRefreshTaskV2请求参数结构体
+      class CreateTableSpaceDataRefreshTaskV2Request < TencentCloud::Common::AbstractModel
+        # @param Product: <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+        # @type Product: String
+        # @param TableSchema: <p>数据库名（SchemaName）。与 TableName 同时传入时执行单库刷新（仅刷新指定表）。</p>
+        # @type TableSchema: String
+        # @param TableName: <p>表名（TableName）。与 TableSchema 同时传入时执行单库刷新；支持逗号分隔多个表名，</p>
+        # @type TableName: String
+        # @param ClusterId: <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+        # @type ClusterId: String
+        # @param InstanceId: <p>InstanceId（字段详细说明待补充）</p>
+        # @type InstanceId: String
+
+        attr_accessor :Product, :TableSchema, :TableName, :ClusterId, :InstanceId
+
+        def initialize(product=nil, tableschema=nil, tablename=nil, clusterid=nil, instanceid=nil)
+          @Product = product
+          @TableSchema = tableschema
+          @TableName = tablename
+          @ClusterId = clusterid
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @Product = params['Product']
+          @TableSchema = params['TableSchema']
+          @TableName = params['TableName']
+          @ClusterId = params['ClusterId']
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # CreateTableSpaceDataRefreshTaskV2返回参数结构体
+      class CreateTableSpaceDataRefreshTaskV2Response < TencentCloud::Common::AbstractModel
+        # @param AsyncRequestId: <p>AsyncRequestId（字段详细说明待补充）</p>
+        # @type AsyncRequestId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AsyncRequestId, :RequestId
+
+        def initialize(asyncrequestid=nil, requestid=nil)
+          @AsyncRequestId = asyncrequestid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @AsyncRequestId = params['AsyncRequestId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateUserAutonomyProfile请求参数结构体
       class CreateUserAutonomyProfileRequest < TencentCloud::Common::AbstractModel
         # @param ProfileType: 配置类型，为需要配置的功能枚举值，目前包含以下枚举值：AutonomyGlobal（自治功能全局配置）、RedisAutoScaleUp（Redis自治扩容配置）
@@ -7068,6 +7120,93 @@ module TencentCloud
         end
       end
 
+      # DescribeTableSpaceDataRefreshTasksV2请求参数结构体
+      class DescribeTableSpaceDataRefreshTasksV2Request < TencentCloud::Common::AbstractModel
+        # @param Product: <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+        # @type Product: String
+        # @param ClusterId: <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+        # @type ClusterId: String
+        # @param InstanceId: <p>实例 ID，可选；为空时按用户维度查询。</p>
+        # @type InstanceId: String
+        # @param AsyncRequestIds: <p>AsyncRequestIds（字段详细说明待补充）</p>
+        # @type AsyncRequestIds: Array
+        # @param TaskStatuses: <p>TaskStatuses（字段详细说明待补充）</p>
+        # @type TaskStatuses: Array
+        # @param StartTime: <p>任务创建时间起始（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+        # @type StartTime: String
+        # @param EndTime: <p>任务创建时间结束（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+        # @type EndTime: String
+        # @param OrderBy: <p>默认 CreateTime。</p>
+        # @type OrderBy: String
+        # @param OrderDirection: <p>默认 DESC。</p>
+        # @type OrderDirection: String
+        # @param Offset: <p>查询开始位置（偏移量），默认 0。</p>
+        # @type Offset: Integer
+        # @param Limit: <p>列表查询数量，默认 10。</p>
+        # @type Limit: Integer
+
+        attr_accessor :Product, :ClusterId, :InstanceId, :AsyncRequestIds, :TaskStatuses, :StartTime, :EndTime, :OrderBy, :OrderDirection, :Offset, :Limit
+
+        def initialize(product=nil, clusterid=nil, instanceid=nil, asyncrequestids=nil, taskstatuses=nil, starttime=nil, endtime=nil, orderby=nil, orderdirection=nil, offset=nil, limit=nil)
+          @Product = product
+          @ClusterId = clusterid
+          @InstanceId = instanceid
+          @AsyncRequestIds = asyncrequestids
+          @TaskStatuses = taskstatuses
+          @StartTime = starttime
+          @EndTime = endtime
+          @OrderBy = orderby
+          @OrderDirection = orderdirection
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @Product = params['Product']
+          @ClusterId = params['ClusterId']
+          @InstanceId = params['InstanceId']
+          @AsyncRequestIds = params['AsyncRequestIds']
+          @TaskStatuses = params['TaskStatuses']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @OrderBy = params['OrderBy']
+          @OrderDirection = params['OrderDirection']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeTableSpaceDataRefreshTasksV2返回参数结构体
+      class DescribeTableSpaceDataRefreshTasksV2Response < TencentCloud::Common::AbstractModel
+        # @param Tasks: <p>任务列表。</p>
+        # @type Tasks: Array
+        # @param TotalCount: <p>查询结果总数量。</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Tasks, :TotalCount, :RequestId
+
+        def initialize(tasks=nil, totalcount=nil, requestid=nil)
+          @Tasks = tasks
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Tasks'].nil?
+            @Tasks = []
+            params['Tasks'].each do |i|
+              tablespacedatarefreshtaskstaskinfo_tmp = TableSpaceDataRefreshTasksTaskInfo.new
+              tablespacedatarefreshtaskstaskinfo_tmp.deserialize(i)
+              @Tasks << tablespacedatarefreshtaskstaskinfo_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeTableSpaceDataV2请求参数结构体
       class DescribeTableSpaceDataV2Request < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>实例ID。</p>
@@ -10982,6 +11121,63 @@ module TencentCloud
           @FragRatio = params['FragRatio']
           @TableRows = params['TableRows']
           @PhysicalFileSize = params['PhysicalFileSize']
+        end
+      end
+
+      # TaskInfo
+      class TableSpaceDataRefreshTasksTaskInfo < TencentCloud::Common::AbstractModel
+        # @param AsyncRequestId: <p>AsyncRequestId（字段详细说明待补充）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AsyncRequestId: Integer
+        # @param InstanceId: <p>InstanceId（字段详细说明待补充）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceId: String
+        # @param TaskStatus: <p>TaskStatus（字段详细说明待补充）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TaskStatus: String
+        # @param InternalTaskStatus: <p>底层 task_item 状态，仅 mysql TableSpace 会基于该字段做 TaskStatus 兜底。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InternalTaskStatus: String
+        # @param Progress: <p>Progress（字段详细说明待补充）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Progress: Integer
+        # @param CreateTime: <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: String
+        # @param StartTime: <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StartTime: String
+        # @param EndTime: <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EndTime: String
+        # @param Item: <p>Item（字段详细说明待补充）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Item: String
+
+        attr_accessor :AsyncRequestId, :InstanceId, :TaskStatus, :InternalTaskStatus, :Progress, :CreateTime, :StartTime, :EndTime, :Item
+
+        def initialize(asyncrequestid=nil, instanceid=nil, taskstatus=nil, internaltaskstatus=nil, progress=nil, createtime=nil, starttime=nil, endtime=nil, item=nil)
+          @AsyncRequestId = asyncrequestid
+          @InstanceId = instanceid
+          @TaskStatus = taskstatus
+          @InternalTaskStatus = internaltaskstatus
+          @Progress = progress
+          @CreateTime = createtime
+          @StartTime = starttime
+          @EndTime = endtime
+          @Item = item
+        end
+
+        def deserialize(params)
+          @AsyncRequestId = params['AsyncRequestId']
+          @InstanceId = params['InstanceId']
+          @TaskStatus = params['TaskStatus']
+          @InternalTaskStatus = params['InternalTaskStatus']
+          @Progress = params['Progress']
+          @CreateTime = params['CreateTime']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Item = params['Item']
         end
       end
 

@@ -6698,6 +6698,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 主机数据概览
+
+        # @param request: Request instance for DescribeCWPSummary.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCWPSummaryRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCWPSummaryResponse`
+        def DescribeCWPSummary(request)
+          body = send_request('DescribeCWPSummary', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCWPSummaryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取任务下发时长
 
         # @param request: Request instance for DescribeCWPTaskDuration.

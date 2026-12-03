@@ -3599,8 +3599,8 @@ module TencentCloud
 
         attr_accessor :TotalCount, :TotalPage, :CurrentPageNo, :IsEnd, :End
         extend Gem::Deprecate
-        deprecate :IsEnd, :none, 2026, 11
-        deprecate :IsEnd=, :none, 2026, 11
+        deprecate :IsEnd, :none, 2026, 12
+        deprecate :IsEnd=, :none, 2026, 12
 
         def initialize(totalcount=nil, totalpage=nil, currentpageno=nil, isend=nil, _end=nil)
           @TotalCount = totalcount
@@ -4193,15 +4193,18 @@ module TencentCloud
         # @param TaskId: <p>如果该会话由任务触发，则携带触发其会话的任务ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TaskId: String
+        # @param ThinkingLevel: <p>会话已记录的推理等级</p>
+        # @type ThinkingLevel: String
 
-        attr_accessor :SessionId, :AgentId, :Title, :Status, :TaskId
+        attr_accessor :SessionId, :AgentId, :Title, :Status, :TaskId, :ThinkingLevel
 
-        def initialize(sessionid=nil, agentid=nil, title=nil, status=nil, taskid=nil)
+        def initialize(sessionid=nil, agentid=nil, title=nil, status=nil, taskid=nil, thinkinglevel=nil)
           @SessionId = sessionid
           @AgentId = agentid
           @Title = title
           @Status = status
           @TaskId = taskid
+          @ThinkingLevel = thinkinglevel
         end
 
         def deserialize(params)
@@ -4210,6 +4213,7 @@ module TencentCloud
           @Title = params['Title']
           @Status = params['Status']
           @TaskId = params['TaskId']
+          @ThinkingLevel = params['ThinkingLevel']
         end
       end
 

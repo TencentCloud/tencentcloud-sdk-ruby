@@ -2506,8 +2506,8 @@ module TencentCloud
 
         attr_accessor :Switch, :CacheTime, :IgnoreCacheControl
         extend Gem::Deprecate
-        deprecate :IgnoreCacheControl, :none, 2026, 11
-        deprecate :IgnoreCacheControl=, :none, 2026, 11
+        deprecate :IgnoreCacheControl, :none, 2026, 12
+        deprecate :IgnoreCacheControl=, :none, 2026, 12
 
         def initialize(switch=nil, cachetime=nil, ignorecachecontrol=nil)
           @Switch = switch
@@ -5063,8 +5063,8 @@ module TencentCloud
 
         attr_accessor :ZoneId, :ProxyName, :Area, :Ipv6, :StaticIp, :AccelerateMainland, :DDosProtectionConfig
         extend Gem::Deprecate
-        deprecate :DDosProtectionConfig, :none, 2026, 11
-        deprecate :DDosProtectionConfig=, :none, 2026, 11
+        deprecate :DDosProtectionConfig, :none, 2026, 12
+        deprecate :DDosProtectionConfig=, :none, 2026, 12
 
         def initialize(zoneid=nil, proxyname=nil, area=nil, ipv6=nil, staticip=nil, acceleratemainland=nil, ddosprotectionconfig=nil)
           @ZoneId = zoneid
@@ -5704,8 +5704,8 @@ module TencentCloud
 
         attr_accessor :ZoneId, :Targets, :Mode, :EncodeUrl, :Headers, :PrefetchMediaSegments
         extend Gem::Deprecate
-        deprecate :EncodeUrl, :none, 2026, 11
-        deprecate :EncodeUrl=, :none, 2026, 11
+        deprecate :EncodeUrl, :none, 2026, 12
+        deprecate :EncodeUrl=, :none, 2026, 12
 
         def initialize(zoneid=nil, targets=nil, mode=nil, encodeurl=nil, headers=nil, prefetchmediasegments=nil)
           @ZoneId = zoneid
@@ -5789,8 +5789,8 @@ module TencentCloud
 
         attr_accessor :ZoneId, :Type, :Method, :Targets, :EncodeUrl, :CacheTag
         extend Gem::Deprecate
-        deprecate :EncodeUrl, :none, 2026, 11
-        deprecate :EncodeUrl=, :none, 2026, 11
+        deprecate :EncodeUrl, :none, 2026, 12
+        deprecate :EncodeUrl=, :none, 2026, 12
 
         def initialize(zoneid=nil, type=nil, method=nil, targets=nil, encodeurl=nil, cachetag=nil)
           @ZoneId = zoneid
@@ -6398,10 +6398,10 @@ module TencentCloud
 
         attr_accessor :Type, :ZoneName, :Area, :PlanId, :AliasZoneName, :Tags, :AllowDuplicates, :JumpStart
         extend Gem::Deprecate
-        deprecate :AllowDuplicates, :none, 2026, 11
-        deprecate :AllowDuplicates=, :none, 2026, 11
-        deprecate :JumpStart, :none, 2026, 11
-        deprecate :JumpStart=, :none, 2026, 11
+        deprecate :AllowDuplicates, :none, 2026, 12
+        deprecate :AllowDuplicates=, :none, 2026, 12
+        deprecate :JumpStart, :none, 2026, 12
+        deprecate :JumpStart=, :none, 2026, 12
 
         def initialize(type=nil, zonename=nil, area=nil, planid=nil, aliaszonename=nil, tags=nil, allowduplicates=nil, jumpstart=nil)
           @Type = type
@@ -13704,8 +13704,8 @@ module TencentCloud
 
         attr_accessor :StartTime, :EndTime, :MetricNames, :ZoneIds, :ProxyIds, :Interval, :Filters, :Area
         extend Gem::Deprecate
-        deprecate :Area, :none, 2026, 11
-        deprecate :Area=, :none, 2026, 11
+        deprecate :Area, :none, 2026, 12
+        deprecate :Area=, :none, 2026, 12
 
         def initialize(starttime=nil, endtime=nil, metricnames=nil, zoneids=nil, proxyids=nil, interval=nil, filters=nil, area=nil)
           @StartTime = starttime
@@ -17158,8 +17158,8 @@ module TencentCloud
 
         attr_accessor :Host, :Mode, :HostCertInfo, :ApplyType
         extend Gem::Deprecate
-        deprecate :ApplyType, :none, 2026, 11
-        deprecate :ApplyType=, :none, 2026, 11
+        deprecate :ApplyType, :none, 2026, 12
+        deprecate :ApplyType=, :none, 2026, 12
 
         def initialize(host=nil, mode=nil, hostcertinfo=nil, applytype=nil)
           @Host = host
@@ -18098,8 +18098,8 @@ module TencentCloud
 
         attr_accessor :Spec, :HardwareSpecId, :Name, :GPUNum, :CPUNum, :MemSize, :GPUMemSize, :DiskSize, :AllowedGPUNums
         extend Gem::Deprecate
-        deprecate :Spec, :none, 2026, 11
-        deprecate :Spec=, :none, 2026, 11
+        deprecate :Spec, :none, 2026, 12
+        deprecate :Spec=, :none, 2026, 12
 
         def initialize(spec=nil, hardwarespecid=nil, name=nil, gpunum=nil, cpunum=nil, memsize=nil, gpumemsize=nil, disksize=nil, allowedgpunums=nil)
           @Spec = spec
@@ -18309,8 +18309,8 @@ module TencentCloud
 
         attr_accessor :ScalingMode, :HardwareSpec, :HardwareSpecId, :HardwareConfig, :AutoScalingConfig, :ManualInstanceConfig, :Concurrency
         extend Gem::Deprecate
-        deprecate :HardwareSpec, :none, 2026, 11
-        deprecate :HardwareSpec=, :none, 2026, 11
+        deprecate :HardwareSpec, :none, 2026, 12
+        deprecate :HardwareSpec=, :none, 2026, 12
 
         def initialize(scalingmode=nil, hardwarespec=nil, hardwarespecid=nil, hardwareconfig=nil, autoscalingconfig=nil, manualinstanceconfig=nil, concurrency=nil)
           @ScalingMode = scalingmode
@@ -19268,8 +19268,8 @@ module TencentCloud
 
         attr_accessor :ZoneId, :ProxyId, :ProxyName, :Area, :Cname, :Ips, :Status, :Ipv6, :StaticIp, :AccelerateMainland, :DDosProtectionConfig, :L4ProxyRuleCount, :UpdateTime
         extend Gem::Deprecate
-        deprecate :DDosProtectionConfig, :none, 2026, 11
-        deprecate :DDosProtectionConfig=, :none, 2026, 11
+        deprecate :DDosProtectionConfig, :none, 2026, 12
+        deprecate :DDosProtectionConfig=, :none, 2026, 12
 
         def initialize(zoneid=nil, proxyid=nil, proxyname=nil, area=nil, cname=nil, ips=nil, status=nil, ipv6=nil, staticip=nil, acceleratemainland=nil, ddosprotectionconfig=nil, l4proxyrulecount=nil, updatetime=nil)
           @ZoneId = zoneid
@@ -21036,8 +21036,8 @@ module TencentCloud
 
         attr_accessor :ZoneId, :Hosts, :Mode, :ServerCertInfo, :ApplyType, :ClientCertInfo, :UpstreamCertInfo
         extend Gem::Deprecate
-        deprecate :ApplyType, :none, 2026, 11
-        deprecate :ApplyType=, :none, 2026, 11
+        deprecate :ApplyType, :none, 2026, 12
+        deprecate :ApplyType=, :none, 2026, 12
 
         def initialize(zoneid=nil, hosts=nil, mode=nil, servercertinfo=nil, applytype=nil, clientcertinfo=nil, upstreamcertinfo=nil)
           @ZoneId = zoneid
@@ -23841,12 +23841,12 @@ module TencentCloud
 
         attr_accessor :OriginType, :Origin, :BackupOrigin, :OriginGroupName, :BackOriginGroupName, :PrivateAccess, :PrivateParameters, :HostHeader, :VodeoSubAppId, :VodeoDistributionRange, :VodeoBucketId, :VodOriginScope, :VodBucketId
         extend Gem::Deprecate
-        deprecate :VodeoSubAppId, :none, 2026, 11
-        deprecate :VodeoSubAppId=, :none, 2026, 11
-        deprecate :VodeoDistributionRange, :none, 2026, 11
-        deprecate :VodeoDistributionRange=, :none, 2026, 11
-        deprecate :VodeoBucketId, :none, 2026, 11
-        deprecate :VodeoBucketId=, :none, 2026, 11
+        deprecate :VodeoSubAppId, :none, 2026, 12
+        deprecate :VodeoSubAppId=, :none, 2026, 12
+        deprecate :VodeoDistributionRange, :none, 2026, 12
+        deprecate :VodeoDistributionRange=, :none, 2026, 12
+        deprecate :VodeoBucketId, :none, 2026, 12
+        deprecate :VodeoBucketId=, :none, 2026, 12
 
         def initialize(origintype=nil, origin=nil, backuporigin=nil, origingroupname=nil, backorigingroupname=nil, privateaccess=nil, privateparameters=nil, hostheader=nil, vodeosubappid=nil, vodeodistributionrange=nil, vodeobucketid=nil, vodoriginscope=nil, vodbucketid=nil)
           @OriginType = origintype
@@ -24161,12 +24161,12 @@ module TencentCloud
 
         attr_accessor :OriginType, :Origin, :BackupOrigin, :PrivateAccess, :PrivateParameters, :HostHeader, :VodeoSubAppId, :VodeoDistributionRange, :VodeoBucketId, :VodOriginScope, :VodBucketId
         extend Gem::Deprecate
-        deprecate :VodeoSubAppId, :none, 2026, 11
-        deprecate :VodeoSubAppId=, :none, 2026, 11
-        deprecate :VodeoDistributionRange, :none, 2026, 11
-        deprecate :VodeoDistributionRange=, :none, 2026, 11
-        deprecate :VodeoBucketId, :none, 2026, 11
-        deprecate :VodeoBucketId=, :none, 2026, 11
+        deprecate :VodeoSubAppId, :none, 2026, 12
+        deprecate :VodeoSubAppId=, :none, 2026, 12
+        deprecate :VodeoDistributionRange, :none, 2026, 12
+        deprecate :VodeoDistributionRange=, :none, 2026, 12
+        deprecate :VodeoBucketId, :none, 2026, 12
+        deprecate :VodeoBucketId=, :none, 2026, 12
 
         def initialize(origintype=nil, origin=nil, backuporigin=nil, privateaccess=nil, privateparameters=nil, hostheader=nil, vodeosubappid=nil, vodeodistributionrange=nil, vodeobucketid=nil, vodoriginscope=nil, vodbucketid=nil)
           @OriginType = origintype
@@ -25921,8 +25921,8 @@ module TencentCloud
 
         attr_accessor :Operator, :Target, :Values, :IgnoreCase, :Name, :IgnoreNameCase
         extend Gem::Deprecate
-        deprecate :IgnoreNameCase, :none, 2026, 11
-        deprecate :IgnoreNameCase=, :none, 2026, 11
+        deprecate :IgnoreNameCase, :none, 2026, 12
+        deprecate :IgnoreNameCase=, :none, 2026, 12
 
         def initialize(operator=nil, target=nil, values=nil, ignorecase=nil, name=nil, ignorenamecase=nil)
           @Operator = operator
@@ -28445,6 +28445,34 @@ module TencentCloud
         end
       end
 
+      # URL 规范化配置参数。
+      class URLNormalizationParameters < TencentCloud::Common::AbstractModel
+        # @param Switch: <p>是否开启 URL 规范化。</p><p>枚举值：</p><ul><li>on： 开启 URL 规范化。</li><li>off： 关闭 URL 规范化。</li></ul><p>开启后，客户端请求到达边缘节点时按 RFC-3986 规范化；规则引擎、缓存刷新预热、安全防护等均基于规范化后的 URL。对客户端接入与回源请求双向生效。Token 鉴权计算仍使用规范化前的 URL。当 Switch 取值为 on 时，需要设置 URL 规范化的行为（是否开启反斜杠规范为正斜杠 ConvertBackslashesToForwardSlashes、是否开启合并连续正斜杠 CollapseConsecutiveSlashes、请求参数是否开启百分比编码 PercentEncodeRequestParams）。</p>
+        # @type Switch: String
+        # @param ConvertBackslashesToForwardSlashes: <p>是否开启反斜杠规范为正斜杠。</p><p>枚举值：</p><ul><li>on： 开启反斜杠规范为正斜杠。</li><li>off： 不开启反斜杠规范为正斜杠。</li></ul><p>默认值：off</p><p>该字段属于 URL 规范化的行为，若您需要开启反斜杠规范为正斜杠，则需要打开 URL 规范化开关，即 Switch 取值为 on。</p>
+        # @type ConvertBackslashesToForwardSlashes: String
+        # @param CollapseConsecutiveSlashes: <p>是否开启合并连续正斜杠。</p><p>枚举值：</p><ul><li>on： 表示开启合并连续正斜杠。</li><li>off： 表示不开启合并连续正斜杠。</li></ul><p>默认值：off</p><p>该字段属于 URL 规范化的行为，若您需要开启合并连续正斜杠，则需要打开 URL 规范化开关，即 Switch 取值为 on。</p>
+        # @type CollapseConsecutiveSlashes: String
+        # @param PercentEncodeRequestParams: <p>请求参数是否开启百分比编码。</p><p>枚举值：</p><ul><li>on： 请求参数开启百分比编码。</li><li>off： 请求参数不开启百分比编码。</li></ul><p>默认值：off</p><p>该字段属于 URL 规范化的行为，若您需要请求参数开启百分比编码，则需要打开 URL 规范化开关，即 Switch 取值为 on。</p>
+        # @type PercentEncodeRequestParams: String
+
+        attr_accessor :Switch, :ConvertBackslashesToForwardSlashes, :CollapseConsecutiveSlashes, :PercentEncodeRequestParams
+
+        def initialize(switch=nil, convertbackslashestoforwardslashes=nil, collapseconsecutiveslashes=nil, percentencoderequestparams=nil)
+          @Switch = switch
+          @ConvertBackslashesToForwardSlashes = convertbackslashestoforwardslashes
+          @CollapseConsecutiveSlashes = collapseconsecutiveslashes
+          @PercentEncodeRequestParams = percentencoderequestparams
+        end
+
+        def deserialize(params)
+          @Switch = params['Switch']
+          @ConvertBackslashesToForwardSlashes = params['ConvertBackslashesToForwardSlashes']
+          @CollapseConsecutiveSlashes = params['CollapseConsecutiveSlashes']
+          @PercentEncodeRequestParams = params['PercentEncodeRequestParams']
+        end
+      end
+
       # 访问 URL 重定向路径配置参数。
       class URLPath < TencentCloud::Common::AbstractModel
         # @param Action: 执行动作，取值有：
@@ -29364,10 +29392,13 @@ module TencentCloud
         # @param StandardDebug: <p>标准 Debug 配置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StandardDebug: :class:`Tencentcloud::Teo.v20220901.models.StandardDebugParameters`
+        # @param URLNormalization: <p>URL 规范化配置。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type URLNormalization: :class:`Tencentcloud::Teo.v20220901.models.URLNormalizationParameters`
 
-        attr_accessor :SmartRouting, :Cache, :MaxAge, :CacheKey, :CachePrefresh, :OfflineCache, :Compression, :ForceRedirectHTTPS, :HSTS, :TLSConfig, :OCSPStapling, :HTTP2, :QUIC, :UpstreamHTTP2, :IPv6, :WebSocket, :PostMaxSize, :ClientIPHeader, :ClientIPCountry, :Grpc, :NetworkErrorLogging, :AccelerateMainland, :StandardDebug
+        attr_accessor :SmartRouting, :Cache, :MaxAge, :CacheKey, :CachePrefresh, :OfflineCache, :Compression, :ForceRedirectHTTPS, :HSTS, :TLSConfig, :OCSPStapling, :HTTP2, :QUIC, :UpstreamHTTP2, :IPv6, :WebSocket, :PostMaxSize, :ClientIPHeader, :ClientIPCountry, :Grpc, :NetworkErrorLogging, :AccelerateMainland, :StandardDebug, :URLNormalization
 
-        def initialize(smartrouting=nil, cache=nil, maxage=nil, cachekey=nil, cacheprefresh=nil, offlinecache=nil, compression=nil, forceredirecthttps=nil, hsts=nil, tlsconfig=nil, ocspstapling=nil, http2=nil, quic=nil, upstreamhttp2=nil, ipv6=nil, websocket=nil, postmaxsize=nil, clientipheader=nil, clientipcountry=nil, grpc=nil, networkerrorlogging=nil, acceleratemainland=nil, standarddebug=nil)
+        def initialize(smartrouting=nil, cache=nil, maxage=nil, cachekey=nil, cacheprefresh=nil, offlinecache=nil, compression=nil, forceredirecthttps=nil, hsts=nil, tlsconfig=nil, ocspstapling=nil, http2=nil, quic=nil, upstreamhttp2=nil, ipv6=nil, websocket=nil, postmaxsize=nil, clientipheader=nil, clientipcountry=nil, grpc=nil, networkerrorlogging=nil, acceleratemainland=nil, standarddebug=nil, urlnormalization=nil)
           @SmartRouting = smartrouting
           @Cache = cache
           @MaxAge = maxage
@@ -29391,6 +29422,7 @@ module TencentCloud
           @NetworkErrorLogging = networkerrorlogging
           @AccelerateMainland = acceleratemainland
           @StandardDebug = standarddebug
+          @URLNormalization = urlnormalization
         end
 
         def deserialize(params)
@@ -29485,6 +29517,10 @@ module TencentCloud
           unless params['StandardDebug'].nil?
             @StandardDebug = StandardDebugParameters.new
             @StandardDebug.deserialize(params['StandardDebug'])
+          end
+          unless params['URLNormalization'].nil?
+            @URLNormalization = URLNormalizationParameters.new
+            @URLNormalization.deserialize(params['URLNormalization'])
           end
         end
       end

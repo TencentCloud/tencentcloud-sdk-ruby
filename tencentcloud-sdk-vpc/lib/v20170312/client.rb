@@ -6909,6 +6909,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 本接口（DescribeVpnGatewaySslServerLogs）用于查询SSL-VPN-SERVER日志。
+
+        # @param request: Request instance for DescribeVpnGatewaySslServerLogs.
+        # @type request: :class:`Tencentcloud::vpc::V20170312::DescribeVpnGatewaySslServerLogsRequest`
+        # @rtype: :class:`Tencentcloud::vpc::V20170312::DescribeVpnGatewaySslServerLogsResponse`
+        def DescribeVpnGatewaySslServerLogs(request)
+          body = send_request('DescribeVpnGatewaySslServerLogs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeVpnGatewaySslServerLogsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口（DescribeVpnGatewaySslServers）用于查询SSL-VPN SERVER 列表信息。
 
         # @param request: Request instance for DescribeVpnGatewaySslServers.

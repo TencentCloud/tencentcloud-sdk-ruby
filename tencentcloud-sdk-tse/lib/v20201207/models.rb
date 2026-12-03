@@ -3171,8 +3171,8 @@ module TencentCloud
 
         attr_accessor :StrategyId, :StrategyName, :CreateTime, :ModifyTime, :Description, :Config, :GatewayId, :CronConfig, :MaxReplicas
         extend Gem::Deprecate
-        deprecate :MaxReplicas, :none, 2026, 11
-        deprecate :MaxReplicas=, :none, 2026, 11
+        deprecate :MaxReplicas, :none, 2026, 12
+        deprecate :MaxReplicas=, :none, 2026, 12
 
         def initialize(strategyid=nil, strategyname=nil, createtime=nil, modifytime=nil, description=nil, config=nil, gatewayid=nil, cronconfig=nil, maxreplicas=nil)
           @StrategyId = strategyid
@@ -3233,16 +3233,16 @@ module TencentCloud
 
         attr_accessor :MaxReplicas, :Metrics, :Enabled, :CreateTime, :ModifyTime, :StrategyId, :AutoScalerId, :Behavior
         extend Gem::Deprecate
-        deprecate :Enabled, :none, 2026, 11
-        deprecate :Enabled=, :none, 2026, 11
-        deprecate :CreateTime, :none, 2026, 11
-        deprecate :CreateTime=, :none, 2026, 11
-        deprecate :ModifyTime, :none, 2026, 11
-        deprecate :ModifyTime=, :none, 2026, 11
-        deprecate :StrategyId, :none, 2026, 11
-        deprecate :StrategyId=, :none, 2026, 11
-        deprecate :AutoScalerId, :none, 2026, 11
-        deprecate :AutoScalerId=, :none, 2026, 11
+        deprecate :Enabled, :none, 2026, 12
+        deprecate :Enabled=, :none, 2026, 12
+        deprecate :CreateTime, :none, 2026, 12
+        deprecate :CreateTime=, :none, 2026, 12
+        deprecate :ModifyTime, :none, 2026, 12
+        deprecate :ModifyTime=, :none, 2026, 12
+        deprecate :StrategyId, :none, 2026, 12
+        deprecate :StrategyId=, :none, 2026, 12
+        deprecate :AutoScalerId, :none, 2026, 12
+        deprecate :AutoScalerId=, :none, 2026, 12
 
         def initialize(maxreplicas=nil, metrics=nil, enabled=nil, createtime=nil, modifytime=nil, strategyid=nil, autoscalerid=nil, behavior=nil)
           @MaxReplicas = maxreplicas
@@ -3363,14 +3363,14 @@ module TencentCloud
 
         attr_accessor :Enabled, :Params, :CreateTime, :ModifyTime, :StrategyId
         extend Gem::Deprecate
-        deprecate :Enabled, :none, 2026, 11
-        deprecate :Enabled=, :none, 2026, 11
-        deprecate :CreateTime, :none, 2026, 11
-        deprecate :CreateTime=, :none, 2026, 11
-        deprecate :ModifyTime, :none, 2026, 11
-        deprecate :ModifyTime=, :none, 2026, 11
-        deprecate :StrategyId, :none, 2026, 11
-        deprecate :StrategyId=, :none, 2026, 11
+        deprecate :Enabled, :none, 2026, 12
+        deprecate :Enabled=, :none, 2026, 12
+        deprecate :CreateTime, :none, 2026, 12
+        deprecate :CreateTime=, :none, 2026, 12
+        deprecate :ModifyTime, :none, 2026, 12
+        deprecate :ModifyTime=, :none, 2026, 12
+        deprecate :StrategyId, :none, 2026, 12
+        deprecate :StrategyId=, :none, 2026, 12
 
         def initialize(enabled=nil, params=nil, createtime=nil, modifytime=nil, strategyid=nil)
           @Enabled = enabled
@@ -4202,10 +4202,10 @@ module TencentCloud
 
         attr_accessor :GatewayId, :StrategyName, :Description, :Config, :CronScalerConfig, :MaxReplicas, :CronConfig
         extend Gem::Deprecate
-        deprecate :CronScalerConfig, :none, 2026, 11
-        deprecate :CronScalerConfig=, :none, 2026, 11
-        deprecate :MaxReplicas, :none, 2026, 11
-        deprecate :MaxReplicas=, :none, 2026, 11
+        deprecate :CronScalerConfig, :none, 2026, 12
+        deprecate :CronScalerConfig=, :none, 2026, 12
+        deprecate :MaxReplicas, :none, 2026, 12
+        deprecate :MaxReplicas=, :none, 2026, 12
 
         def initialize(gatewayid=nil, strategyname=nil, description=nil, config=nil, cronscalerconfig=nil, maxreplicas=nil, cronconfig=nil)
           @GatewayId = gatewayid
@@ -4248,8 +4248,8 @@ module TencentCloud
 
         attr_accessor :Result, :StrategyId, :RequestId
         extend Gem::Deprecate
-        deprecate :Result, :none, 2026, 11
-        deprecate :Result=, :none, 2026, 11
+        deprecate :Result, :none, 2026, 12
+        deprecate :Result=, :none, 2026, 12
 
         def initialize(result=nil, strategyid=nil, requestid=nil)
           @Result = result
@@ -4339,10 +4339,10 @@ module TencentCloud
 
         attr_accessor :GatewayId, :CertId, :BindDomains, :Name, :CertType, :CertUsage, :Key, :Crt
         extend Gem::Deprecate
-        deprecate :Key, :none, 2026, 11
-        deprecate :Key=, :none, 2026, 11
-        deprecate :Crt, :none, 2026, 11
-        deprecate :Crt=, :none, 2026, 11
+        deprecate :Key, :none, 2026, 12
+        deprecate :Key=, :none, 2026, 12
+        deprecate :Crt, :none, 2026, 12
+        deprecate :Crt=, :none, 2026, 12
 
         def initialize(gatewayid=nil, certid=nil, binddomains=nil, name=nil, certtype=nil, certusage=nil, key=nil, crt=nil)
           @GatewayId = gatewayid
@@ -5151,8 +5151,8 @@ module TencentCloud
 
         attr_accessor :GatewayId, :ServiceID, :RouteName, :Methods, :Hosts, :Paths, :Protocols, :PreserveHost, :HttpsRedirectStatusCode, :StripPath, :ForceHttps, :DestinationPorts, :Headers, :RequestBuffering, :ResponseBuffering, :RegexPriority, :QueryStringParameters, :Timeout
         extend Gem::Deprecate
-        deprecate :ForceHttps, :none, 2026, 11
-        deprecate :ForceHttps=, :none, 2026, 11
+        deprecate :ForceHttps, :none, 2026, 12
+        deprecate :ForceHttps=, :none, 2026, 12
 
         def initialize(gatewayid=nil, serviceid=nil, routename=nil, methods=nil, hosts=nil, paths=nil, protocols=nil, preservehost=nil, httpsredirectstatuscode=nil, strippath=nil, forcehttps=nil, destinationports=nil, headers=nil, requestbuffering=nil, responsebuffering=nil, regexpriority=nil, querystringparameters=nil, timeout=nil)
           @GatewayId = gatewayid
@@ -5607,139 +5607,56 @@ module TencentCloud
 
       # CreateEngine请求参数结构体
       class CreateEngineRequest < TencentCloud::Common::AbstractModel
-        # @param EngineType: 引擎类型。参考值：
-        # - zookeeper
-        # - nacos
-        # - consul
-        # - apollo
-        # - eureka
-        # - polaris
+        # @param EngineType: <p>引擎类型。参考值：</p><ul><li>zookeeper</li><li>nacos</li><li>consul</li><li>apollo</li><li>eureka</li><li>polaris</li></ul>
         # @type EngineType: String
-        # @param EngineVersion: 引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页
+        # @param EngineVersion: <p>引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页</p>
         # @type EngineVersion: String
-        # @param EngineProductVersion: 引擎的产品版本。参考值：
-        # - STANDARD： 标准版
-        # - PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）
-
-        # 引擎各版本及可选择的规格、节点数说明：
-        # apollo - STANDARD版本
-        # 规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-        # 节点数：1，2，3，4，5
-
-        # eureka - STANDARD版本
-        # 规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-        # 节点数：3，4，5
-
-        # polarismesh - STANDARD版本
-        # 规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000
-
-        # 兼容原spec-xxxxxx形式的规格ID
+        # @param EngineProductVersion: <p>引擎的产品版本。参考值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）</li></ul><p>引擎各版本及可选择的规格、节点数说明：<br>apollo - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：1，2，3，4，5</p><p>eureka - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：3，4，5</p><p>polarismesh - STANDARD版本<br>规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000</p><p>兼容原spec-xxxxxx形式的规格ID</p>
         # @type EngineProductVersion: String
-        # @param EngineRegion: 引擎所在地域。参考值说明：
-        # 中国区 参考值：
-        # - ap-guangzhou：广州
-        # - ap-beijing：北京
-        # - ap-chengdu：成都
-        # - ap-chongqing：重庆
-        # - ap-nanjing：南京
-        # - ap-shanghai：上海
-        # - ap-hongkong：香港
-        # - ap-taipei：台北
-        # 亚太区 参考值：
-        # - ap-jakarta：雅加达
-        # - ap-singapore：新加坡
-        # 北美区 参考值
-        # - na-siliconvalley：硅谷
-        # - na-ashburn: 弗吉尼亚
-        # 金融专区 参考值
-        # - ap-beijing-fsi：北京金融
-        # - ap-shanghai-fsi：上海金融
-        # - ap-shenzhen-fsi：深圳金融
+        # @param EngineRegion: <p>引擎所在地域。参考值说明：<br>中国区 参考值：</p><ul><li>ap-guangzhou：广州</li><li>ap-beijing：北京</li><li>ap-chengdu：成都</li><li>ap-chongqing：重庆</li><li>ap-nanjing：南京</li><li>ap-shanghai：上海</li><li>ap-hongkong：香港</li><li>ap-taipei：台北<br>亚太区 参考值：</li><li>ap-jakarta：雅加达</li><li>ap-singapore：新加坡<br>北美区 参考值</li><li>na-siliconvalley：硅谷</li><li>na-ashburn: 弗吉尼亚<br>金融专区 参考值</li><li>ap-beijing-fsi：北京金融</li><li>ap-shanghai-fsi：上海金融</li><li>ap-shenzhen-fsi：深圳金融</li></ul>
         # @type EngineRegion: String
-        # @param EngineName: 引擎名称。参考值：
-        # - eurek-test
+        # @param EngineName: <p>引擎名称。参考值：</p><ul><li>eurek-test</li></ul>
         # @type EngineName: String
-        # @param TradeType: 付费类型。参考值：
-        # - 0：后付费
-        # - 1：预付费（接口暂不支持创建预付费实例）
+        # @param TradeType: <p>付费类型。参考值：</p><ul><li>0：后付费</li><li>1：预付费（接口暂不支持创建预付费实例）</li></ul>
         # @type TradeType: Integer
-        # @param EngineResourceSpec: 引擎的节点规格 ID。参见EngineProductVersion字段说明
-        # 北极星支持的引擎规格ID与节点数对应关系：
-        # 基础版：
-        # spec-c160bas1 500
-        # spec-c160bas2 1000
-        # spec-c160bas3 2000
-        # spec-c160bas4 5000
-        # spec-c160bas5 10000
-        # spec-c160bas6 20000
-        # spec-c160bas7 50000
-        # 企业版：
-        # spec-c160pro50 50
-        # spec-c160pro100 100
-        # spec-c160pro200 200
-        # spec-c160pro500 500
-        # spec-c160pro1k 1000
-        # spec-c160pro5k 5000
-        # spec-c160pro10k 10000
-        # spec-c160pro20k 20000
-        # spec-c160pro50k 50000
-        # 开发版：
-        # spec-c160dev1 50
+        # @param EngineResourceSpec: <p>引擎的节点规格 ID。参见EngineProductVersion字段说明<br>北极星支持的引擎规格ID与节点数对应关系：<br>基础版：<br>spec-c160bas1 500<br>spec-c160bas2 1000<br>spec-c160bas3 2000<br>spec-c160bas4 5000<br>spec-c160bas5 10000<br>spec-c160bas6 20000<br>spec-c160bas7 50000<br>企业版：<br>spec-c160pro50 50<br>spec-c160pro100 100<br>spec-c160pro200 200<br>spec-c160pro500 500<br>spec-c160pro1k 1000<br>spec-c160pro5k 5000<br>spec-c160pro10k 10000<br>spec-c160pro20k 20000<br>spec-c160pro50k 50000<br>开发版：<br>spec-c160dev1 50</p>
         # @type EngineResourceSpec: String
-        # @param EngineNodeNum: 引擎的节点数量。参见EngineProductVersion字段说明
+        # @param EngineNodeNum: <p>引擎的节点数量。参见EngineProductVersion字段说明</p>
         # @type EngineNodeNum: Integer
-        # @param VpcId: VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-        # - vpc-conz6aix
+        # @param VpcId: <p>VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>vpc-conz6aix</li></ul>
         # @type VpcId: String
-        # @param SubnetId: 子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-        # - subnet-ahde9me9
+        # @param SubnetId: <p>子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>subnet-ahde9me9</li></ul>
         # @type SubnetId: String
-        # @param ApolloEnvParams: Apollo 环境配置参数列表。参数说明：
-        # 如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：
-        # - Name：环境名。参考值：prod, dev, fat, uat
-        # - EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明
-        # - EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5
-        # - StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35
-        # - VpcId：VPC ID。参考值：vpc-conz6aix
-        # - SubnetId：子网 ID。参考值：subnet-ahde9me9
+        # @param ApolloEnvParams: <p>Apollo 环境配置参数列表。参数说明：<br>如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：</p><ul><li>Name：环境名。参考值：prod, dev, fat, uat</li><li>EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明</li><li>EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5</li><li>StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35</li><li>VpcId：VPC ID。参考值：vpc-conz6aix</li><li>SubnetId：子网 ID。参考值：subnet-ahde9me9</li></ul>
         # @type ApolloEnvParams: Array
-        # @param EngineTags: 引擎的标签列表。用户自定义的key/value形式，无参考值
+        # @param EngineTags: <p>引擎的标签列表。用户自定义的key/value形式，无参考值</p>
         # @type EngineTags: Array
-        # @param EngineAdmin: 引擎的初始账号信息。可设置参数：
-        # - Name：控制台初始用户名
-        # - Password：控制台初始密码
-        # - Token：引擎接口的管理员 Token
+        # @param EngineAdmin: <p>引擎的初始账号信息。可设置参数：</p><ul><li>Name：控制台初始用户名</li><li>Password：控制台初始密码</li><li>Token：引擎接口的管理员 Token</li></ul>
         # @type EngineAdmin: :class:`Tencentcloud::Tse.v20201207.models.EngineAdmin`
-        # @param PrepaidPeriod: 预付费时长，以月为单位
+        # @param PrepaidPeriod: <p>预付费时长，以月为单位</p>
         # @type PrepaidPeriod: Integer
-        # @param PrepaidRenewFlag: 自动续费标记，仅预付费使用。参考值：
-        # - 0：不自动续费
-        # - 1：自动续费
+        # @param PrepaidRenewFlag: <p>自动续费标记，仅预付费使用。参考值：</p><ul><li>0：不自动续费</li><li>1：自动续费</li></ul>
         # @type PrepaidRenewFlag: Integer
-        # @param EngineRegionInfos: 跨地域部署的引擎地域配置详情
-        # zk标准版没有跨地域部署，请不要填写
-        # zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件
-        # - 固定Leader所在地域当前仅支持跨两个地域
-        # - leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4
+        # @param EngineRegionInfos: <p>跨地域部署的引擎地域配置详情<br>zk标准版没有跨地域部署，请不要填写<br>zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件</p><ul><li>固定Leader所在地域当前仅支持跨两个地域</li><li>leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4</li></ul>
         # @type EngineRegionInfos: Array
-        # @param StorageType: zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM
-        # zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
+        # @param StorageType: <p>zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM<br>zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM</p>
         # @type StorageType: String
-        # @param StorageCapacity: zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50
+        # @param StorageCapacity: <p>zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50</p>
         # @type StorageCapacity: Integer
-        # @param StorageOption: zk专业版至多有两个盘，且磁盘的容量在50-3200之间
-        # 如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致
+        # @param StorageOption: <p>zk专业版至多有两个盘，且磁盘的容量在50-3200之间<br>如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致</p>
         # @type StorageOption: Array
-        # @param AffinityConstraint: ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束
+        # @param AffinityConstraint: <p>ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束</p>
         # @type AffinityConstraint: String
-        # @param ZoneIds: 指定zone id列表
+        # @param ZoneIds: <p>指定zone id列表</p>
         # @type ZoneIds: Array
-        # @param EngineRegionTag: 地域特殊标签，用于区分相同地域，不通的业务属性
+        # @param EngineRegionTag: <p>地域特殊标签，用于区分相同地域，不通的业务属性</p>
         # @type EngineRegionTag: String
+        # @param ZooKeeperConfigInfoList: <p>Zookeeper 环境配置参数列表</p>
+        # @type ZooKeeperConfigInfoList: Array
 
-        attr_accessor :EngineType, :EngineVersion, :EngineProductVersion, :EngineRegion, :EngineName, :TradeType, :EngineResourceSpec, :EngineNodeNum, :VpcId, :SubnetId, :ApolloEnvParams, :EngineTags, :EngineAdmin, :PrepaidPeriod, :PrepaidRenewFlag, :EngineRegionInfos, :StorageType, :StorageCapacity, :StorageOption, :AffinityConstraint, :ZoneIds, :EngineRegionTag
+        attr_accessor :EngineType, :EngineVersion, :EngineProductVersion, :EngineRegion, :EngineName, :TradeType, :EngineResourceSpec, :EngineNodeNum, :VpcId, :SubnetId, :ApolloEnvParams, :EngineTags, :EngineAdmin, :PrepaidPeriod, :PrepaidRenewFlag, :EngineRegionInfos, :StorageType, :StorageCapacity, :StorageOption, :AffinityConstraint, :ZoneIds, :EngineRegionTag, :ZooKeeperConfigInfoList
 
-        def initialize(enginetype=nil, engineversion=nil, engineproductversion=nil, engineregion=nil, enginename=nil, tradetype=nil, engineresourcespec=nil, enginenodenum=nil, vpcid=nil, subnetid=nil, apolloenvparams=nil, enginetags=nil, engineadmin=nil, prepaidperiod=nil, prepaidrenewflag=nil, engineregioninfos=nil, storagetype=nil, storagecapacity=nil, storageoption=nil, affinityconstraint=nil, zoneids=nil, engineregiontag=nil)
+        def initialize(enginetype=nil, engineversion=nil, engineproductversion=nil, engineregion=nil, enginename=nil, tradetype=nil, engineresourcespec=nil, enginenodenum=nil, vpcid=nil, subnetid=nil, apolloenvparams=nil, enginetags=nil, engineadmin=nil, prepaidperiod=nil, prepaidrenewflag=nil, engineregioninfos=nil, storagetype=nil, storagecapacity=nil, storageoption=nil, affinityconstraint=nil, zoneids=nil, engineregiontag=nil, zookeeperconfiginfolist=nil)
           @EngineType = enginetype
           @EngineVersion = engineversion
           @EngineProductVersion = engineproductversion
@@ -5762,6 +5679,7 @@ module TencentCloud
           @AffinityConstraint = affinityconstraint
           @ZoneIds = zoneids
           @EngineRegionTag = engineregiontag
+          @ZooKeeperConfigInfoList = zookeeperconfiginfolist
         end
 
         def deserialize(params)
@@ -5818,12 +5736,20 @@ module TencentCloud
           @AffinityConstraint = params['AffinityConstraint']
           @ZoneIds = params['ZoneIds']
           @EngineRegionTag = params['EngineRegionTag']
+          unless params['ZooKeeperConfigInfoList'].nil?
+            @ZooKeeperConfigInfoList = []
+            params['ZooKeeperConfigInfoList'].each do |i|
+              zookeeperconfiginfo_tmp = ZooKeeperConfigInfo.new
+              zookeeperconfiginfo_tmp.deserialize(i)
+              @ZooKeeperConfigInfoList << zookeeperconfiginfo_tmp
+            end
+          end
         end
       end
 
       # CreateEngine返回参数结构体
       class CreateEngineResponse < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 引擎实例 ID
+        # @param InstanceId: <p>引擎实例 ID</p>
         # @type InstanceId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -13597,8 +13523,8 @@ module TencentCloud
 
         attr_accessor :GatewayId, :Type, :TypeList
         extend Gem::Deprecate
-        deprecate :Type, :none, 2026, 11
-        deprecate :Type=, :none, 2026, 11
+        deprecate :Type, :none, 2026, 12
+        deprecate :Type=, :none, 2026, 12
 
         def initialize(gatewayid=nil, type=nil, typelist=nil)
           @GatewayId = gatewayid
@@ -15365,8 +15291,8 @@ module TencentCloud
 
         attr_accessor :Total, :CertificatesList, :Pages
         extend Gem::Deprecate
-        deprecate :Pages, :none, 2026, 11
-        deprecate :Pages=, :none, 2026, 11
+        deprecate :Pages, :none, 2026, 12
+        deprecate :Pages=, :none, 2026, 12
 
         def initialize(total=nil, certificateslist=nil, pages=nil)
           @Total = total
@@ -15528,8 +15454,8 @@ module TencentCloud
 
         attr_accessor :ID, :Name, :Methods, :Paths, :Hosts, :Protocols, :PreserveHost, :HttpsRedirectStatusCode, :StripPath, :CreatedTime, :ForceHttps, :ServiceName, :ServiceID, :DestinationPorts, :Headers, :RequestBuffering, :ResponseBuffering, :RegexPriority, :QueryStringParameters, :RouteSource, :Tags, :Timeout, :TimeoutSource
         extend Gem::Deprecate
-        deprecate :ForceHttps, :none, 2026, 11
-        deprecate :ForceHttps=, :none, 2026, 11
+        deprecate :ForceHttps, :none, 2026, 12
+        deprecate :ForceHttps=, :none, 2026, 12
 
         def initialize(id=nil, name=nil, methods=nil, paths=nil, hosts=nil, protocols=nil, preservehost=nil, httpsredirectstatuscode=nil, strippath=nil, createdtime=nil, forcehttps=nil, servicename=nil, serviceid=nil, destinationports=nil, headers=nil, requestbuffering=nil, responsebuffering=nil, regexpriority=nil, querystringparameters=nil, routesource=nil, tags=nil, timeout=nil, timeoutsource=nil)
           @ID = id
@@ -16648,10 +16574,10 @@ module TencentCloud
 
         attr_accessor :GatewayId, :StrategyId, :StrategyName, :Description, :Config, :CronScalerConfig, :MaxReplicas, :CronConfig
         extend Gem::Deprecate
-        deprecate :CronScalerConfig, :none, 2026, 11
-        deprecate :CronScalerConfig=, :none, 2026, 11
-        deprecate :MaxReplicas, :none, 2026, 11
-        deprecate :MaxReplicas=, :none, 2026, 11
+        deprecate :CronScalerConfig, :none, 2026, 12
+        deprecate :CronScalerConfig=, :none, 2026, 12
+        deprecate :MaxReplicas, :none, 2026, 12
+        deprecate :MaxReplicas=, :none, 2026, 12
 
         def initialize(gatewayid=nil, strategyid=nil, strategyname=nil, description=nil, config=nil, cronscalerconfig=nil, maxreplicas=nil, cronconfig=nil)
           @GatewayId = gatewayid
@@ -16786,10 +16712,10 @@ module TencentCloud
 
         attr_accessor :GatewayId, :Id, :Name, :Key, :Crt, :BindDomains, :CertId, :CertSource
         extend Gem::Deprecate
-        deprecate :Name, :none, 2026, 11
-        deprecate :Name=, :none, 2026, 11
-        deprecate :BindDomains, :none, 2026, 11
-        deprecate :BindDomains=, :none, 2026, 11
+        deprecate :Name, :none, 2026, 12
+        deprecate :Name=, :none, 2026, 12
+        deprecate :BindDomains, :none, 2026, 12
+        deprecate :BindDomains=, :none, 2026, 12
 
         def initialize(gatewayid=nil, id=nil, name=nil, key=nil, crt=nil, binddomains=nil, certid=nil, certsource=nil)
           @GatewayId = gatewayid
@@ -17388,8 +17314,8 @@ module TencentCloud
 
         attr_accessor :GatewayId, :ServiceID, :RouteID, :RouteName, :Methods, :Hosts, :Paths, :Protocols, :PreserveHost, :HttpsRedirectStatusCode, :StripPath, :ForceHttps, :DestinationPorts, :Headers, :RequestBuffering, :ResponseBuffering, :RegexPriority, :QueryStringParameters, :Timeout
         extend Gem::Deprecate
-        deprecate :ForceHttps, :none, 2026, 11
-        deprecate :ForceHttps=, :none, 2026, 11
+        deprecate :ForceHttps, :none, 2026, 12
+        deprecate :ForceHttps=, :none, 2026, 12
 
         def initialize(gatewayid=nil, serviceid=nil, routeid=nil, routename=nil, methods=nil, hosts=nil, paths=nil, protocols=nil, preservehost=nil, httpsredirectstatuscode=nil, strippath=nil, forcehttps=nil, destinationports=nil, headers=nil, requestbuffering=nil, responsebuffering=nil, regexpriority=nil, querystringparameters=nil, timeout=nil)
           @GatewayId = gatewayid
@@ -19139,10 +19065,12 @@ module TencentCloud
         # @type MaxCapacityLimitEnabled: Boolean
         # @param MaintenanceWindow: <p>维护窗口</p>
         # @type MaintenanceWindow: Array
+        # @param TagInfos: <p>标签信息</p>
+        # @type TagInfos: Array
 
-        attr_accessor :InstanceId, :Name, :Edition, :Status, :SpecId, :Replica, :Type, :VpcId, :SubnetIds, :EnableStorage, :StorageType, :StorageCapacity, :Paymode, :EKSClusterID, :CreateTime, :EnvInfos, :EngineRegion, :EnableInternet, :VpcInfos, :ServiceGovernanceInfos, :Tags, :EnableConsoleInternet, :EnableConsoleIntranet, :ConfigInfoVisible, :ConsoleDefaultPwd, :TradeType, :AutoRenewFlag, :CurDeadline, :IsolateTime, :RegionInfos, :EKSType, :FeatureVersion, :EnableClientIntranet, :StorageOption, :ZookeeperRegionInfo, :DeployMode, :GlobalType, :GroupType, :GroupId, :IsMainRegion, :MutationEnabled, :MaxCapacityLimitEnabled, :MaintenanceWindow
+        attr_accessor :InstanceId, :Name, :Edition, :Status, :SpecId, :Replica, :Type, :VpcId, :SubnetIds, :EnableStorage, :StorageType, :StorageCapacity, :Paymode, :EKSClusterID, :CreateTime, :EnvInfos, :EngineRegion, :EnableInternet, :VpcInfos, :ServiceGovernanceInfos, :Tags, :EnableConsoleInternet, :EnableConsoleIntranet, :ConfigInfoVisible, :ConsoleDefaultPwd, :TradeType, :AutoRenewFlag, :CurDeadline, :IsolateTime, :RegionInfos, :EKSType, :FeatureVersion, :EnableClientIntranet, :StorageOption, :ZookeeperRegionInfo, :DeployMode, :GlobalType, :GroupType, :GroupId, :IsMainRegion, :MutationEnabled, :MaxCapacityLimitEnabled, :MaintenanceWindow, :TagInfos
 
-        def initialize(instanceid=nil, name=nil, edition=nil, status=nil, specid=nil, replica=nil, type=nil, vpcid=nil, subnetids=nil, enablestorage=nil, storagetype=nil, storagecapacity=nil, paymode=nil, eksclusterid=nil, createtime=nil, envinfos=nil, engineregion=nil, enableinternet=nil, vpcinfos=nil, servicegovernanceinfos=nil, tags=nil, enableconsoleinternet=nil, enableconsoleintranet=nil, configinfovisible=nil, consoledefaultpwd=nil, tradetype=nil, autorenewflag=nil, curdeadline=nil, isolatetime=nil, regioninfos=nil, ekstype=nil, featureversion=nil, enableclientintranet=nil, storageoption=nil, zookeeperregioninfo=nil, deploymode=nil, globaltype=nil, grouptype=nil, groupid=nil, ismainregion=nil, mutationenabled=nil, maxcapacitylimitenabled=nil, maintenancewindow=nil)
+        def initialize(instanceid=nil, name=nil, edition=nil, status=nil, specid=nil, replica=nil, type=nil, vpcid=nil, subnetids=nil, enablestorage=nil, storagetype=nil, storagecapacity=nil, paymode=nil, eksclusterid=nil, createtime=nil, envinfos=nil, engineregion=nil, enableinternet=nil, vpcinfos=nil, servicegovernanceinfos=nil, tags=nil, enableconsoleinternet=nil, enableconsoleintranet=nil, configinfovisible=nil, consoledefaultpwd=nil, tradetype=nil, autorenewflag=nil, curdeadline=nil, isolatetime=nil, regioninfos=nil, ekstype=nil, featureversion=nil, enableclientintranet=nil, storageoption=nil, zookeeperregioninfo=nil, deploymode=nil, globaltype=nil, grouptype=nil, groupid=nil, ismainregion=nil, mutationenabled=nil, maxcapacitylimitenabled=nil, maintenancewindow=nil, taginfos=nil)
           @InstanceId = instanceid
           @Name = name
           @Edition = edition
@@ -19186,6 +19114,7 @@ module TencentCloud
           @MutationEnabled = mutationenabled
           @MaxCapacityLimitEnabled = maxcapacitylimitenabled
           @MaintenanceWindow = maintenancewindow
+          @TagInfos = taginfos
         end
 
         def deserialize(params)
@@ -19282,6 +19211,14 @@ module TencentCloud
               maintenancewindow_tmp = MaintenanceWindow.new
               maintenancewindow_tmp.deserialize(i)
               @MaintenanceWindow << maintenancewindow_tmp
+            end
+          end
+          unless params['TagInfos'].nil?
+            @TagInfos = []
+            params['TagInfos'].each do |i|
+              instancetaginfo_tmp = InstanceTagInfo.new
+              instancetaginfo_tmp.deserialize(i)
+              @TagInfos << instancetaginfo_tmp
             end
           end
         end
@@ -19975,8 +19912,8 @@ module TencentCloud
 
         attr_accessor :EnableActiveHealthCheck, :ActiveHealthCheck, :EnablePassiveHealthCheck, :PassiveHealthCheck, :Successes, :Failures, :Timeouts, :HealthyHttpStatuses, :UnhealthyHttpStatuses, :IgnoreZeroWeightNodes, :ZeroWeightHeathCheck
         extend Gem::Deprecate
-        deprecate :IgnoreZeroWeightNodes, :none, 2026, 11
-        deprecate :IgnoreZeroWeightNodes=, :none, 2026, 11
+        deprecate :IgnoreZeroWeightNodes, :none, 2026, 12
+        deprecate :IgnoreZeroWeightNodes=, :none, 2026, 12
 
         def initialize(enableactivehealthcheck=nil, activehealthcheck=nil, enablepassivehealthcheck=nil, passivehealthcheck=nil, successes=nil, failures=nil, timeouts=nil, healthyhttpstatuses=nil, unhealthyhttpstatuses=nil, ignorezeroweightnodes=nil, zeroweightheathcheck=nil)
           @EnableActiveHealthCheck = enableactivehealthcheck
@@ -20038,6 +19975,66 @@ module TencentCloud
           @SubnetId = params['SubnetId']
           @IntranetAddress = params['IntranetAddress']
           @LbSubnetId = params['LbSubnetId']
+        end
+      end
+
+      # zk的系统参数描述
+      class ZooKeeperConfigInfo < TencentCloud::Common::AbstractModel
+        # @param ConfigName: 参数名称
+        # @type ConfigName: String
+        # @param CurrentValue: 当前运行参数值
+        # @type CurrentValue: String
+        # @param ConfigType: 配置的类型说明
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConfigType: String
+        # @param ConfigTypeLimit: 配置类型的限制描述
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConfigTypeLimit: String
+        # @param DefaultValue: 默认运行参数值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultValue: String
+        # @param Desc: 参数描述说明
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Desc: String
+        # @param ReadOnly: true表示只读，不支持修改
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReadOnly: Boolean
+        # @param GroupName: 对应的分组:zoo、sasl、env
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GroupName: String
+        # @param DependencyConfigs: 依赖的配置项，需要同时满足
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DependencyConfigs: String
+        # @param GroupNameDesc: 分组中文显示名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GroupNameDesc: String
+
+        attr_accessor :ConfigName, :CurrentValue, :ConfigType, :ConfigTypeLimit, :DefaultValue, :Desc, :ReadOnly, :GroupName, :DependencyConfigs, :GroupNameDesc
+
+        def initialize(configname=nil, currentvalue=nil, configtype=nil, configtypelimit=nil, defaultvalue=nil, desc=nil, readonly=nil, groupname=nil, dependencyconfigs=nil, groupnamedesc=nil)
+          @ConfigName = configname
+          @CurrentValue = currentvalue
+          @ConfigType = configtype
+          @ConfigTypeLimit = configtypelimit
+          @DefaultValue = defaultvalue
+          @Desc = desc
+          @ReadOnly = readonly
+          @GroupName = groupname
+          @DependencyConfigs = dependencyconfigs
+          @GroupNameDesc = groupnamedesc
+        end
+
+        def deserialize(params)
+          @ConfigName = params['ConfigName']
+          @CurrentValue = params['CurrentValue']
+          @ConfigType = params['ConfigType']
+          @ConfigTypeLimit = params['ConfigTypeLimit']
+          @DefaultValue = params['DefaultValue']
+          @Desc = params['Desc']
+          @ReadOnly = params['ReadOnly']
+          @GroupName = params['GroupName']
+          @DependencyConfigs = params['DependencyConfigs']
+          @GroupNameDesc = params['GroupNameDesc']
         end
       end
 

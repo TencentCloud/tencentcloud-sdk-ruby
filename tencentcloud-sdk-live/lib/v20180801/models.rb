@@ -5031,14 +5031,34 @@ module TencentCloud
         # @type IsAdaptiveBitRate: Integer
         # @param AdaptiveChildren: <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
         # @type AdaptiveChildren: Array
+        # @param HlsContainerFormat: <p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>
+        # @type HlsContainerFormat: String
+        # @param HlsMp4VideoCodecTag: <p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>
+        # @type HlsMp4VideoCodecTag: String
+        # @param OpenFaceBlur: <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+        # @type OpenFaceBlur: Integer
+        # @param Loudness: <p>响度。</p>
+        # @type Loudness: Float
+        # @param SubtitleTemplateId: <p>直播字幕模板 Id 。</p>
+        # @type SubtitleTemplateId: Integer
         # @param AudienceDrivenTranscode: <p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>
         # @type AudienceDrivenTranscode: Integer
         # @param AudienceThreshold: <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时需要传递。</p><p>取值范围：[100, 1000000]</p>
         # @type AudienceThreshold: Integer
+        # @param AudioSampleRate: <p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+        # @type AudioSampleRate: Integer
+        # @param AudioChannels: <p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>
+        # @type AudioChannels: Integer
+        # @param PassthroughSEI: <p>是否透传 SEI 信息    </p><p>0=否，1=是</p>
+        # @type PassthroughSEI: Integer
+        # @param IdleStopTime: <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+        # @type IdleStopTime: Integer
+        # @param MaxVideoBitrate: <p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>
+        # @type MaxVideoBitrate: Integer
 
-        attr_accessor :TemplateName, :VideoBitrate, :Acodec, :AudioBitrate, :Vcodec, :Description, :NeedVideo, :Width, :NeedAudio, :Height, :Fps, :Gop, :Rotate, :Profile, :BitrateToOrig, :HeightToOrig, :FpsToOrig, :AiTransCode, :AdaptBitratePercent, :ShortEdgeAsHeight, :DRMType, :DRMTracks, :IsAdaptiveBitRate, :AdaptiveChildren, :AudienceDrivenTranscode, :AudienceThreshold
+        attr_accessor :TemplateName, :VideoBitrate, :Acodec, :AudioBitrate, :Vcodec, :Description, :NeedVideo, :Width, :NeedAudio, :Height, :Fps, :Gop, :Rotate, :Profile, :BitrateToOrig, :HeightToOrig, :FpsToOrig, :AiTransCode, :AdaptBitratePercent, :ShortEdgeAsHeight, :DRMType, :DRMTracks, :IsAdaptiveBitRate, :AdaptiveChildren, :HlsContainerFormat, :HlsMp4VideoCodecTag, :OpenFaceBlur, :Loudness, :SubtitleTemplateId, :AudienceDrivenTranscode, :AudienceThreshold, :AudioSampleRate, :AudioChannels, :PassthroughSEI, :IdleStopTime, :MaxVideoBitrate
 
-        def initialize(templatename=nil, videobitrate=nil, acodec=nil, audiobitrate=nil, vcodec=nil, description=nil, needvideo=nil, width=nil, needaudio=nil, height=nil, fps=nil, gop=nil, rotate=nil, profile=nil, bitratetoorig=nil, heighttoorig=nil, fpstoorig=nil, aitranscode=nil, adaptbitratepercent=nil, shortedgeasheight=nil, drmtype=nil, drmtracks=nil, isadaptivebitrate=nil, adaptivechildren=nil, audiencedriventranscode=nil, audiencethreshold=nil)
+        def initialize(templatename=nil, videobitrate=nil, acodec=nil, audiobitrate=nil, vcodec=nil, description=nil, needvideo=nil, width=nil, needaudio=nil, height=nil, fps=nil, gop=nil, rotate=nil, profile=nil, bitratetoorig=nil, heighttoorig=nil, fpstoorig=nil, aitranscode=nil, adaptbitratepercent=nil, shortedgeasheight=nil, drmtype=nil, drmtracks=nil, isadaptivebitrate=nil, adaptivechildren=nil, hlscontainerformat=nil, hlsmp4videocodectag=nil, openfaceblur=nil, loudness=nil, subtitletemplateid=nil, audiencedriventranscode=nil, audiencethreshold=nil, audiosamplerate=nil, audiochannels=nil, passthroughsei=nil, idlestoptime=nil, maxvideobitrate=nil)
           @TemplateName = templatename
           @VideoBitrate = videobitrate
           @Acodec = acodec
@@ -5063,8 +5083,18 @@ module TencentCloud
           @DRMTracks = drmtracks
           @IsAdaptiveBitRate = isadaptivebitrate
           @AdaptiveChildren = adaptivechildren
+          @HlsContainerFormat = hlscontainerformat
+          @HlsMp4VideoCodecTag = hlsmp4videocodectag
+          @OpenFaceBlur = openfaceblur
+          @Loudness = loudness
+          @SubtitleTemplateId = subtitletemplateid
           @AudienceDrivenTranscode = audiencedriventranscode
           @AudienceThreshold = audiencethreshold
+          @AudioSampleRate = audiosamplerate
+          @AudioChannels = audiochannels
+          @PassthroughSEI = passthroughsei
+          @IdleStopTime = idlestoptime
+          @MaxVideoBitrate = maxvideobitrate
         end
 
         def deserialize(params)
@@ -5099,8 +5129,18 @@ module TencentCloud
               @AdaptiveChildren << childtemplateinfo_tmp
             end
           end
+          @HlsContainerFormat = params['HlsContainerFormat']
+          @HlsMp4VideoCodecTag = params['HlsMp4VideoCodecTag']
+          @OpenFaceBlur = params['OpenFaceBlur']
+          @Loudness = params['Loudness']
+          @SubtitleTemplateId = params['SubtitleTemplateId']
           @AudienceDrivenTranscode = params['AudienceDrivenTranscode']
           @AudienceThreshold = params['AudienceThreshold']
+          @AudioSampleRate = params['AudioSampleRate']
+          @AudioChannels = params['AudioChannels']
+          @PassthroughSEI = params['PassthroughSEI']
+          @IdleStopTime = params['IdleStopTime']
+          @MaxVideoBitrate = params['MaxVideoBitrate']
         end
       end
 
@@ -6069,6 +6109,38 @@ module TencentCloud
         end
       end
 
+      # DeleteCustomDictTemplate请求参数结构体
+      class DeleteCustomDictTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TemplateId: 字幕模板 ID 。
+        # @type TemplateId: Integer
+
+        attr_accessor :TemplateId
+
+        def initialize(templateid=nil)
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # DeleteCustomDictTemplate返回参数结构体
+      class DeleteCustomDictTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteLiveAvatarCloneFigure请求参数结构体
       class DeleteLiveAvatarCloneFigureRequest < TencentCloud::Common::AbstractModel
         # @param TaskId: <p>待查的克隆形象的TaskId</p>
@@ -6994,6 +7066,38 @@ module TencentCloud
 
       # DeleteScreenshotTask返回参数结构体
       class DeleteScreenshotTaskResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteSubtitleTemplate请求参数结构体
+      class DeleteSubtitleTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>字幕模板 ID 。</p>
+        # @type TemplateId: Integer
+
+        attr_accessor :TemplateId
+
+        def initialize(templateid=nil)
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # DeleteSubtitleTemplate返回参数结构体
+      class DeleteSubtitleTemplateResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -17122,14 +17226,34 @@ module TencentCloud
         # @type IsAdaptiveBitRate: Integer
         # @param AdaptiveChildren: <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
         # @type AdaptiveChildren: Array
+        # @param HlsContainerFormat: <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+        # @type HlsContainerFormat: String
+        # @param HlsMp4VideoCodecTag: <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+        # @type HlsMp4VideoCodecTag: String
+        # @param OpenFaceBlur: <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+        # @type OpenFaceBlur: Integer
+        # @param Loudness: <p>响度。</p>
+        # @type Loudness: Float
+        # @param SubtitleTemplateId: <p>直播字幕模板 Id 。</p>
+        # @type SubtitleTemplateId: Integer
         # @param AudienceDrivenTranscode: <p>是否智能降码，1 表示智能降码。</p>
         # @type AudienceDrivenTranscode: Integer
         # @param AudienceThreshold: <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时生效。  取值范围：[100, 1000000]。</p>
         # @type AudienceThreshold: Integer
+        # @param AudioSampleRate: <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+        # @type AudioSampleRate: Integer
+        # @param AudioChannels: <p>音频声道：1/2</p><p>单位：路</p>
+        # @type AudioChannels: Integer
+        # @param PassthroughSEI: <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+        # @type PassthroughSEI: Integer
+        # @param IdleStopTime: <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+        # @type IdleStopTime: Integer
+        # @param MaxVideoBitrate: <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+        # @type MaxVideoBitrate: Integer
 
-        attr_accessor :TemplateId, :Vcodec, :Acodec, :AudioBitrate, :Description, :VideoBitrate, :Width, :NeedVideo, :NeedAudio, :Height, :Fps, :Gop, :Rotate, :Profile, :BitrateToOrig, :HeightToOrig, :FpsToOrig, :AdaptBitratePercent, :ShortEdgeAsHeight, :DRMType, :DRMTracks, :IsAdaptiveBitRate, :AdaptiveChildren, :AudienceDrivenTranscode, :AudienceThreshold
+        attr_accessor :TemplateId, :Vcodec, :Acodec, :AudioBitrate, :Description, :VideoBitrate, :Width, :NeedVideo, :NeedAudio, :Height, :Fps, :Gop, :Rotate, :Profile, :BitrateToOrig, :HeightToOrig, :FpsToOrig, :AdaptBitratePercent, :ShortEdgeAsHeight, :DRMType, :DRMTracks, :IsAdaptiveBitRate, :AdaptiveChildren, :HlsContainerFormat, :HlsMp4VideoCodecTag, :OpenFaceBlur, :Loudness, :SubtitleTemplateId, :AudienceDrivenTranscode, :AudienceThreshold, :AudioSampleRate, :AudioChannels, :PassthroughSEI, :IdleStopTime, :MaxVideoBitrate
 
-        def initialize(templateid=nil, vcodec=nil, acodec=nil, audiobitrate=nil, description=nil, videobitrate=nil, width=nil, needvideo=nil, needaudio=nil, height=nil, fps=nil, gop=nil, rotate=nil, profile=nil, bitratetoorig=nil, heighttoorig=nil, fpstoorig=nil, adaptbitratepercent=nil, shortedgeasheight=nil, drmtype=nil, drmtracks=nil, isadaptivebitrate=nil, adaptivechildren=nil, audiencedriventranscode=nil, audiencethreshold=nil)
+        def initialize(templateid=nil, vcodec=nil, acodec=nil, audiobitrate=nil, description=nil, videobitrate=nil, width=nil, needvideo=nil, needaudio=nil, height=nil, fps=nil, gop=nil, rotate=nil, profile=nil, bitratetoorig=nil, heighttoorig=nil, fpstoorig=nil, adaptbitratepercent=nil, shortedgeasheight=nil, drmtype=nil, drmtracks=nil, isadaptivebitrate=nil, adaptivechildren=nil, hlscontainerformat=nil, hlsmp4videocodectag=nil, openfaceblur=nil, loudness=nil, subtitletemplateid=nil, audiencedriventranscode=nil, audiencethreshold=nil, audiosamplerate=nil, audiochannels=nil, passthroughsei=nil, idlestoptime=nil, maxvideobitrate=nil)
           @TemplateId = templateid
           @Vcodec = vcodec
           @Acodec = acodec
@@ -17153,8 +17277,18 @@ module TencentCloud
           @DRMTracks = drmtracks
           @IsAdaptiveBitRate = isadaptivebitrate
           @AdaptiveChildren = adaptivechildren
+          @HlsContainerFormat = hlscontainerformat
+          @HlsMp4VideoCodecTag = hlsmp4videocodectag
+          @OpenFaceBlur = openfaceblur
+          @Loudness = loudness
+          @SubtitleTemplateId = subtitletemplateid
           @AudienceDrivenTranscode = audiencedriventranscode
           @AudienceThreshold = audiencethreshold
+          @AudioSampleRate = audiosamplerate
+          @AudioChannels = audiochannels
+          @PassthroughSEI = passthroughsei
+          @IdleStopTime = idlestoptime
+          @MaxVideoBitrate = maxvideobitrate
         end
 
         def deserialize(params)
@@ -17188,8 +17322,18 @@ module TencentCloud
               @AdaptiveChildren << childtemplateinfo_tmp
             end
           end
+          @HlsContainerFormat = params['HlsContainerFormat']
+          @HlsMp4VideoCodecTag = params['HlsMp4VideoCodecTag']
+          @OpenFaceBlur = params['OpenFaceBlur']
+          @Loudness = params['Loudness']
+          @SubtitleTemplateId = params['SubtitleTemplateId']
           @AudienceDrivenTranscode = params['AudienceDrivenTranscode']
           @AudienceThreshold = params['AudienceThreshold']
+          @AudioSampleRate = params['AudioSampleRate']
+          @AudioChannels = params['AudioChannels']
+          @PassthroughSEI = params['PassthroughSEI']
+          @IdleStopTime = params['IdleStopTime']
+          @MaxVideoBitrate = params['MaxVideoBitrate']
         end
       end
 

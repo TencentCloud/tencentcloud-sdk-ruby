@@ -1325,6 +1325,54 @@ module TencentCloud
         end
       end
 
+      # ControlCloudRecord请求参数结构体
+      class ControlCloudRecordRequest < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道 ID。</p>
+        # @type ChannelId: String
+        # @param Session: <p>录像会话 ID，取自 Flv 回放地址中的 session 查询参数。</p><p>参数格式：https://domain/playback/{ChannelId}/record.flv?starttime=1727164597&amp;endtime=1727164770&amp;session={SessionId}&amp;token=<strong>****</strong></p>
+        # @type Session: String
+        # @param ControlAction: <p>录像控制操作。取值：play（播放）、pause（暂停）、stop（关闭）。</p>
+        # @type ControlAction: String
+        # @param Position: <p>跳转位置，单位为秒，表示相对录像开始时间的偏移量。取值范围：≥ 0；0 表示从录像开始时间播放。仅当 ControlAction 为 play 时生效，且不可与 Scale 同时传入。</p>
+        # @type Position: Integer
+        # @param Scale: <p>播放倍速。可选值：0.25、0.5、1、2、4、8。仅当 ControlAction 为 play 时生效，且不可与 Position 同时传入。</p>
+        # @type Scale: Float
+
+        attr_accessor :ChannelId, :Session, :ControlAction, :Position, :Scale
+
+        def initialize(channelid=nil, session=nil, controlaction=nil, position=nil, scale=nil)
+          @ChannelId = channelid
+          @Session = session
+          @ControlAction = controlaction
+          @Position = position
+          @Scale = scale
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @Session = params['Session']
+          @ControlAction = params['ControlAction']
+          @Position = params['Position']
+          @Scale = params['Scale']
+        end
+      end
+
+      # ControlCloudRecord返回参数结构体
+      class ControlCloudRecordResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ControlDevicePTZ请求参数结构体
       class ControlDevicePTZRequest < TencentCloud::Common::AbstractModel
         # @param ChannelId: 通道 ID（从通道查询接口DescribeDeviceChannel中获取）
@@ -6435,17 +6483,21 @@ module TencentCloud
 
       # 云录像回放url
       class RecordPlaybackUrl < TencentCloud::Common::AbstractModel
-        # @param Hls: hls回放url
+        # @param Hls: <p>hls回放url</p>
         # @type Hls: String
+        # @param Flv: <p>flv播放地址</p>
+        # @type Flv: String
 
-        attr_accessor :Hls
+        attr_accessor :Hls, :Flv
 
-        def initialize(hls=nil)
+        def initialize(hls=nil, flv=nil)
           @Hls = hls
+          @Flv = flv
         end
 
         def deserialize(params)
           @Hls = params['Hls']
+          @Flv = params['Flv']
         end
       end
 
@@ -6617,25 +6669,29 @@ module TencentCloud
 
       # 云录像时间片段
       class RecordTimeLine < TencentCloud::Common::AbstractModel
-        # @param Begin: 时间片段开始时间，UTC秒数，例如：1662114146
+        # @param Begin: <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
         # @type Begin: Integer
-        # @param End: 时间片段结束时间，UTC秒数，例如：1662114146
+        # @param End: <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
         # @type End: Integer
-        # @param HlsUrl: 对应时间片段的播放url
+        # @param HlsUrl: <p>对应时间片段的hls播放url</p>
         # @type HlsUrl: String
+        # @param FlvUrl: <p>对应时间片段的flv播放url</p>
+        # @type FlvUrl: String
 
-        attr_accessor :Begin, :End, :HlsUrl
+        attr_accessor :Begin, :End, :HlsUrl, :FlvUrl
 
-        def initialize(_begin=nil, _end=nil, hlsurl=nil)
+        def initialize(_begin=nil, _end=nil, hlsurl=nil, flvurl=nil)
           @Begin = _begin
           @End = _end
           @HlsUrl = hlsurl
+          @FlvUrl = flvurl
         end
 
         def deserialize(params)
           @Begin = params['Begin']
           @End = params['End']
           @HlsUrl = params['HlsUrl']
+          @FlvUrl = params['FlvUrl']
         end
       end
 

@@ -2904,14 +2904,18 @@ module TencentCloud
         # @type CMRPrivateNetworkTunnelId: String
         # @param HealthCheckConfigs: <p>健康检查配置</p>
         # @type HealthCheckConfigs: Array
-        # @param Capability: <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+        # @param Capability: <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音</li></ul><p>realtime 使用单端点接入，必须提供 ApiBase 和 EndpointPath；EndpointPath 以 / 开头且不超过 64 字符。不支持 ApiBases、InputModalities、HealthCheckMaxTokens 或 HealthCheckProtocol。</p>
         # @type Capability: String
         # @param EndpointPath: <p>请求后缀</p>
         # @type EndpointPath: String
+        # @param ConnectionType: <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>不传默认Public。AccessType继续按原接入类型填写，内网接入使用PublicCustom；内网文本不传ApiBases或EndpointPath。IntranetAccess时必须同时传IntranetSite。</p>
+        # @type ConnectionType: String
+        # @param IntranetSite: <p>内网接入站点，用于标识用户选择的账号站点及地域。仅ConnectionType=IntranetAccess时必填；ConnectionType=Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>服务端将中英文输入统一映射为同一站点及地域，并据此确定内网目标；不再按主账号站点或模型路由实例地域推断。取值不在上述范围内，或该站点地域未配置内网目标时，返回InvalidParameter。</p>
+        # @type IntranetSite: String
 
-        attr_accessor :AccessType, :ModelProvider, :ModelIds, :Keys, :ServiceProviderId, :ServiceProviderName, :Protocol, :ApiBase, :ApiBases, :VpcId, :SubnetId, :HostHeader, :Tags, :VerifySSL, :HealthCheckConfig, :CMRPrivateNetworkTunnelId, :HealthCheckConfigs, :Capability, :EndpointPath
+        attr_accessor :AccessType, :ModelProvider, :ModelIds, :Keys, :ServiceProviderId, :ServiceProviderName, :Protocol, :ApiBase, :ApiBases, :VpcId, :SubnetId, :HostHeader, :Tags, :VerifySSL, :HealthCheckConfig, :CMRPrivateNetworkTunnelId, :HealthCheckConfigs, :Capability, :EndpointPath, :ConnectionType, :IntranetSite
 
-        def initialize(accesstype=nil, modelprovider=nil, modelids=nil, keys=nil, serviceproviderid=nil, serviceprovidername=nil, protocol=nil, apibase=nil, apibases=nil, vpcid=nil, subnetid=nil, hostheader=nil, tags=nil, verifyssl=nil, healthcheckconfig=nil, cmrprivatenetworktunnelid=nil, healthcheckconfigs=nil, capability=nil, endpointpath=nil)
+        def initialize(accesstype=nil, modelprovider=nil, modelids=nil, keys=nil, serviceproviderid=nil, serviceprovidername=nil, protocol=nil, apibase=nil, apibases=nil, vpcid=nil, subnetid=nil, hostheader=nil, tags=nil, verifyssl=nil, healthcheckconfig=nil, cmrprivatenetworktunnelid=nil, healthcheckconfigs=nil, capability=nil, endpointpath=nil, connectiontype=nil, intranetsite=nil)
           @AccessType = accesstype
           @ModelProvider = modelprovider
           @ModelIds = modelids
@@ -2931,6 +2935,8 @@ module TencentCloud
           @HealthCheckConfigs = healthcheckconfigs
           @Capability = capability
           @EndpointPath = endpointpath
+          @ConnectionType = connectiontype
+          @IntranetSite = intranetsite
         end
 
         def deserialize(params)
@@ -2991,6 +2997,8 @@ module TencentCloud
           end
           @Capability = params['Capability']
           @EndpointPath = params['EndpointPath']
+          @ConnectionType = params['ConnectionType']
+          @IntranetSite = params['IntranetSite']
         end
       end
 

@@ -19,9 +19,9 @@ module TencentCloud
     module V20240516
       # ActivateCaCertificate请求参数结构体
       class ActivateCaCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param CaSn: CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        # @param CaSn: <p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         # @type CaSn: String
 
         attr_accessor :InstanceId, :CaSn
@@ -55,9 +55,9 @@ module TencentCloud
 
       # ActivateDeviceCertificate请求参数结构体
       class ActivateDeviceCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param DeviceCertificateSn: 设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        # @param DeviceCertificateSn: <p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、证书文件中获得。</p>
         # @type DeviceCertificateSn: String
 
         attr_accessor :InstanceId, :DeviceCertificateSn
@@ -339,35 +339,31 @@ module TencentCloud
 
       # CA证书信息
       class CaCertificateItem < TencentCloud::Common::AbstractModel
-        # @param CaCn: 证书的公用名(Common Name)
+        # @param CaCn: <p>证书的公用名(Common Name)</p>
         # @type CaCn: String
-        # @param CaCertificate: 证书内容
+        # @param CaCertificate: <p>证书内容</p>
         # @type CaCertificate: String
-        # @param CaSn: 证书序列号
+        # @param CaSn: <p>CA证书ID号</p>
         # @type CaSn: String
-        # @param Format: 证书格式，当前仅支持 PEM 格式
+        # @param Format: <p>证书格式，当前仅支持 PEM 格式</p>
         # @type Format: String
-        # @param VerificationCertificate: 验证证书内容
+        # @param VerificationCertificate: <p>验证证书内容</p>
         # @type VerificationCertificate: String
-        # @param Status: CA证书的状态
-        #     ACTIVE：激活
-        #     INACTIVE：未激活
-        #     REVOKED：吊销
-        #     PENDING_ACTIVATION：注册待激活
+        # @param Status: <p>CA证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         # @type Status: String
-        # @param LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        # @param LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         # @type LastActivationTime: Integer
-        # @param CreatedTime: 创建时间，毫秒级时间戳 。
+        # @param CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         # @type CreatedTime: Integer
-        # @param UpdateTime: 更新时间，毫秒级时间戳 。
+        # @param UpdateTime: <p>更新时间，毫秒级时间戳 。</p>
         # @type UpdateTime: Integer
-        # @param LastInactivationTime: 上次去激活时间，毫秒级时间戳 。
+        # @param LastInactivationTime: <p>上次去激活时间，毫秒级时间戳 。</p>
         # @type LastInactivationTime: Integer
-        # @param CaIssuerCn: Ca证书颁发者CN
+        # @param CaIssuerCn: <p>Ca证书颁发者CN</p>
         # @type CaIssuerCn: String
-        # @param NotBeforeTime: 生效时间，毫秒级时间戳 。
+        # @param NotBeforeTime: <p>生效时间，毫秒级时间戳 。</p>
         # @type NotBeforeTime: Integer
-        # @param NotAfterTime: 失效时间，毫秒级时间戳 。
+        # @param NotAfterTime: <p>失效时间，毫秒级时间戳 。</p>
         # @type NotAfterTime: Integer
 
         attr_accessor :CaCn, :CaCertificate, :CaSn, :Format, :VerificationCertificate, :Status, :LastActivationTime, :CreatedTime, :UpdateTime, :LastInactivationTime, :CaIssuerCn, :NotBeforeTime, :NotAfterTime
@@ -1151,9 +1147,9 @@ module TencentCloud
 
       # DeactivateCaCertificate请求参数结构体
       class DeactivateCaCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param CaSn: 证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        # @param CaSn: <p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         # @type CaSn: String
 
         attr_accessor :InstanceId, :CaSn
@@ -1187,9 +1183,9 @@ module TencentCloud
 
       # DeactivateDeviceCertificate请求参数结构体
       class DeactivateDeviceCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param DeviceCertificateSn: 设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、设备证书文件中获得。
+        # @param DeviceCertificateSn: <p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、设备证书文件中获得。</p>
         # @type DeviceCertificateSn: String
 
         attr_accessor :InstanceId, :DeviceCertificateSn
@@ -1331,9 +1327,9 @@ module TencentCloud
 
       # DeleteCaCertificate请求参数结构体
       class DeleteCaCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param CaSn: CA证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        # @param CaSn: <p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         # @type CaSn: String
 
         attr_accessor :InstanceId, :CaSn
@@ -1407,9 +1403,9 @@ module TencentCloud
 
       # DeleteDeviceCertificate请求参数结构体
       class DeleteDeviceCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群id
+        # @param InstanceId: <p>集群id</p>
         # @type InstanceId: String
-        # @param DeviceCertificateSn: 设备证书序列号
+        # @param DeviceCertificateSn: <p>设备证书ID号</p>
         # @type DeviceCertificateSn: String
 
         attr_accessor :InstanceId, :DeviceCertificateSn
@@ -1791,9 +1787,9 @@ module TencentCloud
 
       # DescribeCaCertificate请求参数结构体
       class DescribeCaCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param CaSn: CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        # @param CaSn: <p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         # @type CaSn: String
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
 
         attr_accessor :CaSn, :InstanceId
@@ -1811,31 +1807,29 @@ module TencentCloud
 
       # DescribeCaCertificate返回参数结构体
       class DescribeCaCertificateResponse < TencentCloud::Common::AbstractModel
-        # @param CreatedTime: 创建时间，毫秒级时间戳 。
+        # @param CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         # @type CreatedTime: Integer
-        # @param UpdateTime: 上次更新时间，毫秒级时间戳 。
+        # @param UpdateTime: <p>上次更新时间，毫秒级时间戳 。</p>
         # @type UpdateTime: Integer
-        # @param NotAfterTime: 失效日期，毫秒级时间戳 。
+        # @param NotAfterTime: <p>失效日期，毫秒级时间戳 。</p>
         # @type NotAfterTime: Integer
-        # @param LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        # @param LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         # @type LastActivationTime: Integer
-        # @param LastInactivationTime: 上次吊销时间，毫秒级时间戳 。
+        # @param LastInactivationTime: <p>上次吊销时间，毫秒级时间戳 。</p>
         # @type LastInactivationTime: Integer
-        # @param Status: CA证书状态
-        #  ACTIVE：激活
-        # INACTIVE：未激活
+        # @param Status: <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
         # @type Status: String
-        # @param CaSn: 证书序列号
+        # @param CaSn: <p>CA证书ID号</p>
         # @type CaSn: String
-        # @param CaCn: 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+        # @param CaCn: <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
         # @type CaCn: String
-        # @param CaCertificate: 证书内容
+        # @param CaCertificate: <p>证书内容</p>
         # @type CaCertificate: String
-        # @param Format: 证书格式，当仅支持PEM格式
+        # @param Format: <p>证书格式，当仅支持PEM格式</p>
         # @type Format: String
-        # @param CaIssuerCn: Ca证书颁发者CN
+        # @param CaIssuerCn: <p>Ca证书颁发者CN</p>
         # @type CaIssuerCn: String
-        # @param NotBeforeTime: 生效开始时间，毫秒级时间戳 。
+        # @param NotBeforeTime: <p>生效开始时间，毫秒级时间戳 。</p>
         # @type NotBeforeTime: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2038,9 +2032,9 @@ module TencentCloud
         # @type InstanceId: String
         # @param Destination: <p>目标集群的集群ID</p>
         # @type Destination: String
-        # @param CaSn: <p>CA证书的SN</p>
+        # @param CaSn: <p>CA证书的ID号</p>
         # @type CaSn: String
-        # @param DeviceCertificateSn: <p>设备证书的SN</p>
+        # @param DeviceCertificateSn: <p>设备证书的ID号</p>
         # @type DeviceCertificateSn: String
         # @param ModificationTimeStart: <p>同步发生开始时间（毫秒级时间戳）</p>
         # @type ModificationTimeStart: Integer
@@ -2101,9 +2095,9 @@ module TencentCloud
 
       # DescribeDeviceCertificate请求参数结构体
       class DescribeDeviceCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param DeviceCertificateSn: 设备证书的SN序列号，用于唯一标识一个设备证书。
+        # @param DeviceCertificateSn: <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
         # @type DeviceCertificateSn: String
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
 
         attr_accessor :DeviceCertificateSn, :InstanceId
@@ -2121,41 +2115,35 @@ module TencentCloud
 
       # DescribeDeviceCertificate返回参数结构体
       class DescribeDeviceCertificateResponse < TencentCloud::Common::AbstractModel
-        # @param CreatedTime: 创建时间，毫秒级时间戳 。
+        # @param CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         # @type CreatedTime: Integer
-        # @param UpdateTime: 上次更新时间，毫秒级时间戳 。
+        # @param UpdateTime: <p>上次更新时间，毫秒级时间戳 。</p>
         # @type UpdateTime: Integer
-        # @param NotAfterTime: 证书失效日期，毫秒级时间戳 。
+        # @param NotAfterTime: <p>证书失效日期，毫秒级时间戳 。</p>
         # @type NotAfterTime: Integer
-        # @param LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        # @param LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         # @type LastActivationTime: Integer
-        # @param LastInactivationTime: 上次取消激活时间，毫秒级时间戳 。
+        # @param LastInactivationTime: <p>上次取消激活时间，毫秒级时间戳 。</p>
         # @type LastInactivationTime: Integer
-        # @param Status: 设备证书的状态
-        #     ACTIVE：激活
-        #     INACTIVE：未激活
-        #     REVOKED：吊销
-        #     PENDING_ACTIVATION：注册待激活
+        # @param Status: <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         # @type Status: String
-        # @param CaSn: Ca证书序列号
+        # @param CaSn: <p>Ca证书序列号</p>
         # @type CaSn: String
-        # @param DeviceCertificateSn: 设备证书序列号
+        # @param DeviceCertificateSn: <p>设备证书序列号</p>
         # @type DeviceCertificateSn: String
-        # @param DeviceCertificate: 设备证书内容
+        # @param DeviceCertificate: <p>设备证书内容</p>
         # @type DeviceCertificate: String
-        # @param DeviceCertificateCn: 设备证书common name
+        # @param DeviceCertificateCn: <p>设备证书common name</p>
         # @type DeviceCertificateCn: String
-        # @param Format: 证书格式，当前仅支持PEM格式
+        # @param Format: <p>证书格式，当前仅支持PEM格式</p>
         # @type Format: String
-        # @param ClientId: 客户端id
+        # @param ClientId: <p>客户端id</p>
         # @type ClientId: String
-        # @param CertificateSource: 证书来源
-        # API：手动注册
-        # JITP：自动注册
+        # @param CertificateSource: <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
         # @type CertificateSource: String
-        # @param NotBeforeTime: 证书生效开始时间，毫秒级时间戳 。
+        # @param NotBeforeTime: <p>证书生效开始时间，毫秒级时间戳 。</p>
         # @type NotBeforeTime: Integer
-        # @param OrganizationalUnit: 组织单位
+        # @param OrganizationalUnit: <p>组织单位</p>
         # @type OrganizationalUnit: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2203,27 +2191,15 @@ module TencentCloud
 
       # DescribeDeviceCertificates请求参数结构体
       class DescribeDeviceCertificatesRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param Filters: 支持搜索参数
-        # ClientId：客户端id，根据实际业务使用获取
-        # CaSn：所属的CA证书SN序列号 可以从 [查询集群CA证书列表](https://cloud.tencent.com/document/api/1778/116206) 或者实际业务使用获取
-        # DeviceCertificateSn：设备证书SN序列号 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-        # DeviceCertificateCn：设备证书CN 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-        # OrganizationalUnit：证书OU
-        # NotAfterEnd：过期时间小于等于指定时间的证书
-        # NotAfterStart：过期时间大于等于指定时间的证书
-        # Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）
+        # @param Filters: <p>支持搜索参数<br>ClientId：客户端id，根据实际业务使用获取<br>CaSn：所属的CA证书ID号 可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">查询集群CA证书列表</a> 或者实际业务使用获取<br>DeviceCertificateSn：设备证书ID号 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>DeviceCertificateCn：设备证书CN 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>OrganizationalUnit：证书OU<br>NotAfterEnd：过期时间小于等于指定时间的证书<br>NotAfterStart：过期时间大于等于指定时间的证书<br>Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）</p>
         # @type Filters: Array
-        # @param Limit: 分页limit，默认20，最大100
+        # @param Limit: <p>分页limit，默认20，最大100</p>
         # @type Limit: Integer
-        # @param Offset: 分页偏移量，默认0
+        # @param Offset: <p>分页偏移量，默认0</p>
         # @type Offset: Integer
-        # @param OrderBy: 排序规则
-        #     CREATE_TIME_DESC, 创建时间降序
-        #     CREATE_TIME_ASC,创建时间升序
-        #     UPDATE_TIME_DESC,更新时间降序
-        #     UPDATE_TIME_ASC,更新时间升序
+        # @param OrderBy: <p>排序规则<br>    CREATE_TIME_DESC, 创建时间降序<br>    CREATE_TIME_ASC,创建时间升序<br>    UPDATE_TIME_DESC,更新时间降序<br>    UPDATE_TIME_ASC,更新时间升序</p>
         # @type OrderBy: String
 
         attr_accessor :InstanceId, :Filters, :Limit, :Offset, :OrderBy
@@ -2254,9 +2230,9 @@ module TencentCloud
 
       # DescribeDeviceCertificates返回参数结构体
       class DescribeDeviceCertificatesResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 总数
+        # @param TotalCount: <p>总数</p>
         # @type TotalCount: Integer
-        # @param Data: 设备证书列表
+        # @param Data: <p>设备证书列表</p>
         # @type Data: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2752,8 +2728,8 @@ module TencentCloud
 
         attr_accessor :InstanceType, :InstanceId, :InstanceName, :TopicNum, :TopicNumLimit, :TpsLimit, :CreatedTime, :Remark, :InstanceStatus, :SkuCode, :MaxSubscriptionPerClient, :AuthorizationPolicyLimit, :ClientNumLimit, :DeviceCertificateProvisionType, :AutomaticActivation, :RenewFlag, :PayMode, :ExpiryTime, :DestroyTime, :X509Mode, :MaxCaNum, :RegistrationCode, :MaxSubscription, :AuthorizationPolicy, :SharedSubscriptionGroupLimit, :MaxTopicFilterPerSharedSubscriptionGroup, :AutoSubscriptionPolicyLimit, :MaxTopicFilterPerAutoSubscriptionPolicy, :UseDefaultServerCert, :TrustedCaLimit, :ServerCertLimit, :TopicPrefixSlashLimit, :MessageRate, :TransportLayerSecurity, :MessageEnrichmentRuleLimit, :BlockRuleLimit, :DeleteProtect, :EventDialect, :HashMessagePolicy, :RequestId
         extend Gem::Deprecate
-        deprecate :MaxTopicFilterPerSharedSubscriptionGroup, :none, 2026, 11
-        deprecate :MaxTopicFilterPerSharedSubscriptionGroup=, :none, 2026, 11
+        deprecate :MaxTopicFilterPerSharedSubscriptionGroup, :none, 2026, 12
+        deprecate :MaxTopicFilterPerSharedSubscriptionGroup=, :none, 2026, 12
 
         def initialize(instancetype=nil, instanceid=nil, instancename=nil, topicnum=nil, topicnumlimit=nil, tpslimit=nil, createdtime=nil, remark=nil, instancestatus=nil, skucode=nil, maxsubscriptionperclient=nil, authorizationpolicylimit=nil, clientnumlimit=nil, devicecertificateprovisiontype=nil, automaticactivation=nil, renewflag=nil, paymode=nil, expirytime=nil, destroytime=nil, x509mode=nil, maxcanum=nil, registrationcode=nil, maxsubscription=nil, authorizationpolicy=nil, sharedsubscriptiongrouplimit=nil, maxtopicfilterpersharedsubscriptiongroup=nil, autosubscriptionpolicylimit=nil, maxtopicfilterperautosubscriptionpolicy=nil, usedefaultservercert=nil, trustedcalimit=nil, servercertlimit=nil, topicprefixslashlimit=nil, messagerate=nil, transportlayersecurity=nil, messageenrichmentrulelimit=nil, blockrulelimit=nil, deleteprotect=nil, eventdialect=nil, hashmessagepolicy=nil, requestid=nil)
           @InstanceType = instancetype
@@ -3691,11 +3667,11 @@ module TencentCloud
         # @type ClientId: String
         # @param DeviceCertificate: <p>设备证书</p>
         # @type DeviceCertificate: String
-        # @param DeviceCertificateSn: <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+        # @param DeviceCertificateSn: <p>设备证书ID号，用于唯一标识一个设备证书</p>
         # @type DeviceCertificateSn: String
         # @param DeviceCertificateCn: <p>设备证书Cn</p>
         # @type DeviceCertificateCn: String
-        # @param CaSn: <p>签发该证书的CA证书的序列号</p>
+        # @param CaSn: <p>签发该证书的CA证书的ID号</p>
         # @type CaSn: String
         # @param Format: <p>证书格式，当前仅支持PEM</p>
         # @type Format: String
@@ -3759,41 +3735,35 @@ module TencentCloud
 
       # 设备证书信息
       class DeviceCertificateItem < TencentCloud::Common::AbstractModel
-        # @param ClientId: 客户端id
+        # @param ClientId: <p>客户端id</p>
         # @type ClientId: String
-        # @param DeviceCertificate: 设备证书
+        # @param DeviceCertificate: <p>设备证书</p>
         # @type DeviceCertificate: String
-        # @param DeviceCertificateSn: 设备证书SN序列号，用于唯一标识一个设备证书
+        # @param DeviceCertificateSn: <p>设备证书ID号，用于唯一标识一个设备证书</p>
         # @type DeviceCertificateSn: String
-        # @param DeviceCertificateCn: 设备证书Cn
+        # @param DeviceCertificateCn: <p>设备证书Cn</p>
         # @type DeviceCertificateCn: String
-        # @param CaSn: 签发该证书的CA证书的序列号
+        # @param CaSn: <p>签发该证书的CA证书的ID号</p>
         # @type CaSn: String
-        # @param Format: 证书格式，当前仅支持PEM
+        # @param Format: <p>证书格式，当前仅支持PEM</p>
         # @type Format: String
-        # @param Status: 设备证书状态
-        #     ACTIVE：激活
-        #     INACTIVE：未激活
-        #     REVOKED：吊销
-        #     PENDING_ACTIVATION：注册待激活
+        # @param Status: <p>设备证书状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         # @type Status: String
-        # @param OrganizationalUnit: 组织单位
+        # @param OrganizationalUnit: <p>组织单位</p>
         # @type OrganizationalUnit: String
-        # @param LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        # @param LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         # @type LastActivationTime: Integer
-        # @param LastInactivationTime: 上次取消激活时间，毫秒级时间戳 。
+        # @param LastInactivationTime: <p>上次取消激活时间，毫秒级时间戳 。</p>
         # @type LastInactivationTime: Integer
-        # @param CreatedTime: 创建时间，毫秒级时间戳 。
+        # @param CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         # @type CreatedTime: Integer
-        # @param UpdateTime: 更新时间，毫秒级时间戳 。
+        # @param UpdateTime: <p>更新时间，毫秒级时间戳 。</p>
         # @type UpdateTime: Integer
-        # @param CertificateSource: 证书来源：
-        # API, 手动注册
-        # JITP 自动注册
+        # @param CertificateSource: <p>证书来源：<br>API, 手动注册<br>JITP 自动注册</p>
         # @type CertificateSource: String
-        # @param NotAfterTime: 证书失效日期，毫秒级时间戳 。
+        # @param NotAfterTime: <p>证书失效日期，毫秒级时间戳 。</p>
         # @type NotAfterTime: Integer
-        # @param NotBeforeTime: 证书生效开始日期，毫秒级时间戳 。
+        # @param NotBeforeTime: <p>证书生效开始日期，毫秒级时间戳 。</p>
         # @type NotBeforeTime: Integer
 
         attr_accessor :ClientId, :DeviceCertificate, :DeviceCertificateSn, :DeviceCertificateCn, :CaSn, :Format, :Status, :OrganizationalUnit, :LastActivationTime, :LastInactivationTime, :CreatedTime, :UpdateTime, :CertificateSource, :NotAfterTime, :NotBeforeTime
@@ -4385,8 +4355,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :InstanceName, :Version, :InstanceType, :InstanceStatus, :TopicNumLimit, :Remark, :TopicNum, :SkuCode, :TpsLimit, :CreateTime, :MaxSubscriptionPerClient, :ClientNumLimit, :RenewFlag, :PayMode, :ExpiryTime, :DestroyTime, :AuthorizationPolicyLimit, :MaxCaNum, :MaxSubscription, :SharedSubscriptionGroupLimit, :MaxTopicFilterPerSharedSubscriptionGroup, :AutoSubscriptionPolicyLimit, :MaxTopicFilterPerAutoSubscriptionPolicy, :DeleteProtect
         extend Gem::Deprecate
-        deprecate :MaxTopicFilterPerSharedSubscriptionGroup, :none, 2026, 11
-        deprecate :MaxTopicFilterPerSharedSubscriptionGroup=, :none, 2026, 11
+        deprecate :MaxTopicFilterPerSharedSubscriptionGroup, :none, 2026, 12
+        deprecate :MaxTopicFilterPerSharedSubscriptionGroup=, :none, 2026, 12
 
         def initialize(instanceid=nil, instancename=nil, version=nil, instancetype=nil, instancestatus=nil, topicnumlimit=nil, remark=nil, topicnum=nil, skucode=nil, tpslimit=nil, createtime=nil, maxsubscriptionperclient=nil, clientnumlimit=nil, renewflag=nil, paymode=nil, expirytime=nil, destroytime=nil, authorizationpolicylimit=nil, maxcanum=nil, maxsubscription=nil, sharedsubscriptiongrouplimit=nil, maxtopicfilterpersharedsubscriptiongroup=nil, autosubscriptionpolicylimit=nil, maxtopicfilterperautosubscriptionpolicy=nil, deleteprotect=nil)
           @InstanceId = instanceid
@@ -4503,12 +4473,12 @@ module TencentCloud
 
         attr_accessor :MsgId, :Tags, :Keys, :ProducerAddr, :ProduceTime, :DeadLetterResendTimes, :DeadLetterResendSuccessTimes, :SubTopic, :Qos
         extend Gem::Deprecate
-        deprecate :DeadLetterResendTimes, :none, 2026, 11
-        deprecate :DeadLetterResendTimes=, :none, 2026, 11
-        deprecate :DeadLetterResendSuccessTimes, :none, 2026, 11
-        deprecate :DeadLetterResendSuccessTimes=, :none, 2026, 11
-        deprecate :SubTopic, :none, 2026, 11
-        deprecate :SubTopic=, :none, 2026, 11
+        deprecate :DeadLetterResendTimes, :none, 2026, 12
+        deprecate :DeadLetterResendTimes=, :none, 2026, 12
+        deprecate :DeadLetterResendSuccessTimes, :none, 2026, 12
+        deprecate :DeadLetterResendSuccessTimes=, :none, 2026, 12
+        deprecate :SubTopic, :none, 2026, 12
+        deprecate :SubTopic=, :none, 2026, 12
 
         def initialize(msgid=nil, tags=nil, keys=nil, produceraddr=nil, producetime=nil, deadletterresendtimes=nil, deadletterresendsuccesstimes=nil, subtopic=nil, qos=nil)
           @MsgId = msgid
@@ -5206,8 +5176,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :Algorithm, :From, :Secret, :PublicKey, :Status, :Remark, :Text
         extend Gem::Deprecate
-        deprecate :Text, :none, 2026, 11
-        deprecate :Text=, :none, 2026, 11
+        deprecate :Text, :none, 2026, 12
+        deprecate :Text=, :none, 2026, 12
 
         def initialize(instanceid=nil, algorithm=nil, from=nil, secret=nil, publickey=nil, status=nil, remark=nil, text=nil)
           @InstanceId = instanceid
@@ -5664,7 +5634,7 @@ module TencentCloud
       class RegisterCaCertificateResponse < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>mqtt实例ID</p>
         # @type InstanceId: String
-        # @param CaSn: <p>ca 证书的序列号</p>
+        # @param CaSn: <p>CA证书的ID号</p>
         # @type CaSn: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5686,19 +5656,17 @@ module TencentCloud
 
       # RegisterDeviceCertificate请求参数结构体
       class RegisterDeviceCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param DeviceCertificate: 设备证书内容，可参考 [使用 CA 证书生成服务端/客户端证书](https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944) 生成
+        # @param DeviceCertificate: <p>设备证书内容，可参考 <a href="https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944">使用 CA 证书生成服务端/客户端证书</a> 生成</p>
         # @type DeviceCertificate: String
-        # @param CaSn: 关联的CA证书SN
+        # @param CaSn: <p>关联的CA证书SN</p>
         # @type CaSn: String
-        # @param ClientId: 客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写
+        # @param ClientId: <p>客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写</p>
         # @type ClientId: String
-        # @param Format: 证书格式，默认为PEM，当前仅支持PEM格式
+        # @param Format: <p>证书格式，默认为PEM，当前仅支持PEM格式</p>
         # @type Format: String
-        # @param Status:  客户端证书状态，默认激活状态（ACTIVE）
-        # ACTIVE：激活
-        # INACTIVE：未激活
+        # @param Status: <p>客户端证书状态，默认激活状态（ACTIVE）<br>ACTIVE：激活<br>INACTIVE：未激活</p>
         # @type Status: String
 
         attr_accessor :InstanceId, :DeviceCertificate, :CaSn, :ClientId, :Format, :Status
@@ -5724,11 +5692,11 @@ module TencentCloud
 
       # RegisterDeviceCertificate返回参数结构体
       class RegisterDeviceCertificateResponse < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        # @param InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         # @type InstanceId: String
-        # @param CaSn: 关联的CA证书SN
+        # @param CaSn: <p>关联的CA证书ID号</p>
         # @type CaSn: String
-        # @param DeviceCertificateSn: 设备证书的SN
+        # @param DeviceCertificateSn: <p>设备证书的ID号</p>
         # @type DeviceCertificateSn: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5752,9 +5720,9 @@ module TencentCloud
 
       # RevokedDeviceCertificate请求参数结构体
       class RevokedDeviceCertificateRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群id
+        # @param InstanceId: <p>集群id</p>
         # @type InstanceId: String
-        # @param DeviceCertificateSn: 设备证书序列号
+        # @param DeviceCertificateSn: <p>设备证书ID号</p>
         # @type DeviceCertificateSn: String
 
         attr_accessor :InstanceId, :DeviceCertificateSn

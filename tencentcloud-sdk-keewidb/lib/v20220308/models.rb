@@ -517,8 +517,8 @@ module TencentCloud
 
         attr_accessor :DealId, :InstanceIds, :DealName, :RequestId
         extend Gem::Deprecate
-        deprecate :DealId, :none, 2026, 11
-        deprecate :DealId=, :none, 2026, 11
+        deprecate :DealId, :none, 2026, 12
+        deprecate :DealId=, :none, 2026, 12
 
         def initialize(dealid=nil, instanceids=nil, dealname=nil, requestid=nil)
           @DealId = dealid
@@ -835,8 +835,8 @@ module TencentCloud
 
         attr_accessor :TotalCount, :BackupSet, :BackupRecord, :RequestId
         extend Gem::Deprecate
-        deprecate :BackupSet, :none, 2026, 11
-        deprecate :BackupSet=, :none, 2026, 11
+        deprecate :BackupSet, :none, 2026, 12
+        deprecate :BackupSet=, :none, 2026, 12
 
         def initialize(totalcount=nil, backupset=nil, backuprecord=nil, requestid=nil)
           @TotalCount = totalcount
@@ -939,8 +939,8 @@ module TencentCloud
 
         attr_accessor :DealIds, :DealName
         extend Gem::Deprecate
-        deprecate :DealIds, :none, 2026, 11
-        deprecate :DealIds=, :none, 2026, 11
+        deprecate :DealIds, :none, 2026, 12
+        deprecate :DealIds=, :none, 2026, 12
 
         def initialize(dealids=nil, dealname=nil)
           @DealIds = dealids
@@ -1311,8 +1311,8 @@ module TencentCloud
 
         attr_accessor :Limit, :Offset, :InstanceId, :OrderBy, :OrderType, :VpcIds, :SubnetIds, :ProjectIds, :SearchKey, :InstanceName, :UniqVpcIds, :UniqSubnetIds, :Status, :AutoRenew, :BillingMode, :Type, :SearchKeys, :TypeList, :MonitorVersion, :InstanceTags, :TagKeys, :TagList
         extend Gem::Deprecate
-        deprecate :InstanceTags, :none, 2026, 11
-        deprecate :InstanceTags=, :none, 2026, 11
+        deprecate :InstanceTags, :none, 2026, 12
+        deprecate :InstanceTags=, :none, 2026, 12
 
         def initialize(limit=nil, offset=nil, instanceid=nil, orderby=nil, ordertype=nil, vpcids=nil, subnetids=nil, projectids=nil, searchkey=nil, instancename=nil, uniqvpcids=nil, uniqsubnetids=nil, status=nil, autorenew=nil, billingmode=nil, type=nil, searchkeys=nil, typelist=nil, monitorversion=nil, instancetags=nil, tagkeys=nil, taglist=nil)
           @Limit = limit
@@ -1876,8 +1876,8 @@ module TencentCloud
 
         attr_accessor :DealId, :DealName, :RequestId
         extend Gem::Deprecate
-        deprecate :DealId, :none, 2026, 11
-        deprecate :DealId=, :none, 2026, 11
+        deprecate :DealId, :none, 2026, 12
+        deprecate :DealId=, :none, 2026, 12
 
         def initialize(dealid=nil, dealname=nil, requestid=nil)
           @DealId = dealid
@@ -1888,6 +1888,42 @@ module TencentCloud
         def deserialize(params)
           @DealId = params['DealId']
           @DealName = params['DealName']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DisableReplicaReadonly请求参数结构体
+      class DisableReplicaReadonlyRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID。</p>
+        # @type InstanceId: String
+
+        attr_accessor :InstanceId
+
+        def initialize(instanceid=nil)
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DisableReplicaReadonly返回参数结构体
+      class DisableReplicaReadonlyResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务ID。</p>
+        # @type TaskId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
           @RequestId = params['RequestId']
         end
       end
@@ -1928,6 +1964,46 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # EnableReplicaReadonly请求参数结构体
+      class EnableReplicaReadonlyRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID。</p>
+        # @type InstanceId: String
+        # @param ReadonlyPolicy: <p>只读路由策略。</p><p>枚举值：</p><ul><li>master： 表示只读路由至主节点。</li><li>replication： 表示只读路由至从节点。默认值为：replication。</li></ul>
+        # @type ReadonlyPolicy: Array
+
+        attr_accessor :InstanceId, :ReadonlyPolicy
+
+        def initialize(instanceid=nil, readonlypolicy=nil)
+          @InstanceId = instanceid
+          @ReadonlyPolicy = readonlypolicy
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @ReadonlyPolicy = params['ReadonlyPolicy']
+        end
+      end
+
+      # EnableReplicaReadonly返回参数结构体
+      class EnableReplicaReadonlyResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务ID。</p>
+        # @type TaskId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
           @RequestId = params['RequestId']
         end
       end
@@ -2617,8 +2693,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :Bandwidth, :ClientLimit
         extend Gem::Deprecate
-        deprecate :Bandwidth, :none, 2026, 11
-        deprecate :Bandwidth=, :none, 2026, 11
+        deprecate :Bandwidth, :none, 2026, 12
+        deprecate :Bandwidth=, :none, 2026, 12
 
         def initialize(instanceid=nil, bandwidth=nil, clientlimit=nil)
           @InstanceId = instanceid
@@ -3206,8 +3282,8 @@ module TencentCloud
 
         attr_accessor :DealId, :DealName, :RequestId
         extend Gem::Deprecate
-        deprecate :DealId, :none, 2026, 11
-        deprecate :DealId=, :none, 2026, 11
+        deprecate :DealId, :none, 2026, 12
+        deprecate :DealId=, :none, 2026, 12
 
         def initialize(dealid=nil, dealname=nil, requestid=nil)
           @DealId = dealid
@@ -3619,8 +3695,8 @@ module TencentCloud
 
         attr_accessor :DealId, :DealName, :RequestId
         extend Gem::Deprecate
-        deprecate :DealId, :none, 2026, 11
-        deprecate :DealId=, :none, 2026, 11
+        deprecate :DealId, :none, 2026, 12
+        deprecate :DealId=, :none, 2026, 12
 
         def initialize(dealid=nil, dealname=nil, requestid=nil)
           @DealId = dealid

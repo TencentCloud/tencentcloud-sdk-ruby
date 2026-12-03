@@ -220,6 +220,42 @@ module TencentCloud
         end
       end
 
+      # 转发规则CORS跨域配置
+      class CorsConfig < TencentCloud::Common::AbstractModel
+        # @param AllowOrigin: <p>允许的访问来源列表，支持*或单个或多个值，单个值需以http://或https://开头</p>
+        # @type AllowOrigin: Array
+        # @param AllowMethods: <p>允许的 HTTP 方法，取值：GET，POST，PUT，DELETE，HEAD，OPTIONS，PATCH。</p>
+        # @type AllowMethods: Array
+        # @param AllowHeaders: <p>允许跨域的Header列表，支持*或单个、多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度 32 个字符</p>
+        # @type AllowHeaders: Array
+        # @param ExposeHeaders: <p>允许暴露的 Header，支持*或单个或多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度32 个字符</p>
+        # @type ExposeHeaders: Array
+        # @param AllowCredentials: <p>否允许携带凭证信息。</p><p>枚举值：</p><ul><li>on： 是</li><li>off： 否</li></ul>
+        # @type AllowCredentials: String
+        # @param MaxAge: <p>预检请求最大缓存时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p>
+        # @type MaxAge: Integer
+
+        attr_accessor :AllowOrigin, :AllowMethods, :AllowHeaders, :ExposeHeaders, :AllowCredentials, :MaxAge
+
+        def initialize(alloworigin=nil, allowmethods=nil, allowheaders=nil, exposeheaders=nil, allowcredentials=nil, maxage=nil)
+          @AllowOrigin = alloworigin
+          @AllowMethods = allowmethods
+          @AllowHeaders = allowheaders
+          @ExposeHeaders = exposeheaders
+          @AllowCredentials = allowcredentials
+          @MaxAge = maxage
+        end
+
+        def deserialize(params)
+          @AllowOrigin = params['AllowOrigin']
+          @AllowMethods = params['AllowMethods']
+          @AllowHeaders = params['AllowHeaders']
+          @ExposeHeaders = params['ExposeHeaders']
+          @AllowCredentials = params['AllowCredentials']
+          @MaxAge = params['MaxAge']
+        end
+      end
+
       # CreateHealthCheckTemplate请求参数结构体
       class CreateHealthCheckTemplateRequest < TencentCloud::Common::AbstractModel
         # @param DryRun: 是否预览此次请求。
@@ -4117,33 +4153,28 @@ module TencentCloud
 
       # 转发规则动作
       class RuleAction < TencentCloud::Common::AbstractModel
-        # @param Order: 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+        # @param Order: <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
         # @type Order: Integer
-        # @param Type: 转发动作类型。取值：
-        # TargetGroup：转发至目标组。
-        # Redirect：重定向。
-        # FixedResponse：返回固定内容。
-        # Rewrite：重写。
-        # InsertHeader：写入HTTP Header。
-        # RemoveHeader：删除HTTP Header。
-        # 转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+        # @param Type: <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
         # @type Type: String
-        # @param FixedResponseConfig: 固定响应内容配置。
+        # @param FixedResponseConfig: <p>固定响应内容配置。</p>
         # @type FixedResponseConfig: :class:`Tencentcloud::Alb.v20251030.models.FixedResponseInfo`
-        # @param InsertHeaderConfig: 插入HTTP Header配置。
+        # @param InsertHeaderConfig: <p>插入HTTP Header配置。</p>
         # @type InsertHeaderConfig: :class:`Tencentcloud::Alb.v20251030.models.InsertHTTPHeaderInfo`
-        # @param RedirectConfig: 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+        # @param RedirectConfig: <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
         # @type RedirectConfig: :class:`Tencentcloud::Alb.v20251030.models.HTTPRedirectInfo`
-        # @param RemoveHeaderConfig: 删除HTTP Header配置。
+        # @param RemoveHeaderConfig: <p>删除HTTP Header配置。</p>
         # @type RemoveHeaderConfig: :class:`Tencentcloud::Alb.v20251030.models.RemoveHTTPHeaderInfo`
-        # @param RewriteConfig: 重写配置。
+        # @param RewriteConfig: <p>重写配置。</p>
         # @type RewriteConfig: :class:`Tencentcloud::Alb.v20251030.models.HTTPRewriteInfo`
-        # @param TargetGroupConfig: 转发目标组配置。
+        # @param TargetGroupConfig: <p>转发目标组配置。</p>
         # @type TargetGroupConfig: :class:`Tencentcloud::Alb.v20251030.models.TargetGroupConfig`
+        # @param CorsConfig: <p>CORS跨域配置</p>
+        # @type CorsConfig: :class:`Tencentcloud::Alb.v20251030.models.CorsConfig`
 
-        attr_accessor :Order, :Type, :FixedResponseConfig, :InsertHeaderConfig, :RedirectConfig, :RemoveHeaderConfig, :RewriteConfig, :TargetGroupConfig
+        attr_accessor :Order, :Type, :FixedResponseConfig, :InsertHeaderConfig, :RedirectConfig, :RemoveHeaderConfig, :RewriteConfig, :TargetGroupConfig, :CorsConfig
 
-        def initialize(order=nil, type=nil, fixedresponseconfig=nil, insertheaderconfig=nil, redirectconfig=nil, removeheaderconfig=nil, rewriteconfig=nil, targetgroupconfig=nil)
+        def initialize(order=nil, type=nil, fixedresponseconfig=nil, insertheaderconfig=nil, redirectconfig=nil, removeheaderconfig=nil, rewriteconfig=nil, targetgroupconfig=nil, corsconfig=nil)
           @Order = order
           @Type = type
           @FixedResponseConfig = fixedresponseconfig
@@ -4152,6 +4183,7 @@ module TencentCloud
           @RemoveHeaderConfig = removeheaderconfig
           @RewriteConfig = rewriteconfig
           @TargetGroupConfig = targetgroupconfig
+          @CorsConfig = corsconfig
         end
 
         def deserialize(params)
@@ -4180,6 +4212,10 @@ module TencentCloud
           unless params['TargetGroupConfig'].nil?
             @TargetGroupConfig = TargetGroupConfig.new
             @TargetGroupConfig.deserialize(params['TargetGroupConfig'])
+          end
+          unless params['CorsConfig'].nil?
+            @CorsConfig = CorsConfig.new
+            @CorsConfig.deserialize(params['CorsConfig'])
           end
         end
       end
