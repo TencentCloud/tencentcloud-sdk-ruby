@@ -775,28 +775,31 @@ module TencentCloud
 
       # 整机备份计划
       class BackupPlan < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param AutoBackupPolicyId: 备份策略ID
+        # @param AutoBackupPolicyId: <p>备份策略ID</p>
         # @type AutoBackupPolicyId: String
-        # @param ModifyTime: 修改时间
+        # @param ModifyTime: <p>修改时间</p>
         # @type ModifyTime: String
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
-        # @param AppId: APP ID
+        # @param AppId: <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
         # @type AppId: Integer
-        # @param BackupCount: 备份数量
+        # @param BackupCount: <p>备份数量</p>
         # @type BackupCount: Integer
-        # @param LastTriggerTime: 上次执行时间
+        # @param LastTriggerTime: <p>上次执行时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type LastTriggerTime: String
-        # @param LastTriggerError: 上次执行错误信息，如果为空表示上次执行成功。
+        # @param LastTriggerError: <p>上次执行错误信息，如果为空表示上次执行成功。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type LastTriggerError: String
+        # @param LatestBackupState: <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LatestBackupState: String
 
-        attr_accessor :InstanceId, :AutoBackupPolicyId, :ModifyTime, :CreateTime, :AppId, :BackupCount, :LastTriggerTime, :LastTriggerError
+        attr_accessor :InstanceId, :AutoBackupPolicyId, :ModifyTime, :CreateTime, :AppId, :BackupCount, :LastTriggerTime, :LastTriggerError, :LatestBackupState
 
-        def initialize(instanceid=nil, autobackuppolicyid=nil, modifytime=nil, createtime=nil, appid=nil, backupcount=nil, lasttriggertime=nil, lasttriggererror=nil)
+        def initialize(instanceid=nil, autobackuppolicyid=nil, modifytime=nil, createtime=nil, appid=nil, backupcount=nil, lasttriggertime=nil, lasttriggererror=nil, latestbackupstate=nil)
           @InstanceId = instanceid
           @AutoBackupPolicyId = autobackuppolicyid
           @ModifyTime = modifytime
@@ -805,6 +808,7 @@ module TencentCloud
           @BackupCount = backupcount
           @LastTriggerTime = lasttriggertime
           @LastTriggerError = lasttriggererror
+          @LatestBackupState = latestbackupstate
         end
 
         def deserialize(params)
@@ -816,6 +820,7 @@ module TencentCloud
           @BackupCount = params['BackupCount']
           @LastTriggerTime = params['LastTriggerTime']
           @LastTriggerError = params['LastTriggerError']
+          @LatestBackupState = params['LatestBackupState']
         end
       end
 
@@ -5833,10 +5838,10 @@ module TencentCloud
 
         attr_accessor :PlanId, :PolicyId, :PlanName, :BackupPaths, :IncludeFileTypes, :ExcludePatterns, :ExcludeSystemDirectories, :BackupStorageId, :Status, :EnableObjectAcl, :EnableObjectTags
         extend Gem::Deprecate
-        deprecate :PolicyId, :none, 2026, 11
-        deprecate :PolicyId=, :none, 2026, 11
-        deprecate :BackupStorageId, :none, 2026, 11
-        deprecate :BackupStorageId=, :none, 2026, 11
+        deprecate :PolicyId, :none, 2026, 12
+        deprecate :PolicyId=, :none, 2026, 12
+        deprecate :BackupStorageId, :none, 2026, 12
+        deprecate :BackupStorageId=, :none, 2026, 12
 
         def initialize(planid=nil, policyid=nil, planname=nil, backuppaths=nil, includefiletypes=nil, excludepatterns=nil, excludesystemdirectories=nil, backupstorageid=nil, status=nil, enableobjectacl=nil, enableobjecttags=nil)
           @PlanId = planid
@@ -6034,13 +6039,16 @@ module TencentCloud
         # @param EnableObjectTags: <p>是否备份对象标签（仅COS备份支持）</p><p>枚举值：</p><ul><li>true： 是</li><li>false： 否</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EnableObjectTags: Boolean
-        # @param ProductType: <p>产品存储类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识。</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li><li>CVM_AGENT： CVM 资源（非 CFS 资源时返回）</li><li>COS_AGENT： COS 资源（非 CFS 资源时返回）</li></ul>
+        # @param ProductType: <p>产品存储类型</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ProductType: String
+        # @param LatestBackupState: <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LatestBackupState: String
 
-        attr_accessor :PlanId, :ResourceIds, :PlanName, :BackupPaths, :IncludeFileTypes, :ExcludePatterns, :ExcludeSystemDirectories, :VaultId, :Status, :AspId, :AspName, :AspPolicy, :LastExecuteTime, :NextTriggerTime, :CreatedTime, :LastTriggerError, :BackupCount, :FlowControlSettings, :EnableObjectAcl, :EnableObjectTags, :ProductType
+        attr_accessor :PlanId, :ResourceIds, :PlanName, :BackupPaths, :IncludeFileTypes, :ExcludePatterns, :ExcludeSystemDirectories, :VaultId, :Status, :AspId, :AspName, :AspPolicy, :LastExecuteTime, :NextTriggerTime, :CreatedTime, :LastTriggerError, :BackupCount, :FlowControlSettings, :EnableObjectAcl, :EnableObjectTags, :ProductType, :LatestBackupState
 
-        def initialize(planid=nil, resourceids=nil, planname=nil, backuppaths=nil, includefiletypes=nil, excludepatterns=nil, excludesystemdirectories=nil, vaultid=nil, status=nil, aspid=nil, aspname=nil, asppolicy=nil, lastexecutetime=nil, nexttriggertime=nil, createdtime=nil, lasttriggererror=nil, backupcount=nil, flowcontrolsettings=nil, enableobjectacl=nil, enableobjecttags=nil, producttype=nil)
+        def initialize(planid=nil, resourceids=nil, planname=nil, backuppaths=nil, includefiletypes=nil, excludepatterns=nil, excludesystemdirectories=nil, vaultid=nil, status=nil, aspid=nil, aspname=nil, asppolicy=nil, lastexecutetime=nil, nexttriggertime=nil, createdtime=nil, lasttriggererror=nil, backupcount=nil, flowcontrolsettings=nil, enableobjectacl=nil, enableobjecttags=nil, producttype=nil, latestbackupstate=nil)
           @PlanId = planid
           @ResourceIds = resourceids
           @PlanName = planname
@@ -6062,6 +6070,7 @@ module TencentCloud
           @EnableObjectAcl = enableobjectacl
           @EnableObjectTags = enableobjecttags
           @ProductType = producttype
+          @LatestBackupState = latestbackupstate
         end
 
         def deserialize(params)
@@ -6096,6 +6105,7 @@ module TencentCloud
           @EnableObjectAcl = params['EnableObjectAcl']
           @EnableObjectTags = params['EnableObjectTags']
           @ProductType = params['ProductType']
+          @LatestBackupState = params['LatestBackupState']
         end
       end
 

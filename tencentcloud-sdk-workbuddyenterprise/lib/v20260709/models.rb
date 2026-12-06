@@ -485,7 +485,7 @@ module TencentCloud
         # @type Source: String
         # @param EnterpriseId: <p>归属企业 ID</p>
         # @type EnterpriseId: String
-        # @param Type: <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+        # @param Type: <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
         # @type Type: String
         # @param ServiceUrl: <p>上游服务地址</p>
         # @type ServiceUrl: String

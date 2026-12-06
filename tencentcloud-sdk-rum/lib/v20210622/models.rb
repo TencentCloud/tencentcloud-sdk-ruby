@@ -9225,19 +9225,23 @@ module TencentCloud
         # @type Limit: Integer
         # @param DemoMode: <p>演示模式开关</p>
         # @type DemoMode: Boolean
+        # @param Keyword: <p>搜索关键词</p>
+        # @type Keyword: String
 
-        attr_accessor :Offset, :Limit, :DemoMode
+        attr_accessor :Offset, :Limit, :DemoMode, :Keyword
 
-        def initialize(offset=nil, limit=nil, demomode=nil)
+        def initialize(offset=nil, limit=nil, demomode=nil, keyword=nil)
           @Offset = offset
           @Limit = limit
           @DemoMode = demomode
+          @Keyword = keyword
         end
 
         def deserialize(params)
           @Offset = params['Offset']
           @Limit = params['Limit']
           @DemoMode = params['DemoMode']
+          @Keyword = params['Keyword']
         end
       end
 
@@ -10898,14 +10902,17 @@ module TencentCloud
         # @param Results: <p>批量结果，Queries 非空时返回</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Results: Array
+        # @param MaybeUncollected: <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+        # @type MaybeUncollected: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Metrics, :Results, :RequestId
+        attr_accessor :Metrics, :Results, :MaybeUncollected, :RequestId
 
-        def initialize(metrics=nil, results=nil, requestid=nil)
+        def initialize(metrics=nil, results=nil, maybeuncollected=nil, requestid=nil)
           @Metrics = metrics
           @Results = results
+          @MaybeUncollected = maybeuncollected
           @RequestId = requestid
         end
 
@@ -10926,6 +10933,7 @@ module TencentCloud
               @Results << metricsummarybatchitem_tmp
             end
           end
+          @MaybeUncollected = params['MaybeUncollected']
           @RequestId = params['RequestId']
         end
       end
@@ -11007,15 +11015,18 @@ module TencentCloud
         # @param Results: <p>批量结果，Queries 非空时返回</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Results: Array
+        # @param MaybeUncollected: <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+        # @type MaybeUncollected: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Granularity, :Series, :Results, :RequestId
+        attr_accessor :Granularity, :Series, :Results, :MaybeUncollected, :RequestId
 
-        def initialize(granularity=nil, series=nil, results=nil, requestid=nil)
+        def initialize(granularity=nil, series=nil, results=nil, maybeuncollected=nil, requestid=nil)
           @Granularity = granularity
           @Series = series
           @Results = results
+          @MaybeUncollected = maybeuncollected
           @RequestId = requestid
         end
 
@@ -11037,6 +11048,7 @@ module TencentCloud
               @Results << metrictrendbatchitem_tmp
             end
           end
+          @MaybeUncollected = params['MaybeUncollected']
           @RequestId = params['RequestId']
         end
       end

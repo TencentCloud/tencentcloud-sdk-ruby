@@ -36685,6 +36685,8 @@ module TencentCloud
         # @type Limit: Integer
         # @param Categories: <p>文件类型。匹配集合中的任意元素： <li>Video: 视频文件</li> <li>Audio: 音频文件</li> <li>Image: 图片文件</li></p>
         # @type Categories: Array
+        # @param ClassIds: <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+        # @type ClassIds: Array
         # @param Tags: <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
         # @type Tags: Array
         # @param Persons: <p>人物集合，匹配出现了所有传入人物的片段</p><p>入参限制：数组长度限制：16</p>
@@ -36692,9 +36694,9 @@ module TencentCloud
         # @param TaskTypes: <p>搜索的任务类型，可选值有： </p><ul><li>AiAnalysis.DescriptionTask </li><li>SmartSubtitle.AsrFullTextTask</li></ul>
         # @type TaskTypes: Array
 
-        attr_accessor :SubAppId, :Text, :FileId, :Url, :KnowledgeBaseId, :Limit, :Categories, :Tags, :Persons, :TaskTypes
+        attr_accessor :SubAppId, :Text, :FileId, :Url, :KnowledgeBaseId, :Limit, :Categories, :ClassIds, :Tags, :Persons, :TaskTypes
 
-        def initialize(subappid=nil, text=nil, fileid=nil, url=nil, knowledgebaseid=nil, limit=nil, categories=nil, tags=nil, persons=nil, tasktypes=nil)
+        def initialize(subappid=nil, text=nil, fileid=nil, url=nil, knowledgebaseid=nil, limit=nil, categories=nil, classids=nil, tags=nil, persons=nil, tasktypes=nil)
           @SubAppId = subappid
           @Text = text
           @FileId = fileid
@@ -36702,6 +36704,7 @@ module TencentCloud
           @KnowledgeBaseId = knowledgebaseid
           @Limit = limit
           @Categories = categories
+          @ClassIds = classids
           @Tags = tags
           @Persons = persons
           @TaskTypes = tasktypes
@@ -36715,6 +36718,7 @@ module TencentCloud
           @KnowledgeBaseId = params['KnowledgeBaseId']
           @Limit = params['Limit']
           @Categories = params['Categories']
+          @ClassIds = params['ClassIds']
           @Tags = params['Tags']
           @Persons = params['Persons']
           @TaskTypes = params['TaskTypes']

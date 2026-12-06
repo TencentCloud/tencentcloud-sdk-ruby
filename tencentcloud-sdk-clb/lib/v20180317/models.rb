@@ -11226,6 +11226,36 @@ module TencentCloud
         end
       end
 
+      # CMR实例对于其绑定生文模型的各优先级分流水位配置。
+
+      # 该配置生效需同时满足：1、实例级别QoS功能开关打开；2、生文BYOK模型的RPM/TPM容量配置不为空。
+      # BYOK模型容量紧缺状态下，某优先级的请求到达网关后，将根据生文BYOK模型的RPM/TPM容量配置与当前该模型的RPM/TPM统计值计算该生文BYOK模型的利用率。若利用率到达该优先级的水位配置，则将该请求分流至用户配置的Fallback链路上的其他模型，保障更高优先级的请求QoS。
+      class ModelWatermarks < TencentCloud::Common::AbstractModel
+        # @param ModelName: <p>BYOK模型的对外名称</p><p>BYOK模型的对外名称也即用户请求访问的模型名称。仅支持生文模型。</p>
+        # @type ModelName: String
+        # @param Watermarks: <p>指定名称的BYOK模型的各优先级水位配置</p><p>需满足0 &lt; W(2) ≤ W(1) ≤ W(0) ≤ 100，即更高优先级的水位配置必须大于等于低一级优先级的水位配置。</p>
+        # @type Watermarks: Array
+
+        attr_accessor :ModelName, :Watermarks
+
+        def initialize(modelname=nil, watermarks=nil)
+          @ModelName = modelname
+          @Watermarks = watermarks
+        end
+
+        def deserialize(params)
+          @ModelName = params['ModelName']
+          unless params['Watermarks'].nil?
+            @Watermarks = []
+            params['Watermarks'].each do |i|
+              watermarks_tmp = Watermarks.new
+              watermarks_tmp.deserialize(i)
+              @Watermarks << watermarks_tmp
+            end
+          end
+        end
+      end
+
       # ModifyBlockIPList请求参数结构体
       class ModifyBlockIPListRequest < TencentCloud::Common::AbstractModel
         # @param LoadBalancerIds: 负载均衡实例ID
@@ -12206,7 +12236,7 @@ module TencentCloud
         # @type RouterSetting: :class:`Tencentcloud::Clb.v20180317.models.RouterSettingWithFallBack`
         # @param Bandwidth: <p>带宽</p><p>取值范围：[1, 2048]</p><p>单位：Mbps</p>
         # @type Bandwidth: Integer
-        # @param Capability: <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+        # @param Capability: <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
         # @type Capability: String
         # @param EmbeddingConfig: <p>Embedding 调度配置</p><p>传入该参数时，必须传Capability为embedding</p>
         # @type EmbeddingConfig: :class:`Tencentcloud::Clb.v20180317.models.EmbeddingConfig`
@@ -12224,10 +12254,14 @@ module TencentCloud
         # @type Schema: String
         # @param Port: <p>监听端口</p><p>取值范围：[1, 65535]</p>
         # @type Port: Integer
+        # @param RealtimeConfig: <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+        # @type RealtimeConfig: :class:`Tencentcloud::Clb.v20180317.models.RealtimeConfig`
+        # @param QoSConfig: <p>QoS配置</p>
+        # @type QoSConfig: :class:`Tencentcloud::Clb.v20180317.models.QoSConfig`
 
-        attr_accessor :ModelRouterId, :CertId, :ModelRouterName, :RateLimitConfig, :RouterSetting, :Bandwidth, :Capability, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RedirectConfig, :Schema, :Port
+        attr_accessor :ModelRouterId, :CertId, :ModelRouterName, :RateLimitConfig, :RouterSetting, :Bandwidth, :Capability, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RedirectConfig, :Schema, :Port, :RealtimeConfig, :QoSConfig
 
-        def initialize(modelrouterid=nil, certid=nil, modelroutername=nil, ratelimitconfig=nil, routersetting=nil, bandwidth=nil, capability=nil, embeddingconfig=nil, videoconfig=nil, rerankconfig=nil, decisionsconfig=nil, imageconfig=nil, redirectconfig=nil, schema=nil, port=nil)
+        def initialize(modelrouterid=nil, certid=nil, modelroutername=nil, ratelimitconfig=nil, routersetting=nil, bandwidth=nil, capability=nil, embeddingconfig=nil, videoconfig=nil, rerankconfig=nil, decisionsconfig=nil, imageconfig=nil, redirectconfig=nil, schema=nil, port=nil, realtimeconfig=nil, qosconfig=nil)
           @ModelRouterId = modelrouterid
           @CertId = certid
           @ModelRouterName = modelroutername
@@ -12243,6 +12277,8 @@ module TencentCloud
           @RedirectConfig = redirectconfig
           @Schema = schema
           @Port = port
+          @RealtimeConfig = realtimeconfig
+          @QoSConfig = qosconfig
         end
 
         def deserialize(params)
@@ -12285,6 +12321,14 @@ module TencentCloud
           end
           @Schema = params['Schema']
           @Port = params['Port']
+          unless params['RealtimeConfig'].nil?
+            @RealtimeConfig = RealtimeConfig.new
+            @RealtimeConfig.deserialize(params['RealtimeConfig'])
+          end
+          unless params['QoSConfig'].nil?
+            @QoSConfig = QoSConfig.new
+            @QoSConfig.deserialize(params['QoSConfig'])
+          end
         end
       end
 
@@ -13014,6 +13058,37 @@ module TencentCloud
           @HttpCode = params['HttpCode']
           @ErrorStatus = params['ErrorStatus']
           @OriginalMessage = params['OriginalMessage']
+        end
+      end
+
+      # CMR实例的QoS配置。
+      class QoSConfig < TencentCloud::Common::AbstractModel
+        # @param Enabled: <p>是否开启QoS功能</p>
+        # @type Enabled: Boolean
+        # @param DefaultPriority: <p>实例级别的业务默认优先级</p><p>取值范围：[0, 2]</p><p>默认值：0</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+        # @type DefaultPriority: Integer
+        # @param ModelWatermarks: <p>实例绑定生文模型的各优先级水位配置</p>
+        # @type ModelWatermarks: Array
+
+        attr_accessor :Enabled, :DefaultPriority, :ModelWatermarks
+
+        def initialize(enabled=nil, defaultpriority=nil, modelwatermarks=nil)
+          @Enabled = enabled
+          @DefaultPriority = defaultpriority
+          @ModelWatermarks = modelwatermarks
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          @DefaultPriority = params['DefaultPriority']
+          unless params['ModelWatermarks'].nil?
+            @ModelWatermarks = []
+            params['ModelWatermarks'].each do |i|
+              modelwatermarks_tmp = ModelWatermarks.new
+              modelwatermarks_tmp.deserialize(i)
+              @ModelWatermarks << modelwatermarks_tmp
+            end
+          end
         end
       end
 
@@ -15993,6 +16068,27 @@ module TencentCloud
             @RoutingStrategyArgs.deserialize(params['RoutingStrategyArgs'])
           end
           @NumRetries = params['NumRetries']
+        end
+      end
+
+      # 生文BYOK模型各优先级的分流水位配置。
+      # 某优先级的请求到达网关后，若当前BYOK模型的水位到达用户为该优先级配置的分流水位，如有Fallback链路配置，则提前Fallback至其他模型组，以保障更高优先级业务的QoS。
+      class Watermarks < TencentCloud::Common::AbstractModel
+        # @param Priority: <p>欲分流请求的优先级</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+        # @type Priority: Integer
+        # @param Watermark: <p>BYOK模型的分流水位，单位为%（百分比）</p><p>取值范围：[0, 100]</p><p>欲分流的优先级请求到达后，请求的BYOK模型的水位到达此配置值时，将提前分流该优先级的请求至用户配置的Fallback链路上的其他模型。</p>
+        # @type Watermark: Float
+
+        attr_accessor :Priority, :Watermark
+
+        def initialize(priority=nil, watermark=nil)
+          @Priority = priority
+          @Watermark = watermark
+        end
+
+        def deserialize(params)
+          @Priority = params['Priority']
+          @Watermark = params['Watermark']
         end
       end
 

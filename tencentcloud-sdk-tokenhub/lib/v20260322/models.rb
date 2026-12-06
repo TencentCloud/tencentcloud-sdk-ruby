@@ -3718,46 +3718,50 @@ module TencentCloud
 
       # Token Plan 企业版套餐调用明细项（字段与 CLS 日志对齐）
       class UsageDetailItem < TencentCloud::Common::AbstractModel
-        # @param Uin: 主账号 UIN。
+        # @param Uin: <p>主账号 UIN。</p>
         # @type Uin: String
-        # @param ModelName: 模型名称。
+        # @param ModelName: <p>模型名称。</p>
         # @type ModelName: String
-        # @param ApiKeyId: APIKey ID。
+        # @param ApiKeyId: <p>APIKey ID。</p>
         # @type ApiKeyId: String
-        # @param ApiKeyName: APIKey 名称。
+        # @param ApiKeyName: <p>APIKey 名称。</p>
         # @type ApiKeyName: String
-        # @param RequestId: 请求 ID。
+        # @param RequestId: <p>请求 ID。</p>
         # @type RequestId: String
-        # @param RequestTime: 请求时间（RFC3339 格式）。
+        # @param RequestTime: <p>请求时间（RFC3339 格式）。</p>
         # @type RequestTime: String
-        # @param InputToken: 输入 token 数。
+        # @param InputToken: <p>输入 token 数。</p>
         # @type InputToken: Integer
-        # @param CacheToken: 缓存 token 数。
+        # @param CacheToken: <p>缓存 token 数。</p>
         # @type CacheToken: Integer
-        # @param OutputToken: 输出 token 数。
+        # @param OutputToken: <p>输出 token 数。</p>
         # @type OutputToken: Integer
-        # @param TotalToken: 总 token 数。
+        # @param TotalToken: <p>总 token 数。</p>
         # @type TotalToken: Integer
-        # @param InputQuota: 未命中缓存输入消耗额度。单位说明如下：
-        # - 套餐类型为专业套餐（enterprise），单位取值为积分；
-        # - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        # @param InputQuota: <p>未命中缓存输入消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         # @type InputQuota: String
-        # @param CacheQuota: 缓存消耗额度。单位说明如下：
-        # - 套餐类型为专业套餐（enterprise），单位取值为积分；
-        # - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        # @param CacheQuota: <p>缓存消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         # @type CacheQuota: String
-        # @param OutputQuota: 输出消耗额度。单位说明如下：
-        # - 套餐类型为专业套餐（enterprise），单位取值为积分；
-        # - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        # @param OutputQuota: <p>输出消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         # @type OutputQuota: String
-        # @param TotalQuota: 总消耗额度。单位说明如下：
-        # - 套餐类型为专业套餐（enterprise），单位取值为积分；
-        # - 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        # @param TotalQuota: <p>总消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         # @type TotalQuota: String
+        # @param Protocol: <p>协议类型，如 /plan/v3/chat/completions</p>
+        # @type Protocol: String
+        # @param SessionId: <p>客户端会话标识（X-Session-ID 原值，≤256 字节）</p>
+        # @type SessionId: String
+        # @param CacheWrite5mQuota: <p>写缓存（5 分钟 TTL）积分</p>
+        # @type CacheWrite5mQuota: String
+        # @param CacheWrite1hQuota: <p>写缓存（1 小时 TTL）积分</p>
+        # @type CacheWrite1hQuota: String
+        # @param CacheWrite5mToken: <p>写缓存（5 分钟 TTL）token 数。</p>
+        # @type CacheWrite5mToken: Integer
+        # @param CacheWrite1hToken: <p>写缓存（1 小时 TTL）token 数。</p>
+        # @type CacheWrite1hToken: Integer
 
-        attr_accessor :Uin, :ModelName, :ApiKeyId, :ApiKeyName, :RequestId, :RequestTime, :InputToken, :CacheToken, :OutputToken, :TotalToken, :InputQuota, :CacheQuota, :OutputQuota, :TotalQuota
+        attr_accessor :Uin, :ModelName, :ApiKeyId, :ApiKeyName, :RequestId, :RequestTime, :InputToken, :CacheToken, :OutputToken, :TotalToken, :InputQuota, :CacheQuota, :OutputQuota, :TotalQuota, :Protocol, :SessionId, :CacheWrite5mQuota, :CacheWrite1hQuota, :CacheWrite5mToken, :CacheWrite1hToken
 
-        def initialize(uin=nil, modelname=nil, apikeyid=nil, apikeyname=nil, requestid=nil, requesttime=nil, inputtoken=nil, cachetoken=nil, outputtoken=nil, totaltoken=nil, inputquota=nil, cachequota=nil, outputquota=nil, totalquota=nil)
+        def initialize(uin=nil, modelname=nil, apikeyid=nil, apikeyname=nil, requestid=nil, requesttime=nil, inputtoken=nil, cachetoken=nil, outputtoken=nil, totaltoken=nil, inputquota=nil, cachequota=nil, outputquota=nil, totalquota=nil, protocol=nil, sessionid=nil, cachewrite5mquota=nil, cachewrite1hquota=nil, cachewrite5mtoken=nil, cachewrite1htoken=nil)
           @Uin = uin
           @ModelName = modelname
           @ApiKeyId = apikeyid
@@ -3772,6 +3776,12 @@ module TencentCloud
           @CacheQuota = cachequota
           @OutputQuota = outputquota
           @TotalQuota = totalquota
+          @Protocol = protocol
+          @SessionId = sessionid
+          @CacheWrite5mQuota = cachewrite5mquota
+          @CacheWrite1hQuota = cachewrite1hquota
+          @CacheWrite5mToken = cachewrite5mtoken
+          @CacheWrite1hToken = cachewrite1htoken
         end
 
         def deserialize(params)
@@ -3789,6 +3799,12 @@ module TencentCloud
           @CacheQuota = params['CacheQuota']
           @OutputQuota = params['OutputQuota']
           @TotalQuota = params['TotalQuota']
+          @Protocol = params['Protocol']
+          @SessionId = params['SessionId']
+          @CacheWrite5mQuota = params['CacheWrite5mQuota']
+          @CacheWrite1hQuota = params['CacheWrite1hQuota']
+          @CacheWrite5mToken = params['CacheWrite5mToken']
+          @CacheWrite1hToken = params['CacheWrite1hToken']
         end
       end
 

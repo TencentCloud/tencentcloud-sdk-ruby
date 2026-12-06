@@ -12612,22 +12612,15 @@ module TencentCloud
 
       # DescribeBaselineItemDetectList请求参数结构体
       class DescribeBaselineItemDetectListRequest < TencentCloud::Common::AbstractModel
-        # @param Filters: <li>HostId - string - 是否必填：否 - 主机Id</li>
-        # <li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-        # <li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-        # <li>ItemName - string - 是否必填：否 - 项名称</li>
-        # <li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-        # <li>Level - int - 是否必填：否 - 风险等级</li>
-        # <li>StartTime - string - 是否必填：否 - 开始时间</li>
-        # <li>EndTime - string - 是否必填：否 - 结束时间</li>
+        # @param Filters: <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
         # @type Filters: Array
-        # @param Limit: 限制条数,默认10,最大100
+        # @param Limit: <p>限制条数,默认10,最大100</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量,默认0
+        # @param Offset: <p>偏移量,默认0</p>
         # @type Offset: Integer
-        # @param Order: 排序方式: [ASC:升序|DESC:降序]
+        # @param Order: <p>排序方式: [ASC:升序|DESC:降序]</p>
         # @type Order: String
-        # @param By: 可选排序列: [HostCount|FirstTime|LastTime]
+        # @param By: <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
         # @type By: String
 
         attr_accessor :Filters, :Limit, :Offset, :Order, :By
@@ -12658,9 +12651,9 @@ module TencentCloud
 
       # DescribeBaselineItemDetectList返回参数结构体
       class DescribeBaselineItemDetectListResponse < TencentCloud::Common::AbstractModel
-        # @param Total: 总数
+        # @param Total: <p>总数</p>
         # @type Total: Integer
-        # @param List: 无
+        # @param List: <p>无</p>
         # @type List: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -19905,22 +19898,19 @@ module TencentCloud
 
       # DescribeRansomDefenseEventsList请求参数结构体
       class DescribeRansomDefenseEventsListRequest < TencentCloud::Common::AbstractModel
-        # @param Limit: 分页参数 最大100条
+        # @param Limit: <p>分页参数 最大100条</p>
         # @type Limit: Integer
-        # @param Offset: 分页参数
+        # @param Offset: <p>分页参数</p>
         # @type Offset: Integer
-        # @param Filters: 过滤条件。
-        # <li>HostName- string- 主机名称</li>
-        # <li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-        # <li>HostIp- String - 主机ip</li>
+        # @param Filters: <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
         # @type Filters: Array
-        # @param Order: 排序方法 ASC DESC
+        # @param Order: <p>排序方法 ASC DESC</p>
         # @type Order: String
-        # @param By: 排序字段支持CreateTime
+        # @param By: <p>排序字段支持CreateTime</p>
         # @type By: String
-        # @param CreateBeginTime: 事件创建起始时间
+        # @param CreateBeginTime: <p>事件创建起始时间</p>
         # @type CreateBeginTime: String
-        # @param CreateEndTime: 事件创建结束时间
+        # @param CreateEndTime: <p>事件创建结束时间</p>
         # @type CreateEndTime: String
 
         attr_accessor :Limit, :Offset, :Filters, :Order, :By, :CreateBeginTime, :CreateEndTime
@@ -19955,9 +19945,9 @@ module TencentCloud
 
       # DescribeRansomDefenseEventsList返回参数结构体
       class DescribeRansomDefenseEventsListResponse < TencentCloud::Common::AbstractModel
-        # @param List: 事件列表
+        # @param List: <p>事件列表</p>
         # @type List: Array
-        # @param TotalCount: 分页查询记录总数
+        # @param TotalCount: <p>分页查询记录总数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -38010,49 +38000,49 @@ module TencentCloud
 
       # 防勒索诱饵篡改事件
       class RansomDefenseEvent < TencentCloud::Common::AbstractModel
-        # @param Id: 事件id
+        # @param Id: <p>事件id</p>
         # @type Id: Integer
-        # @param Uuid: 主机uuid
+        # @param Uuid: <p>主机uuid</p>
         # @type Uuid: String
-        # @param Quuid: cvm uuid
+        # @param Quuid: <p>cvm uuid</p>
         # @type Quuid: String
-        # @param HostName: 主机名称
+        # @param HostName: <p>主机名称</p>
         # @type HostName: String
-        # @param Status: 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+        # @param Status: <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
         # @type Status: Integer
-        # @param BaitFilePath: 被篡改文件路径
+        # @param BaitFilePath: <p>被篡改文件路径</p>
         # @type BaitFilePath: String
-        # @param FilePath: 恶意文件路径
+        # @param FilePath: <p>恶意文件路径</p>
         # @type FilePath: String
-        # @param Pid: 恶意进程id
+        # @param Pid: <p>恶意进程id</p>
         # @type Pid: Integer
-        # @param PidParam: 恶意进程参数
+        # @param PidParam: <p>恶意进程参数</p>
         # @type PidParam: String
-        # @param FileSize: 恶意文件大小
+        # @param FileSize: <p>恶意文件大小</p>
         # @type FileSize: Integer
-        # @param FileMd5: 恶意文件md5
+        # @param FileMd5: <p>恶意文件md5</p>
         # @type FileMd5: String
-        # @param Type: 事件类型：0加密勒索，1文件篡改
+        # @param Type: <p>事件类型：0加密勒索，1文件篡改</p>
         # @type Type: Integer
-        # @param CreateTime: 事件发送时间
+        # @param CreateTime: <p>事件发送时间</p>
         # @type CreateTime: String
-        # @param InstanceId: cvm 实例id
+        # @param InstanceId: <p>cvm 实例id</p>
         # @type InstanceId: String
-        # @param ModifyTime: 事件修改事件
+        # @param ModifyTime: <p>事件修改事件</p>
         # @type ModifyTime: String
-        # @param StrategyId: 策略id
+        # @param StrategyId: <p>策略id</p>
         # @type StrategyId: Integer
-        # @param StrategyName: 策略名称
+        # @param StrategyName: <p>策略名称</p>
         # @type StrategyName: String
-        # @param HostIp: 主机外网ip
+        # @param HostIp: <p>主机外网ip</p>
         # @type HostIp: String
-        # @param WanIp: 主机内网ip
+        # @param WanIp: <p>主机内网ip</p>
         # @type WanIp: String
-        # @param PsTree: 进程树 base64 json
+        # @param PsTree: <p>进程树 base64 json</p>
         # @type PsTree: String
-        # @param ProcessStartTime: 进程启动时间
+        # @param ProcessStartTime: <p>进程启动时间</p>
         # @type ProcessStartTime: String
-        # @param SnapshotNum: 主机拥有快照备份数
+        # @param SnapshotNum: <p>主机拥有快照备份数</p>
         # @type SnapshotNum: Integer
 
         attr_accessor :Id, :Uuid, :Quuid, :HostName, :Status, :BaitFilePath, :FilePath, :Pid, :PidParam, :FileSize, :FileMd5, :Type, :CreateTime, :InstanceId, :ModifyTime, :StrategyId, :StrategyName, :HostIp, :WanIp, :PsTree, :ProcessStartTime, :SnapshotNum

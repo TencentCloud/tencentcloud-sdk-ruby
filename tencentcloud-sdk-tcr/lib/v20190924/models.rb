@@ -7232,45 +7232,48 @@ module TencentCloud
 
       # 实例复制/实例同步策略信息ID
       class ReplicationPolicyInfo < TencentCloud::Common::AbstractModel
-        # @param ID: 策略ID
+        # @param ID: <p>策略ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ID: Integer
-        # @param Name: 策略名字
+        # @param Name: <p>策略名字</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Name: String
-        # @param Description: 策略描述信息
+        # @param Description: <p>策略描述信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Description: String
-        # @param Filters: 策略过滤条件
+        # @param Filters: <p>策略过滤条件</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Filters: Array
-        # @param Override: 是否覆盖对端同名镜像
+        # @param Override: <p>是否覆盖对端同名镜像</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Override: Boolean
-        # @param Enabled: 是否开启
+        # @param Deletion: <p>是否删除对端同名镜像</p>
+        # @type Deletion: Boolean
+        # @param Enabled: <p>是否开启</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Enabled: Boolean
-        # @param SrcResource: 源信息
+        # @param SrcResource: <p>源信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SrcResource: String
-        # @param DestResource: 目的资源
+        # @param DestResource: <p>目的资源</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DestResource: String
-        # @param CreationTime: 创建时间
+        # @param CreationTime: <p>创建时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CreationTime: String
-        # @param UpdateTime: 更新时间
+        # @param UpdateTime: <p>更新时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UpdateTime: String
 
-        attr_accessor :ID, :Name, :Description, :Filters, :Override, :Enabled, :SrcResource, :DestResource, :CreationTime, :UpdateTime
+        attr_accessor :ID, :Name, :Description, :Filters, :Override, :Deletion, :Enabled, :SrcResource, :DestResource, :CreationTime, :UpdateTime
 
-        def initialize(id=nil, name=nil, description=nil, filters=nil, override=nil, enabled=nil, srcresource=nil, destresource=nil, creationtime=nil, updatetime=nil)
+        def initialize(id=nil, name=nil, description=nil, filters=nil, override=nil, deletion=nil, enabled=nil, srcresource=nil, destresource=nil, creationtime=nil, updatetime=nil)
           @ID = id
           @Name = name
           @Description = description
           @Filters = filters
           @Override = override
+          @Deletion = deletion
           @Enabled = enabled
           @SrcResource = srcresource
           @DestResource = destresource
@@ -7291,6 +7294,7 @@ module TencentCloud
             end
           end
           @Override = params['Override']
+          @Deletion = params['Deletion']
           @Enabled = params['Enabled']
           @SrcResource = params['SrcResource']
           @DestResource = params['DestResource']
