@@ -5096,7 +5096,7 @@ module TencentCloud
         # @type Type: String
         # @param FileId: <p>图片文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
         # @type FileId: String
-        # @param Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+        # @param Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
         # @type Url: String
         # @param Base64: <p>可访问的文件 Base64。当 Type 取值为 Base64 时，本参数有效。说明：</p><ol><li>所有文件的文件大小总和不能超过 7 MB，避免转为 Base64 后超出云 API 的 10 MB包大小上限；</li><li>图片格式应为：jpeg，jpg, png, webp；</li><li>不要有data:image/jpeg;base64,之类的前缀。</li></ol>
         # @type Base64: String
@@ -7635,6 +7635,392 @@ module TencentCloud
           unless params['FileInfo'].nil?
             @FileInfo = ClipFileInfo2017.new
             @FileInfo.deserialize(params['FileInfo'])
+          end
+        end
+      end
+
+      # 爆款复刻内容/风格参数。
+      class CloneViralContent < TencentCloud::Common::AbstractModel
+        # @param UserPrompt: <p>自定义提示词，对生成视频的要求。</p>
+        # @type UserPrompt: String
+        # @param Language: <p>生成视频的目标语言。</p><p>枚举值：</p><ul><li>zh： 中文。</li><li>en： 英文。</li><li>ja： 日文。</li><li>ko： 韩文。</li><li>es： 西班牙文。</li><li>pt： 葡萄牙文。</li><li>instrumental： 纯音乐无口播。</li></ul><p>默认值：不指定。</p>
+        # @type Language: String
+        # @param Market: <p>目标市场。</p><p>枚举值：</p><ul><li>north_america： 北美。</li><li>europe： 欧洲。</li><li>china： 中国。</li><li>japan： 日本。</li><li>korea： 韩国。</li><li>sea： 东南亚。</li><li>brazil： 巴西。</li></ul><p>默认值：不指定。</p>
+        # @type Market: String
+        # @param FissionLevel: <p>裂变程度。</p><p>枚举值：</p><ul><li>exact： 精准1:1复刻。</li><li>low： 低。</li><li>medium： 中等。</li><li>high： 高。</li></ul>
+        # @type FissionLevel: String
+
+        attr_accessor :UserPrompt, :Language, :Market, :FissionLevel
+
+        def initialize(userprompt=nil, language=nil, market=nil, fissionlevel=nil)
+          @UserPrompt = userprompt
+          @Language = language
+          @Market = market
+          @FissionLevel = fissionlevel
+        end
+
+        def deserialize(params)
+          @UserPrompt = params['UserPrompt']
+          @Language = params['Language']
+          @Market = params['Market']
+          @FissionLevel = params['FissionLevel']
+        end
+      end
+
+      # 爆款复刻输入文件信息。
+      class CloneViralInputFileInfo < TencentCloud::Common::AbstractModel
+        # @param Type: <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+        # @type Type: String
+        # @param FileId: <p>媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+        # @type FileId: String
+        # @param Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。</p>
+        # @type Url: String
+
+        attr_accessor :Type, :FileId, :Url
+
+        def initialize(type=nil, fileid=nil, url=nil)
+          @Type = type
+          @FileId = fileid
+          @Url = url
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @FileId = params['FileId']
+          @Url = params['Url']
+        end
+      end
+
+      # 爆款复刻输出配置信息。
+      class CloneViralOutputConfig < TencentCloud::Common::AbstractModel
+        # @param StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        # @type StorageMode: String
+        # @param MediaName: <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        # @type MediaName: String
+        # @param ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        # @type ClassId: Integer
+        # @param ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        # @type ExpireTime: String
+        # @param Duration: <p>输出时长，必须为整数；0 表示跟随参考视频。</p><p>单位：秒。</p><p>未传或为 0 时跟随参考视频，非零时 flash 支持 4 至 15 秒、script+pro 支持 4 至 30 秒、motion+pro 支持 4 至 120 秒，且不能超过参考视频时长，负数、小数和超出当前模式档位范围的值均会报参数错误。</p>
+        # @type Duration: Float
+        # @param Resolution: <p>分辨率。 </p><p>入参限制：支持 720P、1080P</p>
+        # @type Resolution: String
+        # @param AspectRatio: <p>宽高比。</p><p>入参限制：16:9、4:3、1:1、3:4、9:16、21:9、adaptive。adaptive 仅 pro 支持。为空时按参考视频方向选择。</p>
+        # @type AspectRatio: String
+        # @param ModelTier: <p>模式。</p><p>枚举值：</p><ul><li>pro： 专业版</li><li>flash： 高级版</li></ul><p>默认值：flash</p>
+        # @type ModelTier: String
+
+        attr_accessor :StorageMode, :MediaName, :ClassId, :ExpireTime, :Duration, :Resolution, :AspectRatio, :ModelTier
+
+        def initialize(storagemode=nil, medianame=nil, classid=nil, expiretime=nil, duration=nil, resolution=nil, aspectratio=nil, modeltier=nil)
+          @StorageMode = storagemode
+          @MediaName = medianame
+          @ClassId = classid
+          @ExpireTime = expiretime
+          @Duration = duration
+          @Resolution = resolution
+          @AspectRatio = aspectratio
+          @ModelTier = modeltier
+        end
+
+        def deserialize(params)
+          @StorageMode = params['StorageMode']
+          @MediaName = params['MediaName']
+          @ClassId = params['ClassId']
+          @ExpireTime = params['ExpireTime']
+          @Duration = params['Duration']
+          @Resolution = params['Resolution']
+          @AspectRatio = params['AspectRatio']
+          @ModelTier = params['ModelTier']
+        end
+      end
+
+      # 爆款复刻模特形象。
+      class CloneViralPersona < TencentCloud::Common::AbstractModel
+        # @param Gender: <p>模特性别</p><p>枚举值：</p><ul><li>male： 男性。</li><li>female： 女性。</li><li>any： 任何性别。</li></ul>
+        # @type Gender: String
+        # @param Age: <p>年龄段。</p><p>枚举值：</p><ul><li>teenager： 少年。</li><li>youth： 青年。</li><li>middle_aged： 中年。</li><li>senior： 老年。</li></ul>
+        # @type Age: String
+        # @param Ethnicity: <p>外观特征。</p><p>枚举值：</p><ul><li>caucasian： 高加索。</li><li>asian： 亚裔。</li><li>latino： 拉丁。</li><li>african： 非裔。</li><li>middle_eastern： 中东。</li></ul>
+        # @type Ethnicity: String
+        # @param BodyType: <p>体型。</p><p>枚举值：</p><ul><li>slim： 苗条。</li><li>standard： 标准。</li><li>athletic： 运动型。</li><li>chubby： 圆润。</li></ul>
+        # @type BodyType: String
+        # @param Images: <p>人物图片文件信息。</p>
+        # @type Images: Array
+
+        attr_accessor :Gender, :Age, :Ethnicity, :BodyType, :Images
+
+        def initialize(gender=nil, age=nil, ethnicity=nil, bodytype=nil, images=nil)
+          @Gender = gender
+          @Age = age
+          @Ethnicity = ethnicity
+          @BodyType = bodytype
+          @Images = images
+        end
+
+        def deserialize(params)
+          @Gender = params['Gender']
+          @Age = params['Age']
+          @Ethnicity = params['Ethnicity']
+          @BodyType = params['BodyType']
+          unless params['Images'].nil?
+            @Images = []
+            params['Images'].each do |i|
+              cloneviralinputfileinfo_tmp = CloneViralInputFileInfo.new
+              cloneviralinputfileinfo_tmp.deserialize(i)
+              @Images << cloneviralinputfileinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 爆款复刻产品信息。
+      class CloneViralProduct < TencentCloud::Common::AbstractModel
+        # @param Description: <p>产品描述。</p>
+        # @type Description: String
+        # @param Images: <p>产品图的输入信息。</p>
+        # @type Images: Array
+
+        attr_accessor :Description, :Images
+
+        def initialize(description=nil, images=nil)
+          @Description = description
+          @Images = images
+        end
+
+        def deserialize(params)
+          @Description = params['Description']
+          unless params['Images'].nil?
+            @Images = []
+            params['Images'].each do |i|
+              cloneviralinputfileinfo_tmp = CloneViralInputFileInfo.new
+              cloneviralinputfileinfo_tmp.deserialize(i)
+              @Images << cloneviralinputfileinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 动作级补充素材：服饰套装 / 背景。
+      class CloneViralReference < TencentCloud::Common::AbstractModel
+        # @param Outfits: <p>服饰套装参考图文件信息，多套按视频中的分段换装。</p>
+        # @type Outfits: Array
+        # @param Backgrounds: <p>背景/场景参考图文件信息。</p>
+        # @type Backgrounds: Array
+
+        attr_accessor :Outfits, :Backgrounds
+
+        def initialize(outfits=nil, backgrounds=nil)
+          @Outfits = outfits
+          @Backgrounds = backgrounds
+        end
+
+        def deserialize(params)
+          unless params['Outfits'].nil?
+            @Outfits = []
+            params['Outfits'].each do |i|
+              cloneviralinputfileinfo_tmp = CloneViralInputFileInfo.new
+              cloneviralinputfileinfo_tmp.deserialize(i)
+              @Outfits << cloneviralinputfileinfo_tmp
+            end
+          end
+          unless params['Backgrounds'].nil?
+            @Backgrounds = []
+            params['Backgrounds'].each do |i|
+              cloneviralinputfileinfo_tmp = CloneViralInputFileInfo.new
+              cloneviralinputfileinfo_tmp.deserialize(i)
+              @Backgrounds << cloneviralinputfileinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 爆款复刻任务信息。
+      class CloneViralTask < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID。</p>
+        # @type TaskId: String
+        # @param Status: <p>任务状态，取值：<li>PROCESSING：处理中；</li><li>FINISH：已完成。</li></p>
+        # @type Status: String
+        # @param ErrCode: <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+        # @type ErrCode: Integer
+        # @param ErrCodeExt: <p>扩展错误码。</p>
+        # @type ErrCodeExt: String
+        # @param Message: <p>错误信息。</p>
+        # @type Message: String
+        # @param Progress: <p>任务进度，取值范围 [0-100] 。</p>
+        # @type Progress: Integer
+        # @param Input: <p>爆款复制任务输入信息。</p>
+        # @type Input: :class:`Tencentcloud::Vod.v20180717.models.CloneViralTaskInput`
+        # @param Output: <p>爆款复制任务输出信息。</p>
+        # @type Output: :class:`Tencentcloud::Vod.v20180717.models.CloneViralTaskOutput`
+        # @param SessionContext: <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+        # @type SessionContext: String
+        # @param SessionId: <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        # @type SessionId: String
+
+        attr_accessor :TaskId, :Status, :ErrCode, :ErrCodeExt, :Message, :Progress, :Input, :Output, :SessionContext, :SessionId
+
+        def initialize(taskid=nil, status=nil, errcode=nil, errcodeext=nil, message=nil, progress=nil, input=nil, output=nil, sessioncontext=nil, sessionid=nil)
+          @TaskId = taskid
+          @Status = status
+          @ErrCode = errcode
+          @ErrCodeExt = errcodeext
+          @Message = message
+          @Progress = progress
+          @Input = input
+          @Output = output
+          @SessionContext = sessioncontext
+          @SessionId = sessionid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Status = params['Status']
+          @ErrCode = params['ErrCode']
+          @ErrCodeExt = params['ErrCodeExt']
+          @Message = params['Message']
+          @Progress = params['Progress']
+          unless params['Input'].nil?
+            @Input = CloneViralTaskInput.new
+            @Input.deserialize(params['Input'])
+          end
+          unless params['Output'].nil?
+            @Output = CloneViralTaskOutput.new
+            @Output.deserialize(params['Output'])
+          end
+          @SessionContext = params['SessionContext']
+          @SessionId = params['SessionId']
+        end
+      end
+
+      # 爆款复刻任务输入信息。
+      class CloneViralTaskInput < TencentCloud::Common::AbstractModel
+        # @param FileInfos: <p>爆款复刻输入文件信息。</p>
+        # @type FileInfos: Array
+        # @param Mode: <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+        # @type Mode: String
+        # @param Product: <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+        # @type Product: :class:`Tencentcloud::Vod.v20180717.models.CloneViralProduct`
+        # @param Content: <p>内容/风格相关参数。</p>
+        # @type Content: :class:`Tencentcloud::Vod.v20180717.models.CloneViralContent`
+        # @param Persona: <p>模特形象相关参数。</p>
+        # @type Persona: :class:`Tencentcloud::Vod.v20180717.models.CloneViralPersona`
+        # @param Reference: <p>其他参考素材（如背景、服装）。</p>
+        # @type Reference: :class:`Tencentcloud::Vod.v20180717.models.CloneViralReference`
+        # @param OutputConfig: <p>输出配置信息。</p>
+        # @type OutputConfig: :class:`Tencentcloud::Vod.v20180717.models.CloneViralOutputConfig`
+
+        attr_accessor :FileInfos, :Mode, :Product, :Content, :Persona, :Reference, :OutputConfig
+
+        def initialize(fileinfos=nil, mode=nil, product=nil, content=nil, persona=nil, reference=nil, outputconfig=nil)
+          @FileInfos = fileinfos
+          @Mode = mode
+          @Product = product
+          @Content = content
+          @Persona = persona
+          @Reference = reference
+          @OutputConfig = outputconfig
+        end
+
+        def deserialize(params)
+          unless params['FileInfos'].nil?
+            @FileInfos = []
+            params['FileInfos'].each do |i|
+              cloneviralinputfileinfo_tmp = CloneViralInputFileInfo.new
+              cloneviralinputfileinfo_tmp.deserialize(i)
+              @FileInfos << cloneviralinputfileinfo_tmp
+            end
+          end
+          @Mode = params['Mode']
+          unless params['Product'].nil?
+            @Product = CloneViralProduct.new
+            @Product.deserialize(params['Product'])
+          end
+          unless params['Content'].nil?
+            @Content = CloneViralContent.new
+            @Content.deserialize(params['Content'])
+          end
+          unless params['Persona'].nil?
+            @Persona = CloneViralPersona.new
+            @Persona.deserialize(params['Persona'])
+          end
+          unless params['Reference'].nil?
+            @Reference = CloneViralReference.new
+            @Reference.deserialize(params['Reference'])
+          end
+          unless params['OutputConfig'].nil?
+            @OutputConfig = CloneViralOutputConfig.new
+            @OutputConfig.deserialize(params['OutputConfig'])
+          end
+        end
+      end
+
+      # 爆款复刻输出信息。
+      class CloneViralTaskOutput < TencentCloud::Common::AbstractModel
+        # @param FileInfos: <p>爆款复刻输出文件信息。</p>
+        # @type FileInfos: Array
+
+        attr_accessor :FileInfos
+
+        def initialize(fileinfos=nil)
+          @FileInfos = fileinfos
+        end
+
+        def deserialize(params)
+          unless params['FileInfos'].nil?
+            @FileInfos = []
+            params['FileInfos'].each do |i|
+              cloneviraltaskoutputfileinfo_tmp = CloneViralTaskOutputFileInfo.new
+              cloneviraltaskoutputfileinfo_tmp.deserialize(i)
+              @FileInfos << cloneviraltaskoutputfileinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 爆款复刻任务输出文件信息。
+      class CloneViralTaskOutputFileInfo < TencentCloud::Common::AbstractModel
+        # @param StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        # @type StorageMode: String
+        # @param MediaName: <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        # @type MediaName: String
+        # @param ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        # @type ClassId: Integer
+        # @param ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        # @type ExpireTime: String
+        # @param FileType: <p>文件类型，例如 mp4、flv 等。</p>
+        # @type FileType: String
+        # @param FileId: <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+        # @type FileId: String
+        # @param FileUrl: <p>媒体文件播放地址。</p>
+        # @type FileUrl: String
+        # @param MetaData: <p>输出视频的元信息。</p>
+        # @type MetaData: :class:`Tencentcloud::Vod.v20180717.models.MediaMetaData`
+
+        attr_accessor :StorageMode, :MediaName, :ClassId, :ExpireTime, :FileType, :FileId, :FileUrl, :MetaData
+
+        def initialize(storagemode=nil, medianame=nil, classid=nil, expiretime=nil, filetype=nil, fileid=nil, fileurl=nil, metadata=nil)
+          @StorageMode = storagemode
+          @MediaName = medianame
+          @ClassId = classid
+          @ExpireTime = expiretime
+          @FileType = filetype
+          @FileId = fileid
+          @FileUrl = fileurl
+          @MetaData = metadata
+        end
+
+        def deserialize(params)
+          @StorageMode = params['StorageMode']
+          @MediaName = params['MediaName']
+          @ClassId = params['ClassId']
+          @ExpireTime = params['ExpireTime']
+          @FileType = params['FileType']
+          @FileId = params['FileId']
+          @FileUrl = params['FileUrl']
+          unless params['MetaData'].nil?
+            @MetaData = MediaMetaData.new
+            @MetaData.deserialize(params['MetaData'])
           end
         end
       end
@@ -18485,12 +18871,14 @@ module TencentCloud
         # @type DNATask: :class:`Tencentcloud::Vod.v20180717.models.DNATask`
         # @param SearchMediaBySemanticsAsync: <p>异步按语义搜索媒体任务，仅当TaskType为SearchMediaBySemanticsAsync，该字段有值。</p>
         # @type SearchMediaBySemanticsAsync: :class:`Tencentcloud::Vod.v20180717.models.SearchMediaBySemanticsAsync`
+        # @param CloneViralTask: <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+        # @type CloneViralTask: :class:`Tencentcloud::Vod.v20180717.models.CloneViralTask`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TaskType, :Status, :CreateTime, :BeginProcessTime, :FinishTime, :ProcedureTask, :EditMediaTask, :WechatPublishTask, :ComposeMediaTask, :SplitMediaTask, :WechatMiniProgramPublishTask, :PullUploadTask, :TranscodeTask, :ConcatTask, :ClipTask, :CreateImageSpriteTask, :SnapshotByTimeOffsetTask, :RemoveWatermarkTask, :RebuildMediaTask, :ExtractTraceWatermarkTask, :ExtractCopyRightWatermarkTask, :ReviewAudioVideoTask, :ReduceMediaBitrateTask, :DescribeFileAttributesTask, :QualityInspectTask, :QualityEnhanceTask, :ComplexAdaptiveDynamicStreamingTask, :ProcessMediaByMPSTask, :AigcImageTask, :AigcVideoTask, :ImportMediaKnowledge, :SceneAigcImageTask, :SceneAigcVideoTask, :ProcessImageAsyncTask, :ExtractBlindWatermarkTask, :CreateAigcAdvancedCustomElementTask, :CreateAigcCustomVoiceTask, :CreateAigcSubjectTask, :AigcVideoRedrawTask, :AigcAudioTask, :CreateAigcAudioCloneTask, :DescribeAigcFaceInfoAsyncTask, :AigcHunyuan3DTask, :DesignVoiceAsyncTask, :CloneVoiceAsyncTask, :TextToSpeechAsyncTask, :VideoDubbingAsyncTask, :VideoDepthEstimationTask, :DNATask, :SearchMediaBySemanticsAsync, :RequestId
+        attr_accessor :TaskType, :Status, :CreateTime, :BeginProcessTime, :FinishTime, :ProcedureTask, :EditMediaTask, :WechatPublishTask, :ComposeMediaTask, :SplitMediaTask, :WechatMiniProgramPublishTask, :PullUploadTask, :TranscodeTask, :ConcatTask, :ClipTask, :CreateImageSpriteTask, :SnapshotByTimeOffsetTask, :RemoveWatermarkTask, :RebuildMediaTask, :ExtractTraceWatermarkTask, :ExtractCopyRightWatermarkTask, :ReviewAudioVideoTask, :ReduceMediaBitrateTask, :DescribeFileAttributesTask, :QualityInspectTask, :QualityEnhanceTask, :ComplexAdaptiveDynamicStreamingTask, :ProcessMediaByMPSTask, :AigcImageTask, :AigcVideoTask, :ImportMediaKnowledge, :SceneAigcImageTask, :SceneAigcVideoTask, :ProcessImageAsyncTask, :ExtractBlindWatermarkTask, :CreateAigcAdvancedCustomElementTask, :CreateAigcCustomVoiceTask, :CreateAigcSubjectTask, :AigcVideoRedrawTask, :AigcAudioTask, :CreateAigcAudioCloneTask, :DescribeAigcFaceInfoAsyncTask, :AigcHunyuan3DTask, :DesignVoiceAsyncTask, :CloneVoiceAsyncTask, :TextToSpeechAsyncTask, :VideoDubbingAsyncTask, :VideoDepthEstimationTask, :DNATask, :SearchMediaBySemanticsAsync, :CloneViralTask, :RequestId
 
-        def initialize(tasktype=nil, status=nil, createtime=nil, beginprocesstime=nil, finishtime=nil, proceduretask=nil, editmediatask=nil, wechatpublishtask=nil, composemediatask=nil, splitmediatask=nil, wechatminiprogrampublishtask=nil, pulluploadtask=nil, transcodetask=nil, concattask=nil, cliptask=nil, createimagespritetask=nil, snapshotbytimeoffsettask=nil, removewatermarktask=nil, rebuildmediatask=nil, extracttracewatermarktask=nil, extractcopyrightwatermarktask=nil, reviewaudiovideotask=nil, reducemediabitratetask=nil, describefileattributestask=nil, qualityinspecttask=nil, qualityenhancetask=nil, complexadaptivedynamicstreamingtask=nil, processmediabympstask=nil, aigcimagetask=nil, aigcvideotask=nil, importmediaknowledge=nil, sceneaigcimagetask=nil, sceneaigcvideotask=nil, processimageasynctask=nil, extractblindwatermarktask=nil, createaigcadvancedcustomelementtask=nil, createaigccustomvoicetask=nil, createaigcsubjecttask=nil, aigcvideoredrawtask=nil, aigcaudiotask=nil, createaigcaudioclonetask=nil, describeaigcfaceinfoasynctask=nil, aigchunyuan3dtask=nil, designvoiceasynctask=nil, clonevoiceasynctask=nil, texttospeechasynctask=nil, videodubbingasynctask=nil, videodepthestimationtask=nil, dnatask=nil, searchmediabysemanticsasync=nil, requestid=nil)
+        def initialize(tasktype=nil, status=nil, createtime=nil, beginprocesstime=nil, finishtime=nil, proceduretask=nil, editmediatask=nil, wechatpublishtask=nil, composemediatask=nil, splitmediatask=nil, wechatminiprogrampublishtask=nil, pulluploadtask=nil, transcodetask=nil, concattask=nil, cliptask=nil, createimagespritetask=nil, snapshotbytimeoffsettask=nil, removewatermarktask=nil, rebuildmediatask=nil, extracttracewatermarktask=nil, extractcopyrightwatermarktask=nil, reviewaudiovideotask=nil, reducemediabitratetask=nil, describefileattributestask=nil, qualityinspecttask=nil, qualityenhancetask=nil, complexadaptivedynamicstreamingtask=nil, processmediabympstask=nil, aigcimagetask=nil, aigcvideotask=nil, importmediaknowledge=nil, sceneaigcimagetask=nil, sceneaigcvideotask=nil, processimageasynctask=nil, extractblindwatermarktask=nil, createaigcadvancedcustomelementtask=nil, createaigccustomvoicetask=nil, createaigcsubjecttask=nil, aigcvideoredrawtask=nil, aigcaudiotask=nil, createaigcaudioclonetask=nil, describeaigcfaceinfoasynctask=nil, aigchunyuan3dtask=nil, designvoiceasynctask=nil, clonevoiceasynctask=nil, texttospeechasynctask=nil, videodubbingasynctask=nil, videodepthestimationtask=nil, dnatask=nil, searchmediabysemanticsasync=nil, cloneviraltask=nil, requestid=nil)
           @TaskType = tasktype
           @Status = status
           @CreateTime = createtime
@@ -18541,6 +18929,7 @@ module TencentCloud
           @VideoDepthEstimationTask = videodepthestimationtask
           @DNATask = dnatask
           @SearchMediaBySemanticsAsync = searchmediabysemanticsasync
+          @CloneViralTask = cloneviraltask
           @RequestId = requestid
         end
 
@@ -18729,6 +19118,10 @@ module TencentCloud
           unless params['SearchMediaBySemanticsAsync'].nil?
             @SearchMediaBySemanticsAsync = SearchMediaBySemanticsAsync.new
             @SearchMediaBySemanticsAsync.deserialize(params['SearchMediaBySemanticsAsync'])
+          end
+          unless params['CloneViralTask'].nil?
+            @CloneViralTask = CloneViralTask.new
+            @CloneViralTask.deserialize(params['CloneViralTask'])
           end
           @RequestId = params['RequestId']
         end
@@ -20404,10 +20797,12 @@ module TencentCloud
         # @type DescribeAigcFaceInfoAsyncCompleteEvent: :class:`Tencentcloud::Vod.v20180717.models.DescribeAigcFaceInfoAsyncTask`
         # @param AigcHunyuan3DCompleteEvent: <p>AIGC 混元 3D 任务信息，仅当 EventType 为 AigcHunyuan3DTaskComplete，该字段有值。</p>
         # @type AigcHunyuan3DCompleteEvent: :class:`Tencentcloud::Vod.v20180717.models.AigcHunyuan3DTask`
+        # @param CloneViralCompleteEvent: <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+        # @type CloneViralCompleteEvent: :class:`Tencentcloud::Vod.v20180717.models.CloneViralTask`
 
-        attr_accessor :EventHandle, :EventType, :FileUploadEvent, :ProcedureStateChangeEvent, :FileDeleteEvent, :PullCompleteEvent, :EditMediaCompleteEvent, :SplitMediaCompleteEvent, :ComposeMediaCompleteEvent, :ClipCompleteEvent, :TranscodeCompleteEvent, :CreateImageSpriteCompleteEvent, :ConcatCompleteEvent, :SnapshotByTimeOffsetCompleteEvent, :WechatPublishCompleteEvent, :WechatMiniProgramPublishCompleteEvent, :RemoveWatermarkCompleteEvent, :RestoreMediaCompleteEvent, :RebuildMediaCompleteEvent, :ExtractTraceWatermarkCompleteEvent, :ExtractCopyRightWatermarkCompleteEvent, :ReviewAudioVideoCompleteEvent, :ReduceMediaBitrateCompleteEvent, :DescribeFileAttributesCompleteEvent, :QualityInspectCompleteEvent, :QualityEnhanceCompleteEvent, :MediaCastStatusChangedEvent, :PersistenceCompleteEvent, :ComplexAdaptiveDynamicStreamingCompleteEvent, :ProcessMediaByMPSCompleteEvent, :AigcImageCompleteEvent, :AigcVideoCompleteEvent, :ExtractBlindWatermarkComplete, :SceneAigcImageCompleteEvent, :ProcessImageAsyncCompleteEvent, :CreateAigcAdvancedCustomElementCompleteEvent, :CreateAigcCustomVoiceCompleteEvent, :DescribeAigcFaceInfoAsyncCompleteEvent, :AigcHunyuan3DCompleteEvent
+        attr_accessor :EventHandle, :EventType, :FileUploadEvent, :ProcedureStateChangeEvent, :FileDeleteEvent, :PullCompleteEvent, :EditMediaCompleteEvent, :SplitMediaCompleteEvent, :ComposeMediaCompleteEvent, :ClipCompleteEvent, :TranscodeCompleteEvent, :CreateImageSpriteCompleteEvent, :ConcatCompleteEvent, :SnapshotByTimeOffsetCompleteEvent, :WechatPublishCompleteEvent, :WechatMiniProgramPublishCompleteEvent, :RemoveWatermarkCompleteEvent, :RestoreMediaCompleteEvent, :RebuildMediaCompleteEvent, :ExtractTraceWatermarkCompleteEvent, :ExtractCopyRightWatermarkCompleteEvent, :ReviewAudioVideoCompleteEvent, :ReduceMediaBitrateCompleteEvent, :DescribeFileAttributesCompleteEvent, :QualityInspectCompleteEvent, :QualityEnhanceCompleteEvent, :MediaCastStatusChangedEvent, :PersistenceCompleteEvent, :ComplexAdaptiveDynamicStreamingCompleteEvent, :ProcessMediaByMPSCompleteEvent, :AigcImageCompleteEvent, :AigcVideoCompleteEvent, :ExtractBlindWatermarkComplete, :SceneAigcImageCompleteEvent, :ProcessImageAsyncCompleteEvent, :CreateAigcAdvancedCustomElementCompleteEvent, :CreateAigcCustomVoiceCompleteEvent, :DescribeAigcFaceInfoAsyncCompleteEvent, :AigcHunyuan3DCompleteEvent, :CloneViralCompleteEvent
 
-        def initialize(eventhandle=nil, eventtype=nil, fileuploadevent=nil, procedurestatechangeevent=nil, filedeleteevent=nil, pullcompleteevent=nil, editmediacompleteevent=nil, splitmediacompleteevent=nil, composemediacompleteevent=nil, clipcompleteevent=nil, transcodecompleteevent=nil, createimagespritecompleteevent=nil, concatcompleteevent=nil, snapshotbytimeoffsetcompleteevent=nil, wechatpublishcompleteevent=nil, wechatminiprogrampublishcompleteevent=nil, removewatermarkcompleteevent=nil, restoremediacompleteevent=nil, rebuildmediacompleteevent=nil, extracttracewatermarkcompleteevent=nil, extractcopyrightwatermarkcompleteevent=nil, reviewaudiovideocompleteevent=nil, reducemediabitratecompleteevent=nil, describefileattributescompleteevent=nil, qualityinspectcompleteevent=nil, qualityenhancecompleteevent=nil, mediacaststatuschangedevent=nil, persistencecompleteevent=nil, complexadaptivedynamicstreamingcompleteevent=nil, processmediabympscompleteevent=nil, aigcimagecompleteevent=nil, aigcvideocompleteevent=nil, extractblindwatermarkcomplete=nil, sceneaigcimagecompleteevent=nil, processimageasynccompleteevent=nil, createaigcadvancedcustomelementcompleteevent=nil, createaigccustomvoicecompleteevent=nil, describeaigcfaceinfoasynccompleteevent=nil, aigchunyuan3dcompleteevent=nil)
+        def initialize(eventhandle=nil, eventtype=nil, fileuploadevent=nil, procedurestatechangeevent=nil, filedeleteevent=nil, pullcompleteevent=nil, editmediacompleteevent=nil, splitmediacompleteevent=nil, composemediacompleteevent=nil, clipcompleteevent=nil, transcodecompleteevent=nil, createimagespritecompleteevent=nil, concatcompleteevent=nil, snapshotbytimeoffsetcompleteevent=nil, wechatpublishcompleteevent=nil, wechatminiprogrampublishcompleteevent=nil, removewatermarkcompleteevent=nil, restoremediacompleteevent=nil, rebuildmediacompleteevent=nil, extracttracewatermarkcompleteevent=nil, extractcopyrightwatermarkcompleteevent=nil, reviewaudiovideocompleteevent=nil, reducemediabitratecompleteevent=nil, describefileattributescompleteevent=nil, qualityinspectcompleteevent=nil, qualityenhancecompleteevent=nil, mediacaststatuschangedevent=nil, persistencecompleteevent=nil, complexadaptivedynamicstreamingcompleteevent=nil, processmediabympscompleteevent=nil, aigcimagecompleteevent=nil, aigcvideocompleteevent=nil, extractblindwatermarkcomplete=nil, sceneaigcimagecompleteevent=nil, processimageasynccompleteevent=nil, createaigcadvancedcustomelementcompleteevent=nil, createaigccustomvoicecompleteevent=nil, describeaigcfaceinfoasynccompleteevent=nil, aigchunyuan3dcompleteevent=nil, cloneviralcompleteevent=nil)
           @EventHandle = eventhandle
           @EventType = eventtype
           @FileUploadEvent = fileuploadevent
@@ -20447,6 +20842,7 @@ module TencentCloud
           @CreateAigcCustomVoiceCompleteEvent = createaigccustomvoicecompleteevent
           @DescribeAigcFaceInfoAsyncCompleteEvent = describeaigcfaceinfoasynccompleteevent
           @AigcHunyuan3DCompleteEvent = aigchunyuan3dcompleteevent
+          @CloneViralCompleteEvent = cloneviralcompleteevent
         end
 
         def deserialize(params)
@@ -20599,6 +20995,10 @@ module TencentCloud
           unless params['AigcHunyuan3DCompleteEvent'].nil?
             @AigcHunyuan3DCompleteEvent = AigcHunyuan3DTask.new
             @AigcHunyuan3DCompleteEvent.deserialize(params['AigcHunyuan3DCompleteEvent'])
+          end
+          unless params['CloneViralCompleteEvent'].nil?
+            @CloneViralCompleteEvent = CloneViralTask.new
+            @CloneViralCompleteEvent.deserialize(params['CloneViralCompleteEvent'])
           end
         end
       end
@@ -32792,10 +33192,12 @@ module TencentCloud
         # @type SourceContext: String
         # @param MediaStoragePath: <p>媒体存储路径，以/开头。<br>只有<a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的子应用可以指定存储路径。</p>
         # @type MediaStoragePath: String
+        # @param Tags: <p>标签。</p>
+        # @type Tags: Array
 
-        attr_accessor :MediaUrl, :MediaType, :SubAppId, :MediaName, :CoverUrl, :Procedure, :ExpireTime, :StorageRegion, :ClassId, :TasksPriority, :SessionContext, :SessionId, :ExtInfo, :SourceContext, :MediaStoragePath
+        attr_accessor :MediaUrl, :MediaType, :SubAppId, :MediaName, :CoverUrl, :Procedure, :ExpireTime, :StorageRegion, :ClassId, :TasksPriority, :SessionContext, :SessionId, :ExtInfo, :SourceContext, :MediaStoragePath, :Tags
 
-        def initialize(mediaurl=nil, mediatype=nil, subappid=nil, medianame=nil, coverurl=nil, procedure=nil, expiretime=nil, storageregion=nil, classid=nil, taskspriority=nil, sessioncontext=nil, sessionid=nil, extinfo=nil, sourcecontext=nil, mediastoragepath=nil)
+        def initialize(mediaurl=nil, mediatype=nil, subappid=nil, medianame=nil, coverurl=nil, procedure=nil, expiretime=nil, storageregion=nil, classid=nil, taskspriority=nil, sessioncontext=nil, sessionid=nil, extinfo=nil, sourcecontext=nil, mediastoragepath=nil, tags=nil)
           @MediaUrl = mediaurl
           @MediaType = mediatype
           @SubAppId = subappid
@@ -32811,6 +33213,7 @@ module TencentCloud
           @ExtInfo = extinfo
           @SourceContext = sourcecontext
           @MediaStoragePath = mediastoragepath
+          @Tags = tags
         end
 
         def deserialize(params)
@@ -32829,6 +33232,7 @@ module TencentCloud
           @ExtInfo = params['ExtInfo']
           @SourceContext = params['SourceContext']
           @MediaStoragePath = params['MediaStoragePath']
+          @Tags = params['Tags']
         end
       end
 

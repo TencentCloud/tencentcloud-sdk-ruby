@@ -323,10 +323,12 @@ module TencentCloud
         # @type AlarmStatus: String
         # @param NotifyType: <p>通知类型，无数据、失效通知不返回该字段。</p><p>枚举值：</p><ul><li>Recovery： 恢复</li><li>FirstTrigger： 首次触发</li><li>ContinueTrigger： 持续触发</li></ul>
         # @type NotifyType: String
+        # @param PolicyExists: <p>1=存在或无法判定，0=按策略库查不到</p>
+        # @type PolicyExists: Integer
 
-        attr_accessor :NotifyId, :PolicyId, :SessionId, :NotifyTime, :TriggerTime, :TriggerLevel, :AlarmContent, :AlarmObject, :ChannelSet, :ChannelsReceivers, :PolicyName, :PromeInstanceID, :PromeInstanceRegion, :Notices, :TriggerStatus, :PromeConsoleURL, :Labels, :ReceiverGroups, :AlarmId, :AlarmName, :AlarmStatus, :NotifyType
+        attr_accessor :NotifyId, :PolicyId, :SessionId, :NotifyTime, :TriggerTime, :TriggerLevel, :AlarmContent, :AlarmObject, :ChannelSet, :ChannelsReceivers, :PolicyName, :PromeInstanceID, :PromeInstanceRegion, :Notices, :TriggerStatus, :PromeConsoleURL, :Labels, :ReceiverGroups, :AlarmId, :AlarmName, :AlarmStatus, :NotifyType, :PolicyExists
 
-        def initialize(notifyid=nil, policyid=nil, sessionid=nil, notifytime=nil, triggertime=nil, triggerlevel=nil, alarmcontent=nil, alarmobject=nil, channelset=nil, channelsreceivers=nil, policyname=nil, promeinstanceid=nil, promeinstanceregion=nil, notices=nil, triggerstatus=nil, promeconsoleurl=nil, labels=nil, receivergroups=nil, alarmid=nil, alarmname=nil, alarmstatus=nil, notifytype=nil)
+        def initialize(notifyid=nil, policyid=nil, sessionid=nil, notifytime=nil, triggertime=nil, triggerlevel=nil, alarmcontent=nil, alarmobject=nil, channelset=nil, channelsreceivers=nil, policyname=nil, promeinstanceid=nil, promeinstanceregion=nil, notices=nil, triggerstatus=nil, promeconsoleurl=nil, labels=nil, receivergroups=nil, alarmid=nil, alarmname=nil, alarmstatus=nil, notifytype=nil, policyexists=nil)
           @NotifyId = notifyid
           @PolicyId = policyid
           @SessionId = sessionid
@@ -349,6 +351,7 @@ module TencentCloud
           @AlarmName = alarmname
           @AlarmStatus = alarmstatus
           @NotifyType = notifytype
+          @PolicyExists = policyexists
         end
 
         def deserialize(params)
@@ -402,6 +405,7 @@ module TencentCloud
           @AlarmName = params['AlarmName']
           @AlarmStatus = params['AlarmStatus']
           @NotifyType = params['NotifyType']
+          @PolicyExists = params['PolicyExists']
         end
       end
 

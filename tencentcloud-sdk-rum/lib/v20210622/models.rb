@@ -78,10 +78,12 @@ module TencentCloud
         # @type CreatedAt: String
         # @param ApmInstanceIds: <p>该应用绑定的腾讯云 APM 实例 ID 列表。空数组表示未绑定。</p>
         # @type ApmInstanceIds: Array
+        # @param ApmBindings: <p>绑定的apm实例列表</p>
+        # @type ApmBindings: Array
 
-        attr_accessor :AppId, :ProjectKey, :InstanceId, :InstanceName, :Name, :Type, :Desc, :ExcludeIgnoredErrors, :Status, :CreatedAt, :ApmInstanceIds
+        attr_accessor :AppId, :ProjectKey, :InstanceId, :InstanceName, :Name, :Type, :Desc, :ExcludeIgnoredErrors, :Status, :CreatedAt, :ApmInstanceIds, :ApmBindings
 
-        def initialize(appid=nil, projectkey=nil, instanceid=nil, instancename=nil, name=nil, type=nil, desc=nil, excludeignorederrors=nil, status=nil, createdat=nil, apminstanceids=nil)
+        def initialize(appid=nil, projectkey=nil, instanceid=nil, instancename=nil, name=nil, type=nil, desc=nil, excludeignorederrors=nil, status=nil, createdat=nil, apminstanceids=nil, apmbindings=nil)
           @AppId = appid
           @ProjectKey = projectkey
           @InstanceId = instanceid
@@ -93,6 +95,7 @@ module TencentCloud
           @Status = status
           @CreatedAt = createdat
           @ApmInstanceIds = apminstanceids
+          @ApmBindings = apmbindings
         end
 
         def deserialize(params)
@@ -107,6 +110,14 @@ module TencentCloud
           @Status = params['Status']
           @CreatedAt = params['CreatedAt']
           @ApmInstanceIds = params['ApmInstanceIds']
+          unless params['ApmBindings'].nil?
+            @ApmBindings = []
+            params['ApmBindings'].each do |i|
+              tdemapmbinding_tmp = TDEMApmBinding.new
+              tdemapmbinding_tmp.deserialize(i)
+              @ApmBindings << tdemapmbinding_tmp
+            end
+          end
         end
       end
 
@@ -14373,15 +14384,18 @@ module TencentCloud
         # @type ExcludeIgnoredErrors: Boolean
         # @param ApmInstanceIds: <p>APM 实例 ID 列表</p>
         # @type ApmInstanceIds: Array
+        # @param ApmBindings: <p>apm实例绑定，传空数组则认为解绑</p>
+        # @type ApmBindings: Array
 
-        attr_accessor :AppId, :Name, :Desc, :ExcludeIgnoredErrors, :ApmInstanceIds
+        attr_accessor :AppId, :Name, :Desc, :ExcludeIgnoredErrors, :ApmInstanceIds, :ApmBindings
 
-        def initialize(appid=nil, name=nil, desc=nil, excludeignorederrors=nil, apminstanceids=nil)
+        def initialize(appid=nil, name=nil, desc=nil, excludeignorederrors=nil, apminstanceids=nil, apmbindings=nil)
           @AppId = appid
           @Name = name
           @Desc = desc
           @ExcludeIgnoredErrors = excludeignorederrors
           @ApmInstanceIds = apminstanceids
+          @ApmBindings = apmbindings
         end
 
         def deserialize(params)
@@ -14390,6 +14404,14 @@ module TencentCloud
           @Desc = params['Desc']
           @ExcludeIgnoredErrors = params['ExcludeIgnoredErrors']
           @ApmInstanceIds = params['ApmInstanceIds']
+          unless params['ApmBindings'].nil?
+            @ApmBindings = []
+            params['ApmBindings'].each do |i|
+              tdemapmbinding_tmp = TDEMApmBinding.new
+              tdemapmbinding_tmp.deserialize(i)
+              @ApmBindings << tdemapmbinding_tmp
+            end
+          end
         end
       end
 
@@ -15744,6 +15766,38 @@ module TencentCloud
               @Frames << eventframe_tmp
             end
           end
+        end
+      end
+
+      # APM绑定参数
+      class TDEMApmBinding < TencentCloud::Common::AbstractModel
+        # @param Id: <p>序号</p>
+        # @type Id: Integer
+        # @param ApmRegionId: <p>apm实例所在的地域ID</p>
+        # @type ApmRegionId: Integer
+        # @param ApmRegion: <p>apm实例所在的地域</p>
+        # @type ApmRegion: String
+        # @param ApmInstanceId: <p>apm实例ID</p>
+        # @type ApmInstanceId: String
+        # @param ApmInstanceName: <p>apm实例名称</p>
+        # @type ApmInstanceName: String
+
+        attr_accessor :Id, :ApmRegionId, :ApmRegion, :ApmInstanceId, :ApmInstanceName
+
+        def initialize(id=nil, apmregionid=nil, apmregion=nil, apminstanceid=nil, apminstancename=nil)
+          @Id = id
+          @ApmRegionId = apmregionid
+          @ApmRegion = apmregion
+          @ApmInstanceId = apminstanceid
+          @ApmInstanceName = apminstancename
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @ApmRegionId = params['ApmRegionId']
+          @ApmRegion = params['ApmRegion']
+          @ApmInstanceId = params['ApmInstanceId']
+          @ApmInstanceName = params['ApmInstanceName']
         end
       end
 

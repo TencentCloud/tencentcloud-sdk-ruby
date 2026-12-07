@@ -2020,6 +2020,53 @@ module TencentCloud
         end
       end
 
+      # RenewInferService请求参数结构体
+      class RenewInferServiceRequest < TencentCloud::Common::AbstractModel
+        # @param ServiceId: <p>服务ID</p>
+        # @type ServiceId: String
+        # @param ServiceChargePrepaid: <p>包年包月续费参数</p>
+        # @type ServiceChargePrepaid: :class:`Tencentcloud::Hai.v20230812.models.ServiceChargePrepaid`
+
+        attr_accessor :ServiceId, :ServiceChargePrepaid
+
+        def initialize(serviceid=nil, servicechargeprepaid=nil)
+          @ServiceId = serviceid
+          @ServiceChargePrepaid = servicechargeprepaid
+        end
+
+        def deserialize(params)
+          @ServiceId = params['ServiceId']
+          unless params['ServiceChargePrepaid'].nil?
+            @ServiceChargePrepaid = ServiceChargePrepaid.new
+            @ServiceChargePrepaid.deserialize(params['ServiceChargePrepaid'])
+          end
+        end
+      end
+
+      # RenewInferService返回参数结构体
+      class RenewInferServiceResponse < TencentCloud::Common::AbstractModel
+        # @param ServiceId: <p>服务ID</p>
+        # @type ServiceId: String
+        # @param DealName: <p>订单号</p>
+        # @type DealName: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ServiceId, :DealName, :RequestId
+
+        def initialize(serviceid=nil, dealname=nil, requestid=nil)
+          @ServiceId = serviceid
+          @DealName = dealname
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ServiceId = params['ServiceId']
+          @DealName = params['DealName']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ResetInstancesPassword请求参数结构体
       class ResetInstancesPasswordRequest < TencentCloud::Common::AbstractModel
         # @param InstanceIds: 实例ID列表

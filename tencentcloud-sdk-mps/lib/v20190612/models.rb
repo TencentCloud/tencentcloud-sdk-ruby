@@ -7623,7 +7623,7 @@ module TencentCloud
 
       # 爆款复刻 AIGC 生视频相关参数
       class CloneViralAIGC < TencentCloud::Common::AbstractModel
-        # @param Duration: <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p>
+        # @param Duration: <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p>
         # @type Duration: Integer
         # @param AspectRatio: <p>宽高比。可选 9:16、16:9、3:4、4:3、1:1、21:9、adaptive（自适应参考视频，flash 档不支持）。</p>
         # @type AspectRatio: String
@@ -9426,6 +9426,61 @@ module TencentCloud
 
       # CreateAgentRecordTask返回参数结构体
       class CreateAgentRecordTaskResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务创建成功后，返回的任务ID。<br>调用查询接口，轮询获取任务进度及生成结果。</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateAgentWhiteModelTask请求参数结构体
+      class CreateAgentWhiteModelTaskRequest < TencentCloud::Common::AbstractModel
+        # @param Model: <p>模型档位</p><p>枚举值：</p><ul><li>PRO： 极致质量</li><li>FLASH： 均衡主力</li><li>LITE： 快速草稿</li></ul>
+        # @type Model: String
+        # @param Content: <p>输入内容片段（至少一项）</p>
+        # @type Content: Array
+        # @param PreviousTaskId: <p>续写所基于的前一个任务 ID；空表示新建。</p>
+        # @type PreviousTaskId: String
+        # @param AspectRatio: <p>画面宽高比，形如 &quot;16:9&quot;， “4:3”， “1:1”；可空。</p>
+        # @type AspectRatio: String
+
+        attr_accessor :Model, :Content, :PreviousTaskId, :AspectRatio
+
+        def initialize(model=nil, content=nil, previoustaskid=nil, aspectratio=nil)
+          @Model = model
+          @Content = content
+          @PreviousTaskId = previoustaskid
+          @AspectRatio = aspectratio
+        end
+
+        def deserialize(params)
+          @Model = params['Model']
+          unless params['Content'].nil?
+            @Content = []
+            params['Content'].each do |i|
+              whitemodelcontent_tmp = WhiteModelContent.new
+              whitemodelcontent_tmp.deserialize(i)
+              @Content << whitemodelcontent_tmp
+            end
+          end
+          @PreviousTaskId = params['PreviousTaskId']
+          @AspectRatio = params['AspectRatio']
+        end
+      end
+
+      # CreateAgentWhiteModelTask返回参数结构体
+      class CreateAgentWhiteModelTaskResponse < TencentCloud::Common::AbstractModel
         # @param TaskId: <p>任务创建成功后，返回的任务ID。<br>调用查询接口，轮询获取任务进度及生成结果。</p>
         # @type TaskId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -14287,6 +14342,69 @@ module TencentCloud
           @ErrorMessage = params['ErrorMessage']
           @RecordUrls = params['RecordUrls']
           @LiveStatus = params['LiveStatus']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAgentWhiteModelTask请求参数结构体
+      class DescribeAgentWhiteModelTaskRequest < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>创建Agent白模任务时，返回的任务ID。</p>
+        # @type TaskId: String
+
+        attr_accessor :TaskId
+
+        def initialize(taskid=nil)
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeAgentWhiteModelTask返回参数结构体
+      class DescribeAgentWhiteModelTaskResponse < TencentCloud::Common::AbstractModel
+        # @param Status: <p>任务当前状态。 </p><p>枚举值：</p><ul><li>processing： 执行中</li><li>success： 成功</li><li>failed： 失败</li></ul>
+        # @type Status: String
+        # @param ErrorMessage: <p>当任务状态为 FAILED 时，返回失败信息。</p>
+        # @type ErrorMessage: String
+        # @param VideoUrl: <p>视频产物的 URL 地址</p>
+        # @type VideoUrl: String
+        # @param BlenderUrl: <p>Blender 工程产物的 URL 地址。</p>
+        # @type BlenderUrl: String
+        # @param BriefUrl: <p>简报产物的 URL 地址。</p>
+        # @type BriefUrl: String
+        # @param Usage: <p>用量汇总；未记账时为空。</p>
+        # @type Usage: :class:`Tencentcloud::Mps.v20190612.models.WhiteModelUsage`
+        # @param RenderDuration: <p>渲染时长。</p><p>单位：秒</p>
+        # @type RenderDuration: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Status, :ErrorMessage, :VideoUrl, :BlenderUrl, :BriefUrl, :Usage, :RenderDuration, :RequestId
+
+        def initialize(status=nil, errormessage=nil, videourl=nil, blenderurl=nil, briefurl=nil, usage=nil, renderduration=nil, requestid=nil)
+          @Status = status
+          @ErrorMessage = errormessage
+          @VideoUrl = videourl
+          @BlenderUrl = blenderurl
+          @BriefUrl = briefurl
+          @Usage = usage
+          @RenderDuration = renderduration
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          @ErrorMessage = params['ErrorMessage']
+          @VideoUrl = params['VideoUrl']
+          @BlenderUrl = params['BlenderUrl']
+          @BriefUrl = params['BriefUrl']
+          unless params['Usage'].nil?
+            @Usage = WhiteModelUsage.new
+            @Usage.deserialize(params['Usage'])
+          end
+          @RenderDuration = params['RenderDuration']
           @RequestId = params['RequestId']
         end
       end
@@ -21570,30 +21688,6 @@ module TencentCloud
 
         def deserialize(params)
           @FailOverType = params['FailOverType']
-        end
-      end
-
-      # Query 返回的单个产物文件
-      class File3D < TencentCloud::Common::AbstractModel
-        # @param Type: <p>文件类型，OBJ / OBJ_ZIP / GLB / FBX / STL / USDZ / TEXTURE / PBR_* / MTL</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li><li>TEXTURE： 纹理贴图</li><li>PBR_BASE： PBR 基础色贴图</li><li>PBR_METALLIC： PBR 金属度贴图</li><li>PBR_ROUGHNESS： PBR 粗糙度贴图</li><li>PBR_NORMAL： PBR 法线贴图</li><li>PBR_RMA： PBR RMA 贴图（AddRma=true 时返回）</li><li>MTL： OBJ 配套材质文件</li></ul>
-        # @type Type: String
-        # @param Url: <p>文件下载 URL（临时签名，TTL 一般 24h）</p>
-        # @type Url: String
-        # @param PreviewImageUrl: <p>预览图 URL（若有）</p>
-        # @type PreviewImageUrl: String
-
-        attr_accessor :Type, :Url, :PreviewImageUrl
-
-        def initialize(type=nil, url=nil, previewimageurl=nil)
-          @Type = type
-          @Url = url
-          @PreviewImageUrl = previewimageurl
-        end
-
-        def deserialize(params)
-          @Type = params['Type']
-          @Url = params['Url']
-          @PreviewImageUrl = params['PreviewImageUrl']
         end
       end
 
@@ -31744,112 +31838,6 @@ module TencentCloud
         end
       end
 
-      # QueryHunyuan3DTask请求参数结构体
-      class QueryHunyuan3DTaskRequest < TencentCloud::Common::AbstractModel
-        # @param TaskId: <p>任务ID</p>
-        # @type TaskId: String
-
-        attr_accessor :TaskId
-
-        def initialize(taskid=nil)
-          @TaskId = taskid
-        end
-
-        def deserialize(params)
-          @TaskId = params['TaskId']
-        end
-      end
-
-      # QueryHunyuan3DTask返回参数结构体
-      class QueryHunyuan3DTaskResponse < TencentCloud::Common::AbstractModel
-        # @param Status: <p>任务状态</p><p>枚举值：</p><ul><li>WAIT： 已排队，等待执行</li><li>RUN： 正在执行</li><li>DONE： 已成功完成，ResultFile3Ds 有值</li><li>FAIL： 已失败，ErrorCode / ErrorMessage 有值</li></ul>
-        # @type Status: String
-        # @param Progress: <p>进度百分比，0~100。未知时为 0；DONE 时应为 100；FAIL 时保留最后一次已知值</p>
-        # @type Progress: Integer
-        # @param ErrorCode: <p>仅 Status=FAIL 时有值，字符串错误码（如 InternalError.ModelInference）</p>
-        # @type ErrorCode: String
-        # @param ErrorMessage: <p>仅 Status=FAIL 时有值，详细文案</p>
-        # @type ErrorMessage: String
-        # @param ResultFile3Ds: <p>仅 Status=DONE 时有值，产物文件列表</p>
-        # @type ResultFile3Ds: Array
-        # @param TaskId: <p>任务ID</p>
-        # @type TaskId: String
-        # @param TaskType: <p>任务类型</p><p>枚举值：</p><ul><li>text_to_3d： 文生3D</li><li>image_to_3d： 图生3D</li><li>multiview_to_3d： 多视图生3D</li><li>mesh_to_texture： 网格生纹理</li><li>mesh_to_geometry： 网格生几何</li></ul>
-        # @type TaskType: String
-        # @param Prompt: <p>输入的Prompt</p>
-        # @type Prompt: String
-        # @param RefImage: <p>图生3D场景下输入的图片URL</p>
-        # @type RefImage: String
-        # @param MultiViewImages: <p>多图生3D场景下输入的图片信息</p>
-        # @type MultiViewImages: Array
-        # @param CreateTime: <p>任务创建时间</p>
-        # @type CreateTime: String
-        # @param UpdateTime: <p>任务更新时间</p>
-        # @type UpdateTime: String
-        # @param FaceCount: <p>提交任务的目标面数</p>
-        # @type FaceCount: Integer
-        # @param GenerateType: <p>生成类型</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul><p>默认值：Normal</p>
-        # @type GenerateType: String
-        # @param QueuePosition: <p>任务在队列中的位置，数值越小越靠前；</p>
-        # @type QueuePosition: Integer
-        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-        # @type RequestId: String
-
-        attr_accessor :Status, :Progress, :ErrorCode, :ErrorMessage, :ResultFile3Ds, :TaskId, :TaskType, :Prompt, :RefImage, :MultiViewImages, :CreateTime, :UpdateTime, :FaceCount, :GenerateType, :QueuePosition, :RequestId
-
-        def initialize(status=nil, progress=nil, errorcode=nil, errormessage=nil, resultfile3ds=nil, taskid=nil, tasktype=nil, prompt=nil, refimage=nil, multiviewimages=nil, createtime=nil, updatetime=nil, facecount=nil, generatetype=nil, queueposition=nil, requestid=nil)
-          @Status = status
-          @Progress = progress
-          @ErrorCode = errorcode
-          @ErrorMessage = errormessage
-          @ResultFile3Ds = resultfile3ds
-          @TaskId = taskid
-          @TaskType = tasktype
-          @Prompt = prompt
-          @RefImage = refimage
-          @MultiViewImages = multiviewimages
-          @CreateTime = createtime
-          @UpdateTime = updatetime
-          @FaceCount = facecount
-          @GenerateType = generatetype
-          @QueuePosition = queueposition
-          @RequestId = requestid
-        end
-
-        def deserialize(params)
-          @Status = params['Status']
-          @Progress = params['Progress']
-          @ErrorCode = params['ErrorCode']
-          @ErrorMessage = params['ErrorMessage']
-          unless params['ResultFile3Ds'].nil?
-            @ResultFile3Ds = []
-            params['ResultFile3Ds'].each do |i|
-              file3d_tmp = File3D.new
-              file3d_tmp.deserialize(i)
-              @ResultFile3Ds << file3d_tmp
-            end
-          end
-          @TaskId = params['TaskId']
-          @TaskType = params['TaskType']
-          @Prompt = params['Prompt']
-          @RefImage = params['RefImage']
-          unless params['MultiViewImages'].nil?
-            @MultiViewImages = []
-            params['MultiViewImages'].each do |i|
-              viewimage_tmp = ViewImage.new
-              viewimage_tmp.deserialize(i)
-              @MultiViewImages << viewimage_tmp
-            end
-          end
-          @CreateTime = params['CreateTime']
-          @UpdateTime = params['UpdateTime']
-          @FaceCount = params['FaceCount']
-          @GenerateType = params['GenerateType']
-          @QueuePosition = params['QueuePosition']
-          @RequestId = params['RequestId']
-        end
-      end
-
       # QueryProject请求参数结构体
       class QueryProjectRequest < TencentCloud::Common::AbstractModel
         # @param ProjectId: <p>项目id</p>
@@ -35858,132 +35846,6 @@ module TencentCloud
         end
       end
 
-      # SubmitHunyuan3DTask请求参数结构体
-      class SubmitHunyuan3DTaskRequest < TencentCloud::Common::AbstractModel
-        # @param ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
-        # @type ModelVersion: String
-        # @param Prompt: <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
-        # @type Prompt: String
-        # @param ImageUrl: <p>图生 3D 的图片 URL（http/https）</p>
-        # @type ImageUrl: String
-        # @param MultiViewImages: <p>多视角图生 3D，至少 2 张，且必须包含 front 视角</p>
-        # @type MultiViewImages: Array
-        # @param GenerateType: <p>生成类型</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul><p>默认值：Normal</p>
-        # @type GenerateType: String
-        # @param MeshUrl: <p>已有 3D 模型的 URL（仅支持 .glb / .obj）。传了 MeshUrl → 强制 GenerateType=Texture（贴纹理场景）</p>
-        # @type MeshUrl: String
-        # @param EnablePBR: <p>是否输出 PBR 材质</p><p>默认值：false</p>
-        # @type EnablePBR: Boolean
-        # @param FaceCount: <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
-        # @type FaceCount: Integer
-        # @param KeepUV: <p>是否保留 UV 展开</p><p>默认值：false</p>
-        # @type KeepUV: Boolean
-        # @param ResultFormat: <p>除默认返回的 obj + glb 外，附加输出的一种格式。当前仅支持 FBX</p>
-        # @type ResultFormat: String
-        # @param Seed: <p>随机种子，同一 Seed 输入下结果可复现</p>
-        # @type Seed: Integer
-        # @param Style: <p>风格控制词</p>
-        # @type Style: String
-        # @param FaceStrictMode: <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
-        # @type FaceStrictMode: Boolean
-        # @param SeamLess: <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
-        # @type SeamLess: Boolean
-        # @param TexRes: <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
-        # @type TexRes: String
-        # @param TexFmt: <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
-        # @type TexFmt: String
-        # @param BakeLighting: <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
-        # @type BakeLighting: Boolean
-        # @param AoStrength: <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
-        # @type AoStrength: Float
-        # @param AddRma: <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
-        # @type AddRma: Boolean
-        # @param Footnote: <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
-        # @type Footnote: String
-        # @param StoreCosParam: <p>客户自己申请创建的COS存储桶</p>
-        # @type StoreCosParam: :class:`Tencentcloud::Mps.v20190612.models.AigcStoreCosParam`
-
-        attr_accessor :ModelVersion, :Prompt, :ImageUrl, :MultiViewImages, :GenerateType, :MeshUrl, :EnablePBR, :FaceCount, :KeepUV, :ResultFormat, :Seed, :Style, :FaceStrictMode, :SeamLess, :TexRes, :TexFmt, :BakeLighting, :AoStrength, :AddRma, :Footnote, :StoreCosParam
-
-        def initialize(modelversion=nil, prompt=nil, imageurl=nil, multiviewimages=nil, generatetype=nil, meshurl=nil, enablepbr=nil, facecount=nil, keepuv=nil, resultformat=nil, seed=nil, style=nil, facestrictmode=nil, seamless=nil, texres=nil, texfmt=nil, bakelighting=nil, aostrength=nil, addrma=nil, footnote=nil, storecosparam=nil)
-          @ModelVersion = modelversion
-          @Prompt = prompt
-          @ImageUrl = imageurl
-          @MultiViewImages = multiviewimages
-          @GenerateType = generatetype
-          @MeshUrl = meshurl
-          @EnablePBR = enablepbr
-          @FaceCount = facecount
-          @KeepUV = keepuv
-          @ResultFormat = resultformat
-          @Seed = seed
-          @Style = style
-          @FaceStrictMode = facestrictmode
-          @SeamLess = seamless
-          @TexRes = texres
-          @TexFmt = texfmt
-          @BakeLighting = bakelighting
-          @AoStrength = aostrength
-          @AddRma = addrma
-          @Footnote = footnote
-          @StoreCosParam = storecosparam
-        end
-
-        def deserialize(params)
-          @ModelVersion = params['ModelVersion']
-          @Prompt = params['Prompt']
-          @ImageUrl = params['ImageUrl']
-          unless params['MultiViewImages'].nil?
-            @MultiViewImages = []
-            params['MultiViewImages'].each do |i|
-              viewimage_tmp = ViewImage.new
-              viewimage_tmp.deserialize(i)
-              @MultiViewImages << viewimage_tmp
-            end
-          end
-          @GenerateType = params['GenerateType']
-          @MeshUrl = params['MeshUrl']
-          @EnablePBR = params['EnablePBR']
-          @FaceCount = params['FaceCount']
-          @KeepUV = params['KeepUV']
-          @ResultFormat = params['ResultFormat']
-          @Seed = params['Seed']
-          @Style = params['Style']
-          @FaceStrictMode = params['FaceStrictMode']
-          @SeamLess = params['SeamLess']
-          @TexRes = params['TexRes']
-          @TexFmt = params['TexFmt']
-          @BakeLighting = params['BakeLighting']
-          @AoStrength = params['AoStrength']
-          @AddRma = params['AddRma']
-          @Footnote = params['Footnote']
-          unless params['StoreCosParam'].nil?
-            @StoreCosParam = AigcStoreCosParam.new
-            @StoreCosParam.deserialize(params['StoreCosParam'])
-          end
-        end
-      end
-
-      # SubmitHunyuan3DTask返回参数结构体
-      class SubmitHunyuan3DTaskResponse < TencentCloud::Common::AbstractModel
-        # @param TaskId: <p>任务 ID</p>
-        # @type TaskId: String
-        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
-        # @type RequestId: String
-
-        attr_accessor :TaskId, :RequestId
-
-        def initialize(taskid=nil, requestid=nil)
-          @TaskId = taskid
-          @RequestId = requestid
-        end
-
-        def deserialize(params)
-          @TaskId = params['TaskId']
-          @RequestId = params['RequestId']
-        end
-      end
-
       # 自动探测硬字幕区域中，表示字幕区域坐标的数据结构。同时包含置信度。
       class SubtitleArea < TencentCloud::Common::AbstractModel
         # @param Area: <p>检测到的字幕区域</p>
@@ -39596,28 +39458,6 @@ module TencentCloud
         end
       end
 
-      # 多视角图生 3D 场景下，MultiViewImages 数组中的单个视角。
-      class ViewImage < TencentCloud::Common::AbstractModel
-        # @param ViewType: <p>视角类型</p><p>枚举值：</p><ul><li>front： 正视图 （必填）</li><li>back： 背视图</li><li>left： 左视图</li><li>right： 右视图</li><li>top： 顶视图</li><li>bottom： 底视图</li><li>left_front： 左前 45°</li><li>right_front： 右前 45°</li></ul><p>MultiViewImages 数组长度 ≥ 2 ; 必须包含 front 视角;  同一 ViewType 不允许重复; 每项必须提供 ViewImageUrl</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type ViewType: String
-        # @param ViewImageUrl: <p>图片 URL（http / https）</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type ViewImageUrl: String
-
-        attr_accessor :ViewType, :ViewImageUrl
-
-        def initialize(viewtype=nil, viewimageurl=nil)
-          @ViewType = viewtype
-          @ViewImageUrl = viewimageurl
-        end
-
-        def deserialize(params)
-          @ViewType = params['ViewType']
-          @ViewImageUrl = params['ViewImageUrl']
-        end
-      end
-
       # 音色信息
       class VoiceInfo < TencentCloud::Common::AbstractModel
         # @param VoiceId: <p>音色ID</p>
@@ -39911,6 +39751,62 @@ module TencentCloud
           @CreateTime = params['CreateTime']
           @UpdateTime = params['UpdateTime']
           @CoordinateOrigin = params['CoordinateOrigin']
+        end
+      end
+
+      # 白模输入内容
+      class WhiteModelContent < TencentCloud::Common::AbstractModel
+        # @param Type: <p>片段类型</p><p>枚举值：</p><ul><li>text： 提示词</li><li>image_url： 参考图片URL</li><li>blender_url： blender工程文件URL</li></ul>
+        # @type Type: String
+        # @param Text: <p>文本内容（type=&quot;text&quot; 时必填）</p>
+        # @type Text: String
+        # @param Url: <p>URL地址内容</p>
+        # @type Url: String
+
+        attr_accessor :Type, :Text, :Url
+
+        def initialize(type=nil, text=nil, url=nil)
+          @Type = type
+          @Text = text
+          @Url = url
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Text = params['Text']
+          @Url = params['Url']
+        end
+      end
+
+      # 白模用量汇总
+      class WhiteModelUsage < TencentCloud::Common::AbstractModel
+        # @param InputTokens: <p>上下文输入累计</p>
+        # @type InputTokens: Integer
+        # @param CachedReadTokens: <p>原始输入里命中缓存的部分（input_tokens 的子集）</p>
+        # @type CachedReadTokens: Integer
+        # @param CacheWriteTokens: <p>新写入缓存的部分（input_tokens 的子集）</p>
+        # @type CacheWriteTokens: Integer
+        # @param OutputTokens: <p>模型输出累计</p>
+        # @type OutputTokens: Integer
+        # @param TotalTokens: <p>总的上下文累计</p>
+        # @type TotalTokens: Integer
+
+        attr_accessor :InputTokens, :CachedReadTokens, :CacheWriteTokens, :OutputTokens, :TotalTokens
+
+        def initialize(inputtokens=nil, cachedreadtokens=nil, cachewritetokens=nil, outputtokens=nil, totaltokens=nil)
+          @InputTokens = inputtokens
+          @CachedReadTokens = cachedreadtokens
+          @CacheWriteTokens = cachewritetokens
+          @OutputTokens = outputtokens
+          @TotalTokens = totaltokens
+        end
+
+        def deserialize(params)
+          @InputTokens = params['InputTokens']
+          @CachedReadTokens = params['CachedReadTokens']
+          @CacheWriteTokens = params['CacheWriteTokens']
+          @OutputTokens = params['OutputTokens']
+          @TotalTokens = params['TotalTokens']
         end
       end
 

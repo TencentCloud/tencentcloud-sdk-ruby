@@ -1886,6 +1886,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 本接口DescribePlatformHTTPServiceCachePurgeTask为只读查询，不修改任何缓存或平台资源，仅返回指定平台下域名缓存刷新任务的状态与时间等信息。通过PurgePlatformHTTPServiceCache清除域名缓存后，可通过此接口传入任务id可查询清除任务状态、时间、缓存类型等信息。也可通过此接口查询历史任务记录。
+
+        # @param request: Request instance for DescribePlatformHTTPServiceCachePurgeTask.
+        # @type request: :class:`Tencentcloud::tcb::V20180608::DescribePlatformHTTPServiceCachePurgeTaskRequest`
+        # @rtype: :class:`Tencentcloud::tcb::V20180608::DescribePlatformHTTPServiceCachePurgeTaskResponse`
+        def DescribePlatformHTTPServiceCachePurgeTask(request)
+          body = send_request('DescribePlatformHTTPServiceCachePurgeTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePlatformHTTPServiceCachePurgeTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口DescribeHTTPServiceRoute用于查询平台版下HTTP访问服务路由信息。可通过Filters过滤。如果不存在不会返回错误。HTTP访问服务提供了默认域名，通过本接口可直接获取默认域名。前置需已开通 HTTP 访问服务；调用CreateHTTPServiceRoute或者ModifyHTTPServiceRoute后可使用本接口查询创建或者修改结果
 
         # @param request: Request instance for DescribePlatformHTTPServiceRoute.
@@ -2924,6 +2948,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = PurgeHTTPServiceCacheResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。
+
+        # @param request: Request instance for PurgePlatformHTTPServiceCache.
+        # @type request: :class:`Tencentcloud::tcb::V20180608::PurgePlatformHTTPServiceCacheRequest`
+        # @rtype: :class:`Tencentcloud::tcb::V20180608::PurgePlatformHTTPServiceCacheResponse`
+        def PurgePlatformHTTPServiceCache(request)
+          body = send_request('PurgePlatformHTTPServiceCache', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = PurgePlatformHTTPServiceCacheResponse.new
             model.deserialize(response['Response'])
             model
           else

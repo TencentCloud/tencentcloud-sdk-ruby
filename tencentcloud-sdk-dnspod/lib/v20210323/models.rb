@@ -655,9 +655,9 @@ module TencentCloud
 
       # CreateDomainBatch请求参数结构体
       class CreateDomainBatchRequest < TencentCloud::Common::AbstractModel
-        # @param DomainList: 域名数组
+        # @param DomainList: <p>域名数组</p>
         # @type DomainList: Array
-        # @param RecordValue: 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+        # @param RecordValue: <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
         # @type RecordValue: String
 
         attr_accessor :DomainList, :RecordValue
@@ -675,9 +675,9 @@ module TencentCloud
 
       # CreateDomainBatch返回参数结构体
       class CreateDomainBatchResponse < TencentCloud::Common::AbstractModel
-        # @param DetailList: 批量添加域名信息
+        # @param DetailList: <p>批量添加域名信息</p>
         # @type DetailList: Array
-        # @param JobId: 批量任务的ID
+        # @param JobId: <p>批量任务的ID</p>
         # @type JobId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1100,9 +1100,9 @@ module TencentCloud
 
       # CreateRecordBatch请求参数结构体
       class CreateRecordBatchRequest < TencentCloud::Common::AbstractModel
-        # @param DomainIdList: 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+        # @param DomainIdList: <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
         # @type DomainIdList: Array
-        # @param RecordList: 记录数组
+        # @param RecordList: <p>记录数组</p>
         # @type RecordList: Array
 
         attr_accessor :DomainIdList, :RecordList
@@ -1127,9 +1127,9 @@ module TencentCloud
 
       # CreateRecordBatch返回参数结构体
       class CreateRecordBatchResponse < TencentCloud::Common::AbstractModel
-        # @param DetailList: 批量添加域名信息
+        # @param DetailList: <p>批量添加域名信息</p>
         # @type DetailList: Array
-        # @param JobId: 批量任务的ID
+        # @param JobId: <p>批量任务的ID</p>
         # @type JobId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1210,15 +1210,15 @@ module TencentCloud
         # @type RecordLine: String
         # @param Value: <p>记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
         # @type Value: String
-        # @param DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+        # @param DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
         # @type DomainId: Integer
         # @param SubDomain: <p>主机记录，如 www，如果不传，默认为 @。</p>
         # @type SubDomain: String
-        # @param RecordLineId: <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+        # @param RecordLineId: <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
         # @type RecordLineId: String
         # @param MX: <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
         # @type MX: Integer
-        # @param TTL: <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+        # @param TTL: <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
         # @type TTL: Integer
         # @param Weight: <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
         # @type Weight: Integer
@@ -1450,25 +1450,25 @@ module TencentCloud
 
       # CreateTXTRecord请求参数结构体
       class CreateTXTRecordRequest < TencentCloud::Common::AbstractModel
-        # @param Domain: 域名
+        # @param Domain: <p>域名</p>
         # @type Domain: String
-        # @param RecordLine: 记录线路
+        # @param RecordLine: <p>记录线路</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
         # @type RecordLine: String
-        # @param Value: 记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。
+        # @param Value: <p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
         # @type Value: String
-        # @param DomainId: 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。
+        # @param DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56172">DescribeDomainList</a></p>
         # @type DomainId: Integer
-        # @param SubDomain: 主机记录，如 www，如果不传，默认为 @。
+        # @param SubDomain: <p>主机记录，如 www，如果不传，默认为 @。</p>
         # @type SubDomain: String
-        # @param RecordLineId: 线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。
+        # @param RecordLineId: <p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
         # @type RecordLineId: String
-        # @param TTL: TTL，范围1-604800，不同套餐域名最小值不同。
+        # @param TTL: <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
         # @type TTL: Integer
-        # @param Status: 记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。
+        # @param Status: <p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>
         # @type Status: String
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
-        # @param GroupId: 记录分组 Id。
+        # @param GroupId: <p>记录分组 Id。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/83225">DescribeRecordGroupList</a></p>
         # @type GroupId: Integer
 
         attr_accessor :Domain, :RecordLine, :Value, :DomainId, :SubDomain, :RecordLineId, :TTL, :Status, :Remark, :GroupId
@@ -1502,7 +1502,7 @@ module TencentCloud
 
       # CreateTXTRecord返回参数结构体
       class CreateTXTRecordResponse < TencentCloud::Common::AbstractModel
-        # @param RecordId: 记录ID
+        # @param RecordId: <p>记录ID</p>
         # @type RecordId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2229,7 +2229,7 @@ module TencentCloud
         # @type StartDate: String
         # @param EndDate: <p>查询的结束时间，格式：YYYY-MM-DD</p>
         # @type EndDate: String
-        # @param DnsFormat: <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+        # @param DnsFormat: <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
         # @type DnsFormat: String
         # @param DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
         # @type DomainId: Integer
@@ -2305,27 +2305,25 @@ module TencentCloud
 
       # DescribeDomainAndRecordList请求参数结构体
       class DescribeDomainAndRecordListRequest < TencentCloud::Common::AbstractModel
-        # @param AllDomain: 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+        # @param AllDomain: <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
         # @type AllDomain: String
-        # @param DomainList: 要搜索的域名列表。
+        # @param DomainList: <p>要搜索的域名列表。</p>
         # @type DomainList: Array
-        # @param DomainIdList: 要搜索的域名 ID 列表。
+        # @param DomainIdList: <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
         # @type DomainIdList: Array
-        # @param GroupIdList: 要搜索的域名分组 ID 列表。
+        # @param GroupIdList: <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
         # @type GroupIdList: Array
-        # @param RecordType: 记录类型筛选
+        # @param RecordType: <p>记录类型筛选</p>
         # @type RecordType: String
-        # @param SubKeyword: 子域名筛选
+        # @param SubKeyword: <p>子域名筛选</p>
         # @type SubKeyword: String
-        # @param ValueKeyword: 记录值筛选
+        # @param ValueKeyword: <p>记录值筛选</p>
         # @type ValueKeyword: String
-        # @param Area: 线路筛选
+        # @param Area: <p>线路筛选</p>
         # @type Area: String
-        # @param Remark: 备注筛选
+        # @param Remark: <p>备注筛选</p>
         # @type Remark: String
-        # @param Enabled: 记录状态筛选
-        # 1：正常
-        # 0：暂停
+        # @param Enabled: <p>记录状态筛选<br>1：正常<br>0：暂停</p>
         # @type Enabled: String
 
         attr_accessor :AllDomain, :DomainList, :DomainIdList, :GroupIdList, :RecordType, :SubKeyword, :ValueKeyword, :Area, :Remark, :Enabled
@@ -2359,7 +2357,7 @@ module TencentCloud
 
       # DescribeDomainAndRecordList返回参数结构体
       class DescribeDomainAndRecordListResponse < TencentCloud::Common::AbstractModel
-        # @param DetailList: 域名列表
+        # @param DetailList: <p>域名列表</p>
         # @type DetailList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3465,13 +3463,13 @@ module TencentCloud
 
       # DescribeRecordGroupList请求参数结构体
       class DescribeRecordGroupListRequest < TencentCloud::Common::AbstractModel
-        # @param Domain: 域名
+        # @param Domain: <p>域名</p>
         # @type Domain: String
-        # @param DomainId: 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+        # @param DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
         # @type DomainId: Integer
-        # @param Offset: 分页开始位置
+        # @param Offset: <p>分页开始位置</p><p>默认值：0</p>
         # @type Offset: Integer
-        # @param Limit: 分页每页数
+        # @param Limit: <p>分页每页数</p><p>默认值：10</p>
         # @type Limit: Integer
 
         attr_accessor :Domain, :DomainId, :Offset, :Limit
@@ -3493,7 +3491,7 @@ module TencentCloud
 
       # DescribeRecordGroupList返回参数结构体
       class DescribeRecordGroupListResponse < TencentCloud::Common::AbstractModel
-        # @param GroupList: 分组列表
+        # @param GroupList: <p>分组列表</p>
         # @type GroupList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3873,9 +3871,7 @@ module TencentCloud
 
       # DescribeRecordType请求参数结构体
       class DescribeRecordTypeRequest < TencentCloud::Common::AbstractModel
-        # @param DomainGrade: 域名等级。
-        # + 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。
-        # + 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。
+        # @param DomainGrade: <p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>
         # @type DomainGrade: String
 
         attr_accessor :DomainGrade
@@ -3891,7 +3887,7 @@ module TencentCloud
 
       # DescribeRecordType返回参数结构体
       class DescribeRecordTypeResponse < TencentCloud::Common::AbstractModel
-        # @param TypeList: 记录类型列表
+        # @param TypeList: <p>记录类型列表</p>
         # @type TypeList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -6393,7 +6389,7 @@ module TencentCloud
         # @type RecordLineId: String
         # @param MX: <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
         # @type MX: Integer
-        # @param TTL: <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+        # @param TTL: <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
         # @type TTL: Integer
         # @param Weight: <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
         # @type Weight: Integer

@@ -3557,6 +3557,30 @@ module TencentCloud
         end
       end
 
+      # Key信息
+      class Credential < TencentCloud::Common::AbstractModel
+        # @param Type: <p>凭证类型</p><p>枚举值：</p><ul><li>Current： 当前凭证</li><li>Previous： 旧凭证，还在保留期内</li></ul>
+        # @type Type: String
+        # @param Key: <p>凭证明文</p>
+        # @type Key: String
+        # @param ExpireTime: <p>Type 为 Current 时为空；Type 为 Previous 为旧凭证失效时间</p>
+        # @type ExpireTime: String
+
+        attr_accessor :Type, :Key, :ExpireTime
+
+        def initialize(type=nil, key=nil, expiretime=nil)
+          @Type = type
+          @Key = key
+          @ExpireTime = expiretime
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Key = params['Key']
+          @ExpireTime = params['ExpireTime']
+        end
+      end
+
       # Credit使用情况。该结构用于 CreditUsageSet 数组中的逐周期用量。
       class CreditUsage < TencentCloud::Common::AbstractModel
         # @param BudgetDuration: <p>Budget刷新周期。</p><p>枚举值：</p><ul><li>1d：按天刷新</li><li>7d：按周刷新</li><li>30d：按月刷新</li></ul><p>仅在 CreditUsageSet 数组元素中返回。</p>
@@ -8869,7 +8893,7 @@ module TencentCloud
         # @type ModifiedTime: String
         # @param RateLimitConfig: <p>限速信息</p>
         # @type RateLimitConfig: :class:`Tencentcloud::Clb.v20180317.models.RateLimitConfigForKey`
-        # @param Status: <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+        # @param Status: <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
         # @type Status: String
         # @param Tags: <p>标签</p>
         # @type Tags: Array
@@ -8877,10 +8901,20 @@ module TencentCloud
         # @type UserGroupId: String
         # @param UserGroupName: <p>所属的用户组名称</p>
         # @type UserGroupName: String
+        # @param Credentials: <p>Key信息</p>
+        # @type Credentials: Array
+        # @param IsExternal: <p>是否为导入的Key，导入的Key不支持轮换</p>
+        # @type IsExternal: Boolean
+        # @param LastRotationTime: <p>上次轮换时间</p>
+        # @type LastRotationTime: String
+        # @param LastRotationResult: <p>上次轮换结果</p>
+        # @type LastRotationResult: String
+        # @param NextRotationTime: <p>下次轮换时间</p>
+        # @type NextRotationTime: String
 
-        attr_accessor :Blocked, :BudgetId, :BudgetName, :CreatedTime, :CreditUsageSet, :Key, :KeyId, :KeyName, :ModifiedTime, :RateLimitConfig, :Status, :Tags, :UserGroupId, :UserGroupName
+        attr_accessor :Blocked, :BudgetId, :BudgetName, :CreatedTime, :CreditUsageSet, :Key, :KeyId, :KeyName, :ModifiedTime, :RateLimitConfig, :Status, :Tags, :UserGroupId, :UserGroupName, :Credentials, :IsExternal, :LastRotationTime, :LastRotationResult, :NextRotationTime
 
-        def initialize(blocked=nil, budgetid=nil, budgetname=nil, createdtime=nil, creditusageset=nil, key=nil, keyid=nil, keyname=nil, modifiedtime=nil, ratelimitconfig=nil, status=nil, tags=nil, usergroupid=nil, usergroupname=nil)
+        def initialize(blocked=nil, budgetid=nil, budgetname=nil, createdtime=nil, creditusageset=nil, key=nil, keyid=nil, keyname=nil, modifiedtime=nil, ratelimitconfig=nil, status=nil, tags=nil, usergroupid=nil, usergroupname=nil, credentials=nil, isexternal=nil, lastrotationtime=nil, lastrotationresult=nil, nextrotationtime=nil)
           @Blocked = blocked
           @BudgetId = budgetid
           @BudgetName = budgetname
@@ -8895,6 +8929,11 @@ module TencentCloud
           @Tags = tags
           @UserGroupId = usergroupid
           @UserGroupName = usergroupname
+          @Credentials = credentials
+          @IsExternal = isexternal
+          @LastRotationTime = lastrotationtime
+          @LastRotationResult = lastrotationresult
+          @NextRotationTime = nextrotationtime
         end
 
         def deserialize(params)
@@ -8929,6 +8968,18 @@ module TencentCloud
           end
           @UserGroupId = params['UserGroupId']
           @UserGroupName = params['UserGroupName']
+          unless params['Credentials'].nil?
+            @Credentials = []
+            params['Credentials'].each do |i|
+              credential_tmp = Credential.new
+              credential_tmp.deserialize(i)
+              @Credentials << credential_tmp
+            end
+          end
+          @IsExternal = params['IsExternal']
+          @LastRotationTime = params['LastRotationTime']
+          @LastRotationResult = params['LastRotationResult']
+          @NextRotationTime = params['NextRotationTime']
         end
       end
 
@@ -13298,17 +13349,21 @@ module TencentCloud
         # @type ModelRouterId: String
         # @param KeyIds: <p>Key的ID列表</p>
         # @type KeyIds: Array
+        # @param OldKeyRetentionPeriod: <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+        # @type OldKeyRetentionPeriod: Integer
 
-        attr_accessor :ModelRouterId, :KeyIds
+        attr_accessor :ModelRouterId, :KeyIds, :OldKeyRetentionPeriod
 
-        def initialize(modelrouterid=nil, keyids=nil)
+        def initialize(modelrouterid=nil, keyids=nil, oldkeyretentionperiod=nil)
           @ModelRouterId = modelrouterid
           @KeyIds = keyids
+          @OldKeyRetentionPeriod = oldkeyretentionperiod
         end
 
         def deserialize(params)
           @ModelRouterId = params['ModelRouterId']
           @KeyIds = params['KeyIds']
+          @OldKeyRetentionPeriod = params['OldKeyRetentionPeriod']
         end
       end
 
@@ -13318,14 +13373,17 @@ module TencentCloud
         # @type FailedKeyIds: Array
         # @param RegeneratedKeys: <p>重新生成后的Key的信息</p>
         # @type RegeneratedKeys: Array
+        # @param SkippedKeyIds: <p>跳过的Key</p>
+        # @type SkippedKeyIds: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :FailedKeyIds, :RegeneratedKeys, :RequestId
+        attr_accessor :FailedKeyIds, :RegeneratedKeys, :SkippedKeyIds, :RequestId
 
-        def initialize(failedkeyids=nil, regeneratedkeys=nil, requestid=nil)
+        def initialize(failedkeyids=nil, regeneratedkeys=nil, skippedkeyids=nil, requestid=nil)
           @FailedKeyIds = failedkeyids
           @RegeneratedKeys = regeneratedkeys
+          @SkippedKeyIds = skippedkeyids
           @RequestId = requestid
         end
 
@@ -13339,6 +13397,7 @@ module TencentCloud
               @RegeneratedKeys << regeneratedkey_tmp
             end
           end
+          @SkippedKeyIds = params['SkippedKeyIds']
           @RequestId = params['RequestId']
         end
       end
@@ -13349,17 +13408,21 @@ module TencentCloud
         # @type Key: String
         # @param KeyId: <p>Key的ID</p>
         # @type KeyId: String
+        # @param OldKeyExpireTime: <p>旧Key过期时间</p>
+        # @type OldKeyExpireTime: String
 
-        attr_accessor :Key, :KeyId
+        attr_accessor :Key, :KeyId, :OldKeyExpireTime
 
-        def initialize(key=nil, keyid=nil)
+        def initialize(key=nil, keyid=nil, oldkeyexpiretime=nil)
           @Key = key
           @KeyId = keyid
+          @OldKeyExpireTime = oldkeyexpiretime
         end
 
         def deserialize(params)
           @Key = params['Key']
           @KeyId = params['KeyId']
+          @OldKeyExpireTime = params['OldKeyExpireTime']
         end
       end
 

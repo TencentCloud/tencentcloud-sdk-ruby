@@ -21,7 +21,7 @@ module TencentCloud
       class CreateProductSecretRequest < TencentCloud::Common::AbstractModel
         # @param SecretName: <p>凭据名称，同一region内不可重复，最长128字节，使用字母、数字或者 - _ 的组合，第一个字符必须为字母或者数字。</p>
         # @type SecretName: String
-        # @param UserNamePrefix: <p>用户账号名前缀，由用户自行指定，长度限定在8个字符以内，<br>可选字符集包括：<br>数字字符：[0, 9]，<br>小写字符：[a, z]，<br>大写字符：[A, Z]，<br>特殊字符(全英文符号)：下划线(_)，<br>前缀必须以大写或小写字母开头。</p>
+        # @param UserNamePrefix: <p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>
         # @type UserNamePrefix: String
         # @param ProductName: <p>凭据所绑定的云产品名称，如Mysql，可以通过DescribeSupportedProducts接口获取所支持的云产品名称。</p>
         # @type ProductName: String
@@ -51,10 +51,12 @@ module TencentCloud
         # @type AccountType: String
         # @param EncryptType: <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥</li><li>1： 软件密钥</li></ul><p>默认值：0</p>
         # @type EncryptType: Integer
+        # @param OwnerUin: <p>创建的凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建凭据；为其他账号创建凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :UserNamePrefix, :ProductName, :InstanceID, :Domains, :PrivilegesList, :Description, :KmsKeyId, :Tags, :RotationBeginTime, :EnableRotation, :RotationFrequency, :KmsHsmClusterId, :AccountRemark, :AccountType, :EncryptType
+        attr_accessor :SecretName, :UserNamePrefix, :ProductName, :InstanceID, :Domains, :PrivilegesList, :Description, :KmsKeyId, :Tags, :RotationBeginTime, :EnableRotation, :RotationFrequency, :KmsHsmClusterId, :AccountRemark, :AccountType, :EncryptType, :OwnerUin
 
-        def initialize(secretname=nil, usernameprefix=nil, productname=nil, instanceid=nil, domains=nil, privilegeslist=nil, description=nil, kmskeyid=nil, tags=nil, rotationbegintime=nil, enablerotation=nil, rotationfrequency=nil, kmshsmclusterid=nil, accountremark=nil, accounttype=nil, encrypttype=nil)
+        def initialize(secretname=nil, usernameprefix=nil, productname=nil, instanceid=nil, domains=nil, privilegeslist=nil, description=nil, kmskeyid=nil, tags=nil, rotationbegintime=nil, enablerotation=nil, rotationfrequency=nil, kmshsmclusterid=nil, accountremark=nil, accounttype=nil, encrypttype=nil, owneruin=nil)
           @SecretName = secretname
           @UserNamePrefix = usernameprefix
           @ProductName = productname
@@ -71,6 +73,7 @@ module TencentCloud
           @AccountRemark = accountremark
           @AccountType = accounttype
           @EncryptType = encrypttype
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -104,6 +107,7 @@ module TencentCloud
           @AccountRemark = params['AccountRemark']
           @AccountType = params['AccountType']
           @EncryptType = params['EncryptType']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -157,10 +161,12 @@ module TencentCloud
         # @type KmsHsmClusterId: String
         # @param EncryptType: <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥</li><li>1： 软件密钥</li></ul><p>默认值：0</p>
         # @type EncryptType: Integer
+        # @param OwnerUin: <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :ProjectId, :Description, :KmsKeyId, :Tags, :SSHKeyName, :KmsHsmClusterId, :EncryptType
+        attr_accessor :SecretName, :ProjectId, :Description, :KmsKeyId, :Tags, :SSHKeyName, :KmsHsmClusterId, :EncryptType, :OwnerUin
 
-        def initialize(secretname=nil, projectid=nil, description=nil, kmskeyid=nil, tags=nil, sshkeyname=nil, kmshsmclusterid=nil, encrypttype=nil)
+        def initialize(secretname=nil, projectid=nil, description=nil, kmskeyid=nil, tags=nil, sshkeyname=nil, kmshsmclusterid=nil, encrypttype=nil, owneruin=nil)
           @SecretName = secretname
           @ProjectId = projectid
           @Description = description
@@ -169,6 +175,7 @@ module TencentCloud
           @SSHKeyName = sshkeyname
           @KmsHsmClusterId = kmshsmclusterid
           @EncryptType = encrypttype
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -187,6 +194,7 @@ module TencentCloud
           @SSHKeyName = params['SSHKeyName']
           @KmsHsmClusterId = params['KmsHsmClusterId']
           @EncryptType = params['EncryptType']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -250,10 +258,12 @@ module TencentCloud
         # @type KmsHsmClusterId: String
         # @param EncryptType: <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥加密</li><li>1： 软密钥加密</li></ul>
         # @type EncryptType: Integer
+        # @param OwnerUin: <p>凭据所属的目标账号 UIN。</p><p>参数格式：不含空格、无前导零的正十进制主账号 UIN。</p><p>不传或为空时，在当前账号下创建；指定其他账号时，需要满足多账号管理授权及共享套餐等条件。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :VersionId, :Description, :KmsKeyId, :SecretType, :SecretBinary, :SecretString, :AdditionalConfig, :Tags, :KmsHsmClusterId, :EncryptType
+        attr_accessor :SecretName, :VersionId, :Description, :KmsKeyId, :SecretType, :SecretBinary, :SecretString, :AdditionalConfig, :Tags, :KmsHsmClusterId, :EncryptType, :OwnerUin
 
-        def initialize(secretname=nil, versionid=nil, description=nil, kmskeyid=nil, secrettype=nil, secretbinary=nil, secretstring=nil, additionalconfig=nil, tags=nil, kmshsmclusterid=nil, encrypttype=nil)
+        def initialize(secretname=nil, versionid=nil, description=nil, kmskeyid=nil, secrettype=nil, secretbinary=nil, secretstring=nil, additionalconfig=nil, tags=nil, kmshsmclusterid=nil, encrypttype=nil, owneruin=nil)
           @SecretName = secretname
           @VersionId = versionid
           @Description = description
@@ -265,6 +275,7 @@ module TencentCloud
           @Tags = tags
           @KmsHsmClusterId = kmshsmclusterid
           @EncryptType = encrypttype
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -286,6 +297,7 @@ module TencentCloud
           end
           @KmsHsmClusterId = params['KmsHsmClusterId']
           @EncryptType = params['EncryptType']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -373,16 +385,19 @@ module TencentCloud
         # @type RecoveryWindowInDays: Integer
         # @param CleanSSHKey: <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM进侧进行清理。</p>
         # @type CleanSSHKey: Boolean
-        # @param DeleteMode: <p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul>
+        # @param DeleteMode: <p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul><p>默认值为 0。值为 1 仅支持部分云产品凭据（SecretType 为 1 或 4）；PostgreSQL 和 MongoDB 不支持。对拟删除且非受保护的云账号，若被其他凭据引用会拒绝删除。</p>
         # @type DeleteMode: Integer
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，删除该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :RecoveryWindowInDays, :CleanSSHKey, :DeleteMode
+        attr_accessor :SecretName, :RecoveryWindowInDays, :CleanSSHKey, :DeleteMode, :OwnerUin
 
-        def initialize(secretname=nil, recoverywindowindays=nil, cleansshkey=nil, deletemode=nil)
+        def initialize(secretname=nil, recoverywindowindays=nil, cleansshkey=nil, deletemode=nil, owneruin=nil)
           @SecretName = secretname
           @RecoveryWindowInDays = recoverywindowindays
           @CleanSSHKey = cleansshkey
           @DeleteMode = deletemode
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -390,6 +405,7 @@ module TencentCloud
           @RecoveryWindowInDays = params['RecoveryWindowInDays']
           @CleanSSHKey = params['CleanSSHKey']
           @DeleteMode = params['DeleteMode']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -397,9 +413,9 @@ module TencentCloud
       class DeleteSecretResponse < TencentCloud::Common::AbstractModel
         # @param SecretName: <p>指定删除的凭据名称。</p>
         # @type SecretName: String
-        # @param DeleteTime: <p>凭据删除的日期，unix时间戳。</p>
+        # @param DeleteTime: <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
         # @type DeleteTime: Integer
-        # @param FlowID: <p>异步删除任务 ID</p>
+        # @param FlowID: <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
         # @type FlowID: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -425,19 +441,23 @@ module TencentCloud
       class DeleteSecretVersionRequest < TencentCloud::Common::AbstractModel
         # @param SecretName: <p>指定凭据名称。</p>
         # @type SecretName: String
-        # @param VersionId: <p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 标签时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>
+        # @param VersionId: <p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。同一凭据的多个版本持有 Stage_Current 时也返回 FailedOperation，须先通过 UpdateSecret 修复重复绑定。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>
         # @type VersionId: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :VersionId
+        attr_accessor :SecretName, :VersionId, :OwnerUin
 
-        def initialize(secretname=nil, versionid=nil)
+        def initialize(secretname=nil, versionid=nil, owneruin=nil)
           @SecretName = secretname
           @VersionId = versionid
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
           @VersionId = params['VersionId']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -467,25 +487,29 @@ module TencentCloud
 
       # DescribeAsyncRequestInfo请求参数结构体
       class DescribeAsyncRequestInfoRequest < TencentCloud::Common::AbstractModel
-        # @param FlowID: 异步任务ID号
+        # @param FlowID: <p>异步任务ID号</p>
         # @type FlowID: Integer
+        # @param OwnerUin: <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :FlowID
+        attr_accessor :FlowID, :OwnerUin
 
-        def initialize(flowid=nil)
+        def initialize(flowid=nil, owneruin=nil)
           @FlowID = flowid
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @FlowID = params['FlowID']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # DescribeAsyncRequestInfo返回参数结构体
       class DescribeAsyncRequestInfoResponse < TencentCloud::Common::AbstractModel
-        # @param TaskStatus: 0:处理中，1:处理成功，2:处理失败
+        # @param TaskStatus: <p>0:处理中，1:处理成功，2:处理失败</p>
         # @type TaskStatus: Integer
-        # @param Description: 任务描述信息。
+        # @param Description: <p>任务描述信息。</p>
         # @type Description: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -507,29 +531,33 @@ module TencentCloud
 
       # DescribeRotationDetail请求参数结构体
       class DescribeRotationDetailRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 指定需要获取凭据轮转详细信息的凭据名称。
+        # @param SecretName: <p>指定需要获取凭据轮转详细信息的凭据名称。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # DescribeRotationDetail返回参数结构体
       class DescribeRotationDetailResponse < TencentCloud::Common::AbstractModel
-        # @param EnableRotation: 否允许轮转，true表示开启轮转，false表示禁止轮转。
+        # @param EnableRotation: <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
         # @type EnableRotation: Boolean
-        # @param Frequency: 轮转的频率，以天为单位，默认为1天。
+        # @param Frequency: <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
         # @type Frequency: Integer
-        # @param LatestRotateTime: 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+        # @param LatestRotateTime: <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
         # @type LatestRotateTime: String
-        # @param NextRotateBeginTime: 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+        # @param NextRotateBeginTime: <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
         # @type NextRotateBeginTime: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -557,15 +585,19 @@ module TencentCloud
       class DescribeRotationHistoryRequest < TencentCloud::Common::AbstractModel
         # @param SecretName: <p>指定需要获取凭据轮转历史的凭据名称。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -575,7 +607,7 @@ module TencentCloud
         # @type VersionIDs: Array
         # @param TotalCount: <p>版本号个数，可以给用户展示的版本号个数上限为10个。</p>
         # @type TotalCount: Integer
-        # @param AccountInfoList: <p>凭据对应账号相关信息</p>
+        # @param AccountInfoList: <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
         # @type AccountInfoList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -608,15 +640,19 @@ module TencentCloud
       class DescribeSecretRequest < TencentCloud::Common::AbstractModel
         # @param SecretName: <p>指定需要获取凭据详细信息的凭据名称。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -666,14 +702,16 @@ module TencentCloud
         # @type TargetUinString: String
         # @param AccountInfoList: <p>对应云产品的账号信息</p>
         # @type AccountInfoList: Array
-        # @param NextRotationTime: 
+        # @param NextRotationTime: <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
         # @type NextRotationTime: String
+        # @param Owner: <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+        # @type Owner: :class:`Tencentcloud::Ssm.v20190923.models.SecretAccount`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :SecretName, :Description, :KmsKeyId, :CreateUin, :Status, :DeleteTime, :CreateTime, :SecretType, :ProductName, :ResourceID, :RotationStatus, :RotationFrequency, :ResourceName, :ProjectID, :AssociatedInstanceIDs, :TargetUin, :AdditionalConfig, :EncryptType, :EncryptSwitching, :CreateUinString, :TargetUinString, :AccountInfoList, :NextRotationTime, :RequestId
+        attr_accessor :SecretName, :Description, :KmsKeyId, :CreateUin, :Status, :DeleteTime, :CreateTime, :SecretType, :ProductName, :ResourceID, :RotationStatus, :RotationFrequency, :ResourceName, :ProjectID, :AssociatedInstanceIDs, :TargetUin, :AdditionalConfig, :EncryptType, :EncryptSwitching, :CreateUinString, :TargetUinString, :AccountInfoList, :NextRotationTime, :Owner, :RequestId
 
-        def initialize(secretname=nil, description=nil, kmskeyid=nil, createuin=nil, status=nil, deletetime=nil, createtime=nil, secrettype=nil, productname=nil, resourceid=nil, rotationstatus=nil, rotationfrequency=nil, resourcename=nil, projectid=nil, associatedinstanceids=nil, targetuin=nil, additionalconfig=nil, encrypttype=nil, encryptswitching=nil, createuinstring=nil, targetuinstring=nil, accountinfolist=nil, nextrotationtime=nil, requestid=nil)
+        def initialize(secretname=nil, description=nil, kmskeyid=nil, createuin=nil, status=nil, deletetime=nil, createtime=nil, secrettype=nil, productname=nil, resourceid=nil, rotationstatus=nil, rotationfrequency=nil, resourcename=nil, projectid=nil, associatedinstanceids=nil, targetuin=nil, additionalconfig=nil, encrypttype=nil, encryptswitching=nil, createuinstring=nil, targetuinstring=nil, accountinfolist=nil, nextrotationtime=nil, owner=nil, requestid=nil)
           @SecretName = secretname
           @Description = description
           @KmsKeyId = kmskeyid
@@ -697,6 +735,7 @@ module TencentCloud
           @TargetUinString = targetuinstring
           @AccountInfoList = accountinfolist
           @NextRotationTime = nextrotationtime
+          @Owner = owner
           @RequestId = requestid
         end
 
@@ -731,6 +770,10 @@ module TencentCloud
             end
           end
           @NextRotationTime = params['NextRotationTime']
+          unless params['Owner'].nil?
+            @Owner = SecretAccount.new
+            @Owner.deserialize(params['Owner'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -777,23 +820,27 @@ module TencentCloud
 
       # DisableSecret请求参数结构体
       class DisableSecretRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 指定停用的凭据名称。
+        # @param SecretName: <p>指定停用的凭据名称。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，停用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # DisableSecret返回参数结构体
       class DisableSecretResponse < TencentCloud::Common::AbstractModel
-        # @param SecretName: 停用的凭据名称。
+        # @param SecretName: <p>停用的凭据名称。</p>
         # @type SecretName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -813,23 +860,27 @@ module TencentCloud
 
       # EnableSecret请求参数结构体
       class EnableSecretRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 指定启用凭据的名称。
+        # @param SecretName: <p>指定启用凭据的名称。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，启用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # EnableSecret返回参数结构体
       class EnableSecretResponse < TencentCloud::Common::AbstractModel
-        # @param SecretName: 启用的凭据名称。
+        # @param SecretName: <p>启用的凭据名称。</p>
         # @type SecretName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -880,39 +931,41 @@ module TencentCloud
 
       # GetSSHKeyPairValue请求参数结构体
       class GetSSHKeyPairValueRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 凭据名称，此凭据只能为SSH密钥对凭据类型。
+        # @param SecretName: <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
         # @type SecretName: String
-        # @param SSHKeyId: 密钥对ID，是云服务器中密钥对的唯一标识。
+        # @param SSHKeyId: <p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
         # @type SSHKeyId: String
+        # @param SecretOwnerAppId: <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+        # @type SecretOwnerAppId: Integer
 
-        attr_accessor :SecretName, :SSHKeyId
+        attr_accessor :SecretName, :SSHKeyId, :SecretOwnerAppId
 
-        def initialize(secretname=nil, sshkeyid=nil)
+        def initialize(secretname=nil, sshkeyid=nil, secretownerappid=nil)
           @SecretName = secretname
           @SSHKeyId = sshkeyid
+          @SecretOwnerAppId = secretownerappid
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
           @SSHKeyId = params['SSHKeyId']
+          @SecretOwnerAppId = params['SecretOwnerAppId']
         end
       end
 
       # GetSSHKeyPairValue返回参数结构体
       class GetSSHKeyPairValueResponse < TencentCloud::Common::AbstractModel
-        # @param SSHKeyID: SSH密钥对ID。
+        # @param SSHKeyID: <p>SSH密钥对ID。</p>
         # @type SSHKeyID: String
-        # @param PublicKey: 公钥明文，使用base64编码。
+        # @param PublicKey: <p>公钥明文，使用base64编码。</p>
         # @type PublicKey: String
-        # @param PrivateKey: 私钥明文，使用base64编码
+        # @param PrivateKey: <p>私钥明文，使用base64编码</p>
         # @type PrivateKey: String
-        # @param ProjectID: 此密钥对所属的项目ID。
+        # @param ProjectID: <p>此密钥对所属的项目ID。</p>
         # @type ProjectID: Integer
-        # @param SSHKeyDescription: SSH密钥对的描述信息。
-        # 用户可以在CVM侧控制台对密钥对的描述信息进行修改。
+        # @param SSHKeyDescription: <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
         # @type SSHKeyDescription: String
-        # @param SSHKeyName: SSH密钥对的名称。
-        # 用户可以在CVM侧控制台对密钥对的名称进行修改。
+        # @param SSHKeyName: <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
         # @type SSHKeyName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1077,25 +1130,29 @@ module TencentCloud
 
       # ListSecretVersionIds请求参数结构体
       class ListSecretVersionIdsRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 凭据名称
+        # @param SecretName: <p>凭据名称</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # ListSecretVersionIds返回参数结构体
       class ListSecretVersionIdsResponse < TencentCloud::Common::AbstractModel
-        # @param SecretName: 凭据名称。
+        # @param SecretName: <p>凭据名称。</p>
         # @type SecretName: String
-        # @param Versions: VersionId列表。
+        # @param Versions: <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
         # @type Versions: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1126,7 +1183,7 @@ module TencentCloud
       class ListSecretsRequest < TencentCloud::Common::AbstractModel
         # @param Offset: <p>查询列表的起始位置，以0开始，不设置默认为0。</p>
         # @type Offset: Integer
-        # @param Limit: <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
+        # @param Limit: <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
         # @type Limit: Integer
         # @param OrderType: <p>根据创建时间的排序方式，0或者不设置则使用降序排序， 1 表示升序排序。</p>
         # @type OrderType: Integer
@@ -1144,10 +1201,12 @@ module TencentCloud
         # @type EncryptType: Integer
         # @param InstanceID: <p>云产品实例 ID</p>
         # @type InstanceID: String
+        # @param OwnerUinList: <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+        # @type OwnerUinList: Array
 
-        attr_accessor :Offset, :Limit, :OrderType, :State, :SearchSecretName, :TagFilters, :SecretType, :ProductName, :EncryptType, :InstanceID
+        attr_accessor :Offset, :Limit, :OrderType, :State, :SearchSecretName, :TagFilters, :SecretType, :ProductName, :EncryptType, :InstanceID, :OwnerUinList
 
-        def initialize(offset=nil, limit=nil, ordertype=nil, state=nil, searchsecretname=nil, tagfilters=nil, secrettype=nil, productname=nil, encrypttype=nil, instanceid=nil)
+        def initialize(offset=nil, limit=nil, ordertype=nil, state=nil, searchsecretname=nil, tagfilters=nil, secrettype=nil, productname=nil, encrypttype=nil, instanceid=nil, owneruinlist=nil)
           @Offset = offset
           @Limit = limit
           @OrderType = ordertype
@@ -1158,6 +1217,7 @@ module TencentCloud
           @ProductName = productname
           @EncryptType = encrypttype
           @InstanceID = instanceid
+          @OwnerUinList = owneruinlist
         end
 
         def deserialize(params)
@@ -1178,6 +1238,7 @@ module TencentCloud
           @ProductName = params['ProductName']
           @EncryptType = params['EncryptType']
           @InstanceID = params['InstanceID']
+          @OwnerUinList = params['OwnerUinList']
         end
       end
 
@@ -1316,15 +1377,18 @@ module TencentCloud
         # @type SecretString: String
         # @param VersionStage: <p>为新增版本设置版本标签，仅支持 Stage_Current，大小写敏感。本接口仅支持自定义凭据。</p><p>入参限制：SecretString 和 SecretBinary 必须且只能指定一个非空值。</p>
         # @type VersionStage: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，向该账号下的凭据新增版本。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :VersionId, :SecretBinary, :SecretString, :VersionStage
+        attr_accessor :SecretName, :VersionId, :SecretBinary, :SecretString, :VersionStage, :OwnerUin
 
-        def initialize(secretname=nil, versionid=nil, secretbinary=nil, secretstring=nil, versionstage=nil)
+        def initialize(secretname=nil, versionid=nil, secretbinary=nil, secretstring=nil, versionstage=nil, owneruin=nil)
           @SecretName = secretname
           @VersionId = versionid
           @SecretBinary = secretbinary
           @SecretString = secretstring
           @VersionStage = versionstage
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -1333,6 +1397,7 @@ module TencentCloud
           @SecretBinary = params['SecretBinary']
           @SecretString = params['SecretString']
           @VersionStage = params['VersionStage']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -1362,23 +1427,27 @@ module TencentCloud
 
       # RestoreSecret请求参数结构体
       class RestoreSecretRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 指定需要恢复的凭据名称。
+        # @param SecretName: <p>指定需要恢复的凭据名称。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，恢复该账号下计划删除中的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # RestoreSecret返回参数结构体
       class RestoreSecretResponse < TencentCloud::Common::AbstractModel
-        # @param SecretName: 凭据名称。
+        # @param SecretName: <p>凭据名称。</p>
         # @type SecretName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1398,23 +1467,27 @@ module TencentCloud
 
       # RotateProductSecret请求参数结构体
       class RotateProductSecretRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 需要轮转的凭据名。
+        # @param SecretName: <p>需要轮转的凭据名。</p>
         # @type SecretName: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName
+        attr_accessor :SecretName, :OwnerUin
 
-        def initialize(secretname=nil)
+        def initialize(secretname=nil, owneruin=nil)
           @SecretName = secretname
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # RotateProductSecret返回参数结构体
       class RotateProductSecretResponse < TencentCloud::Common::AbstractModel
-        # @param FlowID: 当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。
+        # @param FlowID: <p>当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。</p>
         # @type FlowID: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1429,6 +1502,30 @@ module TencentCloud
         def deserialize(params)
           @FlowID = params['FlowID']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 凭据账户信息
+      class SecretAccount < TencentCloud::Common::AbstractModel
+        # @param AccountUin: 
+        # @type AccountUin: String
+        # @param AccountName: 
+        # @type AccountName: String
+        # @param AccountAppID: 
+        # @type AccountAppID: String
+
+        attr_accessor :AccountUin, :AccountName, :AccountAppID
+
+        def initialize(accountuin=nil, accountname=nil, accountappid=nil)
+          @AccountUin = accountuin
+          @AccountName = accountname
+          @AccountAppID = accountappid
+        end
+
+        def deserialize(params)
+          @AccountUin = params['AccountUin']
+          @AccountName = params['AccountName']
+          @AccountAppID = params['AccountAppID']
         end
       end
 
@@ -1508,10 +1605,12 @@ module TencentCloud
         # @type CreateUinString: String
         # @param TargetUinString: <p>所属者 UIN 字符串</p><p>用以兼容uint64,防止精度丢失</p>
         # @type TargetUinString: String
+        # @param Owner: 
+        # @type Owner: :class:`Tencentcloud::Ssm.v20190923.models.SecretAccount`
 
-        attr_accessor :SecretName, :Description, :KmsKeyId, :CreateUin, :Status, :DeleteTime, :CreateTime, :KmsKeyType, :RotationStatus, :NextRotationTime, :SecretType, :ProductName, :ResourceName, :ProjectID, :AssociatedInstanceIDs, :TargetUin, :RotationFrequency, :ResourceID, :RotationBeginTime, :EncryptType, :EncryptSwitching, :CreateUinString, :TargetUinString
+        attr_accessor :SecretName, :Description, :KmsKeyId, :CreateUin, :Status, :DeleteTime, :CreateTime, :KmsKeyType, :RotationStatus, :NextRotationTime, :SecretType, :ProductName, :ResourceName, :ProjectID, :AssociatedInstanceIDs, :TargetUin, :RotationFrequency, :ResourceID, :RotationBeginTime, :EncryptType, :EncryptSwitching, :CreateUinString, :TargetUinString, :Owner
 
-        def initialize(secretname=nil, description=nil, kmskeyid=nil, createuin=nil, status=nil, deletetime=nil, createtime=nil, kmskeytype=nil, rotationstatus=nil, nextrotationtime=nil, secrettype=nil, productname=nil, resourcename=nil, projectid=nil, associatedinstanceids=nil, targetuin=nil, rotationfrequency=nil, resourceid=nil, rotationbegintime=nil, encrypttype=nil, encryptswitching=nil, createuinstring=nil, targetuinstring=nil)
+        def initialize(secretname=nil, description=nil, kmskeyid=nil, createuin=nil, status=nil, deletetime=nil, createtime=nil, kmskeytype=nil, rotationstatus=nil, nextrotationtime=nil, secrettype=nil, productname=nil, resourcename=nil, projectid=nil, associatedinstanceids=nil, targetuin=nil, rotationfrequency=nil, resourceid=nil, rotationbegintime=nil, encrypttype=nil, encryptswitching=nil, createuinstring=nil, targetuinstring=nil, owner=nil)
           @SecretName = secretname
           @Description = description
           @KmsKeyId = kmskeyid
@@ -1535,6 +1634,7 @@ module TencentCloud
           @EncryptSwitching = encryptswitching
           @CreateUinString = createuinstring
           @TargetUinString = targetuinstring
+          @Owner = owner
         end
 
         def deserialize(params)
@@ -1561,6 +1661,10 @@ module TencentCloud
           @EncryptSwitching = params['EncryptSwitching']
           @CreateUinString = params['CreateUinString']
           @TargetUinString = params['TargetUinString']
+          unless params['Owner'].nil?
+            @Owner = SecretAccount.new
+            @Owner.deserialize(params['Owner'])
+          end
         end
       end
 
@@ -1606,27 +1710,31 @@ module TencentCloud
 
       # UpdateDescription请求参数结构体
       class UpdateDescriptionRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 指定需要更新描述信息的凭据名。
+        # @param SecretName: <p>指定需要更新描述信息的凭据名。</p>
         # @type SecretName: String
-        # @param Description: 新的描述信息，最大长度2048个字节。
+        # @param Description: <p>新的描述信息，最大长度2048个字节。</p>
         # @type Description: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :Description
+        attr_accessor :SecretName, :Description, :OwnerUin
 
-        def initialize(secretname=nil, description=nil)
+        def initialize(secretname=nil, description=nil, owneruin=nil)
           @SecretName = secretname
           @Description = description
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
           @SecretName = params['SecretName']
           @Description = params['Description']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
       # UpdateDescription返回参数结构体
       class UpdateDescriptionResponse < TencentCloud::Common::AbstractModel
-        # @param SecretName: 凭据名称。
+        # @param SecretName: <p>凭据名称。</p>
         # @type SecretName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1646,25 +1754,25 @@ module TencentCloud
 
       # UpdateRotationStatus请求参数结构体
       class UpdateRotationStatusRequest < TencentCloud::Common::AbstractModel
-        # @param SecretName: 云产品凭据名称。
+        # @param SecretName: <p>云产品凭据名称。</p>
         # @type SecretName: String
-        # @param EnableRotation: 是否开启轮转。
-        # true -- 开启轮转；
-        # false -- 禁止轮转。
+        # @param EnableRotation: <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
         # @type EnableRotation: Boolean
-        # @param Frequency: 轮转周期，以天为单位，最小为30天，最大为365天。
+        # @param Frequency: <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
         # @type Frequency: Integer
-        # @param RotationBeginTime: 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-        # 当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
+        # @param RotationBeginTime: <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
         # @type RotationBeginTime: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :EnableRotation, :Frequency, :RotationBeginTime
+        attr_accessor :SecretName, :EnableRotation, :Frequency, :RotationBeginTime, :OwnerUin
 
-        def initialize(secretname=nil, enablerotation=nil, frequency=nil, rotationbegintime=nil)
+        def initialize(secretname=nil, enablerotation=nil, frequency=nil, rotationbegintime=nil, owneruin=nil)
           @SecretName = secretname
           @EnableRotation = enablerotation
           @Frequency = frequency
           @RotationBeginTime = rotationbegintime
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -1672,6 +1780,7 @@ module TencentCloud
           @EnableRotation = params['EnableRotation']
           @Frequency = params['Frequency']
           @RotationBeginTime = params['RotationBeginTime']
+          @OwnerUin = params['OwnerUin']
         end
       end
 
@@ -1703,15 +1812,18 @@ module TencentCloud
         # @type SecretString: String
         # @param VersionStage: <p>将 Stage_Current 标签设置或迁移到 VersionId 指定的已有版本，大小写敏感。</p><p>入参限制：支持自定义、云产品及 Redis/MongoDB 凭据；VersionId 必填。</p><p>自定义凭据可仅设置标签，也可同时更新内容；SecretString 和 SecretBinary 不能同时非空。云产品及 Redis/MongoDB 仅支持标签操作，两项内容均须省略。标签绑定版本号，原轮转流程保持不变；绑定历史版本不保证账密仍有效。</p>
         # @type VersionStage: String
+        # @param OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        # @type OwnerUin: String
 
-        attr_accessor :SecretName, :VersionId, :SecretBinary, :SecretString, :VersionStage
+        attr_accessor :SecretName, :VersionId, :SecretBinary, :SecretString, :VersionStage, :OwnerUin
 
-        def initialize(secretname=nil, versionid=nil, secretbinary=nil, secretstring=nil, versionstage=nil)
+        def initialize(secretname=nil, versionid=nil, secretbinary=nil, secretstring=nil, versionstage=nil, owneruin=nil)
           @SecretName = secretname
           @VersionId = versionid
           @SecretBinary = secretbinary
           @SecretString = secretstring
           @VersionStage = versionstage
+          @OwnerUin = owneruin
         end
 
         def deserialize(params)
@@ -1720,6 +1832,7 @@ module TencentCloud
           @SecretBinary = params['SecretBinary']
           @SecretString = params['SecretString']
           @VersionStage = params['VersionStage']
+          @OwnerUin = params['OwnerUin']
         end
       end
 

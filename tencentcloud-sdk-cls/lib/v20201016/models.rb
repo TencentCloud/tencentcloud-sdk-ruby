@@ -1090,6 +1090,58 @@ module TencentCloud
         end
       end
 
+      # Api Key信息
+      class ApiKeyListItem < TencentCloud::Common::AbstractModel
+        # @param ApiKeyId: <p>API Key ID</p>
+        # @type ApiKeyId: String
+        # @param ApplicationId: <p>应用ID</p>
+        # @type ApplicationId: String
+        # @param ApiKeyName: <p>API Key名称</p>
+        # @type ApiKeyName: String
+        # @param Status: <p>状态：1启用，0禁用</p>
+        # @type Status: Integer
+        # @param ApiKey: <p>API Key掩码</p>
+        # @type ApiKey: String
+        # @param SubUin: <p>创建者子账号Uin</p>
+        # @type SubUin: Integer
+        # @param Region: <p>地域</p>
+        # @type Region: String
+        # @param LastUsedTime: <p>最近使用时间（Unix时间戳）</p>
+        # @type LastUsedTime: Integer
+        # @param CreateTime: <p>创建时间（Unix时间戳）</p>
+        # @type CreateTime: Integer
+        # @param UpdateTime: <p>更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+
+        attr_accessor :ApiKeyId, :ApplicationId, :ApiKeyName, :Status, :ApiKey, :SubUin, :Region, :LastUsedTime, :CreateTime, :UpdateTime
+
+        def initialize(apikeyid=nil, applicationid=nil, apikeyname=nil, status=nil, apikey=nil, subuin=nil, region=nil, lastusedtime=nil, createtime=nil, updatetime=nil)
+          @ApiKeyId = apikeyid
+          @ApplicationId = applicationid
+          @ApiKeyName = apikeyname
+          @Status = status
+          @ApiKey = apikey
+          @SubUin = subuin
+          @Region = region
+          @LastUsedTime = lastusedtime
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @ApiKeyId = params['ApiKeyId']
+          @ApplicationId = params['ApplicationId']
+          @ApiKeyName = params['ApiKeyName']
+          @Status = params['Status']
+          @ApiKey = params['ApiKey']
+          @SubUin = params['SubUin']
+          @Region = params['Region']
+          @LastUsedTime = params['LastUsedTime']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
       # ApplyConfigToMachineGroup请求参数结构体
       class ApplyConfigToMachineGroupRequest < TencentCloud::Common::AbstractModel
         # @param ConfigId: 采集配置ID
@@ -3433,6 +3485,46 @@ module TencentCloud
 
         def deserialize(params)
           @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateApiKey请求参数结构体
+      class CreateApiKeyRequest < TencentCloud::Common::AbstractModel
+        # @param ApplicationId: <p>应用ID</p>
+        # @type ApplicationId: String
+        # @param ApiKeyName: <p>API Key名称，可选，最长128字符</p>
+        # @type ApiKeyName: String
+
+        attr_accessor :ApplicationId, :ApiKeyName
+
+        def initialize(applicationid=nil, apikeyname=nil)
+          @ApplicationId = applicationid
+          @ApiKeyName = apikeyname
+        end
+
+        def deserialize(params)
+          @ApplicationId = params['ApplicationId']
+          @ApiKeyName = params['ApiKeyName']
+        end
+      end
+
+      # CreateApiKey返回参数结构体
+      class CreateApiKeyResponse < TencentCloud::Common::AbstractModel
+        # @param ApiKey: <p>创建的API Key值</p>
+        # @type ApiKey: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ApiKey, :RequestId
+
+        def initialize(apikey=nil, requestid=nil)
+          @ApiKey = apikey
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ApiKey = params['ApiKey']
           @RequestId = params['RequestId']
         end
       end
@@ -7229,6 +7321,42 @@ module TencentCloud
         end
       end
 
+      # DeleteApiKey请求参数结构体
+      class DeleteApiKeyRequest < TencentCloud::Common::AbstractModel
+        # @param ApplicationId: <p>应用ID</p>
+        # @type ApplicationId: String
+        # @param ApiKeyId: <p>API Key ID</p>
+        # @type ApiKeyId: String
+
+        attr_accessor :ApplicationId, :ApiKeyId
+
+        def initialize(applicationid=nil, apikeyid=nil)
+          @ApplicationId = applicationid
+          @ApiKeyId = apikeyid
+        end
+
+        def deserialize(params)
+          @ApplicationId = params['ApplicationId']
+          @ApiKeyId = params['ApiKeyId']
+        end
+      end
+
+      # DeleteApiKey返回参数结构体
+      class DeleteApiKeyResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteCLSDeliverTask请求参数结构体
       class DeleteCLSDeliverTaskRequest < TencentCloud::Common::AbstractModel
         # @param TaskId: <p>任务id</p>
@@ -9207,6 +9335,137 @@ module TencentCloud
               @Records << alerthistoryrecord_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeApiKey请求参数结构体
+      class DescribeApiKeyRequest < TencentCloud::Common::AbstractModel
+        # @param ApplicationId: <p>应用ID</p>
+        # @type ApplicationId: String
+        # @param ApiKeyId: <p>API Key ID</p>
+        # @type ApiKeyId: String
+
+        attr_accessor :ApplicationId, :ApiKeyId
+
+        def initialize(applicationid=nil, apikeyid=nil)
+          @ApplicationId = applicationid
+          @ApiKeyId = apikeyid
+        end
+
+        def deserialize(params)
+          @ApplicationId = params['ApplicationId']
+          @ApiKeyId = params['ApiKeyId']
+        end
+      end
+
+      # DescribeApiKey返回参数结构体
+      class DescribeApiKeyResponse < TencentCloud::Common::AbstractModel
+        # @param ApiKeyId: <p>API Key ID</p>
+        # @type ApiKeyId: String
+        # @param ApplicationId: <p>应用id</p>
+        # @type ApplicationId: String
+        # @param ApiKeyName: <p>API Key名称</p>
+        # @type ApiKeyName: String
+        # @param Status: <p>状态：1启用，0禁用</p>
+        # @type Status: Integer
+        # @param ApiKey: <p>API Key值</p>
+        # @type ApiKey: String
+        # @param SubUin: <p>创建者子账号Uin</p>
+        # @type SubUin: Integer
+        # @param Region: <p>地域</p>
+        # @type Region: String
+        # @param LastUsedTime: <p>最近使用时间（Unix时间戳）</p>
+        # @type LastUsedTime: Integer
+        # @param CreateTime: <p>创建时间（Unix时间戳）</p>
+        # @type CreateTime: Integer
+        # @param UpdateTime: <p>更新时间（Unix时间戳）</p>
+        # @type UpdateTime: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ApiKeyId, :ApplicationId, :ApiKeyName, :Status, :ApiKey, :SubUin, :Region, :LastUsedTime, :CreateTime, :UpdateTime, :RequestId
+
+        def initialize(apikeyid=nil, applicationid=nil, apikeyname=nil, status=nil, apikey=nil, subuin=nil, region=nil, lastusedtime=nil, createtime=nil, updatetime=nil, requestid=nil)
+          @ApiKeyId = apikeyid
+          @ApplicationId = applicationid
+          @ApiKeyName = apikeyname
+          @Status = status
+          @ApiKey = apikey
+          @SubUin = subuin
+          @Region = region
+          @LastUsedTime = lastusedtime
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ApiKeyId = params['ApiKeyId']
+          @ApplicationId = params['ApplicationId']
+          @ApiKeyName = params['ApiKeyName']
+          @Status = params['Status']
+          @ApiKey = params['ApiKey']
+          @SubUin = params['SubUin']
+          @Region = params['Region']
+          @LastUsedTime = params['LastUsedTime']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeApiKeys请求参数结构体
+      class DescribeApiKeysRequest < TencentCloud::Common::AbstractModel
+        # @param ApplicationId: <p>应用ID</p>
+        # @type ApplicationId: String
+        # @param Offset: <p>分页偏移量，默认0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>分页大小，默认20，最大100</p>
+        # @type Limit: Integer
+
+        attr_accessor :ApplicationId, :Offset, :Limit
+
+        def initialize(applicationid=nil, offset=nil, limit=nil)
+          @ApplicationId = applicationid
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @ApplicationId = params['ApplicationId']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeApiKeys返回参数结构体
+      class DescribeApiKeysResponse < TencentCloud::Common::AbstractModel
+        # @param ApiKeys: <p>API Key列表，其中ApiKey为掩码</p>
+        # @type ApiKeys: Array
+        # @param TotalCount: <p>API Key总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ApiKeys, :TotalCount, :RequestId
+
+        def initialize(apikeys=nil, totalcount=nil, requestid=nil)
+          @ApiKeys = apikeys
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ApiKeys'].nil?
+            @ApiKeys = []
+            params['ApiKeys'].each do |i|
+              apikeylistitem_tmp = ApiKeyListItem.new
+              apikeylistitem_tmp.deserialize(i)
+              @ApiKeys << apikeylistitem_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end
@@ -17205,6 +17464,46 @@ module TencentCloud
 
       # ModifyAlarmShield返回参数结构体
       class ModifyAlarmShieldResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyApiKeyStatus请求参数结构体
+      class ModifyApiKeyStatusRequest < TencentCloud::Common::AbstractModel
+        # @param ApplicationId: <p>应用ID</p>
+        # @type ApplicationId: String
+        # @param ApiKeyId: <p>API Key ID</p>
+        # @type ApiKeyId: String
+        # @param Status: <p>目标状态：1启用，0禁用</p>
+        # @type Status: Integer
+
+        attr_accessor :ApplicationId, :ApiKeyId, :Status
+
+        def initialize(applicationid=nil, apikeyid=nil, status=nil)
+          @ApplicationId = applicationid
+          @ApiKeyId = apikeyid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @ApplicationId = params['ApplicationId']
+          @ApiKeyId = params['ApiKeyId']
+          @Status = params['Status']
+        end
+      end
+
+      # ModifyApiKeyStatus返回参数结构体
+      class ModifyApiKeyStatusResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

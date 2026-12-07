@@ -2009,10 +2009,12 @@ module TencentCloud
         # @type LogType: String
         # @param LogSearch: 语句检索
         # @type LogSearch: String
+        # @param NameEn: 告警名称英文（临时支持中国站英文版）
+        # @type NameEn: String
 
-        attr_accessor :ID, :Name, :Source, :Level, :Attacker, :Victim, :EvidenceData, :EvidenceLocation, :EvidencePath, :CreateTime, :UpdateTime, :Count, :UrgentSuggestion, :RemediationSuggestion, :Status, :ProcessType, :Type, :SubType, :ExtraInfo, :Key, :Date, :AppID, :NickName, :Uin, :Action, :RiskInvestigation, :RiskTreatment, :LogType, :LogSearch
+        attr_accessor :ID, :Name, :Source, :Level, :Attacker, :Victim, :EvidenceData, :EvidenceLocation, :EvidencePath, :CreateTime, :UpdateTime, :Count, :UrgentSuggestion, :RemediationSuggestion, :Status, :ProcessType, :Type, :SubType, :ExtraInfo, :Key, :Date, :AppID, :NickName, :Uin, :Action, :RiskInvestigation, :RiskTreatment, :LogType, :LogSearch, :NameEn
 
-        def initialize(id=nil, name=nil, source=nil, level=nil, attacker=nil, victim=nil, evidencedata=nil, evidencelocation=nil, evidencepath=nil, createtime=nil, updatetime=nil, count=nil, urgentsuggestion=nil, remediationsuggestion=nil, status=nil, processtype=nil, type=nil, subtype=nil, extrainfo=nil, key=nil, date=nil, appid=nil, nickname=nil, uin=nil, action=nil, riskinvestigation=nil, risktreatment=nil, logtype=nil, logsearch=nil)
+        def initialize(id=nil, name=nil, source=nil, level=nil, attacker=nil, victim=nil, evidencedata=nil, evidencelocation=nil, evidencepath=nil, createtime=nil, updatetime=nil, count=nil, urgentsuggestion=nil, remediationsuggestion=nil, status=nil, processtype=nil, type=nil, subtype=nil, extrainfo=nil, key=nil, date=nil, appid=nil, nickname=nil, uin=nil, action=nil, riskinvestigation=nil, risktreatment=nil, logtype=nil, logsearch=nil, nameen=nil)
           @ID = id
           @Name = name
           @Source = source
@@ -2042,6 +2044,7 @@ module TencentCloud
           @RiskTreatment = risktreatment
           @LogType = logtype
           @LogSearch = logsearch
+          @NameEn = nameen
         end
 
         def deserialize(params)
@@ -2083,6 +2086,7 @@ module TencentCloud
           @RiskTreatment = params['RiskTreatment']
           @LogType = params['LogType']
           @LogSearch = params['LogSearch']
+          @NameEn = params['NameEn']
         end
       end
 
@@ -3210,17 +3214,17 @@ module TencentCloud
         # @type CreateTime: String
         # @param UpdateTime: <p>更新时间</p>
         # @type UpdateTime: String
-        # @param RiskStatus: <p>风险状态</p>
+        # @param RiskStatus: <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         # @type RiskStatus: Integer
         # @param RiskTitle: <p>风险名称</p>
         # @type RiskTitle: String
-        # @param CheckType: <p>检查类型</p>
+        # @param CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         # @type CheckType: String
-        # @param Severity: <p>风险等级</p>
+        # @param Severity: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type Severity: String
         # @param RiskRuleId: <p>风险规则ID</p>
         # @type RiskRuleId: String
-        # @param Classify: <p>处置分类</p>
+        # @param Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
         # @type Classify: String
         # @param StandardTerms: <p>等保合规</p>
         # @type StandardTerms: Array
@@ -7407,7 +7411,7 @@ module TencentCloud
 
       # CheckRisk请求参数结构体
       class CheckRiskRequest < TencentCloud::Common::AbstractModel
-        # @param RiskDetailId: 风险ID
+        # @param RiskDetailId: <p>风险ID</p>
         # @type RiskDetailId: Integer
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
@@ -7427,7 +7431,7 @@ module TencentCloud
 
       # CheckRisk返回参数结构体
       class CheckRiskResponse < TencentCloud::Common::AbstractModel
-        # @param Message: 风险操作返回信息
+        # @param Message: <p>风险操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         # @type Message: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -7451,9 +7455,9 @@ module TencentCloud
         # @type RiskRuleId: String
         # @param RiskTitle: <p>风险名称</p>
         # @type RiskTitle: String
-        # @param CheckType: <p>检查类型</p>
+        # @param CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         # @type CheckType: String
-        # @param Severity: <p>风险等级</p>
+        # @param Severity: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type Severity: String
         # @param RiskDesc: <p>存在1个风险项</p>
         # @type RiskDesc: String
@@ -7463,7 +7467,7 @@ module TencentCloud
         # @type UpdateTime: String
         # @param Provider: <p>云厂商</p>
         # @type Provider: String
-        # @param RiskStatus: <p>风险状态</p>
+        # @param RiskStatus: <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         # @type RiskStatus: Integer
         # @param AssetCount: <p>受影响资产数量</p>
         # @type AssetCount: Integer
@@ -7473,7 +7477,7 @@ module TencentCloud
         # @type AssetType: String
         # @param EventType: <p>事件类型</p>
         # @type EventType: String
-        # @param Classify: <p>处置分类</p>
+        # @param Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         # @type Classify: String
         # @param StandardTerms: <p>cspm规范条款</p>
         # @type StandardTerms: Array
@@ -8847,7 +8851,7 @@ module TencentCloud
 
       # 云资源配置检测检查类型统计
       class ComplianceCheckTypeItem < TencentCloud::Common::AbstractModel
-        # @param CheckType: <p>检查类型</p>
+        # @param CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         # @type CheckType: String
         # @param Count: <p>关联检查项数量</p>
         # @type Count: Integer
@@ -16874,9 +16878,9 @@ module TencentCloud
 
       # 指定策略详情配置
       class CustomRiskRuleDetailItem < TencentCloud::Common::AbstractModel
-        # @param Status: 规则开启状态
+        # @param Status: <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
         # @type Status: String
-        # @param AppID: 租户ID
+        # @param AppID: <p>租户ID</p>
         # @type AppID: Integer
 
         attr_accessor :Status, :AppID
@@ -16922,10 +16926,12 @@ module TencentCloud
         # @type AssetTypeIconURL: String
         # @param EnableDefault: <p>规则默认开启状态</p>
         # @type EnableDefault: Integer
+        # @param SupportParams: <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+        # @type SupportParams: Integer
 
-        attr_accessor :RuleID, :Provider, :RiskTitle, :Classify, :Severity, :Status, :RelatedUinCount, :PolicyEnableCount, :AssetType, :IsFree, :CheckType, :StandardTerms, :AssetTypeIconURL, :EnableDefault
+        attr_accessor :RuleID, :Provider, :RiskTitle, :Classify, :Severity, :Status, :RelatedUinCount, :PolicyEnableCount, :AssetType, :IsFree, :CheckType, :StandardTerms, :AssetTypeIconURL, :EnableDefault, :SupportParams
 
-        def initialize(ruleid=nil, provider=nil, risktitle=nil, classify=nil, severity=nil, status=nil, relateduincount=nil, policyenablecount=nil, assettype=nil, isfree=nil, checktype=nil, standardterms=nil, assettypeiconurl=nil, enabledefault=nil)
+        def initialize(ruleid=nil, provider=nil, risktitle=nil, classify=nil, severity=nil, status=nil, relateduincount=nil, policyenablecount=nil, assettype=nil, isfree=nil, checktype=nil, standardterms=nil, assettypeiconurl=nil, enabledefault=nil, supportparams=nil)
           @RuleID = ruleid
           @Provider = provider
           @RiskTitle = risktitle
@@ -16940,6 +16946,7 @@ module TencentCloud
           @StandardTerms = standardterms
           @AssetTypeIconURL = assettypeiconurl
           @EnableDefault = enabledefault
+          @SupportParams = supportparams
         end
 
         def deserialize(params)
@@ -16964,6 +16971,7 @@ module TencentCloud
           end
           @AssetTypeIconURL = params['AssetTypeIconURL']
           @EnableDefault = params['EnableDefault']
+          @SupportParams = params['SupportParams']
         end
       end
 
@@ -20945,13 +20953,13 @@ module TencentCloud
 
       # DescribeAlertList请求参数结构体
       class DescribeAlertListRequest < TencentCloud::Common::AbstractModel
-        # @param Filter: 标签搜索筛选
+        # @param Filter: <p>标签搜索筛选</p>
         # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
-        # @param MemberId: 集团账号的成员id
+        # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
         # @param OperatedMemberId: 被调用的集团账号的成员id
         # @type OperatedMemberId: Array
-        # @param AssetType: 0:默认全部 1:资产ID 2:域名
+        # @param AssetType: <p>0:默认全部 1:资产ID 2:域名</p>
         # @type AssetType: Integer
 
         attr_accessor :Filter, :MemberId, :OperatedMemberId, :AssetType
@@ -20976,15 +20984,15 @@ module TencentCloud
 
       # DescribeAlertList返回参数结构体
       class DescribeAlertListResponse < TencentCloud::Common::AbstractModel
-        # @param AlertList: 全量告警列表
+        # @param AlertList: <p>全量告警列表</p>
         # @type AlertList: Array
-        # @param AlertTypeCount: 告警大类数量
+        # @param AlertTypeCount: <p>告警大类数量</p>
         # @type AlertTypeCount: Array
-        # @param TotalCount: 告警总数
+        # @param TotalCount: <p>告警总数</p>
         # @type TotalCount: Integer
-        # @param ReturnCode: 0：succeed 1：timeout
+        # @param ReturnCode: <p>0：succeed 1：timeout</p>
         # @type ReturnCode: Integer
-        # @param ReturnMsg: 返回状态信息
+        # @param ReturnMsg: <p>返回状态信息</p>
         # @type ReturnMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -21618,15 +21626,15 @@ module TencentCloud
       class DescribeAssetRiskListRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param Filters: 过滤内容
+        # @param Filters: <p>过滤内容</p>
         # @type Filters: Array
-        # @param Limit: 分页大小
+        # @param Limit: <p>分页大小</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Order: 排序类型
+        # @param Order: <p>排序类型</p>
         # @type Order: String
-        # @param By: 排序字段
+        # @param By: <p>排序字段</p>
         # @type By: String
 
         attr_accessor :MemberId, :Filters, :Limit, :Offset, :Order, :By
@@ -21659,13 +21667,13 @@ module TencentCloud
 
       # DescribeAssetRiskList返回参数结构体
       class DescribeAssetRiskListResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 资产视角下风险数量
+        # @param TotalCount: <p>资产视角下风险数量</p>
         # @type TotalCount: Integer
-        # @param AssetRiskList: 资产视角下风险列表
+        # @param AssetRiskList: <p>资产视角下风险列表</p>
         # @type AssetRiskList: Array
-        # @param StandardNameList: 等保规范名称集合
+        # @param StandardNameList: <p>等保规范名称集合</p>
         # @type StandardNameList: Array
-        # @param AssetTypeList: 资产类型集合
+        # @param AssetTypeList: <p>资产类型集合</p>
         # @type AssetTypeList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -21712,7 +21720,7 @@ module TencentCloud
 
       # DescribeAssetSyncTaskStatus请求参数结构体
       class DescribeAssetSyncTaskStatusRequest < TencentCloud::Common::AbstractModel
-        # @param TaskIDs: ["csip-xsjdjss"]
+        # @param TaskIDs: <p>[&quot;csip-xsjdjss&quot;]</p>
         # @type TaskIDs: Array
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
@@ -21732,7 +21740,7 @@ module TencentCloud
 
       # DescribeAssetSyncTaskStatus返回参数结构体
       class DescribeAssetSyncTaskStatusResponse < TencentCloud::Common::AbstractModel
-        # @param TaskStatus: 资产同步任务状态
+        # @param TaskStatus: <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
         # @type TaskStatus: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -28987,15 +28995,15 @@ module TencentCloud
       class DescribeConfigCheckRulesRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param Filters: 过滤内容
+        # @param Filters: <p>过滤内容</p>
         # @type Filters: Array
-        # @param Limit: 分页大小
+        # @param Limit: <p>分页大小</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Order: 排序类型
+        # @param Order: <p>排序类型</p>
         # @type Order: String
-        # @param By: 排序字段
+        # @param By: <p>排序字段</p>
         # @type By: String
 
         attr_accessor :MemberId, :Filters, :Limit, :Offset, :Order, :By
@@ -29028,17 +29036,17 @@ module TencentCloud
 
       # DescribeConfigCheckRules返回参数结构体
       class DescribeConfigCheckRulesResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 风险规则数量
+        # @param TotalCount: <p>风险规则数量</p>
         # @type TotalCount: Integer
-        # @param RuleList: 风险规则列表
+        # @param RuleList: <p>风险规则列表</p>
         # @type RuleList: Array
-        # @param ProviderList: 云厂商类型选项
+        # @param ProviderList: <p>云厂商类型选项</p>
         # @type ProviderList: Array
-        # @param RiskLevelList: 风险等级类型选项
+        # @param RiskLevelList: <p>风险等级类型选项</p>
         # @type RiskLevelList: Array
-        # @param DispositionTypeList: 处置分类选项
+        # @param DispositionTypeList: <p>处置分类选项</p>
         # @type DispositionTypeList: Array
-        # @param CheckTypeList: 检查类型选项
+        # @param CheckTypeList: <p>检查类型选项</p>
         # @type CheckTypeList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -36431,9 +36439,9 @@ module TencentCloud
       class DescribeExposeRisksRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param ExposureID: 边界资产ID
+        # @param ExposureID: <p>边界资产ID</p>
         # @type ExposureID: Integer
-        # @param Filters: 过滤条件
+        # @param Filters: <p>过滤条件</p>
         # @type Filters: Array
 
         attr_accessor :MemberId, :ExposureID, :Filters
@@ -36460,7 +36468,7 @@ module TencentCloud
 
       # DescribeExposeRisks返回参数结构体
       class DescribeExposeRisksResponse < TencentCloud::Common::AbstractModel
-        # @param ExposeRiskList: 边界待处理风险列表
+        # @param ExposeRiskList: <p>边界待处理风险列表</p>
         # @type ExposeRiskList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -36487,7 +36495,7 @@ module TencentCloud
 
       # DescribeExposeRules请求参数结构体
       class DescribeExposeRulesRequest < TencentCloud::Common::AbstractModel
-        # @param Filters: 过滤项
+        # @param Filters: <p>过滤项</p>
         # @type Filters: Array
 
         attr_accessor :Filters
@@ -36510,7 +36518,7 @@ module TencentCloud
 
       # DescribeExposeRules返回参数结构体
       class DescribeExposeRulesResponse < TencentCloud::Common::AbstractModel
-        # @param ExposeRuleList: 边界规则列表
+        # @param ExposeRuleList: <p>边界规则列表</p>
         # @type ExposeRuleList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -36676,13 +36684,13 @@ module TencentCloud
 
       # 云边界风险待治理风险信息
       class DescribeExposureStatisticsItem < TencentCloud::Common::AbstractModel
-        # @param Title: 风险标题
+        # @param Title: <p>风险标题</p>
         # @type Title: String
-        # @param Severity: 风险等级
+        # @param Severity: <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type Severity: String
-        # @param RuleType: 风险类型
+        # @param RuleType: <p>风险类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         # @type RuleType: String
-        # @param RiskCount: 关联风险数量
+        # @param RiskCount: <p>关联风险数量</p>
         # @type RiskCount: Integer
 
         attr_accessor :Title, :Severity, :RuleType, :RiskCount
@@ -36773,15 +36781,15 @@ module TencentCloud
       class DescribeExposuresRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param Filters: 过滤内容
+        # @param Filters: <p>过滤内容</p>
         # @type Filters: Array
-        # @param Limit: 分页大小
+        # @param Limit: <p>分页大小</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Order: 排序类型
+        # @param Order: <p>排序类型</p>
         # @type Order: String
-        # @param By: 排序字段
+        # @param By: <p>排序字段</p>
         # @type By: String
 
         attr_accessor :MemberId, :Filters, :Limit, :Offset, :Order, :By
@@ -36814,9 +36822,9 @@ module TencentCloud
 
       # DescribeExposures返回参数结构体
       class DescribeExposuresResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 云边界分析资产数量
+        # @param TotalCount: <p>云边界分析资产数量</p>
         # @type TotalCount: Integer
-        # @param ExposeList: 云边界分析资产列表
+        # @param ExposeList: <p>云边界分析资产列表</p>
         # @type ExposeList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -41487,13 +41495,13 @@ module TencentCloud
 
       # DescribePortDetectList请求参数结构体
       class DescribePortDetectListRequest < TencentCloud::Common::AbstractModel
-        # @param ExposureID: 边界分析ID
+        # @param ExposureID: <p>边界分析ID</p>
         # @type ExposureID: Integer
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param Limit: 分页大小
+        # @param Limit: <p>分页大小</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
 
         attr_accessor :ExposureID, :MemberId, :Limit, :Offset
@@ -41515,9 +41523,9 @@ module TencentCloud
 
       # DescribePortDetectList返回参数结构体
       class DescribePortDetectListResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 端口探测数量
+        # @param TotalCount: <p>端口探测数量</p>
         # @type TotalCount: Integer
-        # @param PortDetectList: 端口探测列表
+        # @param PortDetectList: <p>端口探测列表</p>
         # @type PortDetectList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -43567,21 +43575,21 @@ module TencentCloud
 
       # DescribeRiskDetailList请求参数结构体
       class DescribeRiskDetailListRequest < TencentCloud::Common::AbstractModel
-        # @param RiskRuleId: 风险规则ID
+        # @param RiskRuleId: <p>风险规则ID</p>
         # @type RiskRuleId: String
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param Filters: 过滤内容
+        # @param Filters: <p>过滤内容</p>
         # @type Filters: Array
-        # @param Limit: 分页大小
+        # @param Limit: <p>分页大小</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Order: 排序类型
+        # @param Order: <p>排序类型</p>
         # @type Order: String
-        # @param By: 排序字段
+        # @param By: <p>排序字段</p>
         # @type By: String
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
 
         attr_accessor :RiskRuleId, :MemberId, :Filters, :Limit, :Offset, :Order, :By, :InstanceId
@@ -43618,9 +43626,9 @@ module TencentCloud
 
       # DescribeRiskDetailList返回参数结构体
       class DescribeRiskDetailListResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 资产视角下风险详情数量
+        # @param TotalCount: <p>资产视角下风险详情数量</p>
         # @type TotalCount: Integer
-        # @param AssetRiskDetailList: 资产视角下风险详情列表
+        # @param AssetRiskDetailList: <p>资产视角下风险详情列表</p>
         # @type AssetRiskDetailList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -43761,15 +43769,15 @@ module TencentCloud
       class DescribeRiskRulesRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: 集团账号的成员id
         # @type MemberId: Array
-        # @param Filters: 过滤内容
+        # @param Filters: <p>过滤内容</p>
         # @type Filters: Array
-        # @param Limit: 分页大小
+        # @param Limit: <p>分页大小</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Order: 排序类型
+        # @param Order: <p>排序类型</p>
         # @type Order: String
-        # @param By: 排序字段
+        # @param By: <p>排序字段</p>
         # @type By: String
 
         attr_accessor :MemberId, :Filters, :Limit, :Offset, :Order, :By
@@ -43802,11 +43810,11 @@ module TencentCloud
 
       # DescribeRiskRules返回参数结构体
       class DescribeRiskRulesResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 风险规则数量
+        # @param TotalCount: <p>风险规则数量</p>
         # @type TotalCount: Integer
-        # @param RiskRuleList: 风险规则列表
+        # @param RiskRuleList: <p>风险规则列表</p>
         # @type RiskRuleList: Array
-        # @param InstanceTypeList: 实例类型选项
+        # @param InstanceTypeList: <p>实例类型选项</p>
         # @type InstanceTypeList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -45810,16 +45818,11 @@ module TencentCloud
 
       # DescribeSkillScanResult请求参数结构体
       class DescribeSkillScanResultRequest < TencentCloud::Common::AbstractModel
-        # @param ContentHash: ZIP 文件的 SHA256 Hash
-        # 参数格式：sha256:<64位hex>
+        # @param ContentHash: <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
         # @type ContentHash: String
-        # @param EngineVersion: 指定引擎版本号
-        # 取值参考：由 CreateSkillScan 接口返回
+        # @param EngineVersion: <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
         # @type EngineVersion: Integer
-        # @param ReportURLExpireHours: 报告签名地址有效期
-        # 单位：小时
-        # 默认值：8760（1年）
-        # 补充说明：对返回的 ReportURL 生效
+        # @param ReportURLExpireHours: <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
         # @type ReportURLExpireHours: Integer
 
         attr_accessor :ContentHash, :EngineVersion, :ReportURLExpireHours
@@ -45839,14 +45842,9 @@ module TencentCloud
 
       # DescribeSkillScanResult返回参数结构体
       class DescribeSkillScanResultResponse < TencentCloud::Common::AbstractModel
-        # @param Status: 检测状态
-        # 枚举值：
-        # SUCCESS：检测完成，有结果
-        # SCANNING：检测进行中
-        # NOT_FOUND：无检测记录
-        # FAILED：检测失败
+        # @param Status: <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
         # @type Status: String
-        # @param Data: 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+        # @param Data: <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
         # @type Data: :class:`Tencentcloud::Csip.v20221121.models.SkillScanItem`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -54376,11 +54374,11 @@ module TencentCloud
 
       # 云边界待处理风险信息
       class ExposeRiskItem < TencentCloud::Common::AbstractModel
-        # @param RuleType: 规则类型
+        # @param RuleType: <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         # @type RuleType: String
-        # @param Severity: 风险等级
+        # @param Severity: <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type Severity: String
-        # @param Title: 规则名称
+        # @param Title: <p>规则名称</p>
         # @type Title: String
 
         attr_accessor :RuleType, :Severity, :Title
@@ -54400,13 +54398,13 @@ module TencentCloud
 
       # 云边界规则信息
       class ExposeRuleItem < TencentCloud::Common::AbstractModel
-        # @param RuleType: 规则类型
+        # @param RuleType: <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         # @type RuleType: String
-        # @param Severity: 风险等级
+        # @param Severity: <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type Severity: String
-        # @param Title: 规则名称
+        # @param Title: <p>规则名称</p>
         # @type Title: String
-        # @param FixAdvice: 修复建议
+        # @param FixAdvice: <p>修复建议</p>
         # @type FixAdvice: String
 
         attr_accessor :RuleType, :Severity, :Title, :FixAdvice
@@ -54468,9 +54466,9 @@ module TencentCloud
         # @type Ip: String
         # @param Port: <p>端口或者端口范围</p>
         # @type Port: String
-        # @param Status: <p>开放</p>
+        # @param Status: <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
         # @type Status: String
-        # @param RiskType: <p>风险类型</p>
+        # @param RiskType: <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
         # @type RiskType: String
         # @param AclType: <p>acl类型</p>
         # @type AclType: String
@@ -54504,7 +54502,7 @@ module TencentCloud
         # @type DisplayStatus: String
         # @param DisplayRiskType: <p>端口状态</p>
         # @type DisplayRiskType: String
-        # @param ScanTaskStatus: <p>扫描任务状态</p>
+        # @param ScanTaskStatus: <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
         # @type ScanTaskStatus: String
         # @param Uuid: <p>uuid</p>
         # @type Uuid: String
@@ -54520,7 +54518,7 @@ module TencentCloud
         # @type PortDetectCount: Integer
         # @param PortDetectResult: <p>端口开放结果</p>
         # @type PortDetectResult: String
-        # @param Tag: <p>标签</p>
+        # @param Tag: <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
         # @type Tag: String
         # @param Comment: <p>备注</p>
         # @type Comment: String
@@ -64904,7 +64902,7 @@ module TencentCloud
 
       # ModifyExposureAutoTagRule返回参数结构体
       class ModifyExposureAutoTagRuleResponse < TencentCloud::Common::AbstractModel
-        # @param Message: <p>操作结果</p>
+        # @param Message: <p>操作结果</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         # @type Message: String
         # @param HasRunningApply: <p>当前是否有正在运行的打标任务</p>
         # @type HasRunningApply: Boolean
@@ -64972,13 +64970,13 @@ module TencentCloud
 
       # ModifyExposureTag请求参数结构体
       class ModifyExposureTagRequest < TencentCloud::Common::AbstractModel
-        # @param ExposureIDs: 云边界分析ID集合
+        # @param ExposureIDs: <p>云边界分析ID集合</p>
         # @type ExposureIDs: Array
-        # @param Tag: 标签
+        # @param Tag: <p>标签</p>
         # @type Tag: String
         # @param MemberId: <p>集团账号的成员id</p>
         # @type MemberId: Array
-        # @param Comment: 备注
+        # @param Comment: <p>备注</p>
         # @type Comment: String
 
         attr_accessor :ExposureIDs, :Tag, :MemberId, :Comment
@@ -65000,7 +64998,7 @@ module TencentCloud
 
       # ModifyExposureTag返回参数结构体
       class ModifyExposureTagResponse < TencentCloud::Common::AbstractModel
-        # @param Message: 更新标签操作返回信息
+        # @param Message: <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         # @type Message: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -67150,7 +67148,7 @@ module TencentCloud
 
       # ModifyRiskScanCronConfig返回参数结构体
       class ModifyRiskScanCronConfigResponse < TencentCloud::Common::AbstractModel
-        # @param Message: <p>操作返回</p>
+        # @param Message: <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         # @type Message: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -69320,15 +69318,15 @@ module TencentCloud
 
       # 端口探测信息
       class PortDetectInfo < TencentCloud::Common::AbstractModel
-        # @param Host: 主机地址(ip或者域名)
+        # @param Host: <p>主机地址(ip或者域名)</p>
         # @type Host: String
-        # @param Port: 端口
+        # @param Port: <p>端口</p>
         # @type Port: Integer
-        # @param Protocol: 协议
+        # @param Protocol: <p>协议</p>
         # @type Protocol: String
-        # @param Status: 状态
+        # @param Status: <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
         # @type Status: String
-        # @param UpdateTime: 最近发现时间
+        # @param UpdateTime: <p>最近发现时间</p>
         # @type UpdateTime: String
 
         attr_accessor :Host, :Port, :Protocol, :Status, :UpdateTime
@@ -70446,7 +70444,7 @@ module TencentCloud
         # @type CreateAppID: Integer
         # @param PlanContent: <p>周期计划</p>
         # @type PlanContent: String
-        # @param CronStatus: <p>周期扫描开启状态</p>
+        # @param CronStatus: <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
         # @type CronStatus: Integer
         # @param AddRuleEnableStatus: <p>新增规则是否自动加入扫描</p>
         # @type AddRuleEnableStatus: Boolean
@@ -70482,7 +70480,7 @@ module TencentCloud
         # @type CreateTime: String
         # @param UpdateTime: <p>更新时间</p>
         # @type UpdateTime: String
-        # @param RiskStatus: <p>风险状态</p>
+        # @param RiskStatus: <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         # @type RiskStatus: Integer
         # @param RiskContent: <p>风险内容</p>
         # @type RiskContent: String
@@ -70502,7 +70500,7 @@ module TencentCloud
         # @type RiskId: Integer
         # @param RiskRuleId: <p>风险规则ID</p>
         # @type RiskRuleId: String
-        # @param CheckStatus: <p>风险验证状态</p>
+        # @param CheckStatus: <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
         # @type CheckStatus: String
         # @param AppID: <p>用户AppID</p>
         # @type AppID: Integer
@@ -70554,23 +70552,23 @@ module TencentCloud
 
       # 风险规则
       class RiskRuleInfo < TencentCloud::Common::AbstractModel
-        # @param RuleID: 风险检查项ID
+        # @param RuleID: <p>风险检查项ID</p>
         # @type RuleID: String
-        # @param Provider: 云厂商名称
+        # @param Provider: <p>云厂商名称</p>
         # @type Provider: String
-        # @param InstanceType: 实例类型
+        # @param InstanceType: <p>实例类型</p>
         # @type InstanceType: String
-        # @param RiskTitle: 风险名称
+        # @param RiskTitle: <p>风险名称</p>
         # @type RiskTitle: String
-        # @param CheckType: 检查类型
+        # @param CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         # @type CheckType: String
-        # @param RiskLevel: 风险等级
+        # @param RiskLevel: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type RiskLevel: String
-        # @param RiskInfluence: 风险危害
+        # @param RiskInfluence: <p>风险危害</p>
         # @type RiskInfluence: String
-        # @param RiskFixAdvance: 风险修复指引报告链接
+        # @param RiskFixAdvance: <p>风险修复指引报告链接</p>
         # @type RiskFixAdvance: String
-        # @param DispositionType: 边界管控
+        # @param DispositionType: <p>边界管控</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         # @type DispositionType: String
 
         attr_accessor :RuleID, :Provider, :InstanceType, :RiskTitle, :CheckType, :RiskLevel, :RiskInfluence, :RiskFixAdvance, :DispositionType
@@ -70602,21 +70600,21 @@ module TencentCloud
 
       # 风险规则
       class RiskRuleItem < TencentCloud::Common::AbstractModel
-        # @param ItemId: 风险检查项ID
+        # @param ItemId: <p>风险检查项ID</p>
         # @type ItemId: String
-        # @param Provider: 云厂商名称
+        # @param Provider: <p>云厂商名称</p>
         # @type Provider: String
-        # @param InstanceType: 实例类型
+        # @param InstanceType: <p>实例类型</p>
         # @type InstanceType: String
-        # @param InstanceName: 实例类型名称
+        # @param InstanceName: <p>实例类型名称</p>
         # @type InstanceName: String
-        # @param RiskTitle: 风险名称
+        # @param RiskTitle: <p>风险名称</p>
         # @type RiskTitle: String
-        # @param CheckType: 检查类型
+        # @param CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
         # @type CheckType: String
-        # @param Severity: 风险等级
+        # @param Severity: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         # @type Severity: String
-        # @param RiskInfluence: 风险危害
+        # @param RiskInfluence: <p>风险危害</p>
         # @type RiskInfluence: String
 
         attr_accessor :ItemId, :Provider, :InstanceType, :InstanceName, :RiskTitle, :CheckType, :Severity, :RiskInfluence
@@ -71774,7 +71772,7 @@ module TencentCloud
       class ScanTaskRecordItem < TencentCloud::Common::AbstractModel
         # @param TaskID: <p>任务ID</p>
         # @type TaskID: String
-        # @param Status: <p>任务状态</p>
+        # @param Status: <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
         # @type Status: String
         # @param Progress: <p>任务进度</p>
         # @type Progress: Integer
@@ -71784,7 +71782,7 @@ module TencentCloud
         # @type CreateTime: String
         # @param EndTime: <p>任务结束时间</p>
         # @type EndTime: String
-        # @param TaskSource: <p>任务来源</p>
+        # @param TaskSource: <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
         # @type TaskSource: String
 
         attr_accessor :TaskID, :Status, :Progress, :CostQuota, :CreateTime, :EndTime, :TaskSource
@@ -73902,22 +73900,28 @@ module TencentCloud
 
       # 检测任务信息
       class TaskInfo < TencentCloud::Common::AbstractModel
-        # @param ScanTime: 检测时间
+        # @param ScanTime: <p>检测时间</p>
         # @type ScanTime: String
-        # @param TaskID: 任务ID
+        # @param TaskID: <p>任务ID</p>
         # @type TaskID: String
-        # @param Status: 任务状态
+        # @param Status: <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
         # @type Status: String
-        # @param Progress: 任务进度
+        # @param Progress: <p>任务进度</p>
         # @type Progress: Integer
+        # @param SubTaskTotal: <p>子任务总数量</p>
+        # @type SubTaskTotal: Integer
+        # @param SubTaskFinished: <p>已完成的子任务数量</p>
+        # @type SubTaskFinished: Integer
 
-        attr_accessor :ScanTime, :TaskID, :Status, :Progress
+        attr_accessor :ScanTime, :TaskID, :Status, :Progress, :SubTaskTotal, :SubTaskFinished
 
-        def initialize(scantime=nil, taskid=nil, status=nil, progress=nil)
+        def initialize(scantime=nil, taskid=nil, status=nil, progress=nil, subtasktotal=nil, subtaskfinished=nil)
           @ScanTime = scantime
           @TaskID = taskid
           @Status = status
           @Progress = progress
+          @SubTaskTotal = subtasktotal
+          @SubTaskFinished = subtaskfinished
         end
 
         def deserialize(params)
@@ -73925,6 +73929,8 @@ module TencentCloud
           @TaskID = params['TaskID']
           @Status = params['Status']
           @Progress = params['Progress']
+          @SubTaskTotal = params['SubTaskTotal']
+          @SubTaskFinished = params['SubTaskFinished']
         end
       end
 

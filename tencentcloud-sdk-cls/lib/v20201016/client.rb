@@ -326,6 +326,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 本接口用于创建API Key
+
+        # @param request: Request instance for CreateApiKey.
+        # @type request: :class:`Tencentcloud::cls::V20201016::CreateApiKeyRequest`
+        # @rtype: :class:`Tencentcloud::cls::V20201016::CreateApiKeyResponse`
+        def CreateApiKey(request)
+          body = send_request('CreateApiKey', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateApiKeyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 新建CLS投递任务
 
         # @param request: Request instance for CreateCLSDeliverTask.
@@ -1326,6 +1350,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteAlarmShieldResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口用于删除API Key
+
+        # @param request: Request instance for DeleteApiKey.
+        # @type request: :class:`Tencentcloud::cls::V20201016::DeleteApiKeyRequest`
+        # @rtype: :class:`Tencentcloud::cls::V20201016::DeleteApiKeyResponse`
+        def DeleteApiKey(request)
+          body = send_request('DeleteApiKey', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteApiKeyResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2406,6 +2454,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeAlertRecordHistoryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口用于查询API Key信息
+
+        # @param request: Request instance for DescribeApiKey.
+        # @type request: :class:`Tencentcloud::cls::V20201016::DescribeApiKeyRequest`
+        # @rtype: :class:`Tencentcloud::cls::V20201016::DescribeApiKeyResponse`
+        def DescribeApiKey(request)
+          body = send_request('DescribeApiKey', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeApiKeyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口用于查询API Key信息列表
+
+        # @param request: Request instance for DescribeApiKeys.
+        # @type request: :class:`Tencentcloud::cls::V20201016::DescribeApiKeysRequest`
+        # @rtype: :class:`Tencentcloud::cls::V20201016::DescribeApiKeysResponse`
+        def DescribeApiKeys(request)
+          body = send_request('DescribeApiKeys', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeApiKeysResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -4258,6 +4354,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyAlarmShieldResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口用于修改API Key状态
+
+        # @param request: Request instance for ModifyApiKeyStatus.
+        # @type request: :class:`Tencentcloud::cls::V20201016::ModifyApiKeyStatusRequest`
+        # @rtype: :class:`Tencentcloud::cls::V20201016::ModifyApiKeyStatusResponse`
+        def ModifyApiKeyStatus(request)
+          body = send_request('ModifyApiKeyStatus', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyApiKeyStatusResponse.new
             model.deserialize(response['Response'])
             model
           else

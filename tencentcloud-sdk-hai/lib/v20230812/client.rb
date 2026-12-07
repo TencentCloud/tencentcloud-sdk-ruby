@@ -485,6 +485,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 续费包年包月推理服务(PREPAID 专用)。POSTPAID 服务调用返回 PostpaidByHourNotSupportRenew。
+
+        # @param request: Request instance for RenewInferService.
+        # @type request: :class:`Tencentcloud::hai::V20230812::RenewInferServiceRequest`
+        # @rtype: :class:`Tencentcloud::hai::V20230812::RenewInferServiceResponse`
+        def RenewInferService(request)
+          body = send_request('RenewInferService', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = RenewInferServiceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口 (ResetInstancesPassword) 用于重置实例的用户密码。
 
         # @param request: Request instance for ResetInstancesPassword.

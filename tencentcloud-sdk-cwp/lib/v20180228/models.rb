@@ -5209,15 +5209,15 @@ module TencentCloud
 
       # CheckBashRuleParams请求参数结构体
       class CheckBashRuleParamsRequest < TencentCloud::Common::AbstractModel
-        # @param CheckField: 校验内容 Name或Rule ，两个都要校验时逗号分割
+        # @param CheckField: <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
         # @type CheckField: String
-        # @param EventId: 在事件列表中新增白名时需要提交事件ID
+        # @param EventId: <p>在事件列表中新增白名时需要提交事件ID</p>
         # @type EventId: Integer
-        # @param Name: 填入的规则名称
+        # @param Name: <p>填入的规则名称</p>
         # @type Name: String
-        # @param Rule: 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+        # @param Rule: <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
         # @type Rule: String
-        # @param Id: 编辑时传的规则id
+        # @param Id: <p>编辑时传的规则id</p>
         # @type Id: Integer
 
         attr_accessor :CheckField, :EventId, :Name, :Rule, :Id
@@ -5241,9 +5241,9 @@ module TencentCloud
 
       # CheckBashRuleParams返回参数结构体
       class CheckBashRuleParamsResponse < TencentCloud::Common::AbstractModel
-        # @param ErrCode: 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+        # @param ErrCode: <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
         # @type ErrCode: Integer
-        # @param ErrMsg: 校验信息
+        # @param ErrMsg: <p>校验信息</p>
         # @type ErrMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -13869,24 +13869,15 @@ module TencentCloud
 
       # DescribeBashEvents请求参数结构体
       class DescribeBashEventsRequest < TencentCloud::Common::AbstractModel
-        # @param Limit: 返回数量，默认为10，最大值为100。
+        # @param Limit: <p>返回数量，默认为10，最大值为100。</p>
         # @type Limit: Integer
-        # @param Filters: 过滤条件。
-        # <li>HostName - String - 是否必填：否 - 主机名</li>
-        # <li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-        # <li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-        # <li>RuleName - String - 是否必填：否 - 策略名称</li>
-        # <li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-        # <li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-        # <li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-        # <li>StartTime - String - 是否必填：否 - 开始时间</li>
-        # <li>EndTime - String - 是否必填：否 - 结束时间</li>
+        # @param Filters: <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
         # @type Filters: Array
-        # @param Offset: 偏移量，默认为0。
+        # @param Offset: <p>偏移量，默认为0。</p>
         # @type Offset: Integer
-        # @param Order: 排序方式：根据请求次数排序：asc-升序/desc-降序
+        # @param Order: <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
         # @type Order: String
-        # @param By: 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+        # @param By: <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
         # @type By: String
 
         attr_accessor :Limit, :Filters, :Offset, :Order, :By
@@ -13917,9 +13908,9 @@ module TencentCloud
 
       # DescribeBashEvents返回参数结构体
       class DescribeBashEventsResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 总条数
+        # @param TotalCount: <p>总条数</p>
         # @type TotalCount: Integer
-        # @param List: 高危命令事件列表
+        # @param List: <p>高危命令事件列表</p>
         # @type List: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -20570,7 +20561,7 @@ module TencentCloud
 
       # DescribeRaspEventDetailTCSS请求参数结构体
       class DescribeRaspEventDetailTCSSRequest < TencentCloud::Common::AbstractModel
-        # @param Id: 漏洞事件id
+        # @param Id: <p>漏洞事件id</p>
         # @type Id: Integer
 
         attr_accessor :Id
@@ -20586,7 +20577,7 @@ module TencentCloud
 
       # DescribeRaspEventDetailTCSS返回参数结构体
       class DescribeRaspEventDetailTCSSResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 应用防护事件详情
+        # @param Data: <p>应用防护事件详情</p>
         # @type Data: :class:`Tencentcloud::Cwp.v20180228.models.RaspEventDetail`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -21142,7 +21133,7 @@ module TencentCloud
 
       # DescribeReverseShellEventInfo请求参数结构体
       class DescribeReverseShellEventInfoRequest < TencentCloud::Common::AbstractModel
-        # @param Id: 事件id
+        # @param Id: <p>事件id</p>
         # @type Id: Integer
 
         attr_accessor :Id
@@ -21158,7 +21149,7 @@ module TencentCloud
 
       # DescribeReverseShellEventInfo返回参数结构体
       class DescribeReverseShellEventInfoResponse < TencentCloud::Common::AbstractModel
-        # @param ReverseShellEventInfo: 反弹shell详情信息
+        # @param ReverseShellEventInfo: <p>反弹shell详情信息</p>
         # @type ReverseShellEventInfo: :class:`Tencentcloud::Cwp.v20180228.models.ReverseShellEventInfo`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -21181,26 +21172,15 @@ module TencentCloud
 
       # DescribeReverseShellEvents请求参数结构体
       class DescribeReverseShellEventsRequest < TencentCloud::Common::AbstractModel
-        # @param Limit: 返回数量，最大值为100。
+        # @param Limit: <p>返回数量，最大值为100。</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量，默认为0。
+        # @param Offset: <p>偏移量，默认为0。</p>
         # @type Offset: Integer
-        # @param Filters: 过滤条件。
-        # <li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-        # <li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-        # <li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-        # <li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-        # <li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-        # <li>Uuid - String - 是否必填：否 - 主机UUID</li>
-        # <li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-        # <li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-        # <li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-        # <li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-        # <li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+        # @param Filters: <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
         # @type Filters: Array
-        # @param Order: 排序方式：根据请求次数排序：asc-升序/desc-降序
+        # @param Order: <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
         # @type Order: String
-        # @param By: 排序字段：CreateTime-发生时间
+        # @param By: <p>排序字段：CreateTime-发生时间</p>
         # @type By: String
 
         attr_accessor :Limit, :Offset, :Filters, :Order, :By
@@ -21231,9 +21211,9 @@ module TencentCloud
 
       # DescribeReverseShellEvents返回参数结构体
       class DescribeReverseShellEventsResponse < TencentCloud::Common::AbstractModel
-        # @param List: 列表内容
+        # @param List: <p>列表内容</p>
         # @type List: Array
-        # @param TotalCount: 总条数
+        # @param TotalCount: <p>总条数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -34472,23 +34452,21 @@ module TencentCloud
 
       # ModifyFileTamperRule请求参数结构体
       class ModifyFileTamperRuleRequest < TencentCloud::Common::AbstractModel
-        # @param Name: 规则名称
+        # @param Name: <p>规则名称</p>
         # @type Name: String
-        # @param Rules: 规则内容
+        # @param Rules: <p>规则内容</p>
         # @type Rules: Array
-        # @param IsGlobal: 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+        # @param IsGlobal: <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
         # @type IsGlobal: Integer
-        # @param Status: 启用状态 0: 启用 1: 已关闭
+        # @param Status: <p>启用状态 0: 启用 1: 已关闭</p>
         # @type Status: Integer
-        # @param Id: 规则id  不填或者0表示新增
+        # @param Id: <p>规则id  不填或者0表示新增</p>
         # @type Id: Integer
-        # @param Uuids: 影响的主机uuid集合
+        # @param Uuids: <p>影响的主机uuid集合</p>
         # @type Uuids: Array
-        # @param Level: 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+        # @param Level: <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
         # @type Level: Integer
-        # @param AddWhiteType: 加白处理类型
-        # <li>cur 仅对当前加白</li>
-        # <li>all 所有符合条件加白</li>
+        # @param AddWhiteType: <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
         # @type AddWhiteType: String
 
         attr_accessor :Name, :Rules, :IsGlobal, :Status, :Id, :Uuids, :Level, :AddWhiteType

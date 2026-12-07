@@ -580,6 +580,38 @@ module TencentCloud
         end
       end
 
+      # 单个 CHC 导入任务结果详情
+      class ChcImportResult < TencentCloud::Common::AbstractModel
+        # @param SerialNumber: <p>服务器设备序列号</p>
+        # @type SerialNumber: String
+        # @param ChcId: <p>CHC 唯一标识</p><p>仅当成功导入后值不为空</p>
+        # @type ChcId: String
+        # @param Result: <p>服务器导入结果</p><p>枚举值：</p><ul><li>SUCCESS： 导入成功</li><li>FAILED： 导入失败</li><li>UNKNOWN： 未知异常，请联系技术支持</li></ul>
+        # @type Result: String
+        # @param ErrorCode: <p>导入错误码</p><p>枚举值：</p><ul><li>SN_NOT_FOUND_IN_CMDB： 该设备 SN 在 CMDB 中未找到，请确认设备已完成上架</li><li>INVALID_BUSINESS_MODULE： 该设备所属业务模块不正确，请确认设备已完成上架</li><li>SN_ALREADY_EXISTS： 该设备 SN 已导入，请勿重复操作</li></ul><p>仅当导入任务失败时值不为空；当 Result=UNKNOWN 时为空字符串</p>
+        # @type ErrorCode: String
+        # @param ErrorMsg: <p>导入错误信息</p><p>与错误码一一对应，人工可读信息</p>
+        # @type ErrorMsg: String
+
+        attr_accessor :SerialNumber, :ChcId, :Result, :ErrorCode, :ErrorMsg
+
+        def initialize(serialnumber=nil, chcid=nil, result=nil, errorcode=nil, errormsg=nil)
+          @SerialNumber = serialnumber
+          @ChcId = chcid
+          @Result = result
+          @ErrorCode = errorcode
+          @ErrorMsg = errormsg
+        end
+
+        def deserialize(params)
+          @SerialNumber = params['SerialNumber']
+          @ChcId = params['ChcId']
+          @Result = params['Result']
+          @ErrorCode = params['ErrorCode']
+          @ErrorMsg = params['ErrorMsg']
+        end
+      end
+
       # ConfigureChcAssistVpc请求参数结构体
       class ConfigureChcAssistVpcRequest < TencentCloud::Common::AbstractModel
         # @param ChcIds: <p>CHC物理服务器ID。</p>
@@ -2026,6 +2058,53 @@ module TencentCloud
         end
       end
 
+      # DescribeChcImportTask请求参数结构体
+      class DescribeChcImportTaskRequest < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>ImportChcHosts 接口返回的 TaskId</p>
+        # @type TaskId: String
+
+        attr_accessor :TaskId
+
+        def initialize(taskid=nil)
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeChcImportTask返回参数结构体
+      class DescribeChcImportTaskResponse < TencentCloud::Common::AbstractModel
+        # @param TaskStatus: <p>导入任务状态</p><p>枚举值：</p><ul><li>RUNNING： 导入任务运行中</li><li>SUCCESS： 全部导入成功</li><li>FAILED： 全部导入失败</li><li>PARTIALLY_FAILED： 部分导入失败</li></ul>
+        # @type TaskStatus: String
+        # @param TaskResultSet: <p>导入任务详情，SN 维度的结果。如果任务为 RUNNING 状态，此字段值为空数组 []</p>
+        # @type TaskResultSet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskStatus, :TaskResultSet, :RequestId
+
+        def initialize(taskstatus=nil, taskresultset=nil, requestid=nil)
+          @TaskStatus = taskstatus
+          @TaskResultSet = taskresultset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskStatus = params['TaskStatus']
+          unless params['TaskResultSet'].nil?
+            @TaskResultSet = []
+            params['TaskResultSet'].each do |i|
+              chcimportresult_tmp = ChcImportResult.new
+              chcimportresult_tmp.deserialize(i)
+              @TaskResultSet << chcimportresult_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeDisasterRecoverGroupQuota请求参数结构体
       class DescribeDisasterRecoverGroupQuotaRequest < TencentCloud::Common::AbstractModel
 
@@ -2056,8 +2135,8 @@ module TencentCloud
 
         attr_accessor :GroupQuota, :CurrentNum, :CvmInHostGroupQuota, :CvmInSwGroupQuota, :CvmInRackGroupQuota, :CvmInSwitchGroupQuota, :RequestId
         extend Gem::Deprecate
-        deprecate :CvmInSwGroupQuota, :none, 2026, 11
-        deprecate :CvmInSwGroupQuota=, :none, 2026, 11
+        deprecate :CvmInSwGroupQuota, :none, 2026, 12
+        deprecate :CvmInSwGroupQuota=, :none, 2026, 12
 
         def initialize(groupquota=nil, currentnum=nil, cvminhostgroupquota=nil, cvminswgroupquota=nil, cvminrackgroupquota=nil, cvminswitchgroupquota=nil, requestid=nil)
           @GroupQuota = groupquota
@@ -3968,8 +4047,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :Password, :Username, :ForceStop, :StopType
         extend Gem::Deprecate
-        deprecate :ForceStop, :none, 2026, 11
-        deprecate :ForceStop=, :none, 2026, 11
+        deprecate :ForceStop, :none, 2026, 12
+        deprecate :ForceStop=, :none, 2026, 12
 
         def initialize(instanceid=nil, password=nil, username=nil, forcestop=nil, stoptype=nil)
           @InstanceId = instanceid
@@ -4571,6 +4650,101 @@ module TencentCloud
         def deserialize(params)
           @UsedQuota = params['UsedQuota']
           @TotalQuota = params['TotalQuota']
+        end
+      end
+
+      # 导入 CHC 物理服务器信息
+      class ImportChcHost < TencentCloud::Common::AbstractModel
+        # @param SerialNumber: <p>服务器设备序列号</p>
+        # @type SerialNumber: String
+        # @param Cpu: <p>服务器核心数</p>
+        # @type Cpu: Integer
+        # @param Memory: <p>服务器内存大小</p><p>单位：GB</p>
+        # @type Memory: Integer
+        # @param Disk: <p>服务器硬盘描述</p>
+        # @type Disk: String
+        # @param NetworkCardBandwidth: <p>服务器网卡带宽</p><p>枚举值：</p><ul><li>1G： 1Gbps</li><li>10G： 10Gbps</li><li>25G： 25Gbps</li><li>50G： 50Gbps</li><li>100G： 100Gbps</li><li>200G： 200Gbps</li></ul>
+        # @type NetworkCardBandwidth: String
+        # @param Architecture: <p>服务器硬件架构</p><p>枚举值：</p><ul><li>X86： x86 架构</li><li>ARM： ARM 架构</li></ul>
+        # @type Architecture: String
+        # @param BootMode: <p>服务器启动模式</p><p>枚举值：</p><ul><li>LEGACY： Legacy BIOS 启动方式</li><li>UEFI： UEFI 启动方式</li></ul><p>如 BIOS 中修改了启动模式，请调用 ModifyChcAttribute 接口进行修改</p>
+        # @type BootMode: String
+        # @param DeviceType: <p>服务器设备型号</p>
+        # @type DeviceType: String
+        # @param BmcUser: <p>服务器带外账号</p><p>无带外时传空字符串</p>
+        # @type BmcUser: String
+        # @param Password: <p>服务器带外密码</p><p>无带外时传空字符串</p>
+        # @type Password: String
+
+        attr_accessor :SerialNumber, :Cpu, :Memory, :Disk, :NetworkCardBandwidth, :Architecture, :BootMode, :DeviceType, :BmcUser, :Password
+
+        def initialize(serialnumber=nil, cpu=nil, memory=nil, disk=nil, networkcardbandwidth=nil, architecture=nil, bootmode=nil, devicetype=nil, bmcuser=nil, password=nil)
+          @SerialNumber = serialnumber
+          @Cpu = cpu
+          @Memory = memory
+          @Disk = disk
+          @NetworkCardBandwidth = networkcardbandwidth
+          @Architecture = architecture
+          @BootMode = bootmode
+          @DeviceType = devicetype
+          @BmcUser = bmcuser
+          @Password = password
+        end
+
+        def deserialize(params)
+          @SerialNumber = params['SerialNumber']
+          @Cpu = params['Cpu']
+          @Memory = params['Memory']
+          @Disk = params['Disk']
+          @NetworkCardBandwidth = params['NetworkCardBandwidth']
+          @Architecture = params['Architecture']
+          @BootMode = params['BootMode']
+          @DeviceType = params['DeviceType']
+          @BmcUser = params['BmcUser']
+          @Password = params['Password']
+        end
+      end
+
+      # ImportChcHosts请求参数结构体
+      class ImportChcHostsRequest < TencentCloud::Common::AbstractModel
+        # @param ChcHosts: <p>待导入的服务器信息</p><p>批量导入最多 100 台设备</p>
+        # @type ChcHosts: Array
+
+        attr_accessor :ChcHosts
+
+        def initialize(chchosts=nil)
+          @ChcHosts = chchosts
+        end
+
+        def deserialize(params)
+          unless params['ChcHosts'].nil?
+            @ChcHosts = []
+            params['ChcHosts'].each do |i|
+              importchchost_tmp = ImportChcHost.new
+              importchchost_tmp.deserialize(i)
+              @ChcHosts << importchchost_tmp
+            end
+          end
+        end
+      end
+
+      # ImportChcHosts返回参数结构体
+      class ImportChcHostsResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>导入任务 TaskId，可以通过 DescribeChcImportTask 接口查询导入结果</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -5575,8 +5749,8 @@ module TencentCloud
 
         attr_accessor :Placement, :InstanceId, :InstanceType, :CPU, :Memory, :RestrictState, :InstanceName, :InstanceChargeType, :SystemDisk, :DataDisks, :PrivateIpAddresses, :PublicIpAddresses, :InternetAccessible, :VirtualPrivateCloud, :ImageId, :RenewFlag, :CreatedTime, :ExpiredTime, :OsName, :SecurityGroupIds, :LoginSettings, :InstanceState, :Tags, :StopChargingMode, :Uuid, :LatestOperation, :LatestOperationState, :LatestOperationRequestId, :DisasterRecoverGroupId, :IPv6Addresses, :CamRoleName, :HpcClusterId, :RdmaIpAddresses, :DedicatedClusterId, :IsolatedSource, :DisasterRecoverGroupIds, :GPUInfo, :LicenseType, :DisableApiTermination, :HostName, :DefaultLoginUser, :DefaultLoginPort, :LatestOperationErrorMsg, :EnableJumboFrame, :Metadata, :PublicIPv6Addresses, :CpuTopology, :PartitionNumber, :SuperNodeId
         extend Gem::Deprecate
-        deprecate :DisasterRecoverGroupId, :none, 2026, 11
-        deprecate :DisasterRecoverGroupId=, :none, 2026, 11
+        deprecate :DisasterRecoverGroupId, :none, 2026, 12
+        deprecate :DisasterRecoverGroupId=, :none, 2026, 12
 
         def initialize(placement=nil, instanceid=nil, instancetype=nil, cpu=nil, memory=nil, restrictstate=nil, instancename=nil, instancechargetype=nil, systemdisk=nil, datadisks=nil, privateipaddresses=nil, publicipaddresses=nil, internetaccessible=nil, virtualprivatecloud=nil, imageid=nil, renewflag=nil, createdtime=nil, expiredtime=nil, osname=nil, securitygroupids=nil, loginsettings=nil, instancestate=nil, tags=nil, stopchargingmode=nil, uuid=nil, latestoperation=nil, latestoperationstate=nil, latestoperationrequestid=nil, disasterrecovergroupid=nil, ipv6addresses=nil, camrolename=nil, hpcclusterid=nil, rdmaipaddresses=nil, dedicatedclusterid=nil, isolatedsource=nil, disasterrecovergroupids=nil, gpuinfo=nil, licensetype=nil, disableapitermination=nil, hostname=nil, defaultloginuser=nil, defaultloginport=nil, latestoperationerrormsg=nil, enablejumboframe=nil, metadata=nil, publicipv6addresses=nil, cputopology=nil, partitionnumber=nil, supernodeid=nil)
           @Placement = placement
@@ -7151,8 +7325,8 @@ module TencentCloud
 
         attr_accessor :InstanceIds, :DisasterRecoverGroupId, :Force, :DisasterRecoverGroupIds, :PartitionNumber
         extend Gem::Deprecate
-        deprecate :DisasterRecoverGroupId, :none, 2026, 11
-        deprecate :DisasterRecoverGroupId=, :none, 2026, 11
+        deprecate :DisasterRecoverGroupId, :none, 2026, 12
+        deprecate :DisasterRecoverGroupId=, :none, 2026, 12
 
         def initialize(instanceids=nil, disasterrecovergroupid=nil, force=nil, disasterrecovergroupids=nil, partitionnumber=nil)
           @InstanceIds = instanceids
@@ -7737,8 +7911,8 @@ module TencentCloud
 
         attr_accessor :InstanceIds, :ForceReboot, :StopType
         extend Gem::Deprecate
-        deprecate :ForceReboot, :none, 2026, 11
-        deprecate :ForceReboot=, :none, 2026, 11
+        deprecate :ForceReboot, :none, 2026, 12
+        deprecate :ForceReboot=, :none, 2026, 12
 
         def initialize(instanceids=nil, forcereboot=nil, stoptype=nil)
           @InstanceIds = instanceids
@@ -8999,8 +9173,8 @@ module TencentCloud
 
         attr_accessor :InstanceIds, :ForceStop, :StopType, :StoppedMode
         extend Gem::Deprecate
-        deprecate :ForceStop, :none, 2026, 11
-        deprecate :ForceStop=, :none, 2026, 11
+        deprecate :ForceStop, :none, 2026, 12
+        deprecate :ForceStop=, :none, 2026, 12
 
         def initialize(instanceids=nil, forcestop=nil, stoptype=nil, stoppedmode=nil)
           @InstanceIds = instanceids

@@ -222,7 +222,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 同步接口，使用该接口从参考音频克隆一个音色
+        # 同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
 
         # @param request: Request instance for CloneVoice.
         # @type request: :class:`Tencentcloud::mps::V20190612::CloneVoiceRequest`
@@ -328,6 +328,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateAgentRecordTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+
+        # @param request: Request instance for CreateAgentWhiteModelTask.
+        # @type request: :class:`Tencentcloud::mps::V20190612::CreateAgentWhiteModelTaskRequest`
+        # @rtype: :class:`Tencentcloud::mps::V20190612::CreateAgentWhiteModelTaskResponse`
+        def CreateAgentWhiteModelTask(request)
+          body = send_request('CreateAgentWhiteModelTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateAgentWhiteModelTaskResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2304,6 +2328,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeAgentRecordTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
+
+        # @param request: Request instance for DescribeAgentWhiteModelTask.
+        # @type request: :class:`Tencentcloud::mps::V20190612::DescribeAgentWhiteModelTaskRequest`
+        # @rtype: :class:`Tencentcloud::mps::V20190612::DescribeAgentWhiteModelTaskResponse`
+        def DescribeAgentWhiteModelTask(request)
+          body = send_request('DescribeAgentWhiteModelTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAgentWhiteModelTaskResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -5269,30 +5317,6 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 查询混元3D任务对应的结果
-
-        # @param request: Request instance for QueryHunyuan3DTask.
-        # @type request: :class:`Tencentcloud::mps::V20190612::QueryHunyuan3DTaskRequest`
-        # @rtype: :class:`Tencentcloud::mps::V20190612::QueryHunyuan3DTaskResponse`
-        def QueryHunyuan3DTask(request)
-          body = send_request('QueryHunyuan3DTask', request.serialize)
-          response = JSON.parse(body)
-          if response['Response'].key?('Error') == false
-            model = QueryHunyuan3DTaskResponse.new
-            model.deserialize(response['Response'])
-            model
-          else
-            code = response['Response']['Error']['Code']
-            message = response['Response']['Error']['Message']
-            reqid = response['Response']['RequestId']
-            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
-          end
-        rescue TencentCloud::Common::TencentCloudSDKException => e
-          raise e
-        rescue StandardError => e
-          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
-        end
-
         # 剧集项目查询
 
         # @param request: Request instance for QueryProject.
@@ -5471,30 +5495,6 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = StopStreamPackageLinearAssemblyChannelResponse.new
-            model.deserialize(response['Response'])
-            model
-          else
-            code = response['Response']['Error']['Code']
-            message = response['Response']['Error']['Message']
-            reqid = response['Response']['RequestId']
-            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
-          end
-        rescue TencentCloud::Common::TencentCloudSDKException => e
-          raise e
-        rescue StandardError => e
-          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
-        end
-
-        # 提交创建混元3D的任务
-
-        # @param request: Request instance for SubmitHunyuan3DTask.
-        # @type request: :class:`Tencentcloud::mps::V20190612::SubmitHunyuan3DTaskRequest`
-        # @rtype: :class:`Tencentcloud::mps::V20190612::SubmitHunyuan3DTaskResponse`
-        def SubmitHunyuan3DTask(request)
-          body = send_request('SubmitHunyuan3DTask', request.serialize)
-          response = JSON.parse(body)
-          if response['Response'].key?('Error') == false
-            model = SubmitHunyuan3DTaskResponse.new
             model.deserialize(response['Response'])
             model
           else

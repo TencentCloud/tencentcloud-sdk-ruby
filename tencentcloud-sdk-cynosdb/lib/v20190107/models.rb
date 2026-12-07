@@ -3949,6 +3949,8 @@ module TencentCloud
         # @type AutoArchive: String
         # @param AutoArchiveDelayHours: <p>暂停后的归档处理时间</p><p>单位：时</p><p>默认值：12</p><p>仅当前集群主实例为SERVERLESS时，该参数生效</p>
         # @type AutoArchiveDelayHours: Integer
+        # @param StorageVersion: <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+        # @type StorageVersion: String
         # @param ClusterLevel: <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
         # @type ClusterLevel: String
         # @param CynosVersion: <p>内核小版本号</p>
@@ -3960,9 +3962,9 @@ module TencentCloud
         # @param ServerlessQuotaConfigs: <p>集群实例Serverless弹性配置</p>
         # @type ServerlessQuotaConfigs: Array
 
-        attr_accessor :Zone, :VpcId, :SubnetId, :DbType, :DbVersion, :ProjectId, :Cpu, :Memory, :InstanceCount, :Storage, :ClusterName, :AdminPassword, :Port, :PayMode, :Count, :RollbackStrategy, :RollbackId, :OriginalClusterId, :ExpectTime, :ExpectTimeThresh, :StorageLimit, :TimeSpan, :TimeUnit, :AutoRenewFlag, :AutoVoucher, :HaCount, :OrderSource, :ResourceTags, :DbMode, :MinCpu, :MaxCpu, :AutoPause, :AutoPauseDelay, :StoragePayMode, :SecurityGroupIds, :AlarmPolicyIds, :ClusterParams, :DealMode, :ParamTemplateId, :SlaveZone, :InstanceInitInfos, :GdnId, :ProxyConfig, :AutoArchive, :AutoArchiveDelayHours, :ClusterLevel, :CynosVersion, :SyncWay, :SemiSyncTimeout, :ServerlessQuotaConfigs
+        attr_accessor :Zone, :VpcId, :SubnetId, :DbType, :DbVersion, :ProjectId, :Cpu, :Memory, :InstanceCount, :Storage, :ClusterName, :AdminPassword, :Port, :PayMode, :Count, :RollbackStrategy, :RollbackId, :OriginalClusterId, :ExpectTime, :ExpectTimeThresh, :StorageLimit, :TimeSpan, :TimeUnit, :AutoRenewFlag, :AutoVoucher, :HaCount, :OrderSource, :ResourceTags, :DbMode, :MinCpu, :MaxCpu, :AutoPause, :AutoPauseDelay, :StoragePayMode, :SecurityGroupIds, :AlarmPolicyIds, :ClusterParams, :DealMode, :ParamTemplateId, :SlaveZone, :InstanceInitInfos, :GdnId, :ProxyConfig, :AutoArchive, :AutoArchiveDelayHours, :StorageVersion, :ClusterLevel, :CynosVersion, :SyncWay, :SemiSyncTimeout, :ServerlessQuotaConfigs
 
-        def initialize(zone=nil, vpcid=nil, subnetid=nil, dbtype=nil, dbversion=nil, projectid=nil, cpu=nil, memory=nil, instancecount=nil, storage=nil, clustername=nil, adminpassword=nil, port=nil, paymode=nil, count=nil, rollbackstrategy=nil, rollbackid=nil, originalclusterid=nil, expecttime=nil, expecttimethresh=nil, storagelimit=nil, timespan=nil, timeunit=nil, autorenewflag=nil, autovoucher=nil, hacount=nil, ordersource=nil, resourcetags=nil, dbmode=nil, mincpu=nil, maxcpu=nil, autopause=nil, autopausedelay=nil, storagepaymode=nil, securitygroupids=nil, alarmpolicyids=nil, clusterparams=nil, dealmode=nil, paramtemplateid=nil, slavezone=nil, instanceinitinfos=nil, gdnid=nil, proxyconfig=nil, autoarchive=nil, autoarchivedelayhours=nil, clusterlevel=nil, cynosversion=nil, syncway=nil, semisynctimeout=nil, serverlessquotaconfigs=nil)
+        def initialize(zone=nil, vpcid=nil, subnetid=nil, dbtype=nil, dbversion=nil, projectid=nil, cpu=nil, memory=nil, instancecount=nil, storage=nil, clustername=nil, adminpassword=nil, port=nil, paymode=nil, count=nil, rollbackstrategy=nil, rollbackid=nil, originalclusterid=nil, expecttime=nil, expecttimethresh=nil, storagelimit=nil, timespan=nil, timeunit=nil, autorenewflag=nil, autovoucher=nil, hacount=nil, ordersource=nil, resourcetags=nil, dbmode=nil, mincpu=nil, maxcpu=nil, autopause=nil, autopausedelay=nil, storagepaymode=nil, securitygroupids=nil, alarmpolicyids=nil, clusterparams=nil, dealmode=nil, paramtemplateid=nil, slavezone=nil, instanceinitinfos=nil, gdnid=nil, proxyconfig=nil, autoarchive=nil, autoarchivedelayhours=nil, storageversion=nil, clusterlevel=nil, cynosversion=nil, syncway=nil, semisynctimeout=nil, serverlessquotaconfigs=nil)
           @Zone = zone
           @VpcId = vpcid
           @SubnetId = subnetid
@@ -4008,6 +4010,7 @@ module TencentCloud
           @ProxyConfig = proxyconfig
           @AutoArchive = autoarchive
           @AutoArchiveDelayHours = autoarchivedelayhours
+          @StorageVersion = storageversion
           @ClusterLevel = clusterlevel
           @CynosVersion = cynosversion
           @SyncWay = syncway
@@ -4085,6 +4088,7 @@ module TencentCloud
           end
           @AutoArchive = params['AutoArchive']
           @AutoArchiveDelayHours = params['AutoArchiveDelayHours']
+          @StorageVersion = params['StorageVersion']
           @ClusterLevel = params['ClusterLevel']
           @CynosVersion = params['CynosVersion']
           @SyncWay = params['SyncWay']

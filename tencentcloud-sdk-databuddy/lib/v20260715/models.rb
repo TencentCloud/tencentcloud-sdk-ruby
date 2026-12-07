@@ -10633,8 +10633,10 @@ module TencentCloud
         # @type WorkspaceId: String
         # @param IdList: <p>模型ID列表，通过ListSemanticModels接口获取</p>
         # @type IdList: Array
-        # @param KeyWord: <p>关键词</p>
+        # @param KeyWord: <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
         # @type KeyWord: String
+        # @param Keyword: <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+        # @type Keyword: String
         # @param OwnerList: <p>负责人列表</p>
         # @type OwnerList: Array
         # @param UpdateUserList: <p>更新人列表</p>
@@ -10661,13 +10663,16 @@ module TencentCloud
         # @type OrphanOnly: Boolean
         # @param DomainIdList: <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
         # @type DomainIdList: Array
+        # @param OrderBys: <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+        # @type OrderBys: Array
 
-        attr_accessor :WorkspaceId, :IdList, :KeyWord, :OwnerList, :UpdateUserList, :StartUpdateTime, :EndUpdateTime, :MetadataStatusList, :OrderByUpdateTime, :PageNumber, :PageSize, :DatasourceId, :FilterNullDatasource, :CatalogSource, :OrphanOnly, :DomainIdList
+        attr_accessor :WorkspaceId, :IdList, :KeyWord, :Keyword, :OwnerList, :UpdateUserList, :StartUpdateTime, :EndUpdateTime, :MetadataStatusList, :OrderByUpdateTime, :PageNumber, :PageSize, :DatasourceId, :FilterNullDatasource, :CatalogSource, :OrphanOnly, :DomainIdList, :OrderBys
 
-        def initialize(workspaceid=nil, idlist=nil, keyword=nil, ownerlist=nil, updateuserlist=nil, startupdatetime=nil, endupdatetime=nil, metadatastatuslist=nil, orderbyupdatetime=nil, pagenumber=nil, pagesize=nil, datasourceid=nil, filternulldatasource=nil, catalogsource=nil, orphanonly=nil, domainidlist=nil)
+        def initialize(workspaceid=nil, idlist=nil, keyword=nil, keyword=nil, ownerlist=nil, updateuserlist=nil, startupdatetime=nil, endupdatetime=nil, metadatastatuslist=nil, orderbyupdatetime=nil, pagenumber=nil, pagesize=nil, datasourceid=nil, filternulldatasource=nil, catalogsource=nil, orphanonly=nil, domainidlist=nil, orderbys=nil)
           @WorkspaceId = workspaceid
           @IdList = idlist
           @KeyWord = keyword
+          @Keyword = keyword
           @OwnerList = ownerlist
           @UpdateUserList = updateuserlist
           @StartUpdateTime = startupdatetime
@@ -10681,12 +10686,14 @@ module TencentCloud
           @CatalogSource = catalogsource
           @OrphanOnly = orphanonly
           @DomainIdList = domainidlist
+          @OrderBys = orderbys
         end
 
         def deserialize(params)
           @WorkspaceId = params['WorkspaceId']
           @IdList = params['IdList']
           @KeyWord = params['KeyWord']
+          @Keyword = params['Keyword']
           @OwnerList = params['OwnerList']
           @UpdateUserList = params['UpdateUserList']
           @StartUpdateTime = params['StartUpdateTime']
@@ -10700,6 +10707,14 @@ module TencentCloud
           @CatalogSource = params['CatalogSource']
           @OrphanOnly = params['OrphanOnly']
           @DomainIdList = params['DomainIdList']
+          unless params['OrderBys'].nil?
+            @OrderBys = []
+            params['OrderBys'].each do |i|
+              orderby_tmp = OrderBy.new
+              orderby_tmp.deserialize(i)
+              @OrderBys << orderby_tmp
+            end
+          end
         end
       end
 
@@ -10749,10 +10764,13 @@ module TencentCloud
         # @param TotalPageNumber: 满足查询条件的数据总页数
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TotalPageNumber: Integer
+        # @param Items: 模型列表，与 Models 字段内容相同
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
 
-        attr_accessor :Models, :TotalCount, :PageNumber, :PageSize, :PublishTotalCount, :DisableTotalCount, :TotalPageNumber
+        attr_accessor :Models, :TotalCount, :PageNumber, :PageSize, :PublishTotalCount, :DisableTotalCount, :TotalPageNumber, :Items
 
-        def initialize(models=nil, totalcount=nil, pagenumber=nil, pagesize=nil, publishtotalcount=nil, disabletotalcount=nil, totalpagenumber=nil)
+        def initialize(models=nil, totalcount=nil, pagenumber=nil, pagesize=nil, publishtotalcount=nil, disabletotalcount=nil, totalpagenumber=nil, items=nil)
           @Models = models
           @TotalCount = totalcount
           @PageNumber = pagenumber
@@ -10760,6 +10778,7 @@ module TencentCloud
           @PublishTotalCount = publishtotalcount
           @DisableTotalCount = disabletotalcount
           @TotalPageNumber = totalpagenumber
+          @Items = items
         end
 
         def deserialize(params)
@@ -10777,6 +10796,14 @@ module TencentCloud
           @PublishTotalCount = params['PublishTotalCount']
           @DisableTotalCount = params['DisableTotalCount']
           @TotalPageNumber = params['TotalPageNumber']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              semanticmodelvo_tmp = SemanticModelVO.new
+              semanticmodelvo_tmp.deserialize(i)
+              @Items << semanticmodelvo_tmp
+            end
+          end
         end
       end
 

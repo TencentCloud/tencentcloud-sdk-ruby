@@ -739,14 +739,17 @@ module TencentCloud
         # @type Status: Integer
         # @param InputPath: <p>按输入路径前缀过滤，不传不过滤</p>
         # @type InputPath: String
+        # @param JobIds: <p>任务 ID 列表</p>
+        # @type JobIds: Array
 
-        attr_accessor :Offset, :Limit, :Status, :InputPath
+        attr_accessor :Offset, :Limit, :Status, :InputPath, :JobIds
 
-        def initialize(offset=nil, limit=nil, status=nil, inputpath=nil)
+        def initialize(offset=nil, limit=nil, status=nil, inputpath=nil, jobids=nil)
           @Offset = offset
           @Limit = limit
           @Status = status
           @InputPath = inputpath
+          @JobIds = jobids
         end
 
         def deserialize(params)
@@ -754,6 +757,7 @@ module TencentCloud
           @Limit = params['Limit']
           @Status = params['Status']
           @InputPath = params['InputPath']
+          @JobIds = params['JobIds']
         end
       end
 
@@ -822,7 +826,7 @@ module TencentCloud
         # @type Status: Integer
         # @param ErrorMsg: <p>失败原因，成功为空</p>
         # @type ErrorMsg: String
-        # @param Result: <p>标注结果 JSON 原文，非成功状态为空</p>
+        # @param Result: <p>标注结果文件访问清单，非成功状态为空</p>
         # @type Result: String
         # @param ResultSize: <p>标注结果字节数</p>
         # @type ResultSize: Integer
@@ -2596,20 +2600,24 @@ module TencentCloud
         # @type Mode: String
         # @param Edition: <p>标注档位</p>
         # @type Edition: String
+        # @param OutputList: <p>产出类型清单，取值由标注模式定义</p>
+        # @type OutputList: Array
         # @param ExtraParams: <p>通用扩展参数，json格式字符串</p>
         # @type ExtraParams: String
 
-        attr_accessor :Mode, :Edition, :ExtraParams
+        attr_accessor :Mode, :Edition, :OutputList, :ExtraParams
 
-        def initialize(mode=nil, edition=nil, extraparams=nil)
+        def initialize(mode=nil, edition=nil, outputlist=nil, extraparams=nil)
           @Mode = mode
           @Edition = edition
+          @OutputList = outputlist
           @ExtraParams = extraparams
         end
 
         def deserialize(params)
           @Mode = params['Mode']
           @Edition = params['Edition']
+          @OutputList = params['OutputList']
           @ExtraParams = params['ExtraParams']
         end
       end

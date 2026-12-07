@@ -17,6 +17,38 @@
 module TencentCloud
   module Dts
     module V20211206
+      # 账号详情
+      class AccountOption < TencentCloud::Common::AbstractModel
+        # @param SrcAccount: <p>源端账号</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcAccount: String
+        # @param SrcGrants: <p>源端账号对应的权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcGrants: String
+        # @param DstAccount: <p>目标端账号</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DstAccount: String
+        # @param DstGrants: <p>目标端账号对应的权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DstGrants: String
+
+        attr_accessor :SrcAccount, :SrcGrants, :DstAccount, :DstGrants
+
+        def initialize(srcaccount=nil, srcgrants=nil, dstaccount=nil, dstgrants=nil)
+          @SrcAccount = srcaccount
+          @SrcGrants = srcgrants
+          @DstAccount = dstaccount
+          @DstGrants = dstgrants
+        end
+
+        def deserialize(params)
+          @SrcAccount = params['SrcAccount']
+          @SrcGrants = params['SrcGrants']
+          @DstAccount = params['DstAccount']
+          @DstGrants = params['DstGrants']
+        end
+      end
+
       # 数据库不一致的详情，mongodb业务用到
       class AdvancedObjectsItem < TencentCloud::Common::AbstractModel
         # @param ObjectType: 对象类型,可能得值有：account,index,shardkey,schema
@@ -253,10 +285,12 @@ module TencentCloud
         # @type FullProgress: :class:`Tencentcloud::Dts.v20211206.models.CompareTableInfo`
         # @param IncDifference: <p>增量阶段表的校验进度</p>
         # @type IncDifference: :class:`Tencentcloud::Dts.v20211206.models.CompareTableInfo`
+        # @param InFlight: <p>增量阶段同步中表的信息</p>
+        # @type InFlight: :class:`Tencentcloud::Dts.v20211206.models.CompareTableInfo`
 
-        attr_accessor :Difference, :Skipped, :DifferenceAdvancedObjects, :DifferenceData, :DifferenceRow, :DifferenceSchema, :DifferenceOwner, :FullProgress, :IncDifference
+        attr_accessor :Difference, :Skipped, :DifferenceAdvancedObjects, :DifferenceData, :DifferenceRow, :DifferenceSchema, :DifferenceOwner, :FullProgress, :IncDifference, :InFlight
 
-        def initialize(difference=nil, skipped=nil, differenceadvancedobjects=nil, differencedata=nil, differencerow=nil, differenceschema=nil, differenceowner=nil, fullprogress=nil, incdifference=nil)
+        def initialize(difference=nil, skipped=nil, differenceadvancedobjects=nil, differencedata=nil, differencerow=nil, differenceschema=nil, differenceowner=nil, fullprogress=nil, incdifference=nil, inflight=nil)
           @Difference = difference
           @Skipped = skipped
           @DifferenceAdvancedObjects = differenceadvancedobjects
@@ -266,6 +300,7 @@ module TencentCloud
           @DifferenceOwner = differenceowner
           @FullProgress = fullprogress
           @IncDifference = incdifference
+          @InFlight = inflight
         end
 
         def deserialize(params)
@@ -304,6 +339,10 @@ module TencentCloud
           unless params['IncDifference'].nil?
             @IncDifference = CompareTableInfo.new
             @IncDifference.deserialize(params['IncDifference'])
+          end
+          unless params['InFlight'].nil?
+            @InFlight = CompareTableInfo.new
+            @InFlight.deserialize(params['InFlight'])
           end
         end
       end
@@ -397,20 +436,20 @@ module TencentCloud
 
       # 一致性校验选项
       class CompareOptions < TencentCloud::Common::AbstractModel
-        # @param Method: 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+        # @param Method: <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
         # @type Method: String
-        # @param SampleRate: 抽样比例;范围0,100。默认为100
+        # @param SampleRate: <p>抽样比例;范围0,100。默认为100</p>
         # @type SampleRate: Integer
-        # @param ThreadCount: 线程数，取值1-8，默认为1
+        # @param ThreadCount: <p>线程数，取值1-8，默认为1</p>
         # @type ThreadCount: Integer
-        # @param Type: 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+        # @param Type: <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
         # @type Type: String
-        # @param CompareMode: 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)
+        # @param CompareMode: <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CompareMode: Array
-        # @param ReCheckTime: 复检次数
+        # @param ReCheckTime: <p>复检次数</p>
         # @type ReCheckTime: Integer
-        # @param ReCheckInterval: 复检时间间隔，单位为分钟，取值 1-60
+        # @param ReCheckInterval: <p>复检时间间隔，单位为分钟，取值 1-60</p>
         # @type ReCheckInterval: Integer
 
         attr_accessor :Method, :SampleRate, :ThreadCount, :Type, :CompareMode, :ReCheckTime, :ReCheckInterval
@@ -820,7 +859,7 @@ module TencentCloud
 
       # ConfigureSyncJob请求参数结构体
       class ConfigureSyncJobRequest < TencentCloud::Common::AbstractModel
-        # @param JobId: <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+        # @param JobId: <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
         # @type JobId: String
         # @param SrcAccessType: <p>源端接入类型，cdb(云数据库)、cvm(云服务器自建)、vpc(私有网络)、extranet(外网)、vpncloud(vpn接入)、dcg(专线接入)、ccn(云联网)、intranet(自研上云),注意具体可选值依赖当前链路</p>
         # @type SrcAccessType: String
@@ -828,7 +867,7 @@ module TencentCloud
         # @type DstAccessType: String
         # @param Objects: <p>同步库表对象信息</p>
         # @type Objects: :class:`Tencentcloud::Dts.v20211206.models.Objects`
-        # @param JobName: <p>同步任务名称</p>
+        # @param JobName: <p>同步任务名称，长度限制为[1,128]</p>
         # @type JobName: String
         # @param JobMode: <p>配置任务模式，默认值为fullMode</p><p>枚举值：</p><ul><li>fullMode： 正常模式</li></ul>
         # @type JobMode: String
@@ -852,12 +891,16 @@ module TencentCloud
         # @type DstNodeType: String
         # @param Options: <p>同步任务选项</p>
         # @type Options: :class:`Tencentcloud::Dts.v20211206.models.Options`
+        # @param ReverseOptions: <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+        # @type ReverseOptions: :class:`Tencentcloud::Dts.v20211206.models.Options`
         # @param AutoRetryTimeRangeMinutes: <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
         # @type AutoRetryTimeRangeMinutes: Integer
+        # @param SyncTopology: <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+        # @type SyncTopology: String
 
-        attr_accessor :JobId, :SrcAccessType, :DstAccessType, :Objects, :JobName, :JobMode, :RunMode, :ExpectRunTime, :SrcConnectType, :SrcInfo, :SrcInfos, :SrcNodeType, :DstInfo, :DstInfos, :DstNodeType, :Options, :AutoRetryTimeRangeMinutes
+        attr_accessor :JobId, :SrcAccessType, :DstAccessType, :Objects, :JobName, :JobMode, :RunMode, :ExpectRunTime, :SrcConnectType, :SrcInfo, :SrcInfos, :SrcNodeType, :DstInfo, :DstInfos, :DstNodeType, :Options, :ReverseOptions, :AutoRetryTimeRangeMinutes, :SyncTopology
 
-        def initialize(jobid=nil, srcaccesstype=nil, dstaccesstype=nil, objects=nil, jobname=nil, jobmode=nil, runmode=nil, expectruntime=nil, srcconnecttype=nil, srcinfo=nil, srcinfos=nil, srcnodetype=nil, dstinfo=nil, dstinfos=nil, dstnodetype=nil, options=nil, autoretrytimerangeminutes=nil)
+        def initialize(jobid=nil, srcaccesstype=nil, dstaccesstype=nil, objects=nil, jobname=nil, jobmode=nil, runmode=nil, expectruntime=nil, srcconnecttype=nil, srcinfo=nil, srcinfos=nil, srcnodetype=nil, dstinfo=nil, dstinfos=nil, dstnodetype=nil, options=nil, reverseoptions=nil, autoretrytimerangeminutes=nil, synctopology=nil)
           @JobId = jobid
           @SrcAccessType = srcaccesstype
           @DstAccessType = dstaccesstype
@@ -874,7 +917,9 @@ module TencentCloud
           @DstInfos = dstinfos
           @DstNodeType = dstnodetype
           @Options = options
+          @ReverseOptions = reverseoptions
           @AutoRetryTimeRangeMinutes = autoretrytimerangeminutes
+          @SyncTopology = synctopology
         end
 
         def deserialize(params)
@@ -912,7 +957,12 @@ module TencentCloud
             @Options = Options.new
             @Options.deserialize(params['Options'])
           end
+          unless params['ReverseOptions'].nil?
+            @ReverseOptions = Options.new
+            @ReverseOptions.deserialize(params['ReverseOptions'])
+          end
           @AutoRetryTimeRangeMinutes = params['AutoRetryTimeRangeMinutes']
+          @SyncTopology = params['SyncTopology']
         end
       end
 
@@ -1243,10 +1293,14 @@ module TencentCloud
         # @type JobName: String
         # @param Tags: <p>标签信息</p>
         # @type Tags: Array
+        # @param PurchaseMode: <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        # @type PurchaseMode: String
+        # @param SrcShardCount: <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        # @type SrcShardCount: Integer
 
-        attr_accessor :SrcDatabaseType, :DstDatabaseType, :SrcRegion, :DstRegion, :InstanceClass, :Count, :JobName, :Tags
+        attr_accessor :SrcDatabaseType, :DstDatabaseType, :SrcRegion, :DstRegion, :InstanceClass, :Count, :JobName, :Tags, :PurchaseMode, :SrcShardCount
 
-        def initialize(srcdatabasetype=nil, dstdatabasetype=nil, srcregion=nil, dstregion=nil, instanceclass=nil, count=nil, jobname=nil, tags=nil)
+        def initialize(srcdatabasetype=nil, dstdatabasetype=nil, srcregion=nil, dstregion=nil, instanceclass=nil, count=nil, jobname=nil, tags=nil, purchasemode=nil, srcshardcount=nil)
           @SrcDatabaseType = srcdatabasetype
           @DstDatabaseType = dstdatabasetype
           @SrcRegion = srcregion
@@ -1255,6 +1309,8 @@ module TencentCloud
           @Count = count
           @JobName = jobname
           @Tags = tags
+          @PurchaseMode = purchasemode
+          @SrcShardCount = srcshardcount
         end
 
         def deserialize(params)
@@ -1273,6 +1329,8 @@ module TencentCloud
               @Tags << tagitem_tmp
             end
           end
+          @PurchaseMode = params['PurchaseMode']
+          @SrcShardCount = params['SrcShardCount']
         end
       end
 
@@ -1375,16 +1433,20 @@ module TencentCloud
         # @type Count: Integer
         # @param Tags: <p>实例资源标签</p>
         # @type Tags: Array
-        # @param Name: <p>任务名，自定义</p>
+        # @param Name: <p>任务名，自定义，长度限制为[1,128]</p>
         # @type Name: String
         # @param SubscribeVersion: <p>数据订阅版本，目前支持kafka和kafkaPro（专业版），如果不填，默认kafkaPro</p>
         # @type SubscribeVersion: String
         # @param InstanceClass: <p>订阅实例规格，当前仅支持small、medium、large</p>
         # @type InstanceClass: String
+        # @param PurchaseMode: <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        # @type PurchaseMode: String
+        # @param SrcShardCount: <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        # @type SrcShardCount: Integer
 
-        attr_accessor :Product, :PayType, :Duration, :AutoRenew, :Count, :Tags, :Name, :SubscribeVersion, :InstanceClass
+        attr_accessor :Product, :PayType, :Duration, :AutoRenew, :Count, :Tags, :Name, :SubscribeVersion, :InstanceClass, :PurchaseMode, :SrcShardCount
 
-        def initialize(product=nil, paytype=nil, duration=nil, autorenew=nil, count=nil, tags=nil, name=nil, subscribeversion=nil, instanceclass=nil)
+        def initialize(product=nil, paytype=nil, duration=nil, autorenew=nil, count=nil, tags=nil, name=nil, subscribeversion=nil, instanceclass=nil, purchasemode=nil, srcshardcount=nil)
           @Product = product
           @PayType = paytype
           @Duration = duration
@@ -1394,6 +1456,8 @@ module TencentCloud
           @Name = name
           @SubscribeVersion = subscribeversion
           @InstanceClass = instanceclass
+          @PurchaseMode = purchasemode
+          @SrcShardCount = srcshardcount
         end
 
         def deserialize(params)
@@ -1413,6 +1477,8 @@ module TencentCloud
           @Name = params['Name']
           @SubscribeVersion = params['SubscribeVersion']
           @InstanceClass = params['InstanceClass']
+          @PurchaseMode = params['PurchaseMode']
+          @SrcShardCount = params['SrcShardCount']
         end
       end
 
@@ -1497,41 +1563,47 @@ module TencentCloud
 
       # CreateSyncJob请求参数结构体
       class CreateSyncJobRequest < TencentCloud::Common::AbstractModel
-        # @param PayMode: 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-        # @type PayMode: String
-        # @param SrcDatabaseType: 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+        # @param SrcDatabaseType: <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
         # @type SrcDatabaseType: String
-        # @param SrcRegion: 源端数据库所在地域,如ap-guangzhou
+        # @param SrcRegion: <p>源端数据库所在地域,如ap-guangzhou</p>
         # @type SrcRegion: String
-        # @param DstDatabaseType: 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+        # @param DstDatabaseType: <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
         # @type DstDatabaseType: String
-        # @param DstRegion: 目标端数据库所在地域,如ap-guangzhou
+        # @param DstRegion: <p>目标端数据库所在地域,如ap-guangzhou</p>
         # @type DstRegion: String
-        # @param Specification: 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+        # @param PayMode: <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+        # @type PayMode: String
+        # @param Specification: <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
         # @type Specification: String
-        # @param TimeSpan: 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+        # @param TimeSpan: <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
         # @type TimeSpan: Integer
-        # @param Tags: 标签信息
+        # @param Tags: <p>标签信息</p>
         # @type Tags: Array
-        # @param Count: 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+        # @param Count: <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
         # @type Count: Integer
-        # @param AutoRenew: 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+        # @param AutoRenew: <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
         # @type AutoRenew: Integer
-        # @param InstanceClass: 同步链路规格，如micro,small,medium,large，默认为medium
+        # @param InstanceClass: <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
         # @type InstanceClass: String
-        # @param JobName: 同步任务名称
+        # @param JobName: <p>同步任务名称，长度限制为[1,128]</p>
         # @type JobName: String
-        # @param ExistedJobId: 创建类似任务的现有任务Id
+        # @param SyncTopology: <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+        # @type SyncTopology: String
+        # @param ExistedJobId: <p>创建类似任务的现有任务Id</p>
         # @type ExistedJobId: String
+        # @param PurchaseMode: <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        # @type PurchaseMode: String
+        # @param SrcShardCount: <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        # @type SrcShardCount: Integer
 
-        attr_accessor :PayMode, :SrcDatabaseType, :SrcRegion, :DstDatabaseType, :DstRegion, :Specification, :TimeSpan, :Tags, :Count, :AutoRenew, :InstanceClass, :JobName, :ExistedJobId
+        attr_accessor :SrcDatabaseType, :SrcRegion, :DstDatabaseType, :DstRegion, :PayMode, :Specification, :TimeSpan, :Tags, :Count, :AutoRenew, :InstanceClass, :JobName, :SyncTopology, :ExistedJobId, :PurchaseMode, :SrcShardCount
 
-        def initialize(paymode=nil, srcdatabasetype=nil, srcregion=nil, dstdatabasetype=nil, dstregion=nil, specification=nil, timespan=nil, tags=nil, count=nil, autorenew=nil, instanceclass=nil, jobname=nil, existedjobid=nil)
-          @PayMode = paymode
+        def initialize(srcdatabasetype=nil, srcregion=nil, dstdatabasetype=nil, dstregion=nil, paymode=nil, specification=nil, timespan=nil, tags=nil, count=nil, autorenew=nil, instanceclass=nil, jobname=nil, synctopology=nil, existedjobid=nil, purchasemode=nil, srcshardcount=nil)
           @SrcDatabaseType = srcdatabasetype
           @SrcRegion = srcregion
           @DstDatabaseType = dstdatabasetype
           @DstRegion = dstregion
+          @PayMode = paymode
           @Specification = specification
           @TimeSpan = timespan
           @Tags = tags
@@ -1539,15 +1611,18 @@ module TencentCloud
           @AutoRenew = autorenew
           @InstanceClass = instanceclass
           @JobName = jobname
+          @SyncTopology = synctopology
           @ExistedJobId = existedjobid
+          @PurchaseMode = purchasemode
+          @SrcShardCount = srcshardcount
         end
 
         def deserialize(params)
-          @PayMode = params['PayMode']
           @SrcDatabaseType = params['SrcDatabaseType']
           @SrcRegion = params['SrcRegion']
           @DstDatabaseType = params['DstDatabaseType']
           @DstRegion = params['DstRegion']
+          @PayMode = params['PayMode']
           @Specification = params['Specification']
           @TimeSpan = params['TimeSpan']
           unless params['Tags'].nil?
@@ -1562,13 +1637,16 @@ module TencentCloud
           @AutoRenew = params['AutoRenew']
           @InstanceClass = params['InstanceClass']
           @JobName = params['JobName']
+          @SyncTopology = params['SyncTopology']
           @ExistedJobId = params['ExistedJobId']
+          @PurchaseMode = params['PurchaseMode']
+          @SrcShardCount = params['SrcShardCount']
         end
       end
 
       # CreateSyncJob返回参数结构体
       class CreateSyncJobResponse < TencentCloud::Common::AbstractModel
-        # @param JobIds: 同步任务ids
+        # @param JobIds: <p>同步任务ids</p>
         # @type JobIds: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2303,22 +2381,30 @@ module TencentCloud
       class DescribeCompareDiffItemsResponse < TencentCloud::Common::AbstractModel
         # @param TotalCount: <p>查询结果的数量</p>
         # @type TotalCount: Integer
+        # @param FullCount: <p>完整不一致行数</p>
+        # @type FullCount: Integer
+        # @param DownloadUrl: <p>完整不一致详情下载URL，仅前端下载使用。</p>
+        # @type DownloadUrl: String
         # @param Items: <p>查询结果详情</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Items: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TotalCount, :Items, :RequestId
+        attr_accessor :TotalCount, :FullCount, :DownloadUrl, :Items, :RequestId
 
-        def initialize(totalcount=nil, items=nil, requestid=nil)
+        def initialize(totalcount=nil, fullcount=nil, downloadurl=nil, items=nil, requestid=nil)
           @TotalCount = totalcount
+          @FullCount = fullcount
+          @DownloadUrl = downloadurl
           @Items = items
           @RequestId = requestid
         end
 
         def deserialize(params)
           @TotalCount = params['TotalCount']
+          @FullCount = params['FullCount']
+          @DownloadUrl = params['DownloadUrl']
           unless params['Items'].nil?
             @Items = []
             params['Items'].each do |i|
@@ -2525,6 +2611,65 @@ module TencentCloud
               groupinfo_tmp = GroupInfo.new
               groupinfo_tmp.deserialize(i)
               @Items << groupinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeMigrateAccountList请求参数结构体
+      class DescribeMigrateAccountListRequest < TencentCloud::Common::AbstractModel
+        # @param JobId: <p>任务ID</p>
+        # @type JobId: String
+        # @param Account: <p>账号</p>
+        # @type Account: String
+        # @param Limit: <p>分页</p>
+        # @type Limit: Integer
+        # @param Offset: <p>页大小</p>
+        # @type Offset: Integer
+
+        attr_accessor :JobId, :Account, :Limit, :Offset
+
+        def initialize(jobid=nil, account=nil, limit=nil, offset=nil)
+          @JobId = jobid
+          @Account = account
+          @Limit = limit
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @JobId = params['JobId']
+          @Account = params['Account']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+        end
+      end
+
+      # DescribeMigrateAccountList返回参数结构体
+      class DescribeMigrateAccountListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>账号数量</p>
+        # @type TotalCount: Integer
+        # @param Items: <p>账号详情</p>
+        # @type Items: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Items, :RequestId
+
+        def initialize(totalcount=nil, items=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Items = items
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              sourceaccountitem_tmp = SourceAccountItem.new
+              sourceaccountitem_tmp.deserialize(i)
+              @Items << sourceaccountitem_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -2794,12 +2939,27 @@ module TencentCloud
         # @type DumperResumeCtrl: String
         # @param RateLimitOption: <p>任务的限速信息</p>
         # @type RateLimitOption: :class:`Tencentcloud::Dts.v20211206.models.RateLimitOption`
+        # @param SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcShardCount: Integer
+        # @param BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BilledShardCount: Integer
+        # @param PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PurchaseMode: String
+        # @param PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PendingPaymentExpireTime: String
+        # @param HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasUnpaidOrder: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :JobId, :JobName, :CreateTime, :UpdateTime, :StartTime, :EndTime, :BriefMsg, :Status, :Action, :StepInfo, :SrcInfo, :DstInfo, :CompareTask, :Tags, :RunMode, :ExpectRunTime, :MigrateOption, :CheckStepInfo, :TradeInfo, :ErrorInfo, :DumperResumeCtrl, :RateLimitOption, :RequestId
+        attr_accessor :JobId, :JobName, :CreateTime, :UpdateTime, :StartTime, :EndTime, :BriefMsg, :Status, :Action, :StepInfo, :SrcInfo, :DstInfo, :CompareTask, :Tags, :RunMode, :ExpectRunTime, :MigrateOption, :CheckStepInfo, :TradeInfo, :ErrorInfo, :DumperResumeCtrl, :RateLimitOption, :SrcShardCount, :BilledShardCount, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder, :RequestId
 
-        def initialize(jobid=nil, jobname=nil, createtime=nil, updatetime=nil, starttime=nil, endtime=nil, briefmsg=nil, status=nil, action=nil, stepinfo=nil, srcinfo=nil, dstinfo=nil, comparetask=nil, tags=nil, runmode=nil, expectruntime=nil, migrateoption=nil, checkstepinfo=nil, tradeinfo=nil, errorinfo=nil, dumperresumectrl=nil, ratelimitoption=nil, requestid=nil)
+        def initialize(jobid=nil, jobname=nil, createtime=nil, updatetime=nil, starttime=nil, endtime=nil, briefmsg=nil, status=nil, action=nil, stepinfo=nil, srcinfo=nil, dstinfo=nil, comparetask=nil, tags=nil, runmode=nil, expectruntime=nil, migrateoption=nil, checkstepinfo=nil, tradeinfo=nil, errorinfo=nil, dumperresumectrl=nil, ratelimitoption=nil, srcshardcount=nil, billedshardcount=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil, requestid=nil)
           @JobId = jobid
           @JobName = jobname
           @CreateTime = createtime
@@ -2822,6 +2982,11 @@ module TencentCloud
           @ErrorInfo = errorinfo
           @DumperResumeCtrl = dumperresumectrl
           @RateLimitOption = ratelimitoption
+          @SrcShardCount = srcshardcount
+          @BilledShardCount = billedshardcount
+          @PurchaseMode = purchasemode
+          @PendingPaymentExpireTime = pendingpaymentexpiretime
+          @HasUnpaidOrder = hasunpaidorder
           @RequestId = requestid
         end
 
@@ -2889,6 +3054,11 @@ module TencentCloud
             @RateLimitOption = RateLimitOption.new
             @RateLimitOption.deserialize(params['RateLimitOption'])
           end
+          @SrcShardCount = params['SrcShardCount']
+          @BilledShardCount = params['BilledShardCount']
+          @PurchaseMode = params['PurchaseMode']
+          @PendingPaymentExpireTime = params['PendingPaymentExpireTime']
+          @HasUnpaidOrder = params['HasUnpaidOrder']
           @RequestId = params['RequestId']
         end
       end
@@ -3209,7 +3379,7 @@ module TencentCloud
         # @type InstanceId: String
         # @param InstanceStatus: <p>订阅的云数据库实例状态，只有订阅云数据库该值才有意义。可能值为：running, isolated, offline</p>
         # @type InstanceStatus: String
-        # @param Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+        # @param Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         # @type Status: String
         # @param SubsStatus: <p>订阅任务状态，可能值为：未启动notStarted, 校验中checking, 校验不通过checkNotPass, 校验通过checkPass, 启动中starting, 运行中running, 异常出错error</p>
         # @type SubsStatus: String
@@ -3264,12 +3434,33 @@ module TencentCloud
         # @type ConsumerSubnetId: String
         # @param InstanceClass: <p>订阅实例规格</p>
         # @type InstanceClass: String
+        # @param SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcShardCount: Integer
+        # @param BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BilledShardCount: Integer
+        # @param NextBilledShardCount: <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextBilledShardCount: Integer
+        # @param NextBilledShardTime: <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextBilledShardTime: String
+        # @param PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PurchaseMode: String
+        # @param PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PendingPaymentExpireTime: String
+        # @param HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasUnpaidOrder: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :SubscribeId, :SubscribeName, :Product, :InstanceId, :InstanceStatus, :Status, :SubsStatus, :ModifyTime, :CreateTime, :IsolateTime, :ExpireTime, :OfflineTime, :PayType, :AutoRenewFlag, :Region, :Topic, :Broker, :SubscribeMode, :Protocol, :SubscribeObjects, :KafkaConfig, :KafkaVersion, :AccessType, :Endpoints, :PipelineInfo, :Tags, :Errors, :ExtraAttr, :SubscribeVersion, :ConsumerVpcId, :ConsumerSubnetId, :InstanceClass, :RequestId
+        attr_accessor :SubscribeId, :SubscribeName, :Product, :InstanceId, :InstanceStatus, :Status, :SubsStatus, :ModifyTime, :CreateTime, :IsolateTime, :ExpireTime, :OfflineTime, :PayType, :AutoRenewFlag, :Region, :Topic, :Broker, :SubscribeMode, :Protocol, :SubscribeObjects, :KafkaConfig, :KafkaVersion, :AccessType, :Endpoints, :PipelineInfo, :Tags, :Errors, :ExtraAttr, :SubscribeVersion, :ConsumerVpcId, :ConsumerSubnetId, :InstanceClass, :SrcShardCount, :BilledShardCount, :NextBilledShardCount, :NextBilledShardTime, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder, :RequestId
 
-        def initialize(subscribeid=nil, subscribename=nil, product=nil, instanceid=nil, instancestatus=nil, status=nil, subsstatus=nil, modifytime=nil, createtime=nil, isolatetime=nil, expiretime=nil, offlinetime=nil, paytype=nil, autorenewflag=nil, region=nil, topic=nil, broker=nil, subscribemode=nil, protocol=nil, subscribeobjects=nil, kafkaconfig=nil, kafkaversion=nil, accesstype=nil, endpoints=nil, pipelineinfo=nil, tags=nil, errors=nil, extraattr=nil, subscribeversion=nil, consumervpcid=nil, consumersubnetid=nil, instanceclass=nil, requestid=nil)
+        def initialize(subscribeid=nil, subscribename=nil, product=nil, instanceid=nil, instancestatus=nil, status=nil, subsstatus=nil, modifytime=nil, createtime=nil, isolatetime=nil, expiretime=nil, offlinetime=nil, paytype=nil, autorenewflag=nil, region=nil, topic=nil, broker=nil, subscribemode=nil, protocol=nil, subscribeobjects=nil, kafkaconfig=nil, kafkaversion=nil, accesstype=nil, endpoints=nil, pipelineinfo=nil, tags=nil, errors=nil, extraattr=nil, subscribeversion=nil, consumervpcid=nil, consumersubnetid=nil, instanceclass=nil, srcshardcount=nil, billedshardcount=nil, nextbilledshardcount=nil, nextbilledshardtime=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil, requestid=nil)
           @SubscribeId = subscribeid
           @SubscribeName = subscribename
           @Product = product
@@ -3302,6 +3493,13 @@ module TencentCloud
           @ConsumerVpcId = consumervpcid
           @ConsumerSubnetId = consumersubnetid
           @InstanceClass = instanceclass
+          @SrcShardCount = srcshardcount
+          @BilledShardCount = billedshardcount
+          @NextBilledShardCount = nextbilledshardcount
+          @NextBilledShardTime = nextbilledshardtime
+          @PurchaseMode = purchasemode
+          @PendingPaymentExpireTime = pendingpaymentexpiretime
+          @HasUnpaidOrder = hasunpaidorder
           @RequestId = requestid
         end
 
@@ -3383,6 +3581,13 @@ module TencentCloud
           @ConsumerVpcId = params['ConsumerVpcId']
           @ConsumerSubnetId = params['ConsumerSubnetId']
           @InstanceClass = params['InstanceClass']
+          @SrcShardCount = params['SrcShardCount']
+          @BilledShardCount = params['BilledShardCount']
+          @NextBilledShardCount = params['NextBilledShardCount']
+          @NextBilledShardTime = params['NextBilledShardTime']
+          @PurchaseMode = params['PurchaseMode']
+          @PendingPaymentExpireTime = params['PendingPaymentExpireTime']
+          @HasUnpaidOrder = params['HasUnpaidOrder']
           @RequestId = params['RequestId']
         end
       end
@@ -3403,7 +3608,7 @@ module TencentCloud
         # @type PayType: Integer
         # @param Product: <p>订阅的数据库产品，目前支持 cynosdbmysql,mariadb,mongodb,mysql,percona,tdpg,tdsqlpercona(tdsqlmysql)</p>
         # @type Product: String
-        # @param Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>
+        # @param Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         # @type Status: Array
         # @param SubsStatus: <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
         # @type SubsStatus: Array
@@ -3580,14 +3785,20 @@ module TencentCloud
         # @param Items: <p>查询结果详情</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Items: Array
+        # @param DownloadUrl: <p>完整不一致详情下载URL，仅前端下载使用。</p>
+        # @type DownloadUrl: String
+        # @param FullCount: <p>完整不一致行数</p>
+        # @type FullCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TotalCount, :Items, :RequestId
+        attr_accessor :TotalCount, :Items, :DownloadUrl, :FullCount, :RequestId
 
-        def initialize(totalcount=nil, items=nil, requestid=nil)
+        def initialize(totalcount=nil, items=nil, downloadurl=nil, fullcount=nil, requestid=nil)
           @TotalCount = totalcount
           @Items = items
+          @DownloadUrl = downloadurl
+          @FullCount = fullcount
           @RequestId = requestid
         end
 
@@ -3601,6 +3812,8 @@ module TencentCloud
               @Items << diffchunkitem_tmp
             end
           end
+          @DownloadUrl = params['DownloadUrl']
+          @FullCount = params['FullCount']
           @RequestId = params['RequestId']
         end
       end
@@ -4542,7 +4755,7 @@ module TencentCloud
         # @type Region: String
         # @param Role: <p>节点类型，proxy表示节点类型为主机，set表示节点类型为节点。proxy类型必须填在数组第一项。tdsqlmysql类型的源/目标配置必填</p>
         # @type Role: String
-        # @param DbKernel: <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。</p>
+        # @param DbKernel: <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。<br>特别强调，通过API调用创建配置任务时，对于tdsql需要根据所选的内核版本选择对应的内核类型，mariadb、percona、mysql，对应mariadb10.1，percona 5.7，mysql 8.0</p>
         # @type DbKernel: String
         # @param InstanceId: <p>数据库实例ID，格式如：cdb-powiqx8q</p>
         # @type InstanceId: String
@@ -5052,10 +5265,25 @@ module TencentCloud
         # @type AutoRetryTimeRangeMinutes: Integer
         # @param DumperResumeCtrl: <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
         # @type DumperResumeCtrl: String
+        # @param SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcShardCount: Integer
+        # @param BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BilledShardCount: Integer
+        # @param PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PurchaseMode: String
+        # @param PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PendingPaymentExpireTime: String
+        # @param HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasUnpaidOrder: Boolean
 
-        attr_accessor :JobId, :JobName, :CreateTime, :UpdateTime, :StartTime, :EndTime, :BriefMsg, :Status, :RunMode, :ExpectRunTime, :Action, :StepInfo, :SrcInfo, :DstInfo, :CompareTask, :TradeInfo, :Tags, :AutoRetryTimeRangeMinutes, :DumperResumeCtrl
+        attr_accessor :JobId, :JobName, :CreateTime, :UpdateTime, :StartTime, :EndTime, :BriefMsg, :Status, :RunMode, :ExpectRunTime, :Action, :StepInfo, :SrcInfo, :DstInfo, :CompareTask, :TradeInfo, :Tags, :AutoRetryTimeRangeMinutes, :DumperResumeCtrl, :SrcShardCount, :BilledShardCount, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder
 
-        def initialize(jobid=nil, jobname=nil, createtime=nil, updatetime=nil, starttime=nil, endtime=nil, briefmsg=nil, status=nil, runmode=nil, expectruntime=nil, action=nil, stepinfo=nil, srcinfo=nil, dstinfo=nil, comparetask=nil, tradeinfo=nil, tags=nil, autoretrytimerangeminutes=nil, dumperresumectrl=nil)
+        def initialize(jobid=nil, jobname=nil, createtime=nil, updatetime=nil, starttime=nil, endtime=nil, briefmsg=nil, status=nil, runmode=nil, expectruntime=nil, action=nil, stepinfo=nil, srcinfo=nil, dstinfo=nil, comparetask=nil, tradeinfo=nil, tags=nil, autoretrytimerangeminutes=nil, dumperresumectrl=nil, srcshardcount=nil, billedshardcount=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil)
           @JobId = jobid
           @JobName = jobname
           @CreateTime = createtime
@@ -5075,6 +5303,11 @@ module TencentCloud
           @Tags = tags
           @AutoRetryTimeRangeMinutes = autoretrytimerangeminutes
           @DumperResumeCtrl = dumperresumectrl
+          @SrcShardCount = srcshardcount
+          @BilledShardCount = billedshardcount
+          @PurchaseMode = purchasemode
+          @PendingPaymentExpireTime = pendingpaymentexpiretime
+          @HasUnpaidOrder = hasunpaidorder
         end
 
         def deserialize(params)
@@ -5122,6 +5355,11 @@ module TencentCloud
           end
           @AutoRetryTimeRangeMinutes = params['AutoRetryTimeRangeMinutes']
           @DumperResumeCtrl = params['DumperResumeCtrl']
+          @SrcShardCount = params['SrcShardCount']
+          @BilledShardCount = params['BilledShardCount']
+          @PurchaseMode = params['PurchaseMode']
+          @PendingPaymentExpireTime = params['PendingPaymentExpireTime']
+          @HasUnpaidOrder = params['HasUnpaidOrder']
         end
       end
 
@@ -5313,10 +5551,12 @@ module TencentCloud
         # @type RateLimit: :class:`Tencentcloud::Dts.v20211206.models.RateLimit`
         # @param SkipDdlOnError: <p>跳过报错的DDL策略</p>
         # @type SkipDdlOnError: :class:`Tencentcloud::Dts.v20211206.models.SkipDdlOnError`
+        # @param AccountList: <p>账号列表</p>
+        # @type AccountList: Array
 
-        attr_accessor :DatabaseTable, :MigrateType, :Consistency, :IsMigrateAccount, :IsOverrideRoot, :IsDstReadOnly, :ExtraAttr, :MigrateWay, :RateLimit, :SkipDdlOnError
+        attr_accessor :DatabaseTable, :MigrateType, :Consistency, :IsMigrateAccount, :IsOverrideRoot, :IsDstReadOnly, :ExtraAttr, :MigrateWay, :RateLimit, :SkipDdlOnError, :AccountList
 
-        def initialize(databasetable=nil, migratetype=nil, consistency=nil, ismigrateaccount=nil, isoverrideroot=nil, isdstreadonly=nil, extraattr=nil, migrateway=nil, ratelimit=nil, skipddlonerror=nil)
+        def initialize(databasetable=nil, migratetype=nil, consistency=nil, ismigrateaccount=nil, isoverrideroot=nil, isdstreadonly=nil, extraattr=nil, migrateway=nil, ratelimit=nil, skipddlonerror=nil, accountlist=nil)
           @DatabaseTable = databasetable
           @MigrateType = migratetype
           @Consistency = consistency
@@ -5327,6 +5567,7 @@ module TencentCloud
           @MigrateWay = migrateway
           @RateLimit = ratelimit
           @SkipDdlOnError = skipddlonerror
+          @AccountList = accountlist
         end
 
         def deserialize(params)
@@ -5358,6 +5599,14 @@ module TencentCloud
           unless params['SkipDdlOnError'].nil?
             @SkipDdlOnError = SkipDdlOnError.new
             @SkipDdlOnError.deserialize(params['SkipDdlOnError'])
+          end
+          unless params['AccountList'].nil?
+            @AccountList = []
+            params['AccountList'].each do |i|
+              accountoption_tmp = AccountOption.new
+              accountoption_tmp.deserialize(i)
+              @AccountList << accountoption_tmp
+            end
           end
         end
       end
@@ -6556,17 +6805,17 @@ module TencentCloud
 
       # 任务步骤信息
       class ProcessProgress < TencentCloud::Common::AbstractModel
-        # @param Status: 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+        # @param Status: <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
         # @type Status: String
-        # @param Percent: 进度信息
+        # @param Percent: <p>进度信息</p>
         # @type Percent: Integer
-        # @param StepAll: 总的步骤数
+        # @param StepAll: <p>总的步骤数</p>
         # @type StepAll: Integer
-        # @param StepNow: 当前进行的步骤
+        # @param StepNow: <p>当前进行的步骤</p>
         # @type StepNow: Integer
-        # @param Message: 当前步骤输出提示信息
+        # @param Message: <p>当前步骤输出提示信息</p>
         # @type Message: String
-        # @param Steps: 步骤信息
+        # @param Steps: <p>步骤信息</p>
         # @type Steps: Array
 
         attr_accessor :Status, :Percent, :StepAll, :StepNow, :Message, :Steps
@@ -7312,6 +7561,26 @@ module TencentCloud
         end
       end
 
+      # 账号信息
+      class SourceAccountItem < TencentCloud::Common::AbstractModel
+        # @param Account: <p>账号</p>
+        # @type Account: String
+        # @param Grants: <p>权限</p>
+        # @type Grants: String
+
+        attr_accessor :Account, :Grants
+
+        def initialize(account=nil, grants=nil)
+          @Account = account
+          @Grants = grants
+        end
+
+        def deserialize(params)
+          @Account = params['Account']
+          @Grants = params['Grants']
+        end
+      end
+
       # StartCompare请求参数结构体
       class StartCompareRequest < TencentCloud::Common::AbstractModel
         # @param JobId: 迁移任务 ID，可通过 [DescribeMigrationJobs](https://cloud.tencent.com/document/product/571/82084) 接口获取。
@@ -7902,20 +8171,30 @@ module TencentCloud
 
       # 订阅校验任务的提示信息
       class SubscribeCheckStepTip < TencentCloud::Common::AbstractModel
-        # @param Message: 错误或告警的详细信息
+        # @param Code: <p>错误码</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Code: String
+        # @param Message: <p>错误或告警的详细信息</p>
         # @type Message: String
-        # @param HelpDoc: 帮助文档
+        # @param Solution: <p>解决方式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Solution: String
+        # @param HelpDoc: <p>帮助文档</p>
         # @type HelpDoc: String
 
-        attr_accessor :Message, :HelpDoc
+        attr_accessor :Code, :Message, :Solution, :HelpDoc
 
-        def initialize(message=nil, helpdoc=nil)
+        def initialize(code=nil, message=nil, solution=nil, helpdoc=nil)
+          @Code = code
           @Message = message
+          @Solution = solution
           @HelpDoc = helpdoc
         end
 
         def deserialize(params)
+          @Code = params['Code']
           @Message = params['Message']
+          @Solution = params['Solution']
           @HelpDoc = params['HelpDoc']
         end
       end
@@ -7934,7 +8213,7 @@ module TencentCloud
         # @type InstanceId: String
         # @param InstanceStatus: <p>云数据库状态：running 运行中，isolated 已隔离，offline 已下线。如果不是云上，此值为空</p>
         # @type InstanceStatus: String
-        # @param Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng</p>
+        # @param Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         # @type Status: String
         # @param SubsStatus: <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
         # @type SubsStatus: String
@@ -7970,10 +8249,31 @@ module TencentCloud
         # @type InstanceClass: String
         # @param ConsumerRoutePhase: <p>新版订阅消费端路由阶段</p>
         # @type ConsumerRoutePhase: String
+        # @param SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcShardCount: Integer
+        # @param BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BilledShardCount: Integer
+        # @param NextBilledShardCount: <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextBilledShardCount: Integer
+        # @param NextBilledShardTime: <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextBilledShardTime: String
+        # @param PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PurchaseMode: String
+        # @param PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PendingPaymentExpireTime: String
+        # @param HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasUnpaidOrder: Boolean
 
-        attr_accessor :SubscribeId, :SubscribeName, :Topic, :Product, :InstanceId, :InstanceStatus, :Status, :SubsStatus, :ModifyTime, :CreateTime, :IsolateTime, :ExpireTime, :OfflineTime, :PayType, :AutoRenewFlag, :Region, :AccessType, :Endpoints, :SubscribeVersion, :Tags, :Errors, :InstanceClass, :ConsumerRoutePhase
+        attr_accessor :SubscribeId, :SubscribeName, :Topic, :Product, :InstanceId, :InstanceStatus, :Status, :SubsStatus, :ModifyTime, :CreateTime, :IsolateTime, :ExpireTime, :OfflineTime, :PayType, :AutoRenewFlag, :Region, :AccessType, :Endpoints, :SubscribeVersion, :Tags, :Errors, :InstanceClass, :ConsumerRoutePhase, :SrcShardCount, :BilledShardCount, :NextBilledShardCount, :NextBilledShardTime, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder
 
-        def initialize(subscribeid=nil, subscribename=nil, topic=nil, product=nil, instanceid=nil, instancestatus=nil, status=nil, subsstatus=nil, modifytime=nil, createtime=nil, isolatetime=nil, expiretime=nil, offlinetime=nil, paytype=nil, autorenewflag=nil, region=nil, accesstype=nil, endpoints=nil, subscribeversion=nil, tags=nil, errors=nil, instanceclass=nil, consumerroutephase=nil)
+        def initialize(subscribeid=nil, subscribename=nil, topic=nil, product=nil, instanceid=nil, instancestatus=nil, status=nil, subsstatus=nil, modifytime=nil, createtime=nil, isolatetime=nil, expiretime=nil, offlinetime=nil, paytype=nil, autorenewflag=nil, region=nil, accesstype=nil, endpoints=nil, subscribeversion=nil, tags=nil, errors=nil, instanceclass=nil, consumerroutephase=nil, srcshardcount=nil, billedshardcount=nil, nextbilledshardcount=nil, nextbilledshardtime=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil)
           @SubscribeId = subscribeid
           @SubscribeName = subscribename
           @Topic = topic
@@ -7997,6 +8297,13 @@ module TencentCloud
           @Errors = errors
           @InstanceClass = instanceclass
           @ConsumerRoutePhase = consumerroutephase
+          @SrcShardCount = srcshardcount
+          @BilledShardCount = billedshardcount
+          @NextBilledShardCount = nextbilledshardcount
+          @NextBilledShardTime = nextbilledshardtime
+          @PurchaseMode = purchasemode
+          @PendingPaymentExpireTime = pendingpaymentexpiretime
+          @HasUnpaidOrder = hasunpaidorder
         end
 
         def deserialize(params)
@@ -8044,6 +8351,13 @@ module TencentCloud
           end
           @InstanceClass = params['InstanceClass']
           @ConsumerRoutePhase = params['ConsumerRoutePhase']
+          @SrcShardCount = params['SrcShardCount']
+          @BilledShardCount = params['BilledShardCount']
+          @NextBilledShardCount = params['NextBilledShardCount']
+          @NextBilledShardTime = params['NextBilledShardTime']
+          @PurchaseMode = params['PurchaseMode']
+          @PendingPaymentExpireTime = params['PendingPaymentExpireTime']
+          @HasUnpaidOrder = params['HasUnpaidOrder']
         end
       end
 
@@ -8164,10 +8478,12 @@ module TencentCloud
         # @type CauseOfCompareDisable: String
         # @param ErrInfo: <p>任务的错误和解决方案信息</p>
         # @type ErrInfo: :class:`Tencentcloud::Dts.v20211206.models.ErrInfo`
+        # @param CauseOfSwapDisable: <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+        # @type CauseOfSwapDisable: String
 
-        attr_accessor :StepAll, :StepNow, :Progress, :CurrentStepProgress, :MasterSlaveDistance, :SecondsBehindMaster, :Message, :StepInfos, :CauseOfCompareDisable, :ErrInfo
+        attr_accessor :StepAll, :StepNow, :Progress, :CurrentStepProgress, :MasterSlaveDistance, :SecondsBehindMaster, :Message, :StepInfos, :CauseOfCompareDisable, :ErrInfo, :CauseOfSwapDisable
 
-        def initialize(stepall=nil, stepnow=nil, progress=nil, currentstepprogress=nil, masterslavedistance=nil, secondsbehindmaster=nil, message=nil, stepinfos=nil, causeofcomparedisable=nil, errinfo=nil)
+        def initialize(stepall=nil, stepnow=nil, progress=nil, currentstepprogress=nil, masterslavedistance=nil, secondsbehindmaster=nil, message=nil, stepinfos=nil, causeofcomparedisable=nil, errinfo=nil, causeofswapdisable=nil)
           @StepAll = stepall
           @StepNow = stepnow
           @Progress = progress
@@ -8178,6 +8494,7 @@ module TencentCloud
           @StepInfos = stepinfos
           @CauseOfCompareDisable = causeofcomparedisable
           @ErrInfo = errinfo
+          @CauseOfSwapDisable = causeofswapdisable
         end
 
         def deserialize(params)
@@ -8201,6 +8518,7 @@ module TencentCloud
             @ErrInfo = ErrInfo.new
             @ErrInfo.deserialize(params['ErrInfo'])
           end
+          @CauseOfSwapDisable = params['CauseOfSwapDisable']
         end
       end
 
@@ -8216,9 +8534,9 @@ module TencentCloud
         # @type RunMode: String
         # @param ExpectRunTime: <p>期待运行时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         # @type ExpectRunTime: String
-        # @param AllActions: <p>支持的所有操作</p>
+        # @param AllActions: <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
         # @type AllActions: Array
-        # @param Actions: <p>当前状态能进行的操作</p>
+        # @param Actions: <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Actions: Array
         # @param Options: <p>同步选项</p>
@@ -8257,7 +8575,7 @@ module TencentCloud
         # @type CreateTime: String
         # @param StartTime: <p>开始时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         # @type StartTime: String
-        # @param Status: <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+        # @param Status: <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
         # @type Status: String
         # @param EndTime: <p>结束时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         # @type EndTime: String
@@ -8265,7 +8583,7 @@ module TencentCloud
         # @type Tags: Array
         # @param Detail: <p>同步任务运行步骤信息</p>
         # @type Detail: :class:`Tencentcloud::Dts.v20211206.models.SyncDetailInfo`
-        # @param TradeStatus: <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+        # @param TradeStatus: <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
         # @type TradeStatus: String
         # @param InstanceClass: <p>同步链路规格，如micro,small,medium,large</p>
         # @type InstanceClass: String
@@ -8279,10 +8597,39 @@ module TencentCloud
         # @type AutoRetryTimeRangeMinutes: Integer
         # @param DumperResumeCtrl: <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
         # @type DumperResumeCtrl: String
+        # @param SyncTopology: <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+        # @type SyncTopology: String
+        # @param GroupId: <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+        # @type GroupId: String
+        # @param GroupMembers: <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+        # @type GroupMembers: Array
+        # @param GroupMemberType: <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+        # @type GroupMemberType: String
+        # @param SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcShardCount: Integer
+        # @param BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BilledShardCount: Integer
+        # @param NextBilledShardCount: <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextBilledShardCount: Integer
+        # @param NextBilledShardTime: <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextBilledShardTime: String
+        # @param PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PurchaseMode: String
+        # @param PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PendingPaymentExpireTime: String
+        # @param HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasUnpaidOrder: Boolean
 
-        attr_accessor :JobId, :JobName, :PayMode, :RunMode, :ExpectRunTime, :AllActions, :Actions, :Options, :Objects, :Specification, :ExpireTime, :SrcRegion, :SrcDatabaseType, :SrcAccessType, :SrcInfo, :SrcNodeType, :SrcInfos, :DstRegion, :DstDatabaseType, :DstAccessType, :DstInfo, :DstNodeType, :DstInfos, :CreateTime, :StartTime, :Status, :EndTime, :Tags, :Detail, :TradeStatus, :InstanceClass, :AutoRenew, :OfflineTime, :OptObjStatus, :AutoRetryTimeRangeMinutes, :DumperResumeCtrl
+        attr_accessor :JobId, :JobName, :PayMode, :RunMode, :ExpectRunTime, :AllActions, :Actions, :Options, :Objects, :Specification, :ExpireTime, :SrcRegion, :SrcDatabaseType, :SrcAccessType, :SrcInfo, :SrcNodeType, :SrcInfos, :DstRegion, :DstDatabaseType, :DstAccessType, :DstInfo, :DstNodeType, :DstInfos, :CreateTime, :StartTime, :Status, :EndTime, :Tags, :Detail, :TradeStatus, :InstanceClass, :AutoRenew, :OfflineTime, :OptObjStatus, :AutoRetryTimeRangeMinutes, :DumperResumeCtrl, :SyncTopology, :GroupId, :GroupMembers, :GroupMemberType, :SrcShardCount, :BilledShardCount, :NextBilledShardCount, :NextBilledShardTime, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder
 
-        def initialize(jobid=nil, jobname=nil, paymode=nil, runmode=nil, expectruntime=nil, allactions=nil, actions=nil, options=nil, objects=nil, specification=nil, expiretime=nil, srcregion=nil, srcdatabasetype=nil, srcaccesstype=nil, srcinfo=nil, srcnodetype=nil, srcinfos=nil, dstregion=nil, dstdatabasetype=nil, dstaccesstype=nil, dstinfo=nil, dstnodetype=nil, dstinfos=nil, createtime=nil, starttime=nil, status=nil, endtime=nil, tags=nil, detail=nil, tradestatus=nil, instanceclass=nil, autorenew=nil, offlinetime=nil, optobjstatus=nil, autoretrytimerangeminutes=nil, dumperresumectrl=nil)
+        def initialize(jobid=nil, jobname=nil, paymode=nil, runmode=nil, expectruntime=nil, allactions=nil, actions=nil, options=nil, objects=nil, specification=nil, expiretime=nil, srcregion=nil, srcdatabasetype=nil, srcaccesstype=nil, srcinfo=nil, srcnodetype=nil, srcinfos=nil, dstregion=nil, dstdatabasetype=nil, dstaccesstype=nil, dstinfo=nil, dstnodetype=nil, dstinfos=nil, createtime=nil, starttime=nil, status=nil, endtime=nil, tags=nil, detail=nil, tradestatus=nil, instanceclass=nil, autorenew=nil, offlinetime=nil, optobjstatus=nil, autoretrytimerangeminutes=nil, dumperresumectrl=nil, synctopology=nil, groupid=nil, groupmembers=nil, groupmembertype=nil, srcshardcount=nil, billedshardcount=nil, nextbilledshardcount=nil, nextbilledshardtime=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil)
           @JobId = jobid
           @JobName = jobname
           @PayMode = paymode
@@ -8319,6 +8666,17 @@ module TencentCloud
           @OptObjStatus = optobjstatus
           @AutoRetryTimeRangeMinutes = autoretrytimerangeminutes
           @DumperResumeCtrl = dumperresumectrl
+          @SyncTopology = synctopology
+          @GroupId = groupid
+          @GroupMembers = groupmembers
+          @GroupMemberType = groupmembertype
+          @SrcShardCount = srcshardcount
+          @BilledShardCount = billedshardcount
+          @NextBilledShardCount = nextbilledshardcount
+          @NextBilledShardTime = nextbilledshardtime
+          @PurchaseMode = purchasemode
+          @PendingPaymentExpireTime = pendingpaymentexpiretime
+          @HasUnpaidOrder = hasunpaidorder
         end
 
         def deserialize(params)
@@ -8386,6 +8744,24 @@ module TencentCloud
           @OptObjStatus = params['OptObjStatus']
           @AutoRetryTimeRangeMinutes = params['AutoRetryTimeRangeMinutes']
           @DumperResumeCtrl = params['DumperResumeCtrl']
+          @SyncTopology = params['SyncTopology']
+          @GroupId = params['GroupId']
+          unless params['GroupMembers'].nil?
+            @GroupMembers = []
+            params['GroupMembers'].each do |i|
+              syncjobinfo_tmp = SyncJobInfo.new
+              syncjobinfo_tmp.deserialize(i)
+              @GroupMembers << syncjobinfo_tmp
+            end
+          end
+          @GroupMemberType = params['GroupMemberType']
+          @SrcShardCount = params['SrcShardCount']
+          @BilledShardCount = params['BilledShardCount']
+          @NextBilledShardCount = params['NextBilledShardCount']
+          @NextBilledShardTime = params['NextBilledShardTime']
+          @PurchaseMode = params['PurchaseMode']
+          @PendingPaymentExpireTime = params['PendingPaymentExpireTime']
+          @HasUnpaidOrder = params['HasUnpaidOrder']
         end
       end
 
@@ -8576,7 +8952,7 @@ module TencentCloud
         # @type LastDealName: String
         # @param InstanceClass: <p>实例规格，包括：micro、small、medium、large、xlarge、2xlarge等</p>
         # @type InstanceClass: String
-        # @param TradeStatus: <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)</p>
+        # @param TradeStatus: <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)、pendingPayment(待支付)</p>
         # @type TradeStatus: String
         # @param ExpireTime: <p>到期时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         # @type ExpireTime: String

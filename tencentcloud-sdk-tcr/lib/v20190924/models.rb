@@ -7341,25 +7341,28 @@ module TencentCloud
 
       # 同步规则
       class ReplicationRule < TencentCloud::Common::AbstractModel
-        # @param Name: 同步规则名称
+        # @param Name: <p>同步规则名称</p>
         # @type Name: String
-        # @param DestNamespace: 目标命名空间
+        # @param DestNamespace: <p>目标命名空间</p>
         # @type DestNamespace: String
-        # @param Override: 是否覆盖
+        # @param Override: <p>是否覆盖</p>
         # @type Override: Boolean
-        # @param Filters: 同步过滤条件
+        # @param Filters: <p>同步过滤条件</p>
         # @type Filters: Array
-        # @param Deletion: 是否同步删除事件
+        # @param Deletion: <p>是否同步删除事件</p>
         # @type Deletion: Boolean
+        # @param Enabled: <p>是否开启配置</p>
+        # @type Enabled: Boolean
 
-        attr_accessor :Name, :DestNamespace, :Override, :Filters, :Deletion
+        attr_accessor :Name, :DestNamespace, :Override, :Filters, :Deletion, :Enabled
 
-        def initialize(name=nil, destnamespace=nil, override=nil, filters=nil, deletion=nil)
+        def initialize(name=nil, destnamespace=nil, override=nil, filters=nil, deletion=nil, enabled=nil)
           @Name = name
           @DestNamespace = destnamespace
           @Override = override
           @Filters = filters
           @Deletion = deletion
+          @Enabled = enabled
         end
 
         def deserialize(params)
@@ -7375,6 +7378,7 @@ module TencentCloud
             end
           end
           @Deletion = params['Deletion']
+          @Enabled = params['Enabled']
         end
       end
 

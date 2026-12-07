@@ -8760,7 +8760,7 @@ module TencentCloud
         # @type EnableImageCrop: Boolean
         # @param EnableOnlyDetectBorder: <p>是否只返回检测框，默认false</p>
         # @type EnableOnlyDetectBorder: Boolean
-        # @param UseNewModel: <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>默认true</p>
+        # @param UseNewModel: <p>模型选择，默认true<br>true:  使用hunyuan多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）<br>false: 使用youtu模型(结构化信息更全面，但手写答案坐标精度一般)</p>
         # @type UseNewModel: Boolean
         # @param AllowCrossColumn: <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
         # @type AllowCrossColumn: Boolean
@@ -15340,14 +15340,20 @@ module TencentCloud
         # @type LrName: String
         # @param IdNum: <p>注册登记证件号码</p>
         # @type IdNum: String
+        # @param EncryptedBody: <p>请求体被加密后的密文（Base64 编码）。支持将 CreditCode、EntName、LrName、IdNum 中任意一个、多个或全部字段组成 JSON 后整包加密。启用加密时，本参数与 Encryption 均必填；已加密字段在外层传 &quot;&quot;，其余字段在外层传明文。不加密时无需传入。 示例值：/9j/cpA8uWgtLjDSY.....HmPx1Lt1A==</p>
+        # @type EncryptedBody: String
+        # @param Encryption: <p>敏感数据加密信息，具体结构见左侧链接。对四要素中任意一个、多个或全部字段进行加密时，本参数与 EncryptedBody 均必填；不加密时无需传入。</p>
+        # @type Encryption: :class:`Tencentcloud::Ocr.v20181119.models.Encryption`
 
-        attr_accessor :CreditCode, :EntName, :LrName, :IdNum
+        attr_accessor :CreditCode, :EntName, :LrName, :IdNum, :EncryptedBody, :Encryption
 
-        def initialize(creditcode=nil, entname=nil, lrname=nil, idnum=nil)
+        def initialize(creditcode=nil, entname=nil, lrname=nil, idnum=nil, encryptedbody=nil, encryption=nil)
           @CreditCode = creditcode
           @EntName = entname
           @LrName = lrname
           @IdNum = idnum
+          @EncryptedBody = encryptedbody
+          @Encryption = encryption
         end
 
         def deserialize(params)
@@ -15355,6 +15361,11 @@ module TencentCloud
           @EntName = params['EntName']
           @LrName = params['LrName']
           @IdNum = params['IdNum']
+          @EncryptedBody = params['EncryptedBody']
+          unless params['Encryption'].nil?
+            @Encryption = Encryption.new
+            @Encryption.deserialize(params['Encryption'])
+          end
         end
       end
 

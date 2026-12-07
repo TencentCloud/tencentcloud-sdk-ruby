@@ -5700,6 +5700,85 @@ module TencentCloud
         end
       end
 
+      # DescribePlatformHTTPServiceCachePurgeTask请求参数结构体
+      class DescribePlatformHTTPServiceCachePurgeTaskRequest < TencentCloud::Common::AbstractModel
+        # @param PlatformId: <p>平台id</p>
+        # @type PlatformId: String
+        # @param Domain: <p>HTTPService域名</p>
+        # @type Domain: String
+        # @param CacheType: <p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+        # @type CacheType: String
+        # @param TaskId: <p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>
+        # @type TaskId: String
+        # @param PurgeType: <p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>
+        # @type PurgeType: String
+        # @param StartTime: <p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+        # @type StartTime: String
+        # @param EndTime: <p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+        # @type EndTime: String
+        # @param Offset: <p>分页偏移量。默认 0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>分页限制。默认20，最大值1000</p>
+        # @type Limit: Integer
+
+        attr_accessor :PlatformId, :Domain, :CacheType, :TaskId, :PurgeType, :StartTime, :EndTime, :Offset, :Limit
+
+        def initialize(platformid=nil, domain=nil, cachetype=nil, taskid=nil, purgetype=nil, starttime=nil, endtime=nil, offset=nil, limit=nil)
+          @PlatformId = platformid
+          @Domain = domain
+          @CacheType = cachetype
+          @TaskId = taskid
+          @PurgeType = purgetype
+          @StartTime = starttime
+          @EndTime = endtime
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @PlatformId = params['PlatformId']
+          @Domain = params['Domain']
+          @CacheType = params['CacheType']
+          @TaskId = params['TaskId']
+          @PurgeType = params['PurgeType']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribePlatformHTTPServiceCachePurgeTask返回参数结构体
+      class DescribePlatformHTTPServiceCachePurgeTaskResponse < TencentCloud::Common::AbstractModel
+        # @param Tasks: <p>任务列表</p>
+        # @type Tasks: Array
+        # @param TotalCount: <p>域名总数，分页查询使用总数判断是否已经拉取到所有数据</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Tasks, :TotalCount, :RequestId
+
+        def initialize(tasks=nil, totalcount=nil, requestid=nil)
+          @Tasks = tasks
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Tasks'].nil?
+            @Tasks = []
+            params['Tasks'].each do |i|
+              httpservicecachepurgetask_tmp = HTTPServiceCachePurgeTask.new
+              httpservicecachepurgetask_tmp.deserialize(i)
+              @Tasks << httpservicecachepurgetask_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribePlatformHTTPServiceRoute请求参数结构体
       class DescribePlatformHTTPServiceRouteRequest < TencentCloud::Common::AbstractModel
         # @param PlatformId: <p>平台id</p>
@@ -8171,18 +8250,21 @@ module TencentCloud
         end
       end
 
-      # HTTPService 路由扩展字段
+      # HTTPService 路由扩展字段，支持自定义headers、缓存配置、安全防护配置
       class HTTPServiceExtension < TencentCloud::Common::AbstractModel
         # @param HeadersHandler: <p>添加请求头列表</p>
         # @type HeadersHandler: :class:`Tencentcloud::Tcb.v20180608.models.HTTPServiceHeadersHandler`
         # @param Cache: <p>HTTPService 缓存配置，仅限自定义域名配置。包含Cache 节点缓存 / MaxAge 浏览器缓存 / CacheKey 自定义缓存键</p>
         # @type Cache: :class:`Tencentcloud::Tcb.v20180608.models.HTTPServiceCacheSet`
+        # @param Security: <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+        # @type Security: :class:`Tencentcloud::Tcb.v20180608.models.HTTPServiceSecuritySet`
 
-        attr_accessor :HeadersHandler, :Cache
+        attr_accessor :HeadersHandler, :Cache, :Security
 
-        def initialize(headershandler=nil, cache=nil)
+        def initialize(headershandler=nil, cache=nil, security=nil)
           @HeadersHandler = headershandler
           @Cache = cache
+          @Security = security
         end
 
         def deserialize(params)
@@ -8193,6 +8275,10 @@ module TencentCloud
           unless params['Cache'].nil?
             @Cache = HTTPServiceCacheSet.new
             @Cache.deserialize(params['Cache'])
+          end
+          unless params['Security'].nil?
+            @Security = HTTPServiceSecuritySet.new
+            @Security.deserialize(params['Security'])
           end
         end
       end
@@ -8283,7 +8369,7 @@ module TencentCloud
       class HTTPServiceQPSPerClient < TencentCloud::Common::AbstractModel
         # @param LimitBy: <p>客户端维度限频标识。限制当前资源被单个客户端调用的频率，客户端标识支持 用户ID（UserID） 或 客户端 IP（ClientIP）。UserID 包括 云开发用户 ID 或 微信 openid，如果请求无 UserID 信息，则不会限制。</p><p>枚举值：</p><ul><li>UserID： 云开发用户 ID 或 微信 openid</li><li>ClientIP： 客户端ip</li></ul>
         # @type LimitBy: String
-        # @param LimitValue: <p>限制QPS值，每秒请求次数</p>
+        # @param LimitValue: <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
         # @type LimitValue: Integer
 
         attr_accessor :LimitBy, :LimitValue
@@ -8439,9 +8525,9 @@ module TencentCloud
 
       # 云开发路由限频策略
       class HTTPServiceRouteQPSPolicy < TencentCloud::Common::AbstractModel
-        # @param QPSTotal: QPS值，每秒请求次数
+        # @param QPSTotal: <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
         # @type QPSTotal: Integer
-        # @param QPSPerClient: 客户端限频配置
+        # @param QPSPerClient: <p>客户端限频配置</p>
         # @type QPSPerClient: :class:`Tencentcloud::Tcb.v20180608.models.HTTPServiceQPSPerClient`
 
         attr_accessor :QPSTotal, :QPSPerClient
@@ -8462,9 +8548,9 @@ module TencentCloud
 
       # HTTPService缓存规则匹配条件（必填）
       class HTTPServiceRuleCondition < TencentCloud::Common::AbstractModel
-        # @param Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>url_path： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>file_extension： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>full_uri： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
+        # @param Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FILE_EXTENSION： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
         # @type Target: String
-        # @param MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>prefix：  前缀匹配</li><li>suffix： 后缀匹配</li><li>contains： 包含匹配</li><li>exact： 精确匹配</li></ul>
+        # @param MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
         # @type MatchType: String
         # @param Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
         # @type Values: Array
@@ -8481,6 +8567,102 @@ module TencentCloud
           @Target = params['Target']
           @MatchType = params['MatchType']
           @Values = params['Values']
+        end
+      end
+
+      # HTTPServiceSecurityRule 安全规则条目
+      class HTTPServiceSecurityRule < TencentCloud::Common::AbstractModel
+        # @param Description: <p>前端自定义描述，最多 128 字节</p>
+        # @type Description: String
+        # @param Enable: <p>规则开关：nil/true 启用，false 禁用</p>
+        # @type Enable: Boolean
+        # @param RuleType: <p>规则类型</p><p>枚举值：</p><ul><li>BASIC： 基础防护</li><li>PRECISE： 精确匹配防护</li></ul><p>默认值：BASIC</p>
+        # @type RuleType: String
+        # @param Action: <p>处置动作</p><p>枚举值：</p><ul><li>DENY： 拦截</li><li>OBSERVE： 观察</li><li>ALLOW： 放行</li></ul><p>默认值：DENY</p>
+        # @type Action: String
+        # @param Priority: <p>规则优先级，仅 PRECISE 支持 Priority，数值越小优先级越高；同优先级按动作顺序 OBSERVE&gt;ALLOW&gt;DENY</p><p>取值范围：[0, 100]</p><p>默认值：0</p>
+        # @type Priority: Integer
+        # @param Conditions: <p>基础防护与精确匹配统一条件结构；BASIC 仅允许 1 条，PRECISE 最多 20 条</p>
+        # @type Conditions: Array
+
+        attr_accessor :Description, :Enable, :RuleType, :Action, :Priority, :Conditions
+
+        def initialize(description=nil, enable=nil, ruletype=nil, action=nil, priority=nil, conditions=nil)
+          @Description = description
+          @Enable = enable
+          @RuleType = ruletype
+          @Action = action
+          @Priority = priority
+          @Conditions = conditions
+        end
+
+        def deserialize(params)
+          @Description = params['Description']
+          @Enable = params['Enable']
+          @RuleType = params['RuleType']
+          @Action = params['Action']
+          @Priority = params['Priority']
+          unless params['Conditions'].nil?
+            @Conditions = []
+            params['Conditions'].each do |i|
+              httpservicesecurityrulecondition_tmp = HTTPServiceSecurityRuleCondition.new
+              httpservicesecurityrulecondition_tmp.deserialize(i)
+              @Conditions << httpservicesecurityrulecondition_tmp
+            end
+          end
+        end
+      end
+
+      # HTTPService安全规则匹配条件（必填）
+      class HTTPServiceSecurityRuleCondition < TencentCloud::Common::AbstractModel
+        # @param Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+        # @type Target: String
+        # @param Key: <p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+        # @type Key: String
+        # @param MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
+        # @type MatchType: String
+        # @param Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        # @type Values: Array
+
+        attr_accessor :Target, :Key, :MatchType, :Values
+
+        def initialize(target=nil, key=nil, matchtype=nil, values=nil)
+          @Target = target
+          @Key = key
+          @MatchType = matchtype
+          @Values = values
+        end
+
+        def deserialize(params)
+          @Target = params['Target']
+          @Key = params['Key']
+          @MatchType = params['MatchType']
+          @Values = params['Values']
+        end
+      end
+
+      # HTTPServiceSecuritySet 安全防控配置（域名维度）。
+      # 承载三类安全能力：RefererControl 防盗链 / IPControl IP 黑白名单 / UAControl UA 过滤。
+      # 仅支持自定义域名；Rules 按数组顺序为优先级顺序，Rules[n-1] 优先级最高（命中即短路后续规则）。
+      class HTTPServiceSecuritySet < TencentCloud::Common::AbstractModel
+        # @param Rules: <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+        # @type Rules: Array
+
+        attr_accessor :Rules
+
+        def initialize(rules=nil)
+          @Rules = rules
+        end
+
+        def deserialize(params)
+          unless params['Rules'].nil?
+            @Rules = []
+            params['Rules'].each do |i|
+              httpservicesecurityrule_tmp = HTTPServiceSecurityRule.new
+              httpservicesecurityrule_tmp.deserialize(i)
+              @Rules << httpservicesecurityrule_tmp
+            end
+          end
         end
       end
 
@@ -11605,6 +11787,62 @@ module TencentCloud
 
       # PurgeHTTPServiceCache返回参数结构体
       class PurgeHTTPServiceCacheResponse < TencentCloud::Common::AbstractModel
+        # @param CacheType: <p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>
+        # @type CacheType: String
+        # @param TaskId: <p>刷新任务ID</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CacheType, :TaskId, :RequestId
+
+        def initialize(cachetype=nil, taskid=nil, requestid=nil)
+          @CacheType = cachetype
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @CacheType = params['CacheType']
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # PurgePlatformHTTPServiceCache请求参数结构体
+      class PurgePlatformHTTPServiceCacheRequest < TencentCloud::Common::AbstractModel
+        # @param PlatformId: <p>平台id</p>
+        # @type PlatformId: String
+        # @param Domain: <p>HTTPService域名</p>
+        # @type Domain: String
+        # @param Targets: <p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>
+        # @type Targets: Array
+        # @param CacheType: <p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+        # @type CacheType: String
+        # @param PurgeType: <p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>
+        # @type PurgeType: String
+
+        attr_accessor :PlatformId, :Domain, :Targets, :CacheType, :PurgeType
+
+        def initialize(platformid=nil, domain=nil, targets=nil, cachetype=nil, purgetype=nil)
+          @PlatformId = platformid
+          @Domain = domain
+          @Targets = targets
+          @CacheType = cachetype
+          @PurgeType = purgetype
+        end
+
+        def deserialize(params)
+          @PlatformId = params['PlatformId']
+          @Domain = params['Domain']
+          @Targets = params['Targets']
+          @CacheType = params['CacheType']
+          @PurgeType = params['PurgeType']
+        end
+      end
+
+      # PurgePlatformHTTPServiceCache返回参数结构体
+      class PurgePlatformHTTPServiceCacheResponse < TencentCloud::Common::AbstractModel
         # @param CacheType: <p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>
         # @type CacheType: String
         # @param TaskId: <p>刷新任务ID</p>

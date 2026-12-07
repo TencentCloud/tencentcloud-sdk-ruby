@@ -1360,8 +1360,8 @@ module TencentCloud
 
         attr_accessor :ConfigId, :ConfigName, :ConfigPath, :ConfigDesc, :ConfigTags, :ConfigPipeline, :ConfigCreateTime, :ConfigUpdateTime, :ConfigSchema, :ConfigAssociatedGroups, :ConfigAssociatedGroupList, :FilebeatConfigEnable, :FilebeatCloseTimeout, :FilebeatIgnoreOlder, :FilebeatHarvesterLimit, :FilebeatCloseInactive, :FilebeatCleanInactive, :CustomMultilinePattern
         extend Gem::Deprecate
-        deprecate :ConfigAssociatedGroups, :none, 2026, 10
-        deprecate :ConfigAssociatedGroups=, :none, 2026, 10
+        deprecate :ConfigAssociatedGroups, :none, 2026, 12
+        deprecate :ConfigAssociatedGroups=, :none, 2026, 12
 
         def initialize(configid=nil, configname=nil, configpath=nil, configdesc=nil, configtags=nil, configpipeline=nil, configcreatetime=nil, configupdatetime=nil, configschema=nil, configassociatedgroups=nil, configassociatedgrouplist=nil, filebeatconfigenable=nil, filebeatclosetimeout=nil, filebeatignoreolder=nil, filebeatharvesterlimit=nil, filebeatcloseinactive=nil, filebeatcleaninactive=nil, custommultilinepattern=nil)
           @ConfigId = configid
@@ -2514,122 +2514,191 @@ module TencentCloud
 
       # 获取部署组
       class ContainerGroupDeploy < TencentCloud::Common::AbstractModel
-        # @param GroupId: 部署组id
+        # @param GroupId: <p>部署组id</p>
         # @type GroupId: String
-        # @param GroupName: 分组名称
+        # @param GroupName: <p>分组名称</p>
         # @type GroupName: String
-        # @param InstanceNum: 实例总数
+        # @param InstanceNum: <p>实例总数</p>
         # @type InstanceNum: Integer
-        # @param CurrentNum: 已启动实例总数
+        # @param CurrentNum: <p>已启动实例总数</p>
         # @type CurrentNum: Integer
-        # @param Server: 镜像server
+        # @param Server: <p>镜像server</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Server: String
-        # @param Reponame: 镜像名，如/tsf/nginx
+        # @param Reponame: <p>无</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Reponame: String
-        # @param TagName: 镜像版本名称
+        # @param TagName: <p>镜像版本名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TagName: String
-        # @param CpuRequest: 业务容器初始分配的 CPU 核数，对应 K8S request
+        # @param CpuRequest: <p>业务容器初始分配的 CPU 核数，对应 K8S request</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CpuRequest: String
-        # @param CpuLimit: 业务容器最大分配的 CPU 核数，对应 K8S limit
+        # @param CpuLimit: <p>业务容器最大分配的 CPU 核数，对应 K8S limit</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CpuLimit: String
-        # @param MemRequest: 业务容器初始分配的内存 MiB 数，对应 K8S request
+        # @param MemRequest: <p>业务容器初始分配的内存 MiB 数，对应 K8S request</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MemRequest: String
-        # @param MemLimit: 业务容器最大分配的内存 MiB 数，对应 K8S limit
+        # @param MemLimit: <p>业务容器最大分配的内存 MiB 数，对应 K8S limit</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MemLimit: String
-        # @param AccessType: 0:公网 1:集群内访问 2：NodePort
+        # @param AccessType: <p>0:公网 1:集群内访问 2：NodePort</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AccessType: Integer
-        # @param ProtocolPorts: 端口映射
+        # @param ProtocolPorts: <p>端口映射</p>
         # @type ProtocolPorts: Array
-        # @param UpdateType: 更新方式：0:快速更新 1:滚动更新
+        # @param UpdateType: <p>更新方式：0:快速更新 1:滚动更新</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UpdateType: Integer
-        # @param UpdateIvl: 更新间隔,单位秒
+        # @param UpdateIvl: <p>更新间隔,单位秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UpdateIvl: Integer
-        # @param JvmOpts: jvm参数
+        # @param JvmOpts: <p>jvm参数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type JvmOpts: String
-        # @param SubnetId: 子网id
+        # @param SubnetId: <p>子网id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SubnetId: String
-        # @param AgentCpuRequest: agent容器初始分配的 CPU 核数，对应 K8S request
+        # @param AgentCpuRequest: <p>agent容器初始分配的 CPU 核数，对应 K8S request</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AgentCpuRequest: String
-        # @param AgentCpuLimit: agent容器最大分配的 CPU 核数，对应 K8S limit
+        # @param AgentCpuLimit: <p>agent容器最大分配的 CPU 核数，对应 K8S limit</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AgentCpuLimit: String
-        # @param AgentMemRequest: agent容器初始分配的内存 MiB 数，对应 K8S request
+        # @param AgentMemRequest: <p>agent容器初始分配的内存 MiB 数，对应 K8S request</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AgentMemRequest: String
-        # @param AgentMemLimit: agent容器最大分配的内存 MiB 数，对应 K8S limit
+        # @param AgentMemLimit: <p>agent容器最大分配的内存 MiB 数，对应 K8S limit</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AgentMemLimit: String
-        # @param IstioCpuRequest: istioproxy容器初始分配的 CPU 核数，对应 K8S request
+        # @param IstioCpuRequest: <p>istioproxy容器初始分配的 CPU 核数，对应 K8S request</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IstioCpuRequest: String
-        # @param IstioCpuLimit: istioproxy容器最大分配的 CPU 核数，对应 K8S limit
+        # @param IstioCpuLimit: <p>istioproxy容器最大分配的 CPU 核数，对应 K8S limit</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IstioCpuLimit: String
-        # @param IstioMemRequest: istioproxy容器初始分配的内存 MiB 数，对应 K8S request
+        # @param IstioMemRequest: <p>istioproxy容器初始分配的内存 MiB 数，对应 K8S request</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IstioMemRequest: String
-        # @param IstioMemLimit: istioproxy容器最大分配的内存 MiB 数，对应 K8S limit
+        # @param IstioMemLimit: <p>istioproxy容器最大分配的内存 MiB 数，对应 K8S limit</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IstioMemLimit: String
-        # @param Envs: 部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。
+        # @param Envs: <p>部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Envs: Array
-        # @param HealthCheckSettings: 健康检查配置信息，若不指定该参数，则默认不设置健康检查。
+        # @param HealthCheckSettings: <p>健康检查配置信息，若不指定该参数，则默认不设置健康检查。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HealthCheckSettings: :class:`Tencentcloud::Tsf.v20180326.models.HealthCheckSettings`
-        # @param DeployAgent: 是否部署Agent容器
+        # @param DeployAgent: <p>是否部署Agent容器</p>
         # @type DeployAgent: Boolean
-        # @param Alias: 部署组备注
+        # @param Alias: <p>部署组备注</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Alias: String
-        # @param DisableService: 是否创建 k8s service
+        # @param DisableService: <p>是否创建 k8s service</p>
         # @type DisableService: Boolean
-        # @param HeadlessService: service 是否为 headless 类型
+        # @param HeadlessService: <p>service 是否为 headless 类型</p>
         # @type HeadlessService: Boolean
-        # @param TcrRepoInfo: TcrRepoInfo值
+        # @param TcrRepoInfo: <p>TcrRepoInfo值</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TcrRepoInfo: :class:`Tencentcloud::Tsf.v20180326.models.TcrRepoInfo`
-        # @param VolumeInfos: 数据卷信息，数组结构
+        # @param VolumeInfos: <p>数据卷信息，数组结构</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VolumeInfos: Array
-        # @param VolumeMountInfos: 数据卷挂载信息，list
+        # @param VolumeMountInfos: <p>数据卷挂载信息，list</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VolumeMountInfos: Array
-        # @param KubeInjectEnable: KubeInjectEnable值
+        # @param KubeInjectEnable: <p>KubeInjectEnable值</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type KubeInjectEnable: Boolean
-        # @param RepoType: 仓库类型 (person, tcr)
+        # @param RepoType: <p>仓库类型 (person, tcr)</p>
         # @type RepoType: String
-        # @param WarmupSetting: 预热配置设置
+        # @param WarmupSetting: <p>预热配置设置</p>
         # @type WarmupSetting: :class:`Tencentcloud::Tsf.v20180326.models.WarmupSetting`
-        # @param GatewayConfig: Envoy网关服务配置
+        # @param GatewayConfig: <p>Envoy网关服务配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GatewayConfig: :class:`Tencentcloud::Tsf.v20180326.models.GatewayConfig`
-        # @param ContainerName: 容器名称
+        # @param ContainerName: <p>容器名称</p>
         # @type ContainerName: String
-        # @param AdditionalContainerList: 附加容器列表
+        # @param AdditionalContainerList: <p>附加容器列表</p>
         # @type AdditionalContainerList: Array
-        # @param InternalContainerList: 内部容器列表
+        # @param InternalContainerList: <p>内部容器列表</p>
         # @type InternalContainerList: Array
-        # @param ServiceSettingList: service列表
+        # @param ServiceSettingList: <p>service列表</p>
         # @type ServiceSettingList: Array
+        # @param MeshSidecarVersion: <p>mesh版本选择</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MeshSidecarVersion: String
+        # @param ContainerKind: <p>工作负载类型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ContainerKind: String
+        # @param CpClusterId: <p>容器平台集群 ID；空则回落为 ClusterId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CpClusterId: String
+        # @param DeployDesc: <p>部署描述</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeployDesc: String
+        # @param ImagePullSecretList: <p>镜像拉取 Secret 名称列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ImagePullSecretList: Array
+        # @param K8sNamespaceName: <p>实际使用的 K8s 命名空间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type K8sNamespaceName: String
+        # @param ObservabilityConfig: <p>可观测配置（agent 资源、业务日志配置等）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ObservabilityConfig: :class:`Tencentcloud::Tsf.v20180326.models.ObservabilityConfig`
+        # @param Partition: <p>StatefulSet 滚动更新 partition</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Partition: Integer
+        # @param PodManagementPolicyType: <p>StatefulSet Pod 管理策略</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PodManagementPolicyType: String
+        # @param RepoNameFromDB: <p>DB 中镜像仓库名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RepoNameFromDB: String
+        # @param RestartPolicy: <p>Pod 重启策略</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RestartPolicy: String
+        # @param RunArg: <p>容器启动参数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RunArg: String
+        # @param RunCommand: <p>容器启动命令</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RunCommand: String
+        # @param ServiceGovernanceConfig: <p>服务治理配置（开关、类型、Mesh/Istio 等）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServiceGovernanceConfig: :class:`Tencentcloud::Tsf.v20180326.models.ServiceGovernanceConfig`
+        # @param StaticIpEnabled: <p>是否开启静态 IP</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StaticIpEnabled: Boolean
+        # @param TagNameFromDB: <p>DB 中镜像 tag</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TagNameFromDB: String
+        # @param TsfDefaultEnvs: <p>TSF 内置环境变量名列表（展示用）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TsfDefaultEnvs: Array
+        # @param UpdatedNum: <p>已更新实例数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdatedNum: Integer
+        # @param VolumeInfoList: <p>数据卷定义列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeInfoList: Array
+        # @param VolumeMountInfoList: <p>数据卷挂载列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VolumeMountInfoList: Array
+        # @param LifeCycleHookList: <p>生命周期钩子</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LifeCycleHookList: Array
+        # @param PrivilegeContainerEnable: <p>是否特权容器</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PrivilegeContainerEnable: Boolean
 
-        attr_accessor :GroupId, :GroupName, :InstanceNum, :CurrentNum, :Server, :Reponame, :TagName, :CpuRequest, :CpuLimit, :MemRequest, :MemLimit, :AccessType, :ProtocolPorts, :UpdateType, :UpdateIvl, :JvmOpts, :SubnetId, :AgentCpuRequest, :AgentCpuLimit, :AgentMemRequest, :AgentMemLimit, :IstioCpuRequest, :IstioCpuLimit, :IstioMemRequest, :IstioMemLimit, :Envs, :HealthCheckSettings, :DeployAgent, :Alias, :DisableService, :HeadlessService, :TcrRepoInfo, :VolumeInfos, :VolumeMountInfos, :KubeInjectEnable, :RepoType, :WarmupSetting, :GatewayConfig, :ContainerName, :AdditionalContainerList, :InternalContainerList, :ServiceSettingList
+        attr_accessor :GroupId, :GroupName, :InstanceNum, :CurrentNum, :Server, :Reponame, :TagName, :CpuRequest, :CpuLimit, :MemRequest, :MemLimit, :AccessType, :ProtocolPorts, :UpdateType, :UpdateIvl, :JvmOpts, :SubnetId, :AgentCpuRequest, :AgentCpuLimit, :AgentMemRequest, :AgentMemLimit, :IstioCpuRequest, :IstioCpuLimit, :IstioMemRequest, :IstioMemLimit, :Envs, :HealthCheckSettings, :DeployAgent, :Alias, :DisableService, :HeadlessService, :TcrRepoInfo, :VolumeInfos, :VolumeMountInfos, :KubeInjectEnable, :RepoType, :WarmupSetting, :GatewayConfig, :ContainerName, :AdditionalContainerList, :InternalContainerList, :ServiceSettingList, :MeshSidecarVersion, :ContainerKind, :CpClusterId, :DeployDesc, :ImagePullSecretList, :K8sNamespaceName, :ObservabilityConfig, :Partition, :PodManagementPolicyType, :RepoNameFromDB, :RestartPolicy, :RunArg, :RunCommand, :ServiceGovernanceConfig, :StaticIpEnabled, :TagNameFromDB, :TsfDefaultEnvs, :UpdatedNum, :VolumeInfoList, :VolumeMountInfoList, :LifeCycleHookList, :PrivilegeContainerEnable
+        extend Gem::Deprecate
+        deprecate :Reponame, :none, 2026, 12
+        deprecate :Reponame=, :none, 2026, 12
 
-        def initialize(groupid=nil, groupname=nil, instancenum=nil, currentnum=nil, server=nil, reponame=nil, tagname=nil, cpurequest=nil, cpulimit=nil, memrequest=nil, memlimit=nil, accesstype=nil, protocolports=nil, updatetype=nil, updateivl=nil, jvmopts=nil, subnetid=nil, agentcpurequest=nil, agentcpulimit=nil, agentmemrequest=nil, agentmemlimit=nil, istiocpurequest=nil, istiocpulimit=nil, istiomemrequest=nil, istiomemlimit=nil, envs=nil, healthchecksettings=nil, deployagent=nil, _alias=nil, disableservice=nil, headlessservice=nil, tcrrepoinfo=nil, volumeinfos=nil, volumemountinfos=nil, kubeinjectenable=nil, repotype=nil, warmupsetting=nil, gatewayconfig=nil, containername=nil, additionalcontainerlist=nil, internalcontainerlist=nil, servicesettinglist=nil)
+        def initialize(groupid=nil, groupname=nil, instancenum=nil, currentnum=nil, server=nil, reponame=nil, tagname=nil, cpurequest=nil, cpulimit=nil, memrequest=nil, memlimit=nil, accesstype=nil, protocolports=nil, updatetype=nil, updateivl=nil, jvmopts=nil, subnetid=nil, agentcpurequest=nil, agentcpulimit=nil, agentmemrequest=nil, agentmemlimit=nil, istiocpurequest=nil, istiocpulimit=nil, istiomemrequest=nil, istiomemlimit=nil, envs=nil, healthchecksettings=nil, deployagent=nil, _alias=nil, disableservice=nil, headlessservice=nil, tcrrepoinfo=nil, volumeinfos=nil, volumemountinfos=nil, kubeinjectenable=nil, repotype=nil, warmupsetting=nil, gatewayconfig=nil, containername=nil, additionalcontainerlist=nil, internalcontainerlist=nil, servicesettinglist=nil, meshsidecarversion=nil, containerkind=nil, cpclusterid=nil, deploydesc=nil, imagepullsecretlist=nil, k8snamespacename=nil, observabilityconfig=nil, partition=nil, podmanagementpolicytype=nil, reponamefromdb=nil, restartpolicy=nil, runarg=nil, runcommand=nil, servicegovernanceconfig=nil, staticipenabled=nil, tagnamefromdb=nil, tsfdefaultenvs=nil, updatednum=nil, volumeinfolist=nil, volumemountinfolist=nil, lifecyclehooklist=nil, privilegecontainerenable=nil)
           @GroupId = groupid
           @GroupName = groupname
           @InstanceNum = instancenum
@@ -2672,6 +2741,28 @@ module TencentCloud
           @AdditionalContainerList = additionalcontainerlist
           @InternalContainerList = internalcontainerlist
           @ServiceSettingList = servicesettinglist
+          @MeshSidecarVersion = meshsidecarversion
+          @ContainerKind = containerkind
+          @CpClusterId = cpclusterid
+          @DeployDesc = deploydesc
+          @ImagePullSecretList = imagepullsecretlist
+          @K8sNamespaceName = k8snamespacename
+          @ObservabilityConfig = observabilityconfig
+          @Partition = partition
+          @PodManagementPolicyType = podmanagementpolicytype
+          @RepoNameFromDB = reponamefromdb
+          @RestartPolicy = restartpolicy
+          @RunArg = runarg
+          @RunCommand = runcommand
+          @ServiceGovernanceConfig = servicegovernanceconfig
+          @StaticIpEnabled = staticipenabled
+          @TagNameFromDB = tagnamefromdb
+          @TsfDefaultEnvs = tsfdefaultenvs
+          @UpdatedNum = updatednum
+          @VolumeInfoList = volumeinfolist
+          @VolumeMountInfoList = volumemountinfolist
+          @LifeCycleHookList = lifecyclehooklist
+          @PrivilegeContainerEnable = privilegecontainerenable
         end
 
         def deserialize(params)
@@ -2778,6 +2869,55 @@ module TencentCloud
               @ServiceSettingList << servicesetting_tmp
             end
           end
+          @MeshSidecarVersion = params['MeshSidecarVersion']
+          @ContainerKind = params['ContainerKind']
+          @CpClusterId = params['CpClusterId']
+          @DeployDesc = params['DeployDesc']
+          @ImagePullSecretList = params['ImagePullSecretList']
+          @K8sNamespaceName = params['K8sNamespaceName']
+          unless params['ObservabilityConfig'].nil?
+            @ObservabilityConfig = ObservabilityConfig.new
+            @ObservabilityConfig.deserialize(params['ObservabilityConfig'])
+          end
+          @Partition = params['Partition']
+          @PodManagementPolicyType = params['PodManagementPolicyType']
+          @RepoNameFromDB = params['RepoNameFromDB']
+          @RestartPolicy = params['RestartPolicy']
+          @RunArg = params['RunArg']
+          @RunCommand = params['RunCommand']
+          unless params['ServiceGovernanceConfig'].nil?
+            @ServiceGovernanceConfig = ServiceGovernanceConfig.new
+            @ServiceGovernanceConfig.deserialize(params['ServiceGovernanceConfig'])
+          end
+          @StaticIpEnabled = params['StaticIpEnabled']
+          @TagNameFromDB = params['TagNameFromDB']
+          @TsfDefaultEnvs = params['TsfDefaultEnvs']
+          @UpdatedNum = params['UpdatedNum']
+          unless params['VolumeInfoList'].nil?
+            @VolumeInfoList = []
+            params['VolumeInfoList'].each do |i|
+              volumeinfo_tmp = VolumeInfo.new
+              volumeinfo_tmp.deserialize(i)
+              @VolumeInfoList << volumeinfo_tmp
+            end
+          end
+          unless params['VolumeMountInfoList'].nil?
+            @VolumeMountInfoList = []
+            params['VolumeMountInfoList'].each do |i|
+              volumemountinfo_tmp = VolumeMountInfo.new
+              volumemountinfo_tmp.deserialize(i)
+              @VolumeMountInfoList << volumemountinfo_tmp
+            end
+          end
+          unless params['LifeCycleHookList'].nil?
+            @LifeCycleHookList = []
+            params['LifeCycleHookList'].each do |i|
+              lifecyclehook_tmp = LifeCycleHook.new
+              lifecyclehook_tmp.deserialize(i)
+              @LifeCycleHookList << lifecyclehook_tmp
+            end
+          end
+          @PrivilegeContainerEnable = params['PrivilegeContainerEnable']
         end
       end
 
@@ -2886,15 +3026,17 @@ module TencentCloud
         # @type Alias: String
 
         attr_accessor :GroupId, :GroupName, :InstanceNum, :CurrentNum, :CreateTime, :Server, :Reponame, :TagName, :ClusterId, :ClusterName, :NamespaceId, :NamespaceName, :ApplicationId, :LbIp, :ApplicationType, :ClusterIp, :NodePort, :CpuLimit, :MemLimit, :AccessType, :UpdateType, :UpdateIvl, :ProtocolPorts, :Envs, :ApplicationName, :Message, :Status, :MicroserviceType, :CpuRequest, :MemRequest, :SubnetId, :GroupResourceType, :InstanceCount, :UpdatedTime, :MaxSurge, :MaxUnavailable, :HealthCheckSettings, :AllowPlainYamlDeploy, :IsNotEqualServiceConfig, :RepoName, :Alias
+        extend Gem::Deprecate
+        deprecate :Reponame, :none, 2026, 12
+        deprecate :Reponame=, :none, 2026, 12
 
-        def initialize(groupid=nil, groupname=nil, instancenum=nil, currentnum=nil, createtime=nil, server=nil, reponame=nil, tagname=nil, clusterid=nil, clustername=nil, namespaceid=nil, namespacename=nil, applicationid=nil, lbip=nil, applicationtype=nil, clusterip=nil, nodeport=nil, cpulimit=nil, memlimit=nil, accesstype=nil, updatetype=nil, updateivl=nil, protocolports=nil, envs=nil, applicationname=nil, message=nil, status=nil, microservicetype=nil, cpurequest=nil, memrequest=nil, subnetid=nil, groupresourcetype=nil, instancecount=nil, updatedtime=nil, maxsurge=nil, maxunavailable=nil, healthchecksettings=nil, allowplainyamldeploy=nil, isnotequalserviceconfig=nil, reponame=nil, _alias=nil)
+        def initialize(groupid=nil, groupname=nil, instancenum=nil, currentnum=nil, createtime=nil, server=nil, tagname=nil, clusterid=nil, clustername=nil, namespaceid=nil, namespacename=nil, applicationid=nil, lbip=nil, applicationtype=nil, clusterip=nil, nodeport=nil, cpulimit=nil, memlimit=nil, accesstype=nil, updatetype=nil, updateivl=nil, protocolports=nil, envs=nil, applicationname=nil, message=nil, status=nil, microservicetype=nil, cpurequest=nil, memrequest=nil, subnetid=nil, groupresourcetype=nil, instancecount=nil, updatedtime=nil, maxsurge=nil, maxunavailable=nil, healthchecksettings=nil, allowplainyamldeploy=nil, isnotequalserviceconfig=nil, reponame=nil, _alias=nil)
           @GroupId = groupid
           @GroupName = groupname
           @InstanceNum = instancenum
           @CurrentNum = currentnum
           @CreateTime = createtime
           @Server = server
-          @Reponame = reponame
           @TagName = tagname
           @ClusterId = clusterid
           @ClusterName = clustername
@@ -2938,7 +3080,6 @@ module TencentCloud
           @CurrentNum = params['CurrentNum']
           @CreateTime = params['CreateTime']
           @Server = params['Server']
-          @Reponame = params['Reponame']
           @TagName = params['TagName']
           @ClusterId = params['ClusterId']
           @ClusterName = params['ClusterName']
@@ -3708,10 +3849,10 @@ module TencentCloud
 
         attr_accessor :ApplicationName, :ApplicationType, :MicroserviceType, :ApplicationDesc, :ApplicationLogConfig, :ApplicationResourceType, :ApplicationRuntimeType, :ProgramId, :ServiceConfigList, :IgnoreCreateImageRepository, :ProgramIdList, :ApmInstanceId, :ProgramLanguage, :FrameworkType, :ServiceGovernanceConfig, :CreateSameNameImageRepository
         extend Gem::Deprecate
-        deprecate :ApplicationLogConfig, :none, 2026, 10
-        deprecate :ApplicationLogConfig=, :none, 2026, 10
-        deprecate :ApplicationResourceType, :none, 2026, 10
-        deprecate :ApplicationResourceType=, :none, 2026, 10
+        deprecate :ApplicationLogConfig, :none, 2026, 12
+        deprecate :ApplicationLogConfig=, :none, 2026, 12
+        deprecate :ApplicationResourceType, :none, 2026, 12
+        deprecate :ApplicationResourceType=, :none, 2026, 12
 
         def initialize(applicationname=nil, applicationtype=nil, microservicetype=nil, applicationdesc=nil, applicationlogconfig=nil, applicationresourcetype=nil, applicationruntimetype=nil, programid=nil, serviceconfiglist=nil, ignorecreateimagerepository=nil, programidlist=nil, apminstanceid=nil, programlanguage=nil, frameworktype=nil, servicegovernanceconfig=nil, createsamenameimagerepository=nil)
           @ApplicationName = applicationname
@@ -6895,12 +7036,12 @@ module TencentCloud
 
         attr_accessor :GroupId, :TagName, :InstanceNum, :Server, :Reponame, :CpuLimit, :MemLimit, :JvmOpts, :CpuRequest, :MemRequest, :DoNotStart, :RepoName, :UpdateType, :UpdateIvl, :AgentCpuRequest, :AgentCpuLimit, :AgentMemRequest, :AgentMemLimit, :IstioCpuRequest, :IstioCpuLimit, :IstioMemRequest, :IstioMemLimit, :MaxSurge, :MaxUnavailable, :HealthCheckSettings, :Envs, :ServiceSetting, :DeployAgent, :SchedulingStrategy, :IncrementalDeployment, :RepoType, :VolumeInfos, :VolumeMountInfos, :VolumeInfoList, :VolumeMountInfoList, :VolumeClean, :AgentProfileList, :WarmupSetting
         extend Gem::Deprecate
-        deprecate :Reponame, :none, 2026, 10
-        deprecate :Reponame=, :none, 2026, 10
-        deprecate :VolumeInfos, :none, 2026, 10
-        deprecate :VolumeInfos=, :none, 2026, 10
-        deprecate :VolumeMountInfos, :none, 2026, 10
-        deprecate :VolumeMountInfos=, :none, 2026, 10
+        deprecate :Reponame, :none, 2026, 12
+        deprecate :Reponame=, :none, 2026, 12
+        deprecate :VolumeInfos, :none, 2026, 12
+        deprecate :VolumeInfos=, :none, 2026, 12
+        deprecate :VolumeMountInfos, :none, 2026, 12
+        deprecate :VolumeMountInfos=, :none, 2026, 12
 
         def initialize(groupid=nil, tagname=nil, instancenum=nil, server=nil, cpulimit=nil, memlimit=nil, jvmopts=nil, cpurequest=nil, memrequest=nil, donotstart=nil, reponame=nil, updatetype=nil, updateivl=nil, agentcpurequest=nil, agentcpulimit=nil, agentmemrequest=nil, agentmemlimit=nil, istiocpurequest=nil, istiocpulimit=nil, istiomemrequest=nil, istiomemlimit=nil, maxsurge=nil, maxunavailable=nil, healthchecksettings=nil, envs=nil, servicesetting=nil, deployagent=nil, schedulingstrategy=nil, incrementaldeployment=nil, repotype=nil, volumeinfos=nil, volumemountinfos=nil, volumeinfolist=nil, volumemountinfolist=nil, volumeclean=nil, agentprofilelist=nil, warmupsetting=nil)
           @GroupId = groupid
@@ -14215,12 +14356,14 @@ module TencentCloud
 
         attr_accessor :Reponame, :Repotype, :TagCount, :IsPublic, :IsUserFavor, :IsQcloudOfficial, :FavorCount, :PullCount, :Description, :CreationTime, :UpdateTime, :TcrRepoInfo, :TcrBindingId, :ApplicationId, :ApplicationName, :ApplicationNameReal, :Public, :CreateMode, :RepoName, :RepoType
         extend Gem::Deprecate
-        deprecate :ApplicationName, :none, 2026, 10
-        deprecate :ApplicationName=, :none, 2026, 10
+        deprecate :Reponame, :none, 2026, 12
+        deprecate :Reponame=, :none, 2026, 12
+        deprecate :Repotype, :none, 2026, 12
+        deprecate :Repotype=, :none, 2026, 12
+        deprecate :ApplicationName, :none, 2026, 12
+        deprecate :ApplicationName=, :none, 2026, 12
 
-        def initialize(reponame=nil, repotype=nil, tagcount=nil, ispublic=nil, isuserfavor=nil, isqcloudofficial=nil, favorcount=nil, pullcount=nil, description=nil, creationtime=nil, updatetime=nil, tcrrepoinfo=nil, tcrbindingid=nil, applicationid=nil, applicationname=nil, applicationnamereal=nil, public=nil, createmode=nil, reponame=nil, repotype=nil)
-          @Reponame = reponame
-          @Repotype = repotype
+        def initialize(tagcount=nil, ispublic=nil, isuserfavor=nil, isqcloudofficial=nil, favorcount=nil, pullcount=nil, description=nil, creationtime=nil, updatetime=nil, tcrrepoinfo=nil, tcrbindingid=nil, applicationid=nil, applicationname=nil, applicationnamereal=nil, public=nil, createmode=nil, reponame=nil, repotype=nil)
           @TagCount = tagcount
           @IsPublic = ispublic
           @IsUserFavor = isuserfavor
@@ -14242,8 +14385,6 @@ module TencentCloud
         end
 
         def deserialize(params)
-          @Reponame = params['Reponame']
-          @Repotype = params['Repotype']
           @TagCount = params['TagCount']
           @IsPublic = params['IsPublic']
           @IsUserFavor = params['IsUserFavor']
@@ -16744,6 +16885,87 @@ module TencentCloud
         end
       end
 
+      # 可观测配置（agent 资源、业务日志配置等）
+      class ObservabilityConfig < TencentCloud::Common::AbstractModel
+        # @param BusinessLogConfigIdList: <p>业务日志配置 ID 列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BusinessLogConfigIdList: Array
+        # @param BusinessLogDeliveryConfigIdList: <p>业务日志投递配置 ID 列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BusinessLogDeliveryConfigIdList: Array
+        # @param AgentCpuRequest: <p>Agent 容器 CPU request</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentCpuRequest: String
+        # @param AgentCpuLimit: <p>Agent 容器 CPU limit</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentCpuLimit: String
+        # @param AgentMemRequest: <p>Agent 容器内存 request</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentMemRequest: String
+        # @param AgentMemLimit: <p>Agent 容器内存 limit</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentMemLimit: String
+        # @param FullImagePath: <p>Agent 完整镜像地址（CDI/部署侧填充）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FullImagePath: String
+        # @param ContainerName: <p>Agent 容器名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ContainerName: String
+        # @param AllEnvs: <p>Agent 全量环境变量（含平台内置）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AllEnvs: Array
+        # @param AllVolumeMountInfos: <p>Agent 全量挂载</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AllVolumeMountInfos: Array
+        # @param EnableTelemetry: <p>是否开启可观测</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EnableTelemetry: Boolean
+
+        attr_accessor :BusinessLogConfigIdList, :BusinessLogDeliveryConfigIdList, :AgentCpuRequest, :AgentCpuLimit, :AgentMemRequest, :AgentMemLimit, :FullImagePath, :ContainerName, :AllEnvs, :AllVolumeMountInfos, :EnableTelemetry
+
+        def initialize(businesslogconfigidlist=nil, businesslogdeliveryconfigidlist=nil, agentcpurequest=nil, agentcpulimit=nil, agentmemrequest=nil, agentmemlimit=nil, fullimagepath=nil, containername=nil, allenvs=nil, allvolumemountinfos=nil, enabletelemetry=nil)
+          @BusinessLogConfigIdList = businesslogconfigidlist
+          @BusinessLogDeliveryConfigIdList = businesslogdeliveryconfigidlist
+          @AgentCpuRequest = agentcpurequest
+          @AgentCpuLimit = agentcpulimit
+          @AgentMemRequest = agentmemrequest
+          @AgentMemLimit = agentmemlimit
+          @FullImagePath = fullimagepath
+          @ContainerName = containername
+          @AllEnvs = allenvs
+          @AllVolumeMountInfos = allvolumemountinfos
+          @EnableTelemetry = enabletelemetry
+        end
+
+        def deserialize(params)
+          @BusinessLogConfigIdList = params['BusinessLogConfigIdList']
+          @BusinessLogDeliveryConfigIdList = params['BusinessLogDeliveryConfigIdList']
+          @AgentCpuRequest = params['AgentCpuRequest']
+          @AgentCpuLimit = params['AgentCpuLimit']
+          @AgentMemRequest = params['AgentMemRequest']
+          @AgentMemLimit = params['AgentMemLimit']
+          @FullImagePath = params['FullImagePath']
+          @ContainerName = params['ContainerName']
+          unless params['AllEnvs'].nil?
+            @AllEnvs = []
+            params['AllEnvs'].each do |i|
+              env_tmp = Env.new
+              env_tmp.deserialize(i)
+              @AllEnvs << env_tmp
+            end
+          end
+          unless params['AllVolumeMountInfos'].nil?
+            @AllVolumeMountInfos = []
+            params['AllVolumeMountInfos'].each do |i|
+              volumemountinfo_tmp = VolumeMountInfo.new
+              volumemountinfo_tmp.deserialize(i)
+              @AllVolumeMountInfos << volumemountinfo_tmp
+            end
+          end
+          @EnableTelemetry = params['EnableTelemetry']
+        end
+      end
+
       # OperateApplicationTcrBinding请求参数结构体
       class OperateApplicationTcrBindingRequest < TencentCloud::Common::AbstractModel
         # @param Command: 指定操作类型，目前支持：
@@ -19136,8 +19358,8 @@ module TencentCloud
 
         attr_accessor :ThreadCount, :ThreadActive, :DeamonThreadCount, :DaemonThreadCount
         extend Gem::Deprecate
-        deprecate :DeamonThreadCount, :none, 2026, 10
-        deprecate :DeamonThreadCount=, :none, 2026, 10
+        deprecate :DeamonThreadCount, :none, 2026, 12
+        deprecate :DeamonThreadCount=, :none, 2026, 12
 
         def initialize(threadcount=nil, threadactive=nil, deamonthreadcount=nil, daemonthreadcount=nil)
           @ThreadCount = threadcount

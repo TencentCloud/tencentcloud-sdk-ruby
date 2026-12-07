@@ -1837,8 +1837,8 @@ module TencentCloud
 
         attr_accessor :TaskName, :TaskType, :SourceResource, :TargetResource, :TransformParam, :PrivateLinkParam, :SchemaId, :TransformsParam, :TaskId, :Tags, :Description
         extend Gem::Deprecate
-        deprecate :PrivateLinkParam, :none, 2026, 11
-        deprecate :PrivateLinkParam=, :none, 2026, 11
+        deprecate :PrivateLinkParam, :none, 2026, 12
+        deprecate :PrivateLinkParam=, :none, 2026, 12
 
         def initialize(taskname=nil, tasktype=nil, sourceresource=nil, targetresource=nil, transformparam=nil, privatelinkparam=nil, schemaid=nil, transformsparam=nil, taskid=nil, tags=nil, description=nil)
           @TaskName = taskname
@@ -2230,8 +2230,8 @@ module TencentCloud
 
         attr_accessor :ReturnCode, :ReturnMessage, :Data, :DeleteRouteTimestamp
         extend Gem::Deprecate
-        deprecate :DeleteRouteTimestamp, :none, 2026, 11
-        deprecate :DeleteRouteTimestamp=, :none, 2026, 11
+        deprecate :DeleteRouteTimestamp, :none, 2026, 12
+        deprecate :DeleteRouteTimestamp=, :none, 2026, 12
 
         def initialize(returncode=nil, returnmessage=nil, data=nil, deleteroutetimestamp=nil)
           @ReturnCode = returncode
@@ -4272,8 +4272,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :ResourceType, :ResourceName, :Offset, :Limit, :SearchWord
         extend Gem::Deprecate
-        deprecate :SearchWord, :none, 2026, 11
-        deprecate :SearchWord=, :none, 2026, 11
+        deprecate :SearchWord, :none, 2026, 12
+        deprecate :SearchWord=, :none, 2026, 12
 
         def initialize(instanceid=nil, resourcetype=nil, resourcename=nil, offset=nil, limit=nil, searchword=nil)
           @InstanceId = instanceid
@@ -5811,8 +5811,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :SearchWord, :Status, :Offset, :Limit, :TagKey, :Filters, :InstanceIds, :InstanceIdList, :TagList
         extend Gem::Deprecate
-        deprecate :InstanceIds, :none, 2026, 11
-        deprecate :InstanceIds=, :none, 2026, 11
+        deprecate :InstanceIds, :none, 2026, 12
+        deprecate :InstanceIds=, :none, 2026, 12
 
         def initialize(instanceid=nil, searchword=nil, status=nil, offset=nil, limit=nil, tagkey=nil, filters=nil, instanceids=nil, instanceidlist=nil, taglist=nil)
           @InstanceId = instanceid
@@ -5897,8 +5897,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :SearchWord, :Status, :Offset, :Limit, :TagKey, :VpcId
         extend Gem::Deprecate
-        deprecate :TagKey, :none, 2026, 11
-        deprecate :TagKey=, :none, 2026, 11
+        deprecate :TagKey, :none, 2026, 12
+        deprecate :TagKey=, :none, 2026, 12
 
         def initialize(instanceid=nil, searchword=nil, status=nil, offset=nil, limit=nil, tagkey=nil, vpcid=nil)
           @InstanceId = instanceid
@@ -10302,8 +10302,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :MsgRetentionTime, :InstanceName, :Config, :DynamicRetentionConfig, :RebalanceTime, :PublicNetwork, :DynamicDiskConfig, :MaxMessageByte, :UncleanLeaderElectionEnable, :DeleteProtectionEnable, :RetentionBytes, :AdminSecurity, :TransactionalIdExpirationMs
         extend Gem::Deprecate
-        deprecate :DynamicDiskConfig, :none, 2026, 11
-        deprecate :DynamicDiskConfig=, :none, 2026, 11
+        deprecate :DynamicDiskConfig, :none, 2026, 12
+        deprecate :DynamicDiskConfig=, :none, 2026, 12
 
         def initialize(instanceid=nil, msgretentiontime=nil, instancename=nil, config=nil, dynamicretentionconfig=nil, rebalancetime=nil, publicnetwork=nil, dynamicdiskconfig=nil, maxmessagebyte=nil, uncleanleaderelectionenable=nil, deleteprotectionenable=nil, retentionbytes=nil, adminsecurity=nil, transactionalidexpirationms=nil)
           @InstanceId = instanceid
@@ -10651,7 +10651,7 @@ module TencentCloud
       class ModifyTopicAttributesRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>ckafka集群实例Id</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/597/40835">DescribeInstances</a></p>
         # @type InstanceId: String
-        # @param TopicName: <p>主题名</p>
+        # @param TopicName: <p>主题名</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/597/40847">DescribeTopic</a></p>
         # @type TopicName: String
         # @param Note: <p>主题备注</p><p>入参限制：不超过64个字符</p><p>默认值：&quot;&quot;</p>
         # @type Note: String
@@ -10675,7 +10675,7 @@ module TencentCloud
         # @type EnableAclRule: Integer
         # @param AclRuleName: <p>ACL规则名</p>
         # @type AclRuleName: String
-        # @param RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>默认值：-1</p><p>特殊值：-1表示无限制</p>
+        # @param RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
         # @type RetentionBytes: Integer
         # @param Tags: <p>标签列表</p>
         # @type Tags: Array
@@ -13734,8 +13734,8 @@ module TencentCloud
 
         attr_accessor :ZoneId, :IsInternalApp, :AppId, :Flag, :ZoneName, :ZoneStatus, :Exflag, :SoldOut, :SalesInfo, :ExtraFlag
         extend Gem::Deprecate
-        deprecate :Exflag, :none, 2026, 11
-        deprecate :Exflag=, :none, 2026, 11
+        deprecate :Exflag, :none, 2026, 12
+        deprecate :Exflag=, :none, 2026, 12
 
         def initialize(zoneid=nil, isinternalapp=nil, appid=nil, flag=nil, zonename=nil, zonestatus=nil, exflag=nil, soldout=nil, salesinfo=nil, extraflag=nil)
           @ZoneId = zoneid
