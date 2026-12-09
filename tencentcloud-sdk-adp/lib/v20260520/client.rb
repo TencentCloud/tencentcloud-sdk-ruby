@@ -2142,7 +2142,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 查询 QA 详情
+        # 查询问答详情
 
         # @param request: Request instance for DescribeQA.
         # @type request: :class:`Tencentcloud::adp::V20260520::DescribeQARequest`
@@ -2166,7 +2166,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 查询 QA 列表
+        # 查询问答列表
 
         # @param request: Request instance for DescribeQASummaryList.
         # @type request: :class:`Tencentcloud::adp::V20260520::DescribeQASummaryListRequest`

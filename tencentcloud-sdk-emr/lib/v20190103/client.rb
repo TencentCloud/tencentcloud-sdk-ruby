@@ -440,6 +440,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询Airflow Dag目录源
+
+        # @param request: Request instance for DescribeAirflowDagSource.
+        # @type request: :class:`Tencentcloud::emr::V20190103::DescribeAirflowDagSourceRequest`
+        # @rtype: :class:`Tencentcloud::emr::V20190103::DescribeAirflowDagSourceResponse`
+        def DescribeAirflowDagSource(request)
+          body = send_request('DescribeAirflowDagSource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAirflowDagSourceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取自动扩缩容全局配置
 
         # @param request: Request instance for DescribeAutoScaleGroupGlobalConf.
@@ -1723,6 +1747,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = InstallSoftwareResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 测试Airflow Dag源是否可达
+
+        # @param request: Request instance for ModifyAirflowDagSource.
+        # @type request: :class:`Tencentcloud::emr::V20190103::ModifyAirflowDagSourceRequest`
+        # @rtype: :class:`Tencentcloud::emr::V20190103::ModifyAirflowDagSourceResponse`
+        def ModifyAirflowDagSource(request)
+          body = send_request('ModifyAirflowDagSource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyAirflowDagSourceResponse.new
             model.deserialize(response['Response'])
             model
           else

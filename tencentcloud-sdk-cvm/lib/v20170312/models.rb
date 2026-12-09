@@ -303,7 +303,7 @@ module TencentCloud
 
       # 属性信息
       class Attribute < TencentCloud::Common::AbstractModel
-        # @param UserData: 实例的自定义数据。
+        # @param UserData: <p>实例的自定义数据。</p>
         # @type UserData: String
 
         attr_accessor :UserData

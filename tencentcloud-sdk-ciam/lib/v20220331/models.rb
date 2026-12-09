@@ -1423,7 +1423,7 @@ module TencentCloud
 
       # Map数据类型
       class MemberMap < TencentCloud::Common::AbstractModel
-        # @param Name: 健
+        # @param Name: <p>键</p>
         # @type Name: String
         # @param Value: 值
         # @type Value: String

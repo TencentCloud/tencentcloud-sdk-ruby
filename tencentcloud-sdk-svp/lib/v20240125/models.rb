@@ -91,25 +91,37 @@ module TencentCloud
 
       # DescribeSavingPlanCoverage请求参数结构体
       class DescribeSavingPlanCoverageRequest < TencentCloud::Common::AbstractModel
-        # @param StartDate: 费用起始日期，格式yyyy-MM-dd
+        # @param StartDate: <p>费用起始日期，格式yyyy-MM-dd</p>
         # @type StartDate: String
-        # @param EndDate: 费用结束日期，格式yyyy-MM-dd
+        # @param EndDate: <p>费用结束日期，格式yyyy-MM-dd</p>
         # @type EndDate: String
-        # @param Offset: 分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推
+        # @param Offset: <p>分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推</p>
         # @type Offset: Integer
-        # @param Limit: 数量，最大值为200
+        # @param Limit: <p>数量，最大值为200</p>
         # @type Limit: Integer
-        # @param PeriodType: 取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet
+        # @param PeriodType: <p>取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet</p>
         # @type PeriodType: Integer
+        # @param ProductCode: <p>产品编码</p>
+        # @type ProductCode: String
+        # @param SubProductCode: <p>子产品编码</p>
+        # @type SubProductCode: String
+        # @param RegionId: <p>地域id</p>
+        # @type RegionId: Integer
+        # @param ActionType: <p>交易类型编码</p><p>枚举值：</p><ul><li>postpay_deduct_h： 小时结</li><li>postpay_deduct_d： 日结</li><li>postpay_deduct_m： 月结</li></ul>
+        # @type ActionType: String
 
-        attr_accessor :StartDate, :EndDate, :Offset, :Limit, :PeriodType
+        attr_accessor :StartDate, :EndDate, :Offset, :Limit, :PeriodType, :ProductCode, :SubProductCode, :RegionId, :ActionType
 
-        def initialize(startdate=nil, enddate=nil, offset=nil, limit=nil, periodtype=nil)
+        def initialize(startdate=nil, enddate=nil, offset=nil, limit=nil, periodtype=nil, productcode=nil, subproductcode=nil, regionid=nil, actiontype=nil)
           @StartDate = startdate
           @EndDate = enddate
           @Offset = offset
           @Limit = limit
           @PeriodType = periodtype
+          @ProductCode = productcode
+          @SubProductCode = subproductcode
+          @RegionId = regionid
+          @ActionType = actiontype
         end
 
         def deserialize(params)
@@ -118,16 +130,20 @@ module TencentCloud
           @Offset = params['Offset']
           @Limit = params['Limit']
           @PeriodType = params['PeriodType']
+          @ProductCode = params['ProductCode']
+          @SubProductCode = params['SubProductCode']
+          @RegionId = params['RegionId']
+          @ActionType = params['ActionType']
         end
       end
 
       # DescribeSavingPlanCoverage返回参数结构体
       class DescribeSavingPlanCoverageResponse < TencentCloud::Common::AbstractModel
-        # @param DetailSet: 节省计划覆盖率明细数据
+        # @param DetailSet: <p>节省计划覆盖率明细数据</p>
         # @type DetailSet: Array
-        # @param RateSet: 节省计划覆盖率聚合数据
+        # @param RateSet: <p>节省计划覆盖率聚合数据</p>
         # @type RateSet: Array
-        # @param TotalCount: 查询命中的节省计划覆盖率明细数据总条数
+        # @param TotalCount: <p>查询命中的节省计划覆盖率明细数据总条数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -408,10 +424,14 @@ module TencentCloud
         # @type BillingItemName: String
         # @param SubProductName: <p>子产品名称</p>
         # @type SubProductName: String
+        # @param ActionType: <p>交易类型编码</p>
+        # @type ActionType: String
+        # @param ActionName: <p>交易类型名称</p>
+        # @type ActionName: String
 
-        attr_accessor :ResourceId, :RegionId, :ProductCode, :SubProductCode, :StartDate, :EndDate, :SpCoveredAmount, :SpUncoveredAmount, :TotalRealAmount, :ExpectedAmount, :SpCoverage, :PayerUinName, :OwnerUinName, :PayerUin, :SubBillingItemName, :BillingItemName, :SubProductName
+        attr_accessor :ResourceId, :RegionId, :ProductCode, :SubProductCode, :StartDate, :EndDate, :SpCoveredAmount, :SpUncoveredAmount, :TotalRealAmount, :ExpectedAmount, :SpCoverage, :PayerUinName, :OwnerUinName, :PayerUin, :SubBillingItemName, :BillingItemName, :SubProductName, :ActionType, :ActionName
 
-        def initialize(resourceid=nil, regionid=nil, productcode=nil, subproductcode=nil, startdate=nil, enddate=nil, spcoveredamount=nil, spuncoveredamount=nil, totalrealamount=nil, expectedamount=nil, spcoverage=nil, payeruinname=nil, owneruinname=nil, payeruin=nil, subbillingitemname=nil, billingitemname=nil, subproductname=nil)
+        def initialize(resourceid=nil, regionid=nil, productcode=nil, subproductcode=nil, startdate=nil, enddate=nil, spcoveredamount=nil, spuncoveredamount=nil, totalrealamount=nil, expectedamount=nil, spcoverage=nil, payeruinname=nil, owneruinname=nil, payeruin=nil, subbillingitemname=nil, billingitemname=nil, subproductname=nil, actiontype=nil, actionname=nil)
           @ResourceId = resourceid
           @RegionId = regionid
           @ProductCode = productcode
@@ -429,6 +449,8 @@ module TencentCloud
           @SubBillingItemName = subbillingitemname
           @BillingItemName = billingitemname
           @SubProductName = subproductname
+          @ActionType = actiontype
+          @ActionName = actionname
         end
 
         def deserialize(params)
@@ -449,26 +471,36 @@ module TencentCloud
           @SubBillingItemName = params['SubBillingItemName']
           @BillingItemName = params['BillingItemName']
           @SubProductName = params['SubProductName']
+          @ActionType = params['ActionType']
+          @ActionName = params['ActionName']
         end
       end
 
       # 节省计划覆盖率聚合数据
       class SavingPlanCoverageRate < TencentCloud::Common::AbstractModel
-        # @param DatePoint: 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+        # @param DatePoint: <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
         # @type DatePoint: String
-        # @param Rate: 覆盖率结果，取值[0, 100]
+        # @param Rate: <p>覆盖率结果，取值[0, 100]</p>
         # @type Rate: Float
+        # @param SpCoveredAmount: <p>节省计划覆盖金额（即节省计划支付金额）</p>
+        # @type SpCoveredAmount: Float
+        # @param SpUncoveredAmount: <p>节省计划未覆盖金额（即优惠后总价）</p>
+        # @type SpUncoveredAmount: Float
 
-        attr_accessor :DatePoint, :Rate
+        attr_accessor :DatePoint, :Rate, :SpCoveredAmount, :SpUncoveredAmount
 
-        def initialize(datepoint=nil, rate=nil)
+        def initialize(datepoint=nil, rate=nil, spcoveredamount=nil, spuncoveredamount=nil)
           @DatePoint = datepoint
           @Rate = rate
+          @SpCoveredAmount = spcoveredamount
+          @SpUncoveredAmount = spuncoveredamount
         end
 
         def deserialize(params)
           @DatePoint = params['DatePoint']
           @Rate = params['Rate']
+          @SpCoveredAmount = params['SpCoveredAmount']
+          @SpUncoveredAmount = params['SpUncoveredAmount']
         end
       end
 

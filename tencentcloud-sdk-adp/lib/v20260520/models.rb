@@ -8686,16 +8686,19 @@ module TencentCloud
         # @type Query: String
         # @param SummaryListSwitch: <p>开关配置</p>
         # @type SummaryListSwitch: :class:`Tencentcloud::Adp.v20260520.models.SummaryListSwitch`
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch
+        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch, :SpaceId
 
-        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil)
+        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil, spaceid=nil)
           @KbId = kbid
           @FilterList = filterlist
           @PageNumber = pagenumber
           @PageSize = pagesize
           @Query = query
           @SummaryListSwitch = summarylistswitch
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -8715,6 +8718,7 @@ module TencentCloud
             @SummaryListSwitch = SummaryListSwitch.new
             @SummaryListSwitch.deserialize(params['SummaryListSwitch'])
           end
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -8948,17 +8952,21 @@ module TencentCloud
         # @type ConflictGroupId: String
         # @param KbId: <p>所属知识库 ID</p>
         # @type KbId: String
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :ConflictGroupId, :KbId
+        attr_accessor :ConflictGroupId, :KbId, :SpaceId
 
-        def initialize(conflictgroupid=nil, kbid=nil)
+        def initialize(conflictgroupid=nil, kbid=nil, spaceid=nil)
           @ConflictGroupId = conflictgroupid
           @KbId = kbid
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
           @ConflictGroupId = params['ConflictGroupId']
           @KbId = params['KbId']
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -8999,14 +9007,17 @@ module TencentCloud
         # @type PageNumber: Integer
         # @param PageSize: <p>每页数量，默认 10，最大 100</p>
         # @type PageSize: Integer
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize
+        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :SpaceId
 
-        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil)
+        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, spaceid=nil)
           @KbId = kbid
           @FilterList = filterlist
           @PageNumber = pagenumber
           @PageSize = pagesize
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -9021,6 +9032,7 @@ module TencentCloud
           end
           @PageNumber = params['PageNumber']
           @PageSize = params['PageSize']
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -9458,13 +9470,16 @@ module TencentCloud
         # @type KbId: String
         # @param ReadMask: <p>字段掩码：当前支持的 Path：DocLink.CosUrl，其他未列举的字段默认都返回</p>
         # @type ReadMask: :class:`Tencentcloud::Adp.v20260520.models.FieldMask`
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :DocId, :KbId, :ReadMask
+        attr_accessor :DocId, :KbId, :ReadMask, :SpaceId
 
-        def initialize(docid=nil, kbid=nil, readmask=nil)
+        def initialize(docid=nil, kbid=nil, readmask=nil, spaceid=nil)
           @DocId = docid
           @KbId = kbid
           @ReadMask = readmask
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -9474,6 +9489,7 @@ module TencentCloud
             @ReadMask = FieldMask.new
             @ReadMask.deserialize(params['ReadMask'])
           end
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -9545,7 +9561,7 @@ module TencentCloud
       class DescribeDocSummaryListRequest < TencentCloud::Common::AbstractModel
         # @param KbId: <p>所属知识库 ID</p>
         # @type KbId: String
-        # @param FilterList: <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
+        # @param FilterList: <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
         # @type FilterList: Array
         # @param PageNumber: <p>分页页码，从 0 开始</p>
         # @type PageNumber: Integer
@@ -9555,16 +9571,19 @@ module TencentCloud
         # @type Query: :class:`Tencentcloud::Adp.v20260520.models.DocQuery`
         # @param SummaryListSwitch: <p>开关配置</p>
         # @type SummaryListSwitch: :class:`Tencentcloud::Adp.v20260520.models.SummaryListSwitch`
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch
+        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch, :SpaceId
 
-        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil)
+        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil, spaceid=nil)
           @KbId = kbid
           @FilterList = filterlist
           @PageNumber = pagenumber
           @PageSize = pagesize
           @Query = query
           @SummaryListSwitch = summarylistswitch
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -9587,6 +9606,7 @@ module TencentCloud
             @SummaryListSwitch = SummaryListSwitch.new
             @SummaryListSwitch.deserialize(params['SummaryListSwitch'])
           end
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -9785,16 +9805,19 @@ module TencentCloud
         # @type Limit: Integer
         # @param Query: <p>关键词搜索</p>
         # @type Query: String
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :LabelId, :FilterList, :LastTermId, :Limit, :Query
+        attr_accessor :KbId, :LabelId, :FilterList, :LastTermId, :Limit, :Query, :SpaceId
 
-        def initialize(kbid=nil, labelid=nil, filterlist=nil, lasttermid=nil, limit=nil, query=nil)
+        def initialize(kbid=nil, labelid=nil, filterlist=nil, lasttermid=nil, limit=nil, query=nil, spaceid=nil)
           @KbId = kbid
           @LabelId = labelid
           @FilterList = filterlist
           @LastTermId = lasttermid
           @Limit = limit
           @Query = query
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -9811,6 +9834,7 @@ module TencentCloud
           @LastTermId = params['LastTermId']
           @Limit = params['Limit']
           @Query = params['Query']
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -9852,16 +9876,19 @@ module TencentCloud
         # @type Query: String
         # @param SummaryListSwitch: <p>开关配置</p>
         # @type SummaryListSwitch: :class:`Tencentcloud::Adp.v20260520.models.SummaryListSwitch`
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch
+        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch, :SpaceId
 
-        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil)
+        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil, spaceid=nil)
           @KbId = kbid
           @FilterList = filterlist
           @PageNumber = pagenumber
           @PageSize = pagesize
           @Query = query
           @SummaryListSwitch = summarylistswitch
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -9881,6 +9908,7 @@ module TencentCloud
             @SummaryListSwitch = SummaryListSwitch.new
             @SummaryListSwitch.deserialize(params['SummaryListSwitch'])
           end
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -10712,17 +10740,21 @@ module TencentCloud
         # @type KbId: String
         # @param QaId: <p>QA ID</p>
         # @type QaId: String
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :QaId
+        attr_accessor :KbId, :QaId, :SpaceId
 
-        def initialize(kbid=nil, qaid=nil)
+        def initialize(kbid=nil, qaid=nil, spaceid=nil)
           @KbId = kbid
           @QaId = qaid
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
           @KbId = params['KbId']
           @QaId = params['QaId']
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -10794,16 +10826,19 @@ module TencentCloud
         # @type Query: :class:`Tencentcloud::Adp.v20260520.models.QAQuery`
         # @param SummaryListSwitch: <p>开关配置</p>
         # @type SummaryListSwitch: :class:`Tencentcloud::Adp.v20260520.models.SummaryListSwitch`
+        # @param SpaceId: <p>空间ID</p>
+        # @type SpaceId: String
 
-        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch
+        attr_accessor :KbId, :FilterList, :PageNumber, :PageSize, :Query, :SummaryListSwitch, :SpaceId
 
-        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil)
+        def initialize(kbid=nil, filterlist=nil, pagenumber=nil, pagesize=nil, query=nil, summarylistswitch=nil, spaceid=nil)
           @KbId = kbid
           @FilterList = filterlist
           @PageNumber = pagenumber
           @PageSize = pagesize
           @Query = query
           @SummaryListSwitch = summarylistswitch
+          @SpaceId = spaceid
         end
 
         def deserialize(params)
@@ -10826,6 +10861,7 @@ module TencentCloud
             @SummaryListSwitch = SummaryListSwitch.new
             @SummaryListSwitch.deserialize(params['SummaryListSwitch'])
           end
+          @SpaceId = params['SpaceId']
         end
       end
 
@@ -17879,10 +17915,12 @@ module TencentCloud
         # @type UpdateTime: String
         # @param Updater: 发布人
         # @type Updater: String
+        # @param CompareMode: 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+        # @type CompareMode: Integer
 
-        attr_accessor :CanExport, :CanRollback, :Description, :FailCount, :Reason, :ReleaseId, :ReleaseVersion, :Status, :StatusDescription, :SuccessCount, :UpdateTime, :Updater
+        attr_accessor :CanExport, :CanRollback, :Description, :FailCount, :Reason, :ReleaseId, :ReleaseVersion, :Status, :StatusDescription, :SuccessCount, :UpdateTime, :Updater, :CompareMode
 
-        def initialize(canexport=nil, canrollback=nil, description=nil, failcount=nil, reason=nil, releaseid=nil, releaseversion=nil, status=nil, statusdescription=nil, successcount=nil, updatetime=nil, updater=nil)
+        def initialize(canexport=nil, canrollback=nil, description=nil, failcount=nil, reason=nil, releaseid=nil, releaseversion=nil, status=nil, statusdescription=nil, successcount=nil, updatetime=nil, updater=nil, comparemode=nil)
           @CanExport = canexport
           @CanRollback = canrollback
           @Description = description
@@ -17895,6 +17933,7 @@ module TencentCloud
           @SuccessCount = successcount
           @UpdateTime = updatetime
           @Updater = updater
+          @CompareMode = comparemode
         end
 
         def deserialize(params)
@@ -17910,6 +17949,7 @@ module TencentCloud
           @SuccessCount = params['SuccessCount']
           @UpdateTime = params['UpdateTime']
           @Updater = params['Updater']
+          @CompareMode = params['CompareMode']
         end
       end
 

@@ -1651,7 +1651,7 @@ module TencentCloud
 
       # DeleteDomainBatch请求参数结构体
       class DeleteDomainBatchRequest < TencentCloud::Common::AbstractModel
-        # @param DomainList: 域名数组
+        # @param DomainList: <p>域名数组</p>
         # @type DomainList: Array
 
         attr_accessor :DomainList
@@ -1667,9 +1667,9 @@ module TencentCloud
 
       # DeleteDomainBatch返回参数结构体
       class DeleteDomainBatchResponse < TencentCloud::Common::AbstractModel
-        # @param JobId: 任务 ID
+        # @param JobId: <p>任务 ID</p>
         # @type JobId: Integer
-        # @param DetailList: 任务详情数组
+        # @param DetailList: <p>任务详情数组</p>
         # @type DetailList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

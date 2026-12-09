@@ -36,10 +36,10 @@ module TencentCloud
 
         attr_accessor :ID, :NeedAuth, :AgentCredentialID, :SSEResourceIdentifier, :StreamableResourceIdentifier
         extend Gem::Deprecate
-        deprecate :NeedAuth, :none, 2026, 11
-        deprecate :NeedAuth=, :none, 2026, 11
-        deprecate :AgentCredentialID, :none, 2026, 11
-        deprecate :AgentCredentialID=, :none, 2026, 11
+        deprecate :NeedAuth, :none, 2026, 12
+        deprecate :NeedAuth=, :none, 2026, 12
+        deprecate :AgentCredentialID, :none, 2026, 12
+        deprecate :AgentCredentialID=, :none, 2026, 12
 
         def initialize(id=nil, needauth=nil, agentcredentialid=nil, sseresourceidentifier=nil, streamableresourceidentifier=nil)
           @ID = id
@@ -129,34 +129,40 @@ module TencentCloud
 
       # 应用绑定模型服务入参
       class AgentAppModelServiceDTO < TencentCloud::Common::AbstractModel
-        # @param ID: 模型服务ID
+        # @param ID: <p>模型服务ID</p>
         # @type ID: String
-        # @param InvokeLimitConfigStatus: 是否开启流量控制
+        # @param InvokeLimitConfigStatus: <p>是否开启流量控制</p>
         # @type InvokeLimitConfigStatus: Boolean
-        # @param InvokeLimitConfig: 流量控制
+        # @param InvokeLimitConfig: <p>流量控制</p>
         # @type InvokeLimitConfig: :class:`Tencentcloud::Apis.v20240801.models.InvokeLimitConfigDTO`
-        # @param TokenLimitStatus: 是否开启token控制
+        # @param TokenLimitStatus: <p>是否开启token控制</p>
         # @type TokenLimitStatus: Boolean
-        # @param TokenLimitConfig: token控制
+        # @param TokenLimitConfig: <p>token控制</p>
         # @type TokenLimitConfig: :class:`Tencentcloud::Apis.v20240801.models.TokenLimitConfigDTO`
+        # @param AllowedModels: <p>允许访问的模型列表</p>
+        # @type AllowedModels: Array
+        # @param AgentCredentialID: <p>凭据ID</p>
+        # @type AgentCredentialID: String
 
-        attr_accessor :ID, :InvokeLimitConfigStatus, :InvokeLimitConfig, :TokenLimitStatus, :TokenLimitConfig
+        attr_accessor :ID, :InvokeLimitConfigStatus, :InvokeLimitConfig, :TokenLimitStatus, :TokenLimitConfig, :AllowedModels, :AgentCredentialID
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
-        deprecate :TokenLimitStatus, :none, 2026, 11
-        deprecate :TokenLimitStatus=, :none, 2026, 11
-        deprecate :TokenLimitConfig, :none, 2026, 11
-        deprecate :TokenLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
+        deprecate :TokenLimitStatus, :none, 2026, 12
+        deprecate :TokenLimitStatus=, :none, 2026, 12
+        deprecate :TokenLimitConfig, :none, 2026, 12
+        deprecate :TokenLimitConfig=, :none, 2026, 12
 
-        def initialize(id=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, tokenlimitstatus=nil, tokenlimitconfig=nil)
+        def initialize(id=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, tokenlimitstatus=nil, tokenlimitconfig=nil, allowedmodels=nil, agentcredentialid=nil)
           @ID = id
           @InvokeLimitConfigStatus = invokelimitconfigstatus
           @InvokeLimitConfig = invokelimitconfig
           @TokenLimitStatus = tokenlimitstatus
           @TokenLimitConfig = tokenlimitconfig
+          @AllowedModels = allowedmodels
+          @AgentCredentialID = agentcredentialid
         end
 
         def deserialize(params)
@@ -171,6 +177,8 @@ module TencentCloud
             @TokenLimitConfig = TokenLimitConfigDTO.new
             @TokenLimitConfig.deserialize(params['TokenLimitConfig'])
           end
+          @AllowedModels = params['AllowedModels']
+          @AgentCredentialID = params['AgentCredentialID']
         end
       end
 
@@ -209,14 +217,14 @@ module TencentCloud
 
         attr_accessor :ID, :InvokeLimitConfigStatus, :InvokeLimitConfig, :NeedAuth, :AgentCredentialID
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
-        deprecate :NeedAuth, :none, 2026, 11
-        deprecate :NeedAuth=, :none, 2026, 11
-        deprecate :AgentCredentialID, :none, 2026, 11
-        deprecate :AgentCredentialID=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
+        deprecate :NeedAuth, :none, 2026, 12
+        deprecate :NeedAuth=, :none, 2026, 12
+        deprecate :AgentCredentialID, :none, 2026, 12
+        deprecate :AgentCredentialID=, :none, 2026, 12
 
         def initialize(id=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, needauth=nil, agentcredentialid=nil)
           @ID = id
@@ -801,7 +809,7 @@ module TencentCloud
       class CreateMcpServerRequest < TencentCloud::Common::AbstractModel
         # @param Mode: <p>模式：proxy代理模式； wrap封装模式；</p>
         # @type Mode: String
-        # @param McpVersion: <p>版本号：2024-11-05 2025-03-26</p>
+        # @param McpVersion: <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
         # @type McpVersion: String
         # @param InstanceID: <p>实例ID</p>
         # @type InstanceID: String
@@ -837,7 +845,7 @@ module TencentCloud
         # @type CustomHttpHost: String
         # @param HttpHostType: <p>Http 请求host类型：useRequestHost 保持源请求；host targetHost 修正为源站host；  customHost 自定义host</p>
         # @type HttpHostType: String
-        # @param Timeout: <p>请求的超时时间</p>
+        # @param Timeout: <p>请求的超时时间</p><p>单位：秒</p>
         # @type Timeout: Integer
         # @param McpSecurityRules: <p>安全规则集</p>
         # @type McpSecurityRules: Array
@@ -858,10 +866,10 @@ module TencentCloud
 
         attr_accessor :Mode, :McpVersion, :InstanceID, :Name, :Description, :WrapServices, :TargetSelect, :TargetHosts, :HttpProtocolType, :CheckTargetCertsError, :TargetPath, :InvokeLimitConfigStatus, :InvokeLimitConfig, :IpWhiteStatus, :IpWhiteConfig, :IpBlackStatus, :IpBlackConfig, :CustomHttpHost, :HttpHostType, :Timeout, :McpSecurityRules, :ToolConfigs, :WrapPaasID, :PluginConfigs, :IgnoreHealthCheck, :CredentialID, :Domain, :RequestProtocolType
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
 
         def initialize(mode=nil, mcpversion=nil, instanceid=nil, name=nil, description=nil, wrapservices=nil, targetselect=nil, targethosts=nil, httpprotocoltype=nil, checktargetcertserror=nil, targetpath=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, ipwhitestatus=nil, ipwhiteconfig=nil, ipblackstatus=nil, ipblackconfig=nil, customhttphost=nil, httphosttype=nil, timeout=nil, mcpsecurityrules=nil, toolconfigs=nil, wrappaasid=nil, pluginconfigs=nil, ignorehealthcheck=nil, credentialid=nil, domain=nil, requestprotocoltype=nil)
           @Mode = mode
@@ -1147,14 +1155,14 @@ module TencentCloud
 
         attr_accessor :InstanceID, :Name, :Description, :PubPath, :TargetModels, :PathMatchType, :InvokeLimitConfigStatus, :InvokeLimitConfig, :TokenLimitStatus, :TokenLimitConfig, :TmsStatus, :TmsConfig, :IpWhiteStatus, :IpWhiteList, :IpBlackList, :PluginConfigs, :Timeout, :PromptModerateStatus, :PromptModerateConfig, :SensitiveDataCheckStatus, :SensitiveDataCheckConfig, :TargetSelect, :FindHostKeyMethod, :HostKeyHeaderName, :FallbackStatus, :FallbackModels, :ModelProtocol, :RawCustomModelProtocolConfig, :RouteStrategy, :TokenLengthRoute, :TaskComplexityRoute, :Domain, :RequestProtocolType
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
-        deprecate :TokenLimitStatus, :none, 2026, 11
-        deprecate :TokenLimitStatus=, :none, 2026, 11
-        deprecate :TokenLimitConfig, :none, 2026, 11
-        deprecate :TokenLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
+        deprecate :TokenLimitStatus, :none, 2026, 12
+        deprecate :TokenLimitStatus=, :none, 2026, 12
+        deprecate :TokenLimitConfig, :none, 2026, 12
+        deprecate :TokenLimitConfig=, :none, 2026, 12
 
         def initialize(instanceid=nil, name=nil, description=nil, pubpath=nil, targetmodels=nil, pathmatchtype=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, tokenlimitstatus=nil, tokenlimitconfig=nil, tmsstatus=nil, tmsconfig=nil, ipwhitestatus=nil, ipwhitelist=nil, ipblacklist=nil, pluginconfigs=nil, timeout=nil, promptmoderatestatus=nil, promptmoderateconfig=nil, sensitivedatacheckstatus=nil, sensitivedatacheckconfig=nil, targetselect=nil, findhostkeymethod=nil, hostkeyheadername=nil, fallbackstatus=nil, fallbackmodels=nil, modelprotocol=nil, rawcustommodelprotocolconfig=nil, routestrategy=nil, tokenlengthroute=nil, taskcomplexityroute=nil, domain=nil, requestprotocoltype=nil)
           @InstanceID = instanceid
@@ -2280,8 +2288,8 @@ module TencentCloud
 
         attr_accessor :AppID, :Uin, :InstanceID, :ID, :Name, :Status, :RelateAgentAppNum, :RelateMcpServerNum, :RelateModelNum, :RelateServiceNum, :Content, :CreateTime, :LastUpdateTime, :Type
         extend Gem::Deprecate
-        deprecate :RelateAgentAppNum, :none, 2026, 11
-        deprecate :RelateAgentAppNum=, :none, 2026, 11
+        deprecate :RelateAgentAppNum, :none, 2026, 12
+        deprecate :RelateAgentAppNum=, :none, 2026, 12
 
         def initialize(appid=nil, uin=nil, instanceid=nil, id=nil, name=nil, status=nil, relateagentappnum=nil, relatemcpservernum=nil, relatemodelnum=nil, relateservicenum=nil, content=nil, createtime=nil, lastupdatetime=nil, type=nil)
           @AppID = appid
@@ -2606,7 +2614,7 @@ module TencentCloud
         # @param HttpHostType: <p>Http 请求host类型 useRequestHost 保持源请求host targetHost 修正为源站host  customHost 自定义host</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HttpHostType: String
-        # @param Timeout: <p>请求的超时时间</p>
+        # @param Timeout: <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Timeout: Integer
         # @param Mode: <p>mcp server模式</p>
@@ -2651,10 +2659,10 @@ module TencentCloud
 
         attr_accessor :InstanceID, :Name, :Description, :LabelIDs, :CategoryIDs, :TargetSelect, :TargetHosts, :HttpProtocolType, :CheckTargetCertsError, :TargetPath, :InvokeLimitConfigStatus, :InvokeLimitConfig, :IpWhiteStatus, :IpWhiteConfig, :IpBlackStatus, :IpBlackConfig, :ID, :Status, :Url, :App, :Catalogs, :Labels, :CreateTime, :LastUpdateTime, :AppID, :Uin, :CustomHttpHost, :HttpHostType, :Timeout, :Mode, :McpVersion, :WrapServices, :ToolNum, :McpSecurityRulesVO, :ToolConfigs, :UrlObj, :ToolMessage, :Tools, :WrapPaasID, :RelateAgentAppNum, :PluginConfigs, :IgnoreHealthCheck, :CredentialID, :CredentialName, :Domain, :RequestProtocolType
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
 
         def initialize(instanceid=nil, name=nil, description=nil, labelids=nil, categoryids=nil, targetselect=nil, targethosts=nil, httpprotocoltype=nil, checktargetcertserror=nil, targetpath=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, ipwhitestatus=nil, ipwhiteconfig=nil, ipblackstatus=nil, ipblackconfig=nil, id=nil, status=nil, url=nil, app=nil, catalogs=nil, labels=nil, createtime=nil, lastupdatetime=nil, appid=nil, uin=nil, customhttphost=nil, httphosttype=nil, timeout=nil, mode=nil, mcpversion=nil, wrapservices=nil, toolnum=nil, mcpsecurityrulesvo=nil, toolconfigs=nil, urlobj=nil, toolmessage=nil, tools=nil, wrappaasid=nil, relateagentappnum=nil, pluginconfigs=nil, ignorehealthcheck=nil, credentialid=nil, credentialname=nil, domain=nil, requestprotocoltype=nil)
           @InstanceID = instanceid
@@ -3211,14 +3219,14 @@ module TencentCloud
 
         attr_accessor :AppID, :Uin, :InstanceID, :ID, :Name, :Description, :PubPath, :PathMatchType, :TargetModels, :ModelNames, :InvokeLimitConfigStatus, :InvokeLimitConfig, :CreateTime, :LastUpdateTime, :TokenLimitStatus, :TokenLimitConfig, :TmsStatus, :TmsConfig, :IpWhiteStatus, :IpWhiteList, :IpBlackStatus, :IpBlackList, :PluginConfigs, :Timeout, :Status, :RelateAgentAppNum, :Url, :PromptModerateStatus, :PromptModerateConfig, :SensitiveDataCheckStatus, :SensitiveDataCheckConfig, :TargetSelect, :FindHostKeyMethod, :HostKeyHeaderName, :FallbackStatus, :FallbackModels, :ModelProtocol, :RawCustomModelProtocolConfig, :RouteStrategy, :TokenLengthRoute, :TaskComplexityRoute, :Domain, :RequestProtocolType
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
-        deprecate :TokenLimitStatus, :none, 2026, 11
-        deprecate :TokenLimitStatus=, :none, 2026, 11
-        deprecate :TokenLimitConfig, :none, 2026, 11
-        deprecate :TokenLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
+        deprecate :TokenLimitStatus, :none, 2026, 12
+        deprecate :TokenLimitStatus=, :none, 2026, 12
+        deprecate :TokenLimitConfig, :none, 2026, 12
+        deprecate :TokenLimitConfig=, :none, 2026, 12
 
         def initialize(appid=nil, uin=nil, instanceid=nil, id=nil, name=nil, description=nil, pubpath=nil, pathmatchtype=nil, targetmodels=nil, modelnames=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, createtime=nil, lastupdatetime=nil, tokenlimitstatus=nil, tokenlimitconfig=nil, tmsstatus=nil, tmsconfig=nil, ipwhitestatus=nil, ipwhitelist=nil, ipblackstatus=nil, ipblacklist=nil, pluginconfigs=nil, timeout=nil, status=nil, relateagentappnum=nil, url=nil, promptmoderatestatus=nil, promptmoderateconfig=nil, sensitivedatacheckstatus=nil, sensitivedatacheckconfig=nil, targetselect=nil, findhostkeymethod=nil, hostkeyheadername=nil, fallbackstatus=nil, fallbackmodels=nil, modelprotocol=nil, rawcustommodelprotocolconfig=nil, routestrategy=nil, tokenlengthroute=nil, taskcomplexityroute=nil, domain=nil, requestprotocoltype=nil)
           @AppID = appid
@@ -3740,7 +3748,7 @@ module TencentCloud
         # @param ValidHealthCheckStatusCode: 状态码
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ValidHealthCheckStatusCode: Array
-        # @param HealthCheckTimeout: 请求的超时时间
+        # @param HealthCheckTimeout: <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HealthCheckTimeout: Integer
 
@@ -3802,16 +3810,16 @@ module TencentCloud
         # @param SlidingWindowMaxNum: 滑动窗口最大请求数
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SlidingWindowMaxNum: Integer
-        # @param SlidingWindowSize: 滑动窗口长度
+        # @param SlidingWindowSize: <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SlidingWindowSize: Integer
         # @param TimeWindow: 时间窗口最大请求数
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TimeWindow: Integer
-        # @param TimeWindowInterval: 时间窗口长度
+        # @param TimeWindowInterval: <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TimeWindowInterval: Integer
-        # @param Timeout: 请求的超时时间
+        # @param Timeout: <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Timeout: Integer
 
@@ -4369,10 +4377,10 @@ module TencentCloud
 
         attr_accessor :ID, :Mode, :McpVersion, :InstanceID, :Name, :Description, :WrapServices, :TargetSelect, :TargetHosts, :HttpProtocolType, :CheckTargetCertsError, :TargetPath, :InvokeLimitConfigStatus, :InvokeLimitConfig, :IpWhiteStatus, :IpWhiteConfig, :IpBlackStatus, :IpBlackConfig, :TargetHostType, :CustomHttpHost, :HttpHostType, :Timeout, :McpSecurityRules, :ToolConfigs, :WrapPaasID, :PluginConfigs, :IgnoreHealthCheck, :CredentialID, :Domain, :RequestProtocolType
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
 
         def initialize(id=nil, mode=nil, mcpversion=nil, instanceid=nil, name=nil, description=nil, wrapservices=nil, targetselect=nil, targethosts=nil, httpprotocoltype=nil, checktargetcertserror=nil, targetpath=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, ipwhitestatus=nil, ipwhiteconfig=nil, ipblackstatus=nil, ipblackconfig=nil, targethosttype=nil, customhttphost=nil, httphosttype=nil, timeout=nil, mcpsecurityrules=nil, toolconfigs=nil, wrappaasid=nil, pluginconfigs=nil, ignorehealthcheck=nil, credentialid=nil, domain=nil, requestprotocoltype=nil)
           @ID = id
@@ -4521,7 +4529,7 @@ module TencentCloud
         # @type CheckTargetCertsError: Boolean
         # @param HttpProtocolVersion: <p>http协议版本：1.1/2.0</p>
         # @type HttpProtocolVersion: String
-        # @param ModelID: <p>model ID</p>
+        # @param ModelID: <p>模型提供方给出的模型标识</p>
         # @type ModelID: String
         # @param Description: <p>描述</p>
         # @type Description: String
@@ -4658,14 +4666,14 @@ module TencentCloud
 
         attr_accessor :InstanceID, :ID, :Name, :Description, :TargetModels, :InvokeLimitConfigStatus, :InvokeLimitConfig, :TokenLimitStatus, :TokenLimitConfig, :TmsStatus, :TmsConfig, :IpWhiteStatus, :IpWhiteList, :IpBlackStatus, :IpBlackList, :PluginConfigs, :Timeout, :PromptModerateStatus, :PromptModerateConfig, :SensitiveDataCheckStatus, :SensitiveDataCheckConfig, :TargetSelect, :FindHostKeyMethod, :HostKeyHeaderName, :FallbackStatus, :FallbackModels, :ModelProtocol, :RawCustomModelProtocolConfig, :RouteStrategy, :TokenLengthRoute, :TaskComplexityRoute, :Domain, :RequestProtocolType
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
-        deprecate :TokenLimitStatus, :none, 2026, 11
-        deprecate :TokenLimitStatus=, :none, 2026, 11
-        deprecate :TokenLimitConfig, :none, 2026, 11
-        deprecate :TokenLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
+        deprecate :TokenLimitStatus, :none, 2026, 12
+        deprecate :TokenLimitStatus=, :none, 2026, 12
+        deprecate :TokenLimitConfig, :none, 2026, 12
+        deprecate :TokenLimitConfig=, :none, 2026, 12
 
         def initialize(instanceid=nil, id=nil, name=nil, description=nil, targetmodels=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, tokenlimitstatus=nil, tokenlimitconfig=nil, tmsstatus=nil, tmsconfig=nil, ipwhitestatus=nil, ipwhitelist=nil, ipblackstatus=nil, ipblacklist=nil, pluginconfigs=nil, timeout=nil, promptmoderatestatus=nil, promptmoderateconfig=nil, sensitivedatacheckstatus=nil, sensitivedatacheckconfig=nil, targetselect=nil, findhostkeymethod=nil, hostkeyheadername=nil, fallbackstatus=nil, fallbackmodels=nil, modelprotocol=nil, rawcustommodelprotocolconfig=nil, routestrategy=nil, tokenlengthroute=nil, taskcomplexityroute=nil, domain=nil, requestprotocoltype=nil)
           @InstanceID = instanceid
@@ -4880,18 +4888,18 @@ module TencentCloud
 
         attr_accessor :InstanceID, :Name, :PaasID, :Description, :LabelIDs, :CategoryIDs, :AuthType, :SignType, :LoginTypes, :TargetSelect, :PubPath, :RequestMethod, :HttpProtocolType, :CheckTargetCertsError, :HttpProtocolVersion, :Versions, :TargetPath, :RequestParamsValidatorStatus, :RequestParamsValidatorJsonInfoT, :ResponseParamsValidatorStatus, :ResponseParamsValidatorJsonInfoT, :InvokeLimitConfigStatus, :InvokeLimitConfig, :HealthCheckStatus, :HealthCheckConfig, :SourceTypeStatus, :SourceTypeConfig, :IpWhiteStatus, :IpWhiteList, :IpBlackStatus, :IpBlackList, :PluginConfigs, :ID
         extend Gem::Deprecate
-        deprecate :PaasID, :none, 2026, 11
-        deprecate :PaasID=, :none, 2026, 11
-        deprecate :AuthType, :none, 2026, 11
-        deprecate :AuthType=, :none, 2026, 11
-        deprecate :SignType, :none, 2026, 11
-        deprecate :SignType=, :none, 2026, 11
-        deprecate :LoginTypes, :none, 2026, 11
-        deprecate :LoginTypes=, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
+        deprecate :PaasID, :none, 2026, 12
+        deprecate :PaasID=, :none, 2026, 12
+        deprecate :AuthType, :none, 2026, 12
+        deprecate :AuthType=, :none, 2026, 12
+        deprecate :SignType, :none, 2026, 12
+        deprecate :SignType=, :none, 2026, 12
+        deprecate :LoginTypes, :none, 2026, 12
+        deprecate :LoginTypes=, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
 
         def initialize(instanceid=nil, name=nil, paasid=nil, description=nil, labelids=nil, categoryids=nil, authtype=nil, signtype=nil, logintypes=nil, targetselect=nil, pubpath=nil, requestmethod=nil, httpprotocoltype=nil, checktargetcertserror=nil, httpprotocolversion=nil, versions=nil, targetpath=nil, requestparamsvalidatorstatus=nil, requestparamsvalidatorjsoninfot=nil, responseparamsvalidatorstatus=nil, responseparamsvalidatorjsoninfot=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, healthcheckstatus=nil, healthcheckconfig=nil, sourcetypestatus=nil, sourcetypeconfig=nil, ipwhitestatus=nil, ipwhitelist=nil, ipblackstatus=nil, ipblacklist=nil, pluginconfigs=nil, id=nil)
           @InstanceID = instanceid
@@ -5451,7 +5459,7 @@ module TencentCloud
         # @param CustomMatch: <p>自定义匹配条件</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CustomMatch: :class:`Tencentcloud::Apis.v20240801.models.CustomMatch`
-        # @param Timeout: <p>请求的超时时间</p>
+        # @param Timeout: <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Timeout: Integer
         # @param McpServerNum: <p>绑定的mcp server数量</p>
@@ -5471,28 +5479,28 @@ module TencentCloud
 
         attr_accessor :InstanceID, :Name, :PaasID, :Description, :LabelIDs, :CategoryIDs, :AuthType, :SignType, :LoginTypes, :TargetSelect, :PubPath, :RequestMethod, :TargetHosts, :HttpProtocolType, :CheckTargetCertsError, :HttpProtocolVersion, :Versions, :TargetPath, :RequestParamsValidatorStatus, :RequestParamsValidatorJsonInfoT, :ResponseParamsValidatorStatus, :ResponseParamsValidatorJsonInfoT, :InvokeLimitConfigStatus, :InvokeLimitConfig, :HealthCheckStatus, :HealthCheckConfig, :SourceTypeStatus, :SourceTypeConfig, :TokenLimitStatus, :TokenLimitConfig, :TmsStatus, :TmsConfig, :IpWhiteStatus, :IpWhiteList, :IpBlackStatus, :IpBlackList, :PluginConfigs, :ID, :Status, :Url, :App, :Catalogs, :Labels, :Logins, :AuthAppNum, :CreateTime, :LastUpdateTime, :AppID, :Uin, :Domain, :OpenMessageLogStatus, :CurrPaasIDSubscriptionID, :TargetServiceType, :SqlTemplate, :TargetHostType, :TargetServiceHostType, :TargetServerGroupID, :TargetServerGroup, :CustomHttpHost, :HttpHostType, :MockStatusCode, :MockBody, :MockHeaders, :PathMatchType, :CustomMatch, :Timeout, :McpServerNum, :CredentialID, :CredentialName, :RequestProtocolType, :ServiceSecurityRules, :ServiceSecurityRulesVO
         extend Gem::Deprecate
-        deprecate :PaasID, :none, 2026, 11
-        deprecate :PaasID=, :none, 2026, 11
-        deprecate :AuthType, :none, 2026, 11
-        deprecate :AuthType=, :none, 2026, 11
-        deprecate :SignType, :none, 2026, 11
-        deprecate :SignType=, :none, 2026, 11
-        deprecate :LoginTypes, :none, 2026, 11
-        deprecate :LoginTypes=, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
-        deprecate :TokenLimitStatus, :none, 2026, 11
-        deprecate :TokenLimitStatus=, :none, 2026, 11
-        deprecate :TokenLimitConfig, :none, 2026, 11
-        deprecate :TokenLimitConfig=, :none, 2026, 11
-        deprecate :TmsStatus, :none, 2026, 11
-        deprecate :TmsStatus=, :none, 2026, 11
-        deprecate :TmsConfig, :none, 2026, 11
-        deprecate :TmsConfig=, :none, 2026, 11
-        deprecate :CurrPaasIDSubscriptionID, :none, 2026, 11
-        deprecate :CurrPaasIDSubscriptionID=, :none, 2026, 11
+        deprecate :PaasID, :none, 2026, 12
+        deprecate :PaasID=, :none, 2026, 12
+        deprecate :AuthType, :none, 2026, 12
+        deprecate :AuthType=, :none, 2026, 12
+        deprecate :SignType, :none, 2026, 12
+        deprecate :SignType=, :none, 2026, 12
+        deprecate :LoginTypes, :none, 2026, 12
+        deprecate :LoginTypes=, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
+        deprecate :TokenLimitStatus, :none, 2026, 12
+        deprecate :TokenLimitStatus=, :none, 2026, 12
+        deprecate :TokenLimitConfig, :none, 2026, 12
+        deprecate :TokenLimitConfig=, :none, 2026, 12
+        deprecate :TmsStatus, :none, 2026, 12
+        deprecate :TmsStatus=, :none, 2026, 12
+        deprecate :TmsConfig, :none, 2026, 12
+        deprecate :TmsConfig=, :none, 2026, 12
+        deprecate :CurrPaasIDSubscriptionID, :none, 2026, 12
+        deprecate :CurrPaasIDSubscriptionID=, :none, 2026, 12
 
         def initialize(instanceid=nil, name=nil, paasid=nil, description=nil, labelids=nil, categoryids=nil, authtype=nil, signtype=nil, logintypes=nil, targetselect=nil, pubpath=nil, requestmethod=nil, targethosts=nil, httpprotocoltype=nil, checktargetcertserror=nil, httpprotocolversion=nil, versions=nil, targetpath=nil, requestparamsvalidatorstatus=nil, requestparamsvalidatorjsoninfot=nil, responseparamsvalidatorstatus=nil, responseparamsvalidatorjsoninfot=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, healthcheckstatus=nil, healthcheckconfig=nil, sourcetypestatus=nil, sourcetypeconfig=nil, tokenlimitstatus=nil, tokenlimitconfig=nil, tmsstatus=nil, tmsconfig=nil, ipwhitestatus=nil, ipwhitelist=nil, ipblackstatus=nil, ipblacklist=nil, pluginconfigs=nil, id=nil, status=nil, url=nil, app=nil, catalogs=nil, labels=nil, logins=nil, authappnum=nil, createtime=nil, lastupdatetime=nil, appid=nil, uin=nil, domain=nil, openmessagelogstatus=nil, currpaasidsubscriptionid=nil, targetservicetype=nil, sqltemplate=nil, targethosttype=nil, targetservicehosttype=nil, targetservergroupid=nil, targetservergroup=nil, customhttphost=nil, httphosttype=nil, mockstatuscode=nil, mockbody=nil, mockheaders=nil, pathmatchtype=nil, custommatch=nil, timeout=nil, mcpservernum=nil, credentialid=nil, credentialname=nil, requestprotocoltype=nil, servicesecurityrules=nil, servicesecurityrulesvo=nil)
           @InstanceID = instanceid
@@ -6110,8 +6118,8 @@ module TencentCloud
 
         attr_accessor :Type, :LimitRequestBody, :LimitWindows
         extend Gem::Deprecate
-        deprecate :Type, :none, 2026, 11
-        deprecate :Type=, :none, 2026, 11
+        deprecate :Type, :none, 2026, 12
+        deprecate :Type=, :none, 2026, 12
 
         def initialize(type=nil, limitrequestbody=nil, limitwindows=nil)
           @Type = type
@@ -6147,10 +6155,10 @@ module TencentCloud
 
         attr_accessor :ToolName, :InvokeLimitConfigStatus, :InvokeLimitConfig, :McpSecurityRules
         extend Gem::Deprecate
-        deprecate :InvokeLimitConfigStatus, :none, 2026, 11
-        deprecate :InvokeLimitConfigStatus=, :none, 2026, 11
-        deprecate :InvokeLimitConfig, :none, 2026, 11
-        deprecate :InvokeLimitConfig=, :none, 2026, 11
+        deprecate :InvokeLimitConfigStatus, :none, 2026, 12
+        deprecate :InvokeLimitConfigStatus=, :none, 2026, 12
+        deprecate :InvokeLimitConfig, :none, 2026, 12
+        deprecate :InvokeLimitConfig=, :none, 2026, 12
 
         def initialize(toolname=nil, invokelimitconfigstatus=nil, invokelimitconfig=nil, mcpsecurityrules=nil)
           @ToolName = toolname

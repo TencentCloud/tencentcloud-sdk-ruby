@@ -1440,6 +1440,138 @@ module TencentCloud
         end
       end
 
+      # ChatMultimodalOCR请求参数结构体
+      class ChatMultimodalOCRRequest < TencentCloud::Common::AbstractModel
+        # @param Model: <p>模型名称，当前仅支持 youtu-vl-ocr。</p>
+        # @type Model: String
+        # @param Messages: <p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>
+        # @type Messages: Array
+        # @param Stream: <p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>
+        # @type Stream: Boolean
+        # @param Temperature: <p>采样温度，可选，默认 0。</p>
+        # @type Temperature: Float
+        # @param MaxTokens: <p>最大输出 Token 数，可选，默认 4096。</p>
+        # @type MaxTokens: Integer
+
+        attr_accessor :Model, :Messages, :Stream, :Temperature, :MaxTokens
+
+        def initialize(model=nil, messages=nil, stream=nil, temperature=nil, maxtokens=nil)
+          @Model = model
+          @Messages = messages
+          @Stream = stream
+          @Temperature = temperature
+          @MaxTokens = maxtokens
+        end
+
+        def deserialize(params)
+          @Model = params['Model']
+          unless params['Messages'].nil?
+            @Messages = []
+            params['Messages'].each do |i|
+              message_tmp = Message.new
+              message_tmp.deserialize(i)
+              @Messages << message_tmp
+            end
+          end
+          @Stream = params['Stream']
+          @Temperature = params['Temperature']
+          @MaxTokens = params['MaxTokens']
+        end
+      end
+
+      # ChatMultimodalOCR返回参数结构体
+      class ChatMultimodalOCRResponse < TencentCloud::Common::AbstractModel
+        # @param Created: <p>响应生成时间，Unix 秒级时间戳。</p>
+        # @type Created: Integer
+        # @param Id: <p>响应 ID，与 RequestId 一致。</p>
+        # @type Id: String
+        # @param Model: <p>实际使用的模型名称。</p>
+        # @type Model: String
+        # @param Choices: <p>推理结果列表。当前固定返回 1 条。</p>
+        # @type Choices: Array
+        # @param Usage: <p>Token 使用统计，用于计费对账。</p>
+        # @type Usage: :class:`Tencentcloud::Ocr.v20181119.models.Usage`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+        # @type RequestId: String
+
+        attr_accessor :Created, :Id, :Model, :Choices, :Usage, :RequestId
+
+        def initialize(created=nil, id=nil, model=nil, choices=nil, usage=nil, requestid=nil)
+          @Created = created
+          @Id = id
+          @Model = model
+          @Choices = choices
+          @Usage = usage
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Created = params['Created']
+          @Id = params['Id']
+          @Model = params['Model']
+          unless params['Choices'].nil?
+            @Choices = []
+            params['Choices'].each do |i|
+              choice_tmp = Choice.new
+              choice_tmp.deserialize(i)
+              @Choices << choice_tmp
+            end
+          end
+          unless params['Usage'].nil?
+            @Usage = Usage.new
+            @Usage.deserialize(params['Usage'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 单条推理结果
+      class Choice < TencentCloud::Common::AbstractModel
+        # @param Index: <p>结果序号，从 0 开始。</p>
+        # @type Index: Integer
+        # @param FinishReason: <p>结束原因，正常完成时为 stop。</p>
+        # @type FinishReason: String
+        # @param Message: <p>完整结果消息，同步模式返回。Content 字段为 OCRContent 的 JSON 字符串，客户端需要再做一次 JSON 反序列化。</p>
+        # @type Message: :class:`Tencentcloud::Ocr.v20181119.models.ChoiceMessage`
+
+        attr_accessor :Index, :FinishReason, :Message
+
+        def initialize(index=nil, finishreason=nil, message=nil)
+          @Index = index
+          @FinishReason = finishreason
+          @Message = message
+        end
+
+        def deserialize(params)
+          @Index = params['Index']
+          @FinishReason = params['FinishReason']
+          unless params['Message'].nil?
+            @Message = ChoiceMessage.new
+            @Message.deserialize(params['Message'])
+          end
+        end
+      end
+
+      # 推理结果消息
+      class ChoiceMessage < TencentCloud::Common::AbstractModel
+        # @param Role: <p>固定为 assistant。</p>
+        # @type Role: String
+        # @param Content: <p>OCRContent 的 JSON 字符串。顶层字段 type 为 general / structured / parsing / deepthink 之一，对应填充 lines / fields / document / answer 字段。详见响应参数示例。</p>
+        # @type Content: String
+
+        attr_accessor :Role, :Content
+
+        def initialize(role=nil, content=nil)
+          @Role = role
+          @Content = content
+        end
+
+        def deserialize(params)
+          @Role = params['Role']
+          @Content = params['Content']
+        end
+      end
+
       # 卡证智能分类结果
       class ClassifyDetectInfo < TencentCloud::Common::AbstractModel
         # @param Name: 分类名称，包括：身份证、护照、名片、银行卡、行驶证、驾驶证、港澳台通行证、户口本、港澳台来往内地通行证、港澳台居住证、不动产证、营业执照
@@ -4737,15 +4869,18 @@ module TencentCloud
         # @type InputTokens: Integer
         # @param TotalTokens: <p>总 Token 数。</p>
         # @type TotalTokens: Integer
+        # @param InputTokensDetails: <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+        # @type InputTokensDetails: :class:`Tencentcloud::Ocr.v20181119.models.InputTokensDetailsObject`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Data, :InputTokens, :TotalTokens, :RequestId
+        attr_accessor :Data, :InputTokens, :TotalTokens, :InputTokensDetails, :RequestId
 
-        def initialize(data=nil, inputtokens=nil, totaltokens=nil, requestid=nil)
+        def initialize(data=nil, inputtokens=nil, totaltokens=nil, inputtokensdetails=nil, requestid=nil)
           @Data = data
           @InputTokens = inputtokens
           @TotalTokens = totaltokens
+          @InputTokensDetails = inputtokensdetails
           @RequestId = requestid
         end
 
@@ -4760,6 +4895,10 @@ module TencentCloud
           end
           @InputTokens = params['InputTokens']
           @TotalTokens = params['TotalTokens']
+          unless params['InputTokensDetails'].nil?
+            @InputTokensDetails = InputTokensDetailsObject.new
+            @InputTokensDetails.deserialize(params['InputTokensDetails'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -5544,6 +5683,30 @@ module TencentCloud
         def deserialize(params)
           @Width = params['Width']
           @Height = params['Height']
+        end
+      end
+
+      # 用于统计token数
+      class InputTokensDetailsObject < TencentCloud::Common::AbstractModel
+        # @param TextTokens: <p>文本输入消耗的 token 数。</p>
+        # @type TextTokens: Integer
+        # @param ImageTokens: <p>图片输入消耗的 token 数。</p>
+        # @type ImageTokens: Integer
+        # @param VideoTokens: <p>视频输入消耗的 token 数。</p>
+        # @type VideoTokens: Integer
+
+        attr_accessor :TextTokens, :ImageTokens, :VideoTokens
+
+        def initialize(texttokens=nil, imagetokens=nil, videotokens=nil)
+          @TextTokens = texttokens
+          @ImageTokens = imagetokens
+          @VideoTokens = videotokens
+        end
+
+        def deserialize(params)
+          @TextTokens = params['TextTokens']
+          @ImageTokens = params['ImageTokens']
+          @VideoTokens = params['VideoTokens']
         end
       end
 
@@ -6792,6 +6955,84 @@ module TencentCloud
             @Coord = Rect.new
             @Coord.deserialize(params['Coord'])
           end
+        end
+      end
+
+      # 对话消息
+      class Message < TencentCloud::Common::AbstractModel
+        # @param Role: <p>角色，支持：system、user、assistant。</p><p>- system：系统提示词；</p><p>- user：用户提示词+图片输入；</p><p>- assistant：预留给未来多轮对话，当前请求中会被忽略。</p>
+        # @type Role: String
+        # @param Content: <p>纯文本内容。与 Contents 二选一；若同时传递，Contents 优先。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Content: String
+        # @param Contents: <p>多模态内容数组，支持文本+图片组合。与 Content 二选一；若同时传递，Contents 优先。推荐使用。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Contents: Array
+
+        attr_accessor :Role, :Content, :Contents
+
+        def initialize(role=nil, content=nil, contents=nil)
+          @Role = role
+          @Content = content
+          @Contents = contents
+        end
+
+        def deserialize(params)
+          @Role = params['Role']
+          @Content = params['Content']
+          unless params['Contents'].nil?
+            @Contents = []
+            params['Contents'].each do |i|
+              messagecontent_tmp = MessageContent.new
+              messagecontent_tmp.deserialize(i)
+              @Contents << messagecontent_tmp
+            end
+          end
+        end
+      end
+
+      # 多模态消息元素
+      class MessageContent < TencentCloud::Common::AbstractModel
+        # @param Type: <p>元素类型，支持：text、image_url。</p>
+        # @type Type: String
+        # @param Text: <p>文本内容，当 Type=text 时必填。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Text: String
+        # @param ImageUrl: <p>图片引用，当 Type=image_url 时必填。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ImageUrl: :class:`Tencentcloud::Ocr.v20181119.models.MessageImageUrl`
+
+        attr_accessor :Type, :Text, :ImageUrl
+
+        def initialize(type=nil, text=nil, imageurl=nil)
+          @Type = type
+          @Text = text
+          @ImageUrl = imageurl
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Text = params['Text']
+          unless params['ImageUrl'].nil?
+            @ImageUrl = MessageImageUrl.new
+            @ImageUrl.deserialize(params['ImageUrl'])
+          end
+        end
+      end
+
+      # 图片引用
+      class MessageImageUrl < TencentCloud::Common::AbstractModel
+        # @param Url: <p>图片 URL 或 Base64 Data URI。</p><p>- HTTP(S) URL：如 https://host/path/image.jpg，不允许内网地址；</p><p>- Base64 Data URI：如 data:image/png;base64,iVBORw0KGgo...；</p><p>- 支持格式：PNG、JPG、JPEG、BMP、WEBP、TIFF；</p><p>- 文件大小：≤ 10 MB；</p><p>- 单边分辨率：20 ~ 10000 px；</p><p>- 单次请求图片数：≤ 1 张。</p>
+        # @type Url: String
+
+        attr_accessor :Url
+
+        def initialize(url=nil)
+          @Url = url
+        end
+
+        def deserialize(params)
+          @Url = params['Url']
         end
       end
 
@@ -13422,6 +13663,30 @@ module TencentCloud
           @ReceiptNumber = params['ReceiptNumber']
           @IsReceipt = params['IsReceipt']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # Token 使用统计
+      class Usage < TencentCloud::Common::AbstractModel
+        # @param PromptTokens: <p>输入 Token 数，包含文本 Token 与图像视觉 Token。</p>
+        # @type PromptTokens: Integer
+        # @param CompletionTokens: <p>输出 Token 数，按 OCR 结果 JSON 字符串计算。</p>
+        # @type CompletionTokens: Integer
+        # @param TotalTokens: <p>总 Token 数 = PromptTokens + CompletionTokens，作为计费口径。</p>
+        # @type TotalTokens: Integer
+
+        attr_accessor :PromptTokens, :CompletionTokens, :TotalTokens
+
+        def initialize(prompttokens=nil, completiontokens=nil, totaltokens=nil)
+          @PromptTokens = prompttokens
+          @CompletionTokens = completiontokens
+          @TotalTokens = totaltokens
+        end
+
+        def deserialize(params)
+          @PromptTokens = params['PromptTokens']
+          @CompletionTokens = params['CompletionTokens']
+          @TotalTokens = params['TotalTokens']
         end
       end
 

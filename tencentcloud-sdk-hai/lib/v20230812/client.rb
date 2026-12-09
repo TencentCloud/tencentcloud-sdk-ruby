@@ -437,6 +437,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。
+
+        # @param request: Request instance for InquirePriceDeleteService.
+        # @type request: :class:`Tencentcloud::hai::V20230812::InquirePriceDeleteServiceRequest`
+        # @rtype: :class:`Tencentcloud::hai::V20230812::InquirePriceDeleteServiceResponse`
+        def InquirePriceDeleteService(request)
+          body = send_request('InquirePriceDeleteService', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = InquirePriceDeleteServiceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口 (InquirePriceRunInstances) 用于实例询价。
 
         # @param request: Request instance for InquirePriceRunInstances.

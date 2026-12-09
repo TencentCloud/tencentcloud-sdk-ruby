@@ -3432,6 +3432,45 @@ module TencentCloud
         end
       end
 
+      # DescribeAirflowDagSource请求参数结构体
+      class DescribeAirflowDagSourceRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
+
+        attr_accessor :InstanceId
+
+        def initialize(instanceid=nil)
+          @InstanceId = instanceid
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+        end
+      end
+
+      # DescribeAirflowDagSource返回参数结构体
+      class DescribeAirflowDagSourceResponse < TencentCloud::Common::AbstractModel
+        # @param DagSource: <p>dag源</p>
+        # @type DagSource: :class:`Tencentcloud::Emr.v20190103.models.AirflowDagSourceInput`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DagSource, :RequestId
+
+        def initialize(dagsource=nil, requestid=nil)
+          @DagSource = dagsource
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['DagSource'].nil?
+            @DagSource = AirflowDagSourceInput.new
+            @DagSource.deserialize(params['DagSource'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeAutoScaleGroupGlobalConf请求参数结构体
       class DescribeAutoScaleGroupGlobalConfRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: 实例ID。
@@ -10729,6 +10768,52 @@ module TencentCloud
         def deserialize(params)
           @Unit = params['Unit']
           @Type = params['Type']
+        end
+      end
+
+      # ModifyAirflowDagSource请求参数结构体
+      class ModifyAirflowDagSourceRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例id</p>
+        # @type InstanceId: String
+        # @param DagSource: <p>dag目录源</p>
+        # @type DagSource: :class:`Tencentcloud::Emr.v20190103.models.AirflowDagSourceInput`
+        # @param Credential: <p>dag目录凭证</p>
+        # @type Credential: :class:`Tencentcloud::Emr.v20190103.models.AirflowGitCredentialInput`
+
+        attr_accessor :InstanceId, :DagSource, :Credential
+
+        def initialize(instanceid=nil, dagsource=nil, credential=nil)
+          @InstanceId = instanceid
+          @DagSource = dagsource
+          @Credential = credential
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          unless params['DagSource'].nil?
+            @DagSource = AirflowDagSourceInput.new
+            @DagSource.deserialize(params['DagSource'])
+          end
+          unless params['Credential'].nil?
+            @Credential = AirflowGitCredentialInput.new
+            @Credential.deserialize(params['Credential'])
+          end
+        end
+      end
+
+      # ModifyAirflowDagSource返回参数结构体
+      class ModifyAirflowDagSourceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
         end
       end
 

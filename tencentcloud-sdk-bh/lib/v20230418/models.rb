@@ -74,10 +74,10 @@ module TencentCloud
 
         attr_accessor :Account, :LoginAccount, :LoginPassword, :DeviceId, :InstanceId, :Password, :PrivateKey, :PrivateKeyPassword, :Exe, :Drivers, :Width, :Height, :IntranetAccess, :AutoManageAccessCredential
         extend Gem::Deprecate
-        deprecate :LoginAccount, :none, 2026, 11
-        deprecate :LoginAccount=, :none, 2026, 11
-        deprecate :LoginPassword, :none, 2026, 11
-        deprecate :LoginPassword=, :none, 2026, 11
+        deprecate :LoginAccount, :none, 2026, 12
+        deprecate :LoginAccount=, :none, 2026, 12
+        deprecate :LoginPassword, :none, 2026, 12
+        deprecate :LoginPassword=, :none, 2026, 12
 
         def initialize(account=nil, loginaccount=nil, loginpassword=nil, deviceid=nil, instanceid=nil, password=nil, privatekey=nil, privatekeypassword=nil, exe=nil, drivers=nil, width=nil, height=nil, intranetaccess=nil, automanageaccesscredential=nil)
           @Account = account
@@ -3273,22 +3273,25 @@ module TencentCloud
 
       # DescribeChangePwdTask请求参数结构体
       class DescribeChangePwdTaskRequest < TencentCloud::Common::AbstractModel
-        # @param Filters: 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+        # @param Filters: <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
         # @type Filters: Array
-        # @param DepartmentId: 所属部门ID
+        # @param DepartmentId: <p>所属部门ID</p>
         # @type DepartmentId: String
-        # @param Offset: 分页偏移量，默认0
+        # @param Offset: <p>分页偏移量，默认0</p>
         # @type Offset: Integer
-        # @param Limit: 每页条目数量，默认20
+        # @param Limit: <p>每页条目数量，默认20</p>
         # @type Limit: Integer
+        # @param ClientPublicKey: <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+        # @type ClientPublicKey: String
 
-        attr_accessor :Filters, :DepartmentId, :Offset, :Limit
+        attr_accessor :Filters, :DepartmentId, :Offset, :Limit, :ClientPublicKey
 
-        def initialize(filters=nil, departmentid=nil, offset=nil, limit=nil)
+        def initialize(filters=nil, departmentid=nil, offset=nil, limit=nil, clientpublickey=nil)
           @Filters = filters
           @DepartmentId = departmentid
           @Offset = offset
           @Limit = limit
+          @ClientPublicKey = clientpublickey
         end
 
         def deserialize(params)
@@ -3303,14 +3306,15 @@ module TencentCloud
           @DepartmentId = params['DepartmentId']
           @Offset = params['Offset']
           @Limit = params['Limit']
+          @ClientPublicKey = params['ClientPublicKey']
         end
       end
 
       # DescribeChangePwdTask返回参数结构体
       class DescribeChangePwdTaskResponse < TencentCloud::Common::AbstractModel
-        # @param Tasks: 任务详情
+        # @param Tasks: <p>任务详情</p>
         # @type Tasks: Array
-        # @param TotalCount: 任务总数
+        # @param TotalCount: <p>任务总数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5315,8 +5319,8 @@ module TencentCloud
 
         attr_accessor :ResourceId, :VpcId, :VpcName, :VpcRegion, :VpcCidrBlock, :SubnetId, :DomainName, :IntranetSubnets
         extend Gem::Deprecate
-        deprecate :SubnetId, :none, 2026, 11
-        deprecate :SubnetId=, :none, 2026, 11
+        deprecate :SubnetId, :none, 2026, 12
+        deprecate :SubnetId=, :none, 2026, 12
 
         def initialize(resourceid=nil, vpcid=nil, vpcname=nil, vpcregion=nil, vpccidrblock=nil, subnetid=nil, domainname=nil, intranetsubnets=nil)
           @ResourceId = resourceid
@@ -6686,8 +6690,8 @@ module TencentCloud
 
         attr_accessor :ResourceId, :Status, :ResourceEdition, :ResourceNode, :AutoRenewFlag, :PackageBandwidth, :PackageNode, :LogDelivery, :IOAResource, :PackageIOAUserCount, :PackageIOABandwidth
         extend Gem::Deprecate
-        deprecate :Status, :none, 2026, 11
-        deprecate :Status=, :none, 2026, 11
+        deprecate :Status, :none, 2026, 12
+        deprecate :Status=, :none, 2026, 12
 
         def initialize(resourceid=nil, status=nil, resourceedition=nil, resourcenode=nil, autorenewflag=nil, packagebandwidth=nil, packagenode=nil, logdelivery=nil, ioaresource=nil, packageioausercount=nil, packageioabandwidth=nil)
           @ResourceId = resourceid
@@ -7403,8 +7407,8 @@ module TencentCloud
 
         attr_accessor :ResourceId, :ApCode, :SvArgs, :VpcId, :Nodes, :RenewFlag, :ExpireTime, :Status, :ResourceName, :Pid, :CreateTime, :ProductCode, :SubProductCode, :Zone, :Expired, :Deployed, :VpcName, :VpcCidrBlock, :SubnetId, :SubnetName, :CidrBlock, :PublicIpSet, :PrivateIpSet, :ModuleSet, :UsedNodes, :ExtendPoints, :PackageBandwidth, :PackageNode, :LogDeliveryArgs, :ClbSet, :DomainCount, :UsedDomainCount, :EnabledDomainCount, :Trial, :LogDelivery, :CdcClusterId, :DeployModel, :IntranetAccess, :IntranetPrivateIpSet, :IntranetVpcId, :IntranetSubnetId, :IntranetSubnetIdSet, :IntranetVpcCidr, :DomainName, :ShareClb, :OpenClbId, :LbVipIsp, :TUICmdPort, :TUIDirectPort, :WebAccess, :ClientAccess, :ExternalAccess, :IOAResource, :PackageIOAUserCount, :PackageIOABandwidth, :IOAResourceId, :ResourceEdition, :TimeUnit, :TimeSpan, :PayMode, :BillingRegion, :BillingZone, :DeployCvmCount, :ResourceZoneSet, :OrgAccountQuota
         extend Gem::Deprecate
-        deprecate :IntranetSubnetId, :none, 2026, 11
-        deprecate :IntranetSubnetId=, :none, 2026, 11
+        deprecate :IntranetSubnetId, :none, 2026, 12
+        deprecate :IntranetSubnetId=, :none, 2026, 12
 
         def initialize(resourceid=nil, apcode=nil, svargs=nil, vpcid=nil, nodes=nil, renewflag=nil, expiretime=nil, status=nil, resourcename=nil, pid=nil, createtime=nil, productcode=nil, subproductcode=nil, zone=nil, expired=nil, deployed=nil, vpcname=nil, vpccidrblock=nil, subnetid=nil, subnetname=nil, cidrblock=nil, publicipset=nil, privateipset=nil, moduleset=nil, usednodes=nil, extendpoints=nil, packagebandwidth=nil, packagenode=nil, logdeliveryargs=nil, clbset=nil, domaincount=nil, useddomaincount=nil, enableddomaincount=nil, trial=nil, logdelivery=nil, cdcclusterid=nil, deploymodel=nil, intranetaccess=nil, intranetprivateipset=nil, intranetvpcid=nil, intranetsubnetid=nil, intranetsubnetidset=nil, intranetvpccidr=nil, domainname=nil, shareclb=nil, openclbid=nil, lbvipisp=nil, tuicmdport=nil, tuidirectport=nil, webaccess=nil, clientaccess=nil, externalaccess=nil, ioaresource=nil, packageioausercount=nil, packageioabandwidth=nil, ioaresourceid=nil, resourceedition=nil, timeunit=nil, timespan=nil, paymode=nil, billingregion=nil, billingzone=nil, deploycvmcount=nil, resourcezoneset=nil, orgaccountquota=nil)
           @ResourceId = resourceid
@@ -9023,8 +9027,8 @@ module TencentCloud
 
         attr_accessor :Id, :InstanceId, :Name, :ApCode, :PublicIp, :PrivateIp, :Status, :Reason, :ExitCode, :StartTime, :EndTime, :StdOut, :StdErr, :DeviceName, :Account
         extend Gem::Deprecate
-        deprecate :Name, :none, 2026, 11
-        deprecate :Name=, :none, 2026, 11
+        deprecate :Name, :none, 2026, 12
+        deprecate :Name=, :none, 2026, 12
 
         def initialize(id=nil, instanceid=nil, name=nil, apcode=nil, publicip=nil, privateip=nil, status=nil, reason=nil, exitcode=nil, starttime=nil, endtime=nil, stdout=nil, stderr=nil, devicename=nil, account=nil)
           @Id = id

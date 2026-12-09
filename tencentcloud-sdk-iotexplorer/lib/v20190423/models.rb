@@ -19945,16 +19945,22 @@ module TencentCloud
         # @type VideoList: Array
         # @param IsStaticEvent: <p>是否为图片事件</p><p>枚举值：</p><ul><li>true： 图片事件</li><li>false： 视频事件</li></ul>
         # @type IsStaticEvent: Boolean
+        # @param Data: <p>事件自定义参数</p>
+        # @type Data: String
+        # @param UploadStatus: <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+        # @type UploadStatus: String
 
-        attr_accessor :EventId, :ThumbnailUrl, :EventStartTime, :EventEndTime, :VideoList, :IsStaticEvent
+        attr_accessor :EventId, :ThumbnailUrl, :EventStartTime, :EventEndTime, :VideoList, :IsStaticEvent, :Data, :UploadStatus
 
-        def initialize(eventid=nil, thumbnailurl=nil, eventstarttime=nil, eventendtime=nil, videolist=nil, isstaticevent=nil)
+        def initialize(eventid=nil, thumbnailurl=nil, eventstarttime=nil, eventendtime=nil, videolist=nil, isstaticevent=nil, data=nil, uploadstatus=nil)
           @EventId = eventid
           @ThumbnailUrl = thumbnailurl
           @EventStartTime = eventstarttime
           @EventEndTime = eventendtime
           @VideoList = videolist
           @IsStaticEvent = isstaticevent
+          @Data = data
+          @UploadStatus = uploadstatus
         end
 
         def deserialize(params)
@@ -19971,6 +19977,8 @@ module TencentCloud
             end
           end
           @IsStaticEvent = params['IsStaticEvent']
+          @Data = params['Data']
+          @UploadStatus = params['UploadStatus']
         end
       end
 

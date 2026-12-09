@@ -3224,7 +3224,7 @@ module TencentCloud
         # @type Severity: String
         # @param RiskRuleId: <p>风险规则ID</p>
         # @type RiskRuleId: String
-        # @param Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
+        # @param Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         # @type Classify: String
         # @param StandardTerms: <p>等保合规</p>
         # @type StandardTerms: Array
@@ -58615,6 +58615,101 @@ module TencentCloud
         end
       end
 
+      # 一个日志分类的投递配置
+      class LogAnalysisDeliveryCategory < TencentCloud::Common::AbstractModel
+        # @param Product: <p>产品名称</p>
+        # @type Product: String
+        # @param LogCategory: <p>日志分类</p>
+        # @type LogCategory: String
+        # @param Switch: <p>分类级投递开关 0关闭 1开启</p>
+        # @type Switch: Integer
+        # @param DeliveryStatus: <p>分类级聚合投递状态，只读字段，写入时忽略。0未配置 1正常 2异常 4已关闭</p>
+        # @type DeliveryStatus: Integer
+        # @param RuleGroups: <p>该分类下的全部投递规则组。请求即完整集合：库里存在而本次未提交的规则组会被删除</p>
+        # @type RuleGroups: Array
+
+        attr_accessor :Product, :LogCategory, :Switch, :DeliveryStatus, :RuleGroups
+
+        def initialize(product=nil, logcategory=nil, switch=nil, deliverystatus=nil, rulegroups=nil)
+          @Product = product
+          @LogCategory = logcategory
+          @Switch = switch
+          @DeliveryStatus = deliverystatus
+          @RuleGroups = rulegroups
+        end
+
+        def deserialize(params)
+          @Product = params['Product']
+          @LogCategory = params['LogCategory']
+          @Switch = params['Switch']
+          @DeliveryStatus = params['DeliveryStatus']
+          unless params['RuleGroups'].nil?
+            @RuleGroups = []
+            params['RuleGroups'].each do |i|
+              loganalysisdeliveryrulegroup_tmp = LogAnalysisDeliveryRuleGroup.new
+              loganalysisdeliveryrulegroup_tmp.deserialize(i)
+              @RuleGroups << loganalysisdeliveryrulegroup_tmp
+            end
+          end
+        end
+      end
+
+      # 单个投递规则组：一批日志子类型投递到一个目标。规则组没有ID，数组下标即编号
+      class LogAnalysisDeliveryRuleGroup < TencentCloud::Common::AbstractModel
+        # @param LogSubCategory: <p>该组投递的日志子分类</p>
+        # @type LogSubCategory: Array
+        # @param IsAllSubCategory: <p>是否投递该分类下全部子分类 0否 1是</p>
+        # @type IsAllSubCategory: Integer
+        # @param Region: <p>目标地域</p>
+        # @type Region: String
+        # @param LogsetId: <p>日志集ID</p>
+        # @type LogsetId: String
+        # @param LogsetName: <p>日志集名称</p>
+        # @type LogsetName: String
+        # @param TopicId: <p>Kafka TopicId / CLS TopicId</p>
+        # @type TopicId: String
+        # @param TopicName: <p>Kafka TopicName</p>
+        # @type TopicName: String
+        # @param InstanceId: <p>CLS投递任务ID，只读字段，写入时忽略</p>
+        # @type InstanceId: String
+        # @param DeliveryStatus: <p>本规则组的投递状态，只读字段，写入时忽略</p>
+        # @type DeliveryStatus: Integer
+        # @param ErrorInfo: <p>本规则组的错误信息，只读字段，写入时忽略</p>
+        # @type ErrorInfo: String
+        # @param UpdateTime: <p>最近更新时间，只读字段，写入时忽略</p>
+        # @type UpdateTime: String
+
+        attr_accessor :LogSubCategory, :IsAllSubCategory, :Region, :LogsetId, :LogsetName, :TopicId, :TopicName, :InstanceId, :DeliveryStatus, :ErrorInfo, :UpdateTime
+
+        def initialize(logsubcategory=nil, isallsubcategory=nil, region=nil, logsetid=nil, logsetname=nil, topicid=nil, topicname=nil, instanceid=nil, deliverystatus=nil, errorinfo=nil, updatetime=nil)
+          @LogSubCategory = logsubcategory
+          @IsAllSubCategory = isallsubcategory
+          @Region = region
+          @LogsetId = logsetid
+          @LogsetName = logsetname
+          @TopicId = topicid
+          @TopicName = topicname
+          @InstanceId = instanceid
+          @DeliveryStatus = deliverystatus
+          @ErrorInfo = errorinfo
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @LogSubCategory = params['LogSubCategory']
+          @IsAllSubCategory = params['IsAllSubCategory']
+          @Region = params['Region']
+          @LogsetId = params['LogsetId']
+          @LogsetName = params['LogsetName']
+          @TopicId = params['TopicId']
+          @TopicName = params['TopicName']
+          @InstanceId = params['InstanceId']
+          @DeliveryStatus = params['DeliveryStatus']
+          @ErrorInfo = params['ErrorInfo']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
       # 应用日志采集路径
       class LogAppCollectPath < TencentCloud::Common::AbstractModel
         # @param Id: <p>配置ID</p>
@@ -65386,6 +65481,49 @@ module TencentCloud
 
       # ModifyImageVulWhitelist返回参数结构体
       class ModifyImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLogAnalysisCLSDeliveryDetail请求参数结构体
+      class ModifyLogAnalysisCLSDeliveryDetailRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param DeliveryCategories: <p>按日志分类聚合的投递配置</p>
+        # @type DeliveryCategories: Array
+
+        attr_accessor :MemberId, :DeliveryCategories
+
+        def initialize(memberid=nil, deliverycategories=nil)
+          @MemberId = memberid
+          @DeliveryCategories = deliverycategories
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['DeliveryCategories'].nil?
+            @DeliveryCategories = []
+            params['DeliveryCategories'].each do |i|
+              loganalysisdeliverycategory_tmp = LogAnalysisDeliveryCategory.new
+              loganalysisdeliverycategory_tmp.deserialize(i)
+              @DeliveryCategories << loganalysisdeliverycategory_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyLogAnalysisCLSDeliveryDetail返回参数结构体
+      class ModifyLogAnalysisCLSDeliveryDetailResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

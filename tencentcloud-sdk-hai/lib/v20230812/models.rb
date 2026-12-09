@@ -1345,6 +1345,45 @@ module TencentCloud
         end
       end
 
+      # InquirePriceDeleteService请求参数结构体
+      class InquirePriceDeleteServiceRequest < TencentCloud::Common::AbstractModel
+        # @param ServiceId: <p>服务ID</p>
+        # @type ServiceId: String
+
+        attr_accessor :ServiceId
+
+        def initialize(serviceid=nil)
+          @ServiceId = serviceid
+        end
+
+        def deserialize(params)
+          @ServiceId = params['ServiceId']
+        end
+      end
+
+      # InquirePriceDeleteService返回参数结构体
+      class InquirePriceDeleteServiceResponse < TencentCloud::Common::AbstractModel
+        # @param ServiceRefund: <p>退款信息</p>
+        # @type ServiceRefund: :class:`Tencentcloud::Hai.v20230812.models.ServiceRefundDetail`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ServiceRefund, :RequestId
+
+        def initialize(servicerefund=nil, requestid=nil)
+          @ServiceRefund = servicerefund
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ServiceRefund'].nil?
+            @ServiceRefund = ServiceRefundDetail.new
+            @ServiceRefund.deserialize(params['ServiceRefund'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # InquirePriceRunInstances请求参数结构体
       class InquirePriceRunInstancesRequest < TencentCloud::Common::AbstractModel
         # @param ApplicationId: 应用ID通过调用接口[DescribeApplications](https://cloud.tencent.com/document/api/1721/101609)获取。
@@ -2457,6 +2496,30 @@ module TencentCloud
             @ServicePrice = ItemPrice.new
             @ServicePrice.deserialize(params['ServicePrice'])
           end
+        end
+      end
+
+      # 销毁服务退款信息
+      class ServiceRefundDetail < TencentCloud::Common::AbstractModel
+        # @param ServiceId: <p>服务ID</p>
+        # @type ServiceId: String
+        # @param Refunds: <p>退款金额（元）</p>
+        # @type Refunds: Float
+        # @param PriceDetail: <p>价格计算详情（计费公式）</p>
+        # @type PriceDetail: String
+
+        attr_accessor :ServiceId, :Refunds, :PriceDetail
+
+        def initialize(serviceid=nil, refunds=nil, pricedetail=nil)
+          @ServiceId = serviceid
+          @Refunds = refunds
+          @PriceDetail = pricedetail
+        end
+
+        def deserialize(params)
+          @ServiceId = params['ServiceId']
+          @Refunds = params['Refunds']
+          @PriceDetail = params['PriceDetail']
         end
       end
 

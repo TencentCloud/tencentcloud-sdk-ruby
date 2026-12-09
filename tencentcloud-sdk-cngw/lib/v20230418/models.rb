@@ -37,6 +37,26 @@ module TencentCloud
         end
       end
 
+      # 数据库探测信息
+      class AIGWAISourceProbeInfo < TencentCloud::Common::AbstractModel
+        # @param Version: <p>探测到的数据库服务端版本</p>
+        # @type Version: String
+        # @param LatencyMs: <p>本次探测的连接耗时（毫秒）</p>
+        # @type LatencyMs: Integer
+
+        attr_accessor :Version, :LatencyMs
+
+        def initialize(version=nil, latencyms=nil)
+          @Version = version
+          @LatencyMs = latencyms
+        end
+
+        def deserialize(params)
+          @Version = params['Version']
+          @LatencyMs = params['LatencyMs']
+        end
+      end
+
       # aksk类型密钥
       class AIGWAKSKCredentialConfig < TencentCloud::Common::AbstractModel
         # @param AccessKeyId: <p>AccessKeyId</p>
@@ -57,6 +77,26 @@ module TencentCloud
         end
       end
 
+      # 模型和供应商明细
+      class AIGWAllowedModel < TencentCloud::Common::AbstractModel
+        # @param Model: <p>模型名称。</p>
+        # @type Model: String
+        # @param Provider: <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+        # @type Provider: String
+
+        attr_accessor :Model, :Provider
+
+        def initialize(model=nil, provider=nil)
+          @Model = model
+          @Provider = provider
+        end
+
+        def deserialize(params)
+          @Model = params['Model']
+          @Provider = params['Provider']
+        end
+      end
+
       # AI网关授权模型访问范围
       class AIGWAuthModelScopeItem < TencentCloud::Common::AbstractModel
         # @param PrincipalId: <p>授权主体 ID，如消费者组、消费者</p>
@@ -67,14 +107,18 @@ module TencentCloud
         # @type ModelScope: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelScope`
         # @param EffectiveModelNames: <p>MAG 已展开、保序去重后的可用模型名称列表</p>
         # @type EffectiveModelNames: Array
+        # @param EffectiveAllowedModels: <p>最终生效的模型与供应商明细。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EffectiveAllowedModels: Array
 
-        attr_accessor :PrincipalId, :PrincipalName, :ModelScope, :EffectiveModelNames
+        attr_accessor :PrincipalId, :PrincipalName, :ModelScope, :EffectiveModelNames, :EffectiveAllowedModels
 
-        def initialize(principalid=nil, principalname=nil, modelscope=nil, effectivemodelnames=nil)
+        def initialize(principalid=nil, principalname=nil, modelscope=nil, effectivemodelnames=nil, effectiveallowedmodels=nil)
           @PrincipalId = principalid
           @PrincipalName = principalname
           @ModelScope = modelscope
           @EffectiveModelNames = effectivemodelnames
+          @EffectiveAllowedModels = effectiveallowedmodels
         end
 
         def deserialize(params)
@@ -85,6 +129,114 @@ module TencentCloud
             @ModelScope.deserialize(params['ModelScope'])
           end
           @EffectiveModelNames = params['EffectiveModelNames']
+          unless params['EffectiveAllowedModels'].nil?
+            @EffectiveAllowedModels = []
+            params['EffectiveAllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @EffectiveAllowedModels << aigwallowedmodel_tmp
+            end
+          end
+        end
+      end
+
+      # AI 网关 AUTO 智能路由配置
+      class AIGWAutoRouteConfig < TencentCloud::Common::AbstractModel
+        # @param DefaultModelServiceId: <p>默认模型服务 ID，属于该实例。意图未命中、低于置信度阈值或识别失败时转发到这里。</p>
+        # @type DefaultModelServiceId: String
+        # @param IntentModelServiceId: <p>运行时意图识别使用的模型服务 ID，须属于当前网关。</p>
+        # @type IntentModelServiceId: String
+        # @param Rules: <p>至少 2 条，意图不能重复，目标至少覆盖 2 个不同的模型服务。规则条数上限按网关实例的 AutoRouteRuleCount 配额校验。</p>
+        # @type Rules: Array
+        # @param ConfidenceThreshold: <p>创建和修改必填，0～1。</p>
+        # @type ConfidenceThreshold: Float
+        # @param DefaultModelServiceName: <p>默认模型服务名称。仅查询返回，保存时忽略。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultModelServiceName: String
+        # @param IntentModelServiceName: <p>意图识别模型服务名称。仅查询返回，保存时忽略。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IntentModelServiceName: String
+        # @param CompressionEnabled: <p>是否开启智能压缩，缺省 false。开启后平台按内置配置压缩工具结果内容，按内容形态自动选择压缩器，CCR 可找回原文；要求实例具备上下文压缩资格，不满足时返回 OperationDenied.OperationDenied。修改模型 API 时按完整替换，不传等同关闭；路由策略改为非 AUTO 时自动关闭。查询返回当前开关，生效进度见 CompressionStatus。</p>
+        # @type CompressionEnabled: Boolean
+        # @param CompressionStatus: <p>智能压缩状态，只读，仅查询返回，提交时忽略。取值：Disabled 未开启；Enabling 开启中（资源准备与配置下发进行中）；Enabled 已生效；Disabling 关闭中；Failed 失败（原因见 CompressionError）。</p>
+        # @type CompressionStatus: String
+        # @param CompressionError: <p>智能压缩失败原因，只读，仅查询返回，提交时忽略。CompressionStatus 为 Failed 时为脱敏后的失败原因，最长 256 字符；其他状态为空字符串。</p>
+        # @type CompressionError: String
+
+        attr_accessor :DefaultModelServiceId, :IntentModelServiceId, :Rules, :ConfidenceThreshold, :DefaultModelServiceName, :IntentModelServiceName, :CompressionEnabled, :CompressionStatus, :CompressionError
+
+        def initialize(defaultmodelserviceid=nil, intentmodelserviceid=nil, rules=nil, confidencethreshold=nil, defaultmodelservicename=nil, intentmodelservicename=nil, compressionenabled=nil, compressionstatus=nil, compressionerror=nil)
+          @DefaultModelServiceId = defaultmodelserviceid
+          @IntentModelServiceId = intentmodelserviceid
+          @Rules = rules
+          @ConfidenceThreshold = confidencethreshold
+          @DefaultModelServiceName = defaultmodelservicename
+          @IntentModelServiceName = intentmodelservicename
+          @CompressionEnabled = compressionenabled
+          @CompressionStatus = compressionstatus
+          @CompressionError = compressionerror
+        end
+
+        def deserialize(params)
+          @DefaultModelServiceId = params['DefaultModelServiceId']
+          @IntentModelServiceId = params['IntentModelServiceId']
+          unless params['Rules'].nil?
+            @Rules = []
+            params['Rules'].each do |i|
+              aigwautorouterule_tmp = AIGWAutoRouteRule.new
+              aigwautorouterule_tmp.deserialize(i)
+              @Rules << aigwautorouterule_tmp
+            end
+          end
+          @ConfidenceThreshold = params['ConfidenceThreshold']
+          @DefaultModelServiceName = params['DefaultModelServiceName']
+          @IntentModelServiceName = params['IntentModelServiceName']
+          @CompressionEnabled = params['CompressionEnabled']
+          @CompressionStatus = params['CompressionStatus']
+          @CompressionError = params['CompressionError']
+        end
+      end
+
+      # AI 网关 AUTO 智能路由规则
+      class AIGWAutoRouteRule < TencentCloud::Common::AbstractModel
+        # @param ModelServiceId: <p>目标模型服务 ID，必须属于该模型 API 的 ListModelServiceId。</p>
+        # @type ModelServiceId: String
+        # @param IntentCode: <p>内置意图代码，与 IntentId 二选一。</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>
+        # @type IntentCode: String
+        # @param IntentId: <p>自定义意图 ID，与 IntentCode 二选一。</p>
+        # @type IntentId: String
+        # @param IntentName: <p>意图展示名。仅查询返回，保存时忽略。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IntentName: String
+        # @param ModelServiceName: <p>目标模型服务名称。仅查询返回，保存时忽略。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelServiceName: String
+        # @param ModelName: <p>目标服务当前的指定模型名。仅查询返回，保存时忽略。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelName: String
+        # @param Source: <p>规则来源。不传时保存 Manual。枚举值：Recommend 智能推荐，Manual 手动添加。</p>
+        # @type Source: String
+
+        attr_accessor :ModelServiceId, :IntentCode, :IntentId, :IntentName, :ModelServiceName, :ModelName, :Source
+
+        def initialize(modelserviceid=nil, intentcode=nil, intentid=nil, intentname=nil, modelservicename=nil, modelname=nil, source=nil)
+          @ModelServiceId = modelserviceid
+          @IntentCode = intentcode
+          @IntentId = intentid
+          @IntentName = intentname
+          @ModelServiceName = modelservicename
+          @ModelName = modelname
+          @Source = source
+        end
+
+        def deserialize(params)
+          @ModelServiceId = params['ModelServiceId']
+          @IntentCode = params['IntentCode']
+          @IntentId = params['IntentId']
+          @IntentName = params['IntentName']
+          @ModelServiceName = params['ModelServiceName']
+          @ModelName = params['ModelName']
+          @Source = params['Source']
         end
       end
 
@@ -312,17 +464,28 @@ module TencentCloud
         # @type ScopeType: String
         # @param AllowList: <p>模型授权白名单列表</p>
         # @type AllowList: Array
+        # @param AllowedModels: <p>模型和供应商明细</p>
+        # @type AllowedModels: Array
 
-        attr_accessor :ScopeType, :AllowList
+        attr_accessor :ScopeType, :AllowList, :AllowedModels
 
-        def initialize(scopetype=nil, allowlist=nil)
+        def initialize(scopetype=nil, allowlist=nil, allowedmodels=nil)
           @ScopeType = scopetype
           @AllowList = allowlist
+          @AllowedModels = allowedmodels
         end
 
         def deserialize(params)
           @ScopeType = params['ScopeType']
           @AllowList = params['AllowList']
+          unless params['AllowedModels'].nil?
+            @AllowedModels = []
+            params['AllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @AllowedModels << aigwallowedmodel_tmp
+            end
+          end
         end
       end
 
@@ -425,6 +588,34 @@ module TencentCloud
         def deserialize(params)
           @HeaderName = params['HeaderName']
           @HeaderValue = params['HeaderValue']
+        end
+      end
+
+      # 数据库映射配置
+      class AIGWDBMappingConfig < TencentCloud::Common::AbstractModel
+        # @param Mode: <p>映射模式</p><p>枚举值：</p><ul><li>table： 表级</li><li>database： 库级</li></ul>
+        # @type Mode: String
+        # @param SourceId: <p>数据库服务来源 ID</p>
+        # @type SourceId: String
+        # @param Database: <p>绑定的库名</p>
+        # @type Database: String
+        # @param SourceName: <p>来源显示名</p>
+        # @type SourceName: String
+
+        attr_accessor :Mode, :SourceId, :Database, :SourceName
+
+        def initialize(mode=nil, sourceid=nil, database=nil, sourcename=nil)
+          @Mode = mode
+          @SourceId = sourceid
+          @Database = database
+          @SourceName = sourcename
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          @SourceId = params['SourceId']
+          @Database = params['Database']
+          @SourceName = params['SourceName']
         end
       end
 
@@ -689,10 +880,16 @@ module TencentCloud
         # @type HealthCheckPath: String
         # @param HealthCheckMethod: <p>检查方法</p>
         # @type HealthCheckMethod: String
+        # @param HealthyHttpStatusRanges: <p>健康检查自定义范围状态码，每项格式 ^\d{3}-\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p>
+        # @type HealthyHttpStatusRanges: Array
+        # @param HealthyHttpStatuses: <p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p>
+        # @type HealthyHttpStatuses: Array
+        # @param HealthyStatusMode: <p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul>
+        # @type HealthyStatusMode: String
 
-        attr_accessor :HealthCheckType, :HealthCheckIntervalSecond, :HealthCheckTimeout, :HealthCheckFailThreshold, :HealthCheckRecoverThreshold, :HealthCheckPath, :HealthCheckMethod
+        attr_accessor :HealthCheckType, :HealthCheckIntervalSecond, :HealthCheckTimeout, :HealthCheckFailThreshold, :HealthCheckRecoverThreshold, :HealthCheckPath, :HealthCheckMethod, :HealthyHttpStatusRanges, :HealthyHttpStatuses, :HealthyStatusMode
 
-        def initialize(healthchecktype=nil, healthcheckintervalsecond=nil, healthchecktimeout=nil, healthcheckfailthreshold=nil, healthcheckrecoverthreshold=nil, healthcheckpath=nil, healthcheckmethod=nil)
+        def initialize(healthchecktype=nil, healthcheckintervalsecond=nil, healthchecktimeout=nil, healthcheckfailthreshold=nil, healthcheckrecoverthreshold=nil, healthcheckpath=nil, healthcheckmethod=nil, healthyhttpstatusranges=nil, healthyhttpstatuses=nil, healthystatusmode=nil)
           @HealthCheckType = healthchecktype
           @HealthCheckIntervalSecond = healthcheckintervalsecond
           @HealthCheckTimeout = healthchecktimeout
@@ -700,6 +897,9 @@ module TencentCloud
           @HealthCheckRecoverThreshold = healthcheckrecoverthreshold
           @HealthCheckPath = healthcheckpath
           @HealthCheckMethod = healthcheckmethod
+          @HealthyHttpStatusRanges = healthyhttpstatusranges
+          @HealthyHttpStatuses = healthyhttpstatuses
+          @HealthyStatusMode = healthystatusmode
         end
 
         def deserialize(params)
@@ -710,6 +910,9 @@ module TencentCloud
           @HealthCheckRecoverThreshold = params['HealthCheckRecoverThreshold']
           @HealthCheckPath = params['HealthCheckPath']
           @HealthCheckMethod = params['HealthCheckMethod']
+          @HealthyHttpStatusRanges = params['HealthyHttpStatusRanges']
+          @HealthyHttpStatuses = params['HealthyHttpStatuses']
+          @HealthyStatusMode = params['HealthyStatusMode']
         end
       end
 
@@ -768,15 +971,18 @@ module TencentCloud
         # @type IntentName: String
         # @param StandardModelName: <p>当前意图路由规则中目标 ModelServiceId 对应的标准模型名称；为空表示未配置。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
         # @type StandardModelName: String
+        # @param Target: <p>意图路由的二级路由配置</p>
+        # @type Target: :class:`Tencentcloud::Cngw.v20230418.models.AIGWIntentRouteTarget`
 
-        attr_accessor :IntentCode, :ModelServiceId, :IntentId, :IntentName, :StandardModelName
+        attr_accessor :IntentCode, :ModelServiceId, :IntentId, :IntentName, :StandardModelName, :Target
 
-        def initialize(intentcode=nil, modelserviceid=nil, intentid=nil, intentname=nil, standardmodelname=nil)
+        def initialize(intentcode=nil, modelserviceid=nil, intentid=nil, intentname=nil, standardmodelname=nil, target=nil)
           @IntentCode = intentcode
           @ModelServiceId = modelserviceid
           @IntentId = intentid
           @IntentName = intentname
           @StandardModelName = standardmodelname
+          @Target = target
         end
 
         def deserialize(params)
@@ -785,6 +991,44 @@ module TencentCloud
           @IntentId = params['IntentId']
           @IntentName = params['IntentName']
           @StandardModelName = params['StandardModelName']
+          unless params['Target'].nil?
+            @Target = AIGWIntentRouteTarget.new
+            @Target.deserialize(params['Target'])
+          end
+        end
+      end
+
+      # AI网关意图二级路由配置
+      class AIGWIntentRouteTarget < TencentCloud::Common::AbstractModel
+        # @param SelectedTypes: <p>二级路由的策略</p>
+        # @type SelectedTypes: Array
+        # @param WeightedConfig: <p>权重路由配置</p>
+        # @type WeightedConfig: Array
+        # @param LatencyPriorityConfig: <p>延迟路由配置</p>
+        # @type LatencyPriorityConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLatencyPriorityConfig`
+
+        attr_accessor :SelectedTypes, :WeightedConfig, :LatencyPriorityConfig
+
+        def initialize(selectedtypes=nil, weightedconfig=nil, latencypriorityconfig=nil)
+          @SelectedTypes = selectedtypes
+          @WeightedConfig = weightedconfig
+          @LatencyPriorityConfig = latencypriorityconfig
+        end
+
+        def deserialize(params)
+          @SelectedTypes = params['SelectedTypes']
+          unless params['WeightedConfig'].nil?
+            @WeightedConfig = []
+            params['WeightedConfig'].each do |i|
+              cloudnativeapigatewayllmmodelservicerouteweightedstrategy_tmp = CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy.new
+              cloudnativeapigatewayllmmodelservicerouteweightedstrategy_tmp.deserialize(i)
+              @WeightedConfig << cloudnativeapigatewayllmmodelservicerouteweightedstrategy_tmp
+            end
+          end
+          unless params['LatencyPriorityConfig'].nil?
+            @LatencyPriorityConfig = AIGWLatencyPriorityConfig.new
+            @LatencyPriorityConfig.deserialize(params['LatencyPriorityConfig'])
+          end
         end
       end
 
@@ -1200,13 +1444,15 @@ module TencentCloud
         # @type Cost: String
         # @param Currency: <p>成本货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
         # @type Currency: String
-        # @param DimensionList: <p>按 Dimension 聚合的维度键值；未传 Dimension 的二维列表不使用此字段。</p><p>Key 顺序：</p><ul><li>SecretKey：SecretKeyId、SecretKeyName</li><li>Model：ModelName</li><li>ModelAPI：ModelAPIId、ModelAPIName</li><li>ModelService：ModelServiceId、ModelServiceName</li><li>Consumer：ConsumerId、ConsumerName、ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath</li><li>ConsumerGroup 组行：ConsumerGroupId、ConsumerGroupName、MemberCount、ConsumerGroupPath</li></ul><p>3.9.8 起，消费者行的 ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath 数组按同一下标对应，表示当前全部直接所属组，不按 IsPrimary 筛选；无所属组为 []。组行的 MemberCount 是当前节点及下属存在且未软删消费者的去重人数，不是历史活跃人数；人数已知为零时为 ["0"]，未知为 []。路径来自 Kong CP 当前目录，多父节点使用确定性展示路径；元数据缺失时名称回退 ID，路径为 []。更早版本保留原字段，省略 ConsumerGroupPath。</p>
+        # @param DimensionList: <p>按 Dimension 聚合的维度键值；未指定 Dimension 时不返回此字段。</p><p>Key 顺序：</p><ul><li>SecretKey：SecretKeyId、SecretKeyName</li><li>Model：ModelName</li><li>ModelAPI：ModelAPIId、ModelAPIName</li><li>ModelService：ModelServiceId、ModelServiceName</li><li>Consumer：ConsumerId、ConsumerName、ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath</li><li>ConsumerGroup 组行：ConsumerGroupId、ConsumerGroupName、MemberCount、ConsumerGroupPath</li></ul><p>3.9.8 起，消费者行的 ConsumerGroupId、ConsumerGroupName、ConsumerGroupPath 数组按同一下标对应，表示当前全部直接所属组，不按 IsPrimary 筛选；无所属组为 []。组行的 MemberCount 是当前节点及下属存在且未软删消费者的去重人数，不是历史活跃人数；人数已知为零时为 ["0"]，未知为 []。路径来自 Kong CP 当前目录，多父节点使用确定性展示路径；元数据缺失时名称回退 ID，路径为 []。更早版本保留原字段，省略 ConsumerGroupPath。</p><p>User 维度通过 UserId 返回终端用户 ID。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DimensionList: Array
+        # @param UserId: <p>终端用户 ID，未识别时返回 Unknown。</p>
+        # @type UserId: String
 
-        attr_accessor :ConsumerId, :ConsumerName, :ConsumerGroups, :ModelServiceId, :ModelServiceName, :InputTokens, :CacheReadInputTokens, :OutputTokens, :TotalTokens, :RequestCount, :Cost, :Currency, :DimensionList
+        attr_accessor :ConsumerId, :ConsumerName, :ConsumerGroups, :ModelServiceId, :ModelServiceName, :InputTokens, :CacheReadInputTokens, :OutputTokens, :TotalTokens, :RequestCount, :Cost, :Currency, :DimensionList, :UserId
 
-        def initialize(consumerid=nil, consumername=nil, consumergroups=nil, modelserviceid=nil, modelservicename=nil, inputtokens=nil, cachereadinputtokens=nil, outputtokens=nil, totaltokens=nil, requestcount=nil, cost=nil, currency=nil, dimensionlist=nil)
+        def initialize(consumerid=nil, consumername=nil, consumergroups=nil, modelserviceid=nil, modelservicename=nil, inputtokens=nil, cachereadinputtokens=nil, outputtokens=nil, totaltokens=nil, requestcount=nil, cost=nil, currency=nil, dimensionlist=nil, userid=nil)
           @ConsumerId = consumerid
           @ConsumerName = consumername
           @ConsumerGroups = consumergroups
@@ -1220,6 +1466,7 @@ module TencentCloud
           @Cost = cost
           @Currency = currency
           @DimensionList = dimensionlist
+          @UserId = userid
         end
 
         def deserialize(params)
@@ -1250,6 +1497,7 @@ module TencentCloud
               @DimensionList << aigwllmresourcedimension_tmp
             end
           end
+          @UserId = params['UserId']
         end
       end
 
@@ -1529,10 +1777,12 @@ module TencentCloud
         # @type Status: String
         # @param PreserveHost: <p>是否开启保留原Host功能</p>
         # @type PreserveHost: Boolean
+        # @param Description: <p>路由描述</p>
+        # @type Description: String
 
-        attr_accessor :CreateTime, :Expression, :HeaderMatch, :IsDefault, :Methods, :Name, :Path, :PathMatchType, :Priority, :RouteId, :Status, :PreserveHost
+        attr_accessor :CreateTime, :Expression, :HeaderMatch, :IsDefault, :Methods, :Name, :Path, :PathMatchType, :Priority, :RouteId, :Status, :PreserveHost, :Description
 
-        def initialize(createtime=nil, expression=nil, headermatch=nil, isdefault=nil, methods=nil, name=nil, path=nil, pathmatchtype=nil, priority=nil, routeid=nil, status=nil, preservehost=nil)
+        def initialize(createtime=nil, expression=nil, headermatch=nil, isdefault=nil, methods=nil, name=nil, path=nil, pathmatchtype=nil, priority=nil, routeid=nil, status=nil, preservehost=nil, description=nil)
           @CreateTime = createtime
           @Expression = expression
           @HeaderMatch = headermatch
@@ -1545,6 +1795,7 @@ module TencentCloud
           @RouteId = routeid
           @Status = status
           @PreserveHost = preservehost
+          @Description = description
         end
 
         def deserialize(params)
@@ -1567,6 +1818,7 @@ module TencentCloud
           @RouteId = params['RouteId']
           @Status = params['Status']
           @PreserveHost = params['PreserveHost']
+          @Description = params['Description']
         end
       end
 
@@ -1674,10 +1926,14 @@ module TencentCloud
         # @type ParamRewriteConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMCPServerParamRewriteConfig`
         # @param GatewayVerifyConfig: <p>网关验签配置</p>
         # @type GatewayVerifyConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWGatewayVerifyConfig`
+        # @param ResponseContentType: <p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>
+        # @type ResponseContentType: String
+        # @param MappingConfig: <p>数据库映射配置</p>
+        # @type MappingConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWDBMappingConfig`
 
-        attr_accessor :ServerId, :Name, :ServerType, :Transport, :UpstreamType, :DisplayName, :MCPEndpoint, :UpstreamInfo, :SessionConfig, :Timeout, :RetryCount, :CreateTime, :UpdateTime, :Description, :Status, :EnableHealthCheck, :HealthCheck, :ToolCountLimit, :ConflictStrategy, :MarketStatus, :PreserveHost, :LogConfig, :ParamRewriteConfig, :GatewayVerifyConfig
+        attr_accessor :ServerId, :Name, :ServerType, :Transport, :UpstreamType, :DisplayName, :MCPEndpoint, :UpstreamInfo, :SessionConfig, :Timeout, :RetryCount, :CreateTime, :UpdateTime, :Description, :Status, :EnableHealthCheck, :HealthCheck, :ToolCountLimit, :ConflictStrategy, :MarketStatus, :PreserveHost, :LogConfig, :ParamRewriteConfig, :GatewayVerifyConfig, :ResponseContentType, :MappingConfig
 
-        def initialize(serverid=nil, name=nil, servertype=nil, transport=nil, upstreamtype=nil, displayname=nil, mcpendpoint=nil, upstreaminfo=nil, sessionconfig=nil, timeout=nil, retrycount=nil, createtime=nil, updatetime=nil, description=nil, status=nil, enablehealthcheck=nil, healthcheck=nil, toolcountlimit=nil, conflictstrategy=nil, marketstatus=nil, preservehost=nil, logconfig=nil, paramrewriteconfig=nil, gatewayverifyconfig=nil)
+        def initialize(serverid=nil, name=nil, servertype=nil, transport=nil, upstreamtype=nil, displayname=nil, mcpendpoint=nil, upstreaminfo=nil, sessionconfig=nil, timeout=nil, retrycount=nil, createtime=nil, updatetime=nil, description=nil, status=nil, enablehealthcheck=nil, healthcheck=nil, toolcountlimit=nil, conflictstrategy=nil, marketstatus=nil, preservehost=nil, logconfig=nil, paramrewriteconfig=nil, gatewayverifyconfig=nil, responsecontenttype=nil, mappingconfig=nil)
           @ServerId = serverid
           @Name = name
           @ServerType = servertype
@@ -1702,6 +1958,8 @@ module TencentCloud
           @LogConfig = logconfig
           @ParamRewriteConfig = paramrewriteconfig
           @GatewayVerifyConfig = gatewayverifyconfig
+          @ResponseContentType = responsecontenttype
+          @MappingConfig = mappingconfig
         end
 
         def deserialize(params)
@@ -1746,6 +2004,11 @@ module TencentCloud
           unless params['GatewayVerifyConfig'].nil?
             @GatewayVerifyConfig = AIGWGatewayVerifyConfig.new
             @GatewayVerifyConfig.deserialize(params['GatewayVerifyConfig'])
+          end
+          @ResponseContentType = params['ResponseContentType']
+          unless params['MappingConfig'].nil?
+            @MappingConfig = AIGWDBMappingConfig.new
+            @MappingConfig.deserialize(params['MappingConfig'])
           end
         end
       end
@@ -2027,6 +2290,73 @@ module TencentCloud
         end
       end
 
+      # 数据库工具配置
+      class AIGWMCPToolDBConfig < TencentCloud::Common::AbstractModel
+        # @param SqlTemplate: <p>参数化 SQL 模板</p>
+        # @type SqlTemplate: String
+        # @param Params: <p>执行器参数定义</p>
+        # @type Params: Array
+        # @param Database: <p>从模板反解出的库名</p>
+        # @type Database: String
+        # @param Table: <p>从模板反解出的表名</p>
+        # @type Table: String
+
+        attr_accessor :SqlTemplate, :Params, :Database, :Table
+
+        def initialize(sqltemplate=nil, params=nil, database=nil, table=nil)
+          @SqlTemplate = sqltemplate
+          @Params = params
+          @Database = database
+          @Table = table
+        end
+
+        def deserialize(params)
+          @SqlTemplate = params['SqlTemplate']
+          unless params['Params'].nil?
+            @Params = []
+            params['Params'].each do |i|
+              aigwmcptooldbparam_tmp = AIGWMCPToolDBParam.new
+              aigwmcptooldbparam_tmp.deserialize(i)
+              @Params << aigwmcptooldbparam_tmp
+            end
+          end
+          @Database = params['Database']
+          @Table = params['Table']
+        end
+      end
+
+      # AI网关数据库 MCP 工具执行参数
+      class AIGWMCPToolDBParam < TencentCloud::Common::AbstractModel
+        # @param Name: <p>参数名</p>
+        # @type Name: String
+        # @param Type: <p>参数数据类型</p>
+        # @type Type: String
+        # @param Slot: <p>参数槽位类型</p>
+        # @type Slot: String
+        # @param Ordinal: <p>占位符顺序</p>
+        # @type Ordinal: Integer
+        # @param Default: <p>limit 槽位的默认值</p>
+        # @type Default: Integer
+
+        attr_accessor :Name, :Type, :Slot, :Ordinal, :Default
+
+        def initialize(name=nil, type=nil, slot=nil, ordinal=nil, default=nil)
+          @Name = name
+          @Type = type
+          @Slot = slot
+          @Ordinal = ordinal
+          @Default = default
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Type = params['Type']
+          @Slot = params['Slot']
+          @Ordinal = params['Ordinal']
+          @Default = params['Default']
+        end
+      end
+
       # mcp tool版本信息
       class AIGWMCPToolVersion < TencentCloud::Common::AbstractModel
         # @param CreateTime: <p>创建时间</p>
@@ -2256,19 +2586,83 @@ module TencentCloud
         # @type AllowList: Array
         # @param MagRefs: <p>模型访问组，ScopeType=MAG时设置</p>
         # @type MagRefs: Array
+        # @param AllowedModels: <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+        # @type AllowedModels: Array
+        # @param TimeWindow: <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+        # @type TimeWindow: :class:`Tencentcloud::Cngw.v20230418.models.AIGWTimeWindowConfig`
+        # @param ModelTimeWindows: <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+        # @type ModelTimeWindows: Array
 
-        attr_accessor :ScopeType, :AllowList, :MagRefs
+        attr_accessor :ScopeType, :AllowList, :MagRefs, :AllowedModels, :TimeWindow, :ModelTimeWindows
 
-        def initialize(scopetype=nil, allowlist=nil, magrefs=nil)
+        def initialize(scopetype=nil, allowlist=nil, magrefs=nil, allowedmodels=nil, timewindow=nil, modeltimewindows=nil)
           @ScopeType = scopetype
           @AllowList = allowlist
           @MagRefs = magrefs
+          @AllowedModels = allowedmodels
+          @TimeWindow = timewindow
+          @ModelTimeWindows = modeltimewindows
         end
 
         def deserialize(params)
           @ScopeType = params['ScopeType']
           @AllowList = params['AllowList']
           @MagRefs = params['MagRefs']
+          unless params['AllowedModels'].nil?
+            @AllowedModels = []
+            params['AllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @AllowedModels << aigwallowedmodel_tmp
+            end
+          end
+          unless params['TimeWindow'].nil?
+            @TimeWindow = AIGWTimeWindowConfig.new
+            @TimeWindow.deserialize(params['TimeWindow'])
+          end
+          unless params['ModelTimeWindows'].nil?
+            @ModelTimeWindows = []
+            params['ModelTimeWindows'].each do |i|
+              aigwmodeltimewindow_tmp = AIGWModelTimeWindow.new
+              aigwmodeltimewindow_tmp.deserialize(i)
+              @ModelTimeWindows << aigwmodeltimewindow_tmp
+            end
+          end
+        end
+      end
+
+      # 单个模型所配置的时间窗
+      class AIGWModelTimeWindow < TencentCloud::Common::AbstractModel
+        # @param Model: <p>模型名称。</p>
+        # @type Model: String
+        # @param Provider: <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+        # @type Provider: String
+        # @param Enabled: <p>是否启用时间窗；false 表示不限制时间。</p>
+        # @type Enabled: Boolean
+        # @param Rules: <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+        # @type Rules: Array
+
+        attr_accessor :Model, :Provider, :Enabled, :Rules
+
+        def initialize(model=nil, provider=nil, enabled=nil, rules=nil)
+          @Model = model
+          @Provider = provider
+          @Enabled = enabled
+          @Rules = rules
+        end
+
+        def deserialize(params)
+          @Model = params['Model']
+          @Provider = params['Provider']
+          @Enabled = params['Enabled']
+          unless params['Rules'].nil?
+            @Rules = []
+            params['Rules'].each do |i|
+              aigwtimewindowrule_tmp = AIGWTimeWindowRule.new
+              aigwtimewindowrule_tmp.deserialize(i)
+              @Rules << aigwtimewindowrule_tmp
+            end
+          end
         end
       end
 
@@ -2289,6 +2683,25 @@ module TencentCloud
         def deserialize(params)
           @Success = params['Success']
           @SourceChanged = params['SourceChanged']
+        end
+      end
+
+      # 修改服务来源返回结果
+      class AIGWModifyAIServiceSourceResult < TencentCloud::Common::AbstractModel
+        # @param Probe: <p>数据库探测信息</p>
+        # @type Probe: :class:`Tencentcloud::Cngw.v20230418.models.AIGWAISourceProbeInfo`
+
+        attr_accessor :Probe
+
+        def initialize(probe=nil)
+          @Probe = probe
+        end
+
+        def deserialize(params)
+          unless params['Probe'].nil?
+            @Probe = AIGWAISourceProbeInfo.new
+            @Probe.deserialize(params['Probe'])
+          end
         end
       end
 
@@ -2492,13 +2905,13 @@ module TencentCloud
         # @type ModifyTime: String
         # @param Source: <p>配额类型，手动配额还是默认配额</p>
         # @type Source: String
-        # @param ExceedAction: <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>
+        # @param ExceedAction: <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
         # @type ExceedAction: String
         # @param CacheHitStat: <p>缓存是否计入限额</p><p>枚举值：</p><ul><li>Full： 全量计入</li><li>Exclude： 不计入网关缓存命中部分</li></ul>
         # @type CacheHitStat: String
-        # @param ExceedPercentage: <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>
+        # @param ExceedPercentage: <p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p>
         # @type ExceedPercentage: Integer
-        # @param SetExceedPercentage: <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>
+        # @param SetExceedPercentage: <p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p>
         # @type SetExceedPercentage: Boolean
         # @param Scope: <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定</li></ul><p>默认值：All</p>
         # @type Scope: String
@@ -2521,10 +2934,24 @@ module TencentCloud
         # @type AlarmLevel: String
         # @param SecretKeyCount: <p>关联消费者密钥数量。ConsumerGroup 规则固定为 0。</p>
         # @type SecretKeyCount: Integer
+        # @param QuotaCarryOverEnabled: <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+        # @type QuotaCarryOverEnabled: Boolean
+        # @param QuotaCarryOverLimit: <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+        # @type QuotaCarryOverLimit: Integer
+        # @param QuotaCarryInAmount: <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+        # @type QuotaCarryInAmount: Integer
+        # @param EffectiveLimit: <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+        # @type EffectiveLimit: Integer
+        # @param UsageStatus: <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>
+        # @type UsageStatus: String
+        # @param UserScope: <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>
+        # @type UserScope: String
+        # @param UserId: <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>
+        # @type UserId: String
 
-        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :CreateTime, :ModifyTime, :Source, :ExceedAction, :CacheHitStat, :ExceedPercentage, :SetExceedPercentage, :Scope, :SubResourceType, :SubResourceCount, :ConsumerGroupPath, :ConsumerGroupActive, :Used, :UsedExact, :UsageRate, :AlarmLevel, :SecretKeyCount
+        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :CreateTime, :ModifyTime, :Source, :ExceedAction, :CacheHitStat, :ExceedPercentage, :SetExceedPercentage, :Scope, :SubResourceType, :SubResourceCount, :ConsumerGroupPath, :ConsumerGroupActive, :Used, :UsedExact, :UsageRate, :AlarmLevel, :SecretKeyCount, :QuotaCarryOverEnabled, :QuotaCarryOverLimit, :QuotaCarryInAmount, :EffectiveLimit, :UsageStatus, :UserScope, :UserId
 
-        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, createtime=nil, modifytime=nil, source=nil, exceedaction=nil, cachehitstat=nil, exceedpercentage=nil, setexceedpercentage=nil, scope=nil, subresourcetype=nil, subresourcecount=nil, consumergrouppath=nil, consumergroupactive=nil, used=nil, usedexact=nil, usagerate=nil, alarmlevel=nil, secretkeycount=nil)
+        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, createtime=nil, modifytime=nil, source=nil, exceedaction=nil, cachehitstat=nil, exceedpercentage=nil, setexceedpercentage=nil, scope=nil, subresourcetype=nil, subresourcecount=nil, consumergrouppath=nil, consumergroupactive=nil, used=nil, usedexact=nil, usagerate=nil, alarmlevel=nil, secretkeycount=nil, quotacarryoverenabled=nil, quotacarryoverlimit=nil, quotacarryinamount=nil, effectivelimit=nil, usagestatus=nil, userscope=nil, userid=nil)
           @Id = id
           @ResourceType = resourcetype
           @ResourceId = resourceid
@@ -2550,6 +2977,13 @@ module TencentCloud
           @UsageRate = usagerate
           @AlarmLevel = alarmlevel
           @SecretKeyCount = secretkeycount
+          @QuotaCarryOverEnabled = quotacarryoverenabled
+          @QuotaCarryOverLimit = quotacarryoverlimit
+          @QuotaCarryInAmount = quotacarryinamount
+          @EffectiveLimit = effectivelimit
+          @UsageStatus = usagestatus
+          @UserScope = userscope
+          @UserId = userid
         end
 
         def deserialize(params)
@@ -2578,6 +3012,13 @@ module TencentCloud
           @UsageRate = params['UsageRate']
           @AlarmLevel = params['AlarmLevel']
           @SecretKeyCount = params['SecretKeyCount']
+          @QuotaCarryOverEnabled = params['QuotaCarryOverEnabled']
+          @QuotaCarryOverLimit = params['QuotaCarryOverLimit']
+          @QuotaCarryInAmount = params['QuotaCarryInAmount']
+          @EffectiveLimit = params['EffectiveLimit']
+          @UsageStatus = params['UsageStatus']
+          @UserScope = params['UserScope']
+          @UserId = params['UserId']
         end
       end
 
@@ -2635,7 +3076,7 @@ module TencentCloud
         # @type AlarmLevel: String
         # @param Source: <p>配额规则来源</p><p>枚举值：</p><ul><li>Manual： 手动配置</li><li>Default： 默认配额</li></ul>
         # @type Source: String
-        # @param ExceedAction: <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>
+        # @param ExceedAction: <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
         # @type ExceedAction: String
         # @param CreateTime: <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
@@ -2645,9 +3086,9 @@ module TencentCloud
         # @type ModifyTime: String
         # @param CacheHitStat: <p>缓存是否计入限额</p><p>枚举值：</p><ul><li>Full： 全量计入</li><li>Exclude： 不计入网关缓存命中部分</li></ul>
         # @type CacheHitStat: String
-        # @param SetExceedPercentage: <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>
+        # @param SetExceedPercentage: <p>是否超限</p>
         # @type SetExceedPercentage: Boolean
-        # @param ExceedPercentage: <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>
+        # @param ExceedPercentage: <p>超限比例</p>
         # @type ExceedPercentage: Integer
         # @param UsedExact: <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
@@ -2658,10 +3099,30 @@ module TencentCloud
         # @type ConsumerGroupActive: Boolean
         # @param SubResources: <p>配额规则中，某资源对象的指定子资源配额信息。如资源对象“模型服务”的“指定模型服务”的配额信息。</p>
         # @type SubResources: Array
+        # @param QuotaCarryOverEnabled: <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+        # @type QuotaCarryOverEnabled: Boolean
+        # @param QuotaCarryOverLimit: <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+        # @type QuotaCarryOverLimit: Integer
+        # @param QuotaCarryInAmount: <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+        # @type QuotaCarryInAmount: Integer
+        # @param EffectiveLimit: <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+        # @type EffectiveLimit: Integer
+        # @param Scope: <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定</li></ul><p>默认值：All</p><p>用户配额中，Scope 表示模型范围，UserScope 表示用户范围。</p>
+        # @type Scope: String
+        # @param SubResourceType: <p>Consumer粒度配额的资源类型，如“模型服务”</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+        # @type SubResourceType: String
+        # @param SubResourceCount: <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>
+        # @type SubResourceCount: Integer
+        # @param UsageStatus: <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>
+        # @type UsageStatus: String
+        # @param UserScope: <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>
+        # @type UserScope: String
+        # @param UserId: <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>
+        # @type UserId: String
 
-        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :Used, :UsageRate, :AlarmLevel, :Source, :ExceedAction, :CreateTime, :ModifyTime, :CacheHitStat, :SetExceedPercentage, :ExceedPercentage, :UsedExact, :ConsumerGroupPath, :ConsumerGroupActive, :SubResources
+        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :Used, :UsageRate, :AlarmLevel, :Source, :ExceedAction, :CreateTime, :ModifyTime, :CacheHitStat, :SetExceedPercentage, :ExceedPercentage, :UsedExact, :ConsumerGroupPath, :ConsumerGroupActive, :SubResources, :QuotaCarryOverEnabled, :QuotaCarryOverLimit, :QuotaCarryInAmount, :EffectiveLimit, :Scope, :SubResourceType, :SubResourceCount, :UsageStatus, :UserScope, :UserId
 
-        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, used=nil, usagerate=nil, alarmlevel=nil, source=nil, exceedaction=nil, createtime=nil, modifytime=nil, cachehitstat=nil, setexceedpercentage=nil, exceedpercentage=nil, usedexact=nil, consumergrouppath=nil, consumergroupactive=nil, subresources=nil)
+        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, used=nil, usagerate=nil, alarmlevel=nil, source=nil, exceedaction=nil, createtime=nil, modifytime=nil, cachehitstat=nil, setexceedpercentage=nil, exceedpercentage=nil, usedexact=nil, consumergrouppath=nil, consumergroupactive=nil, subresources=nil, quotacarryoverenabled=nil, quotacarryoverlimit=nil, quotacarryinamount=nil, effectivelimit=nil, scope=nil, subresourcetype=nil, subresourcecount=nil, usagestatus=nil, userscope=nil, userid=nil)
           @Id = id
           @ResourceType = resourcetype
           @ResourceId = resourceid
@@ -2684,6 +3145,16 @@ module TencentCloud
           @ConsumerGroupPath = consumergrouppath
           @ConsumerGroupActive = consumergroupactive
           @SubResources = subresources
+          @QuotaCarryOverEnabled = quotacarryoverenabled
+          @QuotaCarryOverLimit = quotacarryoverlimit
+          @QuotaCarryInAmount = quotacarryinamount
+          @EffectiveLimit = effectivelimit
+          @Scope = scope
+          @SubResourceType = subresourcetype
+          @SubResourceCount = subresourcecount
+          @UsageStatus = usagestatus
+          @UserScope = userscope
+          @UserId = userid
         end
 
         def deserialize(params)
@@ -2716,6 +3187,16 @@ module TencentCloud
               @SubResources << aigwquotasubitem_tmp
             end
           end
+          @QuotaCarryOverEnabled = params['QuotaCarryOverEnabled']
+          @QuotaCarryOverLimit = params['QuotaCarryOverLimit']
+          @QuotaCarryInAmount = params['QuotaCarryInAmount']
+          @EffectiveLimit = params['EffectiveLimit']
+          @Scope = params['Scope']
+          @SubResourceType = params['SubResourceType']
+          @SubResourceCount = params['SubResourceCount']
+          @UsageStatus = params['UsageStatus']
+          @UserScope = params['UserScope']
+          @UserId = params['UserId']
         end
       end
 
@@ -2764,6 +3245,12 @@ module TencentCloud
         # @type QuotaLimit: Integer
         # @param Enabled: <p>启用</p>
         # @type Enabled: Boolean
+        # @param Scope: <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p>
+        # @type Scope: String
+        # @param SubResourceType: <p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+        # @type SubResourceType: String
+        # @param SubResourceCount: <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>
+        # @type SubResourceCount: Integer
         # @param CreateTime: <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
         # @type CreateTime: String
         # @param ModifyTime: <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
@@ -2774,13 +3261,17 @@ module TencentCloud
         # @type ExceedAction: String
         # @param CacheHitStat: <p>缓存是否计入限额</p><p>枚举值：</p><ul><li>Full： 全量计入</li><li>Exclude： 不计入网关缓存命中部分</li></ul>
         # @type CacheHitStat: String
+        # @param ExceedPercentage: <p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p>
+        # @type ExceedPercentage: Integer
+        # @param SetExceedPercentage: <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+        # @type SetExceedPercentage: Boolean
         # @param ConsumerGroupPath: <p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>
         # @type ConsumerGroupPath: String
         # @param ConsumerGroupActive: <p>消费者组是否有效。仅 ResourceType=ConsumerGroup 返回；组不存在或非 active 时为 false。与配额规则 Enabled 区分，字段省略与 false 含义不同。</p>
         # @type ConsumerGroupActive: Boolean
         # @param Used: <p>兼容用量字段。Cost 为向下取整的整数元；TotalToken 单位为 token；RequestCount 单位为次。精确显示优先使用 UsedExact。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
         # @type Used: Integer
-        # @param UsedExact: <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+        # @param UsedExact: <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UsedExact: Float
         # @param UsageRate: <p>使用率</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
@@ -2793,10 +3284,18 @@ module TencentCloud
         # @type RelationType: String
         # @param Depth: <p>确定性组织路径中的目录层级，不是相对当前组的距离。直属消费者取当前组层级。</p>
         # @type Depth: Integer
+        # @param QuotaCarryOverEnabled: <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+        # @type QuotaCarryOverEnabled: Boolean
+        # @param QuotaCarryOverLimit: <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+        # @type QuotaCarryOverLimit: Integer
+        # @param QuotaCarryInAmount: <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+        # @type QuotaCarryInAmount: Integer
+        # @param EffectiveLimit: <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+        # @type EffectiveLimit: Integer
 
-        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :CreateTime, :ModifyTime, :Source, :ExceedAction, :CacheHitStat, :ConsumerGroupPath, :ConsumerGroupActive, :Used, :UsedExact, :UsageRate, :AlarmLevel, :SecretKeyCount, :RelationType, :Depth
+        attr_accessor :Id, :ResourceType, :ResourceId, :ResourceName, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :Scope, :SubResourceType, :SubResourceCount, :CreateTime, :ModifyTime, :Source, :ExceedAction, :CacheHitStat, :ExceedPercentage, :SetExceedPercentage, :ConsumerGroupPath, :ConsumerGroupActive, :Used, :UsedExact, :UsageRate, :AlarmLevel, :SecretKeyCount, :RelationType, :Depth, :QuotaCarryOverEnabled, :QuotaCarryOverLimit, :QuotaCarryInAmount, :EffectiveLimit
 
-        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, createtime=nil, modifytime=nil, source=nil, exceedaction=nil, cachehitstat=nil, consumergrouppath=nil, consumergroupactive=nil, used=nil, usedexact=nil, usagerate=nil, alarmlevel=nil, secretkeycount=nil, relationtype=nil, depth=nil)
+        def initialize(id=nil, resourcetype=nil, resourceid=nil, resourcename=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, scope=nil, subresourcetype=nil, subresourcecount=nil, createtime=nil, modifytime=nil, source=nil, exceedaction=nil, cachehitstat=nil, exceedpercentage=nil, setexceedpercentage=nil, consumergrouppath=nil, consumergroupactive=nil, used=nil, usedexact=nil, usagerate=nil, alarmlevel=nil, secretkeycount=nil, relationtype=nil, depth=nil, quotacarryoverenabled=nil, quotacarryoverlimit=nil, quotacarryinamount=nil, effectivelimit=nil)
           @Id = id
           @ResourceType = resourcetype
           @ResourceId = resourceid
@@ -2805,11 +3304,16 @@ module TencentCloud
           @PeriodUnit = periodunit
           @QuotaLimit = quotalimit
           @Enabled = enabled
+          @Scope = scope
+          @SubResourceType = subresourcetype
+          @SubResourceCount = subresourcecount
           @CreateTime = createtime
           @ModifyTime = modifytime
           @Source = source
           @ExceedAction = exceedaction
           @CacheHitStat = cachehitstat
+          @ExceedPercentage = exceedpercentage
+          @SetExceedPercentage = setexceedpercentage
           @ConsumerGroupPath = consumergrouppath
           @ConsumerGroupActive = consumergroupactive
           @Used = used
@@ -2819,6 +3323,10 @@ module TencentCloud
           @SecretKeyCount = secretkeycount
           @RelationType = relationtype
           @Depth = depth
+          @QuotaCarryOverEnabled = quotacarryoverenabled
+          @QuotaCarryOverLimit = quotacarryoverlimit
+          @QuotaCarryInAmount = quotacarryinamount
+          @EffectiveLimit = effectivelimit
         end
 
         def deserialize(params)
@@ -2830,11 +3338,16 @@ module TencentCloud
           @PeriodUnit = params['PeriodUnit']
           @QuotaLimit = params['QuotaLimit']
           @Enabled = params['Enabled']
+          @Scope = params['Scope']
+          @SubResourceType = params['SubResourceType']
+          @SubResourceCount = params['SubResourceCount']
           @CreateTime = params['CreateTime']
           @ModifyTime = params['ModifyTime']
           @Source = params['Source']
           @ExceedAction = params['ExceedAction']
           @CacheHitStat = params['CacheHitStat']
+          @ExceedPercentage = params['ExceedPercentage']
+          @SetExceedPercentage = params['SetExceedPercentage']
           @ConsumerGroupPath = params['ConsumerGroupPath']
           @ConsumerGroupActive = params['ConsumerGroupActive']
           @Used = params['Used']
@@ -2844,6 +3357,10 @@ module TencentCloud
           @SecretKeyCount = params['SecretKeyCount']
           @RelationType = params['RelationType']
           @Depth = params['Depth']
+          @QuotaCarryOverEnabled = params['QuotaCarryOverEnabled']
+          @QuotaCarryOverLimit = params['QuotaCarryOverLimit']
+          @QuotaCarryInAmount = params['QuotaCarryInAmount']
+          @EffectiveLimit = params['EffectiveLimit']
         end
       end
 
@@ -2936,6 +3453,34 @@ module TencentCloud
 
         def deserialize(params)
           @ModelServiceName = params['ModelServiceName']
+        end
+      end
+
+      # 模型路由会话亲和配置
+      class AIGWRouteSessionAffinityConfig < TencentCloud::Common::AbstractModel
+        # @param Enabled: <p>是否开启会话亲和</p>
+        # @type Enabled: Boolean
+        # @param SessionKeySource: <p>亲和参数类型</p><p>枚举值：</p><ul><li>header： 请求头</li><li>consumer： 消费者</li></ul>
+        # @type SessionKeySource: String
+        # @param TTLSeconds: <p>亲和有效时间</p><p>单位：秒（s）</p>
+        # @type TTLSeconds: Integer
+        # @param HeaderName: <p>请求头参数名</p>
+        # @type HeaderName: String
+
+        attr_accessor :Enabled, :SessionKeySource, :TTLSeconds, :HeaderName
+
+        def initialize(enabled=nil, sessionkeysource=nil, ttlseconds=nil, headername=nil)
+          @Enabled = enabled
+          @SessionKeySource = sessionkeysource
+          @TTLSeconds = ttlseconds
+          @HeaderName = headername
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          @SessionKeySource = params['SessionKeySource']
+          @TTLSeconds = params['TTLSeconds']
+          @HeaderName = params['HeaderName']
         end
       end
 
@@ -3107,6 +3652,69 @@ module TencentCloud
         end
       end
 
+      # 对于ScopeType为ALL/MAG时的时间窗
+      class AIGWTimeWindowConfig < TencentCloud::Common::AbstractModel
+        # @param Enabled: <p>是否启用时间窗；false 表示不限制时间。</p>
+        # @type Enabled: Boolean
+        # @param Rules: <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+        # @type Rules: Array
+
+        attr_accessor :Enabled, :Rules
+
+        def initialize(enabled=nil, rules=nil)
+          @Enabled = enabled
+          @Rules = rules
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          unless params['Rules'].nil?
+            @Rules = []
+            params['Rules'].each do |i|
+              aigwtimewindowrule_tmp = AIGWTimeWindowRule.new
+              aigwtimewindowrule_tmp.deserialize(i)
+              @Rules << aigwtimewindowrule_tmp
+            end
+          end
+        end
+      end
+
+      # 单个时间窗规则
+      class AIGWTimeWindowRule < TencentCloud::Common::AbstractModel
+        # @param Name: <p>时间窗规则名称。</p>
+        # @type Name: String
+        # @param Priority: <p>时间窗规则优先级，未指定时按 100 处理。</p>
+        # @type Priority: Integer
+        # @param Weekdays: <p>生效星期列表，1 表示周一，7 表示周日。</p>
+        # @type Weekdays: Array
+        # @param StartTime: <p>规则开始时间，格式 HH:mm。</p>
+        # @type StartTime: String
+        # @param EndTime: <p>规则结束时间，格式 HH:mm。</p>
+        # @type EndTime: String
+        # @param CurrentHit: <p>只读；按网关时区计算当前是否命中规则，请求传入时忽略。</p>
+        # @type CurrentHit: Boolean
+
+        attr_accessor :Name, :Priority, :Weekdays, :StartTime, :EndTime, :CurrentHit
+
+        def initialize(name=nil, priority=nil, weekdays=nil, starttime=nil, endtime=nil, currenthit=nil)
+          @Name = name
+          @Priority = priority
+          @Weekdays = weekdays
+          @StartTime = starttime
+          @EndTime = endtime
+          @CurrentHit = currenthit
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Priority = params['Priority']
+          @Weekdays = params['Weekdays']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @CurrentHit = params['CurrentHit']
+        end
+      end
+
       # AI 网关token长度路由配置
       class AIGWTokenLengthRoute < TencentCloud::Common::AbstractModel
         # @param DefaultEncodingName: <p>默认tokenizer编码器</p><p>枚举值：</p><ul><li>o200k_base： OpenApi o200k_base</li><li>cl100k_base： OpenApi cl100k_base</li><li>p50k_base： OpenApi p50k_base</li><li>r50k_base： OpenApi r50k_base</li></ul>
@@ -3256,24 +3864,68 @@ module TencentCloud
         end
       end
 
+      # 消费者私有 API Key 有效期配置。
+      class APIKeyValidity < TencentCloud::Common::AbstractModel
+        # @param Mode: <p>有效期模式：Permanent（永久）、Date（指定日期）、Duration（相对期限）。必填，区分大小写。</p>
+        # @type Mode: String
+        # @param Date: <p>Mode=Date 时必填，格式 YYYY-MM-DD；按 TimeZone 当日最后一个有效整数秒计算。不允许其他模式携带，最终到期不得超过五个自然年。</p>
+        # @type Date: String
+        # @param Amount: <p>Mode=Duration 时必填，正整数；Unit=Day 时最大 1827、Month 时最大 60、Year 时最大 5，且最终到期不得超过五个自然年。其他模式禁止携带。</p>
+        # @type Amount: Integer
+        # @param Unit: <p>Mode=Duration 时必填，枚举 Day、Month、Year。其他模式禁止携带。</p>
+        # @type Unit: String
+        # @param TimeZone: <p>Mode=Date 或 Duration 时必填，IANA 时区，例如 Asia/Shanghai；不接受空值或 Local。Permanent 模式禁止携带。</p>
+        # @type TimeZone: String
+        # @param ReminderDays: <p>到期前提醒天数。有限期省略时默认 [30,7,1]；最多 10 个不重复的整数，范围 1–1827，按降序保存。关闭提醒请显式设置 DisableReminder=true。后端兼容空数组关闭提醒，但云 API 转发可能省略空数组，不能仅依赖 [] 表达关闭意图。Permanent 仅允许空提醒配置。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReminderDays: Array
+        # @param DisableReminder: <p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>
+        # @type DisableReminder: Boolean
+
+        attr_accessor :Mode, :Date, :Amount, :Unit, :TimeZone, :ReminderDays, :DisableReminder
+
+        def initialize(mode=nil, date=nil, amount=nil, unit=nil, timezone=nil, reminderdays=nil, disablereminder=nil)
+          @Mode = mode
+          @Date = date
+          @Amount = amount
+          @Unit = unit
+          @TimeZone = timezone
+          @ReminderDays = reminderdays
+          @DisableReminder = disablereminder
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          @Date = params['Date']
+          @Amount = params['Amount']
+          @Unit = params['Unit']
+          @TimeZone = params['TimeZone']
+          @ReminderDays = params['ReminderDays']
+          @DisableReminder = params['DisableReminder']
+        end
+      end
+
       # AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体
       class AddCloudNativeAPIGatewayConsumerGroupAuthRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例id</p>
         # @type GatewayId: String
-        # @param ResourceType: <p>授权资源类型。</p><p>枚举值：</p><ul><li>ModelAPI：模型 API</li><li>MCPServer：MCP Server</li></ul>
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
         # @type ResourceType: String
         # @param ResourceId: <p>对应资源的 ID。</p><ul><li>ResourceType=ModelAPI 时是模型 API ID</li><li>ResourceType=MCPServer 时是 MCP Server ID</li></ul>
         # @type ResourceId: String
         # @param ConsumerGroupIds: <p>消费者组 ID 列表（每个 ID 以 cg- 开头），长度 1-10。</p>
         # @type ConsumerGroupIds: Array
+        # @param ModelScopes: <p>AI网关模型可用范围</p>
+        # @type ModelScopes: Array
 
-        attr_accessor :GatewayId, :ResourceType, :ResourceId, :ConsumerGroupIds
+        attr_accessor :GatewayId, :ResourceType, :ResourceId, :ConsumerGroupIds, :ModelScopes
 
-        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil, consumergroupids=nil)
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil, consumergroupids=nil, modelscopes=nil)
           @GatewayId = gatewayid
           @ResourceType = resourcetype
           @ResourceId = resourceid
           @ConsumerGroupIds = consumergroupids
+          @ModelScopes = modelscopes
         end
 
         def deserialize(params)
@@ -3281,6 +3933,14 @@ module TencentCloud
           @ResourceType = params['ResourceType']
           @ResourceId = params['ResourceId']
           @ConsumerGroupIds = params['ConsumerGroupIds']
+          unless params['ModelScopes'].nil?
+            @ModelScopes = []
+            params['ModelScopes'].each do |i|
+              aigwmodelscope_tmp = AIGWModelScope.new
+              aigwmodelscope_tmp.deserialize(i)
+              @ModelScopes << aigwmodelscope_tmp
+            end
+          end
         end
       end
 
@@ -3433,17 +4093,24 @@ module TencentCloud
         # @param Description: <p>密钥描述。长度 ≤ 200，可为空。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Description: String
+        # @param Validity: <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+        # @type Validity: :class:`Tencentcloud::Cngw.v20230418.models.APIKeyValidity`
 
-        attr_accessor :Name, :Description
+        attr_accessor :Name, :Description, :Validity
 
-        def initialize(name=nil, description=nil)
+        def initialize(name=nil, description=nil, validity=nil)
           @Name = name
           @Description = description
+          @Validity = validity
         end
 
         def deserialize(params)
           @Name = params['Name']
           @Description = params['Description']
+          unless params['Validity'].nil?
+            @Validity = APIKeyValidity.new
+            @Validity.deserialize(params['Validity'])
+          end
         end
       end
 
@@ -3513,10 +4180,12 @@ module TencentCloud
         # @type CreateTime: String
         # @param UpdateTime: <p>更新时间</p>
         # @type UpdateTime: String
+        # @param ProbeVersion: <p>连接探测版本号</p>
+        # @type ProbeVersion: String
 
-        attr_accessor :SourceName, :SourceId, :SourceType, :SourceProduct, :SourceInfo, :Description, :CreateTime, :UpdateTime
+        attr_accessor :SourceName, :SourceId, :SourceType, :SourceProduct, :SourceInfo, :Description, :CreateTime, :UpdateTime, :ProbeVersion
 
-        def initialize(sourcename=nil, sourceid=nil, sourcetype=nil, sourceproduct=nil, sourceinfo=nil, description=nil, createtime=nil, updatetime=nil)
+        def initialize(sourcename=nil, sourceid=nil, sourcetype=nil, sourceproduct=nil, sourceinfo=nil, description=nil, createtime=nil, updatetime=nil, probeversion=nil)
           @SourceName = sourcename
           @SourceId = sourceid
           @SourceType = sourcetype
@@ -3525,6 +4194,7 @@ module TencentCloud
           @Description = description
           @CreateTime = createtime
           @UpdateTime = updatetime
+          @ProbeVersion = probeversion
         end
 
         def deserialize(params)
@@ -3539,6 +4209,7 @@ module TencentCloud
           @Description = params['Description']
           @CreateTime = params['CreateTime']
           @UpdateTime = params['UpdateTime']
+          @ProbeVersion = params['ProbeVersion']
         end
       end
 
@@ -3574,13 +4245,16 @@ module TencentCloud
         # @type Auth: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwAIServiceSourceAuth`
         # @param Addresses: <p>地址列表</p>
         # @type Addresses: Array
+        # @param Region: <p>地域</p>
+        # @type Region: String
 
-        attr_accessor :InstanceId, :Auth, :Addresses
+        attr_accessor :InstanceId, :Auth, :Addresses, :Region
 
-        def initialize(instanceid=nil, auth=nil, addresses=nil)
+        def initialize(instanceid=nil, auth=nil, addresses=nil, region=nil)
           @InstanceId = instanceid
           @Auth = auth
           @Addresses = addresses
+          @Region = region
         end
 
         def deserialize(params)
@@ -3590,6 +4264,7 @@ module TencentCloud
             @Auth.deserialize(params['Auth'])
           end
           @Addresses = params['Addresses']
+          @Region = params['Region']
         end
       end
 
@@ -3656,10 +4331,16 @@ module TencentCloud
         # @type SyncSourceId: String
         # @param ExternalId: <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
         # @type ExternalId: String
+        # @param ModelScope: <p>模型可用范围</p>
+        # @type ModelScope: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelScope`
+        # @param EffectiveAllowedModels: <p>生效的模型 + 供应商明细</p>
+        # @type EffectiveAllowedModels: Array
+        # @param ConsumerInheritModelScope: <p>从消费者组继承的模型范围</p>
+        # @type ConsumerInheritModelScope: :class:`Tencentcloud::Cngw.v20230418.models.AIGWConsumerModelScope`
 
-        attr_accessor :ConsumerId, :Name, :CreateTime, :ModifyTime, :Priority, :Description, :ConsumerGroups, :SyncStatus, :SourceType, :SyncedVersion, :DisplayName, :UserName, :Status, :Origin, :SyncSourceId, :ExternalId
+        attr_accessor :ConsumerId, :Name, :CreateTime, :ModifyTime, :Priority, :Description, :ConsumerGroups, :SyncStatus, :SourceType, :SyncedVersion, :DisplayName, :UserName, :Status, :Origin, :SyncSourceId, :ExternalId, :ModelScope, :EffectiveAllowedModels, :ConsumerInheritModelScope
 
-        def initialize(consumerid=nil, name=nil, createtime=nil, modifytime=nil, priority=nil, description=nil, consumergroups=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, displayname=nil, username=nil, status=nil, origin=nil, syncsourceid=nil, externalid=nil)
+        def initialize(consumerid=nil, name=nil, createtime=nil, modifytime=nil, priority=nil, description=nil, consumergroups=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, displayname=nil, username=nil, status=nil, origin=nil, syncsourceid=nil, externalid=nil, modelscope=nil, effectiveallowedmodels=nil, consumerinheritmodelscope=nil)
           @ConsumerId = consumerid
           @Name = name
           @CreateTime = createtime
@@ -3676,6 +4357,9 @@ module TencentCloud
           @Origin = origin
           @SyncSourceId = syncsourceid
           @ExternalId = externalid
+          @ModelScope = modelscope
+          @EffectiveAllowedModels = effectiveallowedmodels
+          @ConsumerInheritModelScope = consumerinheritmodelscope
         end
 
         def deserialize(params)
@@ -3702,6 +4386,22 @@ module TencentCloud
           @Origin = params['Origin']
           @SyncSourceId = params['SyncSourceId']
           @ExternalId = params['ExternalId']
+          unless params['ModelScope'].nil?
+            @ModelScope = AIGWModelScope.new
+            @ModelScope.deserialize(params['ModelScope'])
+          end
+          unless params['EffectiveAllowedModels'].nil?
+            @EffectiveAllowedModels = []
+            params['EffectiveAllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @EffectiveAllowedModels << aigwallowedmodel_tmp
+            end
+          end
+          unless params['ConsumerInheritModelScope'].nil?
+            @ConsumerInheritModelScope = AIGWConsumerModelScope.new
+            @ConsumerInheritModelScope.deserialize(params['ConsumerInheritModelScope'])
+          end
         end
       end
 
@@ -3730,10 +4430,14 @@ module TencentCloud
         # @type SyncedVersion: String
         # @param ExternalId: <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
         # @type ExternalId: String
+        # @param ModelScope: <p>组的模型可用范围</p>
+        # @type ModelScope: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelScope`
+        # @param EffectiveAllowedModels: <p>生效的模型 + 供应商明细</p>
+        # @type EffectiveAllowedModels: Array
 
-        attr_accessor :ConsumerGroupId, :Name, :Status, :Description, :CreateTime, :ModifyTime, :BindCount, :SyncStatus, :SourceType, :SyncedVersion, :ExternalId
+        attr_accessor :ConsumerGroupId, :Name, :Status, :Description, :CreateTime, :ModifyTime, :BindCount, :SyncStatus, :SourceType, :SyncedVersion, :ExternalId, :ModelScope, :EffectiveAllowedModels
 
-        def initialize(consumergroupid=nil, name=nil, status=nil, description=nil, createtime=nil, modifytime=nil, bindcount=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, externalid=nil)
+        def initialize(consumergroupid=nil, name=nil, status=nil, description=nil, createtime=nil, modifytime=nil, bindcount=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, externalid=nil, modelscope=nil, effectiveallowedmodels=nil)
           @ConsumerGroupId = consumergroupid
           @Name = name
           @Status = status
@@ -3745,6 +4449,8 @@ module TencentCloud
           @SourceType = sourcetype
           @SyncedVersion = syncedversion
           @ExternalId = externalid
+          @ModelScope = modelscope
+          @EffectiveAllowedModels = effectiveallowedmodels
         end
 
         def deserialize(params)
@@ -3759,6 +4465,18 @@ module TencentCloud
           @SourceType = params['SourceType']
           @SyncedVersion = params['SyncedVersion']
           @ExternalId = params['ExternalId']
+          unless params['ModelScope'].nil?
+            @ModelScope = AIGWModelScope.new
+            @ModelScope.deserialize(params['ModelScope'])
+          end
+          unless params['EffectiveAllowedModels'].nil?
+            @EffectiveAllowedModels = []
+            params['EffectiveAllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @EffectiveAllowedModels << aigwallowedmodel_tmp
+            end
+          end
         end
       end
 
@@ -3768,17 +4486,24 @@ module TencentCloud
         # @type ID: String
         # @param Success: <p>是否成功</p>
         # @type Success: Boolean
+        # @param Probe: <p>数据库来源创建/修改时的连通性复测结果</p>
+        # @type Probe: :class:`Tencentcloud::Cngw.v20230418.models.AIGWAISourceProbeInfo`
 
-        attr_accessor :ID, :Success
+        attr_accessor :ID, :Success, :Probe
 
-        def initialize(id=nil, success=nil)
+        def initialize(id=nil, success=nil, probe=nil)
           @ID = id
           @Success = success
+          @Probe = probe
         end
 
         def deserialize(params)
           @ID = params['ID']
           @Success = params['Success']
+          unless params['Probe'].nil?
+            @Probe = AIGWAISourceProbeInfo.new
+            @Probe.deserialize(params['Probe'])
+          end
         end
       end
 
@@ -3807,14 +4532,18 @@ module TencentCloud
         # @type CreateTime: String
         # @param UpdateTime: <p>更新时间</p><p>参数格式：yyyy-MM-dd hh:mm:ss</p>
         # @type UpdateTime: String
-        # @param Status: <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+        # @param Status: <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul>
         # @type Status: String
         # @param CurrentVersion: <p>当前版本号</p>
         # @type CurrentVersion: String
+        # @param Type: <p>工具类型</p>
+        # @type Type: String
+        # @param DatabaseConfig: <p>数据库配置</p>
+        # @type DatabaseConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMCPToolDBConfig`
 
-        attr_accessor :Name, :DisplayName, :Method, :Description, :ToolId, :ContentType, :ServiceId, :Path, :InputParams, :CreateTime, :UpdateTime, :Status, :CurrentVersion
+        attr_accessor :Name, :DisplayName, :Method, :Description, :ToolId, :ContentType, :ServiceId, :Path, :InputParams, :CreateTime, :UpdateTime, :Status, :CurrentVersion, :Type, :DatabaseConfig
 
-        def initialize(name=nil, displayname=nil, method=nil, description=nil, toolid=nil, contenttype=nil, serviceid=nil, path=nil, inputparams=nil, createtime=nil, updatetime=nil, status=nil, currentversion=nil)
+        def initialize(name=nil, displayname=nil, method=nil, description=nil, toolid=nil, contenttype=nil, serviceid=nil, path=nil, inputparams=nil, createtime=nil, updatetime=nil, status=nil, currentversion=nil, type=nil, databaseconfig=nil)
           @Name = name
           @DisplayName = displayname
           @Method = method
@@ -3828,6 +4557,8 @@ module TencentCloud
           @UpdateTime = updatetime
           @Status = status
           @CurrentVersion = currentversion
+          @Type = type
+          @DatabaseConfig = databaseconfig
         end
 
         def deserialize(params)
@@ -3851,6 +4582,11 @@ module TencentCloud
           @UpdateTime = params['UpdateTime']
           @Status = params['Status']
           @CurrentVersion = params['CurrentVersion']
+          @Type = params['Type']
+          unless params['DatabaseConfig'].nil?
+            @DatabaseConfig = AIGWMCPToolDBConfig.new
+            @DatabaseConfig.deserialize(params['DatabaseConfig'])
+          end
         end
       end
 
@@ -4189,10 +4925,30 @@ module TencentCloud
         # @type CreationSource: String
         # @param BatchId: <p>可选返回字段，仅 IncludeCreationInfo=true 且 ResourceType=Consumer 时存在。批量创建填原批次 ID，非批量为空字符串。来源关联随密钥保留，不因批次结果过期而消失；此字段不表示批次结果或明文仍可读取。</p>
         # @type BatchId: String
+        # @param ExpireTime: <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+        # @type ExpireTime: String
+        # @param ExpireDate: <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+        # @type ExpireDate: String
+        # @param ExpireTimeZone: <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+        # @type ExpireTimeZone: String
+        # @param ReminderDays: <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+        # @type ReminderDays: Array
+        # @param ExpireVersion: <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+        # @type ExpireVersion: Integer
+        # @param ExpirationStatus: <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+        # @type ExpirationStatus: String
+        # @param ExpirationSyncStatus: <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+        # @type ExpirationSyncStatus: String
+        # @param DisableReason: <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+        # @type DisableReason: String
+        # @param RecoveryTime: <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+        # @type RecoveryTime: String
+        # @param CanRevealSecretValue: <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+        # @type CanRevealSecretValue: Boolean
 
-        attr_accessor :BindCount, :CanBind, :CreateTime, :Description, :GenerateType, :JWTCredentialConfig, :KmsKeyName, :KmsKeyVersion, :ModifyTime, :Name, :OAuthCredentialConfig, :OIDCCredentialConfig, :Provider, :ResourceType, :SecretKeyId, :SecretType, :SecretValue, :Status, :SyncStatus, :SourceType, :SyncedVersion, :AKSKCredentialConfig, :CAMCredentialConfig, :BearerTokenCredentialConfig, :BasicCredentialConfig, :CustomHeaderCredentialConfig, :QueryParamCredentialConfig, :BoundModelSecretKeys, :BoundConsumerSecretKeys, :CredentialGenerateType, :CreationSource, :BatchId
+        attr_accessor :BindCount, :CanBind, :CreateTime, :Description, :GenerateType, :JWTCredentialConfig, :KmsKeyName, :KmsKeyVersion, :ModifyTime, :Name, :OAuthCredentialConfig, :OIDCCredentialConfig, :Provider, :ResourceType, :SecretKeyId, :SecretType, :SecretValue, :Status, :SyncStatus, :SourceType, :SyncedVersion, :AKSKCredentialConfig, :CAMCredentialConfig, :BearerTokenCredentialConfig, :BasicCredentialConfig, :CustomHeaderCredentialConfig, :QueryParamCredentialConfig, :BoundModelSecretKeys, :BoundConsumerSecretKeys, :CredentialGenerateType, :CreationSource, :BatchId, :ExpireTime, :ExpireDate, :ExpireTimeZone, :ReminderDays, :ExpireVersion, :ExpirationStatus, :ExpirationSyncStatus, :DisableReason, :RecoveryTime, :CanRevealSecretValue
 
-        def initialize(bindcount=nil, canbind=nil, createtime=nil, description=nil, generatetype=nil, jwtcredentialconfig=nil, kmskeyname=nil, kmskeyversion=nil, modifytime=nil, name=nil, oauthcredentialconfig=nil, oidccredentialconfig=nil, provider=nil, resourcetype=nil, secretkeyid=nil, secrettype=nil, secretvalue=nil, status=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, akskcredentialconfig=nil, camcredentialconfig=nil, bearertokencredentialconfig=nil, basiccredentialconfig=nil, customheadercredentialconfig=nil, queryparamcredentialconfig=nil, boundmodelsecretkeys=nil, boundconsumersecretkeys=nil, credentialgeneratetype=nil, creationsource=nil, batchid=nil)
+        def initialize(bindcount=nil, canbind=nil, createtime=nil, description=nil, generatetype=nil, jwtcredentialconfig=nil, kmskeyname=nil, kmskeyversion=nil, modifytime=nil, name=nil, oauthcredentialconfig=nil, oidccredentialconfig=nil, provider=nil, resourcetype=nil, secretkeyid=nil, secrettype=nil, secretvalue=nil, status=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, akskcredentialconfig=nil, camcredentialconfig=nil, bearertokencredentialconfig=nil, basiccredentialconfig=nil, customheadercredentialconfig=nil, queryparamcredentialconfig=nil, boundmodelsecretkeys=nil, boundconsumersecretkeys=nil, credentialgeneratetype=nil, creationsource=nil, batchid=nil, expiretime=nil, expiredate=nil, expiretimezone=nil, reminderdays=nil, expireversion=nil, expirationstatus=nil, expirationsyncstatus=nil, disablereason=nil, recoverytime=nil, canrevealsecretvalue=nil)
           @BindCount = bindcount
           @CanBind = canbind
           @CreateTime = createtime
@@ -4225,6 +4981,16 @@ module TencentCloud
           @CredentialGenerateType = credentialgeneratetype
           @CreationSource = creationsource
           @BatchId = batchid
+          @ExpireTime = expiretime
+          @ExpireDate = expiredate
+          @ExpireTimeZone = expiretimezone
+          @ReminderDays = reminderdays
+          @ExpireVersion = expireversion
+          @ExpirationStatus = expirationstatus
+          @ExpirationSyncStatus = expirationsyncstatus
+          @DisableReason = disablereason
+          @RecoveryTime = recoverytime
+          @CanRevealSecretValue = canrevealsecretvalue
         end
 
         def deserialize(params)
@@ -4301,21 +5067,34 @@ module TencentCloud
           @CredentialGenerateType = params['CredentialGenerateType']
           @CreationSource = params['CreationSource']
           @BatchId = params['BatchId']
+          @ExpireTime = params['ExpireTime']
+          @ExpireDate = params['ExpireDate']
+          @ExpireTimeZone = params['ExpireTimeZone']
+          @ReminderDays = params['ReminderDays']
+          @ExpireVersion = params['ExpireVersion']
+          @ExpirationStatus = params['ExpirationStatus']
+          @ExpirationSyncStatus = params['ExpirationSyncStatus']
+          @DisableReason = params['DisableReason']
+          @RecoveryTime = params['RecoveryTime']
+          @CanRevealSecretValue = params['CanRevealSecretValue']
         end
       end
 
       # 密钥列表
       class CNAPIGwSecretKeyList < TencentCloud::Common::AbstractModel
-        # @param SecretKeys: 密钥列表
+        # @param SecretKeys: <p>密钥列表</p>
         # @type SecretKeys: Array
-        # @param TotalCount: 总数
+        # @param TotalCount: <p>总数</p>
         # @type TotalCount: Integer
+        # @param ExpiringSoonCount: <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+        # @type ExpiringSoonCount: Integer
 
-        attr_accessor :SecretKeys, :TotalCount
+        attr_accessor :SecretKeys, :TotalCount, :ExpiringSoonCount
 
-        def initialize(secretkeys=nil, totalcount=nil)
+        def initialize(secretkeys=nil, totalcount=nil, expiringsooncount=nil)
           @SecretKeys = secretkeys
           @TotalCount = totalcount
+          @ExpiringSoonCount = expiringsooncount
         end
 
         def deserialize(params)
@@ -4328,6 +5107,7 @@ module TencentCloud
             end
           end
           @TotalCount = params['TotalCount']
+          @ExpiringSoonCount = params['ExpiringSoonCount']
         end
       end
 
@@ -4339,19 +5119,28 @@ module TencentCloud
         # @type ResourceType: String
         # @param QuotaType: <p>配额类型</p><p>枚举值：</p><ul><li>RequestCount： 请求数</li><li>TotalToken： 总token</li><li>Cost： 成本</li></ul>
         # @type QuotaType: String
-        # @param PeriodUnit: 配额周期：Day（日）、Week（周）、Month（月）、Year（年）、Unlimit（不按周期重置，不表示额度无限）。
+        # @param PeriodUnit: <p>配额周期</p><p>枚举值：</p><ul><li>Day： 天</li><li>Week： 周</li><li>Month： 月</li><li>Year： 年</li></ul>
         # @type PeriodUnit: String
         # @param ResourceId: <p>资源 ID。Consumer 传消费者 ID；ResourceType=ConsumerGroup 时填写组织节点 UUID。</p>
         # @type ResourceId: String
+        # @param SubResourceType: <p>配额子资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>MCPServer： MCP服务</li><li>MCPTool： MCP工具</li></ul><p>默认值：ModelService</p>
+        # @type SubResourceType: String
+        # @param UserScope: <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>
+        # @type UserScope: String
+        # @param UserId: <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
+        # @type UserId: String
 
-        attr_accessor :GatewayId, :ResourceType, :QuotaType, :PeriodUnit, :ResourceId
+        attr_accessor :GatewayId, :ResourceType, :QuotaType, :PeriodUnit, :ResourceId, :SubResourceType, :UserScope, :UserId
 
-        def initialize(gatewayid=nil, resourcetype=nil, quotatype=nil, periodunit=nil, resourceid=nil)
+        def initialize(gatewayid=nil, resourcetype=nil, quotatype=nil, periodunit=nil, resourceid=nil, subresourcetype=nil, userscope=nil, userid=nil)
           @GatewayId = gatewayid
           @ResourceType = resourcetype
           @QuotaType = quotatype
           @PeriodUnit = periodunit
           @ResourceId = resourceid
+          @SubResourceType = subresourcetype
+          @UserScope = userscope
+          @UserId = userid
         end
 
         def deserialize(params)
@@ -4360,6 +5149,9 @@ module TencentCloud
           @QuotaType = params['QuotaType']
           @PeriodUnit = params['PeriodUnit']
           @ResourceId = params['ResourceId']
+          @SubResourceType = params['SubResourceType']
+          @UserScope = params['UserScope']
+          @UserId = params['UserId']
         end
       end
 
@@ -4834,10 +5626,12 @@ module TencentCloud
         # @type LengthLimitConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLengthLimitConfig`
         # @param SmartBalance: <p>智能负载均衡配置。</p>
         # @type SmartBalance: :class:`Tencentcloud::Cngw.v20230418.models.AIGWSmartBalanceConfig`
+        # @param CustomProviderId: <p>模型自定义供应商 ID</p>
+        # @type CustomProviderId: String
 
-        attr_accessor :Id, :Name, :CreateTime, :ModifyTime, :ServiceType, :ModelProvider, :ModelProtocol, :UpstreamURL, :ModelSelector, :DefaultModel, :EnableModelFallback, :ModelFallbackRule, :EnableModelParamCheck, :ModelParamCheckRule, :Description, :ConnectTimeout, :WriteTimeout, :ReadTimeout, :Retries, :UpstreamUrlMode, :SNI, :QuotaLimit, :Tags, :SecretKeyIds, :ModelRewriteRules, :SourceId, :Namespace, :ServiceName, :Protocol, :ExtParams, :CustomProviderName, :KeyRotationEnabled, :KeyRotationPeriodDays, :ExternalInstanceId, :LoadBalanceConfig, :CanPublish, :PublishStatus, :SyncStatus, :SourceType, :SyncedVersion, :Status, :EnableHealthCheck, :HealthCheck, :LengthLimitConfig, :SmartBalance
+        attr_accessor :Id, :Name, :CreateTime, :ModifyTime, :ServiceType, :ModelProvider, :ModelProtocol, :UpstreamURL, :ModelSelector, :DefaultModel, :EnableModelFallback, :ModelFallbackRule, :EnableModelParamCheck, :ModelParamCheckRule, :Description, :ConnectTimeout, :WriteTimeout, :ReadTimeout, :Retries, :UpstreamUrlMode, :SNI, :QuotaLimit, :Tags, :SecretKeyIds, :ModelRewriteRules, :SourceId, :Namespace, :ServiceName, :Protocol, :ExtParams, :CustomProviderName, :KeyRotationEnabled, :KeyRotationPeriodDays, :ExternalInstanceId, :LoadBalanceConfig, :CanPublish, :PublishStatus, :SyncStatus, :SourceType, :SyncedVersion, :Status, :EnableHealthCheck, :HealthCheck, :LengthLimitConfig, :SmartBalance, :CustomProviderId
 
-        def initialize(id=nil, name=nil, createtime=nil, modifytime=nil, servicetype=nil, modelprovider=nil, modelprotocol=nil, upstreamurl=nil, modelselector=nil, defaultmodel=nil, enablemodelfallback=nil, modelfallbackrule=nil, enablemodelparamcheck=nil, modelparamcheckrule=nil, description=nil, connecttimeout=nil, writetimeout=nil, readtimeout=nil, retries=nil, upstreamurlmode=nil, sni=nil, quotalimit=nil, tags=nil, secretkeyids=nil, modelrewriterules=nil, sourceid=nil, namespace=nil, servicename=nil, protocol=nil, extparams=nil, customprovidername=nil, keyrotationenabled=nil, keyrotationperioddays=nil, externalinstanceid=nil, loadbalanceconfig=nil, canpublish=nil, publishstatus=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, status=nil, enablehealthcheck=nil, healthcheck=nil, lengthlimitconfig=nil, smartbalance=nil)
+        def initialize(id=nil, name=nil, createtime=nil, modifytime=nil, servicetype=nil, modelprovider=nil, modelprotocol=nil, upstreamurl=nil, modelselector=nil, defaultmodel=nil, enablemodelfallback=nil, modelfallbackrule=nil, enablemodelparamcheck=nil, modelparamcheckrule=nil, description=nil, connecttimeout=nil, writetimeout=nil, readtimeout=nil, retries=nil, upstreamurlmode=nil, sni=nil, quotalimit=nil, tags=nil, secretkeyids=nil, modelrewriterules=nil, sourceid=nil, namespace=nil, servicename=nil, protocol=nil, extparams=nil, customprovidername=nil, keyrotationenabled=nil, keyrotationperioddays=nil, externalinstanceid=nil, loadbalanceconfig=nil, canpublish=nil, publishstatus=nil, syncstatus=nil, sourcetype=nil, syncedversion=nil, status=nil, enablehealthcheck=nil, healthcheck=nil, lengthlimitconfig=nil, smartbalance=nil, customproviderid=nil)
           @Id = id
           @Name = name
           @CreateTime = createtime
@@ -4883,6 +5677,7 @@ module TencentCloud
           @HealthCheck = healthcheck
           @LengthLimitConfig = lengthlimitconfig
           @SmartBalance = smartbalance
+          @CustomProviderId = customproviderid
         end
 
         def deserialize(params)
@@ -4966,12 +5761,13 @@ module TencentCloud
             @SmartBalance = AIGWSmartBalanceConfig.new
             @SmartBalance.deserialize(params['SmartBalance'])
           end
+          @CustomProviderId = params['CustomProviderId']
         end
       end
 
       # 模型服务路由配置
       class CloudNativeAPIGatewayLLMModelServiceRoute < TencentCloud::Common::AbstractModel
-        # @param SelectedTypes: <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+        # @param SelectedTypes: <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
         # @type SelectedTypes: Array
         # @param WeightedConfig: <p>权重路由配置，最多10个</p>
         # @type WeightedConfig: Array
@@ -4985,10 +5781,17 @@ module TencentCloud
         # @type CacheAwareRouteConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWCacheAwareRouteConfig`
         # @param TokenLengthRouteConfig: <p>token 长度路</p>
         # @type TokenLengthRouteConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWTokenLengthRoute`
+        # @param RouteSessionAffinityConfig: <p>路由会话亲和配置</p>
+        # @type RouteSessionAffinityConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWRouteSessionAffinityConfig`
+        # @param AutoRouteConfig: <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+        # @type AutoRouteConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWAutoRouteConfig`
+        # @param CaseInsensitive: <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CaseInsensitive: Boolean
 
-        attr_accessor :SelectedTypes, :WeightedConfig, :ModelNameConfig, :IntentRouteConfig, :LatencyPriorityConfig, :CacheAwareRouteConfig, :TokenLengthRouteConfig
+        attr_accessor :SelectedTypes, :WeightedConfig, :ModelNameConfig, :IntentRouteConfig, :LatencyPriorityConfig, :CacheAwareRouteConfig, :TokenLengthRouteConfig, :RouteSessionAffinityConfig, :AutoRouteConfig, :CaseInsensitive
 
-        def initialize(selectedtypes=nil, weightedconfig=nil, modelnameconfig=nil, intentrouteconfig=nil, latencypriorityconfig=nil, cacheawarerouteconfig=nil, tokenlengthrouteconfig=nil)
+        def initialize(selectedtypes=nil, weightedconfig=nil, modelnameconfig=nil, intentrouteconfig=nil, latencypriorityconfig=nil, cacheawarerouteconfig=nil, tokenlengthrouteconfig=nil, routesessionaffinityconfig=nil, autorouteconfig=nil, caseinsensitive=nil)
           @SelectedTypes = selectedtypes
           @WeightedConfig = weightedconfig
           @ModelNameConfig = modelnameconfig
@@ -4996,6 +5799,9 @@ module TencentCloud
           @LatencyPriorityConfig = latencypriorityconfig
           @CacheAwareRouteConfig = cacheawarerouteconfig
           @TokenLengthRouteConfig = tokenlengthrouteconfig
+          @RouteSessionAffinityConfig = routesessionaffinityconfig
+          @AutoRouteConfig = autorouteconfig
+          @CaseInsensitive = caseinsensitive
         end
 
         def deserialize(params)
@@ -5032,6 +5838,15 @@ module TencentCloud
             @TokenLengthRouteConfig = AIGWTokenLengthRoute.new
             @TokenLengthRouteConfig.deserialize(params['TokenLengthRouteConfig'])
           end
+          unless params['RouteSessionAffinityConfig'].nil?
+            @RouteSessionAffinityConfig = AIGWRouteSessionAffinityConfig.new
+            @RouteSessionAffinityConfig.deserialize(params['RouteSessionAffinityConfig'])
+          end
+          unless params['AutoRouteConfig'].nil?
+            @AutoRouteConfig = AIGWAutoRouteConfig.new
+            @AutoRouteConfig.deserialize(params['AutoRouteConfig'])
+          end
+          @CaseInsensitive = params['CaseInsensitive']
         end
       end
 
@@ -5311,10 +6126,18 @@ module TencentCloud
         # @type SetExceedPercentage: Boolean
         # @param ExceedPercentage: <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
         # @type ExceedPercentage: Integer
+        # @param QuotaCarryOverEnabled: <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+        # @type QuotaCarryOverEnabled: Boolean
+        # @param QuotaCarryOverLimit: <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+        # @type QuotaCarryOverLimit: Integer
+        # @param UserScope: <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>
+        # @type UserScope: String
+        # @param UserId: <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
+        # @type UserId: String
 
-        attr_accessor :GatewayId, :ResourceType, :QuotaType, :PeriodUnit, :ResourceId, :Enabled, :QuotaLimit, :ExceedAction, :CacheHitStat, :Scope, :SubResourceType, :SubResources, :SetExceedPercentage, :ExceedPercentage
+        attr_accessor :GatewayId, :ResourceType, :QuotaType, :PeriodUnit, :ResourceId, :Enabled, :QuotaLimit, :ExceedAction, :CacheHitStat, :Scope, :SubResourceType, :SubResources, :SetExceedPercentage, :ExceedPercentage, :QuotaCarryOverEnabled, :QuotaCarryOverLimit, :UserScope, :UserId
 
-        def initialize(gatewayid=nil, resourcetype=nil, quotatype=nil, periodunit=nil, resourceid=nil, enabled=nil, quotalimit=nil, exceedaction=nil, cachehitstat=nil, scope=nil, subresourcetype=nil, subresources=nil, setexceedpercentage=nil, exceedpercentage=nil)
+        def initialize(gatewayid=nil, resourcetype=nil, quotatype=nil, periodunit=nil, resourceid=nil, enabled=nil, quotalimit=nil, exceedaction=nil, cachehitstat=nil, scope=nil, subresourcetype=nil, subresources=nil, setexceedpercentage=nil, exceedpercentage=nil, quotacarryoverenabled=nil, quotacarryoverlimit=nil, userscope=nil, userid=nil)
           @GatewayId = gatewayid
           @ResourceType = resourcetype
           @QuotaType = quotatype
@@ -5329,6 +6152,10 @@ module TencentCloud
           @SubResources = subresources
           @SetExceedPercentage = setexceedpercentage
           @ExceedPercentage = exceedpercentage
+          @QuotaCarryOverEnabled = quotacarryoverenabled
+          @QuotaCarryOverLimit = quotacarryoverlimit
+          @UserScope = userscope
+          @UserId = userid
         end
 
         def deserialize(params)
@@ -5353,6 +6180,10 @@ module TencentCloud
           end
           @SetExceedPercentage = params['SetExceedPercentage']
           @ExceedPercentage = params['ExceedPercentage']
+          @QuotaCarryOverEnabled = params['QuotaCarryOverEnabled']
+          @QuotaCarryOverLimit = params['QuotaCarryOverLimit']
+          @UserScope = params['UserScope']
+          @UserId = params['UserId']
         end
       end
 
@@ -5383,7 +6214,7 @@ module TencentCloud
       class CreateCloudNativeAPIGatewayAIServiceSourceRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>实例 ID</p>
         # @type GatewayId: String
-        # @param SourceType: <p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul>
+        # @param SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul>
         # @type SourceType: String
         # @param SourceName: <p>服务来源名字</p>
         # @type SourceName: String
@@ -5588,7 +6419,7 @@ module TencentCloud
         # @type BasePath: String
         # @param Description: <p>模型 API 描述。最长 200 字符。</p>
         # @type Description: String
-        # @param ModelServiceRoute: <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+        # @param ModelServiceRoute: 多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。
         # @type ModelServiceRoute: :class:`Tencentcloud::Cngw.v20230418.models.CloudNativeAPIGatewayLLMModelServiceRoute`
         # @param MatchHeaders: <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
         # @type MatchHeaders: Array
@@ -5602,7 +6433,7 @@ module TencentCloud
         # @type LogConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLogConfig`
         # @param MaxDocumentsConfig: <p>Rerank场景最大文档数高级配置</p>
         # @type MaxDocumentsConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWRerankMaxDocumentsConfig`
-        # @param SensitiveWordRoute: <p>敏感词路由配置</p>
+        # @param SensitiveWordRoute: 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
         # @type SensitiveWordRoute: :class:`Tencentcloud::Cngw.v20230418.models.AIGWSensitiveWordRoute`
         # @param PriorityScheduleConfig: <p>请求优先级调度配置</p>
         # @type PriorityScheduleConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWPriorityScheduleConfig`
@@ -5726,7 +6557,7 @@ module TencentCloud
         # @type GatewayId: String
         # @param Name: <p>服务名称，最长60个字符，支持中英文大小写、数字及分隔符（“-”、“_”)，不能以数字和分隔符开头，不能以分隔符结尾。</p>
         # @type Name: String
-        # @param ServiceType: <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+        # @param ServiceType: <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
         # @type ServiceType: String
         # @param ModelProvider: <p>选择模型提供商, 选项：OpenAI、Anthropic、Azure OpenAI等。</p>
         # @type ModelProvider: String
@@ -5750,15 +6581,15 @@ module TencentCloud
         # @type Description: String
         # @param UpstreamURL: <p>服务提供商自定义 url</p>
         # @type UpstreamURL: String
-        # @param ConnectTimeout: <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+        # @param ConnectTimeout: <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
         # @type ConnectTimeout: Integer
-        # @param WriteTimeout: <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        # @param WriteTimeout: <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         # @type WriteTimeout: Integer
-        # @param ReadTimeout: <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        # @param ReadTimeout: <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         # @type ReadTimeout: Integer
-        # @param Retries: <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+        # @param Retries: <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
         # @type Retries: Integer
-        # @param UpstreamUrlMode: <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+        # @param UpstreamUrlMode: <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
         # @type UpstreamUrlMode: String
         # @param SNI: <p>sni</p>
         # @type SNI: String
@@ -5770,13 +6601,15 @@ module TencentCloud
         # @type ModelRewriteRules: Array
         # @param CustomProviderName: <p>模型自定义供应商名称</p>
         # @type CustomProviderName: String
+        # @param CustomProviderId: <p>模型自定义供应商 ID</p>
+        # @type CustomProviderId: String
         # @param ExternalInstanceId: <p>外部服务来源ID</p>
         # @type ExternalInstanceId: String
         # @param ExtParams: <p>其他参数</p>
         # @type ExtParams: Array
         # @param KeyRotationEnabled: <p>密钥轮转开关</p>
         # @type KeyRotationEnabled: Boolean
-        # @param KeyRotationPeriodDays: <p>密钥轮转周期</p><p>单位：天数</p>
+        # @param KeyRotationPeriodDays: <p>密钥轮转周期单位：天数</p>
         # @type KeyRotationPeriodDays: Integer
         # @param SourceId: <p>来源服务 ID。</p>
         # @type SourceId: String
@@ -5793,9 +6626,9 @@ module TencentCloud
         # @param LengthLimitConfig: <p>内容长度限制配置</p>
         # @type LengthLimitConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLengthLimitConfig`
 
-        attr_accessor :GatewayId, :Name, :ServiceType, :ModelProvider, :ModelProtocol, :ModelSelector, :SecretKeyIds, :DefaultModel, :EnableModelFallback, :ModelFallbackRule, :EnableModelParamCheck, :ModelParamCheckRule, :Description, :UpstreamURL, :ConnectTimeout, :WriteTimeout, :ReadTimeout, :Retries, :UpstreamUrlMode, :SNI, :QuotaLimit, :Tags, :ModelRewriteRules, :CustomProviderName, :ExternalInstanceId, :ExtParams, :KeyRotationEnabled, :KeyRotationPeriodDays, :SourceId, :Namespace, :ServiceName, :Protocol, :LoadBalanceConfig, :SmartBalance, :LengthLimitConfig
+        attr_accessor :GatewayId, :Name, :ServiceType, :ModelProvider, :ModelProtocol, :ModelSelector, :SecretKeyIds, :DefaultModel, :EnableModelFallback, :ModelFallbackRule, :EnableModelParamCheck, :ModelParamCheckRule, :Description, :UpstreamURL, :ConnectTimeout, :WriteTimeout, :ReadTimeout, :Retries, :UpstreamUrlMode, :SNI, :QuotaLimit, :Tags, :ModelRewriteRules, :CustomProviderName, :CustomProviderId, :ExternalInstanceId, :ExtParams, :KeyRotationEnabled, :KeyRotationPeriodDays, :SourceId, :Namespace, :ServiceName, :Protocol, :LoadBalanceConfig, :SmartBalance, :LengthLimitConfig
 
-        def initialize(gatewayid=nil, name=nil, servicetype=nil, modelprovider=nil, modelprotocol=nil, modelselector=nil, secretkeyids=nil, defaultmodel=nil, enablemodelfallback=nil, modelfallbackrule=nil, enablemodelparamcheck=nil, modelparamcheckrule=nil, description=nil, upstreamurl=nil, connecttimeout=nil, writetimeout=nil, readtimeout=nil, retries=nil, upstreamurlmode=nil, sni=nil, quotalimit=nil, tags=nil, modelrewriterules=nil, customprovidername=nil, externalinstanceid=nil, extparams=nil, keyrotationenabled=nil, keyrotationperioddays=nil, sourceid=nil, namespace=nil, servicename=nil, protocol=nil, loadbalanceconfig=nil, smartbalance=nil, lengthlimitconfig=nil)
+        def initialize(gatewayid=nil, name=nil, servicetype=nil, modelprovider=nil, modelprotocol=nil, modelselector=nil, secretkeyids=nil, defaultmodel=nil, enablemodelfallback=nil, modelfallbackrule=nil, enablemodelparamcheck=nil, modelparamcheckrule=nil, description=nil, upstreamurl=nil, connecttimeout=nil, writetimeout=nil, readtimeout=nil, retries=nil, upstreamurlmode=nil, sni=nil, quotalimit=nil, tags=nil, modelrewriterules=nil, customprovidername=nil, customproviderid=nil, externalinstanceid=nil, extparams=nil, keyrotationenabled=nil, keyrotationperioddays=nil, sourceid=nil, namespace=nil, servicename=nil, protocol=nil, loadbalanceconfig=nil, smartbalance=nil, lengthlimitconfig=nil)
           @GatewayId = gatewayid
           @Name = name
           @ServiceType = servicetype
@@ -5820,6 +6653,7 @@ module TencentCloud
           @Tags = tags
           @ModelRewriteRules = modelrewriterules
           @CustomProviderName = customprovidername
+          @CustomProviderId = customproviderid
           @ExternalInstanceId = externalinstanceid
           @ExtParams = extparams
           @KeyRotationEnabled = keyrotationenabled
@@ -5874,6 +6708,7 @@ module TencentCloud
             end
           end
           @CustomProviderName = params['CustomProviderName']
+          @CustomProviderId = params['CustomProviderId']
           @ExternalInstanceId = params['ExternalInstanceId']
           unless params['ExtParams'].nil?
             @ExtParams = []
@@ -6015,11 +6850,11 @@ module TencentCloud
         # @type Name: String
         # @param DisplayName: <p>展示名字</p>
         # @type DisplayName: String
-        # @param ServerType: <p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul>
+        # @param ServerType: <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
         # @type ServerType: String
         # @param Transport: <p>传输协议：StreamableHttp或SSE</p><p>枚举值：</p><ul><li>StreamableHttp： Streamable HTTP</li><li>SSE： Server-Sent Events</li></ul>
         # @type Transport: String
-        # @param UpstreamType: <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>
+        # @param UpstreamType: <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
         # @type UpstreamType: String
         # @param UpstreamInfo: <p>注册中心来源信息</p>
         # @type UpstreamInfo: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMCPUpstreamInfo`
@@ -6041,10 +6876,14 @@ module TencentCloud
         # @type LogConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLogConfig`
         # @param ParamRewriteConfig: <p>服务级参数改写规则</p>
         # @type ParamRewriteConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMCPServerParamRewriteConfig`
+        # @param ResponseContentType: <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
+        # @type ResponseContentType: String
+        # @param MappingConfig: <p>数据库映射配置</p>
+        # @type MappingConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWDBMappingConfig`
 
-        attr_accessor :GatewayId, :Name, :DisplayName, :ServerType, :Transport, :UpstreamType, :UpstreamInfo, :SessionConfig, :Timeout, :RetryCount, :Description, :EnableHealthCheck, :HealthCheck, :PreserveHost, :LogConfig, :ParamRewriteConfig
+        attr_accessor :GatewayId, :Name, :DisplayName, :ServerType, :Transport, :UpstreamType, :UpstreamInfo, :SessionConfig, :Timeout, :RetryCount, :Description, :EnableHealthCheck, :HealthCheck, :PreserveHost, :LogConfig, :ParamRewriteConfig, :ResponseContentType, :MappingConfig
 
-        def initialize(gatewayid=nil, name=nil, displayname=nil, servertype=nil, transport=nil, upstreamtype=nil, upstreaminfo=nil, sessionconfig=nil, timeout=nil, retrycount=nil, description=nil, enablehealthcheck=nil, healthcheck=nil, preservehost=nil, logconfig=nil, paramrewriteconfig=nil)
+        def initialize(gatewayid=nil, name=nil, displayname=nil, servertype=nil, transport=nil, upstreamtype=nil, upstreaminfo=nil, sessionconfig=nil, timeout=nil, retrycount=nil, description=nil, enablehealthcheck=nil, healthcheck=nil, preservehost=nil, logconfig=nil, paramrewriteconfig=nil, responsecontenttype=nil, mappingconfig=nil)
           @GatewayId = gatewayid
           @Name = name
           @DisplayName = displayname
@@ -6061,6 +6900,8 @@ module TencentCloud
           @PreserveHost = preservehost
           @LogConfig = logconfig
           @ParamRewriteConfig = paramrewriteconfig
+          @ResponseContentType = responsecontenttype
+          @MappingConfig = mappingconfig
         end
 
         def deserialize(params)
@@ -6094,6 +6935,11 @@ module TencentCloud
           unless params['ParamRewriteConfig'].nil?
             @ParamRewriteConfig = AIGWMCPServerParamRewriteConfig.new
             @ParamRewriteConfig.deserialize(params['ParamRewriteConfig'])
+          end
+          @ResponseContentType = params['ResponseContentType']
+          unless params['MappingConfig'].nil?
+            @MappingConfig = AIGWDBMappingConfig.new
+            @MappingConfig.deserialize(params['MappingConfig'])
           end
         end
       end
@@ -6243,10 +7089,12 @@ module TencentCloud
         # @type QueryParamCredentialConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWQueryParamCredentialConfig`
         # @param BasicCredentialConfig: <p>Basic Auth凭证配置</p>
         # @type BasicCredentialConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWBasicCredentialConfig`
+        # @param Validity: <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+        # @type Validity: :class:`Tencentcloud::Cngw.v20230418.models.APIKeyValidity`
 
-        attr_accessor :GatewayId, :GenerateType, :Name, :ResourceType, :SecretType, :Description, :JWTCredentialConfig, :KmsKeyName, :KmsKeyVersion, :OAuthCredentialConfig, :OIDCCredentialConfig, :Provider, :SecretValue, :AKSKCredentialConfig, :CAMCredentialConfig, :BearerTokenCredentialConfig, :CustomHeaderCredentialConfig, :QueryParamCredentialConfig, :BasicCredentialConfig
+        attr_accessor :GatewayId, :GenerateType, :Name, :ResourceType, :SecretType, :Description, :JWTCredentialConfig, :KmsKeyName, :KmsKeyVersion, :OAuthCredentialConfig, :OIDCCredentialConfig, :Provider, :SecretValue, :AKSKCredentialConfig, :CAMCredentialConfig, :BearerTokenCredentialConfig, :CustomHeaderCredentialConfig, :QueryParamCredentialConfig, :BasicCredentialConfig, :Validity
 
-        def initialize(gatewayid=nil, generatetype=nil, name=nil, resourcetype=nil, secrettype=nil, description=nil, jwtcredentialconfig=nil, kmskeyname=nil, kmskeyversion=nil, oauthcredentialconfig=nil, oidccredentialconfig=nil, provider=nil, secretvalue=nil, akskcredentialconfig=nil, camcredentialconfig=nil, bearertokencredentialconfig=nil, customheadercredentialconfig=nil, queryparamcredentialconfig=nil, basiccredentialconfig=nil)
+        def initialize(gatewayid=nil, generatetype=nil, name=nil, resourcetype=nil, secrettype=nil, description=nil, jwtcredentialconfig=nil, kmskeyname=nil, kmskeyversion=nil, oauthcredentialconfig=nil, oidccredentialconfig=nil, provider=nil, secretvalue=nil, akskcredentialconfig=nil, camcredentialconfig=nil, bearertokencredentialconfig=nil, customheadercredentialconfig=nil, queryparamcredentialconfig=nil, basiccredentialconfig=nil, validity=nil)
           @GatewayId = gatewayid
           @GenerateType = generatetype
           @Name = name
@@ -6266,6 +7114,7 @@ module TencentCloud
           @CustomHeaderCredentialConfig = customheadercredentialconfig
           @QueryParamCredentialConfig = queryparamcredentialconfig
           @BasicCredentialConfig = basiccredentialconfig
+          @Validity = validity
         end
 
         def deserialize(params)
@@ -6314,6 +7163,10 @@ module TencentCloud
           unless params['BasicCredentialConfig'].nil?
             @BasicCredentialConfig = AIGWBasicCredentialConfig.new
             @BasicCredentialConfig.deserialize(params['BasicCredentialConfig'])
+          end
+          unless params['Validity'].nil?
+            @Validity = APIKeyValidity.new
+            @Validity.deserialize(params['Validity'])
           end
         end
       end
@@ -6395,7 +7248,7 @@ module TencentCloud
 
       # 自定义安全护栏鉴权配置；不返回 API Key 明文
       class CustomGuardrailAuthConfig < TencentCloud::Common::AbstractModel
-        # @param AuthType: <p>网关访问审核引擎的鉴权方式：none 无鉴权（创建默认值）；api_key 在指定 HTTP Header 中发送凭据。与客户端访问 AI 网关时使用的鉴权相互独立。none 模式不应携带 HeaderName 或 ApiKey。</p>
+        # @param AuthType: <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         # @type AuthType: String
         # @param HeaderName: <p>api_key 模式的鉴权 Header 名，例如 X-Audit-Key 或 Authorization。需为有效 Header 名；不能使用 Content-Type、Accept 或 x-cngw-audit- 前缀的保留名称。不建议使用 Host、Content-Length 等会影响 HTTP 协议语义的头。</p>
         # @type HeaderName: String
@@ -6419,7 +7272,7 @@ module TencentCloud
 
       # 自定义安全护栏审核服务鉴权配置
       class CustomGuardrailAuthConfigInput < TencentCloud::Common::AbstractModel
-        # @param AuthType: <p>审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+        # @param AuthType: <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         # @type AuthType: String
         # @param HeaderName: <p>AuthType=api_key 时必填的有效 HTTP Header 名，例如 X-Audit-Key 或 Authorization；禁止协议保留头。AuthType=none 时不得填写。</p>
         # @type HeaderName: String
@@ -6443,7 +7296,7 @@ module TencentCloud
 
       # 局部更新配置。只更新显式提供字段；未传字段保留。条件必填按合并后的完整策略校验，不会要求每次重传全部配置。
       class CustomGuardrailAuthConfigPatch < TencentCloud::Common::AbstractModel
-        # @param AuthType: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+        # @param AuthType: <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         # @type AuthType: String
         # @param HeaderName: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。AuthType=api_key 时必填的有效 HTTP Header 名，例如 X-Audit-Key 或 Authorization；禁止协议保留头。AuthType=none 时不得填写。</p>
         # @type HeaderName: String
@@ -6471,13 +7324,13 @@ module TencentCloud
 
       # 自定义安全护栏处理行为配置
       class CustomGuardrailBehaviorConfig < TencentCloud::Common::AbstractModel
-        # @param Direction: <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+        # @param Direction: <p>检测方向支持 input、output 和 both。</p>
         # @type Direction: String
         # @param HandleAction: <p>命中后的处理：block 执行阻断或符合条件的输出替换；observe 仅观察记录命中，不执行命中阻断或替换。创建默认 block。审核调用异常另由 FailureMode 处理，不应把 observe 当作所有故障无条件放行。</p>
         # @type HandleAction: String
         # @param TimeoutMs: <p>审核调用超时，单位毫秒，范围 50～5000，创建默认 500。不是整个模型生成/SSE 连接的总时长限制；流式多批次分别发生审核 HTTP 调用。应按引擎网络及处理耗时设置，示例中的 5000 是显式测试值，不是默认值。</p>
         # @type TimeoutMs: Integer
-        # @param FailureMode: <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+        # @param FailureMode: <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         # @type FailureMode: String
 
         attr_accessor :Direction, :HandleAction, :TimeoutMs, :FailureMode
@@ -6499,13 +7352,13 @@ module TencentCloud
 
       # 自定义安全护栏处理行为配置
       class CustomGuardrailBehaviorConfigInput < TencentCloud::Common::AbstractModel
-        # @param Direction: <p>必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+        # @param Direction: <p>检测方向支持 input、output 和 both。</p>
         # @type Direction: String
         # @param HandleAction: <p>必填，observe 只观察记录，block 执行命中阻断或符合条件的输出替换。不再自动补默认值。审核异常另由 FailureMode 处理。</p>
         # @type HandleAction: String
         # @param TimeoutMs: <p>必填整数，50～5000 毫秒，0 无效且不再代表默认值。控制台初始显示 500，但 API 调用方仍须传入。这是每次审核 HTTP 调用的超时，不是整个模型生成或 SSE 连接时长。</p>
         # @type TimeoutMs: Integer
-        # @param FailureMode: <p>必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+        # @param FailureMode: <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         # @type FailureMode: String
 
         attr_accessor :Direction, :HandleAction, :TimeoutMs, :FailureMode
@@ -6527,13 +7380,13 @@ module TencentCloud
 
       # 局部更新配置。只更新显式提供字段；未传字段保留。条件必填按合并后的完整策略校验，不会要求每次重传全部配置。
       class CustomGuardrailBehaviorConfigPatch < TencentCloud::Common::AbstractModel
-        # @param Direction: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+        # @param Direction: <p>检测方向支持 input、output 和 both。</p>
         # @type Direction: String
         # @param HandleAction: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，observe 只观察记录，block 执行命中阻断或符合条件的输出替换。不再自动补默认值。审核异常另由 FailureMode 处理。</p>
         # @type HandleAction: String
         # @param TimeoutMs: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填整数，50～5000 毫秒，0 无效且不再代表默认值。控制台初始显示 500，但 API 调用方仍须传入。这是每次审核 HTTP 调用的超时，不是整个模型生成或 SSE 连接时长。</p>
         # @type TimeoutMs: Integer
-        # @param FailureMode: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+        # @param FailureMode: <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         # @type FailureMode: String
 
         attr_accessor :Direction, :HandleAction, :TimeoutMs, :FailureMode
@@ -8895,23 +9748,23 @@ module TencentCloud
       class DescribeCloudNativeAPIGatewayAIQuotaListRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例Id</p>
         # @type GatewayId: String
-        # @param Offset: <p>开始位置</p>
-        # @type Offset: Integer
         # @param Limit: <p>每页数量</p>
         # @type Limit: Integer
-        # @param Keyword: <p>关键字</p>
+        # @param Offset: <p>开始位置</p>
+        # @type Offset: Integer
+        # @param Keyword: <p>ResourceType=User 时按用户 ID 区分大小写地进行字面子串匹配，最多 128 字节，仅命中指定用户规则；空串不筛选。其他主体沿用原关键字搜索，最长 60 个字符。</p>
         # @type Keyword: String
-        # @param Filters: 可选过滤条件，不同 Name 为 AND，同一 Values 为 OR。支持 ResourceType（单值 Consumer 或 ConsumerGroup，省略默认 Consumer）、ResourceId（资源 ID，1～100 项）、ConsumerId（仅 Consumer 可用）、Source（Manual / Default / DefaultPolicy）、QuotaId、QuotaType（RequestCount / TotalToken / Cost）、PeriodUnit（Day / Week / Month / Year / Unlimit）。Values 不得为空，QuotaId、QuotaType、PeriodUnit 各为 1～100 项。ConsumerGroup 使用 ResourceId，不使用 ConsumerId；不自动展开上下级。Source 省略时排除 DefaultPolicy。
+        # @param Filters: 可选过滤条件，不同 Name 为 AND，同一 Values 为 OR。支持 ResourceType（单值 Consumer、ConsumerGroup、ModelService 或 User，省略默认 Consumer）、ResourceId（资源 ID，1～100 项）、ConsumerId（仅 Consumer 可用）、Source（Manual / Default / DefaultPolicy）、QuotaId、QuotaType（RequestCount / TotalToken / Cost）、PeriodUnit（Day / Week / Month / Year / Unlimit）。Values 不得为空，QuotaId、QuotaType、PeriodUnit 各为 1～100 项。ConsumerGroup 使用 ResourceId，不使用 ConsumerId；不自动展开上下级。Source 省略时排除 DefaultPolicy。<p>User 页签显式传 ResourceType=[User]。User 支持 UserId、UserScope（Each 或 Specified）、QuotaId、QuotaType、PeriodUnit、ResourceId 和 Source。每个筛选项除 ResourceType 单值外可带 1～100 个值。各条件间为 AND，同一 Values 内为 OR。</p>
         # @type Filters: Array
         # @param AlarmLevels: <p>配额预警级别</p><p>枚举值：</p><ul><li>Normal： 正常</li><li>Warning： 预警</li><li>NearLimit： 临近超限</li><li>Exceeded： 超限</li></ul>
         # @type AlarmLevels: Array
 
-        attr_accessor :GatewayId, :Offset, :Limit, :Keyword, :Filters, :AlarmLevels
+        attr_accessor :GatewayId, :Limit, :Offset, :Keyword, :Filters, :AlarmLevels
 
-        def initialize(gatewayid=nil, offset=nil, limit=nil, keyword=nil, filters=nil, alarmlevels=nil)
+        def initialize(gatewayid=nil, limit=nil, offset=nil, keyword=nil, filters=nil, alarmlevels=nil)
           @GatewayId = gatewayid
-          @Offset = offset
           @Limit = limit
+          @Offset = offset
           @Keyword = keyword
           @Filters = filters
           @AlarmLevels = alarmlevels
@@ -8919,8 +9772,8 @@ module TencentCloud
 
         def deserialize(params)
           @GatewayId = params['GatewayId']
-          @Offset = params['Offset']
           @Limit = params['Limit']
+          @Offset = params['Offset']
           @Keyword = params['Keyword']
           unless params['Filters'].nil?
             @Filters = []
@@ -10035,14 +10888,17 @@ module TencentCloud
         # @type Limit: Integer
         # @param Offset: <p>开始位置</p><p>取值范围：[1, 100000]</p>
         # @type Offset: Integer
+        # @param Type: <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
+        # @type Type: String
 
-        attr_accessor :GatewayId, :ServerId, :Limit, :Offset
+        attr_accessor :GatewayId, :ServerId, :Limit, :Offset, :Type
 
-        def initialize(gatewayid=nil, serverid=nil, limit=nil, offset=nil)
+        def initialize(gatewayid=nil, serverid=nil, limit=nil, offset=nil, type=nil)
           @GatewayId = gatewayid
           @ServerId = serverid
           @Limit = limit
           @Offset = offset
+          @Type = type
         end
 
         def deserialize(params)
@@ -10050,6 +10906,7 @@ module TencentCloud
           @ServerId = params['ServerId']
           @Limit = params['Limit']
           @Offset = params['Offset']
+          @Type = params['Type']
         end
       end
 
@@ -10278,7 +11135,7 @@ module TencentCloud
         # @type Limit: Integer
         # @param Offset: <p>起始位置，从 0 开始。</p>
         # @type Offset: Integer
-        # @param Filters: <p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p>
+        # @param Filters: <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
         # @type Filters: Array
         # @param Keyword: <p>模糊匹配密钥名称。</p>
         # @type Keyword: String
@@ -10568,9 +11425,9 @@ module TencentCloud
 
       # 查询过滤通用对象
       class Filter < TencentCloud::Common::AbstractModel
-        # @param Name: 过滤参数名
+        # @param Name: <p>过滤参数名</p>
         # @type Name: String
-        # @param Values: 过滤参数值
+        # @param Values: <p>过滤参数值</p>
         # @type Values: Array
 
         attr_accessor :Name, :Values
@@ -11364,10 +12221,14 @@ module TencentCloud
         # @type SetExceedPercentage: Boolean
         # @param ExceedPercentage: <p>超量百分比，仅 Consumer 开启 SetExceedPercentage 时设置，范围 1～100；ConsumerGroup 不支持超量百分比。</p>
         # @type ExceedPercentage: Integer
+        # @param QuotaCarryOverEnabled: <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+        # @type QuotaCarryOverEnabled: Boolean
+        # @param QuotaCarryOverLimit: <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+        # @type QuotaCarryOverLimit: Integer
 
-        attr_accessor :GatewayId, :Id, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :ExceedAction, :CacheHitStat, :Scope, :SubResourceType, :SubResources, :SetExceedPercentage, :ExceedPercentage
+        attr_accessor :GatewayId, :Id, :QuotaType, :PeriodUnit, :QuotaLimit, :Enabled, :ExceedAction, :CacheHitStat, :Scope, :SubResourceType, :SubResources, :SetExceedPercentage, :ExceedPercentage, :QuotaCarryOverEnabled, :QuotaCarryOverLimit
 
-        def initialize(gatewayid=nil, id=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, exceedaction=nil, cachehitstat=nil, scope=nil, subresourcetype=nil, subresources=nil, setexceedpercentage=nil, exceedpercentage=nil)
+        def initialize(gatewayid=nil, id=nil, quotatype=nil, periodunit=nil, quotalimit=nil, enabled=nil, exceedaction=nil, cachehitstat=nil, scope=nil, subresourcetype=nil, subresources=nil, setexceedpercentage=nil, exceedpercentage=nil, quotacarryoverenabled=nil, quotacarryoverlimit=nil)
           @GatewayId = gatewayid
           @Id = id
           @QuotaType = quotatype
@@ -11381,6 +12242,8 @@ module TencentCloud
           @SubResources = subresources
           @SetExceedPercentage = setexceedpercentage
           @ExceedPercentage = exceedpercentage
+          @QuotaCarryOverEnabled = quotacarryoverenabled
+          @QuotaCarryOverLimit = quotacarryoverlimit
         end
 
         def deserialize(params)
@@ -11404,6 +12267,8 @@ module TencentCloud
           end
           @SetExceedPercentage = params['SetExceedPercentage']
           @ExceedPercentage = params['ExceedPercentage']
+          @QuotaCarryOverEnabled = params['QuotaCarryOverEnabled']
+          @QuotaCarryOverLimit = params['QuotaCarryOverLimit']
         end
       end
 
@@ -11471,16 +12336,23 @@ module TencentCloud
 
       # ModifyCloudNativeAPIGatewayAIServiceSource返回参数结构体
       class ModifyCloudNativeAPIGatewayAIServiceSourceResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>修改服务来源返回结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModifyAIServiceSourceResult`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Result, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(result=nil, requestid=nil)
+          @Result = result
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWModifyAIServiceSourceResult.new
+            @Result.deserialize(params['Result'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -11593,9 +12465,9 @@ module TencentCloud
         # @type BasePath: String
         # @param Description: <p>模型 API 描述。最长 200 字符。</p>
         # @type Description: String
-        # @param ListModelServiceId: <p>关联的模型服务 ID 列表，长度 1-10。</p>
+        # @param ListModelServiceId: <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
         # @type ListModelServiceId: Array
-        # @param ModelServiceRoute: <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+        # @param ModelServiceRoute: <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
         # @type ModelServiceRoute: :class:`Tencentcloud::Cngw.v20230418.models.CloudNativeAPIGatewayLLMModelServiceRoute`
         # @param MatchHeaders: <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
         # @type MatchHeaders: Array
@@ -11611,7 +12483,7 @@ module TencentCloud
         # @type LogConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLogConfig`
         # @param MaxDocumentsConfig: <p>AI 网关Rerank场景最大文档数限制配置</p>
         # @type MaxDocumentsConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWRerankMaxDocumentsConfig`
-        # @param SensitiveWordRoute: <p>敏感词路由配置</p>
+        # @param SensitiveWordRoute: 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
         # @type SensitiveWordRoute: :class:`Tencentcloud::Cngw.v20230418.models.AIGWSensitiveWordRoute`
         # @param PriorityScheduleConfig: <p>请求优先级配置</p>
         # @type PriorityScheduleConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWPriorityScheduleConfig`
@@ -11736,15 +12608,15 @@ module TencentCloud
         # @type Description: String
         # @param UpstreamURL: <p>修改模型服务地址</p>
         # @type UpstreamURL: String
-        # @param ConnectTimeout: <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+        # @param ConnectTimeout: <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
         # @type ConnectTimeout: Integer
-        # @param WriteTimeout: <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        # @param WriteTimeout: <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         # @type WriteTimeout: Integer
-        # @param ReadTimeout: <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        # @param ReadTimeout: <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         # @type ReadTimeout: Integer
-        # @param Retries: <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+        # @param Retries: <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
         # @type Retries: Integer
-        # @param UpstreamUrlMode: <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定路径</li><li>AutoConcat： 自动拼接</li></ul>
+        # @param UpstreamUrlMode: <p>路径拼接模式枚举值：FixedPath： 固定路径AutoConcat： 自动拼接</p>
         # @type UpstreamUrlMode: String
         # @param SNI: <p>SNI</p>
         # @type SNI: String
@@ -11760,7 +12632,7 @@ module TencentCloud
         # @type ExtParams: Array
         # @param KeyRotationEnabled: <p>密钥轮转开关</p>
         # @type KeyRotationEnabled: Boolean
-        # @param KeyRotationPeriodDays: <p>密钥轮转周期</p><p>单位：天数</p>
+        # @param KeyRotationPeriodDays: <p>密钥轮转周期单位：天数</p>
         # @type KeyRotationPeriodDays: Integer
         # @param SourceId: <p>来源服务 ID。</p>
         # @type SourceId: String
@@ -11772,6 +12644,8 @@ module TencentCloud
         # @type Protocol: String
         # @param CustomProviderName: <p>自定义供应商名称</p>
         # @type CustomProviderName: String
+        # @param CustomProviderId: <p>模型自定义供应商 ID</p>
+        # @type CustomProviderId: String
         # @param LoadBalanceConfig: <p>负载均衡配置</p>
         # @type LoadBalanceConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLoadBalanceConfig`
         # @param SmartBalance: <p>智能负载均衡配置</p>
@@ -11779,9 +12653,9 @@ module TencentCloud
         # @param LengthLimitConfig: <p>内容长度限制配置</p>
         # @type LengthLimitConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLengthLimitConfig`
 
-        attr_accessor :GatewayId, :ModelServiceId, :Name, :DefaultModel, :ModelSelector, :EnableModelFallback, :ModelFallbackRule, :EnableModelParamCheck, :ModelParamCheckRule, :Description, :UpstreamURL, :ConnectTimeout, :WriteTimeout, :ReadTimeout, :Retries, :UpstreamUrlMode, :SNI, :QuotaLimit, :Tags, :ModelRewriteRules, :ExternalInstanceId, :ExtParams, :KeyRotationEnabled, :KeyRotationPeriodDays, :SourceId, :Namespace, :ServiceName, :Protocol, :CustomProviderName, :LoadBalanceConfig, :SmartBalance, :LengthLimitConfig
+        attr_accessor :GatewayId, :ModelServiceId, :Name, :DefaultModel, :ModelSelector, :EnableModelFallback, :ModelFallbackRule, :EnableModelParamCheck, :ModelParamCheckRule, :Description, :UpstreamURL, :ConnectTimeout, :WriteTimeout, :ReadTimeout, :Retries, :UpstreamUrlMode, :SNI, :QuotaLimit, :Tags, :ModelRewriteRules, :ExternalInstanceId, :ExtParams, :KeyRotationEnabled, :KeyRotationPeriodDays, :SourceId, :Namespace, :ServiceName, :Protocol, :CustomProviderName, :CustomProviderId, :LoadBalanceConfig, :SmartBalance, :LengthLimitConfig
 
-        def initialize(gatewayid=nil, modelserviceid=nil, name=nil, defaultmodel=nil, modelselector=nil, enablemodelfallback=nil, modelfallbackrule=nil, enablemodelparamcheck=nil, modelparamcheckrule=nil, description=nil, upstreamurl=nil, connecttimeout=nil, writetimeout=nil, readtimeout=nil, retries=nil, upstreamurlmode=nil, sni=nil, quotalimit=nil, tags=nil, modelrewriterules=nil, externalinstanceid=nil, extparams=nil, keyrotationenabled=nil, keyrotationperioddays=nil, sourceid=nil, namespace=nil, servicename=nil, protocol=nil, customprovidername=nil, loadbalanceconfig=nil, smartbalance=nil, lengthlimitconfig=nil)
+        def initialize(gatewayid=nil, modelserviceid=nil, name=nil, defaultmodel=nil, modelselector=nil, enablemodelfallback=nil, modelfallbackrule=nil, enablemodelparamcheck=nil, modelparamcheckrule=nil, description=nil, upstreamurl=nil, connecttimeout=nil, writetimeout=nil, readtimeout=nil, retries=nil, upstreamurlmode=nil, sni=nil, quotalimit=nil, tags=nil, modelrewriterules=nil, externalinstanceid=nil, extparams=nil, keyrotationenabled=nil, keyrotationperioddays=nil, sourceid=nil, namespace=nil, servicename=nil, protocol=nil, customprovidername=nil, customproviderid=nil, loadbalanceconfig=nil, smartbalance=nil, lengthlimitconfig=nil)
           @GatewayId = gatewayid
           @ModelServiceId = modelserviceid
           @Name = name
@@ -11811,6 +12685,7 @@ module TencentCloud
           @ServiceName = servicename
           @Protocol = protocol
           @CustomProviderName = customprovidername
+          @CustomProviderId = customproviderid
           @LoadBalanceConfig = loadbalanceconfig
           @SmartBalance = smartbalance
           @LengthLimitConfig = lengthlimitconfig
@@ -11869,6 +12744,7 @@ module TencentCloud
           @ServiceName = params['ServiceName']
           @Protocol = params['Protocol']
           @CustomProviderName = params['CustomProviderName']
+          @CustomProviderId = params['CustomProviderId']
           unless params['LoadBalanceConfig'].nil?
             @LoadBalanceConfig = AIGWLoadBalanceConfig.new
             @LoadBalanceConfig.deserialize(params['LoadBalanceConfig'])
@@ -12141,7 +13017,7 @@ module TencentCloud
         # @type DisplayName: String
         # @param ServerId: <p>服务 id</p>
         # @type ServerId: String
-        # @param UpstreamType: <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>
+        # @param UpstreamType: <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
         # @type UpstreamType: String
         # @param Timeout: <p>超时时间，单位ms，最大60000</p>
         # @type Timeout: Integer
@@ -12163,10 +13039,14 @@ module TencentCloud
         # @type LogConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLogConfig`
         # @param ParamRewriteConfig: <p>服务级参数改写配置</p>
         # @type ParamRewriteConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMCPServerParamRewriteConfig`
+        # @param ResponseContentType: <p>Rest2MCP类型服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>
+        # @type ResponseContentType: String
+        # @param MappingConfig: <p>数据库映射配置</p>
+        # @type MappingConfig: :class:`Tencentcloud::Cngw.v20230418.models.AIGWDBMappingConfig`
 
-        attr_accessor :GatewayId, :DisplayName, :ServerId, :UpstreamType, :Timeout, :RetryCount, :UpstreamInfo, :SessionConfig, :Description, :EnableHealthCheck, :HealthCheck, :PreserveHost, :LogConfig, :ParamRewriteConfig
+        attr_accessor :GatewayId, :DisplayName, :ServerId, :UpstreamType, :Timeout, :RetryCount, :UpstreamInfo, :SessionConfig, :Description, :EnableHealthCheck, :HealthCheck, :PreserveHost, :LogConfig, :ParamRewriteConfig, :ResponseContentType, :MappingConfig
 
-        def initialize(gatewayid=nil, displayname=nil, serverid=nil, upstreamtype=nil, timeout=nil, retrycount=nil, upstreaminfo=nil, sessionconfig=nil, description=nil, enablehealthcheck=nil, healthcheck=nil, preservehost=nil, logconfig=nil, paramrewriteconfig=nil)
+        def initialize(gatewayid=nil, displayname=nil, serverid=nil, upstreamtype=nil, timeout=nil, retrycount=nil, upstreaminfo=nil, sessionconfig=nil, description=nil, enablehealthcheck=nil, healthcheck=nil, preservehost=nil, logconfig=nil, paramrewriteconfig=nil, responsecontenttype=nil, mappingconfig=nil)
           @GatewayId = gatewayid
           @DisplayName = displayname
           @ServerId = serverid
@@ -12181,6 +13061,8 @@ module TencentCloud
           @PreserveHost = preservehost
           @LogConfig = logconfig
           @ParamRewriteConfig = paramrewriteconfig
+          @ResponseContentType = responsecontenttype
+          @MappingConfig = mappingconfig
         end
 
         def deserialize(params)
@@ -12212,6 +13094,11 @@ module TencentCloud
           unless params['ParamRewriteConfig'].nil?
             @ParamRewriteConfig = AIGWMCPServerParamRewriteConfig.new
             @ParamRewriteConfig.deserialize(params['ParamRewriteConfig'])
+          end
+          @ResponseContentType = params['ResponseContentType']
+          unless params['MappingConfig'].nil?
+            @MappingConfig = AIGWDBMappingConfig.new
+            @MappingConfig.deserialize(params['MappingConfig'])
           end
         end
       end

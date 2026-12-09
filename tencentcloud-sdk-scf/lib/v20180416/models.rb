@@ -2357,9 +2357,9 @@ module TencentCloud
 
       # GetLayerVersion请求参数结构体
       class GetLayerVersionRequest < TencentCloud::Common::AbstractModel
-        # @param LayerName: 层名称
+        # @param LayerName: <p>层名称</p>
         # @type LayerName: String
-        # @param LayerVersion: 版本号
+        # @param LayerVersion: <p>版本号</p>
         # @type LayerVersion: Integer
 
         attr_accessor :LayerName, :LayerVersion
@@ -2377,11 +2377,11 @@ module TencentCloud
 
       # GetLayerVersion返回参数结构体
       class GetLayerVersionResponse < TencentCloud::Common::AbstractModel
-        # @param CompatibleRuntimes: 适配的运行时
+        # @param CompatibleRuntimes: <p>适配的运行时</p>
         # @type CompatibleRuntimes: Array
-        # @param CodeSha256: 层中版本文件的SHA256编码
+        # @param CodeSha256: <p>层中版本文件的SHA256编码</p>
         # @type CodeSha256: String
-        # @param Location: 层中版本文件的下载地址
+        # @param Location: <p>层中版本文件的下载地址</p>
         # @type Location: String
         # @param AddTime: 版本的创建时间
         # @type AddTime: String
@@ -2389,9 +2389,9 @@ module TencentCloud
         # @type Description: String
         # @param LicenseInfo: 许可证信息
         # @type LicenseInfo: String
-        # @param LayerVersion: 版本号
+        # @param LayerVersion: <p>版本号</p>
         # @type LayerVersion: Integer
-        # @param LayerName: 层名称
+        # @param LayerName: <p>层名称</p>
         # @type LayerName: String
         # @param Status: 层的具体版本当前状态，状态值[参考此处](https://cloud.tencent.com/document/product/583/115197#.E5.B1.82.EF.BC.88Layer.EF.BC.89.E7.8A.B6.E6.80.81)
         # @type Status: String
@@ -3177,15 +3177,15 @@ module TencentCloud
 
       # ListCustomDomains请求参数结构体
       class ListCustomDomainsRequest < TencentCloud::Common::AbstractModel
-        # @param Offset: 偏移量，默认0
+        # @param Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         # @type Offset: Integer
-        # @param Limit: 容量，默认20
+        # @param Limit: <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
         # @type Limit: Integer
-        # @param OrderBy: 取值范围：AddTime，ModTime， 默认AddTime
+        # @param OrderBy: <p>取值范围：AddTime，ModTime， 默认AddTime</p>
         # @type OrderBy: String
-        # @param Order: 取值范围：DESC, ASC 默认DESC
+        # @param Order: <p>取值范围：DESC, ASC 默认DESC</p>
         # @type Order: String
-        # @param Filters: 过滤条件
+        # @param Filters: <p>过滤条件</p>
         # @type Filters: Array
 
         attr_accessor :Offset, :Limit, :OrderBy, :Order, :Filters
@@ -3216,9 +3216,9 @@ module TencentCloud
 
       # ListCustomDomains返回参数结构体
       class ListCustomDomainsResponse < TencentCloud::Common::AbstractModel
-        # @param Total: 总数
+        # @param Total: <p>总数</p>
         # @type Total: Integer
-        # @param Domains: 域名列表信息
+        # @param Domains: <p>域名列表信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Domains: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -3248,34 +3248,21 @@ module TencentCloud
 
       # ListFunctions请求参数结构体
       class ListFunctionsRequest < TencentCloud::Common::AbstractModel
-        # @param Order: 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+        # @param Order: <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
         # @type Order: String
-        # @param Orderby: 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime, FunctionName
+        # @param Orderby: <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime, FunctionName</p>
         # @type Orderby: String
-        # @param Offset: 数据偏移量，默认值为 0
+        # @param Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         # @type Offset: Integer
-        # @param Limit: 返回数据长度，默认值为 20
+        # @param Limit: <p>返回数据长度，默认值为 20</p>
         # @type Limit: Integer
-        # @param SearchKey: 支持FunctionName模糊匹配
+        # @param SearchKey: <p>支持FunctionName模糊匹配</p>
         # @type SearchKey: String
-        # @param Namespace: 命名空间
+        # @param Namespace: <p>命名空间</p>
         # @type Namespace: String
-        # @param Description: 函数描述，支持模糊搜索
+        # @param Description: <p>函数描述，支持模糊搜索</p>
         # @type Description: String
-        # @param Filters: `过滤特定属性或者有特定标签的函数。`
-        # - 传值方式
-        #    key-value 进行传值
-        #     例如："Filters": [{ "Name": "Status", "Values": ["CreateFailed","Creating"]}, {"Name": "Type","Values": ["HTTP"]}]上述条件的函数是，函数状态为创建失败或者创建中，且函数类型为 HTTP 函数
-        # - `如果通过标签进行过滤：`Filter 中  Name 字段需要以 `tag-` 起始，`-` 后跟着标签名称，`Values` 指定对应的标签值
-        #    示例值："Filters": [{"Name":"tag-dmtest","Values":["dmtest"]}]
-        # - `入参限制：`
-        # `Filter`:对应的`Name`支持的字段有：
-        # `单 Value Filter`支持的 `Name` 字段入参：['VpcId', 'SubnetId', 'ClsTopicId', 'ClsLogsetId', 'Role', 'CfsId', 'CfsMountInsId', 'Eip']
-        # `多 Value Filter`支持的 `Name` 字段入参：['Status', 'Runtime', 'Type', 'PublicNetStatus', 'AsyncRunEnable', 'TraceEnable', 'Stamp']
-
-        # 单次 API 请求的`Filters` 的上限为`10`, 即Filters 最多有 10个 {"Name":"","Values":[]} `Name -Values` 的键值对。`Filter.Values`的上限，由 `Filter` 的 `Name` 决定。
-        # 1.[ VpcId', 'SubnetId', 'ClsTopicId', 'ClsLogsetId', 'Role', 'CfsId', 'CfsMountInsId', 'Eip' ] 过滤的 Name 为这些属性时， Values `只能传一个值`
-        #  2.['Status', 'Runtime', 'Type', 'PublicNetStatus', 'AsyncRunEnable', 'TraceEnable', 'Stamp'] 过滤的Name 为这些属性时 ，Values `至多可以传20个值`
+        # @param Filters: <p><code>过滤特定属性或者有特定标签的函数。</code></p><ul><li>传值方式<br> key-value 进行传值<br>  例如：&quot;Filters&quot;: [{ &quot;Name&quot;: &quot;Status&quot;, &quot;Values&quot;: [&quot;CreateFailed&quot;,&quot;Creating&quot;]}, {&quot;Name&quot;: &quot;Type&quot;,&quot;Values&quot;: [&quot;HTTP&quot;]}]上述条件的函数是，函数状态为创建失败或者创建中，且函数类型为 HTTP 函数</li><li><code>如果通过标签进行过滤：</code>Filter 中  Name 字段需要以 <code>tag-</code> 起始，<code>-</code> 后跟着标签名称，<code>Values</code> 指定对应的标签值<br> 示例值：&quot;Filters&quot;: [{&quot;Name&quot;:&quot;tag-dmtest&quot;,&quot;Values&quot;:[&quot;dmtest&quot;]}]</li><li><code>入参限制：</code><br><code>Filter</code>:对应的<code>Name</code>支持的字段有：<br><code>单 Value Filter</code>支持的 <code>Name</code> 字段入参：[&#39;VpcId&#39;, &#39;SubnetId&#39;, &#39;ClsTopicId&#39;, &#39;ClsLogsetId&#39;, &#39;Role&#39;, &#39;CfsId&#39;, &#39;CfsMountInsId&#39;, &#39;Eip&#39;]<br><code>多 Value Filter</code>支持的 <code>Name</code> 字段入参：[&#39;Status&#39;, &#39;Runtime&#39;, &#39;Type&#39;, &#39;PublicNetStatus&#39;, &#39;AsyncRunEnable&#39;, &#39;TraceEnable&#39;, &#39;Stamp&#39;]</li></ul><p>单次 API 请求的<code>Filters</code> 的上限为<code>10</code>, 即Filters 最多有 10个 {&quot;Name&quot;:&quot;&quot;,&quot;Values&quot;:[]} <code>Name -Values</code> 的键值对。<code>Filter.Values</code>的上限，由 <code>Filter</code> 的 <code>Name</code> 决定。<br>1.[ VpcId&#39;, &#39;SubnetId&#39;, &#39;ClsTopicId&#39;, &#39;ClsLogsetId&#39;, &#39;Role&#39;, &#39;CfsId&#39;, &#39;CfsMountInsId&#39;, &#39;Eip&#39; ] 过滤的 Name 为这些属性时， Values <code>只能传一个值</code><br> 2.[&#39;Status&#39;, &#39;Runtime&#39;, &#39;Type&#39;, &#39;PublicNetStatus&#39;, &#39;AsyncRunEnable&#39;, &#39;TraceEnable&#39;, &#39;Stamp&#39;] 过滤的Name 为这些属性时 ，Values <code>至多可以传20个值</code></p>
         # @type Filters: Array
 
         attr_accessor :Order, :Orderby, :Offset, :Limit, :SearchKey, :Namespace, :Description, :Filters
@@ -3312,9 +3299,9 @@ module TencentCloud
 
       # ListFunctions返回参数结构体
       class ListFunctionsResponse < TencentCloud::Common::AbstractModel
-        # @param Functions: 函数列表
+        # @param Functions: <p>函数列表</p>
         # @type Functions: Array
-        # @param TotalCount: 总数
+        # @param TotalCount: <p>总数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3449,7 +3436,7 @@ module TencentCloud
 
       # ListNamespaces请求参数结构体
       class ListNamespacesRequest < TencentCloud::Common::AbstractModel
-        # @param Limit: 返回数据长度，默认值为 20
+        # @param Limit: <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合条件的命名空间总数。</p>
         # @type Limit: Integer
         # @param Offset: 数据的偏移量，默认值为 0
         # @type Offset: Integer
@@ -3519,21 +3506,19 @@ module TencentCloud
 
       # ListTriggers请求参数结构体
       class ListTriggersRequest < TencentCloud::Common::AbstractModel
-        # @param FunctionName: 函数名称
+        # @param FunctionName: <p>函数名称</p>
         # @type FunctionName: String
-        # @param Namespace: 命名空间，默认是default
+        # @param Namespace: <p>命名空间，默认是default</p>
         # @type Namespace: String
-        # @param Offset: 数据偏移量，默认值为 0
+        # @param Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         # @type Offset: Integer
-        # @param Limit: 返回数据长度，默认值为 20
+        # @param Limit: <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
         # @type Limit: Integer
-        # @param OrderBy: 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
+        # @param OrderBy: <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
         # @type OrderBy: String
-        # @param Order: 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
+        # @param Order: <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
         # @type Order: String
-        # @param Filters: * Qualifier: 函数版本，别名
-        # * TriggerName: 函数触发器名称
-        # * Description: 函数触发器描述
+        # @param Filters: <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
         # @type Filters: Array
 
         attr_accessor :FunctionName, :Namespace, :Offset, :Limit, :OrderBy, :Order, :Filters
@@ -3568,9 +3553,9 @@ module TencentCloud
 
       # ListTriggers返回参数结构体
       class ListTriggersResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 触发器总数
+        # @param TotalCount: <p>触发器总数</p>
         # @type TotalCount: Integer
-        # @param Triggers: 触发器列表
+        # @param Triggers: <p>触发器列表</p>
         # @type Triggers: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3599,17 +3584,17 @@ module TencentCloud
 
       # ListVersionByFunction请求参数结构体
       class ListVersionByFunctionRequest < TencentCloud::Common::AbstractModel
-        # @param FunctionName: 函数名
+        # @param FunctionName: <p>函数名</p>
         # @type FunctionName: String
-        # @param Namespace: 函数所在命名空间
+        # @param Namespace: <p>函数所在命名空间</p>
         # @type Namespace: String
-        # @param Offset: 数据偏移量，默认值为 0
+        # @param Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         # @type Offset: Integer
-        # @param Limit: 返回数据长度，默认值为 20
+        # @param Limit: <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
         # @type Limit: Integer
-        # @param Order: 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+        # @param Order: <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
         # @type Order: String
-        # @param OrderBy: 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
+        # @param OrderBy: <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
         # @type OrderBy: String
 
         attr_accessor :FunctionName, :Namespace, :Offset, :Limit, :Order, :OrderBy
@@ -3635,11 +3620,11 @@ module TencentCloud
 
       # ListVersionByFunction返回参数结构体
       class ListVersionByFunctionResponse < TencentCloud::Common::AbstractModel
-        # @param FunctionVersion: 函数版本。
+        # @param FunctionVersion: <p>函数版本。</p>
         # @type FunctionVersion: Array
-        # @param Versions: 函数版本列表。
+        # @param Versions: <p>函数版本列表。</p>
         # @type Versions: Array
-        # @param TotalCount: 函数版本总数。
+        # @param TotalCount: <p>函数版本总数。</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -4044,17 +4029,17 @@ module TencentCloud
 
       # PublishLayerVersion请求参数结构体
       class PublishLayerVersionRequest < TencentCloud::Common::AbstractModel
-        # @param LayerName: 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
+        # @param LayerName: <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
         # @type LayerName: String
-        # @param CompatibleRuntimes: 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
+        # @param CompatibleRuntimes: <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
         # @type CompatibleRuntimes: Array
-        # @param Content: 层的文件来源或文件内容
+        # @param Content: <p>层的文件来源或文件内容</p>
         # @type Content: :class:`Tencentcloud::Scf.v20180416.models.Code`
-        # @param Description: 层的版本的描述
+        # @param Description: <p>层的版本的描述</p>
         # @type Description: String
-        # @param LicenseInfo: 层的软件许可证
+        # @param LicenseInfo: <p>层的软件许可证</p>
         # @type LicenseInfo: String
-        # @param Tags: 层Tag 参数，以键值对数组形式传入
+        # @param Tags: <p>层Tag 参数，以键值对数组形式传入</p>
         # @type Tags: Array
 
         attr_accessor :LayerName, :CompatibleRuntimes, :Content, :Description, :LicenseInfo, :Tags
@@ -4090,7 +4075,7 @@ module TencentCloud
 
       # PublishLayerVersion返回参数结构体
       class PublishLayerVersionResponse < TencentCloud::Common::AbstractModel
-        # @param LayerVersion: 本次创建的层的版本号
+        # @param LayerVersion: <p>本次创建的层的版本号</p>
         # @type LayerVersion: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -4259,11 +4244,11 @@ module TencentCloud
 
       # PutReservedConcurrencyConfig请求参数结构体
       class PutReservedConcurrencyConfigRequest < TencentCloud::Common::AbstractModel
-        # @param FunctionName: 需要设置最大独占配额的函数的名称
+        # @param FunctionName: <p>需要设置最大独占配额的函数的名称</p>
         # @type FunctionName: String
-        # @param ReservedConcurrencyMem: 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
+        # @param ReservedConcurrencyMem: <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
         # @type ReservedConcurrencyMem: Integer
-        # @param Namespace: 函数所属命名空间，默认为default
+        # @param Namespace: <p>函数所属命名空间，默认为default</p>
         # @type Namespace: String
 
         attr_accessor :FunctionName, :ReservedConcurrencyMem, :Namespace

@@ -5335,6 +5335,30 @@ module TencentCloud
         end
       end
 
+      # WAA初始化脚本配置
+      class InitScript < TencentCloud::Common::AbstractModel
+        # @param Type: <p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
+        # @type Type: String
+        # @param Content: <p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
+        # @type Content: String
+        # @param TimeoutSeconds: <p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
+        # @type TimeoutSeconds: Integer
+
+        attr_accessor :Type, :Content, :TimeoutSeconds
+
+        def initialize(type=nil, content=nil, timeoutseconds=nil)
+          @Type = type
+          @Content = content
+          @TimeoutSeconds = timeoutseconds
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Content = params['Content']
+          @TimeoutSeconds = params['TimeoutSeconds']
+        end
+      end
+
       # 文件内容数据信息
       class InlineDataInfo < TencentCloud::Common::AbstractModel
         # @param MimeType: 媒体类型，最大长度 128 字符。
@@ -6119,6 +6143,26 @@ module TencentCloud
         end
       end
 
+      # 分辨率配置
+      class Resolution < TencentCloud::Common::AbstractModel
+        # @param Width: <p>桌面分辨率的宽度，单位为像素。取值范围为 640–4096，含边界。</p><p>单位：像素</p>
+        # @type Width: Integer
+        # @param Height: <p>桌面分辨率的高度，单位为像素。取值范围为 480–2160，含边界。</p><p>单位：像素</p>
+        # @type Height: Integer
+
+        attr_accessor :Width, :Height
+
+        def initialize(width=nil, height=nil)
+          @Width = width
+          @Height = height
+        end
+
+        def deserialize(params)
+          @Width = params['Width']
+          @Height = params['Height']
+        end
+      end
+
       # 资源配置
       class ResourceConfiguration < TencentCloud::Common::AbstractModel
         # @param CPU: <p>cpu 资源量</p>
@@ -6639,10 +6683,12 @@ module TencentCloud
         # @type StorageMounts: Array
         # @param StartMode: <p>实例启动模式。DEFAULT：使用原有同步创建流程，为默认值；WAIT_UNTIL_HEALTHY：使用持久化后台创建流程，受理后可能返回 STARTING，需查询实例状态确认最终结果，当前仅支持WAA沙箱和GPU沙箱。</p>
         # @type StartMode: String
+        # @param ComputerConfiguration: <p>桌面电脑环境类沙箱配置</p>
+        # @type ComputerConfiguration: :class:`Tencentcloud::Ags.v20250920.models.ComputerConfiguration`
 
-        attr_accessor :ToolId, :ToolName, :SourceInstanceId, :SnapshotId, :Timeout, :ClientToken, :MountOptions, :CustomConfiguration, :AuthMode, :Metadata, :StorageMounts, :StartMode
+        attr_accessor :ToolId, :ToolName, :SourceInstanceId, :SnapshotId, :Timeout, :ClientToken, :MountOptions, :CustomConfiguration, :AuthMode, :Metadata, :StorageMounts, :StartMode, :ComputerConfiguration
 
-        def initialize(toolid=nil, toolname=nil, sourceinstanceid=nil, snapshotid=nil, timeout=nil, clienttoken=nil, mountoptions=nil, customconfiguration=nil, authmode=nil, metadata=nil, storagemounts=nil, startmode=nil)
+        def initialize(toolid=nil, toolname=nil, sourceinstanceid=nil, snapshotid=nil, timeout=nil, clienttoken=nil, mountoptions=nil, customconfiguration=nil, authmode=nil, metadata=nil, storagemounts=nil, startmode=nil, computerconfiguration=nil)
           @ToolId = toolid
           @ToolName = toolname
           @SourceInstanceId = sourceinstanceid
@@ -6655,6 +6701,7 @@ module TencentCloud
           @Metadata = metadata
           @StorageMounts = storagemounts
           @StartMode = startmode
+          @ComputerConfiguration = computerconfiguration
         end
 
         def deserialize(params)
@@ -6694,6 +6741,10 @@ module TencentCloud
             end
           end
           @StartMode = params['StartMode']
+          unless params['ComputerConfiguration'].nil?
+            @ComputerConfiguration = ComputerConfiguration.new
+            @ComputerConfiguration.deserialize(params['ComputerConfiguration'])
+          end
         end
       end
 
@@ -7736,15 +7787,29 @@ module TencentCloud
       class WAAConfiguration < TencentCloud::Common::AbstractModel
         # @param ImageId: <p>自定义waa镜像ID</p>
         # @type ImageId: String
+        # @param Resolution: <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+        # @type Resolution: :class:`Tencentcloud::Ags.v20250920.models.Resolution`
+        # @param InitScript: <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+        # @type InitScript: :class:`Tencentcloud::Ags.v20250920.models.InitScript`
 
-        attr_accessor :ImageId
+        attr_accessor :ImageId, :Resolution, :InitScript
 
-        def initialize(imageid=nil)
+        def initialize(imageid=nil, resolution=nil, initscript=nil)
           @ImageId = imageid
+          @Resolution = resolution
+          @InitScript = initscript
         end
 
         def deserialize(params)
           @ImageId = params['ImageId']
+          unless params['Resolution'].nil?
+            @Resolution = Resolution.new
+            @Resolution.deserialize(params['Resolution'])
+          end
+          unless params['InitScript'].nil?
+            @InitScript = InitScript.new
+            @InitScript.deserialize(params['InitScript'])
+          end
         end
       end
 

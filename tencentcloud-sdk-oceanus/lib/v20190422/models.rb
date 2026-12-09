@@ -1307,10 +1307,14 @@ module TencentCloud
         # @type ConfigScope: Integer
         # @param StateCOSBucket: <p>状态桶名字</p>
         # @type StateCOSBucket: String
+        # @param SessionClusterSerialId: <p>Session集群SerialId</p>
+        # @type SessionClusterSerialId: String
+        # @param ScheduleInterval: <p>增量作业调度间隔(秒)</p>
+        # @type ScheduleInterval: Integer
 
-        attr_accessor :JobId, :EntrypointClass, :ProgramArgs, :Remark, :ResourceRefs, :DefaultParallelism, :Properties, :AutoDelete, :COSBucket, :LogCollect, :JobManagerSpec, :TaskManagerSpec, :ClsLogsetId, :ClsTopicId, :LogCollectType, :PythonVersion, :WorkSpaceId, :LogLevel, :AutoRecover, :ClazzLevels, :ExpertModeOn, :ExpertModeConfiguration, :TraceModeOn, :TraceModeConfiguration, :CheckpointRetainedNum, :JobGraph, :EsServerlessIndex, :EsServerlessSpace, :FlinkVersion, :JobManagerCpu, :JobManagerMem, :JdkVersion, :TaskManagerCpu, :TaskManagerMem, :UseOldSystemConnector, :ProgramArgsAfterGzip, :CheckpointTimeoutSecond, :CheckpointIntervalSecond, :VariableReplaceMode, :OperatorName, :ConfigScope, :StateCOSBucket
+        attr_accessor :JobId, :EntrypointClass, :ProgramArgs, :Remark, :ResourceRefs, :DefaultParallelism, :Properties, :AutoDelete, :COSBucket, :LogCollect, :JobManagerSpec, :TaskManagerSpec, :ClsLogsetId, :ClsTopicId, :LogCollectType, :PythonVersion, :WorkSpaceId, :LogLevel, :AutoRecover, :ClazzLevels, :ExpertModeOn, :ExpertModeConfiguration, :TraceModeOn, :TraceModeConfiguration, :CheckpointRetainedNum, :JobGraph, :EsServerlessIndex, :EsServerlessSpace, :FlinkVersion, :JobManagerCpu, :JobManagerMem, :JdkVersion, :TaskManagerCpu, :TaskManagerMem, :UseOldSystemConnector, :ProgramArgsAfterGzip, :CheckpointTimeoutSecond, :CheckpointIntervalSecond, :VariableReplaceMode, :OperatorName, :ConfigScope, :StateCOSBucket, :SessionClusterSerialId, :ScheduleInterval
 
-        def initialize(jobid=nil, entrypointclass=nil, programargs=nil, remark=nil, resourcerefs=nil, defaultparallelism=nil, properties=nil, autodelete=nil, cosbucket=nil, logcollect=nil, jobmanagerspec=nil, taskmanagerspec=nil, clslogsetid=nil, clstopicid=nil, logcollecttype=nil, pythonversion=nil, workspaceid=nil, loglevel=nil, autorecover=nil, clazzlevels=nil, expertmodeon=nil, expertmodeconfiguration=nil, tracemodeon=nil, tracemodeconfiguration=nil, checkpointretainednum=nil, jobgraph=nil, esserverlessindex=nil, esserverlessspace=nil, flinkversion=nil, jobmanagercpu=nil, jobmanagermem=nil, jdkversion=nil, taskmanagercpu=nil, taskmanagermem=nil, useoldsystemconnector=nil, programargsaftergzip=nil, checkpointtimeoutsecond=nil, checkpointintervalsecond=nil, variablereplacemode=nil, operatorname=nil, configscope=nil, statecosbucket=nil)
+        def initialize(jobid=nil, entrypointclass=nil, programargs=nil, remark=nil, resourcerefs=nil, defaultparallelism=nil, properties=nil, autodelete=nil, cosbucket=nil, logcollect=nil, jobmanagerspec=nil, taskmanagerspec=nil, clslogsetid=nil, clstopicid=nil, logcollecttype=nil, pythonversion=nil, workspaceid=nil, loglevel=nil, autorecover=nil, clazzlevels=nil, expertmodeon=nil, expertmodeconfiguration=nil, tracemodeon=nil, tracemodeconfiguration=nil, checkpointretainednum=nil, jobgraph=nil, esserverlessindex=nil, esserverlessspace=nil, flinkversion=nil, jobmanagercpu=nil, jobmanagermem=nil, jdkversion=nil, taskmanagercpu=nil, taskmanagermem=nil, useoldsystemconnector=nil, programargsaftergzip=nil, checkpointtimeoutsecond=nil, checkpointintervalsecond=nil, variablereplacemode=nil, operatorname=nil, configscope=nil, statecosbucket=nil, sessionclusterserialid=nil, scheduleinterval=nil)
           @JobId = jobid
           @EntrypointClass = entrypointclass
           @ProgramArgs = programargs
@@ -1353,6 +1357,8 @@ module TencentCloud
           @OperatorName = operatorname
           @ConfigScope = configscope
           @StateCOSBucket = statecosbucket
+          @SessionClusterSerialId = sessionclusterserialid
+          @ScheduleInterval = scheduleinterval
         end
 
         def deserialize(params)
@@ -1428,6 +1434,8 @@ module TencentCloud
           @OperatorName = params['OperatorName']
           @ConfigScope = params['ConfigScope']
           @StateCOSBucket = params['StateCOSBucket']
+          @SessionClusterSerialId = params['SessionClusterSerialId']
+          @ScheduleInterval = params['ScheduleInterval']
         end
       end
 
@@ -1453,38 +1461,42 @@ module TencentCloud
 
       # CreateJob请求参数结构体
       class CreateJobRequest < TencentCloud::Common::AbstractModel
-        # @param Name: 作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名
+        # @param Name: <p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>
         # @type Name: String
-        # @param JobType: 作业的类型，1 表示 SQL 作业，2 表示 JAR 作业
+        # @param JobType: <p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>
         # @type JobType: Integer
-        # @param ClusterType: 集群的类型，1 表示共享集群，2 表示独享集群
+        # @param ClusterType: <p>集群的类型，1 表示共享集群，2 表示独享集群</p>
         # @type ClusterType: Integer
-        # @param ClusterId: 当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID
+        # @param ClusterId: <p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>
         # @type ClusterId: String
-        # @param CuMem: 设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存
+        # @param CuMem: <p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>
         # @type CuMem: Integer
-        # @param Remark: 作业的备注信息，可以随意设置
+        # @param Remark: <p>作业的备注信息，可以随意设置</p>
         # @type Remark: String
-        # @param FolderId: 作业名所属文件夹ID，根目录为"root"
+        # @param FolderId: <p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>
         # @type FolderId: String
-        # @param FlinkVersion: 作业运行的Flink版本
+        # @param FlinkVersion: <p>作业运行的Flink版本</p>
         # @type FlinkVersion: String
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
-        # @param Tags: 作业标签
+        # @param Tags: <p>作业标签</p>
         # @type Tags: Array
-        # @param Description: 作业描述
+        # @param Description: <p>作业描述</p>
         # @type Description: String
-        # @param OpenJobDefaultAlarm: 开启默认告警
+        # @param OpenJobDefaultAlarm: <p>开启默认告警</p>
         # @type OpenJobDefaultAlarm: Integer
-        # @param Uid: 用户Uid
+        # @param Uid: <p>用户Uid</p>
         # @type Uid: Integer
-        # @param JdkVersion: jdk版本
+        # @param JdkVersion: <p>jdk版本</p>
         # @type JdkVersion: String
+        # @param RunningMode: <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+        # @type RunningMode: Integer
+        # @param ScheduleEnabled: <p>增量作业开启调度</p>
+        # @type ScheduleEnabled: Integer
 
-        attr_accessor :Name, :JobType, :ClusterType, :ClusterId, :CuMem, :Remark, :FolderId, :FlinkVersion, :WorkSpaceId, :Tags, :Description, :OpenJobDefaultAlarm, :Uid, :JdkVersion
+        attr_accessor :Name, :JobType, :ClusterType, :ClusterId, :CuMem, :Remark, :FolderId, :FlinkVersion, :WorkSpaceId, :Tags, :Description, :OpenJobDefaultAlarm, :Uid, :JdkVersion, :RunningMode, :ScheduleEnabled
 
-        def initialize(name=nil, jobtype=nil, clustertype=nil, clusterid=nil, cumem=nil, remark=nil, folderid=nil, flinkversion=nil, workspaceid=nil, tags=nil, description=nil, openjobdefaultalarm=nil, uid=nil, jdkversion=nil)
+        def initialize(name=nil, jobtype=nil, clustertype=nil, clusterid=nil, cumem=nil, remark=nil, folderid=nil, flinkversion=nil, workspaceid=nil, tags=nil, description=nil, openjobdefaultalarm=nil, uid=nil, jdkversion=nil, runningmode=nil, scheduleenabled=nil)
           @Name = name
           @JobType = jobtype
           @ClusterType = clustertype
@@ -1499,6 +1511,8 @@ module TencentCloud
           @OpenJobDefaultAlarm = openjobdefaultalarm
           @Uid = uid
           @JdkVersion = jdkversion
+          @RunningMode = runningmode
+          @ScheduleEnabled = scheduleenabled
         end
 
         def deserialize(params)
@@ -1523,12 +1537,14 @@ module TencentCloud
           @OpenJobDefaultAlarm = params['OpenJobDefaultAlarm']
           @Uid = params['Uid']
           @JdkVersion = params['JdkVersion']
+          @RunningMode = params['RunningMode']
+          @ScheduleEnabled = params['ScheduleEnabled']
         end
       end
 
       # CreateJob返回参数结构体
       class CreateJobResponse < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业Id
+        # @param JobId: <p>作业Id</p>
         # @type JobId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1777,15 +1793,15 @@ module TencentCloud
 
       # CreateResourceConfig请求参数结构体
       class CreateResourceConfigRequest < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 资源ID
+        # @param ResourceId: <p>资源ID</p>
         # @type ResourceId: String
-        # @param ResourceLoc: 位置信息
+        # @param ResourceLoc: <p>位置信息</p>
         # @type ResourceLoc: :class:`Tencentcloud::Oceanus.v20190422.models.ResourceLoc`
-        # @param Remark: 资源描述信息
+        # @param Remark: <p>资源描述信息</p>
         # @type Remark: String
-        # @param AutoDelete: 1： 资源版本达到上限，自动删除最早可删除的版本
+        # @param AutoDelete: <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
         # @type AutoDelete: Integer
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
 
         attr_accessor :ResourceId, :ResourceLoc, :Remark, :AutoDelete, :WorkSpaceId
@@ -1812,7 +1828,7 @@ module TencentCloud
 
       # CreateResourceConfig返回参数结构体
       class CreateResourceConfigResponse < TencentCloud::Common::AbstractModel
-        # @param Version: 资源版本ID
+        # @param Version: <p>资源版本ID</p>
         # @type Version: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1832,19 +1848,19 @@ module TencentCloud
 
       # CreateResource请求参数结构体
       class CreateResourceRequest < TencentCloud::Common::AbstractModel
-        # @param ResourceLoc: 资源位置
+        # @param ResourceLoc: <p>资源位置</p>
         # @type ResourceLoc: :class:`Tencentcloud::Oceanus.v20190422.models.ResourceLoc`
-        # @param ResourceType: 资源类型。目前只支持 JAR，取值为 1
+        # @param ResourceType: <p>资源类型。目前只支持 JAR，取值为 1</p>
         # @type ResourceType: Integer
-        # @param Remark: 资源描述
+        # @param Remark: <p>资源描述</p>
         # @type Remark: String
-        # @param Name: 资源名称
+        # @param Name: <p>资源名称</p>
         # @type Name: String
-        # @param ResourceConfigRemark: 资源版本描述
+        # @param ResourceConfigRemark: <p>资源版本描述</p>
         # @type ResourceConfigRemark: String
-        # @param FolderId: 目录ID
+        # @param FolderId: <p>目录ID</p>
         # @type FolderId: String
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
 
         attr_accessor :ResourceLoc, :ResourceType, :Remark, :Name, :ResourceConfigRemark, :FolderId, :WorkSpaceId
@@ -1875,9 +1891,9 @@ module TencentCloud
 
       # CreateResource返回参数结构体
       class CreateResourceResponse < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 资源ID
+        # @param ResourceId: <p>资源ID</p>
         # @type ResourceId: String
-        # @param Version: 资源版本
+        # @param Version: <p>资源版本</p>
         # @type Version: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1971,27 +1987,38 @@ module TencentCloud
 
       # CreateWorkSpace请求参数结构体
       class CreateWorkSpaceRequest < TencentCloud::Common::AbstractModel
-        # @param WorkSpaceName: 工作空间名称
+        # @param WorkSpaceName: <p>工作空间名称</p>
         # @type WorkSpaceName: String
-        # @param Description: 项目空间备注
+        # @param Description: <p>项目空间备注</p>
         # @type Description: String
+        # @param Tags: <p>空间标签</p>
+        # @type Tags: Array
 
-        attr_accessor :WorkSpaceName, :Description
+        attr_accessor :WorkSpaceName, :Description, :Tags
 
-        def initialize(workspacename=nil, description=nil)
+        def initialize(workspacename=nil, description=nil, tags=nil)
           @WorkSpaceName = workspacename
           @Description = description
+          @Tags = tags
         end
 
         def deserialize(params)
           @WorkSpaceName = params['WorkSpaceName']
           @Description = params['Description']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
         end
       end
 
       # CreateWorkSpace返回参数结构体
       class CreateWorkSpaceResponse < TencentCloud::Common::AbstractModel
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2325,6 +2352,22 @@ module TencentCloud
         end
       end
 
+      # 需要删除的Tag数据结构
+      class DeletedTag < TencentCloud::Common::AbstractModel
+        # @param TagKey: <p>tag key名字</p>
+        # @type TagKey: String
+
+        attr_accessor :TagKey
+
+        def initialize(tagkey=nil)
+          @TagKey = tagkey
+        end
+
+        def deserialize(params)
+          @TagKey = params['TagKey']
+        end
+      end
+
       # DescribeClusters请求参数结构体
       class DescribeClustersRequest < TencentCloud::Common::AbstractModel
         # @param ClusterIds: <p>按照一个或者多个集群 ID 查询，每次请求的集群上限为 100</p>
@@ -2552,31 +2595,35 @@ module TencentCloud
 
       # DescribeJobDetail请求参数结构体
       class DescribeJobDetailRequest < TencentCloud::Common::AbstractModel
-        # @param Path: flink rest api 路径
+        # @param Path: <p>flink rest api 路径</p>
         # @type Path: String
-        # @param JobSerialId: 作业id
+        # @param JobSerialId: <p>作业id</p>
         # @type JobSerialId: String
-        # @param Method: 请求rest api 方法
+        # @param Method: <p>请求rest api 方法</p>
         # @type Method: String
+        # @param JobInstanceSerialId: <p>作业实例id</p>
+        # @type JobInstanceSerialId: String
 
-        attr_accessor :Path, :JobSerialId, :Method
+        attr_accessor :Path, :JobSerialId, :Method, :JobInstanceSerialId
 
-        def initialize(path=nil, jobserialid=nil, method=nil)
+        def initialize(path=nil, jobserialid=nil, method=nil, jobinstanceserialid=nil)
           @Path = path
           @JobSerialId = jobserialid
           @Method = method
+          @JobInstanceSerialId = jobinstanceserialid
         end
 
         def deserialize(params)
           @Path = params['Path']
           @JobSerialId = params['JobSerialId']
           @Method = params['Method']
+          @JobInstanceSerialId = params['JobInstanceSerialId']
         end
       end
 
       # DescribeJobDetail返回参数结构体
       class DescribeJobDetailResponse < TencentCloud::Common::AbstractModel
-        # @param Data: flink rest api 响应
+        # @param Data: <p>flink rest api 响应</p>
         # @type Data: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2683,31 +2730,35 @@ module TencentCloud
 
       # DescribeJobRuntimeInfo请求参数结构体
       class DescribeJobRuntimeInfoRequest < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业ID
+        # @param JobId: <p>作业ID</p>
         # @type JobId: String
-        # @param WorkSpaceId: 工作空间ID
+        # @param WorkSpaceId: <p>工作空间ID</p>
         # @type WorkSpaceId: String
-        # @param IncludeInfo: 作业运行信息 key
+        # @param IncludeInfo: <p>作业运行信息 key</p>
         # @type IncludeInfo: Array
+        # @param JobInstanceSerialId: <p>实例id</p>
+        # @type JobInstanceSerialId: String
 
-        attr_accessor :JobId, :WorkSpaceId, :IncludeInfo
+        attr_accessor :JobId, :WorkSpaceId, :IncludeInfo, :JobInstanceSerialId
 
-        def initialize(jobid=nil, workspaceid=nil, includeinfo=nil)
+        def initialize(jobid=nil, workspaceid=nil, includeinfo=nil, jobinstanceserialid=nil)
           @JobId = jobid
           @WorkSpaceId = workspaceid
           @IncludeInfo = includeinfo
+          @JobInstanceSerialId = jobinstanceserialid
         end
 
         def deserialize(params)
           @JobId = params['JobId']
           @WorkSpaceId = params['WorkSpaceId']
           @IncludeInfo = params['IncludeInfo']
+          @JobInstanceSerialId = params['JobInstanceSerialId']
         end
       end
 
       # DescribeJobRuntimeInfo返回参数结构体
       class DescribeJobRuntimeInfoResponse < TencentCloud::Common::AbstractModel
-        # @param JobRuntimeInfo: 作业运行时信息
+        # @param JobRuntimeInfo: <p>作业运行时信息</p>
         # @type JobRuntimeInfo: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3809,22 +3860,25 @@ module TencentCloud
 
       # FetchSqlGatewayStatementResult请求参数结构体
       class FetchSqlGatewayStatementResultRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param SessionId: Sql Gateway会话ID
+        # @param SessionId: <p>Sql Gateway会话ID</p>
         # @type SessionId: String
-        # @param OperationHandleId: sql的查询id
+        # @param OperationHandleId: <p>sql的查询id</p>
         # @type OperationHandleId: String
-        # @param ResultUri: 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+        # @param ResultUri: <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
         # @type ResultUri: String
+        # @param FlinkVersion: <p>flink version</p>
+        # @type FlinkVersion: String
 
-        attr_accessor :ClusterId, :SessionId, :OperationHandleId, :ResultUri
+        attr_accessor :ClusterId, :SessionId, :OperationHandleId, :ResultUri, :FlinkVersion
 
-        def initialize(clusterid=nil, sessionid=nil, operationhandleid=nil, resulturi=nil)
+        def initialize(clusterid=nil, sessionid=nil, operationhandleid=nil, resulturi=nil, flinkversion=nil)
           @ClusterId = clusterid
           @SessionId = sessionid
           @OperationHandleId = operationhandleid
           @ResultUri = resulturi
+          @FlinkVersion = flinkversion
         end
 
         def deserialize(params)
@@ -3832,41 +3886,46 @@ module TencentCloud
           @SessionId = params['SessionId']
           @OperationHandleId = params['OperationHandleId']
           @ResultUri = params['ResultUri']
+          @FlinkVersion = params['FlinkVersion']
         end
       end
 
       # FetchSqlGatewayStatementResult返回参数结构体
       class FetchSqlGatewayStatementResultResponse < TencentCloud::Common::AbstractModel
-        # @param ErrorMessage: 错误信息
+        # @param ErrorMessage: <p>错误信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ErrorMessage: Array
-        # @param ResultType: 返回类型
+        # @param ResultType: <p>返回类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResultType: String
-        # @param IsQueryResult: 是否DQL结果
+        # @param IsQueryResult: <p>是否DQL结果</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IsQueryResult: Boolean
-        # @param ResultKind: 结果类型
+        # @param ResultKind: <p>结果类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResultKind: String
-        # @param Results: 结果
+        # @param Results: <p>结果</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Results: :class:`Tencentcloud::Oceanus.v20190422.models.StatementResult`
-        # @param NextResultUri: 下一次请求的uri
+        # @param NextResultUri: <p>下一次请求的uri</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NextResultUri: String
+        # @param JobID: <p>jobId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type JobID: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ErrorMessage, :ResultType, :IsQueryResult, :ResultKind, :Results, :NextResultUri, :RequestId
+        attr_accessor :ErrorMessage, :ResultType, :IsQueryResult, :ResultKind, :Results, :NextResultUri, :JobID, :RequestId
 
-        def initialize(errormessage=nil, resulttype=nil, isqueryresult=nil, resultkind=nil, results=nil, nextresulturi=nil, requestid=nil)
+        def initialize(errormessage=nil, resulttype=nil, isqueryresult=nil, resultkind=nil, results=nil, nextresulturi=nil, jobid=nil, requestid=nil)
           @ErrorMessage = errormessage
           @ResultType = resulttype
           @IsQueryResult = isqueryresult
           @ResultKind = resultkind
           @Results = results
           @NextResultUri = nextresulturi
+          @JobID = jobid
           @RequestId = requestid
         end
 
@@ -3880,6 +3939,7 @@ module TencentCloud
             @Results.deserialize(params['Results'])
           end
           @NextResultUri = params['NextResultUri']
+          @JobID = params['JobID']
           @RequestId = params['RequestId']
         end
       end
@@ -4585,6 +4645,26 @@ module TencentCloud
         end
       end
 
+      # 本次启动的每个作业及其新建实例的编号
+      class JobRunningOrder < TencentCloud::Common::AbstractModel
+        # @param JobId: <p>作业id</p>
+        # @type JobId: String
+        # @param RunningOrderId: <p>作业启动的实例序号</p>
+        # @type RunningOrderId: Integer
+
+        attr_accessor :JobId, :RunningOrderId
+
+        def initialize(jobid=nil, runningorderid=nil)
+          @JobId = jobid
+          @RunningOrderId = runningorderid
+        end
+
+        def deserialize(params)
+          @JobId = params['JobId']
+          @RunningOrderId = params['RunningOrderId']
+        end
+      end
+
       # 作业运行时信息
       class JobRuntimeInfo < TencentCloud::Common::AbstractModel
         # @param Key: 运行信息的key，目前支持：TaskManagers：taskmanager pod 列表； StreamGraph：作业对应的 StreamGraph；SubTasks：作业的 subtask 列表
@@ -4760,10 +4840,33 @@ module TencentCloud
         # @type IsEvent: Boolean
         # @param IsAlarm: <p>是否告警</p>
         # @type IsAlarm: Boolean
+        # @param SessionName: <p>Session名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionName: String
+        # @param SessionClusterSerialId: <p>Session集群SerialId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionClusterSerialId: String
+        # @param RunningMode: <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+        # @type RunningMode: Integer
+        # @param RecentStatuses: <p>最近运行状态数组</p>
+        # @type RecentStatuses: Array
+        # @param JobInstanceCount: <p>作业实例数</p>
+        # @type JobInstanceCount: Integer
+        # @param ScheduleInterval: <p>增量作业调度间隔(秒)</p>
+        # @type ScheduleInterval: Integer
+        # @param NextRunTime: <p>增量作业下次触发时间</p>
+        # @type NextRunTime: String
+        # @param ScheduleEnabled: <p>开启调度</p>
+        # @type ScheduleEnabled: Integer
+        # @param RecentInstances: <p>最近运行实例</p>
+        # @type RecentInstances: Array
+        # @param SessionClusterStatus: <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionClusterStatus: Integer
 
-        attr_accessor :JobId, :Region, :Zone, :AppId, :OwnerUin, :CreatorUin, :Name, :JobType, :Status, :CreateTime, :StartTime, :StopTime, :UpdateTime, :TotalRunMillis, :Remark, :LastOpResult, :ClusterName, :LatestJobConfigVersion, :LatestValidJobConfigVersion, :PublishedJobConfigVersion, :RunningCuNum, :CuMem, :StatusDesc, :CurrentRunMillis, :ClusterId, :WebUIUrl, :SchedulerType, :ClusterStatus, :RunningCu, :FlinkVersion, :WorkSpaceId, :WorkSpaceName, :Tags, :EventInfo, :Description, :ScalingType, :RunningCpu, :RunningMem, :OpenJobDefaultAlarm, :ProgressDesc, :ContinueAlarm, :RestartCount, :ExpectJobDefaultAlarmStatus, :JdkVersion, :StateCOSBucket, :NewStateCOSBucket, :StateCOSBucketType, :NewStateCOSBucketType, :HealthScore, :LastDiagnoseTime, :ManagerUin, :StartupPoint, :IsEvent, :IsAlarm
+        attr_accessor :JobId, :Region, :Zone, :AppId, :OwnerUin, :CreatorUin, :Name, :JobType, :Status, :CreateTime, :StartTime, :StopTime, :UpdateTime, :TotalRunMillis, :Remark, :LastOpResult, :ClusterName, :LatestJobConfigVersion, :LatestValidJobConfigVersion, :PublishedJobConfigVersion, :RunningCuNum, :CuMem, :StatusDesc, :CurrentRunMillis, :ClusterId, :WebUIUrl, :SchedulerType, :ClusterStatus, :RunningCu, :FlinkVersion, :WorkSpaceId, :WorkSpaceName, :Tags, :EventInfo, :Description, :ScalingType, :RunningCpu, :RunningMem, :OpenJobDefaultAlarm, :ProgressDesc, :ContinueAlarm, :RestartCount, :ExpectJobDefaultAlarmStatus, :JdkVersion, :StateCOSBucket, :NewStateCOSBucket, :StateCOSBucketType, :NewStateCOSBucketType, :HealthScore, :LastDiagnoseTime, :ManagerUin, :StartupPoint, :IsEvent, :IsAlarm, :SessionName, :SessionClusterSerialId, :RunningMode, :RecentStatuses, :JobInstanceCount, :ScheduleInterval, :NextRunTime, :ScheduleEnabled, :RecentInstances, :SessionClusterStatus
 
-        def initialize(jobid=nil, region=nil, zone=nil, appid=nil, owneruin=nil, creatoruin=nil, name=nil, jobtype=nil, status=nil, createtime=nil, starttime=nil, stoptime=nil, updatetime=nil, totalrunmillis=nil, remark=nil, lastopresult=nil, clustername=nil, latestjobconfigversion=nil, latestvalidjobconfigversion=nil, publishedjobconfigversion=nil, runningcunum=nil, cumem=nil, statusdesc=nil, currentrunmillis=nil, clusterid=nil, webuiurl=nil, schedulertype=nil, clusterstatus=nil, runningcu=nil, flinkversion=nil, workspaceid=nil, workspacename=nil, tags=nil, eventinfo=nil, description=nil, scalingtype=nil, runningcpu=nil, runningmem=nil, openjobdefaultalarm=nil, progressdesc=nil, continuealarm=nil, restartcount=nil, expectjobdefaultalarmstatus=nil, jdkversion=nil, statecosbucket=nil, newstatecosbucket=nil, statecosbuckettype=nil, newstatecosbuckettype=nil, healthscore=nil, lastdiagnosetime=nil, manageruin=nil, startuppoint=nil, isevent=nil, isalarm=nil)
+        def initialize(jobid=nil, region=nil, zone=nil, appid=nil, owneruin=nil, creatoruin=nil, name=nil, jobtype=nil, status=nil, createtime=nil, starttime=nil, stoptime=nil, updatetime=nil, totalrunmillis=nil, remark=nil, lastopresult=nil, clustername=nil, latestjobconfigversion=nil, latestvalidjobconfigversion=nil, publishedjobconfigversion=nil, runningcunum=nil, cumem=nil, statusdesc=nil, currentrunmillis=nil, clusterid=nil, webuiurl=nil, schedulertype=nil, clusterstatus=nil, runningcu=nil, flinkversion=nil, workspaceid=nil, workspacename=nil, tags=nil, eventinfo=nil, description=nil, scalingtype=nil, runningcpu=nil, runningmem=nil, openjobdefaultalarm=nil, progressdesc=nil, continuealarm=nil, restartcount=nil, expectjobdefaultalarmstatus=nil, jdkversion=nil, statecosbucket=nil, newstatecosbucket=nil, statecosbuckettype=nil, newstatecosbuckettype=nil, healthscore=nil, lastdiagnosetime=nil, manageruin=nil, startuppoint=nil, isevent=nil, isalarm=nil, sessionname=nil, sessionclusterserialid=nil, runningmode=nil, recentstatuses=nil, jobinstancecount=nil, scheduleinterval=nil, nextruntime=nil, scheduleenabled=nil, recentinstances=nil, sessionclusterstatus=nil)
           @JobId = jobid
           @Region = region
           @Zone = zone
@@ -4818,6 +4921,16 @@ module TencentCloud
           @StartupPoint = startuppoint
           @IsEvent = isevent
           @IsAlarm = isalarm
+          @SessionName = sessionname
+          @SessionClusterSerialId = sessionclusterserialid
+          @RunningMode = runningmode
+          @RecentStatuses = recentstatuses
+          @JobInstanceCount = jobinstancecount
+          @ScheduleInterval = scheduleinterval
+          @NextRunTime = nextruntime
+          @ScheduleEnabled = scheduleenabled
+          @RecentInstances = recentinstances
+          @SessionClusterStatus = sessionclusterstatus
         end
 
         def deserialize(params)
@@ -4885,6 +4998,23 @@ module TencentCloud
           @StartupPoint = params['StartupPoint']
           @IsEvent = params['IsEvent']
           @IsAlarm = params['IsAlarm']
+          @SessionName = params['SessionName']
+          @SessionClusterSerialId = params['SessionClusterSerialId']
+          @RunningMode = params['RunningMode']
+          @RecentStatuses = params['RecentStatuses']
+          @JobInstanceCount = params['JobInstanceCount']
+          @ScheduleInterval = params['ScheduleInterval']
+          @NextRunTime = params['NextRunTime']
+          @ScheduleEnabled = params['ScheduleEnabled']
+          unless params['RecentInstances'].nil?
+            @RecentInstances = []
+            params['RecentInstances'].each do |i|
+              recentinstance_tmp = RecentInstance.new
+              recentinstance_tmp.deserialize(i)
+              @RecentInstances << recentinstance_tmp
+            end
+          end
+          @SessionClusterStatus = params['SessionClusterStatus']
         end
       end
 
@@ -5057,24 +5187,26 @@ module TencentCloud
 
       # ModifyJob请求参数结构体
       class ModifyJobRequest < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业Id
+        # @param JobId: <p>作业Id</p>
         # @type JobId: String
-        # @param Name: 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+        # @param Name: <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
         # @type Name: String
-        # @param Remark: 描述
+        # @param Remark: <p>描述</p>
         # @type Remark: String
-        # @param TargetFolderId: 拖拽文件需传入此参数
+        # @param TargetFolderId: <p>拖拽文件需传入此参数</p>
         # @type TargetFolderId: String
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
-        # @param Description: 作业描述
+        # @param Description: <p>作业描述</p>
         # @type Description: String
-        # @param ContinueAlarm: 停止持续告警
+        # @param ContinueAlarm: <p>停止持续告警</p>
         # @type ContinueAlarm: Integer
+        # @param ScheduleEnabled: <p>增量作业调度开关</p>
+        # @type ScheduleEnabled: Integer
 
-        attr_accessor :JobId, :Name, :Remark, :TargetFolderId, :WorkSpaceId, :Description, :ContinueAlarm
+        attr_accessor :JobId, :Name, :Remark, :TargetFolderId, :WorkSpaceId, :Description, :ContinueAlarm, :ScheduleEnabled
 
-        def initialize(jobid=nil, name=nil, remark=nil, targetfolderid=nil, workspaceid=nil, description=nil, continuealarm=nil)
+        def initialize(jobid=nil, name=nil, remark=nil, targetfolderid=nil, workspaceid=nil, description=nil, continuealarm=nil, scheduleenabled=nil)
           @JobId = jobid
           @Name = name
           @Remark = remark
@@ -5082,6 +5214,7 @@ module TencentCloud
           @WorkSpaceId = workspaceid
           @Description = description
           @ContinueAlarm = continuealarm
+          @ScheduleEnabled = scheduleenabled
         end
 
         def deserialize(params)
@@ -5092,6 +5225,7 @@ module TencentCloud
           @WorkSpaceId = params['WorkSpaceId']
           @Description = params['Description']
           @ContinueAlarm = params['ContinueAlarm']
+          @ScheduleEnabled = params['ScheduleEnabled']
         end
       end
 
@@ -5165,25 +5299,47 @@ module TencentCloud
 
       # ModifyWorkSpace请求参数结构体
       class ModifyWorkSpaceRequest < TencentCloud::Common::AbstractModel
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
-        # @param WorkSpaceName: 待修改的工作空间名称
+        # @param WorkSpaceName: <p>待修改的工作空间名称</p>
         # @type WorkSpaceName: String
-        # @param Description: 待修改的工作空间备注
+        # @param Description: <p>待修改的工作空间备注</p>
         # @type Description: String
+        # @param ReplaceTags: <p>可替换标签</p>
+        # @type ReplaceTags: Array
+        # @param DeleteTags: <p>需删除标签</p>
+        # @type DeleteTags: Array
 
-        attr_accessor :WorkSpaceId, :WorkSpaceName, :Description
+        attr_accessor :WorkSpaceId, :WorkSpaceName, :Description, :ReplaceTags, :DeleteTags
 
-        def initialize(workspaceid=nil, workspacename=nil, description=nil)
+        def initialize(workspaceid=nil, workspacename=nil, description=nil, replacetags=nil, deletetags=nil)
           @WorkSpaceId = workspaceid
           @WorkSpaceName = workspacename
           @Description = description
+          @ReplaceTags = replacetags
+          @DeleteTags = deletetags
         end
 
         def deserialize(params)
           @WorkSpaceId = params['WorkSpaceId']
           @WorkSpaceName = params['WorkSpaceName']
           @Description = params['Description']
+          unless params['ReplaceTags'].nil?
+            @ReplaceTags = []
+            params['ReplaceTags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @ReplaceTags << tag_tmp
+            end
+          end
+          unless params['DeleteTags'].nil?
+            @DeleteTags = []
+            params['DeleteTags'].each do |i|
+              deletedtag_tmp = DeletedTag.new
+              deletedtag_tmp.deserialize(i)
+              @DeleteTags << deletedtag_tmp
+            end
+          end
         end
       end
 
@@ -5352,6 +5508,34 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # RecentInstance
+      class RecentInstance < TencentCloud::Common::AbstractModel
+        # @param JobInstanceId: <p>实例id</p>
+        # @type JobInstanceId: Integer
+        # @param Status: <p>状态</p><p>枚举值：</p><ul><li>1： 创建</li><li>2： 运行中</li><li>3： 部署中</li><li>4： 完成</li><li>5： 故障</li><li>6： 停止</li><li>-1： 历史</li></ul>
+        # @type Status: Integer
+        # @param StartTime: <p>开始时间</p>
+        # @type StartTime: String
+        # @param StopTime: <p>结束时间</p>
+        # @type StopTime: String
+
+        attr_accessor :JobInstanceId, :Status, :StartTime, :StopTime
+
+        def initialize(jobinstanceid=nil, status=nil, starttime=nil, stoptime=nil)
+          @JobInstanceId = jobinstanceid
+          @Status = status
+          @StartTime = starttime
+          @StopTime = stoptime
+        end
+
+        def deserialize(params)
+          @JobInstanceId = params['JobInstanceId']
+          @Status = params['Status']
+          @StartTime = params['StartTime']
+          @StopTime = params['StopTime']
         end
       end
 
@@ -5917,30 +6101,30 @@ module TencentCloud
 
       # 作业启动详情
       class RunJobDescription < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业Id
+        # @param JobId: <p>作业Id</p>
         # @type JobId: String
-        # @param RunType: 运行类型，1：启动，2：恢复
+        # @param RunType: <p>运行类型，1：启动，2：恢复</p>
         # @type RunType: Integer
-        # @param StartMode: 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-        # 保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+        # @param StartMode: <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
         # @type StartMode: String
-        # @param JobConfigVersion: 当前作业的某个版本
-        # （不传默认为非草稿的作业版本）
+        # @param JobConfigVersion: <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
         # @type JobConfigVersion: Integer
-        # @param SavepointPath: Savepoint路径
+        # @param SavepointPath: <p>Savepoint路径</p>
         # @type SavepointPath: String
-        # @param SavepointId: Savepoint的Id
+        # @param SavepointId: <p>Savepoint的Id</p>
         # @type SavepointId: String
-        # @param UseOldSystemConnector: 使用历史版本系统依赖
+        # @param UseOldSystemConnector: <p>使用历史版本系统依赖</p>
         # @type UseOldSystemConnector: Boolean
-        # @param CustomTimestamp: 自定义时间戳
+        # @param CustomTimestamp: <p>自定义时间戳</p>
         # @type CustomTimestamp: Integer
-        # @param KafkaScanMode: timestamp; latest-offset;  earliest-offset; 任选一种
+        # @param KafkaScanMode: <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
         # @type KafkaScanMode: String
+        # @param RuntimeVars: <p>变量</p>
+        # @type RuntimeVars: Array
 
-        attr_accessor :JobId, :RunType, :StartMode, :JobConfigVersion, :SavepointPath, :SavepointId, :UseOldSystemConnector, :CustomTimestamp, :KafkaScanMode
+        attr_accessor :JobId, :RunType, :StartMode, :JobConfigVersion, :SavepointPath, :SavepointId, :UseOldSystemConnector, :CustomTimestamp, :KafkaScanMode, :RuntimeVars
 
-        def initialize(jobid=nil, runtype=nil, startmode=nil, jobconfigversion=nil, savepointpath=nil, savepointid=nil, useoldsystemconnector=nil, customtimestamp=nil, kafkascanmode=nil)
+        def initialize(jobid=nil, runtype=nil, startmode=nil, jobconfigversion=nil, savepointpath=nil, savepointid=nil, useoldsystemconnector=nil, customtimestamp=nil, kafkascanmode=nil, runtimevars=nil)
           @JobId = jobid
           @RunType = runtype
           @StartMode = startmode
@@ -5950,6 +6134,7 @@ module TencentCloud
           @UseOldSystemConnector = useoldsystemconnector
           @CustomTimestamp = customtimestamp
           @KafkaScanMode = kafkascanmode
+          @RuntimeVars = runtimevars
         end
 
         def deserialize(params)
@@ -5962,14 +6147,22 @@ module TencentCloud
           @UseOldSystemConnector = params['UseOldSystemConnector']
           @CustomTimestamp = params['CustomTimestamp']
           @KafkaScanMode = params['KafkaScanMode']
+          unless params['RuntimeVars'].nil?
+            @RuntimeVars = []
+            params['RuntimeVars'].each do |i|
+              runtimevar_tmp = RuntimeVar.new
+              runtimevar_tmp.deserialize(i)
+              @RuntimeVars << runtimevar_tmp
+            end
+          end
         end
       end
 
       # RunJobs请求参数结构体
       class RunJobsRequest < TencentCloud::Common::AbstractModel
-        # @param RunJobDescriptions: 批量启动作业的描述信息
+        # @param RunJobDescriptions: <p>批量启动作业的描述信息</p>
         # @type RunJobDescriptions: Array
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
 
         attr_accessor :RunJobDescriptions, :WorkSpaceId
@@ -5994,16 +6187,27 @@ module TencentCloud
 
       # RunJobs返回参数结构体
       class RunJobsResponse < TencentCloud::Common::AbstractModel
+        # @param JobRunningOrders: <p>作业启动的实例</p>
+        # @type JobRunningOrders: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :JobRunningOrders, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(jobrunningorders=nil, requestid=nil)
+          @JobRunningOrders = jobrunningorders
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['JobRunningOrders'].nil?
+            @JobRunningOrders = []
+            params['JobRunningOrders'].each do |i|
+              jobrunningorder_tmp = JobRunningOrder.new
+              jobrunningorder_tmp.deserialize(i)
+              @JobRunningOrders << jobrunningorder_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -6058,6 +6262,30 @@ module TencentCloud
           @SessionId = params['SessionId']
           @OperationHandleId = params['OperationHandleId']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 该节点本次实际下发的变量列表
+      class RuntimeVar < TencentCloud::Common::AbstractModel
+        # @param Key: <p>变量key</p>
+        # @type Key: String
+        # @param Value: <p>变量value</p>
+        # @type Value: String
+        # @param Type: <p>变量type</p><p>枚举值：</p><ul><li>system： 系统变量</li><li>constant： 常亮</li><li>global： 全局变量</li></ul>
+        # @type Type: String
+
+        attr_accessor :Key, :Value, :Type
+
+        def initialize(key=nil, value=nil, type=nil)
+          @Key = key
+          @Value = value
+          @Type = type
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+          @Type = params['Type']
         end
       end
 
@@ -6737,21 +6965,25 @@ module TencentCloud
 
       # 停止作业的描述信息
       class StopJobDescription < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业Id
+        # @param JobId: <p>作业Id</p>
         # @type JobId: String
-        # @param StopType: 停止类型，1 停止 2 暂停
+        # @param StopType: <p>停止类型，1 停止 2 暂停</p>
         # @type StopType: Integer
+        # @param JobInstanceSerialId: <p>实例id</p>
+        # @type JobInstanceSerialId: String
 
-        attr_accessor :JobId, :StopType
+        attr_accessor :JobId, :StopType, :JobInstanceSerialId
 
-        def initialize(jobid=nil, stoptype=nil)
+        def initialize(jobid=nil, stoptype=nil, jobinstanceserialid=nil)
           @JobId = jobid
           @StopType = stoptype
+          @JobInstanceSerialId = jobinstanceserialid
         end
 
         def deserialize(params)
           @JobId = params['JobId']
           @StopType = params['StopType']
+          @JobInstanceSerialId = params['JobInstanceSerialId']
         end
       end
 
@@ -7079,11 +7311,11 @@ module TencentCloud
 
       # TriggerJobSavepoint请求参数结构体
       class TriggerJobSavepointRequest < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业 SerialId
+        # @param JobId: <p>作业 SerialId</p>
         # @type JobId: String
-        # @param Description: 描述
+        # @param Description: <p>描述</p>
         # @type Description: String
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
 
         attr_accessor :JobId, :Description, :WorkSpaceId
@@ -7103,15 +7335,15 @@ module TencentCloud
 
       # TriggerJobSavepoint返回参数结构体
       class TriggerJobSavepointResponse < TencentCloud::Common::AbstractModel
-        # @param SavepointTrigger: 是否成功
+        # @param SavepointTrigger: <p>是否成功</p>
         # @type SavepointTrigger: Boolean
-        # @param ErrorMsg: 错误消息
+        # @param ErrorMsg: <p>错误消息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ErrorMsg: String
-        # @param FinalSavepointPath: 快照路径
+        # @param FinalSavepointPath: <p>快照路径</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type FinalSavepointPath: String
-        # @param SavepointId: 快照 ID
+        # @param SavepointId: <p>快照 ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SavepointId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7356,41 +7588,44 @@ module TencentCloud
 
       # 工作空间详情
       class WorkSpaceSetItem < TencentCloud::Common::AbstractModel
-        # @param SerialId: 工作空间 SerialId
+        # @param SerialId: <p>工作空间 SerialId</p>
         # @type SerialId: String
-        # @param AppId: 用户 APPID
+        # @param AppId: <p>用户 APPID</p>
         # @type AppId: Integer
-        # @param OwnerUin: 主账号 UIN
+        # @param OwnerUin: <p>主账号 UIN</p>
         # @type OwnerUin: String
-        # @param CreatorUin: 创建者 UIN
+        # @param CreatorUin: <p>创建者 UIN</p>
         # @type CreatorUin: String
-        # @param WorkSpaceName: 工作空间名称
+        # @param WorkSpaceName: <p>工作空间名称</p>
         # @type WorkSpaceName: String
-        # @param Region: 区域
+        # @param Region: <p>区域</p>
         # @type Region: String
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
-        # @param UpdateTime: 更新时间
+        # @param UpdateTime: <p>更新时间</p>
         # @type UpdateTime: String
-        # @param Status: 1 未初始化 2 可用  -1 已删除
+        # @param Status: <p>1 未初始化 2 可用  -1 已删除</p>
         # @type Status: Integer
-        # @param Description: 工作空间描述
+        # @param Description: <p>工作空间描述</p>
         # @type Description: String
-        # @param ClusterGroupSetItem: 工作空间包含集群信息
+        # @param ClusterGroupSetItem: <p>工作空间包含集群信息</p>
         # @type ClusterGroupSetItem: Array
-        # @param RoleAuth: 工作空间角色的信息
+        # @param RoleAuth: <p>工作空间角色的信息</p>
         # @type RoleAuth: Array
-        # @param RoleAuthCount: 工作空间成员数量
+        # @param RoleAuthCount: <p>工作空间成员数量</p>
         # @type RoleAuthCount: Integer
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
-        # @param JobsCount: 1
+        # @param JobsCount: <p>1</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type JobsCount: Integer
+        # @param Tags: <p>空间标签</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
 
-        attr_accessor :SerialId, :AppId, :OwnerUin, :CreatorUin, :WorkSpaceName, :Region, :CreateTime, :UpdateTime, :Status, :Description, :ClusterGroupSetItem, :RoleAuth, :RoleAuthCount, :WorkSpaceId, :JobsCount
+        attr_accessor :SerialId, :AppId, :OwnerUin, :CreatorUin, :WorkSpaceName, :Region, :CreateTime, :UpdateTime, :Status, :Description, :ClusterGroupSetItem, :RoleAuth, :RoleAuthCount, :WorkSpaceId, :JobsCount, :Tags
 
-        def initialize(serialid=nil, appid=nil, owneruin=nil, creatoruin=nil, workspacename=nil, region=nil, createtime=nil, updatetime=nil, status=nil, description=nil, clustergroupsetitem=nil, roleauth=nil, roleauthcount=nil, workspaceid=nil, jobscount=nil)
+        def initialize(serialid=nil, appid=nil, owneruin=nil, creatoruin=nil, workspacename=nil, region=nil, createtime=nil, updatetime=nil, status=nil, description=nil, clustergroupsetitem=nil, roleauth=nil, roleauthcount=nil, workspaceid=nil, jobscount=nil, tags=nil)
           @SerialId = serialid
           @AppId = appid
           @OwnerUin = owneruin
@@ -7406,6 +7641,7 @@ module TencentCloud
           @RoleAuthCount = roleauthcount
           @WorkSpaceId = workspaceid
           @JobsCount = jobscount
+          @Tags = tags
         end
 
         def deserialize(params)
@@ -7438,6 +7674,14 @@ module TencentCloud
           @RoleAuthCount = params['RoleAuthCount']
           @WorkSpaceId = params['WorkSpaceId']
           @JobsCount = params['JobsCount']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
         end
       end
 

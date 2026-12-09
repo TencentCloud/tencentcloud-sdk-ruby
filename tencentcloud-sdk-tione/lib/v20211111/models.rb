@@ -21896,6 +21896,26 @@ module TencentCloud
         end
       end
 
+      # 重启保留资源配置
+      class ResourceReservationConfig < TencentCloud::Common::AbstractModel
+        # @param Enable: <p>是否开启重启保留资源</p><p>默认值：false</p><p>开启后，任务自动重启时会为新任务保留原任务占用的节点资源，保留时长由 ReserveDurationInHours 指定；新任务开始调度后自动释放。</p>
+        # @type Enable: Boolean
+        # @param ReserveDurationInHours: <p>重启保留资源的保留时长</p><p>取值范围：[1, 9999]</p><p>单位：小时</p><p>仅在 Enable 为 true 时生效；Enable 为 true 时该值必须大于 0。</p>
+        # @type ReserveDurationInHours: Integer
+
+        attr_accessor :Enable, :ReserveDurationInHours
+
+        def initialize(enable=nil, reservedurationinhours=nil)
+          @Enable = enable
+          @ReserveDurationInHours = reservedurationinhours
+        end
+
+        def deserialize(params)
+          @Enable = params['Enable']
+          @ReserveDurationInHours = params['ReserveDurationInHours']
+        end
+      end
+
       # TI资源规格
       class ResourceSpec < TencentCloud::Common::AbstractModel
         # @param SpecAlias: 规格简称
@@ -22132,17 +22152,36 @@ module TencentCloud
         # @param BackOffLimit: <p>异常重启次数</p><p>取值范围：[0, 100]</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BackOffLimit: Integer
+        # @param CrossResourceGroupScheduling: <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+        # @type CrossResourceGroupScheduling: Boolean
+        # @param DisableTaskFailureAsRestartTrigger: <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+        # @type DisableTaskFailureAsRestartTrigger: Boolean
+        # @param CheckNodeFailureAsRestartTrigger: <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+        # @type CheckNodeFailureAsRestartTrigger: Boolean
+        # @param ResourceReservationConfig: <p>重启保留资源配置</p>
+        # @type ResourceReservationConfig: :class:`Tencentcloud::Tione.v20211111.models.ResourceReservationConfig`
 
-        attr_accessor :PriorityClass, :BackOffLimit
+        attr_accessor :PriorityClass, :BackOffLimit, :CrossResourceGroupScheduling, :DisableTaskFailureAsRestartTrigger, :CheckNodeFailureAsRestartTrigger, :ResourceReservationConfig
 
-        def initialize(priorityclass=nil, backofflimit=nil)
+        def initialize(priorityclass=nil, backofflimit=nil, crossresourcegroupscheduling=nil, disabletaskfailureasrestarttrigger=nil, checknodefailureasrestarttrigger=nil, resourcereservationconfig=nil)
           @PriorityClass = priorityclass
           @BackOffLimit = backofflimit
+          @CrossResourceGroupScheduling = crossresourcegroupscheduling
+          @DisableTaskFailureAsRestartTrigger = disabletaskfailureasrestarttrigger
+          @CheckNodeFailureAsRestartTrigger = checknodefailureasrestarttrigger
+          @ResourceReservationConfig = resourcereservationconfig
         end
 
         def deserialize(params)
           @PriorityClass = params['PriorityClass']
           @BackOffLimit = params['BackOffLimit']
+          @CrossResourceGroupScheduling = params['CrossResourceGroupScheduling']
+          @DisableTaskFailureAsRestartTrigger = params['DisableTaskFailureAsRestartTrigger']
+          @CheckNodeFailureAsRestartTrigger = params['CheckNodeFailureAsRestartTrigger']
+          unless params['ResourceReservationConfig'].nil?
+            @ResourceReservationConfig = ResourceReservationConfig.new
+            @ResourceReservationConfig.deserialize(params['ResourceReservationConfig'])
+          end
         end
       end
 

@@ -3470,31 +3470,47 @@ module TencentCloud
 
       # 监控数据点
       class DataPoint < TencentCloud::Common::AbstractModel
-        # @param Dimensions: 实例对象维度组合
+        # @param Dimensions: <p>实例对象维度组合</p>
         # @type Dimensions: Array
-        # @param Timestamps: 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+        # @param Timestamps: <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
         # @type Timestamps: Array
-        # @param Values: 监控值数组，该数组和Timestamps一一对应
+        # @param Values: <p>监控值数组，该数组和Timestamps一一对应</p>
         # @type Values: Array
-        # @param MaxValues: 监控值数组，该数组和Timestamps一一对应
+        # @param MaxValues: <p>监控值数组，该数组和Timestamps一一对应</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxValues: Array
-        # @param MinValues: 监控值数组，该数组和Timestamps一一对应
+        # @param MinValues: <p>监控值数组，该数组和Timestamps一一对应</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MinValues: Array
-        # @param AvgValues: 监控值数组，该数组和Timestamps一一对应
+        # @param AvgValues: <p>监控值数组，该数组和Timestamps一一对应</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AvgValues: Array
+        # @param P50Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type P50Values: Array
+        # @param P90Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type P90Values: Array
+        # @param P95Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type P95Values: Array
+        # @param P99Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type P99Values: Array
 
-        attr_accessor :Dimensions, :Timestamps, :Values, :MaxValues, :MinValues, :AvgValues
+        attr_accessor :Dimensions, :Timestamps, :Values, :MaxValues, :MinValues, :AvgValues, :P50Values, :P90Values, :P95Values, :P99Values
 
-        def initialize(dimensions=nil, timestamps=nil, values=nil, maxvalues=nil, minvalues=nil, avgvalues=nil)
+        def initialize(dimensions=nil, timestamps=nil, values=nil, maxvalues=nil, minvalues=nil, avgvalues=nil, p50values=nil, p90values=nil, p95values=nil, p99values=nil)
           @Dimensions = dimensions
           @Timestamps = timestamps
           @Values = values
           @MaxValues = maxvalues
           @MinValues = minvalues
           @AvgValues = avgvalues
+          @P50Values = p50values
+          @P90Values = p90values
+          @P95Values = p95values
+          @P99Values = p99values
         end
 
         def deserialize(params)
@@ -3511,6 +3527,10 @@ module TencentCloud
           @MaxValues = params['MaxValues']
           @MinValues = params['MinValues']
           @AvgValues = params['AvgValues']
+          @P50Values = params['P50Values']
+          @P90Values = params['P90Values']
+          @P95Values = params['P95Values']
+          @P99Values = params['P99Values']
         end
       end
 
@@ -14568,10 +14588,12 @@ module TencentCloud
         # @type PrivateLinkIP: String
         # @param OpenDefaultRecord: <p>是否开启默认预聚合规则</p>
         # @type OpenDefaultRecord: Boolean
+        # @param ScrapeInterval: <p>全局采集间隔</p>
+        # @type ScrapeInterval: String
 
-        attr_accessor :Region, :ClusterType, :ClusterId, :EnableExternal, :InClusterPodConfig, :ExternalLabels, :NotInstallBasicScrape, :NotScrape, :DropAll, :CollectAll, :PrivateLinkIP, :OpenDefaultRecord
+        attr_accessor :Region, :ClusterType, :ClusterId, :EnableExternal, :InClusterPodConfig, :ExternalLabels, :NotInstallBasicScrape, :NotScrape, :DropAll, :CollectAll, :PrivateLinkIP, :OpenDefaultRecord, :ScrapeInterval
 
-        def initialize(region=nil, clustertype=nil, clusterid=nil, enableexternal=nil, inclusterpodconfig=nil, externallabels=nil, notinstallbasicscrape=nil, notscrape=nil, dropall=nil, collectall=nil, privatelinkip=nil, opendefaultrecord=nil)
+        def initialize(region=nil, clustertype=nil, clusterid=nil, enableexternal=nil, inclusterpodconfig=nil, externallabels=nil, notinstallbasicscrape=nil, notscrape=nil, dropall=nil, collectall=nil, privatelinkip=nil, opendefaultrecord=nil, scrapeinterval=nil)
           @Region = region
           @ClusterType = clustertype
           @ClusterId = clusterid
@@ -14584,6 +14606,7 @@ module TencentCloud
           @CollectAll = collectall
           @PrivateLinkIP = privatelinkip
           @OpenDefaultRecord = opendefaultrecord
+          @ScrapeInterval = scrapeinterval
         end
 
         def deserialize(params)
@@ -14609,6 +14632,7 @@ module TencentCloud
           @CollectAll = params['CollectAll']
           @PrivateLinkIP = params['PrivateLinkIP']
           @OpenDefaultRecord = params['OpenDefaultRecord']
+          @ScrapeInterval = params['ScrapeInterval']
         end
       end
 

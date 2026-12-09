@@ -3074,10 +3074,12 @@ module TencentCloud
         # @type ImageConfig: :class:`Tencentcloud::Clb.v20180317.models.ImageConfig`
         # @param RealtimeConfig: <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
         # @type RealtimeConfig: :class:`Tencentcloud::Clb.v20180317.models.RealtimeConfig`
+        # @param InferenceTimeoutSeconds: <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        # @type InferenceTimeoutSeconds: Integer
 
-        attr_accessor :ModelRouterType, :BudgetId, :CertId, :ClusterInfo, :ModelRouterName, :NetworkType, :Port, :RateLimitConfig, :RouterSetting, :Schema, :SubnetId, :Tags, :VpcId, :ModelRouterBillingConfig, :ClientToken, :EipAddressId, :Bandwidth, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RealtimeConfig
+        attr_accessor :ModelRouterType, :BudgetId, :CertId, :ClusterInfo, :ModelRouterName, :NetworkType, :Port, :RateLimitConfig, :RouterSetting, :Schema, :SubnetId, :Tags, :VpcId, :ModelRouterBillingConfig, :ClientToken, :EipAddressId, :Bandwidth, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RealtimeConfig, :InferenceTimeoutSeconds
 
-        def initialize(modelroutertype=nil, budgetid=nil, certid=nil, clusterinfo=nil, modelroutername=nil, networktype=nil, port=nil, ratelimitconfig=nil, routersetting=nil, schema=nil, subnetid=nil, tags=nil, vpcid=nil, modelrouterbillingconfig=nil, clienttoken=nil, eipaddressid=nil, bandwidth=nil, embeddingconfig=nil, videoconfig=nil, rerankconfig=nil, decisionsconfig=nil, imageconfig=nil, realtimeconfig=nil)
+        def initialize(modelroutertype=nil, budgetid=nil, certid=nil, clusterinfo=nil, modelroutername=nil, networktype=nil, port=nil, ratelimitconfig=nil, routersetting=nil, schema=nil, subnetid=nil, tags=nil, vpcid=nil, modelrouterbillingconfig=nil, clienttoken=nil, eipaddressid=nil, bandwidth=nil, embeddingconfig=nil, videoconfig=nil, rerankconfig=nil, decisionsconfig=nil, imageconfig=nil, realtimeconfig=nil, inferencetimeoutseconds=nil)
           @ModelRouterType = modelroutertype
           @BudgetId = budgetid
           @CertId = certid
@@ -3101,6 +3103,7 @@ module TencentCloud
           @DecisionsConfig = decisionsconfig
           @ImageConfig = imageconfig
           @RealtimeConfig = realtimeconfig
+          @InferenceTimeoutSeconds = inferencetimeoutseconds
         end
 
         def deserialize(params)
@@ -3164,6 +3167,7 @@ module TencentCloud
             @RealtimeConfig = RealtimeConfig.new
             @RealtimeConfig.deserialize(params['RealtimeConfig'])
           end
+          @InferenceTimeoutSeconds = params['InferenceTimeoutSeconds']
         end
       end
 
@@ -3478,10 +3482,14 @@ module TencentCloud
         # @type Models: Array
         # @param Tags: <p>标签列表，最多50个。</p>
         # @type Tags: Array
+        # @param RotationConfig: <p>Key轮转设置</p>
+        # @type RotationConfig: :class:`Tencentcloud::Clb.v20180317.models.RotationConfig`
+        # @param QoSPriority: <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+        # @type QoSPriority: Integer
 
-        attr_accessor :ModelRouterId, :UserGroupName, :BudgetId, :PromptId, :PromptVersion, :IntentRouters, :KeyIds, :Models, :Tags
+        attr_accessor :ModelRouterId, :UserGroupName, :BudgetId, :PromptId, :PromptVersion, :IntentRouters, :KeyIds, :Models, :Tags, :RotationConfig, :QoSPriority
 
-        def initialize(modelrouterid=nil, usergroupname=nil, budgetid=nil, promptid=nil, promptversion=nil, intentrouters=nil, keyids=nil, models=nil, tags=nil)
+        def initialize(modelrouterid=nil, usergroupname=nil, budgetid=nil, promptid=nil, promptversion=nil, intentrouters=nil, keyids=nil, models=nil, tags=nil, rotationconfig=nil, qospriority=nil)
           @ModelRouterId = modelrouterid
           @UserGroupName = usergroupname
           @BudgetId = budgetid
@@ -3491,6 +3499,8 @@ module TencentCloud
           @KeyIds = keyids
           @Models = models
           @Tags = tags
+          @RotationConfig = rotationconfig
+          @QoSPriority = qospriority
         end
 
         def deserialize(params)
@@ -3510,6 +3520,11 @@ module TencentCloud
               @Tags << taginfo_tmp
             end
           end
+          unless params['RotationConfig'].nil?
+            @RotationConfig = RotationConfig.new
+            @RotationConfig.deserialize(params['RotationConfig'])
+          end
+          @QoSPriority = params['QoSPriority']
         end
       end
 
@@ -12309,10 +12324,12 @@ module TencentCloud
         # @type RealtimeConfig: :class:`Tencentcloud::Clb.v20180317.models.RealtimeConfig`
         # @param QoSConfig: <p>QoS配置</p>
         # @type QoSConfig: :class:`Tencentcloud::Clb.v20180317.models.QoSConfig`
+        # @param InferenceTimeoutSeconds: <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        # @type InferenceTimeoutSeconds: Integer
 
-        attr_accessor :ModelRouterId, :CertId, :ModelRouterName, :RateLimitConfig, :RouterSetting, :Bandwidth, :Capability, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RedirectConfig, :Schema, :Port, :RealtimeConfig, :QoSConfig
+        attr_accessor :ModelRouterId, :CertId, :ModelRouterName, :RateLimitConfig, :RouterSetting, :Bandwidth, :Capability, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RedirectConfig, :Schema, :Port, :RealtimeConfig, :QoSConfig, :InferenceTimeoutSeconds
 
-        def initialize(modelrouterid=nil, certid=nil, modelroutername=nil, ratelimitconfig=nil, routersetting=nil, bandwidth=nil, capability=nil, embeddingconfig=nil, videoconfig=nil, rerankconfig=nil, decisionsconfig=nil, imageconfig=nil, redirectconfig=nil, schema=nil, port=nil, realtimeconfig=nil, qosconfig=nil)
+        def initialize(modelrouterid=nil, certid=nil, modelroutername=nil, ratelimitconfig=nil, routersetting=nil, bandwidth=nil, capability=nil, embeddingconfig=nil, videoconfig=nil, rerankconfig=nil, decisionsconfig=nil, imageconfig=nil, redirectconfig=nil, schema=nil, port=nil, realtimeconfig=nil, qosconfig=nil, inferencetimeoutseconds=nil)
           @ModelRouterId = modelrouterid
           @CertId = certid
           @ModelRouterName = modelroutername
@@ -12330,6 +12347,7 @@ module TencentCloud
           @Port = port
           @RealtimeConfig = realtimeconfig
           @QoSConfig = qosconfig
+          @InferenceTimeoutSeconds = inferencetimeoutseconds
         end
 
         def deserialize(params)
@@ -12380,6 +12398,7 @@ module TencentCloud
             @QoSConfig = QoSConfig.new
             @QoSConfig.deserialize(params['QoSConfig'])
           end
+          @InferenceTimeoutSeconds = params['InferenceTimeoutSeconds']
         end
       end
 
@@ -12910,16 +12929,22 @@ module TencentCloud
         # @type Models: Array
         # @param UserGroupName: <p>用户组名称。不传则不修改；传入时长度不超过255个字符、同实例下唯一。</p>
         # @type UserGroupName: String
+        # @param RotationConfig: <p>Key轮转设置</p>
+        # @type RotationConfig: :class:`Tencentcloud::Clb.v20180317.models.RotationConfig`
+        # @param QoSPriority: <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+        # @type QoSPriority: Integer
 
-        attr_accessor :ModelRouterId, :UserGroupId, :BudgetId, :IntentRouters, :Models, :UserGroupName
+        attr_accessor :ModelRouterId, :UserGroupId, :BudgetId, :IntentRouters, :Models, :UserGroupName, :RotationConfig, :QoSPriority
 
-        def initialize(modelrouterid=nil, usergroupid=nil, budgetid=nil, intentrouters=nil, models=nil, usergroupname=nil)
+        def initialize(modelrouterid=nil, usergroupid=nil, budgetid=nil, intentrouters=nil, models=nil, usergroupname=nil, rotationconfig=nil, qospriority=nil)
           @ModelRouterId = modelrouterid
           @UserGroupId = usergroupid
           @BudgetId = budgetid
           @IntentRouters = intentrouters
           @Models = models
           @UserGroupName = usergroupname
+          @RotationConfig = rotationconfig
+          @QoSPriority = qospriority
         end
 
         def deserialize(params)
@@ -12929,6 +12954,11 @@ module TencentCloud
           @IntentRouters = params['IntentRouters']
           @Models = params['Models']
           @UserGroupName = params['UserGroupName']
+          unless params['RotationConfig'].nil?
+            @RotationConfig = RotationConfig.new
+            @RotationConfig.deserialize(params['RotationConfig'])
+          end
+          @QoSPriority = params['QoSPriority']
         end
       end
 
@@ -14002,6 +14032,50 @@ module TencentCloud
           @RewriteCode = params['RewriteCode']
           @TakeUrl = params['TakeUrl']
           @RewriteType = params['RewriteType']
+        end
+      end
+
+      # 自动轮换配置
+      class RotationConfig < TencentCloud::Common::AbstractModel
+        # @param Enabled: <p>是否开启轮转</p>
+        # @type Enabled: Boolean
+        # @param PeriodUnit: <p>轮转间隔单位</p><p>枚举值：</p><ul><li>Week： 周</li><li>Month： 月</li></ul>
+        # @type PeriodUnit: String
+        # @param PeriodInterval: <p>轮转间隔，Week：1、2；Month：1、2、3</p><p>取值范围：[1, 3]</p>
+        # @type PeriodInterval: Integer
+        # @param DayOfWeek: <p>每周几轮转</p><p>取值范围：[1, 7]</p>
+        # @type DayOfWeek: Integer
+        # @param DayOfMonth: <p>每月几号轮转</p><p>取值范围：[1, 31]</p>
+        # @type DayOfMonth: Integer
+        # @param Time: <p>轮转时间，取值：00:00～23:59</p>
+        # @type Time: String
+        # @param OldKeyRetentionPeriod: <p>旧凭证过期时间，取值0～720，并且不超过一个周期</p><p>取值范围：[0, 720]</p>
+        # @type OldKeyRetentionPeriod: Integer
+        # @param NextRotationTime: <p>下次轮转时间</p>
+        # @type NextRotationTime: String
+
+        attr_accessor :Enabled, :PeriodUnit, :PeriodInterval, :DayOfWeek, :DayOfMonth, :Time, :OldKeyRetentionPeriod, :NextRotationTime
+
+        def initialize(enabled=nil, periodunit=nil, periodinterval=nil, dayofweek=nil, dayofmonth=nil, time=nil, oldkeyretentionperiod=nil, nextrotationtime=nil)
+          @Enabled = enabled
+          @PeriodUnit = periodunit
+          @PeriodInterval = periodinterval
+          @DayOfWeek = dayofweek
+          @DayOfMonth = dayofmonth
+          @Time = time
+          @OldKeyRetentionPeriod = oldkeyretentionperiod
+          @NextRotationTime = nextrotationtime
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          @PeriodUnit = params['PeriodUnit']
+          @PeriodInterval = params['PeriodInterval']
+          @DayOfWeek = params['DayOfWeek']
+          @DayOfMonth = params['DayOfMonth']
+          @Time = params['Time']
+          @OldKeyRetentionPeriod = params['OldKeyRetentionPeriod']
+          @NextRotationTime = params['NextRotationTime']
         end
       end
 
@@ -16048,10 +16122,15 @@ module TencentCloud
         # @type CreatedTime: String
         # @param ModifiedTime: <p>修改时间。「未分组」虚拟分组不返回此字段。</p>
         # @type ModifiedTime: String
+        # @param RotationConfig: <p>Key轮转配置</p>
+        # @type RotationConfig: :class:`Tencentcloud::Clb.v20180317.models.RotationConfig`
+        # @param QoSPriority: <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type QoSPriority: Integer
 
-        attr_accessor :UserGroupId, :UserGroupName, :ModelRouterId, :Status, :Models, :IntentRouters, :BudgetId, :BudgetName, :PromptId, :PromptVersion, :PromptName, :CreditUsageSet, :KeyCount, :Tags, :CreatedTime, :ModifiedTime
+        attr_accessor :UserGroupId, :UserGroupName, :ModelRouterId, :Status, :Models, :IntentRouters, :BudgetId, :BudgetName, :PromptId, :PromptVersion, :PromptName, :CreditUsageSet, :KeyCount, :Tags, :CreatedTime, :ModifiedTime, :RotationConfig, :QoSPriority
 
-        def initialize(usergroupid=nil, usergroupname=nil, modelrouterid=nil, status=nil, models=nil, intentrouters=nil, budgetid=nil, budgetname=nil, promptid=nil, promptversion=nil, promptname=nil, creditusageset=nil, keycount=nil, tags=nil, createdtime=nil, modifiedtime=nil)
+        def initialize(usergroupid=nil, usergroupname=nil, modelrouterid=nil, status=nil, models=nil, intentrouters=nil, budgetid=nil, budgetname=nil, promptid=nil, promptversion=nil, promptname=nil, creditusageset=nil, keycount=nil, tags=nil, createdtime=nil, modifiedtime=nil, rotationconfig=nil, qospriority=nil)
           @UserGroupId = usergroupid
           @UserGroupName = usergroupname
           @ModelRouterId = modelrouterid
@@ -16068,6 +16147,8 @@ module TencentCloud
           @Tags = tags
           @CreatedTime = createdtime
           @ModifiedTime = modifiedtime
+          @RotationConfig = rotationconfig
+          @QoSPriority = qospriority
         end
 
         def deserialize(params)
@@ -16101,6 +16182,11 @@ module TencentCloud
           end
           @CreatedTime = params['CreatedTime']
           @ModifiedTime = params['ModifiedTime']
+          unless params['RotationConfig'].nil?
+            @RotationConfig = RotationConfig.new
+            @RotationConfig.deserialize(params['RotationConfig'])
+          end
+          @QoSPriority = params['QoSPriority']
         end
       end
 

@@ -329,7 +329,7 @@ module TencentCloud
         # @type Domain: String
         # @param Name: 名称
         # @type Name: String
-        # @param Uri: uri
+        # @param Uri: 需要防护的 URL 路径
         # @type Uri: String
 
         attr_accessor :Domain, :Name, :Uri
@@ -436,7 +436,7 @@ module TencentCloud
         # @type Domain: String
         # @param Areas: 需要新增的封禁地域
         # @type Areas: Array
-        # @param Edition: waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+        # @param Edition: waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
         # @type Edition: String
         # @param JobType: 规则执行的方式，TimedJob为定时执行，CronJob为周期执行
         # @type JobType: String
@@ -3089,7 +3089,7 @@ module TencentCloud
         # @type ValidTs: Integer
         # @param Hosts: 域名列表
         # @type Hosts: Array
-        # @param RuleId: 55101145
+        # @param RuleId: 黑白名单规则 ID
         # @type RuleId: Integer
         # @param IpList: IP列表
         # @type IpList: Array
@@ -7362,15 +7362,15 @@ module TencentCloud
 
       # DescribeAccessHistogram请求参数结构体
       class DescribeAccessHistogramRequest < TencentCloud::Common::AbstractModel
-        # @param TopicId: 老版本查询的日志主题ID，新版本传空字符串即可
+        # @param TopicId: <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
         # @type TopicId: String
-        # @param From: 要查询的日志的起始时间，Unix时间戳，单位ms
+        # @param From: <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
         # @type From: Integer
-        # @param To: 要查询的日志的结束时间，Unix时间戳，单位ms
+        # @param To: <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
         # @type To: Integer
-        # @param Query: 查询语句，语句长度最大为4096
+        # @param Query: <p>查询语句，语句长度最大为4096</p>
         # @type Query: String
-        # @param Interval: 柱状图间隔时间差，单位ms
+        # @param Interval: <p>柱状图间隔时间差，单位ms</p>
         # @type Interval: Integer
 
         attr_accessor :TopicId, :From, :To, :Query, :Interval
@@ -7394,11 +7394,11 @@ module TencentCloud
 
       # DescribeAccessHistogram返回参数结构体
       class DescribeAccessHistogramResponse < TencentCloud::Common::AbstractModel
-        # @param Interval: 柱状图间隔时间差，单位ms
+        # @param Interval: <p>柱状图间隔时间差，单位ms</p>
         # @type Interval: Integer
-        # @param TotalCount: 满足条件的日志条数
+        # @param TotalCount: <p>满足条件的日志条数</p>
         # @type TotalCount: Integer
-        # @param HistogramInfos: 注意：此字段可能返回 null，表示取不到有效值
+        # @param HistogramInfos: <p>注意：此字段可能返回 null，表示取不到有效值</p>
         # @type HistogramInfos: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -10426,21 +10426,21 @@ module TencentCloud
 
       # DescribeHistogram请求参数结构体
       class DescribeHistogramRequest < TencentCloud::Common::AbstractModel
-        # @param FromTime: 起始时间
+        # @param FromTime: <p>起始时间</p>
         # @type FromTime: String
-        # @param ToTime: 结束时间
+        # @param ToTime: <p>结束时间</p>
         # @type ToTime: String
-        # @param QueryField: 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+        # @param QueryField: <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
         # @type QueryField: String
-        # @param Source: 条件，access为访问日志，attack为攻击日志
+        # @param Source: <p>条件，access为访问日志，attack为攻击日志</p>
         # @type Source: String
-        # @param Host: 兼容Host，逐步淘汰Host字段
+        # @param Host: <p>兼容Host，逐步淘汰Host字段</p>
         # @type Host: String
-        # @param Edition: 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+        # @param Edition: <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
         # @type Edition: String
-        # @param InstanceID: WAF实例ID，不传则不过滤
+        # @param InstanceID: <p>WAF实例ID，不传则不过滤</p>
         # @type InstanceID: String
-        # @param Domain: 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+        # @param Domain: <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
         # @type Domain: String
 
         attr_accessor :FromTime, :ToTime, :QueryField, :Source, :Host, :Edition, :InstanceID, :Domain
@@ -10470,7 +10470,7 @@ module TencentCloud
 
       # DescribeHistogram返回参数结构体
       class DescribeHistogramResponse < TencentCloud::Common::AbstractModel
-        # @param Histogram: 统计数据
+        # @param Histogram: <p>统计数据</p>
         # @type Histogram: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -23611,21 +23611,21 @@ module TencentCloud
 
       # SearchAccessLog请求参数结构体
       class SearchAccessLogRequest < TencentCloud::Common::AbstractModel
-        # @param TopicId: 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+        # @param TopicId: <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
         # @type TopicId: String
-        # @param From: 要查询的日志的起始时间，Unix时间戳，单位ms
+        # @param From: <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
         # @type From: Integer
-        # @param To: 要查询的日志的结束时间，Unix时间戳，单位ms
+        # @param To: <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
         # @type To: Integer
-        # @param Query: 查询语句，语句长度最大为4096
+        # @param Query: <p>查询语句，语句长度最大为4096</p>
         # @type Query: String
-        # @param Limit: 单次查询返回的日志条数，最大值为100
+        # @param Limit: <p>单次查询返回的日志条数，最大值为100</p>
         # @type Limit: Integer
-        # @param Context: 新版本此字段失效，填空字符串，翻页使用Page
+        # @param Context: <p>新版本此字段失效，填空字符串，翻页使用Page</p>
         # @type Context: String
-        # @param Sort: 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+        # @param Sort: <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
         # @type Sort: String
-        # @param Page: 第几页，从0开始。新版本接口字段
+        # @param Page: <p>第几页，从0开始。新版本接口字段</p>
         # @type Page: Integer
 
         attr_accessor :TopicId, :From, :To, :Query, :Limit, :Context, :Sort, :Page
@@ -23655,20 +23655,17 @@ module TencentCloud
 
       # SearchAccessLog返回参数结构体
       class SearchAccessLogResponse < TencentCloud::Common::AbstractModel
-        # @param Context: 新接口此字段失效，默认返回空字符串
+        # @param Context: <p>新接口此字段失效，默认返回空字符串</p>
         # @type Context: String
-        # @param ListOver: 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+        # @param ListOver: <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
         # @type ListOver: Boolean
-        # @param Analysis: 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+        # @param Analysis: <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
         # @type Analysis: Boolean
-        # @param ColNames: 如果Analysis为True，则返回分析结果的列名，否则为空
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param ColNames: <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         # @type ColNames: Array
-        # @param Results: 日志查询结果；当Analysis为True时，可能返回为null
-        # 注意：此字段可能返回 null，表示取不到有效值
+        # @param Results: <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
         # @type Results: Array
-        # @param AnalysisResults: 日志分析结果；当Analysis为False时，可能返回为null
-        # 注意：此字段可能返回 null，表示取不到有效值
+        # @param AnalysisResults: <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
         # @type AnalysisResults: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

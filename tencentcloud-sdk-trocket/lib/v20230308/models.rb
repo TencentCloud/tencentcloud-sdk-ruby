@@ -139,10 +139,19 @@ module TencentCloud
         # @type ConsumeModel: String
         # @param DeadLetterTargetTopic: <p>自定义的死信Topic名称</p>
         # @type DeadLetterTargetTopic: String
+        # @param UpdateTime: <p>资源更新时间</p><p>单位：毫秒</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: Integer
+        # @param LiteSubModel: <p>Lite 订阅模式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LiteSubModel: String
+        # @param LiteSubWildcard: <p>Lite 是否通配订阅</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LiteSubWildcard: Boolean
 
-        attr_accessor :InstanceId, :ConsumerGroup, :ConsumeEnable, :ConsumeMessageOrderly, :MaxRetryTimes, :Remark, :ClusterIdV4, :NamespaceV4, :ConsumerGroupV4, :FullNamespaceV4, :SubscribeTopicNum, :CreateTime, :TagList, :RetryPolicy, :ConsumeModel, :DeadLetterTargetTopic
+        attr_accessor :InstanceId, :ConsumerGroup, :ConsumeEnable, :ConsumeMessageOrderly, :MaxRetryTimes, :Remark, :ClusterIdV4, :NamespaceV4, :ConsumerGroupV4, :FullNamespaceV4, :SubscribeTopicNum, :CreateTime, :TagList, :RetryPolicy, :ConsumeModel, :DeadLetterTargetTopic, :UpdateTime, :LiteSubModel, :LiteSubWildcard
 
-        def initialize(instanceid=nil, consumergroup=nil, consumeenable=nil, consumemessageorderly=nil, maxretrytimes=nil, remark=nil, clusteridv4=nil, namespacev4=nil, consumergroupv4=nil, fullnamespacev4=nil, subscribetopicnum=nil, createtime=nil, taglist=nil, retrypolicy=nil, consumemodel=nil, deadlettertargettopic=nil)
+        def initialize(instanceid=nil, consumergroup=nil, consumeenable=nil, consumemessageorderly=nil, maxretrytimes=nil, remark=nil, clusteridv4=nil, namespacev4=nil, consumergroupv4=nil, fullnamespacev4=nil, subscribetopicnum=nil, createtime=nil, taglist=nil, retrypolicy=nil, consumemodel=nil, deadlettertargettopic=nil, updatetime=nil, litesubmodel=nil, litesubwildcard=nil)
           @InstanceId = instanceid
           @ConsumerGroup = consumergroup
           @ConsumeEnable = consumeenable
@@ -159,6 +168,9 @@ module TencentCloud
           @RetryPolicy = retrypolicy
           @ConsumeModel = consumemodel
           @DeadLetterTargetTopic = deadlettertargettopic
+          @UpdateTime = updatetime
+          @LiteSubModel = litesubmodel
+          @LiteSubWildcard = litesubwildcard
         end
 
         def deserialize(params)
@@ -188,39 +200,42 @@ module TencentCloud
           end
           @ConsumeModel = params['ConsumeModel']
           @DeadLetterTargetTopic = params['DeadLetterTargetTopic']
+          @UpdateTime = params['UpdateTime']
+          @LiteSubModel = params['LiteSubModel']
+          @LiteSubWildcard = params['LiteSubWildcard']
         end
       end
 
       # 消费者客户端
       class ConsumerClient < TencentCloud::Common::AbstractModel
-        # @param ClientId: 客户端ID
+        # @param ClientId: <p>客户端ID</p>
         # @type ClientId: String
-        # @param ClientAddr: 客户端地址
+        # @param ClientAddr: <p>客户端地址</p>
         # @type ClientAddr: String
-        # @param Language: 客户端SDK语言
+        # @param Language: <p>客户端SDK语言</p>
         # @type Language: String
-        # @param Version: 客户端SDK版本
+        # @param Version: <p>客户端SDK版本</p>
         # @type Version: String
-        # @param ConsumerLag: 客户端消费堆积
+        # @param ConsumerLag: <p>客户端消费堆积</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ConsumerLag: Integer
-        # @param ChannelProtocol: 消费者客户端类型，枚举值如下：
-
-        # - grpc：GRPC协议
-        # - remoting：Remoting协议
-        # - http：HTTP协议
+        # @param ChannelProtocol: <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ChannelProtocol: String
+        # @param ConsumerLabel: <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConsumerLabel: String
 
-        attr_accessor :ClientId, :ClientAddr, :Language, :Version, :ConsumerLag, :ChannelProtocol
+        attr_accessor :ClientId, :ClientAddr, :Language, :Version, :ConsumerLag, :ChannelProtocol, :ConsumerLabel
 
-        def initialize(clientid=nil, clientaddr=nil, language=nil, version=nil, consumerlag=nil, channelprotocol=nil)
+        def initialize(clientid=nil, clientaddr=nil, language=nil, version=nil, consumerlag=nil, channelprotocol=nil, consumerlabel=nil)
           @ClientId = clientid
           @ClientAddr = clientaddr
           @Language = language
           @Version = version
           @ConsumerLag = consumerlag
           @ChannelProtocol = channelprotocol
+          @ConsumerLabel = consumerlabel
         end
 
         def deserialize(params)
@@ -230,6 +245,7 @@ module TencentCloud
           @Version = params['Version']
           @ConsumerLag = params['ConsumerLag']
           @ChannelProtocol = params['ChannelProtocol']
+          @ConsumerLabel = params['ConsumerLabel']
         end
       end
 
@@ -498,10 +514,14 @@ module TencentCloud
         # @type LiteTopic: String
         # @param DeadLetterTargetTopic: <p>自定义死信 Topic</p><p>非必选，死信消息默认投递到系统死信 Topic</p>
         # @type DeadLetterTargetTopic: String
+        # @param LiteSubWildcard: <p>是否开启通配符订阅</p><p>默认值：false</p>
+        # @type LiteSubWildcard: Boolean
+        # @param LiteSubModel: <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+        # @type LiteSubModel: String
 
-        attr_accessor :InstanceId, :MaxRetryTimes, :ConsumeEnable, :ConsumeMessageOrderly, :ConsumerGroup, :Remark, :TagList, :RetryPolicy, :LiteTopic, :DeadLetterTargetTopic
+        attr_accessor :InstanceId, :MaxRetryTimes, :ConsumeEnable, :ConsumeMessageOrderly, :ConsumerGroup, :Remark, :TagList, :RetryPolicy, :LiteTopic, :DeadLetterTargetTopic, :LiteSubWildcard, :LiteSubModel
 
-        def initialize(instanceid=nil, maxretrytimes=nil, consumeenable=nil, consumemessageorderly=nil, consumergroup=nil, remark=nil, taglist=nil, retrypolicy=nil, litetopic=nil, deadlettertargettopic=nil)
+        def initialize(instanceid=nil, maxretrytimes=nil, consumeenable=nil, consumemessageorderly=nil, consumergroup=nil, remark=nil, taglist=nil, retrypolicy=nil, litetopic=nil, deadlettertargettopic=nil, litesubwildcard=nil, litesubmodel=nil)
           @InstanceId = instanceid
           @MaxRetryTimes = maxretrytimes
           @ConsumeEnable = consumeenable
@@ -512,6 +532,8 @@ module TencentCloud
           @RetryPolicy = retrypolicy
           @LiteTopic = litetopic
           @DeadLetterTargetTopic = deadlettertargettopic
+          @LiteSubWildcard = litesubwildcard
+          @LiteSubModel = litesubmodel
         end
 
         def deserialize(params)
@@ -535,6 +557,8 @@ module TencentCloud
           end
           @LiteTopic = params['LiteTopic']
           @DeadLetterTargetTopic = params['DeadLetterTargetTopic']
+          @LiteSubWildcard = params['LiteSubWildcard']
+          @LiteSubModel = params['LiteSubModel']
         end
       end
 
@@ -1738,15 +1762,26 @@ module TencentCloud
         # @param ConsumeModel: <p>消费模式</p><p>枚举值：</p><ul><li>CLUSTERING： 集群/广播消费</li><li>LITE： LiteTopic消费</li></ul><p>默认值：CLUSTERING</p>
         # @type ConsumeModel: String
         # @param LiteTopic: <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type LiteTopic: String
         # @param DeadLetterTargetTopic: <p>自定义死信Topic</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DeadLetterTargetTopic: String
+        # @param UpdateTime: <p>资源更新时间</p><p>单位：毫秒</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: Integer
+        # @param LiteSubWildcard: <p>是否开启通配符订阅</p><p>默认值：false</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LiteSubWildcard: Boolean
+        # @param LiteSubModel: <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LiteSubModel: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ConsumerNum, :Tps, :ConsumerLag, :ConsumeType, :CreatedTime, :ConsumeMessageOrderly, :ConsumeEnable, :MaxRetryTimes, :Remark, :MessageModel, :RetryPolicy, :ConsumeModel, :LiteTopic, :DeadLetterTargetTopic, :RequestId
+        attr_accessor :ConsumerNum, :Tps, :ConsumerLag, :ConsumeType, :CreatedTime, :ConsumeMessageOrderly, :ConsumeEnable, :MaxRetryTimes, :Remark, :MessageModel, :RetryPolicy, :ConsumeModel, :LiteTopic, :DeadLetterTargetTopic, :UpdateTime, :LiteSubWildcard, :LiteSubModel, :RequestId
 
-        def initialize(consumernum=nil, tps=nil, consumerlag=nil, consumetype=nil, createdtime=nil, consumemessageorderly=nil, consumeenable=nil, maxretrytimes=nil, remark=nil, messagemodel=nil, retrypolicy=nil, consumemodel=nil, litetopic=nil, deadlettertargettopic=nil, requestid=nil)
+        def initialize(consumernum=nil, tps=nil, consumerlag=nil, consumetype=nil, createdtime=nil, consumemessageorderly=nil, consumeenable=nil, maxretrytimes=nil, remark=nil, messagemodel=nil, retrypolicy=nil, consumemodel=nil, litetopic=nil, deadlettertargettopic=nil, updatetime=nil, litesubwildcard=nil, litesubmodel=nil, requestid=nil)
           @ConsumerNum = consumernum
           @Tps = tps
           @ConsumerLag = consumerlag
@@ -1761,6 +1796,9 @@ module TencentCloud
           @ConsumeModel = consumemodel
           @LiteTopic = litetopic
           @DeadLetterTargetTopic = deadlettertargettopic
+          @UpdateTime = updatetime
+          @LiteSubWildcard = litesubwildcard
+          @LiteSubModel = litesubmodel
           @RequestId = requestid
         end
 
@@ -1782,6 +1820,9 @@ module TencentCloud
           @ConsumeModel = params['ConsumeModel']
           @LiteTopic = params['LiteTopic']
           @DeadLetterTargetTopic = params['DeadLetterTargetTopic']
+          @UpdateTime = params['UpdateTime']
+          @LiteSubWildcard = params['LiteSubWildcard']
+          @LiteSubModel = params['LiteSubModel']
           @RequestId = params['RequestId']
         end
       end
@@ -2784,12 +2825,18 @@ module TencentCloud
         # @param DelayMessageStatus: <p>5.x 时间轮定时消息状态，仅在查询定时消息（命中 RMQ_SYS_WHEEL_TIMER）时返回。枚举值：PENDING（未到期）、DELIVERED（已到期投递）、RECALLED（已撤回）、NOT_FOUND（消息不存在）、UNSUPPORTED（该消息类型不支持状态查询，如 4.x DelayLevel 延迟消息）。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DelayMessageStatus: String
+        # @param DuplicateMessagesCount: <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DuplicateMessagesCount: Integer
+        # @param DuplicateMessages: <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DuplicateMessages: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Body, :Properties, :ProduceTime, :MessageId, :ProducerAddr, :MessageTracks, :ShowTopicName, :LiteTopic, :MessageTracksCount, :DelayMessageStatus, :RequestId
+        attr_accessor :Body, :Properties, :ProduceTime, :MessageId, :ProducerAddr, :MessageTracks, :ShowTopicName, :LiteTopic, :MessageTracksCount, :DelayMessageStatus, :DuplicateMessagesCount, :DuplicateMessages, :RequestId
 
-        def initialize(body=nil, properties=nil, producetime=nil, messageid=nil, produceraddr=nil, messagetracks=nil, showtopicname=nil, litetopic=nil, messagetrackscount=nil, delaymessagestatus=nil, requestid=nil)
+        def initialize(body=nil, properties=nil, producetime=nil, messageid=nil, produceraddr=nil, messagetracks=nil, showtopicname=nil, litetopic=nil, messagetrackscount=nil, delaymessagestatus=nil, duplicatemessagescount=nil, duplicatemessages=nil, requestid=nil)
           @Body = body
           @Properties = properties
           @ProduceTime = producetime
@@ -2800,6 +2847,8 @@ module TencentCloud
           @LiteTopic = litetopic
           @MessageTracksCount = messagetrackscount
           @DelayMessageStatus = delaymessagestatus
+          @DuplicateMessagesCount = duplicatemessagescount
+          @DuplicateMessages = duplicatemessages
           @RequestId = requestid
         end
 
@@ -2821,6 +2870,15 @@ module TencentCloud
           @LiteTopic = params['LiteTopic']
           @MessageTracksCount = params['MessageTracksCount']
           @DelayMessageStatus = params['DelayMessageStatus']
+          @DuplicateMessagesCount = params['DuplicateMessagesCount']
+          unless params['DuplicateMessages'].nil?
+            @DuplicateMessages = []
+            params['DuplicateMessages'].each do |i|
+              duplicatemessageitem_tmp = DuplicateMessageItem.new
+              duplicatemessageitem_tmp.deserialize(i)
+              @DuplicateMessages << duplicatemessageitem_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -3676,12 +3734,15 @@ module TencentCloud
         # @type AutoExpireDelete: Boolean
         # @param AutoExpireTime: <p>自动过期时间</p><p>单位：分钟</p><p>仅适用于轻量主题</p>
         # @type AutoExpireTime: Integer
+        # @param UpdateTime: <p>主题的更新时间</p><p>单位：毫秒</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :InstanceId, :Topic, :TopicType, :QueueNum, :Remark, :CreatedTime, :LastUpdateTime, :SubscriptionCount, :SubscriptionData, :MsgTTL, :AutoExpireDelete, :AutoExpireTime, :RequestId
+        attr_accessor :InstanceId, :Topic, :TopicType, :QueueNum, :Remark, :CreatedTime, :LastUpdateTime, :SubscriptionCount, :SubscriptionData, :MsgTTL, :AutoExpireDelete, :AutoExpireTime, :UpdateTime, :RequestId
 
-        def initialize(instanceid=nil, topic=nil, topictype=nil, queuenum=nil, remark=nil, createdtime=nil, lastupdatetime=nil, subscriptioncount=nil, subscriptiondata=nil, msgttl=nil, autoexpiredelete=nil, autoexpiretime=nil, requestid=nil)
+        def initialize(instanceid=nil, topic=nil, topictype=nil, queuenum=nil, remark=nil, createdtime=nil, lastupdatetime=nil, subscriptioncount=nil, subscriptiondata=nil, msgttl=nil, autoexpiredelete=nil, autoexpiretime=nil, updatetime=nil, requestid=nil)
           @InstanceId = instanceid
           @Topic = topic
           @TopicType = topictype
@@ -3694,6 +3755,7 @@ module TencentCloud
           @MsgTTL = msgttl
           @AutoExpireDelete = autoexpiredelete
           @AutoExpireTime = autoexpiretime
+          @UpdateTime = updatetime
           @RequestId = requestid
         end
 
@@ -3717,6 +3779,7 @@ module TencentCloud
           @MsgTTL = params['MsgTTL']
           @AutoExpireDelete = params['AutoExpireDelete']
           @AutoExpireTime = params['AutoExpireTime']
+          @UpdateTime = params['UpdateTime']
           @RequestId = params['RequestId']
         end
       end
@@ -3885,6 +3948,43 @@ module TencentCloud
           @Reason = params['Reason']
           @ReasonList = params['ReasonList']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 同 UniqKey/MsgId 命中的其它消息项
+      class DuplicateMessageItem < TencentCloud::Common::AbstractModel
+        # @param Body: 消息体
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Body: String
+        # @param Properties: 详情参数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Properties: String
+        # @param ProduceTime: 生产时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProduceTime: String
+        # @param MessageId: 消息ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MessageId: String
+        # @param ProducerAddr: 生产者地址
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProducerAddr: String
+
+        attr_accessor :Body, :Properties, :ProduceTime, :MessageId, :ProducerAddr
+
+        def initialize(body=nil, properties=nil, producetime=nil, messageid=nil, produceraddr=nil)
+          @Body = body
+          @Properties = properties
+          @ProduceTime = producetime
+          @MessageId = messageid
+          @ProducerAddr = produceraddr
+        end
+
+        def deserialize(params)
+          @Body = params['Body']
+          @Properties = params['Properties']
+          @ProduceTime = params['ProduceTime']
+          @MessageId = params['MessageId']
+          @ProducerAddr = params['ProducerAddr']
         end
       end
 
@@ -4444,31 +4544,34 @@ module TencentCloud
 
       # 消息记录
       class MessageItem < TencentCloud::Common::AbstractModel
-        # @param MsgId: 消息ID
+        # @param MsgId: <p>消息ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgId: String
-        # @param Tags: 消息tag
+        # @param Tags: <p>消息tag</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Tags: String
-        # @param Keys: 消息key
+        # @param Keys: <p>消息key</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Keys: String
-        # @param ProducerAddr: 客户端地址
+        # @param ProducerAddr: <p>客户端地址</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ProducerAddr: String
-        # @param ProduceTime: 消息发送时间
+        # @param ProduceTime: <p>消息发送时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ProduceTime: String
-        # @param DeadLetterResendTimes: 死信重发次数
+        # @param DeadLetterResendTimes: <p>死信重发次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DeadLetterResendTimes: Integer
-        # @param DeadLetterResendSuccessTimes: 死信重发成功次数
+        # @param DeadLetterResendSuccessTimes: <p>死信重发成功次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DeadLetterResendSuccessTimes: Integer
+        # @param EnterDeadLetterTime: <p>消息进入死信队列的时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EnterDeadLetterTime: String
 
-        attr_accessor :MsgId, :Tags, :Keys, :ProducerAddr, :ProduceTime, :DeadLetterResendTimes, :DeadLetterResendSuccessTimes
+        attr_accessor :MsgId, :Tags, :Keys, :ProducerAddr, :ProduceTime, :DeadLetterResendTimes, :DeadLetterResendSuccessTimes, :EnterDeadLetterTime
 
-        def initialize(msgid=nil, tags=nil, keys=nil, produceraddr=nil, producetime=nil, deadletterresendtimes=nil, deadletterresendsuccesstimes=nil)
+        def initialize(msgid=nil, tags=nil, keys=nil, produceraddr=nil, producetime=nil, deadletterresendtimes=nil, deadletterresendsuccesstimes=nil, enterdeadlettertime=nil)
           @MsgId = msgid
           @Tags = tags
           @Keys = keys
@@ -4476,6 +4579,7 @@ module TencentCloud
           @ProduceTime = producetime
           @DeadLetterResendTimes = deadletterresendtimes
           @DeadLetterResendSuccessTimes = deadletterresendsuccesstimes
+          @EnterDeadLetterTime = enterdeadlettertime
         end
 
         def deserialize(params)
@@ -4486,6 +4590,7 @@ module TencentCloud
           @ProduceTime = params['ProduceTime']
           @DeadLetterResendTimes = params['DeadLetterResendTimes']
           @DeadLetterResendSuccessTimes = params['DeadLetterResendSuccessTimes']
+          @EnterDeadLetterTime = params['EnterDeadLetterTime']
         end
       end
 
@@ -5195,7 +5300,7 @@ module TencentCloud
         # @type InstanceId: String
         # @param Group: <p>消费组</p>
         # @type Group: String
-        # @param Rules: <p>路由规则</p>
+        # @param Rules: <p>路由规则</p><p>覆盖式写入</p>
         # @type Rules: Array
 
         attr_accessor :Topic, :InstanceId, :Group, :Rules
@@ -5445,6 +5550,28 @@ module TencentCloud
         end
       end
 
+      # Topic&Group粒度鉴权下，权限明细
+      class ResourcePermVo < TencentCloud::Common::AbstractModel
+        # @param PermRead: <p>是否有消息的读权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PermRead: Boolean
+        # @param PermWrite: <p>是否有消息的写权限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PermWrite: Boolean
+
+        attr_accessor :PermRead, :PermWrite
+
+        def initialize(permread=nil, permwrite=nil)
+          @PermRead = permread
+          @PermWrite = permwrite
+        end
+
+        def deserialize(params)
+          @PermRead = params['PermRead']
+          @PermWrite = params['PermWrite']
+        end
+      end
+
       # 重试策略
       class RetryPolicy < TencentCloud::Common::AbstractModel
         # @param PolicyType: 重试策略类型，枚举值如下：
@@ -5470,31 +5597,37 @@ module TencentCloud
 
       # 角色信息
       class RoleItem < TencentCloud::Common::AbstractModel
-        # @param RoleName: 角色名称
+        # @param RoleName: <p>角色名称</p>
         # @type RoleName: String
-        # @param PermRead: 是否开启消费
+        # @param PermRead: <p>是否开启消费</p>
         # @type PermRead: Boolean
-        # @param PermWrite: 是否开启生产
+        # @param PermWrite: <p>是否开启生产</p>
         # @type PermWrite: Boolean
-        # @param AccessKey: Access Key
+        # @param AccessKey: <p>Access Key</p>
         # @type AccessKey: String
-        # @param SecretKey: Secret Key
+        # @param SecretKey: <p>Secret Key</p>
         # @type SecretKey: String
-        # @param Remark: 备注信息
+        # @param Remark: <p>备注信息</p>
         # @type Remark: String
-        # @param CreatedTime: 角色的创建时间，**Unix时间戳（毫秒）**
+        # @param CreatedTime: <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
         # @type CreatedTime: Integer
-        # @param ModifiedTime: 角色的更新时间，**Unix时间戳（毫秒）**
+        # @param ModifiedTime: <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
         # @type ModifiedTime: Integer
-        # @param PermType: 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+        # @param PermType: <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
         # @type PermType: String
-        # @param DetailedRolePerms: Topic和Group维度权限配置
+        # @param DetailedRolePerms: <p>Topic和Group维度权限配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DetailedRolePerms: Array
+        # @param TopicPerm: <p>此角色对相关Topic的权限明细</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TopicPerm: :class:`Tencentcloud::Trocket.v20230308.models.ResourcePermVo`
+        # @param GroupPerm: <p>此角色对相关ConsumeGroup的权限明细</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GroupPerm: :class:`Tencentcloud::Trocket.v20230308.models.ResourcePermVo`
 
-        attr_accessor :RoleName, :PermRead, :PermWrite, :AccessKey, :SecretKey, :Remark, :CreatedTime, :ModifiedTime, :PermType, :DetailedRolePerms
+        attr_accessor :RoleName, :PermRead, :PermWrite, :AccessKey, :SecretKey, :Remark, :CreatedTime, :ModifiedTime, :PermType, :DetailedRolePerms, :TopicPerm, :GroupPerm
 
-        def initialize(rolename=nil, permread=nil, permwrite=nil, accesskey=nil, secretkey=nil, remark=nil, createdtime=nil, modifiedtime=nil, permtype=nil, detailedroleperms=nil)
+        def initialize(rolename=nil, permread=nil, permwrite=nil, accesskey=nil, secretkey=nil, remark=nil, createdtime=nil, modifiedtime=nil, permtype=nil, detailedroleperms=nil, topicperm=nil, groupperm=nil)
           @RoleName = rolename
           @PermRead = permread
           @PermWrite = permwrite
@@ -5505,6 +5638,8 @@ module TencentCloud
           @ModifiedTime = modifiedtime
           @PermType = permtype
           @DetailedRolePerms = detailedroleperms
+          @TopicPerm = topicperm
+          @GroupPerm = groupperm
         end
 
         def deserialize(params)
@@ -5524,6 +5659,14 @@ module TencentCloud
               detailedroleperm_tmp.deserialize(i)
               @DetailedRolePerms << detailedroleperm_tmp
             end
+          end
+          unless params['TopicPerm'].nil?
+            @TopicPerm = ResourcePermVo.new
+            @TopicPerm.deserialize(params['TopicPerm'])
+          end
+          unless params['GroupPerm'].nil?
+            @GroupPerm = ResourcePermVo.new
+            @GroupPerm.deserialize(params['GroupPerm'])
           end
         end
       end
@@ -6106,10 +6249,16 @@ module TencentCloud
         # @param AutoExpireTime: <p>LITE 类型 Topic 专用：自动过期时间</p><p>单位：分钟</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoExpireTime: Integer
+        # @param CreateTime: <p>主题创建时间</p><p>单位：毫秒</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreateTime: Integer
+        # @param UpdateTime: <p>主题更新时间</p><p>单位：毫秒</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdateTime: Integer
 
-        attr_accessor :InstanceId, :Topic, :TopicType, :QueueNum, :Remark, :ClusterIdV4, :NamespaceV4, :TopicV4, :FullNamespaceV4, :MsgTTL, :TagList, :AutoExpireDelete, :AutoExpireTime
+        attr_accessor :InstanceId, :Topic, :TopicType, :QueueNum, :Remark, :ClusterIdV4, :NamespaceV4, :TopicV4, :FullNamespaceV4, :MsgTTL, :TagList, :AutoExpireDelete, :AutoExpireTime, :CreateTime, :UpdateTime
 
-        def initialize(instanceid=nil, topic=nil, topictype=nil, queuenum=nil, remark=nil, clusteridv4=nil, namespacev4=nil, topicv4=nil, fullnamespacev4=nil, msgttl=nil, taglist=nil, autoexpiredelete=nil, autoexpiretime=nil)
+        def initialize(instanceid=nil, topic=nil, topictype=nil, queuenum=nil, remark=nil, clusteridv4=nil, namespacev4=nil, topicv4=nil, fullnamespacev4=nil, msgttl=nil, taglist=nil, autoexpiredelete=nil, autoexpiretime=nil, createtime=nil, updatetime=nil)
           @InstanceId = instanceid
           @Topic = topic
           @TopicType = topictype
@@ -6123,6 +6272,8 @@ module TencentCloud
           @TagList = taglist
           @AutoExpireDelete = autoexpiredelete
           @AutoExpireTime = autoexpiretime
+          @CreateTime = createtime
+          @UpdateTime = updatetime
         end
 
         def deserialize(params)
@@ -6146,6 +6297,8 @@ module TencentCloud
           end
           @AutoExpireDelete = params['AutoExpireDelete']
           @AutoExpireTime = params['AutoExpireTime']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
         end
       end
 

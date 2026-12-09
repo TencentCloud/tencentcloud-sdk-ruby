@@ -17,6 +17,308 @@
 module TencentCloud
   module Makers
     module V20261113
+      # Agent 时序图表
+      class AgentMetricChart < TencentCloud::Common::AbstractModel
+        # @param Key: <p>图表标识</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Key: String
+        # @param Title: <p>图表标题</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Title: String
+        # @param Unit: <p>单位</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Unit: String
+        # @param IsMultiLine: <p>是否多条曲线</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsMultiLine: Boolean
+        # @param Series: <p>时序数据点列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Series: Array
+
+        attr_accessor :Key, :Title, :Unit, :IsMultiLine, :Series
+
+        def initialize(key=nil, title=nil, unit=nil, ismultiline=nil, series=nil)
+          @Key = key
+          @Title = title
+          @Unit = unit
+          @IsMultiLine = ismultiline
+          @Series = series
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Title = params['Title']
+          @Unit = params['Unit']
+          @IsMultiLine = params['IsMultiLine']
+          unless params['Series'].nil?
+            @Series = []
+            params['Series'].each do |i|
+              agentmetricpoint_tmp = AgentMetricPoint.new
+              agentmetricpoint_tmp.deserialize(i)
+              @Series << agentmetricpoint_tmp
+            end
+          end
+        end
+      end
+
+      # Agent 图表数据点
+      class AgentMetricPoint < TencentCloud::Common::AbstractModel
+        # @param Name: <p>Unix 秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: Integer
+        # @param Data: <p>指标值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Float
+        # @param Type: <p>多曲线场景下的序列名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+
+        attr_accessor :Name, :Data, :Type
+
+        def initialize(name=nil, data=nil, type=nil)
+          @Name = name
+          @Data = data
+          @Type = type
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Data = params['Data']
+          @Type = params['Type']
+        end
+      end
+
+      # Agent 概览指标卡
+      class AgentOverviewItem < TencentCloud::Common::AbstractModel
+        # @param Key: <p>指标标识，如 agent_call、model_call、model_error_rate、model_avg_latency、token_total、avg_token_per_model</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Key: String
+        # @param Label: <p>指标展示名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Label: String
+        # @param Value: <p>指标数值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Float
+        # @param Unit: <p>单位，如 %、s</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Unit: String
+        # @param Yoy: <p>环比/同比变化百分比</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Yoy: Float
+        # @param DeltaSemantic: <p>变化语义：higherIsBetter 或 lowerIsBetter</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeltaSemantic: String
+
+        attr_accessor :Key, :Label, :Value, :Unit, :Yoy, :DeltaSemantic
+
+        def initialize(key=nil, label=nil, value=nil, unit=nil, yoy=nil, deltasemantic=nil)
+          @Key = key
+          @Label = label
+          @Value = value
+          @Unit = unit
+          @Yoy = yoy
+          @DeltaSemantic = deltasemantic
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Label = params['Label']
+          @Value = params['Value']
+          @Unit = params['Unit']
+          @Yoy = params['Yoy']
+          @DeltaSemantic = params['DeltaSemantic']
+        end
+      end
+
+      # 站点下单个 Agent 项目的调用明细
+      class AgentZoneProjectMetric < TencentCloud::Common::AbstractModel
+        # @param ProjectId: <p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param ProjectName: <p>项目名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectName: String
+        # @param AgentCall: <p>Agent 调用次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentCall: Integer
+        # @param ModelCall: <p>模型调用次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModelCall: Integer
+
+        attr_accessor :ProjectId, :ProjectName, :AgentCall, :ModelCall
+
+        def initialize(projectid=nil, projectname=nil, agentcall=nil, modelcall=nil)
+          @ProjectId = projectid
+          @ProjectName = projectname
+          @AgentCall = agentcall
+          @ModelCall = modelcall
+        end
+
+        def deserialize(params)
+          @ProjectId = params['ProjectId']
+          @ProjectName = params['ProjectName']
+          @AgentCall = params['AgentCall']
+          @ModelCall = params['ModelCall']
+        end
+      end
+
+      # 分析查询过滤条件
+      class AnalysisFilter < TencentCloud::Common::AbstractModel
+        # @param Key: <p>过滤字段名，如 domain、host、functionName</p>
+        # @type Key: String
+        # @param Operator: <p>运算符：equals、notEquals、include、notInclude、startWith、notStartWith、endWith、notEndWith</p>
+        # @type Operator: String
+        # @param Value: <p>过滤值列表</p>
+        # @type Value: Array
+
+        attr_accessor :Key, :Operator, :Value
+
+        def initialize(key=nil, operator=nil, value=nil)
+          @Key = key
+          @Operator = operator
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Operator = params['Operator']
+          @Value = params['Value']
+        end
+      end
+
+      # BindDatabase请求参数结构体
+      class BindDatabaseRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。只有 READY 可以绑</p>
+        # @type DatabaseId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID。与库须在同一站点</p>
+        # @type ProjectId: String
+        # @param Alias: <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。 默认为 MY_PG。</p><p>环境变量前缀，默认 MY_PG。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        # @type Alias: String
+
+        attr_accessor :ZoneId, :DatabaseId, :ProjectId, :Alias
+
+        def initialize(zoneid=nil, databaseid=nil, projectid=nil, _alias=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+          @ProjectId = projectid
+          @Alias = _alias
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+          @ProjectId = params['ProjectId']
+          @Alias = params['Alias']
+        end
+      end
+
+      # BindDatabase返回参数结构体
+      class BindDatabaseResponse < TencentCloud::Common::AbstractModel
+        # @param BindingId: <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID，pgbind- 开头</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BindingId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param Alias: <p>绑定的环境变量前缀。</p><p>别名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Alias: String
+        # @param CreatedOn: <p>创建时间。</p><p>创建时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedOn: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BindingId, :DatabaseId, :ProjectId, :Alias, :CreatedOn, :RequestId
+
+        def initialize(bindingid=nil, databaseid=nil, projectid=nil, _alias=nil, createdon=nil, requestid=nil)
+          @BindingId = bindingid
+          @DatabaseId = databaseid
+          @ProjectId = projectid
+          @Alias = _alias
+          @CreatedOn = createdon
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BindingId = params['BindingId']
+          @DatabaseId = params['DatabaseId']
+          @ProjectId = params['ProjectId']
+          @Alias = params['Alias']
+          @CreatedOn = params['CreatedOn']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # Blob 存储容量快照点
+      class BlobStoragePoint < TencentCloud::Common::AbstractModel
+        # @param SnapshotTime: <p>快照时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SnapshotTime: String
+        # @param TotalSizeBytes: <p>存储总大小（字节）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalSizeBytes: Integer
+        # @param ObjectCount: <p>对象总数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ObjectCount: Integer
+
+        attr_accessor :SnapshotTime, :TotalSizeBytes, :ObjectCount
+
+        def initialize(snapshottime=nil, totalsizebytes=nil, objectcount=nil)
+          @SnapshotTime = snapshottime
+          @TotalSizeBytes = totalsizebytes
+          @ObjectCount = objectcount
+        end
+
+        def deserialize(params)
+          @SnapshotTime = params['SnapshotTime']
+          @TotalSizeBytes = params['TotalSizeBytes']
+          @ObjectCount = params['ObjectCount']
+        end
+      end
+
+      # Blob 请求与流量时序点
+      class BlobTimeSeriesItem < TencentCloud::Common::AbstractModel
+        # @param TimeBucket: <p>时间桶标识</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeBucket: String
+        # @param SimpleOps: <p>简单操作（读）次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SimpleOps: Integer
+        # @param ComplexOps: <p>复杂操作（写）次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ComplexOps: Integer
+        # @param EgressBytes: <p>外网出流量（字节）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EgressBytes: Integer
+        # @param IngressBytes: <p>入流量（字节）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IngressBytes: Integer
+
+        attr_accessor :TimeBucket, :SimpleOps, :ComplexOps, :EgressBytes, :IngressBytes
+
+        def initialize(timebucket=nil, simpleops=nil, complexops=nil, egressbytes=nil, ingressbytes=nil)
+          @TimeBucket = timebucket
+          @SimpleOps = simpleops
+          @ComplexOps = complexops
+          @EgressBytes = egressbytes
+          @IngressBytes = ingressbytes
+        end
+
+        def deserialize(params)
+          @TimeBucket = params['TimeBucket']
+          @SimpleOps = params['SimpleOps']
+          @ComplexOps = params['ComplexOps']
+          @EgressBytes = params['EgressBytes']
+          @IngressBytes = params['IngressBytes']
+        end
+      end
+
       # BlockProject请求参数结构体
       class BlockProjectRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -102,6 +404,445 @@ module TencentCloud
         end
       end
 
+      # 云函数与 Agent 错误率时序点
+      class CloudFunctionErrorRatePoint < TencentCloud::Common::AbstractModel
+        # @param Ts: <p>桶起点 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ts: Integer
+        # @param ErrorCount: <p>错误请求数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorCount: Integer
+        # @param TotalCount: <p>总请求数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param ErrorRate: <p>错误率（0~1）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorRate: Float
+
+        attr_accessor :Ts, :ErrorCount, :TotalCount, :ErrorRate
+
+        def initialize(ts=nil, errorcount=nil, totalcount=nil, errorrate=nil)
+          @Ts = ts
+          @ErrorCount = errorcount
+          @TotalCount = totalcount
+          @ErrorRate = errorrate
+        end
+
+        def deserialize(params)
+          @Ts = params['Ts']
+          @ErrorCount = params['ErrorCount']
+          @TotalCount = params['TotalCount']
+          @ErrorRate = params['ErrorRate']
+        end
+      end
+
+      # 云函数与 Agent 最大值与均值时序点
+      class CloudFunctionMaxAvgPoint < TencentCloud::Common::AbstractModel
+        # @param Ts: <p>桶起点 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ts: Integer
+        # @param Max: <p>区间峰值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Max: Float
+        # @param Avg: <p>区间均值，无调用时为 null</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Avg: Float
+
+        attr_accessor :Ts, :Max, :Avg
+
+        def initialize(ts=nil, max=nil, avg=nil)
+          @Ts = ts
+          @Max = max
+          @Avg = avg
+        end
+
+        def deserialize(params)
+          @Ts = params['Ts']
+          @Max = params['Max']
+          @Avg = params['Avg']
+        end
+      end
+
+      # 云函数与 Agent 资源使用量时序点
+      class CloudFunctionMemDurationPoint < TencentCloud::Common::AbstractModel
+        # @param Ts: <p>桶起点 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ts: Integer
+        # @param Sum: <p>资源使用量（MB·ms）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Sum: Float
+        # @param GbSeconds: <p>计费口径 GB·s</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GbSeconds: Float
+
+        attr_accessor :Ts, :Sum, :GbSeconds
+
+        def initialize(ts=nil, sum=nil, gbseconds=nil)
+          @Ts = ts
+          @Sum = sum
+          @GbSeconds = gbseconds
+        end
+
+        def deserialize(params)
+          @Ts = params['Ts']
+          @Sum = params['Sum']
+          @GbSeconds = params['GbSeconds']
+        end
+      end
+
+      # 云函数与 Agent 时序指标响应体
+      class CloudFunctionMetricsData < TencentCloud::Common::AbstractModel
+        # @param Interval: <p>聚合粒度：5min、hour、day</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Interval: String
+        # @param Site: <p>站点大区：mainland、intl</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Site: String
+        # @param ProjectType: <p>项目类型回显：cloud_function 或 agent，未传为 null</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectType: String
+        # @param Scope: <p>查询作用域</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Scope: :class:`Tencentcloud::Makers.v20261113.models.CloudFunctionMetricsScope`
+        # @param StartTime: <p>对齐后的查询起始 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StartTime: Integer
+        # @param EndTime: <p>对齐后的查询结束 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EndTime: Integer
+        # @param Series: <p>各指标时序数据</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Series: :class:`Tencentcloud::Makers.v20261113.models.CloudFunctionMetricsSeries`
+
+        attr_accessor :Interval, :Site, :ProjectType, :Scope, :StartTime, :EndTime, :Series
+
+        def initialize(interval=nil, site=nil, projecttype=nil, scope=nil, starttime=nil, endtime=nil, series=nil)
+          @Interval = interval
+          @Site = site
+          @ProjectType = projecttype
+          @Scope = scope
+          @StartTime = starttime
+          @EndTime = endtime
+          @Series = series
+        end
+
+        def deserialize(params)
+          @Interval = params['Interval']
+          @Site = params['Site']
+          @ProjectType = params['ProjectType']
+          unless params['Scope'].nil?
+            @Scope = CloudFunctionMetricsScope.new
+            @Scope.deserialize(params['Scope'])
+          end
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          unless params['Series'].nil?
+            @Series = CloudFunctionMetricsSeries.new
+            @Series.deserialize(params['Series'])
+          end
+        end
+      end
+
+      # 云函数与 Agent 时序指标查询作用域
+      class CloudFunctionMetricsScope < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>账号 AppId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AppId: String
+        # @param ZoneId: <p>站点 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+
+        attr_accessor :AppId, :ZoneId, :ProjectId
+
+        def initialize(appid=nil, zoneid=nil, projectid=nil)
+          @AppId = appid
+          @ZoneId = zoneid
+          @ProjectId = projectid
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+        end
+      end
+
+      # 云函数与 Agent 各指标时序集合（按 Metrics 参数按需返回）
+      class CloudFunctionMetricsSeries < TencentCloud::Common::AbstractModel
+        # @param RequestCount: <p>调用次数时序</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RequestCount: Array
+        # @param Duration: <p>执行时长（ms）时序</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Duration: Array
+        # @param MemUsage: <p>内存占用时序</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MemUsage: Array
+        # @param MemDuration: <p>资源使用量时序</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MemDuration: Array
+        # @param StatusCode: <p>状态码分布时序</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StatusCode: Array
+        # @param PathTop: <p>请求路径 Top 列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PathTop: Array
+        # @param ErrorRate: <p>错误率时序</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorRate: Array
+
+        attr_accessor :RequestCount, :Duration, :MemUsage, :MemDuration, :StatusCode, :PathTop, :ErrorRate
+
+        def initialize(requestcount=nil, duration=nil, memusage=nil, memduration=nil, statuscode=nil, pathtop=nil, errorrate=nil)
+          @RequestCount = requestcount
+          @Duration = duration
+          @MemUsage = memusage
+          @MemDuration = memduration
+          @StatusCode = statuscode
+          @PathTop = pathtop
+          @ErrorRate = errorrate
+        end
+
+        def deserialize(params)
+          unless params['RequestCount'].nil?
+            @RequestCount = []
+            params['RequestCount'].each do |i|
+              cloudfunctionrequestcountpoint_tmp = CloudFunctionRequestCountPoint.new
+              cloudfunctionrequestcountpoint_tmp.deserialize(i)
+              @RequestCount << cloudfunctionrequestcountpoint_tmp
+            end
+          end
+          unless params['Duration'].nil?
+            @Duration = []
+            params['Duration'].each do |i|
+              cloudfunctionmaxavgpoint_tmp = CloudFunctionMaxAvgPoint.new
+              cloudfunctionmaxavgpoint_tmp.deserialize(i)
+              @Duration << cloudfunctionmaxavgpoint_tmp
+            end
+          end
+          unless params['MemUsage'].nil?
+            @MemUsage = []
+            params['MemUsage'].each do |i|
+              cloudfunctionmaxavgpoint_tmp = CloudFunctionMaxAvgPoint.new
+              cloudfunctionmaxavgpoint_tmp.deserialize(i)
+              @MemUsage << cloudfunctionmaxavgpoint_tmp
+            end
+          end
+          unless params['MemDuration'].nil?
+            @MemDuration = []
+            params['MemDuration'].each do |i|
+              cloudfunctionmemdurationpoint_tmp = CloudFunctionMemDurationPoint.new
+              cloudfunctionmemdurationpoint_tmp.deserialize(i)
+              @MemDuration << cloudfunctionmemdurationpoint_tmp
+            end
+          end
+          unless params['StatusCode'].nil?
+            @StatusCode = []
+            params['StatusCode'].each do |i|
+              cloudfunctionstatuscodepoint_tmp = CloudFunctionStatusCodePoint.new
+              cloudfunctionstatuscodepoint_tmp.deserialize(i)
+              @StatusCode << cloudfunctionstatuscodepoint_tmp
+            end
+          end
+          unless params['PathTop'].nil?
+            @PathTop = []
+            params['PathTop'].each do |i|
+              cloudfunctionpathtopitem_tmp = CloudFunctionPathTopItem.new
+              cloudfunctionpathtopitem_tmp.deserialize(i)
+              @PathTop << cloudfunctionpathtopitem_tmp
+            end
+          end
+          unless params['ErrorRate'].nil?
+            @ErrorRate = []
+            params['ErrorRate'].each do |i|
+              cloudfunctionerrorratepoint_tmp = CloudFunctionErrorRatePoint.new
+              cloudfunctionerrorratepoint_tmp.deserialize(i)
+              @ErrorRate << cloudfunctionerrorratepoint_tmp
+            end
+          end
+        end
+      end
+
+      # 云函数与 Agent 请求路径 Top 项
+      class CloudFunctionPathTopItem < TencentCloud::Common::AbstractModel
+        # @param Path: <p>请求路径</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Path: String
+        # @param Calls: <p>调用次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Calls: Integer
+
+        attr_accessor :Path, :Calls
+
+        def initialize(path=nil, calls=nil)
+          @Path = path
+          @Calls = calls
+        end
+
+        def deserialize(params)
+          @Path = params['Path']
+          @Calls = params['Calls']
+        end
+      end
+
+      # 按项目聚合云函数与 Agent 请求数响应体
+      class CloudFunctionProjectRequestCountData < TencentCloud::Common::AbstractModel
+        # @param Site: <p>站点大区：mainland、intl</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Site: String
+        # @param Scope: <p>查询作用域</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Scope: :class:`Tencentcloud::Makers.v20261113.models.CloudFunctionProjectRequestCountScope`
+        # @param StartTime: <p>对齐后的查询起始 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StartTime: Integer
+        # @param EndTime: <p>对齐后的查询结束 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EndTime: Integer
+        # @param Items: <p>按请求数倒序的项目列表，最多 1000 条</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
+
+        attr_accessor :Site, :Scope, :StartTime, :EndTime, :Items
+
+        def initialize(site=nil, scope=nil, starttime=nil, endtime=nil, items=nil)
+          @Site = site
+          @Scope = scope
+          @StartTime = starttime
+          @EndTime = endtime
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Site = params['Site']
+          unless params['Scope'].nil?
+            @Scope = CloudFunctionProjectRequestCountScope.new
+            @Scope.deserialize(params['Scope'])
+          end
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              cloudfunctionprojectrequestcountitem_tmp = CloudFunctionProjectRequestCountItem.new
+              cloudfunctionprojectrequestcountitem_tmp.deserialize(i)
+              @Items << cloudfunctionprojectrequestcountitem_tmp
+            end
+          end
+        end
+      end
+
+      # 单个项目的云函数与 Agent 请求数汇总
+      class CloudFunctionProjectRequestCountItem < TencentCloud::Common::AbstractModel
+        # @param ProjectId: <p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param RequestCount: <p>时间范围内总请求数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RequestCount: Integer
+
+        attr_accessor :ProjectId, :RequestCount
+
+        def initialize(projectid=nil, requestcount=nil)
+          @ProjectId = projectid
+          @RequestCount = requestcount
+        end
+
+        def deserialize(params)
+          @ProjectId = params['ProjectId']
+          @RequestCount = params['RequestCount']
+        end
+      end
+
+      # 按项目聚合云函数与 Agent 请求数查询作用域
+      class CloudFunctionProjectRequestCountScope < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>账号 AppId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AppId: String
+        # @param ZoneId: <p>站点 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ZoneId: String
+        # @param ProjectType: <p>项目类型：cloud_function 或 agent</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectType: String
+
+        attr_accessor :AppId, :ZoneId, :ProjectType
+
+        def initialize(appid=nil, zoneid=nil, projecttype=nil)
+          @AppId = appid
+          @ZoneId = zoneid
+          @ProjectType = projecttype
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @ZoneId = params['ZoneId']
+          @ProjectType = params['ProjectType']
+        end
+      end
+
+      # 云函数与 Agent 请求数时序点
+      class CloudFunctionRequestCountPoint < TencentCloud::Common::AbstractModel
+        # @param Ts: <p>桶起点 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ts: Integer
+        # @param Value: <p>调用次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Integer
+
+        attr_accessor :Ts, :Value
+
+        def initialize(ts=nil, value=nil)
+          @Ts = ts
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Ts = params['Ts']
+          @Value = params['Value']
+        end
+      end
+
+      # 云函数与 Agent 应用层状态码分布时序点
+      class CloudFunctionStatusCodePoint < TencentCloud::Common::AbstractModel
+        # @param Ts: <p>桶起点 UTC 毫秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ts: Integer
+        # @param Code2xx: <p>2xx 次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Code2xx: Integer
+        # @param Code3xx: <p>3xx 次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Code3xx: Integer
+        # @param Code4xx: <p>4xx 次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Code4xx: Integer
+        # @param Code5xx: <p>5xx 次数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Code5xx: Integer
+
+        attr_accessor :Ts, :Code2xx, :Code3xx, :Code4xx, :Code5xx
+
+        def initialize(ts=nil, code2xx=nil, code3xx=nil, code4xx=nil, code5xx=nil)
+          @Ts = ts
+          @Code2xx = code2xx
+          @Code3xx = code3xx
+          @Code4xx = code4xx
+          @Code5xx = code5xx
+        end
+
+        def deserialize(params)
+          @Ts = params['Ts']
+          @Code2xx = params['Code2xx']
+          @Code3xx = params['Code3xx']
+          @Code4xx = params['Code4xx']
+          @Code5xx = params['Code5xx']
+        end
+      end
+
       # COS 临时密钥
       class CosCredentials < TencentCloud::Common::AbstractModel
         # @param TmpSecretId: <p>临时 SecretId</p>
@@ -126,6 +867,128 @@ module TencentCloud
           @TmpSecretId = params['TmpSecretId']
           @TmpSecretKey = params['TmpSecretKey']
           @Token = params['Token']
+        end
+      end
+
+      # CreateDatabase请求参数结构体
+      class CreateDatabaseRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param Name: <p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
+        # @type Name: String
+        # @param DatabaseRegion: <p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
+        # @type DatabaseRegion: String
+        # @param ProjectId: <p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
+        # @type ProjectId: String
+        # @param Alias: <p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        # @type Alias: String
+        # @param DisplayName: <p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
+        # @type DisplayName: String
+
+        attr_accessor :ZoneId, :Name, :DatabaseRegion, :ProjectId, :Alias, :DisplayName
+
+        def initialize(zoneid=nil, name=nil, databaseregion=nil, projectid=nil, _alias=nil, displayname=nil)
+          @ZoneId = zoneid
+          @Name = name
+          @DatabaseRegion = databaseregion
+          @ProjectId = projectid
+          @Alias = _alias
+          @DisplayName = displayname
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @Name = params['Name']
+          @DatabaseRegion = params['DatabaseRegion']
+          @ProjectId = params['ProjectId']
+          @Alias = params['Alias']
+          @DisplayName = params['DisplayName']
+        end
+      end
+
+      # CreateDatabase返回参数结构体
+      class CreateDatabaseResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Name: <p>数据库名称。</p><p>数据库名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param DisplayName: <p>数据库展示名称。</p><p>展示名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisplayName: String
+        # @param Plan: <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Plan: String
+        # @param Region: <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Region: String
+        # @param ZoneId: <p>数据库归属工作空间。</p><p>库归属站点</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ZoneId: String
+        # @param Status: <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param FailureCode: <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureCode: String
+        # @param StorageOverLimit: <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageOverLimit: Boolean
+        # @param DataApiHost: <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiHost: String
+        # @param DataApiUrl: <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiUrl: String
+        # @param PublishableKey: <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishableKey: String
+        # @param CreatedOn: <p>创建时间。</p><p>创建时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedOn: String
+        # @param ModifiedOn: <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModifiedOn: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :Name, :DisplayName, :Plan, :Region, :ZoneId, :Status, :FailureCode, :StorageOverLimit, :DataApiHost, :DataApiUrl, :PublishableKey, :CreatedOn, :ModifiedOn, :RequestId
+
+        def initialize(databaseid=nil, name=nil, displayname=nil, plan=nil, region=nil, zoneid=nil, status=nil, failurecode=nil, storageoverlimit=nil, dataapihost=nil, dataapiurl=nil, publishablekey=nil, createdon=nil, modifiedon=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @Name = name
+          @DisplayName = displayname
+          @Plan = plan
+          @Region = region
+          @ZoneId = zoneid
+          @Status = status
+          @FailureCode = failurecode
+          @StorageOverLimit = storageoverlimit
+          @DataApiHost = dataapihost
+          @DataApiUrl = dataapiurl
+          @PublishableKey = publishablekey
+          @CreatedOn = createdon
+          @ModifiedOn = modifiedon
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Name = params['Name']
+          @DisplayName = params['DisplayName']
+          @Plan = params['Plan']
+          @Region = params['Region']
+          @ZoneId = params['ZoneId']
+          @Status = params['Status']
+          @FailureCode = params['FailureCode']
+          @StorageOverLimit = params['StorageOverLimit']
+          @DataApiHost = params['DataApiHost']
+          @DataApiUrl = params['DataApiUrl']
+          @PublishableKey = params['PublishableKey']
+          @CreatedOn = params['CreatedOn']
+          @ModifiedOn = params['ModifiedOn']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -504,6 +1367,216 @@ module TencentCloud
         end
       end
 
+      # 平台托管 PostgreSQL 数据库
+      class Database < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Name: <p>数据库名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param DisplayName: <p>展示名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisplayName: String
+        # @param Plan: <p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Plan: String
+        # @param Region: <p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Region: String
+        # @param ZoneId: <p>库归属站点</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ZoneId: String
+        # @param Status: <p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param FailureCode: <p>失败码。成功时为空</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureCode: String
+        # @param StorageOverLimit: <p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageOverLimit: Boolean
+        # @param DataApiHost: <p>Data API 主机名。未知地域时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiHost: String
+        # @param DataApiUrl: <p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiUrl: String
+        # @param PublishableKey: <p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishableKey: String
+        # @param CreatedOn: <p>创建时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedOn: String
+        # @param ModifiedOn: <p>最后修改时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModifiedOn: String
+
+        attr_accessor :DatabaseId, :Name, :DisplayName, :Plan, :Region, :ZoneId, :Status, :FailureCode, :StorageOverLimit, :DataApiHost, :DataApiUrl, :PublishableKey, :CreatedOn, :ModifiedOn
+
+        def initialize(databaseid=nil, name=nil, displayname=nil, plan=nil, region=nil, zoneid=nil, status=nil, failurecode=nil, storageoverlimit=nil, dataapihost=nil, dataapiurl=nil, publishablekey=nil, createdon=nil, modifiedon=nil)
+          @DatabaseId = databaseid
+          @Name = name
+          @DisplayName = displayname
+          @Plan = plan
+          @Region = region
+          @ZoneId = zoneid
+          @Status = status
+          @FailureCode = failurecode
+          @StorageOverLimit = storageoverlimit
+          @DataApiHost = dataapihost
+          @DataApiUrl = dataapiurl
+          @PublishableKey = publishablekey
+          @CreatedOn = createdon
+          @ModifiedOn = modifiedon
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Name = params['Name']
+          @DisplayName = params['DisplayName']
+          @Plan = params['Plan']
+          @Region = params['Region']
+          @ZoneId = params['ZoneId']
+          @Status = params['Status']
+          @FailureCode = params['FailureCode']
+          @StorageOverLimit = params['StorageOverLimit']
+          @DataApiHost = params['DataApiHost']
+          @DataApiUrl = params['DataApiUrl']
+          @PublishableKey = params['PublishableKey']
+          @CreatedOn = params['CreatedOn']
+          @ModifiedOn = params['ModifiedOn']
+        end
+      end
+
+      # 数据库已绑定的项目
+      class DatabaseBinding < TencentCloud::Common::AbstractModel
+        # @param BindingId: <p>绑定记录 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BindingId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param Alias: <p>环境变量前缀</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Alias: String
+        # @param CreatedOn: <p>绑定时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedOn: String
+
+        attr_accessor :BindingId, :ProjectId, :Alias, :CreatedOn
+
+        def initialize(bindingid=nil, projectid=nil, _alias=nil, createdon=nil)
+          @BindingId = bindingid
+          @ProjectId = projectid
+          @Alias = _alias
+          @CreatedOn = createdon
+        end
+
+        def deserialize(params)
+          @BindingId = params['BindingId']
+          @ProjectId = params['ProjectId']
+          @Alias = params['Alias']
+          @CreatedOn = params['CreatedOn']
+        end
+      end
+
+      # 数据库列表过滤条件
+      class DatabaseFilter < TencentCloud::Common::AbstractModel
+        # @param Name: <p>库名前缀匹配，LIKE 通配符已转义。最长 64</p>
+        # @type Name: String
+        # @param Status: <p>精确匹配。CREATING、READY、MIGRATING、DELETING、FAILED。不接受 DELETED</p>
+        # @type Status: String
+        # @param Region: <p>库地域精确匹配。ap-guangzhou、ap-singapore</p>
+        # @type Region: String
+        # @param ZoneId: <p>站点精确匹配。最长 64</p>
+        # @type ZoneId: String
+
+        attr_accessor :Name, :Status, :Region, :ZoneId
+
+        def initialize(name=nil, status=nil, region=nil, zoneid=nil)
+          @Name = name
+          @Status = status
+          @Region = region
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Status = params['Status']
+          @Region = params['Region']
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # public 下的表或视图
+      class DatabaseTable < TencentCloud::Common::AbstractModel
+        # @param Name: <p>表名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Type: <p>BASE TABLE、VIEW 等</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+
+        attr_accessor :Name, :Type
+
+        def initialize(name=nil, type=nil)
+          @Name = name
+          @Type = type
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Type = params['Type']
+        end
+      end
+
+      # DeleteDatabase请求参数结构体
+      class DeleteDatabaseRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # @type DatabaseId: String
+
+        attr_accessor :ZoneId, :DatabaseId
+
+        def initialize(zoneid=nil, databaseid=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+        end
+      end
+
+      # DeleteDatabase返回参数结构体
+      class DeleteDatabaseResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Status: <p>成功时为 DELETED。</p><p>成功为 DELETED</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :Status, :RequestId
+
+        def initialize(databaseid=nil, status=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @Status = status
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Status = params['Status']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteProjectCustomDomains请求参数结构体
       class DeleteProjectCustomDomainsRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -799,6 +1872,304 @@ module TencentCloud
         end
       end
 
+      # DescribeAgentMetricsByZone请求参数结构体
+      class DescribeAgentMetricsByZoneRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，Unix 秒（与 EndTime 配合；不传时按 TimeRange 生效）</p>
+        # @type StartTime: Integer
+        # @param EndTime: <p>结束时间，Unix 秒</p>
+        # @type EndTime: Integer
+        # @param TimeRange: <p>快捷时间范围：15min、30min、1hour、6hour、24hour、3day、7day、14day、30day，默认 24hour</p>
+        # @type TimeRange: String
+        # @param Environment: <p>环境过滤：all、production、preview，默认 all</p>
+        # @type Environment: String
+        # @param Offset: <p>页号（从 0 起，跳过条数 = Offset × Limit），仅作用于 Projects 明细</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每页项目数上限（1~100，默认 10），仅作用于 Projects 明细</p>
+        # @type Limit: Integer
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :TimeRange, :Environment, :Offset, :Limit
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, timerange=nil, environment=nil, offset=nil, limit=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @TimeRange = timerange
+          @Environment = environment
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @TimeRange = params['TimeRange']
+          @Environment = params['Environment']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeAgentMetricsByZone返回参数结构体
+      class DescribeAgentMetricsByZoneResponse < TencentCloud::Common::AbstractModel
+        # @param Overview: <p>概览 KPI 指标列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Overview: Array
+        # @param Charts: <p>时序图表列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Charts: Array
+        # @param Total: <p>站点下全量 Agent 项目数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Total: Integer
+        # @param Projects: <p>当前页按项目拆分的明细列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Projects: Array
+        # @param HitLimit: <p>是否触达 APM 单次返回上限</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HitLimit: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Overview, :Charts, :Total, :Projects, :HitLimit, :RequestId
+
+        def initialize(overview=nil, charts=nil, total=nil, projects=nil, hitlimit=nil, requestid=nil)
+          @Overview = overview
+          @Charts = charts
+          @Total = total
+          @Projects = projects
+          @HitLimit = hitlimit
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Overview'].nil?
+            @Overview = []
+            params['Overview'].each do |i|
+              agentoverviewitem_tmp = AgentOverviewItem.new
+              agentoverviewitem_tmp.deserialize(i)
+              @Overview << agentoverviewitem_tmp
+            end
+          end
+          unless params['Charts'].nil?
+            @Charts = []
+            params['Charts'].each do |i|
+              agentmetricchart_tmp = AgentMetricChart.new
+              agentmetricchart_tmp.deserialize(i)
+              @Charts << agentmetricchart_tmp
+            end
+          end
+          @Total = params['Total']
+          unless params['Projects'].nil?
+            @Projects = []
+            params['Projects'].each do |i|
+              agentzoneprojectmetric_tmp = AgentZoneProjectMetric.new
+              agentzoneprojectmetric_tmp.deserialize(i)
+              @Projects << agentzoneprojectmetric_tmp
+            end
+          end
+          @HitLimit = params['HitLimit']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeBlobStats请求参数结构体
+      class DescribeBlobStatsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param Granularity: <p>聚合粒度：5min、1hour、1day</p>
+        # @type Granularity: String
+        # @param StartTime: <p>UTC 开始时间，格式 YYYY-MM-DD HH:mm:ss</p>
+        # @type StartTime: String
+        # @param EndTime: <p>UTC 结束时间，格式 YYYY-MM-DD HH:mm:ss</p>
+        # @type EndTime: String
+        # @param ProjectId: <p>项目 ID，不传则按站点汇总</p>
+        # @type ProjectId: String
+        # @param TimezoneOffset: <p>时区偏移（分钟，UTC 以东为正，如 UTC+8 为 480）</p>
+        # @type TimezoneOffset: Integer
+
+        attr_accessor :ZoneId, :Granularity, :StartTime, :EndTime, :ProjectId, :TimezoneOffset
+
+        def initialize(zoneid=nil, granularity=nil, starttime=nil, endtime=nil, projectid=nil, timezoneoffset=nil)
+          @ZoneId = zoneid
+          @Granularity = granularity
+          @StartTime = starttime
+          @EndTime = endtime
+          @ProjectId = projectid
+          @TimezoneOffset = timezoneoffset
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @Granularity = params['Granularity']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @ProjectId = params['ProjectId']
+          @TimezoneOffset = params['TimezoneOffset']
+        end
+      end
+
+      # DescribeBlobStats返回参数结构体
+      class DescribeBlobStatsResponse < TencentCloud::Common::AbstractModel
+        # @param TimeSeries: <p>请求与流量时序列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeSeries: Array
+        # @param Storage: <p>存储容量快照曲线</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Storage: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TimeSeries, :Storage, :RequestId
+
+        def initialize(timeseries=nil, storage=nil, requestid=nil)
+          @TimeSeries = timeseries
+          @Storage = storage
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['TimeSeries'].nil?
+            @TimeSeries = []
+            params['TimeSeries'].each do |i|
+              blobtimeseriesitem_tmp = BlobTimeSeriesItem.new
+              blobtimeseriesitem_tmp.deserialize(i)
+              @TimeSeries << blobtimeseriesitem_tmp
+            end
+          end
+          unless params['Storage'].nil?
+            @Storage = []
+            params['Storage'].each do |i|
+              blobstoragepoint_tmp = BlobStoragePoint.new
+              blobstoragepoint_tmp.deserialize(i)
+              @Storage << blobstoragepoint_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudFunctionMetrics请求参数结构体
+      class DescribeCloudFunctionMetricsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，带显式时区的严格 ISO 8601（Z 或 ±HH:mm）</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，格式同 StartTime</p>
+        # @type EndTime: String
+        # @param Interval: <p>聚合粒度：5min（跨度 ≤ 3 天）、hour（≤ 8 天）、day（≤ 32 天）</p>
+        # @type Interval: String
+        # @param Metrics: <p>非空指标列表：request_count、duration、mem_usage、mem_duration、status_code、path_top、error_rate</p>
+        # @type Metrics: Array
+        # @param ProjectId: <p>项目 ID，按单项目过滤</p>
+        # @type ProjectId: String
+        # @param ProjectType: <p>项目类型：cloud_function、agent</p>
+        # @type ProjectType: String
+        # @param Env: <p>部署环境 slug（大小写敏感）：Production、Preview</p>
+        # @type Env: String
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :Interval, :Metrics, :ProjectId, :ProjectType, :Env
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, interval=nil, metrics=nil, projectid=nil, projecttype=nil, env=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @Interval = interval
+          @Metrics = metrics
+          @ProjectId = projectid
+          @ProjectType = projecttype
+          @Env = env
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Interval = params['Interval']
+          @Metrics = params['Metrics']
+          @ProjectId = params['ProjectId']
+          @ProjectType = params['ProjectType']
+          @Env = params['Env']
+        end
+      end
+
+      # DescribeCloudFunctionMetrics返回参数结构体
+      class DescribeCloudFunctionMetricsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>时序指标数据</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: :class:`Tencentcloud::Makers.v20261113.models.CloudFunctionMetricsData`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CloudFunctionMetricsData.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudFunctionProjectRequestCount请求参数结构体
+      class DescribeCloudFunctionProjectRequestCountRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，带显式时区的严格 ISO 8601；跨度上限 32 天</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，格式同 StartTime</p>
+        # @type EndTime: String
+        # @param ProjectType: <p>项目类型：cloud_function、agent</p>
+        # @type ProjectType: String
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :ProjectType
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, projecttype=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @ProjectType = projecttype
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @ProjectType = params['ProjectType']
+        end
+      end
+
+      # DescribeCloudFunctionProjectRequestCount返回参数结构体
+      class DescribeCloudFunctionProjectRequestCountResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>项目请求数聚合结果</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: :class:`Tencentcloud::Makers.v20261113.models.CloudFunctionProjectRequestCountData`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CloudFunctionProjectRequestCountData.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCosTempToken请求参数结构体
       class DescribeCosTempTokenRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -868,6 +2239,337 @@ module TencentCloud
             @Credentials = CosCredentials.new
             @Credentials.deserialize(params['Credentials'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDatabaseBindings请求参数结构体
+      class DescribeDatabaseBindingsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>库 ID</p>
+        # @type DatabaseId: String
+
+        attr_accessor :ZoneId, :DatabaseId
+
+        def initialize(zoneid=nil, databaseid=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+        end
+      end
+
+      # DescribeDatabaseBindings返回参数结构体
+      class DescribeDatabaseBindingsResponse < TencentCloud::Common::AbstractModel
+        # @param Bindings: <p>绑定列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Bindings: Array
+        # @param TotalCount: <p>总条数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Bindings, :TotalCount, :RequestId
+
+        def initialize(bindings=nil, totalcount=nil, requestid=nil)
+          @Bindings = bindings
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Bindings'].nil?
+            @Bindings = []
+            params['Bindings'].each do |i|
+              databasebinding_tmp = DatabaseBinding.new
+              databasebinding_tmp.deserialize(i)
+              @Bindings << databasebinding_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDatabaseDetail请求参数结构体
+      class DescribeDatabaseDetailRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID，makers- 加 8 位小写字母或数字</p>
+        # @type DatabaseId: String
+
+        attr_accessor :ZoneId, :DatabaseId
+
+        def initialize(zoneid=nil, databaseid=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+        end
+      end
+
+      # DescribeDatabaseDetail返回参数结构体
+      class DescribeDatabaseDetailResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Name: <p>数据库名称。</p><p>数据库名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param DisplayName: <p>数据库展示名称。</p><p>展示名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisplayName: String
+        # @param Plan: <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Plan: String
+        # @param Region: <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Region: String
+        # @param ZoneId: <p>数据库归属工作空间。</p><p>库归属站点</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ZoneId: String
+        # @param Status: <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param FailureCode: <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureCode: String
+        # @param StorageOverLimit: <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageOverLimit: Boolean
+        # @param DataApiHost: <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiHost: String
+        # @param DataApiUrl: <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiUrl: String
+        # @param PublishableKey: <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishableKey: String
+        # @param CreatedOn: <p>创建时间。</p><p>创建时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedOn: String
+        # @param ModifiedOn: <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ModifiedOn: String
+        # @param StorageUsedBytes: <p>数据库实际磁盘用量（字节）；仅 READY 且读到用量时返回，缺省不等于 0。</p>
+        # @type StorageUsedBytes: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :Name, :DisplayName, :Plan, :Region, :ZoneId, :Status, :FailureCode, :StorageOverLimit, :DataApiHost, :DataApiUrl, :PublishableKey, :CreatedOn, :ModifiedOn, :StorageUsedBytes, :RequestId
+
+        def initialize(databaseid=nil, name=nil, displayname=nil, plan=nil, region=nil, zoneid=nil, status=nil, failurecode=nil, storageoverlimit=nil, dataapihost=nil, dataapiurl=nil, publishablekey=nil, createdon=nil, modifiedon=nil, storageusedbytes=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @Name = name
+          @DisplayName = displayname
+          @Plan = plan
+          @Region = region
+          @ZoneId = zoneid
+          @Status = status
+          @FailureCode = failurecode
+          @StorageOverLimit = storageoverlimit
+          @DataApiHost = dataapihost
+          @DataApiUrl = dataapiurl
+          @PublishableKey = publishablekey
+          @CreatedOn = createdon
+          @ModifiedOn = modifiedon
+          @StorageUsedBytes = storageusedbytes
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Name = params['Name']
+          @DisplayName = params['DisplayName']
+          @Plan = params['Plan']
+          @Region = params['Region']
+          @ZoneId = params['ZoneId']
+          @Status = params['Status']
+          @FailureCode = params['FailureCode']
+          @StorageOverLimit = params['StorageOverLimit']
+          @DataApiHost = params['DataApiHost']
+          @DataApiUrl = params['DataApiUrl']
+          @PublishableKey = params['PublishableKey']
+          @CreatedOn = params['CreatedOn']
+          @ModifiedOn = params['ModifiedOn']
+          @StorageUsedBytes = params['StorageUsedBytes']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDatabaseObjects请求参数结构体
+      class DescribeDatabaseObjectsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>库 ID。库必须 READY</p>
+        # @type DatabaseId: String
+
+        attr_accessor :ZoneId, :DatabaseId
+
+        def initialize(zoneid=nil, databaseid=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+        end
+      end
+
+      # DescribeDatabaseObjects返回参数结构体
+      class DescribeDatabaseObjectsResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Tables: <p>public 下的表和视图</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tables: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :Tables, :RequestId
+
+        def initialize(databaseid=nil, tables=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @Tables = tables
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          unless params['Tables'].nil?
+            @Tables = []
+            params['Tables'].each do |i|
+              databasetable_tmp = DatabaseTable.new
+              databasetable_tmp.deserialize(i)
+              @Tables << databasetable_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDatabaseQuota请求参数结构体
+      class DescribeDatabaseQuotaRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+
+        attr_accessor :ZoneId
+
+        def initialize(zoneid=nil)
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # DescribeDatabaseQuota返回参数结构体
+      class DescribeDatabaseQuotaResponse < TencentCloud::Common::AbstractModel
+        # @param Plan: <p>回显入参套餐。缺省 plan-free</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Plan: String
+        # @param Limit: <p>该套餐的库数上限。白名单 AppId 为 9007199254740991，表示不封顶</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Limit: Integer
+        # @param Used: <p>该 AppId 下未删除的库数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Used: Integer
+        # @param StorageQuotaMb: <p>套餐单库存储上限（MB）</p><p>默认值：100</p><p>Free 100、Pro 8192、Business 153600。</p>
+        # @type StorageQuotaMb: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Plan, :Limit, :Used, :StorageQuotaMb, :RequestId
+
+        def initialize(plan=nil, limit=nil, used=nil, storagequotamb=nil, requestid=nil)
+          @Plan = plan
+          @Limit = limit
+          @Used = used
+          @StorageQuotaMb = storagequotamb
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Plan = params['Plan']
+          @Limit = params['Limit']
+          @Used = params['Used']
+          @StorageQuotaMb = params['StorageQuotaMb']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDatabases请求参数结构体
+      class DescribeDatabasesRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param PageNumber: <p>页码，从 1 起。不传 PageSize 时被忽略</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页条数，1~100。不传则返回全部</p>
+        # @type PageSize: Integer
+        # @param Filters: <p>过滤条件。一个对象</p>
+        # @type Filters: :class:`Tencentcloud::Makers.v20261113.models.DatabaseFilter`
+
+        attr_accessor :ZoneId, :PageNumber, :PageSize, :Filters
+
+        def initialize(zoneid=nil, pagenumber=nil, pagesize=nil, filters=nil)
+          @ZoneId = zoneid
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @Filters = filters
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          unless params['Filters'].nil?
+            @Filters = DatabaseFilter.new
+            @Filters.deserialize(params['Filters'])
+          end
+        end
+      end
+
+      # DescribeDatabases返回参数结构体
+      class DescribeDatabasesResponse < TencentCloud::Common::AbstractModel
+        # @param Databases: <p>数据库列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Databases: Array
+        # @param TotalCount: <p>过滤后的总条数，忽略分页</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Databases, :TotalCount, :RequestId
+
+        def initialize(databases=nil, totalcount=nil, requestid=nil)
+          @Databases = databases
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Databases'].nil?
+            @Databases = []
+            params['Databases'].each do |i|
+              database_tmp = Database.new
+              database_tmp.deserialize(i)
+              @Databases << database_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end
@@ -1062,6 +2764,59 @@ module TencentCloud
         end
       end
 
+      # DescribeProjectDatabases请求参数结构体
+      class DescribeProjectDatabasesRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        # @type ProjectId: String
+
+        attr_accessor :ZoneId, :ProjectId
+
+        def initialize(zoneid=nil, projectid=nil)
+          @ZoneId = zoneid
+          @ProjectId = projectid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+        end
+      end
+
+      # DescribeProjectDatabases返回参数结构体
+      class DescribeProjectDatabasesResponse < TencentCloud::Common::AbstractModel
+        # @param Databases: <p>项目绑定的未删除数据库。</p><p>已绑定的库</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Databases: Array
+        # @param TotalCount: <p>匹配的总条数。</p><p>总条数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Databases, :TotalCount, :RequestId
+
+        def initialize(databases=nil, totalcount=nil, requestid=nil)
+          @Databases = databases
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Databases'].nil?
+            @Databases = []
+            params['Databases'].each do |i|
+              projectdatabase_tmp = ProjectDatabase.new
+              projectdatabase_tmp.deserialize(i)
+              @Databases << projectdatabase_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeProjectEnvs请求参数结构体
       class DescribeProjectEnvsRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -1202,6 +2957,248 @@ module TencentCloud
         end
       end
 
+      # DescribeTimingFunctionAnalysisData请求参数结构体
+      class DescribeTimingFunctionAnalysisDataRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，ISO 8601 带时区</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，ISO 8601 带时区</p>
+        # @type EndTime: String
+        # @param Interval: <p>时间粒度：min、5min、hour、day</p>
+        # @type Interval: String
+        # @param MetricNames: <p>指标名列表：function_requestCount、function_cpuCostTime、function_wallClockTime 及 p50/p90/p99 分位指标</p>
+        # @type MetricNames: Array
+        # @param Filters: <p>过滤条件列表</p>
+        # @type Filters: Array
+        # @param Area: <p>统计地域：global、mainland、overseas</p>
+        # @type Area: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param Env: <p>部署环境 slug</p>
+        # @type Env: String
+        # @param Hosts: <p>指定域名列表</p>
+        # @type Hosts: Array
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :Interval, :MetricNames, :Filters, :Area, :ProjectId, :Env, :Hosts
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, interval=nil, metricnames=nil, filters=nil, area=nil, projectid=nil, env=nil, hosts=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @Interval = interval
+          @MetricNames = metricnames
+          @Filters = filters
+          @Area = area
+          @ProjectId = projectid
+          @Env = env
+          @Hosts = hosts
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Interval = params['Interval']
+          @MetricNames = params['MetricNames']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              analysisfilter_tmp = AnalysisFilter.new
+              analysisfilter_tmp.deserialize(i)
+              @Filters << analysisfilter_tmp
+            end
+          end
+          @Area = params['Area']
+          @ProjectId = params['ProjectId']
+          @Env = params['Env']
+          @Hosts = params['Hosts']
+        end
+      end
+
+      # DescribeTimingFunctionAnalysisData返回参数结构体
+      class DescribeTimingFunctionAnalysisDataResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>边缘函数时序数据列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              l7analysisdataitem_tmp = L7AnalysisDataItem.new
+              l7analysisdataitem_tmp.deserialize(i)
+              @Data << l7analysisdataitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeTimingFunctionRequestCountData请求参数结构体
+      class DescribeTimingFunctionRequestCountDataRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，ISO 8601 带时区</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，ISO 8601 带时区</p>
+        # @type EndTime: String
+        # @param Interval: <p>时间粒度：min、5min、hour、day</p>
+        # @type Interval: String
+        # @param Area: <p>统计地域：global、mainland、overseas</p>
+        # @type Area: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param Env: <p>部署环境 slug</p>
+        # @type Env: String
+        # @param Hosts: <p>指定域名列表</p>
+        # @type Hosts: Array
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :Interval, :Area, :ProjectId, :Env, :Hosts
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, interval=nil, area=nil, projectid=nil, env=nil, hosts=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @Interval = interval
+          @Area = area
+          @ProjectId = projectid
+          @Env = env
+          @Hosts = hosts
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Interval = params['Interval']
+          @Area = params['Area']
+          @ProjectId = params['ProjectId']
+          @Env = params['Env']
+          @Hosts = params['Hosts']
+        end
+      end
+
+      # DescribeTimingFunctionRequestCountData返回参数结构体
+      class DescribeTimingFunctionRequestCountDataResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>总请求数/执行成功/执行异常三条曲线</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              groupedtypevalueitem_tmp = GroupedTypeValueItem.new
+              groupedtypevalueitem_tmp.deserialize(i)
+              @Data << groupedtypevalueitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeTimingL7StatusCategoryData请求参数结构体
+      class DescribeTimingL7StatusCategoryDataRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，ISO 8601 带时区</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，ISO 8601 带时区</p>
+        # @type EndTime: String
+        # @param Interval: <p>时间粒度：min、5min、hour、day</p>
+        # @type Interval: String
+        # @param Filters: <p>过滤条件列表</p>
+        # @type Filters: Array
+        # @param Area: <p>统计地域：global、mainland、overseas</p>
+        # @type Area: String
+        # @param ProjectId: <p>项目 ID，按单项目过滤</p>
+        # @type ProjectId: String
+        # @param Env: <p>部署环境 slug</p>
+        # @type Env: String
+        # @param Hosts: <p>指定域名列表（优先于 ProjectId 自动查域名）</p>
+        # @type Hosts: Array
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :Interval, :Filters, :Area, :ProjectId, :Env, :Hosts
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, interval=nil, filters=nil, area=nil, projectid=nil, env=nil, hosts=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @Interval = interval
+          @Filters = filters
+          @Area = area
+          @ProjectId = projectid
+          @Env = env
+          @Hosts = hosts
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Interval = params['Interval']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              analysisfilter_tmp = AnalysisFilter.new
+              analysisfilter_tmp.deserialize(i)
+              @Filters << analysisfilter_tmp
+            end
+          end
+          @Area = params['Area']
+          @ProjectId = params['ProjectId']
+          @Env = params['Env']
+          @Hosts = params['Hosts']
+        end
+      end
+
+      # DescribeTimingL7StatusCategoryData返回参数结构体
+      class DescribeTimingL7StatusCategoryDataResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>按状态码分类的 5 条时序曲线</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              groupedtypevalueitem_tmp = GroupedTypeValueItem.new
+              groupedtypevalueitem_tmp.deserialize(i)
+              @Data << groupedtypevalueitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeZoneCustomDomains请求参数结构体
       class DescribeZoneCustomDomainsRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -1260,6 +3257,66 @@ module TencentCloud
               zonedomain_tmp = ZoneDomain.new
               zonedomain_tmp.deserialize(i)
               @PagesDomains << zonedomain_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeZoneL7AnalysisData请求参数结构体
+      class DescribeZoneL7AnalysisDataRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param StartTime: <p>开始时间，ISO 8601 带时区，如 2026-12-08T15:00:00+08:00；跨度上限 32 天</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，ISO 8601 带时区</p>
+        # @type EndTime: String
+        # @param Interval: <p>时间粒度：min、5min、hour、day</p>
+        # @type Interval: String
+        # @param MetricNames: <p>指标名列表，如 l7Flow_flux、l7Flow_request、l7Flow_bandwidth</p>
+        # @type MetricNames: Array
+
+        attr_accessor :ZoneId, :StartTime, :EndTime, :Interval, :MetricNames
+
+        def initialize(zoneid=nil, starttime=nil, endtime=nil, interval=nil, metricnames=nil)
+          @ZoneId = zoneid
+          @StartTime = starttime
+          @EndTime = endtime
+          @Interval = interval
+          @MetricNames = metricnames
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @Interval = params['Interval']
+          @MetricNames = params['MetricNames']
+        end
+      end
+
+      # DescribeZoneL7AnalysisData返回参数结构体
+      class DescribeZoneL7AnalysisDataResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>L7 访问时序数据列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              l7analysisdataitem_tmp = L7AnalysisDataItem.new
+              l7analysisdataitem_tmp.deserialize(i)
+              @Data << l7analysisdataitem_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -1431,6 +3488,82 @@ module TencentCloud
         end
       end
 
+      # ExecuteDatabaseStatement请求参数结构体
+      class ExecuteDatabaseStatementRequest < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
+        # @type DatabaseId: String
+        # @param Scope: <p>仅支持 ADMIN，兼容历史小写 admin。</p>
+        # @type Scope: String
+        # @param SQL: <p>待执行 SQL，最长 10000 字符；控制台代执行，每条 15 秒、最多返回 200 行。</p>
+        # @type SQL: String
+        # @param Parameters: <p>绑定参数，JSON 数组字符串。使用时仅允许一条 SQL。</p>
+        # @type Parameters: String
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p>
+        # @type ZoneId: String
+
+        attr_accessor :DatabaseId, :Scope, :SQL, :Parameters, :ZoneId
+
+        def initialize(databaseid=nil, scope=nil, sql=nil, parameters=nil, zoneid=nil)
+          @DatabaseId = databaseid
+          @Scope = scope
+          @SQL = sql
+          @Parameters = parameters
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Scope = params['Scope']
+          @SQL = params['SQL']
+          @Parameters = params['Parameters']
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # ExecuteDatabaseStatement返回参数结构体
+      class ExecuteDatabaseStatementResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p>
+        # @type DatabaseId: String
+        # @param Scope: <p>实际执行范围，回显 ADMIN。</p>
+        # @type Scope: String
+        # @param Command: <p>最后一条语句的 PostgreSQL 命令标签。</p>
+        # @type Command: String
+        # @param RowCount: <p>最后一条语句影响或返回的行数。</p>
+        # @type RowCount: Integer
+        # @param Rows: <p>最后一条语句的行结果，JSON 数组字符串。</p>
+        # @type Rows: String
+        # @param Truncated: <p>最后一条语句的结果是否截断。</p>
+        # @type Truncated: Boolean
+        # @param Results: <p>逐条结果的 JSON 数组字符串；解码后的 Rows 是数组。</p>
+        # @type Results: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :Scope, :Command, :RowCount, :Rows, :Truncated, :Results, :RequestId
+
+        def initialize(databaseid=nil, scope=nil, command=nil, rowcount=nil, rows=nil, truncated=nil, results=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @Scope = scope
+          @Command = command
+          @RowCount = rowcount
+          @Rows = rows
+          @Truncated = truncated
+          @Results = results
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Scope = params['Scope']
+          @Command = params['Command']
+          @RowCount = params['RowCount']
+          @Rows = params['Rows']
+          @Truncated = params['Truncated']
+          @Results = params['Results']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 文件归属校验信息
       class FileVerification < TencentCloud::Common::AbstractModel
         # @param Path: <p>校验文件路径</p>
@@ -1475,6 +3608,40 @@ module TencentCloud
         end
       end
 
+      # 分组时序曲线（如状态码分类或执行状态）
+      class GroupedTypeValueItem < TencentCloud::Common::AbstractModel
+        # @param Type: <p>分组标识，如 1XX~5XX 或 total/ok/exception</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+        # @param Legend: <p>曲线图例名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Legend: String
+        # @param TypeValue: <p>该分组下的指标时序列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TypeValue: Array
+
+        attr_accessor :Type, :Legend, :TypeValue
+
+        def initialize(type=nil, legend=nil, typevalue=nil)
+          @Type = type
+          @Legend = legend
+          @TypeValue = typevalue
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Legend = params['Legend']
+          unless params['TypeValue'].nil?
+            @TypeValue = []
+            params['TypeValue'].each do |i|
+              metrictypevalue_tmp = MetricTypeValue.new
+              metrictypevalue_tmp.deserialize(i)
+              @TypeValue << metrictypevalue_tmp
+            end
+          end
+        end
+      end
+
       # HSTS 配置
       class HstsConfig < TencentCloud::Common::AbstractModel
         # @param Switch: <p>on 或 off</p>
@@ -1504,6 +3671,138 @@ module TencentCloud
           @MaxAge = params['MaxAge']
           @IncludeSubDomains = params['IncludeSubDomains']
           @Preload = params['Preload']
+        end
+      end
+
+      # L7 或边缘函数时序数据块
+      class L7AnalysisDataItem < TencentCloud::Common::AbstractModel
+        # @param TypeValue: <p>各指标时序数据列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TypeValue: Array
+
+        attr_accessor :TypeValue
+
+        def initialize(typevalue=nil)
+          @TypeValue = typevalue
+        end
+
+        def deserialize(params)
+          unless params['TypeValue'].nil?
+            @TypeValue = []
+            params['TypeValue'].each do |i|
+              metrictypevalue_tmp = MetricTypeValue.new
+              metrictypevalue_tmp.deserialize(i)
+              @TypeValue << metrictypevalue_tmp
+            end
+          end
+        end
+      end
+
+      # 单指标时序与汇总统计
+      class MetricTypeValue < TencentCloud::Common::AbstractModel
+        # @param MetricName: <p>指标名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MetricName: String
+        # @param Sum: <p>区间累计值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Sum: Float
+        # @param Max: <p>区间最大值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Max: Float
+        # @param Avg: <p>区间均值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Avg: Float
+        # @param Detail: <p>时序明细点</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Detail: Array
+
+        attr_accessor :MetricName, :Sum, :Max, :Avg, :Detail
+
+        def initialize(metricname=nil, sum=nil, max=nil, avg=nil, detail=nil)
+          @MetricName = metricname
+          @Sum = sum
+          @Max = max
+          @Avg = avg
+          @Detail = detail
+        end
+
+        def deserialize(params)
+          @MetricName = params['MetricName']
+          @Sum = params['Sum']
+          @Max = params['Max']
+          @Avg = params['Avg']
+          unless params['Detail'].nil?
+            @Detail = []
+            params['Detail'].each do |i|
+              timingdetail_tmp = TimingDetail.new
+              timingdetail_tmp.deserialize(i)
+              @Detail << timingdetail_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyDatabaseBinding请求参数结构体
+      class ModifyDatabaseBindingRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # @type DatabaseId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        # @type ProjectId: String
+        # @param Alias: <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。</p><p>新的环境变量前缀。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        # @type Alias: String
+
+        attr_accessor :ZoneId, :DatabaseId, :ProjectId, :Alias
+
+        def initialize(zoneid=nil, databaseid=nil, projectid=nil, _alias=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+          @ProjectId = projectid
+          @Alias = _alias
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+          @ProjectId = params['ProjectId']
+          @Alias = params['Alias']
+        end
+      end
+
+      # ModifyDatabaseBinding返回参数结构体
+      class ModifyDatabaseBindingResponse < TencentCloud::Common::AbstractModel
+        # @param BindingId: <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BindingId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param Alias: <p>绑定的环境变量前缀。</p><p>别名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Alias: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BindingId, :DatabaseId, :ProjectId, :Alias, :RequestId
+
+        def initialize(bindingid=nil, databaseid=nil, projectid=nil, _alias=nil, requestid=nil)
+          @BindingId = bindingid
+          @DatabaseId = databaseid
+          @ProjectId = projectid
+          @Alias = _alias
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BindingId = params['BindingId']
+          @DatabaseId = params['DatabaseId']
+          @ProjectId = params['ProjectId']
+          @Alias = params['Alias']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -1914,6 +4213,58 @@ module TencentCloud
         end
       end
 
+      # 项目已绑定的数据库
+      class ProjectDatabase < TencentCloud::Common::AbstractModel
+        # @param BindingId: <p>绑定记录 ID，pgbind- 开头</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BindingId: String
+        # @param DatabaseId: <p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Name: <p>数据库名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param DisplayName: <p>展示名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisplayName: String
+        # @param Status: <p>库状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param StorageOverLimit: <p>存储是否已超限被设为只读</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StorageOverLimit: Boolean
+        # @param Alias: <p>环境变量前缀</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Alias: String
+        # @param DataApiUrl: <p>Data API 地址。没有时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiUrl: String
+
+        attr_accessor :BindingId, :DatabaseId, :Name, :DisplayName, :Status, :StorageOverLimit, :Alias, :DataApiUrl
+
+        def initialize(bindingid=nil, databaseid=nil, name=nil, displayname=nil, status=nil, storageoverlimit=nil, _alias=nil, dataapiurl=nil)
+          @BindingId = bindingid
+          @DatabaseId = databaseid
+          @Name = name
+          @DisplayName = displayname
+          @Status = status
+          @StorageOverLimit = storageoverlimit
+          @Alias = _alias
+          @DataApiUrl = dataapiurl
+        end
+
+        def deserialize(params)
+          @BindingId = params['BindingId']
+          @DatabaseId = params['DatabaseId']
+          @Name = params['Name']
+          @DisplayName = params['DisplayName']
+          @Status = params['Status']
+          @StorageOverLimit = params['StorageOverLimit']
+          @Alias = params['Alias']
+          @DataApiUrl = params['DataApiUrl']
+        end
+      end
+
       # 项目最近一次部署
       class ProjectDeployment < TencentCloud::Common::AbstractModel
         # @param DeploymentId: <p>部署 ID</p>
@@ -2060,6 +4411,76 @@ module TencentCloud
         end
       end
 
+      # RevealDatabaseCredential请求参数结构体
+      class RevealDatabaseCredentialRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。库必须 READY</p>
+        # @type DatabaseId: String
+        # @param Scope: <p>凭据范围，仅接受 authenticator；缺省也是 authenticator。</p><p>只接受 authenticator。不传等同 authenticator</p>
+        # @type Scope: String
+
+        attr_accessor :ZoneId, :DatabaseId, :Scope
+
+        def initialize(zoneid=nil, databaseid=nil, scope=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+          @Scope = scope
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+          @Scope = params['Scope']
+        end
+      end
+
+      # RevealDatabaseCredential返回参数结构体
+      class RevealDatabaseCredentialResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param Scope: <p>固定为 authenticator。</p><p>固定 authenticator</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Scope: String
+        # @param PublishableKey: <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>pk_ 开头。台账里没有时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublishableKey: String
+        # @param SecretKey: <p>只在服务端使用，以 sk_ 开头；没有时不返回。</p><p>sk_ 开头。只能放服务端。台账里没有时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SecretKey: String
+        # @param DataApiHost: <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiHost: String
+        # @param DataApiUrl: <p>Data API 地址；不可用时不返回。</p><p>https://{DataApiHost}/rest/v1</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataApiUrl: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :Scope, :PublishableKey, :SecretKey, :DataApiHost, :DataApiUrl, :RequestId
+
+        def initialize(databaseid=nil, scope=nil, publishablekey=nil, secretkey=nil, dataapihost=nil, dataapiurl=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @Scope = scope
+          @PublishableKey = publishablekey
+          @SecretKey = secretkey
+          @DataApiHost = dataapihost
+          @DataApiUrl = dataapiurl
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @Scope = params['Scope']
+          @PublishableKey = params['PublishableKey']
+          @SecretKey = params['SecretKey']
+          @DataApiHost = params['DataApiHost']
+          @DataApiUrl = params['DataApiUrl']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # RevertDeployment请求参数结构体
       class RevertDeploymentRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -2101,6 +4522,54 @@ module TencentCloud
 
         def deserialize(params)
           @DeploymentId = params['DeploymentId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # RotateDatabaseCredential请求参数结构体
+      class RotateDatabaseCredentialRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。库必须处于 READY 状态。</p>
+        # @type DatabaseId: String
+        # @param CredentialType: <p>PUBLISHABLE_KEY：只轮换 PublishableKey；SECRET_KEY：只轮换 SecretKey；ALL：同时轮换两把。无默认值。</p>
+        # @type CredentialType: String
+
+        attr_accessor :ZoneId, :DatabaseId, :CredentialType
+
+        def initialize(zoneid=nil, databaseid=nil, credentialtype=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+          @CredentialType = credentialtype
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+          @CredentialType = params['CredentialType']
+        end
+      end
+
+      # RotateDatabaseCredential返回参数结构体
+      class RotateDatabaseCredentialResponse < TencentCloud::Common::AbstractModel
+        # @param DatabaseId: <p>已轮换密钥的数据库 ID。</p>
+        # @type DatabaseId: String
+        # @param CredentialType: <p>本次轮换的范围，与请求值一致。</p>
+        # @type CredentialType: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DatabaseId, :CredentialType, :RequestId
+
+        def initialize(databaseid=nil, credentialtype=nil, requestid=nil)
+          @DatabaseId = databaseid
+          @CredentialType = credentialtype
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DatabaseId = params['DatabaseId']
+          @CredentialType = params['CredentialType']
           @RequestId = params['RequestId']
         end
       end
@@ -2166,6 +4635,83 @@ module TencentCloud
           @Active = params['Active']
           @Expired = params['Expired']
           @CreatedOn = params['CreatedOn']
+        end
+      end
+
+      # 时序数据点
+      class TimingDetail < TencentCloud::Common::AbstractModel
+        # @param Timestamp: <p>Unix 秒时间戳</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Timestamp: Integer
+        # @param Value: <p>该时间点指标值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: Float
+
+        attr_accessor :Timestamp, :Value
+
+        def initialize(timestamp=nil, value=nil)
+          @Timestamp = timestamp
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Timestamp = params['Timestamp']
+          @Value = params['Value']
+        end
+      end
+
+      # UnbindDatabase请求参数结构体
+      class UnbindDatabaseRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        # @type ZoneId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # @type DatabaseId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        # @type ProjectId: String
+
+        attr_accessor :ZoneId, :DatabaseId, :ProjectId
+
+        def initialize(zoneid=nil, databaseid=nil, projectid=nil)
+          @ZoneId = zoneid
+          @DatabaseId = databaseid
+          @ProjectId = projectid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @DatabaseId = params['DatabaseId']
+          @ProjectId = params['ProjectId']
+        end
+      end
+
+      # UnbindDatabase返回参数结构体
+      class UnbindDatabaseResponse < TencentCloud::Common::AbstractModel
+        # @param BindingId: <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BindingId: String
+        # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DatabaseId: String
+        # @param ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BindingId, :DatabaseId, :ProjectId, :RequestId
+
+        def initialize(bindingid=nil, databaseid=nil, projectid=nil, requestid=nil)
+          @BindingId = bindingid
+          @DatabaseId = databaseid
+          @ProjectId = projectid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BindingId = params['BindingId']
+          @DatabaseId = params['DatabaseId']
+          @ProjectId = params['ProjectId']
+          @RequestId = params['RequestId']
         end
       end
 

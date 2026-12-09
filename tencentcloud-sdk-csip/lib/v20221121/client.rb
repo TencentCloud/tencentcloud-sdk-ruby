@@ -17031,6 +17031,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 保存CLS投递规则
+
+        # @param request: Request instance for ModifyLogAnalysisCLSDeliveryDetail.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLogAnalysisCLSDeliveryDetailRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLogAnalysisCLSDeliveryDetailResponse`
+        def ModifyLogAnalysisCLSDeliveryDetail(request)
+          body = send_request('ModifyLogAnalysisCLSDeliveryDetail', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLogAnalysisCLSDeliveryDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改 CSC 异常登录自定义白名单，全量覆盖保存（未传字段视为清空）。本接口不触发历史告警回扫；查重时排除自身；规则不存在返回 ResourceNotFound。
 
         # @param request: Request instance for ModifyLoginWhiteCustomEDR.

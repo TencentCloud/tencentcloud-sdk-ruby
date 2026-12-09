@@ -17,6 +17,78 @@
 module TencentCloud
   module Cloudapp
     module V20220530
+      # DescribeCloudappLicense请求参数结构体
+      class DescribeCloudappLicenseRequest < TencentCloud::Common::AbstractModel
+        # @param CloudappId: <p>云应用实例 ID</p>
+        # @type CloudappId: String
+
+        attr_accessor :CloudappId
+
+        def initialize(cloudappid=nil)
+          @CloudappId = cloudappid
+        end
+
+        def deserialize(params)
+          @CloudappId = params['CloudappId']
+        end
+      end
+
+      # DescribeCloudappLicense返回参数结构体
+      class DescribeCloudappLicenseResponse < TencentCloud::Common::AbstractModel
+        # @param MainLicense: <p>主商品 License 信息</p>
+        # @type MainLicense: :class:`Tencentcloud::Cloudapp.v20220530.models.License`
+        # @param AdditionLicenseList: <p>增购项 License 信息</p>
+        # @type AdditionLicenseList: Array
+        # @param DosageItems: <p>按量计费项信息</p>
+        # @type DosageItems: Array
+        # @param ResourcePacks: <p>资源包信息</p>
+        # @type ResourcePacks: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :MainLicense, :AdditionLicenseList, :DosageItems, :ResourcePacks, :RequestId
+
+        def initialize(mainlicense=nil, additionlicenselist=nil, dosageitems=nil, resourcepacks=nil, requestid=nil)
+          @MainLicense = mainlicense
+          @AdditionLicenseList = additionlicenselist
+          @DosageItems = dosageitems
+          @ResourcePacks = resourcepacks
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['MainLicense'].nil?
+            @MainLicense = License.new
+            @MainLicense.deserialize(params['MainLicense'])
+          end
+          unless params['AdditionLicenseList'].nil?
+            @AdditionLicenseList = []
+            params['AdditionLicenseList'].each do |i|
+              license_tmp = License.new
+              license_tmp.deserialize(i)
+              @AdditionLicenseList << license_tmp
+            end
+          end
+          unless params['DosageItems'].nil?
+            @DosageItems = []
+            params['DosageItems'].each do |i|
+              dosageinfo_tmp = DosageInfo.new
+              dosageinfo_tmp.deserialize(i)
+              @DosageItems << dosageinfo_tmp
+            end
+          end
+          unless params['ResourcePacks'].nil?
+            @ResourcePacks = []
+            params['ResourcePacks'].each do |i|
+              resourcepacklicense_tmp = ResourcePackLicense.new
+              resourcepacklicense_tmp.deserialize(i)
+              @ResourcePacks << resourcepacklicense_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeLicense请求参数结构体
       class DescribeLicenseRequest < TencentCloud::Common::AbstractModel
         # @param Filters: 可选过滤器
@@ -77,6 +149,93 @@ module TencentCloud
         def deserialize(params)
           @Name = params['Name']
           @Value = params['Value']
+        end
+      end
+
+      # 按量计费推量数据属性
+      class DosageAttribute < TencentCloud::Common::AbstractModel
+        # @param AttributeKey: <p>属性 KEY</p>
+        # @type AttributeKey: String
+        # @param AttributeValue: <p>属性值</p>
+        # @type AttributeValue: String
+
+        attr_accessor :AttributeKey, :AttributeValue
+
+        def initialize(attributekey=nil, attributevalue=nil)
+          @AttributeKey = attributekey
+          @AttributeValue = attributevalue
+        end
+
+        def deserialize(params)
+          @AttributeKey = params['AttributeKey']
+          @AttributeValue = params['AttributeValue']
+        end
+      end
+
+      # 按量计费推量数据
+      class DosageData < TencentCloud::Common::AbstractModel
+        # @param DosageId: <p>用量唯一ID，用来标识唯一一条用量</p>
+        # @type DosageId: String
+        # @param Dosage: <p>用量值（长整型数值）。需要小数数值时，可按用量单位缩放(小时-&gt;秒)，或者按10^8放大。dosage&gt;=0</p>
+        # @type Dosage: Integer
+        # @param StartTime: <p>开始时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p>
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p><p>如果是时长类型用量，Dosage取值需和 EndTime、StartTime的间隔时间保持一致，即满足 Dosage = EndTime - StartTime。EndTime不能低于计量的时间窗口</p>
+        # @type EndTime: String
+        # @param Attributes: <p>推量数据属性</p>
+        # @type Attributes: Array
+
+        attr_accessor :DosageId, :Dosage, :StartTime, :EndTime, :Attributes
+
+        def initialize(dosageid=nil, dosage=nil, starttime=nil, endtime=nil, attributes=nil)
+          @DosageId = dosageid
+          @Dosage = dosage
+          @StartTime = starttime
+          @EndTime = endtime
+          @Attributes = attributes
+        end
+
+        def deserialize(params)
+          @DosageId = params['DosageId']
+          @Dosage = params['Dosage']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          unless params['Attributes'].nil?
+            @Attributes = []
+            params['Attributes'].each do |i|
+              dosageattribute_tmp = DosageAttribute.new
+              dosageattribute_tmp.deserialize(i)
+              @Attributes << dosageattribute_tmp
+            end
+          end
+        end
+      end
+
+      # 按量计费开通信息
+      class DosageInfo < TencentCloud::Common::AbstractModel
+        # @param DosageType: <p>推量参数</p>
+        # @type DosageType: String
+        # @param Status: <p>按量计费项状态</p>
+        # @type Status: String
+        # @param ActivationDate: <p>按量计费项激活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+        # @type ActivationDate: String
+        # @param DeactivationDate: <p>按量计费项失活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+        # @type DeactivationDate: String
+
+        attr_accessor :DosageType, :Status, :ActivationDate, :DeactivationDate
+
+        def initialize(dosagetype=nil, status=nil, activationdate=nil, deactivationdate=nil)
+          @DosageType = dosagetype
+          @Status = status
+          @ActivationDate = activationdate
+          @DeactivationDate = deactivationdate
+        end
+
+        def deserialize(params)
+          @DosageType = params['DosageType']
+          @Status = params['Status']
+          @ActivationDate = params['ActivationDate']
+          @DeactivationDate = params['DeactivationDate']
         end
       end
 
@@ -321,6 +480,49 @@ module TencentCloud
         end
       end
 
+      # 资源包license信息
+      class ResourcePackLicense < TencentCloud::Common::AbstractModel
+        # @param LicenseId: <p>licenseID</p>
+        # @type LicenseId: String
+        # @param ActivationDate: <p>激活时间</p>
+        # @type ActivationDate: String
+        # @param ExpirationDate: <p>过期时间</p>
+        # @type ExpirationDate: String
+        # @param Status: <p>license状态</p><p>枚举值：</p><ul><li>Active： 已激活</li><li>Expired： 已过期</li><li>Isolated： 已隔离</li><li>Destroyed： 已销毁</li></ul>
+        # @type Status: String
+        # @param AuthorizedSpecification: <p>license规格</p>
+        # @type AuthorizedSpecification: Array
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+
+        attr_accessor :LicenseId, :ActivationDate, :ExpirationDate, :Status, :AuthorizedSpecification, :ResourceId
+
+        def initialize(licenseid=nil, activationdate=nil, expirationdate=nil, status=nil, authorizedspecification=nil, resourceid=nil)
+          @LicenseId = licenseid
+          @ActivationDate = activationdate
+          @ExpirationDate = expirationdate
+          @Status = status
+          @AuthorizedSpecification = authorizedspecification
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @LicenseId = params['LicenseId']
+          @ActivationDate = params['ActivationDate']
+          @ExpirationDate = params['ExpirationDate']
+          @Status = params['Status']
+          unless params['AuthorizedSpecification'].nil?
+            @AuthorizedSpecification = []
+            params['AuthorizedSpecification'].each do |i|
+              saleparam_tmp = SaleParam.new
+              saleparam_tmp.deserialize(i)
+              @AuthorizedSpecification << saleparam_tmp
+            end
+          end
+          @ResourceId = params['ResourceId']
+        end
+      end
+
       # 表示商品 SKU 的单个售卖参数
       class SaleParam < TencentCloud::Common::AbstractModel
         # @param ParamKey: <p>售卖参数标识</p>
@@ -378,6 +580,57 @@ module TencentCloud
           @ModuleKey = params['ModuleKey']
           @ModuleName = params['ModuleName']
           @ParamUnit = params['ParamUnit']
+        end
+      end
+
+      # SendMeasures请求参数结构体
+      class SendMeasuresRequest < TencentCloud::Common::AbstractModel
+        # @param CloudappId: <p>云应用实例 ID</p>
+        # @type CloudappId: String
+        # @param ReportDate: <p>用量推送时间</p>
+        # @type ReportDate: String
+        # @param DosageList: <p>用量明细列表</p>
+        # @type DosageList: Array
+        # @param DosageType: <p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>
+        # @type DosageType: String
+
+        attr_accessor :CloudappId, :ReportDate, :DosageList, :DosageType
+
+        def initialize(cloudappid=nil, reportdate=nil, dosagelist=nil, dosagetype=nil)
+          @CloudappId = cloudappid
+          @ReportDate = reportdate
+          @DosageList = dosagelist
+          @DosageType = dosagetype
+        end
+
+        def deserialize(params)
+          @CloudappId = params['CloudappId']
+          @ReportDate = params['ReportDate']
+          unless params['DosageList'].nil?
+            @DosageList = []
+            params['DosageList'].each do |i|
+              dosagedata_tmp = DosageData.new
+              dosagedata_tmp.deserialize(i)
+              @DosageList << dosagedata_tmp
+            end
+          end
+          @DosageType = params['DosageType']
+        end
+      end
+
+      # SendMeasures返回参数结构体
+      class SendMeasuresResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
         end
       end
 

@@ -7249,11 +7249,11 @@ module TencentCloud
 
       # DescribeAreaBillBandwidthAndFluxList请求参数结构体
       class DescribeAreaBillBandwidthAndFluxListRequest < TencentCloud::Common::AbstractModel
-        # @param StartTime: 起始时间点，格式为yyyy-mm-dd HH:MM:SS。
+        # @param StartTime: <p>起始时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
         # @type StartTime: String
-        # @param EndTime: 结束时间点，格式为yyyy-mm-dd HH:MM:SS，起始和结束时间跨度不支持超过1天。
+        # @param EndTime: <p>结束时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。起始和结束时间跨度不支持超过1天。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
         # @type EndTime: String
-        # @param PlayDomains: 直播播放域名，若不填，表示总体数据。
+        # @param PlayDomains: <p>直播播放域名，若不填，表示总体数据。</p>
         # @type PlayDomains: Array
 
         attr_accessor :StartTime, :EndTime, :PlayDomains
@@ -7273,7 +7273,7 @@ module TencentCloud
 
       # DescribeAreaBillBandwidthAndFluxList返回参数结构体
       class DescribeAreaBillBandwidthAndFluxListResponse < TencentCloud::Common::AbstractModel
-        # @param DataInfoList: 明细数据信息。
+        # @param DataInfoList: <p>明细数据信息。</p>
         # @type DataInfoList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

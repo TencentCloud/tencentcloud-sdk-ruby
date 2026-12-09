@@ -29,6 +29,30 @@ module TencentCloud
         end
 
 
+        # 把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。
+
+        # @param request: Request instance for BindDatabase.
+        # @type request: :class:`Tencentcloud::makers::V20261113::BindDatabaseRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::BindDatabaseResponse`
+        def BindDatabase(request)
+          body = send_request('BindDatabase', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BindDatabaseResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
 
         # @param request: Request instance for BlockProject.
@@ -63,6 +87,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CancelDeploymentResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。
+
+        # @param request: Request instance for CreateDatabase.
+        # @type request: :class:`Tencentcloud::makers::V20261113::CreateDatabaseRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::CreateDatabaseResponse`
+        def CreateDatabase(request)
+          body = send_request('CreateDatabase', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateDatabaseResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -173,6 +221,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。
+
+        # @param request: Request instance for DeleteDatabase.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DeleteDatabaseRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DeleteDatabaseResponse`
+        def DeleteDatabase(request)
+          body = send_request('DeleteDatabase', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteDatabaseResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除项目。进行中的构建会阻止删除。
 
         # @param request: Request instance for DeleteProject.
@@ -269,6 +341,102 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。
+
+        # @param request: Request instance for DescribeAgentMetricsByZone.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeAgentMetricsByZoneRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeAgentMetricsByZoneResponse`
+        def DescribeAgentMetricsByZone(request)
+          body = send_request('DescribeAgentMetricsByZone', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAgentMetricsByZoneResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。
+
+        # @param request: Request instance for DescribeBlobStats.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeBlobStatsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeBlobStatsResponse`
+        def DescribeBlobStats(request)
+          body = send_request('DescribeBlobStats', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeBlobStatsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+
+        # @param request: Request instance for DescribeCloudFunctionMetrics.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeCloudFunctionMetricsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeCloudFunctionMetricsResponse`
+        def DescribeCloudFunctionMetrics(request)
+          body = send_request('DescribeCloudFunctionMetrics', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCloudFunctionMetricsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+
+        # @param request: Request instance for DescribeCloudFunctionProjectRequestCount.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeCloudFunctionProjectRequestCountRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeCloudFunctionProjectRequestCountResponse`
+        def DescribeCloudFunctionProjectRequestCount(request)
+          body = send_request('DescribeCloudFunctionProjectRequestCount', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCloudFunctionProjectRequestCountResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取上传制品用的 COS 桶、地域、目标路径和临时密钥。
 
         # @param request: Request instance for DescribeCosTempToken.
@@ -279,6 +447,126 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeCosTempTokenResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 列出某库已绑定的项目，按绑定时间降序。
+
+        # @param request: Request instance for DescribeDatabaseBindings.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseBindingsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseBindingsResponse`
+        def DescribeDatabaseBindings(request)
+          body = send_request('DescribeDatabaseBindings', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDatabaseBindingsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。
+
+        # @param request: Request instance for DescribeDatabaseDetail.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseDetailRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseDetailResponse`
+        def DescribeDatabaseDetail(request)
+          body = send_request('DescribeDatabaseDetail', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDatabaseDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 列出 public 下的表和视图。库必须 READY。
+
+        # @param request: Request instance for DescribeDatabaseObjects.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseObjectsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseObjectsResponse`
+        def DescribeDatabaseObjects(request)
+          body = send_request('DescribeDatabaseObjects', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDatabaseObjectsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。
+
+        # @param request: Request instance for DescribeDatabaseQuota.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseQuotaRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeDatabaseQuotaResponse`
+        def DescribeDatabaseQuota(request)
+          body = send_request('DescribeDatabaseQuota', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDatabaseQuotaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。
+
+        # @param request: Request instance for DescribeDatabases.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeDatabasesRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeDatabasesResponse`
+        def DescribeDatabases(request)
+          body = send_request('DescribeDatabases', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDatabasesResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -365,6 +653,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
+
+        # @param request: Request instance for DescribeProjectDatabases.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeProjectDatabasesRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeProjectDatabasesResponse`
+        def DescribeProjectDatabases(request)
+          body = send_request('DescribeProjectDatabases', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeProjectDatabasesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询项目环境变量。不传 Env 时返回全部作用域。
 
         # @param request: Request instance for DescribeProjectEnvs.
@@ -413,6 +725,78 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。
+
+        # @param request: Request instance for DescribeTimingFunctionAnalysisData.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeTimingFunctionAnalysisDataRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeTimingFunctionAnalysisDataResponse`
+        def DescribeTimingFunctionAnalysisData(request)
+          body = send_request('DescribeTimingFunctionAnalysisData', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeTimingFunctionAnalysisDataResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+
+        # @param request: Request instance for DescribeTimingFunctionRequestCountData.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeTimingFunctionRequestCountDataRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeTimingFunctionRequestCountDataResponse`
+        def DescribeTimingFunctionRequestCountData(request)
+          body = send_request('DescribeTimingFunctionRequestCountData', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeTimingFunctionRequestCountDataResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。
+
+        # @param request: Request instance for DescribeTimingL7StatusCategoryData.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeTimingL7StatusCategoryDataRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeTimingL7StatusCategoryDataResponse`
+        def DescribeTimingL7StatusCategoryData(request)
+          body = send_request('DescribeTimingL7StatusCategoryData', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeTimingL7StatusCategoryDataResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询项目在站点下的自定义域名和预设域名。
 
         # @param request: Request instance for DescribeZoneCustomDomains.
@@ -423,6 +807,78 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeZoneCustomDomainsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。
+
+        # @param request: Request instance for DescribeZoneL7AnalysisData.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeZoneL7AnalysisDataRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeZoneL7AnalysisDataResponse`
+        def DescribeZoneL7AnalysisData(request)
+          body = send_request('DescribeZoneL7AnalysisData', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeZoneL7AnalysisDataResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。
+
+        # @param request: Request instance for ExecuteDatabaseStatement.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ExecuteDatabaseStatementRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ExecuteDatabaseStatementResponse`
+        def ExecuteDatabaseStatement(request)
+          body = send_request('ExecuteDatabaseStatement', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ExecuteDatabaseStatementResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。
+
+        # @param request: Request instance for ModifyDatabaseBinding.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ModifyDatabaseBindingRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ModifyDatabaseBindingResponse`
+        def ModifyDatabaseBinding(request)
+          body = send_request('ModifyDatabaseBinding', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyDatabaseBindingResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -509,6 +965,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+
+        # @param request: Request instance for RevealDatabaseCredential.
+        # @type request: :class:`Tencentcloud::makers::V20261113::RevealDatabaseCredentialRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::RevealDatabaseCredentialResponse`
+        def RevealDatabaseCredential(request)
+          body = send_request('RevealDatabaseCredential', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = RevealDatabaseCredentialResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
 
         # @param request: Request instance for RevertDeployment.
@@ -519,6 +999,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = RevertDeploymentResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。
+
+        # @param request: Request instance for RotateDatabaseCredential.
+        # @type request: :class:`Tencentcloud::makers::V20261113::RotateDatabaseCredentialRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::RotateDatabaseCredentialResponse`
+        def RotateDatabaseCredential(request)
+          body = send_request('RotateDatabaseCredential', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = RotateDatabaseCredentialResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。
+
+        # @param request: Request instance for UnbindDatabase.
+        # @type request: :class:`Tencentcloud::makers::V20261113::UnbindDatabaseRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::UnbindDatabaseResponse`
+        def UnbindDatabase(request)
+          body = send_request('UnbindDatabase', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UnbindDatabaseResponse.new
             model.deserialize(response['Response'])
             model
           else
