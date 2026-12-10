@@ -569,10 +569,10 @@ module TencentCloud
 
         attr_accessor :InstanceKey, :ServiceName, :OperationNameFilter, :ExceptionFilter, :ErrorCodeFilter, :EventEnable, :UrlConvergenceSwitch, :UrlConvergenceThreshold, :UrlConvergence, :UrlExclude, :IsRelatedLog, :LogSource, :LogSet, :LogTopicID, :SnapshotEnable, :SnapshotTimeout, :AgentEnable, :InstrumentList, :TraceSquash, :AgentIgnoreOperation, :EnableSecurityConfig, :IsSqlInjectionAnalysis, :IsInstrumentationVulnerabilityScan, :IsRemoteCommandExecutionAnalysis, :IsMemoryHijackingAnalysis, :IsDeleteAnyFileAnalysis, :IsReadAnyFileAnalysis, :IsUploadAnyFileAnalysis, :IsIncludeAnyFileAnalysis, :IsDirectoryTraversalAnalysis, :IsTemplateEngineInjectionAnalysis, :IsScriptEngineInjectionAnalysis, :IsExpressionInjectionAnalysis, :IsJndiInjectionAnalysis, :IsJniInjectionAnalysis, :IsWebshellBackdoorAnalysis, :IsDeserializationAnalysis, :EnableDashboardConfig, :IsRelatedDashboard, :DashboardTopicID, :DisableMemoryUsed, :DisableCpuUsed, :DbStatementParametersEnabled, :SlowSQLThresholds, :EnableDesensitizationRule, :DesensitizationRule, :AutoProfilingConfig, :EnableThresholdConfig, :ErrRateThreshold, :ResponseDurationWarningThreshold, :UseDefaultFuseConfig, :IsJNDIInjectionAnalysis, :IsJNIInjectionAnalysis
         extend Gem::Deprecate
-        deprecate :IsJndiInjectionAnalysis, :none, 2026, 11
-        deprecate :IsJndiInjectionAnalysis=, :none, 2026, 11
-        deprecate :IsJniInjectionAnalysis, :none, 2026, 11
-        deprecate :IsJniInjectionAnalysis=, :none, 2026, 11
+        deprecate :IsJndiInjectionAnalysis, :none, 2026, 12
+        deprecate :IsJndiInjectionAnalysis=, :none, 2026, 12
+        deprecate :IsJniInjectionAnalysis, :none, 2026, 12
+        deprecate :IsJniInjectionAnalysis=, :none, 2026, 12
 
         def initialize(instancekey=nil, servicename=nil, operationnamefilter=nil, exceptionfilter=nil, errorcodefilter=nil, eventenable=nil, urlconvergenceswitch=nil, urlconvergencethreshold=nil, urlconvergence=nil, urlexclude=nil, isrelatedlog=nil, logsource=nil, logset=nil, logtopicid=nil, snapshotenable=nil, snapshottimeout=nil, agentenable=nil, instrumentlist=nil, tracesquash=nil, agentignoreoperation=nil, enablesecurityconfig=nil, issqlinjectionanalysis=nil, isinstrumentationvulnerabilityscan=nil, isremotecommandexecutionanalysis=nil, ismemoryhijackinganalysis=nil, isdeleteanyfileanalysis=nil, isreadanyfileanalysis=nil, isuploadanyfileanalysis=nil, isincludeanyfileanalysis=nil, isdirectorytraversalanalysis=nil, istemplateengineinjectionanalysis=nil, isscriptengineinjectionanalysis=nil, isexpressioninjectionanalysis=nil, iswebshellbackdooranalysis=nil, isdeserializationanalysis=nil, enabledashboardconfig=nil, isrelateddashboard=nil, dashboardtopicid=nil, disablememoryused=nil, disablecpuused=nil, dbstatementparametersenabled=nil, slowsqlthresholds=nil, enabledesensitizationrule=nil, desensitizationrule=nil, autoprofilingconfig=nil, enablethresholdconfig=nil, errratethreshold=nil, responsedurationwarningthreshold=nil, usedefaultfuseconfig=nil, isjndiinjectionanalysis=nil, isjniinjectionanalysis=nil)
           @InstanceKey = instancekey
@@ -1347,8 +1347,8 @@ module TencentCloud
 
         attr_accessor :Region, :InstanceID, :InstanceId
         extend Gem::Deprecate
-        deprecate :InstanceID, :none, 2026, 11
-        deprecate :InstanceID=, :none, 2026, 11
+        deprecate :InstanceID, :none, 2026, 12
+        deprecate :InstanceID=, :none, 2026, 12
 
         def initialize(region=nil, instanceid=nil)
           @Region = region
@@ -1370,8 +1370,8 @@ module TencentCloud
 
         attr_accessor :Series, :YAxis
         extend Gem::Deprecate
-        deprecate :YAxis, :none, 2026, 11
-        deprecate :YAxis=, :none, 2026, 11
+        deprecate :YAxis, :none, 2026, 12
+        deprecate :YAxis=, :none, 2026, 12
 
         def initialize(series=nil, yaxis=nil)
           @Series = series
@@ -1444,8 +1444,8 @@ module TencentCloud
 
         attr_accessor :Name, :Description, :TraceDuration, :Tags, :SpanDailyCounters, :PayMode, :Free
         extend Gem::Deprecate
-        deprecate :SpanDailyCounters, :none, 2026, 11
-        deprecate :SpanDailyCounters=, :none, 2026, 11
+        deprecate :SpanDailyCounters, :none, 2026, 12
+        deprecate :SpanDailyCounters=, :none, 2026, 12
 
         def initialize(name=nil, description=nil, traceduration=nil, tags=nil, spandailycounters=nil, paymode=nil, free=nil)
           @Name = name
@@ -1740,8 +1740,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :AgentType, :NetworkMode, :LanguageEnvironment, :ReportMethod
         extend Gem::Deprecate
-        deprecate :ReportMethod, :none, 2026, 11
-        deprecate :ReportMethod=, :none, 2026, 11
+        deprecate :ReportMethod, :none, 2026, 12
+        deprecate :ReportMethod=, :none, 2026, 12
 
         def initialize(instanceid=nil, agenttype=nil, networkmode=nil, languageenvironment=nil, reportmethod=nil)
           @InstanceId = instanceid
@@ -3956,18 +3956,21 @@ module TencentCloud
         # @type InstanceId: String
         # @param PeerId: <p>关联的产品实例ID</p>
         # @type PeerId: String
+        # @param PeerRegion: <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+        # @type PeerRegion: String
         # @param Topic: <p>CKafka消息主题</p>
         # @type Topic: String
         # @param MetricTopic: <p>Ckafka消息主题</p>
         # @type MetricTopic: String
 
-        attr_accessor :ProductName, :Status, :InstanceId, :PeerId, :Topic, :MetricTopic
+        attr_accessor :ProductName, :Status, :InstanceId, :PeerId, :PeerRegion, :Topic, :MetricTopic
 
-        def initialize(productname=nil, status=nil, instanceid=nil, peerid=nil, topic=nil, metrictopic=nil)
+        def initialize(productname=nil, status=nil, instanceid=nil, peerid=nil, peerregion=nil, topic=nil, metrictopic=nil)
           @ProductName = productname
           @Status = status
           @InstanceId = instanceid
           @PeerId = peerid
+          @PeerRegion = peerregion
           @Topic = topic
           @MetricTopic = metrictopic
         end
@@ -3977,6 +3980,7 @@ module TencentCloud
           @Status = params['Status']
           @InstanceId = params['InstanceId']
           @PeerId = params['PeerId']
+          @PeerRegion = params['PeerRegion']
           @Topic = params['Topic']
           @MetricTopic = params['MetricTopic']
         end
@@ -4762,10 +4766,10 @@ module TencentCloud
 
         attr_accessor :ServiceID, :InstanceKey, :AppID, :CreateUIN, :ServiceName, :ServiceDescription, :Region, :Tags, :InstanceName, :EnableThresholdConfig, :ErrRateThreshold, :ResponseDurationWarningThreshold, :AppId, :CreateUin
         extend Gem::Deprecate
-        deprecate :AppID, :none, 2026, 11
-        deprecate :AppID=, :none, 2026, 11
-        deprecate :CreateUIN, :none, 2026, 11
-        deprecate :CreateUIN=, :none, 2026, 11
+        deprecate :AppID, :none, 2026, 12
+        deprecate :AppID=, :none, 2026, 12
+        deprecate :CreateUIN, :none, 2026, 12
+        deprecate :CreateUIN=, :none, 2026, 12
 
         def initialize(serviceid=nil, instancekey=nil, servicename=nil, servicedescription=nil, region=nil, tags=nil, instancename=nil, enablethresholdconfig=nil, errratethreshold=nil, responsedurationwarningthreshold=nil, appid=nil, createuin=nil)
           @ServiceID = serviceid
@@ -5336,8 +5340,8 @@ module TencentCloud
 
         attr_accessor :ErrRate, :Kind, :Name, :Weight, :Color, :Duration, :Qps, :Type, :Id, :Size, :IsModule, :Position, :Tags, :CanDrillDown, :Resource, :NodeView, :ConsumerDuration, :ConsumerErrRate, :ConsumerQps, :ServiceId, :ReqCnt, :ConsumerReqCnt, :ServiceID
         extend Gem::Deprecate
-        deprecate :ServiceId, :none, 2026, 11
-        deprecate :ServiceId=, :none, 2026, 11
+        deprecate :ServiceId, :none, 2026, 12
+        deprecate :ServiceId=, :none, 2026, 12
 
         def initialize(errrate=nil, kind=nil, name=nil, weight=nil, color=nil, duration=nil, qps=nil, type=nil, id=nil, size=nil, ismodule=nil, position=nil, tags=nil, candrilldown=nil, resource=nil, nodeview=nil, consumerduration=nil, consumererrrate=nil, consumerqps=nil, reqcnt=nil, consumerreqcnt=nil, serviceid=nil)
           @ErrRate = errrate

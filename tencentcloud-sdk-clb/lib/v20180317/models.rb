@@ -72,19 +72,23 @@ module TencentCloud
         # @type SourceModel: String
         # @param TargetModel: <p>目标模型名（重写规则的 value）。</p><p>长度 1-255 字符；必须是已关联到该模型路由实例的模型（含 IntentRouter/* 也需先通过 AssociateModels 关联）。</p><p>不允许使用 <code>default</code>；不允许与 SourceModel 相同（大小写不敏感）。</p><p>特殊值 __reject__：仅 SourceModel=default 时可用，表示未指定模型的请求（未传、为空或 ModelRouter/auto）不走 L1 路由，直接拒绝（HTTP 400）。</p>
         # @type TargetModel: String
+        # @param Capability: <p>模型输出模态。不填写时默认为 chat。</p>
+        # @type Capability: String
 
-        attr_accessor :ModelRouterId, :SourceModel, :TargetModel
+        attr_accessor :ModelRouterId, :SourceModel, :TargetModel, :Capability
 
-        def initialize(modelrouterid=nil, sourcemodel=nil, targetmodel=nil)
+        def initialize(modelrouterid=nil, sourcemodel=nil, targetmodel=nil, capability=nil)
           @ModelRouterId = modelrouterid
           @SourceModel = sourcemodel
           @TargetModel = targetmodel
+          @Capability = capability
         end
 
         def deserialize(params)
           @ModelRouterId = params['ModelRouterId']
           @SourceModel = params['SourceModel']
           @TargetModel = params['TargetModel']
+          @Capability = params['Capability']
         end
       end
 
@@ -3074,7 +3078,7 @@ module TencentCloud
         # @type ImageConfig: :class:`Tencentcloud::Clb.v20180317.models.ImageConfig`
         # @param RealtimeConfig: <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
         # @type RealtimeConfig: :class:`Tencentcloud::Clb.v20180317.models.RealtimeConfig`
-        # @param InferenceTimeoutSeconds: <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        # @param InferenceTimeoutSeconds: <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
         # @type InferenceTimeoutSeconds: Integer
 
         attr_accessor :ModelRouterType, :BudgetId, :CertId, :ClusterInfo, :ModelRouterName, :NetworkType, :Port, :RateLimitConfig, :RouterSetting, :Schema, :SubnetId, :Tags, :VpcId, :ModelRouterBillingConfig, :ClientToken, :EipAddressId, :Bandwidth, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RealtimeConfig, :InferenceTimeoutSeconds
@@ -6411,17 +6415,21 @@ module TencentCloud
         # @type ModelRouterId: String
         # @param SourceModel: <p>选填，按源模型名精确过滤（大小写敏感）。</p><p>长度 1-255 字符；不传则返回该实例的全部重写规则；命中至多 1 条；未命中返回空列表（不报错）。</p>
         # @type SourceModel: String
+        # @param Capability: <p>模型输出模态。不填写时默认为 chat。</p>
+        # @type Capability: String
 
-        attr_accessor :ModelRouterId, :SourceModel
+        attr_accessor :ModelRouterId, :SourceModel, :Capability
 
-        def initialize(modelrouterid=nil, sourcemodel=nil)
+        def initialize(modelrouterid=nil, sourcemodel=nil, capability=nil)
           @ModelRouterId = modelrouterid
           @SourceModel = sourcemodel
+          @Capability = capability
         end
 
         def deserialize(params)
           @ModelRouterId = params['ModelRouterId']
           @SourceModel = params['SourceModel']
+          @Capability = params['Capability']
         end
       end
 
@@ -12324,7 +12332,7 @@ module TencentCloud
         # @type RealtimeConfig: :class:`Tencentcloud::Clb.v20180317.models.RealtimeConfig`
         # @param QoSConfig: <p>QoS配置</p>
         # @type QoSConfig: :class:`Tencentcloud::Clb.v20180317.models.QoSConfig`
-        # @param InferenceTimeoutSeconds: <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        # @param InferenceTimeoutSeconds: <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
         # @type InferenceTimeoutSeconds: Integer
 
         attr_accessor :ModelRouterId, :CertId, :ModelRouterName, :RateLimitConfig, :RouterSetting, :Bandwidth, :Capability, :EmbeddingConfig, :VideoConfig, :RerankConfig, :DecisionsConfig, :ImageConfig, :RedirectConfig, :Schema, :Port, :RealtimeConfig, :QoSConfig, :InferenceTimeoutSeconds
@@ -13745,17 +13753,21 @@ module TencentCloud
         # @type ModelRouterId: String
         # @param SourceModel: <p>要删除的源模型名（重写规则的 key）。</p><p>长度 1-255 字符；支持特殊值 <code>default</code> 表示删除兜底规则。</p><p>当指定的 SourceModel 当前不存在重写规则时，请求幂等成功。</p>
         # @type SourceModel: String
+        # @param Capability: <p>模型输出模态。不填写时默认为 chat。</p>
+        # @type Capability: String
 
-        attr_accessor :ModelRouterId, :SourceModel
+        attr_accessor :ModelRouterId, :SourceModel, :Capability
 
-        def initialize(modelrouterid=nil, sourcemodel=nil)
+        def initialize(modelrouterid=nil, sourcemodel=nil, capability=nil)
           @ModelRouterId = modelrouterid
           @SourceModel = sourcemodel
+          @Capability = capability
         end
 
         def deserialize(params)
           @ModelRouterId = params['ModelRouterId']
           @SourceModel = params['SourceModel']
+          @Capability = params['Capability']
         end
       end
 
@@ -13955,17 +13967,21 @@ module TencentCloud
         # @type SourceModel: String
         # @param TargetModel: <p>目标模型名（重写规则的 value）。</p>
         # @type TargetModel: String
+        # @param Capability: <p>模型输出模态。</p>
+        # @type Capability: String
 
-        attr_accessor :SourceModel, :TargetModel
+        attr_accessor :SourceModel, :TargetModel, :Capability
 
-        def initialize(sourcemodel=nil, targetmodel=nil)
+        def initialize(sourcemodel=nil, targetmodel=nil, capability=nil)
           @SourceModel = sourcemodel
           @TargetModel = targetmodel
+          @Capability = capability
         end
 
         def deserialize(params)
           @SourceModel = params['SourceModel']
           @TargetModel = params['TargetModel']
+          @Capability = params['Capability']
         end
       end
 

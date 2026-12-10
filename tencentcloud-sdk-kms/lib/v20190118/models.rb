@@ -78,11 +78,11 @@ module TencentCloud
 
       # AsymmetricRsaDecrypt请求参数结构体
       class AsymmetricRsaDecryptRequest < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的唯一标识
+        # @param KeyId: <p>CMK的唯一标识</p>
         # @type KeyId: String
-        # @param Ciphertext: 使用PublicKey加密的密文，Base64编码
+        # @param Ciphertext: <p>使用PublicKey加密的密文，Base64编码</p>
         # @type Ciphertext: String
-        # @param Algorithm: 在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+        # @param Algorithm: <p>在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
         # @type Algorithm: String
 
         attr_accessor :KeyId, :Ciphertext, :Algorithm
@@ -102,9 +102,9 @@ module TencentCloud
 
       # AsymmetricRsaDecrypt返回参数结构体
       class AsymmetricRsaDecryptResponse < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的唯一标识
+        # @param KeyId: <p>CMK的唯一标识</p>
         # @type KeyId: String
-        # @param Plaintext: 解密后的明文，base64编码
+        # @param Plaintext: <p>解密后的明文，base64编码</p>
         # @type Plaintext: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -345,7 +345,7 @@ module TencentCloud
         # @type Type: Integer
         # @param Tags: <p>标签列表</p>
         # @type Tags: Array
-        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。</p>
+        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台查看</p>
         # @type HsmClusterId: String
 
         attr_accessor :Alias, :Description, :KeyUsage, :Type, :Tags, :HsmClusterId
@@ -751,7 +751,7 @@ module TencentCloud
 
       # DeleteImportedKeyMaterial请求参数结构体
       class DeleteImportedKeyMaterialRequest < TencentCloud::Common::AbstractModel
-        # @param KeyId: 指定需要删除密钥材料的EXTERNAL CMK。
+        # @param KeyId: <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
         # @type KeyId: String
 
         attr_accessor :KeyId
@@ -861,9 +861,9 @@ module TencentCloud
 
       # DescribeDataKeys请求参数结构体
       class DescribeDataKeysRequest < TencentCloud::Common::AbstractModel
-        # @param DataKeyIds: 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+        # @param DataKeyIds: <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
         # @type DataKeyIds: Array
-        # @param MemberAccount: 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+        # @param MemberAccount: <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
         # @type MemberAccount: :class:`Tencentcloud::Kms.v20190118.models.MemberAccount`
 
         attr_accessor :DataKeyIds, :MemberAccount
@@ -884,7 +884,7 @@ module TencentCloud
 
       # DescribeDataKeys返回参数结构体
       class DescribeDataKeysResponse < TencentCloud::Common::AbstractModel
-        # @param DataKeyMetadatas: 返回数据密钥属性信息列表
+        # @param DataKeyMetadatas: <p>返回数据密钥属性信息列表</p>
         # @type DataKeyMetadatas: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -957,9 +957,9 @@ module TencentCloud
 
       # DescribeKeys请求参数结构体
       class DescribeKeysRequest < TencentCloud::Common::AbstractModel
-        # @param KeyIds: 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+        # @param KeyIds: <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
         # @type KeyIds: Array
-        # @param MemberAccount: 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+        # @param MemberAccount: <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
         # @type MemberAccount: :class:`Tencentcloud::Kms.v20190118.models.MemberAccount`
 
         attr_accessor :KeyIds, :MemberAccount
@@ -980,7 +980,7 @@ module TencentCloud
 
       # DescribeKeys返回参数结构体
       class DescribeKeysResponse < TencentCloud::Common::AbstractModel
-        # @param KeyMetadatas: 返回的属性信息列表
+        # @param KeyMetadatas: <p>返回的属性信息列表</p>
         # @type KeyMetadatas: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1007,7 +1007,7 @@ module TencentCloud
 
       # DescribeWhiteBoxDecryptKey请求参数结构体
       class DescribeWhiteBoxDecryptKeyRequest < TencentCloud::Common::AbstractModel
-        # @param KeyId: 白盒密钥的全局唯一标识符
+        # @param KeyId: <p>白盒密钥的全局唯一标识符</p>
         # @type KeyId: String
 
         attr_accessor :KeyId
@@ -1023,7 +1023,7 @@ module TencentCloud
 
       # DescribeWhiteBoxDecryptKey返回参数结构体
       class DescribeWhiteBoxDecryptKeyResponse < TencentCloud::Common::AbstractModel
-        # @param DecryptKey: 白盒解密密钥，base64编码
+        # @param DecryptKey: <p>白盒解密密钥，base64编码</p>
         # @type DecryptKey: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1242,9 +1242,9 @@ module TencentCloud
 
       # 设备指纹
       class DeviceFingerprint < TencentCloud::Common::AbstractModel
-        # @param Identity: 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+        # @param Identity: <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
         # @type Identity: String
-        # @param Description: 描述信息，如：IP，设备名称等，最大1024字节
+        # @param Description: <p>描述信息，如：IP，设备名称等，最大1024字节</p>
         # @type Description: String
 
         attr_accessor :Identity, :Description
@@ -1752,7 +1752,7 @@ module TencentCloud
 
       # EnableWhiteBoxKeys请求参数结构体
       class EnableWhiteBoxKeysRequest < TencentCloud::Common::AbstractModel
-        # @param KeyIds: 白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。
+        # @param KeyIds: <p>白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。</p>
         # @type KeyIds: Array
 
         attr_accessor :KeyIds
@@ -2090,11 +2090,11 @@ module TencentCloud
 
       # GetDataKeyPlaintext请求参数结构体
       class GetDataKeyPlaintextRequest < TencentCloud::Common::AbstractModel
-        # @param DataKeyId: 数据密钥的唯一标志符
+        # @param DataKeyId: <p>数据密钥的唯一标志符</p>
         # @type DataKeyId: String
-        # @param EncryptionPublicKey: PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。
+        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         # @type EncryptionPublicKey: String
-        # @param EncryptionAlgorithm: 非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。
+        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
         # @type EncryptionAlgorithm: String
 
         attr_accessor :DataKeyId, :EncryptionPublicKey, :EncryptionAlgorithm
@@ -2114,7 +2114,7 @@ module TencentCloud
 
       # GetDataKeyPlaintext返回参数结构体
       class GetDataKeyPlaintextResponse < TencentCloud::Common::AbstractModel
-        # @param Plaintext: 若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。
+        # @param Plaintext: <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         # @type Plaintext: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2177,11 +2177,11 @@ module TencentCloud
 
       # GetParametersForImport请求参数结构体
       class GetParametersForImportRequest < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+        # @param KeyId: <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
         # @type KeyId: String
-        # @param WrappingAlgorithm: 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+        # @param WrappingAlgorithm: <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
         # @type WrappingAlgorithm: String
-        # @param WrappingKeySpec: 指定加密密钥材料的类型，目前只支持RSA_2048
+        # @param WrappingKeySpec: <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
         # @type WrappingKeySpec: String
 
         attr_accessor :KeyId, :WrappingAlgorithm, :WrappingKeySpec
@@ -2201,13 +2201,13 @@ module TencentCloud
 
       # GetParametersForImport返回参数结构体
       class GetParametersForImportResponse < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+        # @param KeyId: <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
         # @type KeyId: String
-        # @param ImportToken: 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+        # @param ImportToken: <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
         # @type ImportToken: String
-        # @param PublicKey: 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+        # @param PublicKey: <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
         # @type PublicKey: String
-        # @param ParametersValidTo: 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+        # @param ParametersValidTo: <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
         # @type ParametersValidTo: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2233,7 +2233,7 @@ module TencentCloud
 
       # GetPublicKey请求参数结构体
       class GetPublicKeyRequest < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的唯一标识。
+        # @param KeyId: <p>CMK的唯一标识。</p>
         # @type KeyId: String
 
         attr_accessor :KeyId
@@ -2249,11 +2249,11 @@ module TencentCloud
 
       # GetPublicKey返回参数结构体
       class GetPublicKeyResponse < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的唯一标识。
+        # @param KeyId: <p>CMK的唯一标识。</p>
         # @type KeyId: String
-        # @param PublicKey: 经过base64编码的公钥内容。
+        # @param PublicKey: <p>经过base64编码的公钥内容。</p>
         # @type PublicKey: String
-        # @param PublicKeyPem: PEM格式的公钥内容。
+        # @param PublicKeyPem: <p>PEM格式的公钥内容。</p>
         # @type PublicKeyPem: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2460,20 +2460,19 @@ module TencentCloud
 
       # ImportDataKey请求参数结构体
       class ImportDataKeyRequest < TencentCloud::Common::AbstractModel
-        # @param DataKeyName: 数据密钥的名称
+        # @param DataKeyName: <p>数据密钥的名称</p>
         # @type DataKeyName: String
-        # @param ImportKeyMaterial: 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+        # @param ImportKeyMaterial: <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
         # @type ImportKeyMaterial: String
-        # @param ImportType: 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+        # @param ImportType: <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
         # @type ImportType: Integer
-        # @param Description: 数据密钥 的描述，最大100字节
+        # @param Description: <p>数据密钥 的描述，最大100字节</p>
         # @type Description: String
-        # @param KeyId: 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-        # 当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+        # @param KeyId: <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
         # @type KeyId: String
-        # @param HsmClusterId: KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+        # @param HsmClusterId: <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
         # @type HsmClusterId: String
-        # @param Tags: 标签列表
+        # @param Tags: <p>标签列表</p>
         # @type Tags: Array
 
         attr_accessor :DataKeyName, :ImportKeyMaterial, :ImportType, :Description, :KeyId, :HsmClusterId, :Tags
@@ -2508,13 +2507,13 @@ module TencentCloud
 
       # ImportDataKey返回参数结构体
       class ImportDataKeyResponse < TencentCloud::Common::AbstractModel
-        # @param KeyId: CMK的全局唯一标识
+        # @param KeyId: <p>CMK的全局唯一标识</p>
         # @type KeyId: String
-        # @param DataKeyId: DataKey的全局唯一标识  否  官网/国内&国际站展示
+        # @param DataKeyId: <p>DataKey的全局唯一标识</p>
         # @type DataKeyId: String
-        # @param TagCode: 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+        # @param TagCode: <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
         # @type TagCode: Integer
-        # @param TagMsg: 标签操作的返回信息
+        # @param TagMsg: <p>标签操作的返回信息</p>
         # @type TagMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2822,7 +2821,7 @@ module TencentCloud
         # @type SearchKeyAlias: String
         # @param Origin: <p>根据DateKey类型筛选， &quot;TENCENT_KMS&quot; 表示筛选密钥材料由KMS创建的数据密钥， &quot;EXTERNAL&quot; 表示筛选密钥材料需要用户导入的 EXTERNAL类型数据密钥，&quot;ALL&quot; 或者不设置表示两种类型都查询，大小写敏感。</p>
         # @type Origin: String
-        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         # @type HsmClusterId: String
         # @param KeyId: <p>根密钥全局唯一标识符</p>
         # @type KeyId: String
@@ -2913,13 +2912,13 @@ module TencentCloud
 
       # ListDataKeys请求参数结构体
       class ListDataKeysRequest < TencentCloud::Common::AbstractModel
-        # @param Offset: 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+        # @param Offset: <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
         # @type Offset: Integer
-        # @param Limit: 含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200
+        # @param Limit: <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
         # @type Limit: Integer
-        # @param Role: 根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥
+        # @param Role: <p>根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥</p>
         # @type Role: Integer
-        # @param HsmClusterId: KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）
+        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         # @type HsmClusterId: String
 
         attr_accessor :Offset, :Limit, :Role, :HsmClusterId
@@ -2941,9 +2940,9 @@ module TencentCloud
 
       # ListDataKeys返回参数结构体
       class ListDataKeysResponse < TencentCloud::Common::AbstractModel
-        # @param DataKeys: 数据密钥Id列表数组
+        # @param DataKeys: <p>数据密钥Id列表数组</p>
         # @type DataKeys: Array
-        # @param TotalCount: 数据密钥的总数量
+        # @param TotalCount: <p>数据密钥的总数量</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2990,7 +2989,7 @@ module TencentCloud
         # @type KeyUsage: String
         # @param TagFilters: <p>标签过滤条件</p>
         # @type TagFilters: Array
-        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         # @type HsmClusterId: String
         # @param MemberAccounts: <p>可信服务成员账号信息数组</p>
         # @type MemberAccounts: Array
@@ -3073,13 +3072,13 @@ module TencentCloud
 
       # ListKeys请求参数结构体
       class ListKeysRequest < TencentCloud::Common::AbstractModel
-        # @param Offset: 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+        # @param Offset: <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
         # @type Offset: Integer
-        # @param Limit: 含义跟 SQL 查询的 Limit 一致，表示本次获最多获取 Limit 个元素。缺省值为10，最大值为200
+        # @param Limit: <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
         # @type Limit: Integer
-        # @param Role: 根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk
+        # @param Role: <p>根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk</p>
         # @type Role: Integer
-        # @param HsmClusterId: KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。
+        # @param HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         # @type HsmClusterId: String
 
         attr_accessor :Offset, :Limit, :Role, :HsmClusterId
@@ -3101,9 +3100,9 @@ module TencentCloud
 
       # ListKeys返回参数结构体
       class ListKeysResponse < TencentCloud::Common::AbstractModel
-        # @param Keys: CMK列表数组
+        # @param Keys: <p>CMK列表数组</p>
         # @type Keys: Array
-        # @param TotalCount: CMK的总数量
+        # @param TotalCount: <p>CMK的总数量</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3665,9 +3664,9 @@ module TencentCloud
 
       # 标签过滤器
       class TagFilter < TencentCloud::Common::AbstractModel
-        # @param TagKey: 标签键
+        # @param TagKey: <p>标签键</p>
         # @type TagKey: String
-        # @param TagValue: 标签值
+        # @param TagValue: <p>标签值</p>
         # @type TagValue: Array
 
         attr_accessor :TagKey, :TagValue

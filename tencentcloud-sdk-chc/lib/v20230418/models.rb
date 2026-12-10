@@ -155,17 +155,25 @@ module TencentCloud
         # @type ContactName: String
         # @param ContactPhone: 联系人电话
         # @type ContactPhone: String
+        # @param Id: 
+        # @type Id: Integer
+        # @param CreateTime: 
+        # @type CreateTime: String
 
-        attr_accessor :ContactName, :ContactPhone
+        attr_accessor :ContactName, :ContactPhone, :Id, :CreateTime
 
-        def initialize(contactname=nil, contactphone=nil)
+        def initialize(contactname=nil, contactphone=nil, id=nil, createtime=nil)
           @ContactName = contactname
           @ContactPhone = contactphone
+          @Id = id
+          @CreateTime = createtime
         end
 
         def deserialize(params)
           @ContactName = params['ContactName']
           @ContactPhone = params['ContactPhone']
+          @Id = params['Id']
+          @CreateTime = params['CreateTime']
         end
       end
 
@@ -3687,10 +3695,14 @@ module TencentCloud
         # @type Wechat: String
         # @param Email: 邮箱
         # @type Email: String
+        # @param Id: 
+        # @type Id: Integer
+        # @param CreateTime: 
+        # @type CreateTime: String
 
-        attr_accessor :IDCardNumber, :IDCardType, :Company, :LanguageType, :Name, :TelNumber, :Position, :Wechat, :Email
+        attr_accessor :IDCardNumber, :IDCardType, :Company, :LanguageType, :Name, :TelNumber, :Position, :Wechat, :Email, :Id, :CreateTime
 
-        def initialize(idcardnumber=nil, idcardtype=nil, company=nil, languagetype=nil, name=nil, telnumber=nil, position=nil, wechat=nil, email=nil)
+        def initialize(idcardnumber=nil, idcardtype=nil, company=nil, languagetype=nil, name=nil, telnumber=nil, position=nil, wechat=nil, email=nil, id=nil, createtime=nil)
           @IDCardNumber = idcardnumber
           @IDCardType = idcardtype
           @Company = company
@@ -3700,6 +3712,8 @@ module TencentCloud
           @Position = position
           @Wechat = wechat
           @Email = email
+          @Id = id
+          @CreateTime = createtime
         end
 
         def deserialize(params)
@@ -3712,6 +3726,8 @@ module TencentCloud
           @Position = params['Position']
           @Wechat = params['Wechat']
           @Email = params['Email']
+          @Id = params['Id']
+          @CreateTime = params['CreateTime']
         end
       end
 
@@ -3759,19 +3775,27 @@ module TencentCloud
         # @type DriverName: String
         # @param DriverNumber: 驾驶人身份证号
         # @type DriverNumber: String
+        # @param Id: 
+        # @type Id: Integer
+        # @param CreateTime: 
+        # @type CreateTime: String
 
-        attr_accessor :CarNumber, :DriverName, :DriverNumber
+        attr_accessor :CarNumber, :DriverName, :DriverNumber, :Id, :CreateTime
 
-        def initialize(carnumber=nil, drivername=nil, drivernumber=nil)
+        def initialize(carnumber=nil, drivername=nil, drivernumber=nil, id=nil, createtime=nil)
           @CarNumber = carnumber
           @DriverName = drivername
           @DriverNumber = drivernumber
+          @Id = id
+          @CreateTime = createtime
         end
 
         def deserialize(params)
           @CarNumber = params['CarNumber']
           @DriverName = params['DriverName']
           @DriverNumber = params['DriverNumber']
+          @Id = params['Id']
+          @CreateTime = params['CreateTime']
         end
       end
 

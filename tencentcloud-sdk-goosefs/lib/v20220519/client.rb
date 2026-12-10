@@ -941,6 +941,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 列出所有 GooseFS 集群
+
+        # @param request: Request instance for ListClusters.
+        # @type request: :class:`Tencentcloud::goosefs::V20220519::ListClustersRequest`
+        # @rtype: :class:`Tencentcloud::goosefs::V20220519::ListClustersResponse`
+        def ListClusters(request)
+          body = send_request('ListClusters', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ListClustersResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 列出该集群下所有预热任务。注意，该接口需要 GooseFS 集群版本 ≥ 1.5.1。
 
         # @param request: Request instance for ListLoadTasks.

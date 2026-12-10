@@ -379,16 +379,19 @@ module TencentCloud
         # @param ModifyTime: <p>最新更新时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ModifyTime: String
-        # @param Health: 健康度汇总（2026-11），用于列表页健康状态标签。
+        # @param Health: <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
         # @type Health: :class:`Tencentcloud::Databuddy.v20260715.models.AnalysisAgentHealth`
         # @param PrepareStatus: <p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
         # @type PrepareStatus: String
         # @param PrepareError: <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
         # @type PrepareError: String
+        # @param KbId: <p>分析智能体绑定知识库id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type KbId: String
 
-        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :SpaceType, :ComputeResourceId, :ClusterType, :OwnerName, :Avatar, :UpdateUserUin, :ModifyTime, :Health, :PrepareStatus, :PrepareError
+        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :SpaceType, :ComputeResourceId, :ClusterType, :OwnerName, :Avatar, :UpdateUserUin, :ModifyTime, :Health, :PrepareStatus, :PrepareError, :KbId
 
-        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, ownername=nil, avatar=nil, updateuseruin=nil, modifytime=nil, health=nil, preparestatus=nil, prepareerror=nil)
+        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, ownername=nil, avatar=nil, updateuseruin=nil, modifytime=nil, health=nil, preparestatus=nil, prepareerror=nil, kbid=nil)
           @AnalysisSpaceId = analysisspaceid
           @Name = name
           @Description = description
@@ -404,6 +407,7 @@ module TencentCloud
           @Health = health
           @PrepareStatus = preparestatus
           @PrepareError = prepareerror
+          @KbId = kbid
         end
 
         def deserialize(params)
@@ -425,6 +429,7 @@ module TencentCloud
           end
           @PrepareStatus = params['PrepareStatus']
           @PrepareError = params['PrepareError']
+          @KbId = params['KbId']
         end
       end
 
@@ -3451,24 +3456,20 @@ module TencentCloud
         # @type WorkspaceId: String
         # @param ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
         # @type ComputeResourceId: String
-        # @param ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        # @type ResourceId: String
         # @param ForceDelete: 是否强制删除
         # @type ForceDelete: Boolean
 
-        attr_accessor :WorkspaceId, :ComputeResourceId, :ResourceId, :ForceDelete
+        attr_accessor :WorkspaceId, :ComputeResourceId, :ForceDelete
 
-        def initialize(workspaceid=nil, computeresourceid=nil, resourceid=nil, forcedelete=nil)
+        def initialize(workspaceid=nil, computeresourceid=nil, forcedelete=nil)
           @WorkspaceId = workspaceid
           @ComputeResourceId = computeresourceid
-          @ResourceId = resourceid
           @ForceDelete = forcedelete
         end
 
         def deserialize(params)
           @WorkspaceId = params['WorkspaceId']
           @ComputeResourceId = params['ComputeResourceId']
-          @ResourceId = params['ResourceId']
           @ForceDelete = params['ForceDelete']
         end
       end
@@ -6731,26 +6732,30 @@ module TencentCloud
 
       # 获取SQL脚本运行记录结果返回
       class GetQueryRunRsp < TencentCloud::Common::AbstractModel
-        # @param Content: 执行内容
+        # @param Content: <p>执行内容</p>
         # @type Content: String
-        # @param CostTime: 执行耗时(毫秒)
+        # @param CostTime: <p>执行耗时(毫秒)</p>
         # @type CostTime: String
-        # @param CreateTime: 执行开始时间
+        # @param CreateTime: <p>执行开始时间</p>
         # @type CreateTime: String
-        # @param DashBoardConf: Dashboard 配置
+        # @param DashBoardConf: <p>Dashboard 配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DashBoardConf: String
-        # @param Data: 结果数据
+        # @param Data: <p>结果数据</p>
         # @type Data: String
-        # @param ResultFilePath: 结果文件路径
+        # @param ResultFilePath: <p>结果文件路径</p>
         # @type ResultFilePath: String
-        # @param ResultSchema: 结果字段列表
+        # @param ResultSchema: <p>结果字段列表</p>
         # @type ResultSchema: Array
-        # @param TotalCount: 结果总行数
+        # @param TotalCount: <p>结果总行数</p>
         # @type TotalCount: String
+        # @param DashboardConf: <p>Dashboard 配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DashboardConf: String
 
-        attr_accessor :Content, :CostTime, :CreateTime, :DashBoardConf, :Data, :ResultFilePath, :ResultSchema, :TotalCount
+        attr_accessor :Content, :CostTime, :CreateTime, :DashBoardConf, :Data, :ResultFilePath, :ResultSchema, :TotalCount, :DashboardConf
 
-        def initialize(content=nil, costtime=nil, createtime=nil, dashboardconf=nil, data=nil, resultfilepath=nil, resultschema=nil, totalcount=nil)
+        def initialize(content=nil, costtime=nil, createtime=nil, dashboardconf=nil, data=nil, resultfilepath=nil, resultschema=nil, totalcount=nil, dashboardconf=nil)
           @Content = content
           @CostTime = costtime
           @CreateTime = createtime
@@ -6759,6 +6764,7 @@ module TencentCloud
           @ResultFilePath = resultfilepath
           @ResultSchema = resultschema
           @TotalCount = totalcount
+          @DashboardConf = dashboardconf
         end
 
         def deserialize(params)
@@ -6777,6 +6783,7 @@ module TencentCloud
             end
           end
           @TotalCount = params['TotalCount']
+          @DashboardConf = params['DashboardConf']
         end
       end
 
@@ -11004,7 +11011,7 @@ module TencentCloud
       class ListTagsRequest < TencentCloud::Common::AbstractModel
         # @param WorkspaceId: <p>工作空间ID（必填）</p>
         # @type WorkspaceId: String
-        # @param TagIds: <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+        # @param TagIds: <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
         # @type TagIds: Array
         # @param TagNames: <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
         # @type TagNames: Array
@@ -11012,7 +11019,7 @@ module TencentCloud
         # @type Control: Integer
         # @param Types: <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
         # @type Types: Array
-        # @param KeyWord: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        # @param KeyWord: <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
         # @type KeyWord: String
         # @param OrderBy: <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
         # @type OrderBy: Array
@@ -11028,10 +11035,12 @@ module TencentCloud
         # @type PageNumber: Integer
         # @param PageSize: <p>每页返回数量（可选），默认10，最小10，最大200</p>
         # @type PageSize: Integer
+        # @param Keyword: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        # @type Keyword: String
 
-        attr_accessor :WorkspaceId, :TagIds, :TagNames, :Control, :Types, :KeyWord, :OrderBy, :SourceTypes, :SecurityTypes, :PolicyBindStatus, :Shared, :PageNumber, :PageSize
+        attr_accessor :WorkspaceId, :TagIds, :TagNames, :Control, :Types, :KeyWord, :OrderBy, :SourceTypes, :SecurityTypes, :PolicyBindStatus, :Shared, :PageNumber, :PageSize, :Keyword
 
-        def initialize(workspaceid=nil, tagids=nil, tagnames=nil, control=nil, types=nil, keyword=nil, orderby=nil, sourcetypes=nil, securitytypes=nil, policybindstatus=nil, shared=nil, pagenumber=nil, pagesize=nil)
+        def initialize(workspaceid=nil, tagids=nil, tagnames=nil, control=nil, types=nil, keyword=nil, orderby=nil, sourcetypes=nil, securitytypes=nil, policybindstatus=nil, shared=nil, pagenumber=nil, pagesize=nil, keyword=nil)
           @WorkspaceId = workspaceid
           @TagIds = tagids
           @TagNames = tagnames
@@ -11045,6 +11054,7 @@ module TencentCloud
           @Shared = shared
           @PageNumber = pagenumber
           @PageSize = pagesize
+          @Keyword = keyword
         end
 
         def deserialize(params)
@@ -11061,6 +11071,7 @@ module TencentCloud
           @Shared = params['Shared']
           @PageNumber = params['PageNumber']
           @PageSize = params['PageSize']
+          @Keyword = params['Keyword']
         end
       end
 
@@ -15740,21 +15751,17 @@ module TencentCloud
         # @type WorkspaceId: String
         # @param ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
         # @type ComputeResourceId: String
-        # @param ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        # @type ResourceId: String
 
-        attr_accessor :WorkspaceId, :ComputeResourceId, :ResourceId
+        attr_accessor :WorkspaceId, :ComputeResourceId
 
-        def initialize(workspaceid=nil, computeresourceid=nil, resourceid=nil)
+        def initialize(workspaceid=nil, computeresourceid=nil)
           @WorkspaceId = workspaceid
           @ComputeResourceId = computeresourceid
-          @ResourceId = resourceid
         end
 
         def deserialize(params)
           @WorkspaceId = params['WorkspaceId']
           @ComputeResourceId = params['ComputeResourceId']
-          @ResourceId = params['ResourceId']
         end
       end
 
@@ -15803,21 +15810,17 @@ module TencentCloud
         # @type WorkspaceId: String
         # @param ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
         # @type ComputeResourceId: String
-        # @param ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        # @type ResourceId: String
 
-        attr_accessor :WorkspaceId, :ComputeResourceId, :ResourceId
+        attr_accessor :WorkspaceId, :ComputeResourceId
 
-        def initialize(workspaceid=nil, computeresourceid=nil, resourceid=nil)
+        def initialize(workspaceid=nil, computeresourceid=nil)
           @WorkspaceId = workspaceid
           @ComputeResourceId = computeresourceid
-          @ResourceId = resourceid
         end
 
         def deserialize(params)
           @WorkspaceId = params['WorkspaceId']
           @ComputeResourceId = params['ComputeResourceId']
-          @ResourceId = params['ResourceId']
         end
       end
 

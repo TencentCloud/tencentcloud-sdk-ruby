@@ -1612,7 +1612,7 @@ module TencentCloud
 
       # DescribeLoadBalancerDetail请求参数结构体
       class DescribeLoadBalancerDetailRequest < TencentCloud::Common::AbstractModel
-        # @param LoadBalancerId: 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+        # @param LoadBalancerId: <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
         # @type LoadBalancerId: String
 
         attr_accessor :LoadBalancerId
@@ -1628,7 +1628,7 @@ module TencentCloud
 
       # DescribeLoadBalancerDetail返回参数结构体
       class DescribeLoadBalancerDetailResponse < TencentCloud::Common::AbstractModel
-        # @param LoadBalancerDetail: 负载均衡详细信息
+        # @param LoadBalancerDetail: <p>负载均衡详细信息</p>
         # @type LoadBalancerDetail: :class:`Tencentcloud::Alb.v20251030.models.LoadBalancerDetail`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3676,16 +3676,13 @@ module TencentCloud
 
       # ModifyLoadBalancerModificationProtection请求参数结构体
       class ModifyLoadBalancerModificationProtectionRequest < TencentCloud::Common::AbstractModel
-        # @param LoadBalancerId: 负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。
+        # @param LoadBalancerId: <p>负载均衡实例 ID，格式为 alb- 后接 8 位字母数字。</p>
         # @type LoadBalancerId: String
-        # @param ModificationProtectionEnabled: 是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护
+        # @param ModificationProtectionEnabled: <p>是否开启修改保护。开启后，可防止实例被意外修改或删除。\n- true：开启修改保护\n- false：关闭修改保护</p>
         # @type ModificationProtectionEnabled: Boolean
-        # @param DryRun: 是否只预检此次请求。取值：
-        # - true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。
-        # - false（默认）：执行正常请求，检查通过后直接操作资源。
+        # @param DryRun: <p>是否只预检此次请求。取值：</p><ul><li>true：仅执行预检，不实际操作资源。检查参数完整性、请求格式及业务限制，通过返回 DryRunOperation，不通过返回对应错误。</li><li>false（默认）：执行正常请求，检查通过后直接操作资源。</li></ul>
         # @type DryRun: Boolean
-        # @param Reason: 开启修改保护的原因说明。
-        # 长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。
+        # @param Reason: <p>开启修改保护的原因说明。<br>长度为 1~255 个字符，必须是中文和无害字符串中的字符， 可包含中文、字母、数字、短划线（-）、正斜线（/）、半角句号（.）、下划线（_）。</p>
         # @type Reason: String
 
         attr_accessor :LoadBalancerId, :ModificationProtectionEnabled, :DryRun, :Reason

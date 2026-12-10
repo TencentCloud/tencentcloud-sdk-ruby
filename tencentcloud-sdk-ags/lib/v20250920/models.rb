@@ -5846,10 +5846,16 @@ module TencentCloud
         # @type ReadyTime: String
         # @param LastUsedTime: <p>该预热镜像最近一次被沙箱实例使用时间</p>
         # @type LastUsedTime: String
+        # @param IdleTTL: <p>镜像预热闲置过期清理配置</p>
+        # @type IdleTTL: String
+        # @param ExpireTime: <p>预计镜像预热过期清理时间</p>
+        # @type ExpireTime: String
+        # @param PreCacheImageRepositoryId: <p>镜像仓库ID</p>
+        # @type PreCacheImageRepositoryId: String
 
-        attr_accessor :Image, :ImageDigest, :ImageRegistryType, :Status, :CreateTime, :PreCacheImageId, :SourceType, :CachedImageSizeBytes, :ReadyTime, :LastUsedTime
+        attr_accessor :Image, :ImageDigest, :ImageRegistryType, :Status, :CreateTime, :PreCacheImageId, :SourceType, :CachedImageSizeBytes, :ReadyTime, :LastUsedTime, :IdleTTL, :ExpireTime, :PreCacheImageRepositoryId
 
-        def initialize(image=nil, imagedigest=nil, imageregistrytype=nil, status=nil, createtime=nil, precacheimageid=nil, sourcetype=nil, cachedimagesizebytes=nil, readytime=nil, lastusedtime=nil)
+        def initialize(image=nil, imagedigest=nil, imageregistrytype=nil, status=nil, createtime=nil, precacheimageid=nil, sourcetype=nil, cachedimagesizebytes=nil, readytime=nil, lastusedtime=nil, idlettl=nil, expiretime=nil, precacheimagerepositoryid=nil)
           @Image = image
           @ImageDigest = imagedigest
           @ImageRegistryType = imageregistrytype
@@ -5860,6 +5866,9 @@ module TencentCloud
           @CachedImageSizeBytes = cachedimagesizebytes
           @ReadyTime = readytime
           @LastUsedTime = lastusedtime
+          @IdleTTL = idlettl
+          @ExpireTime = expiretime
+          @PreCacheImageRepositoryId = precacheimagerepositoryid
         end
 
         def deserialize(params)
@@ -5873,6 +5882,9 @@ module TencentCloud
           @CachedImageSizeBytes = params['CachedImageSizeBytes']
           @ReadyTime = params['ReadyTime']
           @LastUsedTime = params['LastUsedTime']
+          @IdleTTL = params['IdleTTL']
+          @ExpireTime = params['ExpireTime']
+          @PreCacheImageRepositoryId = params['PreCacheImageRepositoryId']
         end
       end
 
@@ -7375,10 +7387,12 @@ module TencentCloud
         # @type ComputerConfiguration: :class:`Tencentcloud::Ags.v20250920.models.ComputerConfiguration`
         # @param StorageMounts: <p>按挂载名称更新沙箱工具已有镜像卷的镜像来源和镜像内目录。</p><p>入参限制：每项须提供已有镜像卷的 Name，以及 StorageSource.Image 中的 Reference 和 ImageRegistryType。同一请求中的 Name 须唯一。Reference 须包含镜像标签或 SHA-256 摘要。</p><p>取值参考：[{&quot;Name&quot;:&quot;runtime&quot;,&quot;StorageSource&quot;:{&quot;Image&quot;:{&quot;Reference&quot;:&quot;ccr.ccs.tencentyun.com/example/runtime:v2&quot;,&quot;ImageRegistryType&quot;:&quot;personal&quot;,&quot;SubPath&quot;:&quot;assets&quot;}}}]</p><p>省略本参数或传空数组时保留原配置。SubPath 省略时保留原目录，传空字符串时使用镜像根目录，传非空路径时使用指定目录。工具沿用原有 MountPath 和 ReadOnly，镜像摘要由服务解析。</p>
         # @type StorageMounts: Array
+        # @param LogConfiguration: 
+        # @type LogConfiguration: :class:`Tencentcloud::Ags.v20250920.models.LogConfiguration`
 
-        attr_accessor :ToolId, :Description, :NetworkConfiguration, :Tags, :CustomConfiguration, :ComputerConfiguration, :StorageMounts
+        attr_accessor :ToolId, :Description, :NetworkConfiguration, :Tags, :CustomConfiguration, :ComputerConfiguration, :StorageMounts, :LogConfiguration
 
-        def initialize(toolid=nil, description=nil, networkconfiguration=nil, tags=nil, customconfiguration=nil, computerconfiguration=nil, storagemounts=nil)
+        def initialize(toolid=nil, description=nil, networkconfiguration=nil, tags=nil, customconfiguration=nil, computerconfiguration=nil, storagemounts=nil, logconfiguration=nil)
           @ToolId = toolid
           @Description = description
           @NetworkConfiguration = networkconfiguration
@@ -7386,6 +7400,7 @@ module TencentCloud
           @CustomConfiguration = customconfiguration
           @ComputerConfiguration = computerconfiguration
           @StorageMounts = storagemounts
+          @LogConfiguration = logconfiguration
         end
 
         def deserialize(params)
@@ -7418,6 +7433,10 @@ module TencentCloud
               storagemount_tmp.deserialize(i)
               @StorageMounts << storagemount_tmp
             end
+          end
+          unless params['LogConfiguration'].nil?
+            @LogConfiguration = LogConfiguration.new
+            @LogConfiguration.deserialize(params['LogConfiguration'])
           end
         end
       end

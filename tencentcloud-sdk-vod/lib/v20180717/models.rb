@@ -36584,9 +36584,9 @@ module TencentCloud
         # @type AspectRatio: String
         # @param EncodeConfig: <p>输出图片编码格式参数。</p>
         # @type EncodeConfig: :class:`Tencentcloud::Vod.v20180717.models.ImageSceneAigcEncodeConfig`
-        # @param ImageWidth: <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+        # @param ImageWidth: <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
         # @type ImageWidth: Integer
-        # @param ImageHeight: <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+        # @param ImageHeight: <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
         # @type ImageHeight: Integer
         # @param Resolution: <p>输出分辨率。仅<code>ai_try_on</code>场景有效。可选值：1K、2K、4K。</p>
         # @type Resolution: String

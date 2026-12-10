@@ -39567,6 +39567,38 @@ module TencentCloud
         end
       end
 
+      # DescribeLogAnalysisAccessConfig请求参数结构体
+      class DescribeLogAnalysisAccessConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisAccessConfig返回参数结构体
+      class DescribeLogAnalysisAccessConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeLoginTypeGlobalConf请求参数结构体
       class DescribeLoginTypeGlobalConfRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -65534,6 +65566,50 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLogAnalysisStoreRegion请求参数结构体
+      class ModifyLogAnalysisStoreRegionRequest < TencentCloud::Common::AbstractModel
+        # @param StoreRegion: <p>存储地域</p>
+        # @type StoreRegion: String
+        # @param CleanHistoryLog: <p>是否清理历史数据</p>
+        # @type CleanHistoryLog: Boolean
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :StoreRegion, :CleanHistoryLog, :MemberId
+
+        def initialize(storeregion=nil, cleanhistorylog=nil, memberid=nil)
+          @StoreRegion = storeregion
+          @CleanHistoryLog = cleanhistorylog
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @StoreRegion = params['StoreRegion']
+          @CleanHistoryLog = params['CleanHistoryLog']
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # ModifyLogAnalysisStoreRegion返回参数结构体
+      class ModifyLogAnalysisStoreRegionResponse < TencentCloud::Common::AbstractModel
+        # @param CleanHistoryLog: <p>是否清理历史数据</p>
+        # @type CleanHistoryLog: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CleanHistoryLog, :RequestId
+
+        def initialize(cleanhistorylog=nil, requestid=nil)
+          @CleanHistoryLog = cleanhistorylog
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @CleanHistoryLog = params['CleanHistoryLog']
           @RequestId = params['RequestId']
         end
       end

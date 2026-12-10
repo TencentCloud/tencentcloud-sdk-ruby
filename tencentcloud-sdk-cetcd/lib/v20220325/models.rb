@@ -40,36 +40,44 @@ module TencentCloud
 
       # CreateEtcdInstance请求参数结构体
       class CreateEtcdInstanceRequest < TencentCloud::Common::AbstractModel
-        # @param Name: etcd实例名称
+        # @param Name: <p>etcd实例名称</p>
         # @type Name: String
-        # @param VpcId: etcd所属vpc
+        # @param VpcId: <p>etcd所属vpc</p>
         # @type VpcId: String
-        # @param ServiceSubnetId: etcd对外提供访问ip地址所在子网
+        # @param ServiceSubnetId: <p>etcd对外提供访问ip地址所在子网</p>
         # @type ServiceSubnetId: String
-        # @param SubnetIds: etcd部署子网
+        # @param SubnetIds: <p>etcd部署子网</p>
         # @type SubnetIds: Array
-        # @param EtcdVersion: etcd版本
+        # @param EtcdVersion: <p>etcd版本</p>
         # @type EtcdVersion: String
-        # @param Size: etcd节点个数，可选范围: 1, 3, 5, 7, 9
+        # @param Size: <p>etcd节点个数，可选范围: 1, 3, 5</p>
         # @type Size: Integer
-        # @param Description: etcd集群描述信息
+        # @param Description: <p>etcd集群描述信息</p>
         # @type Description: String
-        # @param AdvancedSettings: 高级设置
+        # @param Cpu: <p>节点cpu</p>
+        # @type Cpu: Integer
+        # @param Mem: <p>节点内存</p>
+        # @type Mem: Integer
+        # @param StorageType: <p>节点存储类型</p>
+        # @type StorageType: String
+        # @param AdvancedSettings: <p>高级设置</p>
         # @type AdvancedSettings: :class:`Tencentcloud::Cetcd.v20220325.models.EtcdAdvancedSettings`
-        # @param ChargeType: 付费类型：
-        # PREPAID 预付费
-        # POSTPAID_BY_HOUR 后付费按小时付费
+        # @param SecurityGroupIds: <p>实例绑定安全组列表</p>
+        # @type SecurityGroupIds: Array
+        # @param Tags: <p>腾讯云标签</p>
+        # @type Tags: Array
+        # @param ChargeType: <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
         # @type ChargeType: String
-        # @param ChargePrepaid: 预付费相关配置
+        # @param ChargePrepaid: <p>预付费相关配置</p>
         # @type ChargePrepaid: :class:`Tencentcloud::Cetcd.v20220325.models.ChargePrepaidConfig`
-        # @param DiskSize: 存储大小GB
+        # @param DiskSize: <p>存储大小GB</p>
         # @type DiskSize: Integer
-        # @param DeletionProtection: 删除保护，true 删除保护开启；false删除保护关闭
+        # @param DeletionProtection: <p>删除保护，true 删除保护开启；false删除保护关闭</p>
         # @type DeletionProtection: Boolean
 
-        attr_accessor :Name, :VpcId, :ServiceSubnetId, :SubnetIds, :EtcdVersion, :Size, :Description, :AdvancedSettings, :ChargeType, :ChargePrepaid, :DiskSize, :DeletionProtection
+        attr_accessor :Name, :VpcId, :ServiceSubnetId, :SubnetIds, :EtcdVersion, :Size, :Description, :Cpu, :Mem, :StorageType, :AdvancedSettings, :SecurityGroupIds, :Tags, :ChargeType, :ChargePrepaid, :DiskSize, :DeletionProtection
 
-        def initialize(name=nil, vpcid=nil, servicesubnetid=nil, subnetids=nil, etcdversion=nil, size=nil, description=nil, advancedsettings=nil, chargetype=nil, chargeprepaid=nil, disksize=nil, deletionprotection=nil)
+        def initialize(name=nil, vpcid=nil, servicesubnetid=nil, subnetids=nil, etcdversion=nil, size=nil, description=nil, cpu=nil, mem=nil, storagetype=nil, advancedsettings=nil, securitygroupids=nil, tags=nil, chargetype=nil, chargeprepaid=nil, disksize=nil, deletionprotection=nil)
           @Name = name
           @VpcId = vpcid
           @ServiceSubnetId = servicesubnetid
@@ -77,7 +85,12 @@ module TencentCloud
           @EtcdVersion = etcdversion
           @Size = size
           @Description = description
+          @Cpu = cpu
+          @Mem = mem
+          @StorageType = storagetype
           @AdvancedSettings = advancedsettings
+          @SecurityGroupIds = securitygroupids
+          @Tags = tags
           @ChargeType = chargetype
           @ChargePrepaid = chargeprepaid
           @DiskSize = disksize
@@ -92,9 +105,21 @@ module TencentCloud
           @EtcdVersion = params['EtcdVersion']
           @Size = params['Size']
           @Description = params['Description']
+          @Cpu = params['Cpu']
+          @Mem = params['Mem']
+          @StorageType = params['StorageType']
           unless params['AdvancedSettings'].nil?
             @AdvancedSettings = EtcdAdvancedSettings.new
             @AdvancedSettings.deserialize(params['AdvancedSettings'])
+          end
+          @SecurityGroupIds = params['SecurityGroupIds']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
           end
           @ChargeType = params['ChargeType']
           unless params['ChargePrepaid'].nil?
@@ -108,7 +133,7 @@ module TencentCloud
 
       # CreateEtcdInstance返回参数结构体
       class CreateEtcdInstanceResponse < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 创建etcd实例的Id
+        # @param InstanceId: <p>创建etcd实例的Id</p>
         # @type InstanceId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1418,6 +1443,26 @@ module TencentCloud
 
         def deserialize(params)
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 腾讯云标签
+      class Tag < TencentCloud::Common::AbstractModel
+        # @param Key: 标签键
+        # @type Key: String
+        # @param Value: 标签值
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
         end
       end
 

@@ -5053,10 +5053,12 @@ module TencentCloud
         # @type NetworkConfig: String
         # @param LoraBindings: <p>可选：创建时一并挂载的 LoRA 模型版本（首次启动即生效）</p>
         # @type LoraBindings: Array
+        # @param AutoCreateApiKey: <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+        # @type AutoCreateApiKey: Boolean
 
-        attr_accessor :Name, :ModelUid, :Engine, :Replicas, :ResourcePartitionId, :Image, :ModelIdentifier, :Queue, :DeploymentName, :ModelVersion, :HeadHighAvailabilityEnabled, :AdvancedParams, :ImagePullPolicy, :AutoscalingEnabled, :MinReplicas, :MaxReplicas, :AutoscalerOptions, :ApiKeyIds, :AdvancedOptions, :ResourceTags, :IsCustom, :RuntimeEnv, :NetworkConfig, :LoraBindings
+        attr_accessor :Name, :ModelUid, :Engine, :Replicas, :ResourcePartitionId, :Image, :ModelIdentifier, :Queue, :DeploymentName, :ModelVersion, :HeadHighAvailabilityEnabled, :AdvancedParams, :ImagePullPolicy, :AutoscalingEnabled, :MinReplicas, :MaxReplicas, :AutoscalerOptions, :ApiKeyIds, :AdvancedOptions, :ResourceTags, :IsCustom, :RuntimeEnv, :NetworkConfig, :LoraBindings, :AutoCreateApiKey
 
-        def initialize(name=nil, modeluid=nil, engine=nil, replicas=nil, resourcepartitionid=nil, image=nil, modelidentifier=nil, queue=nil, deploymentname=nil, modelversion=nil, headhighavailabilityenabled=nil, advancedparams=nil, imagepullpolicy=nil, autoscalingenabled=nil, minreplicas=nil, maxreplicas=nil, autoscaleroptions=nil, apikeyids=nil, advancedoptions=nil, resourcetags=nil, iscustom=nil, runtimeenv=nil, networkconfig=nil, lorabindings=nil)
+        def initialize(name=nil, modeluid=nil, engine=nil, replicas=nil, resourcepartitionid=nil, image=nil, modelidentifier=nil, queue=nil, deploymentname=nil, modelversion=nil, headhighavailabilityenabled=nil, advancedparams=nil, imagepullpolicy=nil, autoscalingenabled=nil, minreplicas=nil, maxreplicas=nil, autoscaleroptions=nil, apikeyids=nil, advancedoptions=nil, resourcetags=nil, iscustom=nil, runtimeenv=nil, networkconfig=nil, lorabindings=nil, autocreateapikey=nil)
           @Name = name
           @ModelUid = modeluid
           @Engine = engine
@@ -5081,6 +5083,7 @@ module TencentCloud
           @RuntimeEnv = runtimeenv
           @NetworkConfig = networkconfig
           @LoraBindings = lorabindings
+          @AutoCreateApiKey = autocreateapikey
         end
 
         def deserialize(params)
@@ -5122,6 +5125,7 @@ module TencentCloud
               @LoraBindings << loraadapterbinding_tmp
             end
           end
+          @AutoCreateApiKey = params['AutoCreateApiKey']
         end
       end
 
@@ -6738,7 +6742,7 @@ module TencentCloud
         # @type ResourceUsages: Array
         # @param QueueType: <p>队列类型：1-独占型，2-共享型</p>
         # @type QueueType: Integer
-        # @param QueueName: <p>队列名称</p>
+        # @param QueueName: <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
         # @type QueueName: String
         # @param Alias: <p>队列别名（显示名）：用户可见、可修改；未提供时等于最终 QueueName。可与其它队列重复</p>
         # @type Alias: String
@@ -25322,16 +25326,19 @@ module TencentCloud
         # @type Filters: Array
         # @param SortFields: <p>排序字段列表</p>
         # @type SortFields: Array
+        # @param ServiceId: <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+        # @type ServiceId: String
 
-        attr_accessor :Page, :PageSize, :StartTime, :EndTime, :Filters, :SortFields
+        attr_accessor :Page, :PageSize, :StartTime, :EndTime, :Filters, :SortFields, :ServiceId
 
-        def initialize(page=nil, pagesize=nil, starttime=nil, endtime=nil, filters=nil, sortfields=nil)
+        def initialize(page=nil, pagesize=nil, starttime=nil, endtime=nil, filters=nil, sortfields=nil, serviceid=nil)
           @Page = page
           @PageSize = pagesize
           @StartTime = starttime
           @EndTime = endtime
           @Filters = filters
           @SortFields = sortfields
+          @ServiceId = serviceid
         end
 
         def deserialize(params)
@@ -25355,6 +25362,7 @@ module TencentCloud
               @SortFields << sortfield_tmp
             end
           end
+          @ServiceId = params['ServiceId']
         end
       end
 

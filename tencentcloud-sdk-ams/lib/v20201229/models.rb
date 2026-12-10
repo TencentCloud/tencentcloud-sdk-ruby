@@ -115,10 +115,12 @@ module TencentCloud
         # @type RequestId: String
         # @param AIGCRecognitionResults: <p>AIGC音频片段审核结果</p>
         # @type AIGCRecognitionResults: Array
+        # @param HitSnippetInfos: <p>命中信息</p>
+        # @type HitSnippetInfos: Array
 
-        attr_accessor :HitFlag, :Label, :Suggestion, :Score, :Text, :Url, :Duration, :Extra, :TextResults, :MoanResults, :LanguageResults, :SubLabel, :RecognitionResults, :SpeakerResults, :LabelResults, :TravelResults, :SubTag, :SubTagCode, :HitType, :Sentences, :RequestId, :AIGCRecognitionResults
+        attr_accessor :HitFlag, :Label, :Suggestion, :Score, :Text, :Url, :Duration, :Extra, :TextResults, :MoanResults, :LanguageResults, :SubLabel, :RecognitionResults, :SpeakerResults, :LabelResults, :TravelResults, :SubTag, :SubTagCode, :HitType, :Sentences, :RequestId, :AIGCRecognitionResults, :HitSnippetInfos
 
-        def initialize(hitflag=nil, label=nil, suggestion=nil, score=nil, text=nil, url=nil, duration=nil, extra=nil, textresults=nil, moanresults=nil, languageresults=nil, sublabel=nil, recognitionresults=nil, speakerresults=nil, labelresults=nil, travelresults=nil, subtag=nil, subtagcode=nil, hittype=nil, sentences=nil, requestid=nil, aigcrecognitionresults=nil)
+        def initialize(hitflag=nil, label=nil, suggestion=nil, score=nil, text=nil, url=nil, duration=nil, extra=nil, textresults=nil, moanresults=nil, languageresults=nil, sublabel=nil, recognitionresults=nil, speakerresults=nil, labelresults=nil, travelresults=nil, subtag=nil, subtagcode=nil, hittype=nil, sentences=nil, requestid=nil, aigcrecognitionresults=nil, hitsnippetinfos=nil)
           @HitFlag = hitflag
           @Label = label
           @Suggestion = suggestion
@@ -141,6 +143,7 @@ module TencentCloud
           @Sentences = sentences
           @RequestId = requestid
           @AIGCRecognitionResults = aigcrecognitionresults
+          @HitSnippetInfos = hitsnippetinfos
         end
 
         def deserialize(params)
@@ -229,6 +232,14 @@ module TencentCloud
               @AIGCRecognitionResults << aigcrecognitionresult_tmp
             end
           end
+          unless params['HitSnippetInfos'].nil?
+            @HitSnippetInfos = []
+            params['HitSnippetInfos'].each do |i|
+              hitsnippetinfos_tmp = HitSnippetInfos.new
+              hitsnippetinfos_tmp.deserialize(i)
+              @HitSnippetInfos << hitsnippetinfos_tmp
+            end
+          end
         end
       end
 
@@ -283,8 +294,8 @@ module TencentCloud
 
         attr_accessor :Label, :Score, :StartTime, :EndTime, :SubLabelCode, :SubLabel, :Suggestion
         extend Gem::Deprecate
-        deprecate :SubLabelCode, :none, 2026, 9
-        deprecate :SubLabelCode=, :none, 2026, 9
+        deprecate :SubLabelCode, :none, 2026, 12
+        deprecate :SubLabelCode=, :none, 2026, 12
 
         def initialize(label=nil, score=nil, starttime=nil, endtime=nil, sublabelcode=nil, sublabel=nil, suggestion=nil)
           @Label = label

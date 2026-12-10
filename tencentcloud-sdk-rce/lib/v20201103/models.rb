@@ -463,17 +463,17 @@ module TencentCloud
 
       # 创建黑白名单入参
       class InputCreateNameListFront < TencentCloud::Common::AbstractModel
-        # @param ListName: 名单名称
+        # @param ListName: <p>名单名称</p>
         # @type ListName: String
-        # @param ListType: 名单类型 [1 黑名单 2白名单]
+        # @param ListType: <p>名单类型 [1 黑名单 2白名单]</p>
         # @type ListType: Integer
-        # @param DataType: 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+        # @param DataType: <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
         # @type DataType: Integer
-        # @param Remark: 描述
+        # @param Remark: <p>描述</p>
         # @type Remark: String
-        # @param EncryptionType: 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+        # @param EncryptionType: <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
         # @type EncryptionType: Integer
-        # @param SceneCode: 场景Code，all_scene代表全部场景
+        # @param SceneCode: <p>场景Code，all_scene代表全部场景</p>
         # @type SceneCode: String
 
         attr_accessor :ListName, :ListType, :DataType, :Remark, :EncryptionType, :SceneCode
@@ -524,7 +524,7 @@ module TencentCloud
 
       # 删除黑白名单数据业务入参
       class InputDeleteNameListData < TencentCloud::Common::AbstractModel
-        # @param NameListDataIdList: 黑白名单数据ID集合
+        # @param NameListDataIdList: <p>黑白名单数据ID集合</p>
         # @type NameListDataIdList: Array
 
         attr_accessor :NameListDataIdList

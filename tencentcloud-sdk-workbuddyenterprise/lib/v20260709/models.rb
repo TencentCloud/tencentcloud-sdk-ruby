@@ -266,10 +266,13 @@ module TencentCloud
         # @param ModifiedTime: 更新时间，RFC3339 UTC 格式（如 2026-08-10T15:30:00Z）
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ModifiedTime: String
+        # @param Description: <p>版本发布说明；未填写时不下发该字段</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
 
-        attr_accessor :VersionId, :VersionName, :VersionType, :Model, :SandboxTemplateId, :Status, :SessionCount, :CreatedTime, :ModifiedTime
+        attr_accessor :VersionId, :VersionName, :VersionType, :Model, :SandboxTemplateId, :Status, :SessionCount, :CreatedTime, :ModifiedTime, :Description
 
-        def initialize(versionid=nil, versionname=nil, versiontype=nil, model=nil, sandboxtemplateid=nil, status=nil, sessioncount=nil, createdtime=nil, modifiedtime=nil)
+        def initialize(versionid=nil, versionname=nil, versiontype=nil, model=nil, sandboxtemplateid=nil, status=nil, sessioncount=nil, createdtime=nil, modifiedtime=nil, description=nil)
           @VersionId = versionid
           @VersionName = versionname
           @VersionType = versiontype
@@ -279,6 +282,7 @@ module TencentCloud
           @SessionCount = sessioncount
           @CreatedTime = createdtime
           @ModifiedTime = modifiedtime
+          @Description = description
         end
 
         def deserialize(params)
@@ -291,6 +295,7 @@ module TencentCloud
           @SessionCount = params['SessionCount']
           @CreatedTime = params['CreatedTime']
           @ModifiedTime = params['ModifiedTime']
+          @Description = params['Description']
         end
       end
 
@@ -565,6 +570,225 @@ module TencentCloud
 
         def deserialize(params)
           @ConnectorId = params['ConnectorId']
+        end
+      end
+
+      # CreateAgentMemoryEdit请求参数结构体
+      class CreateAgentMemoryEditRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: <p>Agent 业务 ID</p>
+        # @type AgentId: String
+        # @param VersionId: <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        # @type VersionId: String
+        # @param Scope: <p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>
+        # @type Scope: String
+        # @param Instruction: <p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>
+        # @type Instruction: String
+        # @param ClientToken: <p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>
+        # @type ClientToken: String
+
+        attr_accessor :AgentId, :VersionId, :Scope, :Instruction, :ClientToken
+
+        def initialize(agentid=nil, versionid=nil, scope=nil, instruction=nil, clienttoken=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @Scope = scope
+          @Instruction = instruction
+          @ClientToken = clienttoken
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @Scope = params['Scope']
+          @Instruction = params['Instruction']
+          @ClientToken = params['ClientToken']
+        end
+      end
+
+      # CreateAgentMemoryEdit返回参数结构体
+      class CreateAgentMemoryEditResponse < TencentCloud::Common::AbstractModel
+        # @param Scope: <p>回显</p>
+        # @type Scope: String
+        # @param Status: <p>受理状态：通常 QUEUED；Scope=USER 且本人尚无记忆时为 NO_CHANGE；提交平台失败为 FAILED</p>
+        # @type Status: String
+        # @param FailureReason: <p>Status=FAILED 时的失败原因</p>
+        # @type FailureReason: String
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # @type CreatedTime: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Scope, :Status, :FailureReason, :CreatedTime, :RequestId
+
+        def initialize(scope=nil, status=nil, failurereason=nil, createdtime=nil, requestid=nil)
+          @Scope = scope
+          @Status = status
+          @FailureReason = failurereason
+          @CreatedTime = createdtime
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Scope = params['Scope']
+          @Status = params['Status']
+          @FailureReason = params['FailureReason']
+          @CreatedTime = params['CreatedTime']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateAgentMemoryEvolutionReview请求参数结构体
+      class CreateAgentMemoryEvolutionReviewRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: Agent 业务 ID
+        # @type AgentId: String
+        # @param VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        # @type VersionId: String
+        # @param EvolutionId: 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+        # @type EvolutionId: String
+        # @param Decision: 审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）
+        # @type Decision: String
+        # @param Reason: 审批理由，最长 512 个字符，可空
+        # @type Reason: String
+        # @param ClientToken: 防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空
+        # @type ClientToken: String
+
+        attr_accessor :AgentId, :VersionId, :EvolutionId, :Decision, :Reason, :ClientToken
+
+        def initialize(agentid=nil, versionid=nil, evolutionid=nil, decision=nil, reason=nil, clienttoken=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @EvolutionId = evolutionid
+          @Decision = decision
+          @Reason = reason
+          @ClientToken = clienttoken
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @EvolutionId = params['EvolutionId']
+          @Decision = params['Decision']
+          @Reason = params['Reason']
+          @ClientToken = params['ClientToken']
+        end
+      end
+
+      # CreateAgentMemoryEvolutionReview返回参数结构体
+      class CreateAgentMemoryEvolutionReviewResponse < TencentCloud::Common::AbstractModel
+        # @param EvolutionId: 进化记录 ID
+        # @type EvolutionId: String
+        # @param ReviewId: 审批 ID
+        # @type ReviewId: String
+        # @param Status: 审批状态：受理时恒为 SUBMITTING（整轮驳回也一样，后台首次跟踪后变为 REJECTED）；命中 ClientToken 时是首次审批当前的状态，可能已是终态
+        # @type Status: String
+        # @param AcceptedChangeCount: 发布的变更数，取自 kinfra 审批响应；响应没拿到时用最近一次拉全后的计数
+        # @type AcceptedChangeCount: Integer
+        # @param RejectedChangeCount: 未发布（被单条驳回）的变更数
+        # @type RejectedChangeCount: Integer
+        # @param Reviewer: 审批人
+        # @type Reviewer: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemberRef`
+        # @param CreatedTime: 审批时间（RFC3339，UTC）
+        # @type CreatedTime: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvolutionId, :ReviewId, :Status, :AcceptedChangeCount, :RejectedChangeCount, :Reviewer, :CreatedTime, :RequestId
+
+        def initialize(evolutionid=nil, reviewid=nil, status=nil, acceptedchangecount=nil, rejectedchangecount=nil, reviewer=nil, createdtime=nil, requestid=nil)
+          @EvolutionId = evolutionid
+          @ReviewId = reviewid
+          @Status = status
+          @AcceptedChangeCount = acceptedchangecount
+          @RejectedChangeCount = rejectedchangecount
+          @Reviewer = reviewer
+          @CreatedTime = createdtime
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvolutionId = params['EvolutionId']
+          @ReviewId = params['ReviewId']
+          @Status = params['Status']
+          @AcceptedChangeCount = params['AcceptedChangeCount']
+          @RejectedChangeCount = params['RejectedChangeCount']
+          unless params['Reviewer'].nil?
+            @Reviewer = MemberRef.new
+            @Reviewer.deserialize(params['Reviewer'])
+          end
+          @CreatedTime = params['CreatedTime']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateAgentMemoryImport请求参数结构体
+      class CreateAgentMemoryImportRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: <p>Agent 业务 ID</p>
+        # @type AgentId: String
+        # @param VersionId: <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        # @type VersionId: String
+        # @param Scope: <p>记忆作用域：AGENT / USER</p>
+        # @type Scope: String
+        # @param Content: <p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>
+        # @type Content: String
+        # @param ClientToken: <p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>
+        # @type ClientToken: String
+
+        attr_accessor :AgentId, :VersionId, :Scope, :Content, :ClientToken
+
+        def initialize(agentid=nil, versionid=nil, scope=nil, content=nil, clienttoken=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @Scope = scope
+          @Content = content
+          @ClientToken = clienttoken
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @Scope = params['Scope']
+          @Content = params['Content']
+          @ClientToken = params['ClientToken']
+        end
+      end
+
+      # CreateAgentMemoryImport返回参数结构体
+      class CreateAgentMemoryImportResponse < TencentCloud::Common::AbstractModel
+        # @param ImportId: <p>导入 ID</p>
+        # @type ImportId: String
+        # @param Scope: <p>回显</p>
+        # @type Scope: String
+        # @param Status: <p>受理状态：全部段已提交为 RUNNING；只提交了一部分为 PARTIAL_FAILED；一段都没提交上为 FAILED</p>
+        # @type Status: String
+        # @param SegmentCount: <p>切分后的总段数</p>
+        # @type SegmentCount: Integer
+        # @param SubmittedCount: <p>已提交给平台的段数</p>
+        # @type SubmittedCount: Integer
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # @type CreatedTime: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ImportId, :Scope, :Status, :SegmentCount, :SubmittedCount, :CreatedTime, :RequestId
+
+        def initialize(importid=nil, scope=nil, status=nil, segmentcount=nil, submittedcount=nil, createdtime=nil, requestid=nil)
+          @ImportId = importid
+          @Scope = scope
+          @Status = status
+          @SegmentCount = segmentcount
+          @SubmittedCount = submittedcount
+          @CreatedTime = createdtime
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ImportId = params['ImportId']
+          @Scope = params['Scope']
+          @Status = params['Status']
+          @SegmentCount = params['SegmentCount']
+          @SubmittedCount = params['SubmittedCount']
+          @CreatedTime = params['CreatedTime']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -1213,6 +1437,245 @@ module TencentCloud
               agentitem_tmp.deserialize(i)
               @AgentSet << agentitem_tmp
             end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAgentMemoryEvolutionList请求参数结构体
+      class DescribeAgentMemoryEvolutionListRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: Agent 业务 ID
+        # @type AgentId: String
+        # @param VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        # @type VersionId: String
+        # @param Status: 按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤
+        # @type Status: String
+        # @param Offset: 偏移量，从 0 开始，缺省 0
+        # @type Offset: Integer
+        # @param Limit: 返回数量，缺省 20，最大 100
+        # @type Limit: Integer
+
+        attr_accessor :AgentId, :VersionId, :Status, :Offset, :Limit
+
+        def initialize(agentid=nil, versionid=nil, status=nil, offset=nil, limit=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @Status = status
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @Status = params['Status']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeAgentMemoryEvolutionList返回参数结构体
+      class DescribeAgentMemoryEvolutionListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 满足过滤条件的进化记录总数
+        # @type TotalCount: Integer
+        # @param EvolutionSet: 进化记录列表（分页后），最近创建的在前；空为 []
+        # @type EvolutionSet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :EvolutionSet, :RequestId
+
+        def initialize(totalcount=nil, evolutionset=nil, requestid=nil)
+          @TotalCount = totalcount
+          @EvolutionSet = evolutionset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['EvolutionSet'].nil?
+            @EvolutionSet = []
+            params['EvolutionSet'].each do |i|
+              memoryevolution_tmp = MemoryEvolution.new
+              memoryevolution_tmp.deserialize(i)
+              @EvolutionSet << memoryevolution_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAgentMemoryEvolution请求参数结构体
+      class DescribeAgentMemoryEvolutionRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: <p>Agent 业务 ID</p>
+        # @type AgentId: String
+        # @param VersionId: <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        # @type VersionId: String
+        # @param EvolutionId: <p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>
+        # @type EvolutionId: String
+        # @param Offset: <p>偏移量，从 0 开始，缺省 0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>返回数量，缺省 20，最大 100</p>
+        # @type Limit: Integer
+
+        attr_accessor :AgentId, :VersionId, :EvolutionId, :Offset, :Limit
+
+        def initialize(agentid=nil, versionid=nil, evolutionid=nil, offset=nil, limit=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @EvolutionId = evolutionid
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @EvolutionId = params['EvolutionId']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeAgentMemoryEvolution返回参数结构体
+      class DescribeAgentMemoryEvolutionResponse < TencentCloud::Common::AbstractModel
+        # @param EvolutionId: <p>进化记录 ID</p>
+        # @type EvolutionId: String
+        # @param VersionName: <p>版本名称</p>
+        # @type VersionName: String
+        # @param Status: <p>整体状态，取值同 MemoryEvolution.Status</p>
+        # @type Status: String
+        # @param ReviewStatus: <p>审核状态，取值同 MemoryEvolution.ReviewStatus；不适用时不返回</p>
+        # @type ReviewStatus: String
+        # @param EffectStatus: <p>生效状态，取值同 MemoryEvolution.EffectStatus；不适用时不返回</p>
+        # @type EffectStatus: String
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # @type CreatedTime: String
+        # @param ExpiredTime: <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+        # @type ExpiredTime: String
+        # @param UnconfirmedConflictGroupCount: <p>还没选边的冲突组数（被单条驳回的变更不计）</p>
+        # @type UnconfirmedConflictGroupCount: Integer
+        # @param RejectedChangeCount: <p>被单条驳回的变更数</p>
+        # @type RejectedChangeCount: Integer
+        # @param TotalCount: <p>变更总数</p>
+        # @type TotalCount: Integer
+        # @param ChangeSet: <p>变更列表（分页后）；有冲突组的变更排在最前</p>
+        # @type ChangeSet: Array
+        # @param ChangesUnavailable: <p>为 true 表示变更暂时读取失败（只会出现在已结束的记录上），不能当作“这一轮没有变更”</p>
+        # @type ChangesUnavailable: Boolean
+        # @param ReviewHistorySet: <p>审批历史，最近的在前；空为 []</p>
+        # @type ReviewHistorySet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EvolutionId, :VersionName, :Status, :ReviewStatus, :EffectStatus, :CreatedTime, :ExpiredTime, :UnconfirmedConflictGroupCount, :RejectedChangeCount, :TotalCount, :ChangeSet, :ChangesUnavailable, :ReviewHistorySet, :RequestId
+
+        def initialize(evolutionid=nil, versionname=nil, status=nil, reviewstatus=nil, effectstatus=nil, createdtime=nil, expiredtime=nil, unconfirmedconflictgroupcount=nil, rejectedchangecount=nil, totalcount=nil, changeset=nil, changesunavailable=nil, reviewhistoryset=nil, requestid=nil)
+          @EvolutionId = evolutionid
+          @VersionName = versionname
+          @Status = status
+          @ReviewStatus = reviewstatus
+          @EffectStatus = effectstatus
+          @CreatedTime = createdtime
+          @ExpiredTime = expiredtime
+          @UnconfirmedConflictGroupCount = unconfirmedconflictgroupcount
+          @RejectedChangeCount = rejectedchangecount
+          @TotalCount = totalcount
+          @ChangeSet = changeset
+          @ChangesUnavailable = changesunavailable
+          @ReviewHistorySet = reviewhistoryset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EvolutionId = params['EvolutionId']
+          @VersionName = params['VersionName']
+          @Status = params['Status']
+          @ReviewStatus = params['ReviewStatus']
+          @EffectStatus = params['EffectStatus']
+          @CreatedTime = params['CreatedTime']
+          @ExpiredTime = params['ExpiredTime']
+          @UnconfirmedConflictGroupCount = params['UnconfirmedConflictGroupCount']
+          @RejectedChangeCount = params['RejectedChangeCount']
+          @TotalCount = params['TotalCount']
+          unless params['ChangeSet'].nil?
+            @ChangeSet = []
+            params['ChangeSet'].each do |i|
+              memoryevolutionchange_tmp = MemoryEvolutionChange.new
+              memoryevolutionchange_tmp.deserialize(i)
+              @ChangeSet << memoryevolutionchange_tmp
+            end
+          end
+          @ChangesUnavailable = params['ChangesUnavailable']
+          unless params['ReviewHistorySet'].nil?
+            @ReviewHistorySet = []
+            params['ReviewHistorySet'].each do |i|
+              memoryevolutionreview_tmp = MemoryEvolutionReview.new
+              memoryevolutionreview_tmp.deserialize(i)
+              @ReviewHistorySet << memoryevolutionreview_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAgentMemorySummary请求参数结构体
+      class DescribeAgentMemorySummaryRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: Agent 业务 ID
+        # @type AgentId: String
+        # @param VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        # @type VersionId: String
+
+        attr_accessor :AgentId, :VersionId
+
+        def initialize(agentid=nil, versionid=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+        end
+      end
+
+      # DescribeAgentMemorySummary返回参数结构体
+      class DescribeAgentMemorySummaryResponse < TencentCloud::Common::AbstractModel
+        # @param AgentId: 回显
+        # @type AgentId: String
+        # @param VersionId: 回显
+        # @type VersionId: String
+        # @param MemoryEnabled: Agent 当前的记忆开关。关闭时已有概览照常返回
+        # @type MemoryEnabled: Boolean
+        # @param AgentMemory: 该版本的共享记忆（Agent 级）。仅创建人与管理员可见
+        # @type AgentMemory: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemoryScopeSummary`
+        # @param UserMemory: 调用者本人的个人记忆，Visible 恒为 true
+        # @type UserMemory: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemoryScopeSummary`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AgentId, :VersionId, :MemoryEnabled, :AgentMemory, :UserMemory, :RequestId
+
+        def initialize(agentid=nil, versionid=nil, memoryenabled=nil, agentmemory=nil, usermemory=nil, requestid=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @MemoryEnabled = memoryenabled
+          @AgentMemory = agentmemory
+          @UserMemory = usermemory
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @MemoryEnabled = params['MemoryEnabled']
+          unless params['AgentMemory'].nil?
+            @AgentMemory = MemoryScopeSummary.new
+            @AgentMemory.deserialize(params['AgentMemory'])
+          end
+          unless params['UserMemory'].nil?
+            @UserMemory = MemoryScopeSummary.new
+            @UserMemory.deserialize(params['UserMemory'])
           end
           @RequestId = params['RequestId']
         end
@@ -1990,6 +2453,72 @@ module TencentCloud
               a2askillitem_tmp = A2ASkillItem.new
               a2askillitem_tmp.deserialize(i)
               @A2ASkillSet << a2askillitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeMemoryEvolutionReviewList请求参数结构体
+      class DescribeMemoryEvolutionReviewListRequest < TencentCloud::Common::AbstractModel
+        # @param Filters: 过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId
+        # @type Filters: Array
+        # @param Offset: 偏移量，从 0 开始，缺省 0
+        # @type Offset: Integer
+        # @param Limit: 返回数量，缺省 20，最大 100
+        # @type Limit: Integer
+
+        attr_accessor :Filters, :Offset, :Limit
+
+        def initialize(filters=nil, offset=nil, limit=nil)
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeMemoryEvolutionReviewList返回参数结构体
+      class DescribeMemoryEvolutionReviewListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 满足过滤条件的总数
+        # @type TotalCount: Integer
+        # @param ExpiringSoonCount: 待审中 48 小时内到期的数量
+        # @type ExpiringSoonCount: Integer
+        # @param ReviewSet: 待办列表（分页后），最近创建的在前；空为 []
+        # @type ReviewSet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ExpiringSoonCount, :ReviewSet, :RequestId
+
+        def initialize(totalcount=nil, expiringsooncount=nil, reviewset=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ExpiringSoonCount = expiringsooncount
+          @ReviewSet = reviewset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          @ExpiringSoonCount = params['ExpiringSoonCount']
+          unless params['ReviewSet'].nil?
+            @ReviewSet = []
+            params['ReviewSet'].each do |i|
+              memoryevolutiontodo_tmp = MemoryEvolutionTodo.new
+              memoryevolutiontodo_tmp.deserialize(i)
+              @ReviewSet << memoryevolutiontodo_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -2865,6 +3394,576 @@ module TencentCloud
         end
       end
 
+      # 记忆接口里的用户标识
+      class MemberRef < TencentCloud::Common::AbstractModel
+        # @param UserId: 用户 ID：云上为子账号 Uin，云下为 WB 用户 ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UserId: String
+        # @param UserIdType: 用户 ID 类型：TENCENTCLOUD（云上子账号 Uin）/ UID（云下 WB 用户 ID）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UserIdType: String
+        # @param DisplayName: 展示名。仅云下 REST 返回（创建操作时快照）；云上不返回，由前端按用户 ID 反查
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DisplayName: String
+
+        attr_accessor :UserId, :UserIdType, :DisplayName
+
+        def initialize(userid=nil, useridtype=nil, displayname=nil)
+          @UserId = userid
+          @UserIdType = useridtype
+          @DisplayName = displayname
+        end
+
+        def deserialize(params)
+          @UserId = params['UserId']
+          @UserIdType = params['UserIdType']
+          @DisplayName = params['DisplayName']
+        end
+      end
+
+      # 对一个冲突组的选择
+      class MemoryConflictDecision < TencentCloud::Common::AbstractModel
+        # @param ConflictGroupId: 冲突组 ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConflictGroupId: String
+        # @param Candidate: 选择：SIDE_N（N 为正整数），或 REJECT（整组驳回，不发布任何一方）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Candidate: String
+
+        attr_accessor :ConflictGroupId, :Candidate
+
+        def initialize(conflictgroupid=nil, candidate=nil)
+          @ConflictGroupId = conflictgroupid
+          @Candidate = candidate
+        end
+
+        def deserialize(params)
+          @ConflictGroupId = params['ConflictGroupId']
+          @Candidate = params['Candidate']
+        end
+      end
+
+      # 一次对话修改的状态
+      class MemoryEditStatus < TencentCloud::Common::AbstractModel
+        # @param Status: <p>对话修改状态：QUEUED（排队）/ RUNNING（处理中）/ SUCCEEDED（完成）/ NO_CHANGE（无需修改，合法结果而非失败）/ FAILED（失败）/ NEEDS_REVIEW（待核对）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param FailureReason: <p>失败原因，仅 FAILED / NEEDS_REVIEW 返回：DREAM_UNAVAILABLE / RATE_LIMITED / TASK_FAILED / RECEIPT_EXPIRED / SUBMIT_INTERRUPTED</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailureReason: String
+        # @param EntriesWritten: <p>写入的条目数，仅 SUCCEEDED / NO_CHANGE 返回；0 是合法值（字段缺失与 0 含义不同）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EntriesWritten: Integer
+        # @param InstructionDigest: <p>指令的前 100 个字符</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstructionDigest: String
+        # @param Operator: <p>操作人</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Operator: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemberRef`
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedTime: String
+        # @param FinishedTime: <p>结束时间（RFC3339，UTC），未结束不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FinishedTime: String
+
+        attr_accessor :Status, :FailureReason, :EntriesWritten, :InstructionDigest, :Operator, :CreatedTime, :FinishedTime
+
+        def initialize(status=nil, failurereason=nil, entrieswritten=nil, instructiondigest=nil, operator=nil, createdtime=nil, finishedtime=nil)
+          @Status = status
+          @FailureReason = failurereason
+          @EntriesWritten = entrieswritten
+          @InstructionDigest = instructiondigest
+          @Operator = operator
+          @CreatedTime = createdtime
+          @FinishedTime = finishedtime
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          @FailureReason = params['FailureReason']
+          @EntriesWritten = params['EntriesWritten']
+          @InstructionDigest = params['InstructionDigest']
+          unless params['Operator'].nil?
+            @Operator = MemberRef.new
+            @Operator.deserialize(params['Operator'])
+          end
+          @CreatedTime = params['CreatedTime']
+          @FinishedTime = params['FinishedTime']
+        end
+      end
+
+      # 一轮进化的概要
+      class MemoryEvolution < TencentCloud::Common::AbstractModel
+        # @param EvolutionId: <p>进化记录 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvolutionId: String
+        # @param Status: <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param ReviewStatus: <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReviewStatus: String
+        # @param EffectStatus: <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EffectStatus: String
+        # @param ChangeCount: <p>这一轮的变更总数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ChangeCount: Integer
+        # @param RejectedChangeCount: <p>被单条驳回（本轮不发布）的变更数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RejectedChangeCount: Integer
+        # @param UnconfirmedConflictGroupCount: <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UnconfirmedConflictGroupCount: Integer
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedTime: String
+        # @param ExpiredTime: <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExpiredTime: String
+
+        attr_accessor :EvolutionId, :Status, :ReviewStatus, :EffectStatus, :ChangeCount, :RejectedChangeCount, :UnconfirmedConflictGroupCount, :CreatedTime, :ExpiredTime
+
+        def initialize(evolutionid=nil, status=nil, reviewstatus=nil, effectstatus=nil, changecount=nil, rejectedchangecount=nil, unconfirmedconflictgroupcount=nil, createdtime=nil, expiredtime=nil)
+          @EvolutionId = evolutionid
+          @Status = status
+          @ReviewStatus = reviewstatus
+          @EffectStatus = effectstatus
+          @ChangeCount = changecount
+          @RejectedChangeCount = rejectedchangecount
+          @UnconfirmedConflictGroupCount = unconfirmedconflictgroupcount
+          @CreatedTime = createdtime
+          @ExpiredTime = expiredtime
+        end
+
+        def deserialize(params)
+          @EvolutionId = params['EvolutionId']
+          @Status = params['Status']
+          @ReviewStatus = params['ReviewStatus']
+          @EffectStatus = params['EffectStatus']
+          @ChangeCount = params['ChangeCount']
+          @RejectedChangeCount = params['RejectedChangeCount']
+          @UnconfirmedConflictGroupCount = params['UnconfirmedConflictGroupCount']
+          @CreatedTime = params['CreatedTime']
+          @ExpiredTime = params['ExpiredTime']
+        end
+      end
+
+      # 一条待审变更
+      class MemoryEvolutionChange < TencentCloud::Common::AbstractModel
+        # @param ChangeId: <p>变更 ID，使用 kinfra 返回的 ID，只在所属进化记录下有效</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ChangeId: String
+        # @param Operation: <p>变更操作：ADD / UPDATE / DELETE。UPDATE / DELETE 暂无目标条目 ID 与修改前正文</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Operation: String
+        # @param Domain: <p>领域标识（平台 kebab-case 标识，中文展示名的映射待定）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Domain: String
+        # @param Topic: <p>主题标识（平台 kebab-case 标识）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Topic: String
+        # @param Title: <p>标题</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Title: String
+        # @param Body: <p>正文</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Body: String
+        # @param Rationale: <p>变更理由</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Rationale: String
+        # @param SupportCount: <p>支持这条变更的人数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SupportCount: Integer
+        # @param Rejected: <p>true 表示本条在本轮不发布</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Rejected: Boolean
+        # @param RejectReason: <p>驳回原因，Rejected 为 true 时有值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RejectReason: String
+        # @param SourceSet: <p>脱敏来源</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SourceSet: Array
+        # @param ConflictGroupSet: <p>冲突组；一条变更可以有多个</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConflictGroupSet: Array
+
+        attr_accessor :ChangeId, :Operation, :Domain, :Topic, :Title, :Body, :Rationale, :SupportCount, :Rejected, :RejectReason, :SourceSet, :ConflictGroupSet
+
+        def initialize(changeid=nil, operation=nil, domain=nil, topic=nil, title=nil, body=nil, rationale=nil, supportcount=nil, rejected=nil, rejectreason=nil, sourceset=nil, conflictgroupset=nil)
+          @ChangeId = changeid
+          @Operation = operation
+          @Domain = domain
+          @Topic = topic
+          @Title = title
+          @Body = body
+          @Rationale = rationale
+          @SupportCount = supportcount
+          @Rejected = rejected
+          @RejectReason = rejectreason
+          @SourceSet = sourceset
+          @ConflictGroupSet = conflictgroupset
+        end
+
+        def deserialize(params)
+          @ChangeId = params['ChangeId']
+          @Operation = params['Operation']
+          @Domain = params['Domain']
+          @Topic = params['Topic']
+          @Title = params['Title']
+          @Body = params['Body']
+          @Rationale = params['Rationale']
+          @SupportCount = params['SupportCount']
+          @Rejected = params['Rejected']
+          @RejectReason = params['RejectReason']
+          unless params['SourceSet'].nil?
+            @SourceSet = []
+            params['SourceSet'].each do |i|
+              memoryevolutionsource_tmp = MemoryEvolutionSource.new
+              memoryevolutionsource_tmp.deserialize(i)
+              @SourceSet << memoryevolutionsource_tmp
+            end
+          end
+          unless params['ConflictGroupSet'].nil?
+            @ConflictGroupSet = []
+            params['ConflictGroupSet'].each do |i|
+              memoryevolutionconflict_tmp = MemoryEvolutionConflict.new
+              memoryevolutionconflict_tmp.deserialize(i)
+              @ConflictGroupSet << memoryevolutionconflict_tmp
+            end
+          end
+        end
+      end
+
+      # 一个冲突组
+      class MemoryEvolutionConflict < TencentCloud::Common::AbstractModel
+        # @param ConflictGroupId: <p>冲突组 ID，只在所属进化记录下有效</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConflictGroupId: String
+        # @param Point: <p>冲突点</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Point: String
+        # @param SideSet: <p>冲突的各方</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SideSet: Array
+        # @param DefaultCandidate: <p>默认候选：SIDE_N 或 REJECT</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultCandidate: String
+        # @param ChosenCandidate: <p>已选候选：SIDE_N，或 REJECT（整组驳回，不发布任何一方）；空串表示还没选</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ChosenCandidate: String
+        # @param Confirmed: <p>是否已确认。批准前所有未被驳回的变更下的冲突组都必须已确认</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Confirmed: Boolean
+
+        attr_accessor :ConflictGroupId, :Point, :SideSet, :DefaultCandidate, :ChosenCandidate, :Confirmed
+
+        def initialize(conflictgroupid=nil, point=nil, sideset=nil, defaultcandidate=nil, chosencandidate=nil, confirmed=nil)
+          @ConflictGroupId = conflictgroupid
+          @Point = point
+          @SideSet = sideset
+          @DefaultCandidate = defaultcandidate
+          @ChosenCandidate = chosencandidate
+          @Confirmed = confirmed
+        end
+
+        def deserialize(params)
+          @ConflictGroupId = params['ConflictGroupId']
+          @Point = params['Point']
+          unless params['SideSet'].nil?
+            @SideSet = []
+            params['SideSet'].each do |i|
+              memoryevolutionside_tmp = MemoryEvolutionSide.new
+              memoryevolutionside_tmp.deserialize(i)
+              @SideSet << memoryevolutionside_tmp
+            end
+          end
+          @DefaultCandidate = params['DefaultCandidate']
+          @ChosenCandidate = params['ChosenCandidate']
+          @Confirmed = params['Confirmed']
+        end
+      end
+
+      # 一次审批的历史记录
+      class MemoryEvolutionReview < TencentCloud::Common::AbstractModel
+        # @param ReviewId: 审批 ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReviewId: String
+        # @param Decision: 审批决定：APPROVE / REJECT
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Decision: String
+        # @param Reason: 审批理由
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Reason: String
+        # @param Reviewer: 审批人
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Reviewer: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemberRef`
+        # @param Result: 这次审批的最终结果：SUCCEEDED / REJECTED / FAILED / NEEDS_REVIEW；跟踪中为空串
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Result: String
+        # @param CreatedTime: 审批时间（RFC3339，UTC）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedTime: String
+
+        attr_accessor :ReviewId, :Decision, :Reason, :Reviewer, :Result, :CreatedTime
+
+        def initialize(reviewid=nil, decision=nil, reason=nil, reviewer=nil, result=nil, createdtime=nil)
+          @ReviewId = reviewid
+          @Decision = decision
+          @Reason = reason
+          @Reviewer = reviewer
+          @Result = result
+          @CreatedTime = createdtime
+        end
+
+        def deserialize(params)
+          @ReviewId = params['ReviewId']
+          @Decision = params['Decision']
+          @Reason = params['Reason']
+          unless params['Reviewer'].nil?
+            @Reviewer = MemberRef.new
+            @Reviewer.deserialize(params['Reviewer'])
+          end
+          @Result = params['Result']
+          @CreatedTime = params['CreatedTime']
+        end
+      end
+
+      # 冲突的一方
+      class MemoryEvolutionSide < TencentCloud::Common::AbstractModel
+        # @param Candidate: 候选值：SIDE_1 / SIDE_2 / …
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Candidate: String
+        # @param Statement: 这一方的陈述
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Statement: String
+        # @param SupportCount: 支持这一方的人数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SupportCount: Integer
+
+        attr_accessor :Candidate, :Statement, :SupportCount
+
+        def initialize(candidate=nil, statement=nil, supportcount=nil)
+          @Candidate = candidate
+          @Statement = statement
+          @SupportCount = supportcount
+        end
+
+        def deserialize(params)
+          @Candidate = params['Candidate']
+          @Statement = params['Statement']
+          @SupportCount = params['SupportCount']
+        end
+      end
+
+      # 变更的脱敏来源。不返回来源 Space（能反查到具体用户）
+      class MemoryEvolutionSource < TencentCloud::Common::AbstractModel
+        # @param Domain: 来源的领域标识（脱敏）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Domain: String
+        # @param Topic: 来源的主题标识（脱敏）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Topic: String
+
+        attr_accessor :Domain, :Topic
+
+        def initialize(domain=nil, topic=nil)
+          @Domain = domain
+          @Topic = topic
+        end
+
+        def deserialize(params)
+          @Domain = params['Domain']
+          @Topic = params['Topic']
+        end
+      end
+
+      # 跨 Agent 待办里的一轮进化：MemoryEvolution 的字段加上所属 Agent 与版本
+      class MemoryEvolutionTodo < TencentCloud::Common::AbstractModel
+        # @param EvolutionId: <p>进化记录 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EvolutionId: String
+        # @param Status: <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param ReviewStatus: <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ReviewStatus: String
+        # @param EffectStatus: <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EffectStatus: String
+        # @param ChangeCount: <p>这一轮的变更总数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ChangeCount: Integer
+        # @param RejectedChangeCount: <p>被单条驳回（本轮不发布）的变更数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RejectedChangeCount: Integer
+        # @param UnconfirmedConflictGroupCount: <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UnconfirmedConflictGroupCount: Integer
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedTime: String
+        # @param ExpiredTime: <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExpiredTime: String
+        # @param AgentId: <p>Agent 业务 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentId: String
+        # @param AgentName: <p>Agent 名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AgentName: String
+        # @param VersionId: <p>Agent 版本 ID（十进制字符串）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VersionId: String
+        # @param VersionName: <p>版本名称，如 prod-3</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VersionName: String
+
+        attr_accessor :EvolutionId, :Status, :ReviewStatus, :EffectStatus, :ChangeCount, :RejectedChangeCount, :UnconfirmedConflictGroupCount, :CreatedTime, :ExpiredTime, :AgentId, :AgentName, :VersionId, :VersionName
+
+        def initialize(evolutionid=nil, status=nil, reviewstatus=nil, effectstatus=nil, changecount=nil, rejectedchangecount=nil, unconfirmedconflictgroupcount=nil, createdtime=nil, expiredtime=nil, agentid=nil, agentname=nil, versionid=nil, versionname=nil)
+          @EvolutionId = evolutionid
+          @Status = status
+          @ReviewStatus = reviewstatus
+          @EffectStatus = effectstatus
+          @ChangeCount = changecount
+          @RejectedChangeCount = rejectedchangecount
+          @UnconfirmedConflictGroupCount = unconfirmedconflictgroupcount
+          @CreatedTime = createdtime
+          @ExpiredTime = expiredtime
+          @AgentId = agentid
+          @AgentName = agentname
+          @VersionId = versionid
+          @VersionName = versionname
+        end
+
+        def deserialize(params)
+          @EvolutionId = params['EvolutionId']
+          @Status = params['Status']
+          @ReviewStatus = params['ReviewStatus']
+          @EffectStatus = params['EffectStatus']
+          @ChangeCount = params['ChangeCount']
+          @RejectedChangeCount = params['RejectedChangeCount']
+          @UnconfirmedConflictGroupCount = params['UnconfirmedConflictGroupCount']
+          @CreatedTime = params['CreatedTime']
+          @ExpiredTime = params['ExpiredTime']
+          @AgentId = params['AgentId']
+          @AgentName = params['AgentName']
+          @VersionId = params['VersionId']
+          @VersionName = params['VersionName']
+        end
+      end
+
+      # 一次导入的状态
+      class MemoryImportStatus < TencentCloud::Common::AbstractModel
+        # @param ImportId: <p>导入 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ImportId: String
+        # @param Status: <p>导入状态：RUNNING（处理中）/ SUCCEEDED（全部成功）/ PARTIAL_FAILED（部分段失败或未提交）/ FAILED（全部失败）/ NEEDS_REVIEW（待核对）。进入终态时概览已刷新（刷新重试用尽的情况除外）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param SegmentCount: <p>切分后的总段数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SegmentCount: Integer
+        # @param SubmittedCount: <p>已提交给平台的段数；小于 SegmentCount 说明提交中途失败</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubmittedCount: Integer
+        # @param SucceededCount: <p>平台处理成功的段数。不等于写入的条目数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SucceededCount: Integer
+        # @param FailedCount: <p>平台处理失败的段数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailedCount: Integer
+        # @param Operator: <p>操作人</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Operator: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemberRef`
+        # @param CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedTime: String
+        # @param FinishedTime: <p>结束时间（RFC3339，UTC），未结束不返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FinishedTime: String
+
+        attr_accessor :ImportId, :Status, :SegmentCount, :SubmittedCount, :SucceededCount, :FailedCount, :Operator, :CreatedTime, :FinishedTime
+
+        def initialize(importid=nil, status=nil, segmentcount=nil, submittedcount=nil, succeededcount=nil, failedcount=nil, operator=nil, createdtime=nil, finishedtime=nil)
+          @ImportId = importid
+          @Status = status
+          @SegmentCount = segmentcount
+          @SubmittedCount = submittedcount
+          @SucceededCount = succeededcount
+          @FailedCount = failedcount
+          @Operator = operator
+          @CreatedTime = createdtime
+          @FinishedTime = finishedtime
+        end
+
+        def deserialize(params)
+          @ImportId = params['ImportId']
+          @Status = params['Status']
+          @SegmentCount = params['SegmentCount']
+          @SubmittedCount = params['SubmittedCount']
+          @SucceededCount = params['SucceededCount']
+          @FailedCount = params['FailedCount']
+          unless params['Operator'].nil?
+            @Operator = MemberRef.new
+            @Operator.deserialize(params['Operator'])
+          end
+          @CreatedTime = params['CreatedTime']
+          @FinishedTime = params['FinishedTime']
+        end
+      end
+
+      # 一级记忆（Agent 级或个人级）的概览与最近一次修改 / 导入
+      class MemoryScopeSummary < TencentCloud::Common::AbstractModel
+        # @param Visible: 调用者是否可见该级记忆。Agent 级仅创建人与管理员可见，其他人为 false 且不含任何内容
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Visible: Boolean
+        # @param Summary: 平台已保存的概览，空串表示尚未生成或还没有记忆。只读已保存的，不触发重新生成，可能落后于最新写入
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Summary: String
+        # @param GeneratedTime: 概览的生成时间（RFC3339，UTC）；没有概览时不返回
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GeneratedTime: String
+        # @param SummaryUnavailable: 为 true 表示读取概览失败（平台暂时不可用），应提示稍后重试，不能当作“尚无概览”；最近一次修改 / 导入来自本地记录，不受影响
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SummaryUnavailable: Boolean
+        # @param LatestEdit: 最近一次对话修改；没修改过不返回
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LatestEdit: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemoryEditStatus`
+        # @param LatestImport: 最近一次导入；没导入过不返回
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LatestImport: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemoryImportStatus`
+
+        attr_accessor :Visible, :Summary, :GeneratedTime, :SummaryUnavailable, :LatestEdit, :LatestImport
+
+        def initialize(visible=nil, summary=nil, generatedtime=nil, summaryunavailable=nil, latestedit=nil, latestimport=nil)
+          @Visible = visible
+          @Summary = summary
+          @GeneratedTime = generatedtime
+          @SummaryUnavailable = summaryunavailable
+          @LatestEdit = latestedit
+          @LatestImport = latestimport
+        end
+
+        def deserialize(params)
+          @Visible = params['Visible']
+          @Summary = params['Summary']
+          @GeneratedTime = params['GeneratedTime']
+          @SummaryUnavailable = params['SummaryUnavailable']
+          unless params['LatestEdit'].nil?
+            @LatestEdit = MemoryEditStatus.new
+            @LatestEdit.deserialize(params['LatestEdit'])
+          end
+          unless params['LatestImport'].nil?
+            @LatestImport = MemoryImportStatus.new
+            @LatestImport.deserialize(params['LatestImport'])
+          end
+        end
+      end
+
       # 消息事件
       class MessageEvent < TencentCloud::Common::AbstractModel
         # @param Sequence: <p>序号</p>
@@ -2908,6 +4007,34 @@ module TencentCloud
         end
       end
 
+      # 消息中的文本片段或附件引用，按顺序组成用户可见内容。
+      class MessageEventContentBlock < TencentCloud::Common::AbstractModel
+        # @param Type: <p>内容块类型，用于区分文本和附件。</p><p>枚举值：</p><ul><li>TEXT： 文本内容块，使用 Text 字段。</li><li>ATTACHMENT： 附件内容块，使用 ArtifactId 和 FileName 字段。</li></ul>
+        # @type Type: String
+        # @param Text: <p>文本内容块的文本；Type 为 TEXT 时用于按顺序展示用户输入。</p>
+        # @type Text: String
+        # @param ArtifactId: <p>附件对应的会话物料 ID，Type 为 ATTACHMENT 时用于识别附件并获取下载链接。</p>
+        # @type ArtifactId: String
+        # @param FileName: <p>附件展示文件名，Type 为 ATTACHMENT 时可用于展示文件控件。</p>
+        # @type FileName: String
+
+        attr_accessor :Type, :Text, :ArtifactId, :FileName
+
+        def initialize(type=nil, text=nil, artifactid=nil, filename=nil)
+          @Type = type
+          @Text = text
+          @ArtifactId = artifactid
+          @FileName = filename
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Text = params['Text']
+          @ArtifactId = params['ArtifactId']
+          @FileName = params['FileName']
+        end
+      end
+
       # 消息内容
       class MessageEventMessage < TencentCloud::Common::AbstractModel
         # @param Content: <p>文本内容</p>
@@ -2916,12 +4043,15 @@ module TencentCloud
         # @param TokenUsage: <p>Token用量</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TokenUsage: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.TokenUsage`
+        # @param ContentBlockSet: <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+        # @type ContentBlockSet: Array
 
-        attr_accessor :Content, :TokenUsage
+        attr_accessor :Content, :TokenUsage, :ContentBlockSet
 
-        def initialize(content=nil, tokenusage=nil)
+        def initialize(content=nil, tokenusage=nil, contentblockset=nil)
           @Content = content
           @TokenUsage = tokenusage
+          @ContentBlockSet = contentblockset
         end
 
         def deserialize(params)
@@ -2929,6 +4059,14 @@ module TencentCloud
           unless params['TokenUsage'].nil?
             @TokenUsage = TokenUsage.new
             @TokenUsage.deserialize(params['TokenUsage'])
+          end
+          unless params['ContentBlockSet'].nil?
+            @ContentBlockSet = []
+            params['ContentBlockSet'].each do |i|
+              messageeventcontentblock_tmp = MessageEventContentBlock.new
+              messageeventcontentblock_tmp.deserialize(i)
+              @ContentBlockSet << messageeventcontentblock_tmp
+            end
           end
         end
       end
@@ -3146,6 +4284,92 @@ module TencentCloud
             @A2AConfig = A2AConfig.new
             @A2AConfig.deserialize(params['A2AConfig'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyAgentMemoryEvolutionChange请求参数结构体
+      class ModifyAgentMemoryEvolutionChangeRequest < TencentCloud::Common::AbstractModel
+        # @param AgentId: Agent 业务 ID
+        # @type AgentId: String
+        # @param VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        # @type VersionId: String
+        # @param EvolutionId: 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+        # @type EvolutionId: String
+        # @param ChangeId: 变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）
+        # @type ChangeId: String
+        # @param Title: 新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符
+        # @type Title: String
+        # @param Body: 新正文；未传不改；不能为空，最长 10000 个字符
+        # @type Body: String
+        # @param Rejected: true 驳回本条（本轮不发布）；false 取消驳回；未传不改
+        # @type Rejected: Boolean
+        # @param RejectReason: 驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）
+        # @type RejectReason: String
+        # @param ConflictDecisionSet: 给本条变更下的冲突组选边；同一冲突组不能重复
+        # @type ConflictDecisionSet: Array
+
+        attr_accessor :AgentId, :VersionId, :EvolutionId, :ChangeId, :Title, :Body, :Rejected, :RejectReason, :ConflictDecisionSet
+
+        def initialize(agentid=nil, versionid=nil, evolutionid=nil, changeid=nil, title=nil, body=nil, rejected=nil, rejectreason=nil, conflictdecisionset=nil)
+          @AgentId = agentid
+          @VersionId = versionid
+          @EvolutionId = evolutionid
+          @ChangeId = changeid
+          @Title = title
+          @Body = body
+          @Rejected = rejected
+          @RejectReason = rejectreason
+          @ConflictDecisionSet = conflictdecisionset
+        end
+
+        def deserialize(params)
+          @AgentId = params['AgentId']
+          @VersionId = params['VersionId']
+          @EvolutionId = params['EvolutionId']
+          @ChangeId = params['ChangeId']
+          @Title = params['Title']
+          @Body = params['Body']
+          @Rejected = params['Rejected']
+          @RejectReason = params['RejectReason']
+          unless params['ConflictDecisionSet'].nil?
+            @ConflictDecisionSet = []
+            params['ConflictDecisionSet'].each do |i|
+              memoryconflictdecision_tmp = MemoryConflictDecision.new
+              memoryconflictdecision_tmp.deserialize(i)
+              @ConflictDecisionSet << memoryconflictdecision_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyAgentMemoryEvolutionChange返回参数结构体
+      class ModifyAgentMemoryEvolutionChangeResponse < TencentCloud::Common::AbstractModel
+        # @param Change: 修正后的该条变更
+        # @type Change: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.MemoryEvolutionChange`
+        # @param UnconfirmedConflictGroupCount: 修正后这一轮仍未确认的冲突组数
+        # @type UnconfirmedConflictGroupCount: Integer
+        # @param RejectedChangeCount: 修正后这一轮被单条驳回的变更数
+        # @type RejectedChangeCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Change, :UnconfirmedConflictGroupCount, :RejectedChangeCount, :RequestId
+
+        def initialize(change=nil, unconfirmedconflictgroupcount=nil, rejectedchangecount=nil, requestid=nil)
+          @Change = change
+          @UnconfirmedConflictGroupCount = unconfirmedconflictgroupcount
+          @RejectedChangeCount = rejectedchangecount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Change'].nil?
+            @Change = MemoryEvolutionChange.new
+            @Change.deserialize(params['Change'])
+          end
+          @UnconfirmedConflictGroupCount = params['UnconfirmedConflictGroupCount']
+          @RejectedChangeCount = params['RejectedChangeCount']
           @RequestId = params['RequestId']
         end
       end
@@ -4090,6 +5314,106 @@ module TencentCloud
 
         def deserialize(params)
           @Status = params['Status']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 直传 PUT 需要原样携带的请求头
+      class UploadHeader < TencentCloud::Common::AbstractModel
+        # @param Name: <p>请求头名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Value: <p>请求头取值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: String
+
+        attr_accessor :Name, :Value
+
+        def initialize(name=nil, value=nil)
+          @Name = name
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Value = params['Value']
+        end
+      end
+
+      # UploadSessionAttachment请求参数结构体
+      class UploadSessionAttachmentRequest < TencentCloud::Common::AbstractModel
+        # @param SessionId: <p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>
+        # @type SessionId: String
+        # @param FileName: <p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>
+        # @type FileName: String
+        # @param FileContent: <p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>
+        # @type FileContent: String
+        # @param FileSize: <p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>
+        # @type FileSize: Integer
+        # @param ArtifactId: <p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>
+        # @type ArtifactId: String
+        # @param ContentType: <p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>
+        # @type ContentType: String
+
+        attr_accessor :SessionId, :FileName, :FileContent, :FileSize, :ArtifactId, :ContentType
+
+        def initialize(sessionid=nil, filename=nil, filecontent=nil, filesize=nil, artifactid=nil, contenttype=nil)
+          @SessionId = sessionid
+          @FileName = filename
+          @FileContent = filecontent
+          @FileSize = filesize
+          @ArtifactId = artifactid
+          @ContentType = contenttype
+        end
+
+        def deserialize(params)
+          @SessionId = params['SessionId']
+          @FileName = params['FileName']
+          @FileContent = params['FileContent']
+          @FileSize = params['FileSize']
+          @ArtifactId = params['ArtifactId']
+          @ContentType = params['ContentType']
+        end
+      end
+
+      # UploadSessionAttachment返回参数结构体
+      class UploadSessionAttachmentResponse < TencentCloud::Common::AbstractModel
+        # @param ArtifactId: <p>会话产物 ID，随 ACP session/prompt 的 _meta[&quot;codebuddy.ai&quot;].artifactIds 下发；三种模式都会返回。</p>
+        # @type ArtifactId: String
+        # @param UploadUrl: <p>仅登记模式返回：COS 预签名上传地址。含签名凭据，禁止写日志或持久化。前端对该地址发 PUT，body 为文件本身。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UploadUrl: String
+        # @param UploadHeaders: <p>仅登记模式返回：PUT 必须原样携带的请求头。当前只含 Content-Type；Content-Length 由浏览器自动生成，其值必须等于登记时的 FileSize。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UploadHeaders: Array
+        # @param UploadExpiredTime: <p>仅登记模式返回：UploadUrl 的失效时间，RFC3339 UTC，默认登记后 30 分钟。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UploadExpiredTime: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ArtifactId, :UploadUrl, :UploadHeaders, :UploadExpiredTime, :RequestId
+
+        def initialize(artifactid=nil, uploadurl=nil, uploadheaders=nil, uploadexpiredtime=nil, requestid=nil)
+          @ArtifactId = artifactid
+          @UploadUrl = uploadurl
+          @UploadHeaders = uploadheaders
+          @UploadExpiredTime = uploadexpiredtime
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ArtifactId = params['ArtifactId']
+          @UploadUrl = params['UploadUrl']
+          unless params['UploadHeaders'].nil?
+            @UploadHeaders = []
+            params['UploadHeaders'].each do |i|
+              uploadheader_tmp = UploadHeader.new
+              uploadheader_tmp.deserialize(i)
+              @UploadHeaders << uploadheader_tmp
+            end
+          end
+          @UploadExpiredTime = params['UploadExpiredTime']
           @RequestId = params['RequestId']
         end
       end

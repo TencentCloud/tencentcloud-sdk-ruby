@@ -4411,10 +4411,14 @@ module TencentCloud
         # @type Usage: :class:`Tencentcloud::Adp.v20260520.models.ConsumptionUsage`
         # @param UserName: <p>用户名称</p>
         # @type UserName: String
+        # @param SpaceId: <p>明细所属空间 ID，无空间归属时为空</p>
+        # @type SpaceId: String
+        # @param ResourceId: <p>明细对应的原始资源 ID，无资源归属时为空</p>
+        # @type ResourceId: String
 
-        attr_accessor :Classification, :EventTime, :MetricSourceType, :Name, :SpaceName, :Usage, :UserName
+        attr_accessor :Classification, :EventTime, :MetricSourceType, :Name, :SpaceName, :Usage, :UserName, :SpaceId, :ResourceId
 
-        def initialize(classification=nil, eventtime=nil, metricsourcetype=nil, name=nil, spacename=nil, usage=nil, username=nil)
+        def initialize(classification=nil, eventtime=nil, metricsourcetype=nil, name=nil, spacename=nil, usage=nil, username=nil, spaceid=nil, resourceid=nil)
           @Classification = classification
           @EventTime = eventtime
           @MetricSourceType = metricsourcetype
@@ -4422,6 +4426,8 @@ module TencentCloud
           @SpaceName = spacename
           @Usage = usage
           @UserName = username
+          @SpaceId = spaceid
+          @ResourceId = resourceid
         end
 
         def deserialize(params)
@@ -4438,6 +4444,8 @@ module TencentCloud
             @Usage.deserialize(params['Usage'])
           end
           @UserName = params['UserName']
+          @SpaceId = params['SpaceId']
+          @ResourceId = params['ResourceId']
         end
       end
 
@@ -14800,7 +14808,7 @@ module TencentCloud
         # @type IsDefaultKB: Boolean
         # @param ModelName: <p>模型名称</p>
         # @type ModelName: String
-        # @param ResourceConsumptionList: <p>MODEL 域单次调用的消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别（input/output/avg_*/cache_*），label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
+        # @param ResourceConsumptionList: <p>MODEL 域单次调用的消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别(input、output、avg、cache)，label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
         # @type ResourceConsumptionList: Array
 
         attr_accessor :ApiKeyDisplay, :BillingType, :CallType, :ConsumptionPU, :IsDefaultKB, :ModelName, :ResourceConsumptionList
@@ -14843,7 +14851,7 @@ module TencentCloud
         # @type IsDefaultKB: Boolean
         # @param ModelName: <p>模型名称，标识使用的 AI 模型</p>
         # @type ModelName: String
-        # @param ResourceConsumptionList: <p>MODEL 域消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别（input/output/avg_*/cache_*），label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
+        # @param ResourceConsumptionList: <p>MODEL 域消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别(input、output、avg、cache)，label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
         # @type ResourceConsumptionList: Array
 
         attr_accessor :CallCount, :ConsumptionPU, :IsDefaultKB, :ModelName, :ResourceConsumptionList

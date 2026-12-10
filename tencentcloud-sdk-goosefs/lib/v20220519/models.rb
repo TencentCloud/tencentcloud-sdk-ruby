@@ -512,6 +512,93 @@ module TencentCloud
         end
       end
 
+      # 集群基本字段
+      class ClusterInfo < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群ID</p>
+        # @type ClusterId: String
+        # @param Name: <p>集群名</p>
+        # @type Name: String
+        # @param Zone: <p>子网所在的可用区</p>
+        # @type Zone: String
+        # @param Type: <p>集群类型, 可填goosefs</p>
+        # @type Type: String
+        # @param Status: <p>集群状态 ACTIVE(运行中), CREATING(创建中), DESTROYING(销毁中), FAIL(创建失败),Expanding(扩容中)</p>
+        # @type Status: String
+        # @param VpcId: <p>vpc ID</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>子网ID</p>
+        # @type SubnetId: String
+        # @param CreateTime: <p>创建时间</p>
+        # @type CreateTime: String
+        # @param ModifyTime: <p>更新属性时间</p>
+        # @type ModifyTime: String
+        # @param Tag: <p>Tag数组</p>
+        # @type Tag: Array
+        # @param SoftVersion: <p>集群版本号</p>
+        # @type SoftVersion: String
+        # @param ClusterDeployType: <p>集群部署模式</p>
+        # @type ClusterDeployType: String
+        # @param DataCapacity: <p>集群容量，master 托管模式时=纳管 worker 容量</p>
+        # @type DataCapacity: Integer
+        # @param MasterNodeCount: <p>master 节点数量</p>
+        # @type MasterNodeCount: Integer
+        # @param WorkerNodeCount: <p>worker 节点数量</p>
+        # @type WorkerNodeCount: Integer
+        # @param ClientNodeCount: <p>client 节点数</p>
+        # @type ClientNodeCount: Integer
+        # @param OwnerUin: <p>拥有者Uin</p>
+        # @type OwnerUin: Integer
+
+        attr_accessor :ClusterId, :Name, :Zone, :Type, :Status, :VpcId, :SubnetId, :CreateTime, :ModifyTime, :Tag, :SoftVersion, :ClusterDeployType, :DataCapacity, :MasterNodeCount, :WorkerNodeCount, :ClientNodeCount, :OwnerUin
+
+        def initialize(clusterid=nil, name=nil, zone=nil, type=nil, status=nil, vpcid=nil, subnetid=nil, createtime=nil, modifytime=nil, tag=nil, softversion=nil, clusterdeploytype=nil, datacapacity=nil, masternodecount=nil, workernodecount=nil, clientnodecount=nil, owneruin=nil)
+          @ClusterId = clusterid
+          @Name = name
+          @Zone = zone
+          @Type = type
+          @Status = status
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @CreateTime = createtime
+          @ModifyTime = modifytime
+          @Tag = tag
+          @SoftVersion = softversion
+          @ClusterDeployType = clusterdeploytype
+          @DataCapacity = datacapacity
+          @MasterNodeCount = masternodecount
+          @WorkerNodeCount = workernodecount
+          @ClientNodeCount = clientnodecount
+          @OwnerUin = owneruin
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @Name = params['Name']
+          @Zone = params['Zone']
+          @Type = params['Type']
+          @Status = params['Status']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @CreateTime = params['CreateTime']
+          @ModifyTime = params['ModifyTime']
+          unless params['Tag'].nil?
+            @Tag = []
+            params['Tag'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tag << tag_tmp
+            end
+          end
+          @SoftVersion = params['SoftVersion']
+          @ClusterDeployType = params['ClusterDeployType']
+          @DataCapacity = params['DataCapacity']
+          @MasterNodeCount = params['MasterNodeCount']
+          @WorkerNodeCount = params['WorkerNodeCount']
+          @ClientNodeCount = params['ClientNodeCount']
+          @OwnerUin = params['OwnerUin']
+        end
+      end
+
       # 客户端集群挂载信息
       class ClusterMountAttr < TencentCloud::Common::AbstractModel
         # @param StorageFileSystemId: 挂载的文件系统Id
@@ -570,10 +657,10 @@ module TencentCloud
 
         attr_accessor :TaskType, :Bucket, :FileSystemId, :TaskPath, :TaskName, :IsTaskPathAbsolute, :RepositoryType, :TextLocation, :EnableDataFlowSubPath, :DataFlowSubPath, :EnableCustomDestPath, :CustomDestPath, :OutputBucket, :OutputPrefix, :EnableCustomSrcPath, :CustomSrcPath
         extend Gem::Deprecate
-        deprecate :EnableDataFlowSubPath, :none, 2026, 10
-        deprecate :EnableDataFlowSubPath=, :none, 2026, 10
-        deprecate :DataFlowSubPath, :none, 2026, 10
-        deprecate :DataFlowSubPath=, :none, 2026, 10
+        deprecate :EnableDataFlowSubPath, :none, 2026, 12
+        deprecate :EnableDataFlowSubPath=, :none, 2026, 12
+        deprecate :DataFlowSubPath, :none, 2026, 12
+        deprecate :DataFlowSubPath=, :none, 2026, 12
 
         def initialize(tasktype=nil, bucket=nil, filesystemid=nil, taskpath=nil, taskname=nil, istaskpathabsolute=nil, repositorytype=nil, textlocation=nil, enabledataflowsubpath=nil, dataflowsubpath=nil, enablecustomdestpath=nil, customdestpath=nil, outputbucket=nil, outputprefix=nil, enablecustomsrcpath=nil, customsrcpath=nil)
           @TaskType = tasktype
@@ -659,8 +746,8 @@ module TencentCloud
 
         attr_accessor :Name, :Description, :VpcId, :SubnetId, :Zone, :Type, :Tag, :GooseFSxBuildElements, :SecurityGroupId, :ClusterPort
         extend Gem::Deprecate
-        deprecate :Type, :none, 2026, 10
-        deprecate :Type=, :none, 2026, 10
+        deprecate :Type, :none, 2026, 12
+        deprecate :Type=, :none, 2026, 12
 
         def initialize(name=nil, description=nil, vpcid=nil, subnetid=nil, zone=nil, type=nil, tag=nil, goosefsxbuildelements=nil, securitygroupid=nil, clusterport=nil)
           @Name = name
@@ -1077,10 +1164,10 @@ module TencentCloud
 
         attr_accessor :TaskType, :Bucket, :TaskPath, :TotalCapacity, :FinishedCapacity, :TaskCreateTime, :TaskStartTime, :TaskEndTime, :TaskStatus, :TaskId, :TaskName, :TaskFailMsg, :TotalFileNumber, :FinishedFileNumber, :TextLocation, :RepositoryType, :EnableDataFlowSubPath, :DataFlowSubPath, :EnableCustomDestPath, :CustomDestPath, :IsTaskPathAbsolute, :OutputBucket, :OutputPrefix, :EnableCustomSrcPath, :CustomSrcPath
         extend Gem::Deprecate
-        deprecate :EnableDataFlowSubPath, :none, 2026, 10
-        deprecate :EnableDataFlowSubPath=, :none, 2026, 10
-        deprecate :DataFlowSubPath, :none, 2026, 10
-        deprecate :DataFlowSubPath=, :none, 2026, 10
+        deprecate :EnableDataFlowSubPath, :none, 2026, 12
+        deprecate :EnableDataFlowSubPath=, :none, 2026, 12
+        deprecate :DataFlowSubPath, :none, 2026, 12
+        deprecate :DataFlowSubPath=, :none, 2026, 12
 
         def initialize(tasktype=nil, bucket=nil, taskpath=nil, totalcapacity=nil, finishedcapacity=nil, taskcreatetime=nil, taskstarttime=nil, taskendtime=nil, taskstatus=nil, taskid=nil, taskname=nil, taskfailmsg=nil, totalfilenumber=nil, finishedfilenumber=nil, textlocation=nil, repositorytype=nil, enabledataflowsubpath=nil, dataflowsubpath=nil, enablecustomdestpath=nil, customdestpath=nil, istaskpathabsolute=nil, outputbucket=nil, outputprefix=nil, enablecustomsrcpath=nil, customsrcpath=nil)
           @TaskType = tasktype
@@ -2481,8 +2568,8 @@ module TencentCloud
 
         attr_accessor :Model, :Capacity, :MappedBucketList
         extend Gem::Deprecate
-        deprecate :MappedBucketList, :none, 2026, 10
-        deprecate :MappedBucketList=, :none, 2026, 10
+        deprecate :MappedBucketList, :none, 2026, 12
+        deprecate :MappedBucketList=, :none, 2026, 12
 
         def initialize(model=nil, capacity=nil, mappedbucketlist=nil)
           @Model = model
@@ -2533,6 +2620,57 @@ module TencentCloud
           @SubnetId = params['SubnetId']
           @LinuxClientNodeIp = params['LinuxClientNodeIp']
           @MountPoint = params['MountPoint']
+        end
+      end
+
+      # ListClusters请求参数结构体
+      class ListClustersRequest < TencentCloud::Common::AbstractModel
+        # @param Offset: 偏移量
+        # @type Offset: Integer
+        # @param Limit: 每页的数量
+        # @type Limit: Integer
+
+        attr_accessor :Offset, :Limit
+
+        def initialize(offset=nil, limit=nil)
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # ListClusters返回参数结构体
+      class ListClustersResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 总共的文件系统数量
+        # @type TotalCount: Integer
+        # @param ClusterInfoList: 集群基本字段列表
+        # @type ClusterInfoList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ClusterInfoList, :RequestId
+
+        def initialize(totalcount=nil, clusterinfolist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ClusterInfoList = clusterinfolist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ClusterInfoList'].nil?
+            @ClusterInfoList = []
+            params['ClusterInfoList'].each do |i|
+              clusterinfo_tmp = ClusterInfo.new
+              clusterinfo_tmp.deserialize(i)
+              @ClusterInfoList << clusterinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
         end
       end
 
