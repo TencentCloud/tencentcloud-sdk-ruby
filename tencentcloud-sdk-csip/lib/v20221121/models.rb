@@ -58647,6 +58647,22 @@ module TencentCloud
         end
       end
 
+      # 日志接入源信息
+      class LogAccessSourceEntry < TencentCloud::Common::AbstractModel
+        # @param LogExpireTime: <p>日志过期时间。为空表示未过期</p><p>参数格式：YYYY-DD-MM hh:mm:ss</p>
+        # @type LogExpireTime: String
+
+        attr_accessor :LogExpireTime
+
+        def initialize(logexpiretime=nil)
+          @LogExpireTime = logexpiretime
+        end
+
+        def deserialize(params)
+          @LogExpireTime = params['LogExpireTime']
+        end
+      end
+
       # 一个日志分类的投递配置
       class LogAnalysisDeliveryCategory < TencentCloud::Common::AbstractModel
         # @param Product: <p>产品名称</p>
@@ -65523,6 +65539,53 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLogAnalysisAccessConfig请求参数结构体
+      class ModifyLogAnalysisAccessConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param LogAccessChangeList: <p>日志接入配置信息列表</p>
+        # @type LogAccessChangeList: Array
+
+        attr_accessor :MemberId, :LogAccessChangeList
+
+        def initialize(memberid=nil, logaccesschangelist=nil)
+          @MemberId = memberid
+          @LogAccessChangeList = logaccesschangelist
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['LogAccessChangeList'].nil?
+            @LogAccessChangeList = []
+            params['LogAccessChangeList'].each do |i|
+              logaccesssourceentry_tmp = LogAccessSourceEntry.new
+              logaccesssourceentry_tmp.deserialize(i)
+              @LogAccessChangeList << logaccesssourceentry_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyLogAnalysisAccessConfig返回参数结构体
+      class ModifyLogAnalysisAccessConfigResponse < TencentCloud::Common::AbstractModel
+        # @param ReturnMessage: <p>修改结果信息</p>
+        # @type ReturnMessage: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ReturnMessage, :RequestId
+
+        def initialize(returnmessage=nil, requestid=nil)
+          @ReturnMessage = returnmessage
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ReturnMessage = params['ReturnMessage']
           @RequestId = params['RequestId']
         end
       end

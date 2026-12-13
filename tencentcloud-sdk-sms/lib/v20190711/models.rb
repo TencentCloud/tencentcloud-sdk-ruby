@@ -924,27 +924,30 @@ module TencentCloud
 
       # 短信的下发状态详细信息
       class PullSmsSendStatus < TencentCloud::Common::AbstractModel
-        # @param UserReceiveTime: 用户实际接收到短信的时间。
+        # @param UserReceiveTime: <p>用户实际接收到短信的时间。</p>
         # @type UserReceiveTime: String
-        # @param UserReceiveUnixTime: 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+        # @param UserReceiveUnixTime: <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
         # @type UserReceiveUnixTime: Integer
-        # @param NationCode: 国家（或地区）码。
+        # @param NationCode: <p>国家（或地区）码。</p>
         # @type NationCode: String
-        # @param PurePhoneNumber: 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+        # @param PurePhoneNumber: <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
         # @type PurePhoneNumber: String
-        # @param PhoneNumber: 手机号码，普通格式，示例如：18501234444。
+        # @param PhoneNumber: <p>手机号码，普通格式，示例如：18501234444。</p>
         # @type PhoneNumber: String
-        # @param SerialNo: 本次发送标识 ID。
+        # @param SerialNo: <p>本次发送标识 ID。</p>
         # @type SerialNo: String
-        # @param ReportStatus: 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-        # 注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+        # @param ReportStatus: <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
         # @type ReportStatus: String
-        # @param Description: 用户接收短信状态描述。
+        # @param Description: <p>用户接收短信状态描述。</p>
         # @type Description: String
+        # @param SubError: <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+        # @type SubError: String
+        # @param SubErrorDesc: <p>子错误码对应的失败原因描述</p>
+        # @type SubErrorDesc: String
 
-        attr_accessor :UserReceiveTime, :UserReceiveUnixTime, :NationCode, :PurePhoneNumber, :PhoneNumber, :SerialNo, :ReportStatus, :Description
+        attr_accessor :UserReceiveTime, :UserReceiveUnixTime, :NationCode, :PurePhoneNumber, :PhoneNumber, :SerialNo, :ReportStatus, :Description, :SubError, :SubErrorDesc
 
-        def initialize(userreceivetime=nil, userreceiveunixtime=nil, nationcode=nil, purephonenumber=nil, phonenumber=nil, serialno=nil, reportstatus=nil, description=nil)
+        def initialize(userreceivetime=nil, userreceiveunixtime=nil, nationcode=nil, purephonenumber=nil, phonenumber=nil, serialno=nil, reportstatus=nil, description=nil, suberror=nil, suberrordesc=nil)
           @UserReceiveTime = userreceivetime
           @UserReceiveUnixTime = userreceiveunixtime
           @NationCode = nationcode
@@ -953,6 +956,8 @@ module TencentCloud
           @SerialNo = serialno
           @ReportStatus = reportstatus
           @Description = description
+          @SubError = suberror
+          @SubErrorDesc = suberrordesc
         end
 
         def deserialize(params)
@@ -964,6 +969,8 @@ module TencentCloud
           @SerialNo = params['SerialNo']
           @ReportStatus = params['ReportStatus']
           @Description = params['Description']
+          @SubError = params['SubError']
+          @SubErrorDesc = params['SubErrorDesc']
         end
       end
 

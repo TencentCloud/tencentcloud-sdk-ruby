@@ -55,7 +55,7 @@ module TencentCloud
 
       # DescribeHSMBySubnetId请求参数结构体
       class DescribeHSMBySubnetIdRequest < TencentCloud::Common::AbstractModel
-        # @param SubnetId: Subnet标识符
+        # @param SubnetId: <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
         # @type SubnetId: String
 
         attr_accessor :SubnetId
@@ -71,9 +71,9 @@ module TencentCloud
 
       # DescribeHSMBySubnetId返回参数结构体
       class DescribeHSMBySubnetIdResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: HSM数量
+        # @param TotalCount: <p>HSM数量</p>
         # @type TotalCount: Integer
-        # @param SubnetId: 作为查询条件的SubnetId
+        # @param SubnetId: <p>SubnetId，可通过子网控制台查看。</p>
         # @type SubnetId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -135,13 +135,13 @@ module TencentCloud
 
       # DescribeSubnet请求参数结构体
       class DescribeSubnetRequest < TencentCloud::Common::AbstractModel
-        # @param Limit: 返回数量。Limit需要在[1, 100]之间。
+        # @param Limit: <p>返回数量。Limit需要在[1, 100]之间。</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量。偏移量最小为0。
+        # @param Offset: <p>偏移量。偏移量最小为0。</p>
         # @type Offset: Integer
-        # @param VpcId: 查询指定VpcId下的子网信息。
+        # @param VpcId: <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
         # @type VpcId: String
-        # @param SearchWord: 过滤条件
+        # @param SearchWord: <p>过滤条件</p>
         # @type SearchWord: String
 
         attr_accessor :Limit, :Offset, :VpcId, :SearchWord
@@ -163,9 +163,9 @@ module TencentCloud
 
       # DescribeSubnet返回参数结构体
       class DescribeSubnetResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 返回的子网数量。
+        # @param TotalCount: <p>返回的子网数量。</p>
         # @type TotalCount: Integer
-        # @param SubnetList: 返回的子网实例列表。
+        # @param SubnetList: <p>返回的子网实例列表。</p>
         # @type SubnetList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -194,7 +194,7 @@ module TencentCloud
 
       # DescribeSupportedHsm请求参数结构体
       class DescribeSupportedHsmRequest < TencentCloud::Common::AbstractModel
-        # @param HsmType: Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+        # @param HsmType: <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
         # @type HsmType: String
 
         attr_accessor :HsmType
@@ -210,7 +210,7 @@ module TencentCloud
 
       # DescribeSupportedHsm返回参数结构体
       class DescribeSupportedHsmResponse < TencentCloud::Common::AbstractModel
-        # @param DeviceTypes: 当前地域所支持的设备列表
+        # @param DeviceTypes: <p>当前地域所支持的设备列表</p>
         # @type DeviceTypes: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -777,19 +777,19 @@ module TencentCloud
 
       # InquiryPriceBuyVsm请求参数结构体
       class InquiryPriceBuyVsmRequest < TencentCloud::Common::AbstractModel
-        # @param GoodsNum: 需购买实例的数量
+        # @param GoodsNum: <p>需购买实例的数量</p>
         # @type GoodsNum: Integer
-        # @param PayMode: 付费模式：0表示按需计费/后付费，1表示预付费
+        # @param PayMode: <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
         # @type PayMode: Integer
-        # @param TimeSpan: 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+        # @param TimeSpan: <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
         # @type TimeSpan: String
-        # @param TimeUnit: 商品的时间单位，m表示月，y表示年
+        # @param TimeUnit: <p>商品的时间单位，m表示月，y表示年</p>
         # @type TimeUnit: String
-        # @param Type: 默认为CREATE，可选RENEW
+        # @param Type: <p>默认为CREATE，可选RENEW</p>
         # @type Type: String
-        # @param HsmType: Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+        # @param HsmType: <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
         # @type HsmType: String
-        # @param Currency: 货币类型，默认为CNY
+        # @param Currency: <p>货币类型，默认为CNY</p>
         # @type Currency: String
 
         attr_accessor :GoodsNum, :PayMode, :TimeSpan, :TimeUnit, :Type, :HsmType, :Currency
@@ -817,15 +817,15 @@ module TencentCloud
 
       # InquiryPriceBuyVsm返回参数结构体
       class InquiryPriceBuyVsmResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCost: 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+        # @param TotalCost: <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
         # @type TotalCost: Float
-        # @param GoodsNum: 购买的实例数量
+        # @param GoodsNum: <p>购买的实例数量</p>
         # @type GoodsNum: Integer
-        # @param TimeSpan: 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+        # @param TimeSpan: <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
         # @type TimeSpan: String
-        # @param TimeUnit: 商品的时间单位，m表示月，y表示年
+        # @param TimeUnit: <p>商品的时间单位，m表示月，y表示年</p>
         # @type TimeUnit: String
-        # @param OriginalCost: 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+        # @param OriginalCost: <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
         # @type OriginalCost: Float
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -853,15 +853,15 @@ module TencentCloud
 
       # ModifyAlarmEvent请求参数结构体
       class ModifyAlarmEventRequest < TencentCloud::Common::AbstractModel
-        # @param Event: 告警事件，支持CPU、MEM、TCP
+        # @param Event: <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
         # @type Event: String
-        # @param Limit: 告警阈值
+        # @param Limit: <p>告警阈值</p>
         # @type Limit: Integer
-        # @param Status: 告警状态，0表示停用，1表示启动
+        # @param Status: <p>告警状态，0表示停用，1表示启动</p>
         # @type Status: Integer
-        # @param BeginTime: 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+        # @param BeginTime: <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
         # @type BeginTime: String
-        # @param EndTime: 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+        # @param EndTime: <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
         # @type EndTime: String
 
         attr_accessor :Event, :Limit, :Status, :BeginTime, :EndTime
@@ -901,22 +901,19 @@ module TencentCloud
 
       # ModifyVsmAttributes请求参数结构体
       class ModifyVsmAttributesRequest < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 资源Id
+        # @param ResourceId: <p>资源Id</p>
         # @type ResourceId: String
-        # @param Type: UpdateResourceName-修改资源名称,
-        # UpdateSgIds-修改安全组名称,
-        # UpdateNetWork-修改网络,
-        # Default-默认不修改
+        # @param Type: <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
         # @type Type: Array
-        # @param ResourceName: 资源名称
+        # @param ResourceName: <p>资源名称</p>
         # @type ResourceName: String
-        # @param SgIds: 安全组Id
+        # @param SgIds: <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
         # @type SgIds: Array
-        # @param VpcId: 虚拟专网Id
+        # @param VpcId: <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
         # @type VpcId: String
-        # @param SubnetId: 子网Id
+        # @param SubnetId: <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
         # @type SubnetId: String
-        # @param AlarmStatus: 告警开关，0表示关闭告警，1表示启用告警
+        # @param AlarmStatus: <p>告警开关，0表示关闭告警，1表示启用告警</p>
         # @type AlarmStatus: Integer
 
         attr_accessor :ResourceId, :Type, :ResourceName, :SgIds, :VpcId, :SubnetId, :AlarmStatus
@@ -1202,9 +1199,9 @@ module TencentCloud
 
       # 标签过滤参数
       class TagFilter < TencentCloud::Common::AbstractModel
-        # @param TagKey: 标签键
+        # @param TagKey: <p>标签键</p>
         # @type TagKey: String
-        # @param TagValue: 标签值
+        # @param TagValue: <p>标签值</p>
         # @type TagValue: Array
 
         attr_accessor :TagKey, :TagValue

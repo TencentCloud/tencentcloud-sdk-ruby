@@ -5513,6 +5513,84 @@ module TencentCloud
         end
       end
 
+      # 灰度计划中的一个执行批次。
+      class GrayBatch < TencentCloud::Common::AbstractModel
+        # @param BatchIndex: <p>灰度批次</p>
+        # @type BatchIndex: Integer
+        # @param Nodes: <p>节点灰度状态</p>
+        # @type Nodes: Array
+
+        attr_accessor :BatchIndex, :Nodes
+
+        def initialize(batchindex=nil, nodes=nil)
+          @BatchIndex = batchindex
+          @Nodes = nodes
+        end
+
+        def deserialize(params)
+          @BatchIndex = params['BatchIndex']
+          unless params['Nodes'].nil?
+            @Nodes = []
+            params['Nodes'].each do |i|
+              graynodestate_tmp = GrayNodeState.new
+              graynodestate_tmp.deserialize(i)
+              @Nodes << graynodestate_tmp
+            end
+          end
+        end
+      end
+
+      # 单个节点在灰度流程中的灰度状态。
+      class GrayNodeState < TencentCloud::Common::AbstractModel
+        # @param NodeId: <p>节点ID</p>
+        # @type NodeId: String
+        # @param Status: <p>节点灰度状态</p><p>枚举值：</p><ul><li>todo： 待开始</li><li>running： 进行中</li><li>done： 已完成</li><li>failed： 失败</li></ul>
+        # @type Status: String
+
+        attr_accessor :NodeId, :Status
+
+        def initialize(nodeid=nil, status=nil)
+          @NodeId = nodeid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @NodeId = params['NodeId']
+          @Status = params['Status']
+        end
+      end
+
+      # 灰度升级流程详情
+      class GrayUpgradeOperation < TencentCloud::Common::AbstractModel
+        # @param Status: <p>灰度升级流程状态</p><p>枚举值：</p><ul><li>rolling： 滚动中</li><li>waiting_decision： 待决策</li><li>rolling_back： 回滚中</li><li>succeeded： 已成功</li><li>rolled_back： 已回滚</li><li>failed： 失败</li></ul>
+        # @type Status: String
+        # @param AvailableActions: <p>灰度流程当前节点可执行动作</p><p>枚举值：</p><ul><li>continue： 继续</li><li>replace： 下线并补扩恢复</li><li>pause： 暂停</li></ul>
+        # @type AvailableActions: Array
+        # @param Batches: <p>灰度批次详情</p>
+        # @type Batches: Array
+
+        attr_accessor :Status, :AvailableActions, :Batches
+
+        def initialize(status=nil, availableactions=nil, batches=nil)
+          @Status = status
+          @AvailableActions = availableactions
+          @Batches = batches
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          @AvailableActions = params['AvailableActions']
+          unless params['Batches'].nil?
+            @Batches = []
+            params['Batches'].each do |i|
+              graybatch_tmp = GrayBatch.new
+              graybatch_tmp.deserialize(i)
+              @Batches << graybatch_tmp
+            end
+          end
+        end
+      end
+
       # 索引元数据字段
       class IndexMetaField < TencentCloud::Common::AbstractModel
         # @param IndexType: <p>索引类型</p>
@@ -8439,10 +8517,12 @@ module TencentCloud
         # @type AutoScaleTag: Integer
         # @param SuspendedReason: <p>流程异常原因</p>
         # @type SuspendedReason: String
+        # @param GrayUpgrade: <p>灰度升级详情</p>
+        # @type GrayUpgrade: :class:`Tencentcloud::Es.v20180416.models.GrayUpgradeOperation`
 
-        attr_accessor :Id, :StartTime, :Type, :Detail, :Result, :Tasks, :Progress, :RollbackTag, :SubAccountUin, :AutoScaleTag, :SuspendedReason
+        attr_accessor :Id, :StartTime, :Type, :Detail, :Result, :Tasks, :Progress, :RollbackTag, :SubAccountUin, :AutoScaleTag, :SuspendedReason, :GrayUpgrade
 
-        def initialize(id=nil, starttime=nil, type=nil, detail=nil, result=nil, tasks=nil, progress=nil, rollbacktag=nil, subaccountuin=nil, autoscaletag=nil, suspendedreason=nil)
+        def initialize(id=nil, starttime=nil, type=nil, detail=nil, result=nil, tasks=nil, progress=nil, rollbacktag=nil, subaccountuin=nil, autoscaletag=nil, suspendedreason=nil, grayupgrade=nil)
           @Id = id
           @StartTime = starttime
           @Type = type
@@ -8454,6 +8534,7 @@ module TencentCloud
           @SubAccountUin = subaccountuin
           @AutoScaleTag = autoscaletag
           @SuspendedReason = suspendedreason
+          @GrayUpgrade = grayupgrade
         end
 
         def deserialize(params)
@@ -8478,6 +8559,10 @@ module TencentCloud
           @SubAccountUin = params['SubAccountUin']
           @AutoScaleTag = params['AutoScaleTag']
           @SuspendedReason = params['SuspendedReason']
+          unless params['GrayUpgrade'].nil?
+            @GrayUpgrade = GrayUpgradeOperation.new
+            @GrayUpgrade.deserialize(params['GrayUpgrade'])
+          end
         end
       end
 
@@ -9039,14 +9124,20 @@ module TencentCloud
         # @type RestartMode: Integer
         # @param UpgradeKernel: <p>重启时选择是否升级内核patch版本</p>
         # @type UpgradeKernel: Boolean
+        # @param EnableGrayUpgrade: <p>是否启用灰度升级功能</p>
+        # @type EnableGrayUpgrade: Boolean
+        # @param AcceptUnhealthyRisk: <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+        # @type AcceptUnhealthyRisk: Boolean
 
-        attr_accessor :InstanceId, :ForceRestart, :RestartMode, :UpgradeKernel
+        attr_accessor :InstanceId, :ForceRestart, :RestartMode, :UpgradeKernel, :EnableGrayUpgrade, :AcceptUnhealthyRisk
 
-        def initialize(instanceid=nil, forcerestart=nil, restartmode=nil, upgradekernel=nil)
+        def initialize(instanceid=nil, forcerestart=nil, restartmode=nil, upgradekernel=nil, enablegrayupgrade=nil, acceptunhealthyrisk=nil)
           @InstanceId = instanceid
           @ForceRestart = forcerestart
           @RestartMode = restartmode
           @UpgradeKernel = upgradekernel
+          @EnableGrayUpgrade = enablegrayupgrade
+          @AcceptUnhealthyRisk = acceptunhealthyrisk
         end
 
         def deserialize(params)
@@ -9054,6 +9145,8 @@ module TencentCloud
           @ForceRestart = params['ForceRestart']
           @RestartMode = params['RestartMode']
           @UpgradeKernel = params['UpgradeKernel']
+          @EnableGrayUpgrade = params['EnableGrayUpgrade']
+          @AcceptUnhealthyRisk = params['AcceptUnhealthyRisk']
         end
       end
 
@@ -11262,36 +11355,40 @@ module TencentCloud
 
       # UpgradeInstance请求参数结构体
       class UpgradeInstanceRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param EsVersion: 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+        # @param EsVersion: <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
         # @type EsVersion: String
-        # @param CheckOnly: 是否只做升级检查，默认值为false
+        # @param CheckOnly: <p>是否只做升级检查，默认值为false</p>
         # @type CheckOnly: Boolean
-        # @param LicenseType: 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+        # @param LicenseType: <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
         # @type LicenseType: String
-        # @param BasicSecurityType: 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+        # @param BasicSecurityType: <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
         # @type BasicSecurityType: Integer
-        # @param UpgradeMode: 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+        # @param UpgradeMode: <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
         # @type UpgradeMode: String
-        # @param CosBackup: 升级版本前是否对集群进行备份，默认不备份
+        # @param CosBackup: <p>升级版本前是否对集群进行备份，默认不备份</p>
         # @type CosBackup: Boolean
-        # @param SkipCheckForceRestart: 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+        # @param SkipCheckForceRestart: <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
         # @type SkipCheckForceRestart: Boolean
-        # @param CvmDelayOnlineTime: cvm延迟上架参数
+        # @param CvmDelayOnlineTime: <p>cvm延迟上架参数</p>
         # @type CvmDelayOnlineTime: Integer
-        # @param ShardAllocationConcurrents: 分片迁移并发数
+        # @param ShardAllocationConcurrents: <p>分片迁移并发数</p>
         # @type ShardAllocationConcurrents: Integer
-        # @param ShardAllocationBytes: 分片迁移并发速度
+        # @param ShardAllocationBytes: <p>分片迁移并发速度</p>
         # @type ShardAllocationBytes: Integer
-        # @param EnableScheduleRecoverGroup: 是否开启置放群组异步任务
+        # @param EnableScheduleRecoverGroup: <p>是否开启置放群组异步任务</p>
         # @type EnableScheduleRecoverGroup: Boolean
-        # @param EnableScheduleOperationDuration: 置放群组异步任务时间段
+        # @param EnableScheduleOperationDuration: <p>置放群组异步任务时间段</p>
         # @type EnableScheduleOperationDuration: :class:`Tencentcloud::Es.v20180416.models.EnableScheduleOperationDuration`
+        # @param EnableGrayUpgrade: <p>是否启用灰度升级功能</p>
+        # @type EnableGrayUpgrade: Boolean
+        # @param AcceptUnhealthyRisk: <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+        # @type AcceptUnhealthyRisk: Boolean
 
-        attr_accessor :InstanceId, :EsVersion, :CheckOnly, :LicenseType, :BasicSecurityType, :UpgradeMode, :CosBackup, :SkipCheckForceRestart, :CvmDelayOnlineTime, :ShardAllocationConcurrents, :ShardAllocationBytes, :EnableScheduleRecoverGroup, :EnableScheduleOperationDuration
+        attr_accessor :InstanceId, :EsVersion, :CheckOnly, :LicenseType, :BasicSecurityType, :UpgradeMode, :CosBackup, :SkipCheckForceRestart, :CvmDelayOnlineTime, :ShardAllocationConcurrents, :ShardAllocationBytes, :EnableScheduleRecoverGroup, :EnableScheduleOperationDuration, :EnableGrayUpgrade, :AcceptUnhealthyRisk
 
-        def initialize(instanceid=nil, esversion=nil, checkonly=nil, licensetype=nil, basicsecuritytype=nil, upgrademode=nil, cosbackup=nil, skipcheckforcerestart=nil, cvmdelayonlinetime=nil, shardallocationconcurrents=nil, shardallocationbytes=nil, enableschedulerecovergroup=nil, enablescheduleoperationduration=nil)
+        def initialize(instanceid=nil, esversion=nil, checkonly=nil, licensetype=nil, basicsecuritytype=nil, upgrademode=nil, cosbackup=nil, skipcheckforcerestart=nil, cvmdelayonlinetime=nil, shardallocationconcurrents=nil, shardallocationbytes=nil, enableschedulerecovergroup=nil, enablescheduleoperationduration=nil, enablegrayupgrade=nil, acceptunhealthyrisk=nil)
           @InstanceId = instanceid
           @EsVersion = esversion
           @CheckOnly = checkonly
@@ -11305,6 +11402,8 @@ module TencentCloud
           @ShardAllocationBytes = shardallocationbytes
           @EnableScheduleRecoverGroup = enableschedulerecovergroup
           @EnableScheduleOperationDuration = enablescheduleoperationduration
+          @EnableGrayUpgrade = enablegrayupgrade
+          @AcceptUnhealthyRisk = acceptunhealthyrisk
         end
 
         def deserialize(params)
@@ -11324,6 +11423,8 @@ module TencentCloud
             @EnableScheduleOperationDuration = EnableScheduleOperationDuration.new
             @EnableScheduleOperationDuration.deserialize(params['EnableScheduleOperationDuration'])
           end
+          @EnableGrayUpgrade = params['EnableGrayUpgrade']
+          @AcceptUnhealthyRisk = params['AcceptUnhealthyRisk']
         end
       end
 

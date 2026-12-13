@@ -6738,9 +6738,6 @@ module TencentCloud
         # @type CostTime: String
         # @param CreateTime: <p>执行开始时间</p>
         # @type CreateTime: String
-        # @param DashBoardConf: <p>Dashboard 配置</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type DashBoardConf: String
         # @param Data: <p>结果数据</p>
         # @type Data: String
         # @param ResultFilePath: <p>结果文件路径</p>
@@ -6753,13 +6750,12 @@ module TencentCloud
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DashboardConf: String
 
-        attr_accessor :Content, :CostTime, :CreateTime, :DashBoardConf, :Data, :ResultFilePath, :ResultSchema, :TotalCount, :DashboardConf
+        attr_accessor :Content, :CostTime, :CreateTime, :Data, :ResultFilePath, :ResultSchema, :TotalCount, :DashboardConf
 
-        def initialize(content=nil, costtime=nil, createtime=nil, dashboardconf=nil, data=nil, resultfilepath=nil, resultschema=nil, totalcount=nil, dashboardconf=nil)
+        def initialize(content=nil, costtime=nil, createtime=nil, data=nil, resultfilepath=nil, resultschema=nil, totalcount=nil, dashboardconf=nil)
           @Content = content
           @CostTime = costtime
           @CreateTime = createtime
-          @DashBoardConf = dashboardconf
           @Data = data
           @ResultFilePath = resultfilepath
           @ResultSchema = resultschema
@@ -6771,7 +6767,6 @@ module TencentCloud
           @Content = params['Content']
           @CostTime = params['CostTime']
           @CreateTime = params['CreateTime']
-          @DashBoardConf = params['DashBoardConf']
           @Data = params['Data']
           @ResultFilePath = params['ResultFilePath']
           unless params['ResultSchema'].nil?
@@ -14392,7 +14387,7 @@ module TencentCloud
         end
       end
 
-      # 单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为空 RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值
+      # 单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为本次新创建的运行ID RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值
       class RunActionBrief < TencentCloud::Common::AbstractModel
         # @param WorkflowId: 工作流ID
         # 注意：此字段可能返回 null，表示取不到有效值。
@@ -14409,7 +14404,7 @@ module TencentCloud
         # @param OpStatus: 操作状态，true 表示成功，false 表示失败
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type OpStatus: Boolean
-        # @param WorkflowRunId: 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+        # @param WorkflowRunId: 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WorkflowRunId: String
 

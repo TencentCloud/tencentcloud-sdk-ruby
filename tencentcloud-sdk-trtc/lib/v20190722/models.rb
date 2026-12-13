@@ -880,7 +880,7 @@ module TencentCloud
         # @type SdkAppId: Integer
         # @param TaskId: <p>对话任务的唯一Id，在启动对话成功后会返回。</p>
         # @type TaskId: String
-        # @param Command: <p>控制指令。</p><p>枚举值：</p><ul><li>&quot;Interrupt&quot;： 强制打断</li><li>&quot;invokellm&quot;： 文本注入 LLM：向当前对话上下文注入一段文本，触发一轮 LLM 回复。<code>S2S</code>模式不支持该指令</li><li>invoketts： 文本注入TTS：向当前TTS注入文本，触发TTS播报。<code>S2S</code>模式不支持该指令</li></ul>
+        # @param Command: <p>控制指令。</p><p>枚举值：</p><ul><li>&quot;Interrupt&quot;： 强制打断</li><li>&quot;invokellm&quot;： 文本注入 LLM：向当前对话上下文注入一段文本，触发一轮 LLM 回复。<code>S2S</code>模式不支持该指令</li><li>invoketts： 文本注入TTS：向当前TTS注入文本，触发TTS播报。<code>S2S</code>模式不支持该指令</li><li>avatarctrl： avatar控制指令</li></ul>
         # @type Command: String
         # @param InvokeLLM: <p>注入LLM的配置，<code>Command=invokellm</code> 时必填</p>
         # @type InvokeLLM: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationInvokeLLM`

@@ -1669,6 +1669,33 @@ module TencentCloud
         end
       end
 
+      # CreateRabbitMQPrometheusEndpoint请求参数结构体
+      class CreateRabbitMQPrometheusEndpointRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # CreateRabbitMQPrometheusEndpoint返回参数结构体
+      class CreateRabbitMQPrometheusEndpointResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateRabbitMQUser请求参数结构体
       class CreateRabbitMQUserRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
@@ -2072,23 +2099,23 @@ module TencentCloud
 
       # CreateRocketMQGroupV2请求参数结构体
       class CreateRocketMQGroupV2Request < TencentCloud::Common::AbstractModel
-        # @param GroupId: 消费组名称
+        # @param GroupId: <p>消费组名称</p>
         # @type GroupId: String
-        # @param Namespace: 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        # @param Namespace: <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         # @type Namespace: String
-        # @param ReadEnable: 是否开启消费
+        # @param ReadEnable: <p>是否开启消费</p>
         # @type ReadEnable: Boolean
-        # @param BroadcastEnable: 是否开启广播消费
+        # @param BroadcastEnable: <p>是否开启广播消费</p>
         # @type BroadcastEnable: Boolean
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
-        # @param GroupType: Group类型（TCP/HTTP）
+        # @param GroupType: <p>Group类型（TCP/HTTP）</p>
         # @type GroupType: String
-        # @param RetryMaxTimes: Group最大重试次数
+        # @param RetryMaxTimes: <p>Group最大重试次数</p>
         # @type RetryMaxTimes: Integer
-        # @param TagList: 标签列表
+        # @param TagList: <p>标签列表</p>
         # @type TagList: Array
 
         attr_accessor :GroupId, :Namespace, :ReadEnable, :BroadcastEnable, :ClusterId, :Remark, :GroupType, :RetryMaxTimes, :TagList
@@ -2428,19 +2455,19 @@ module TencentCloud
 
       # CreateRocketMQTopicV2请求参数结构体
       class CreateRocketMQTopicV2Request < TencentCloud::Common::AbstractModel
-        # @param Topic: 主题名称
+        # @param Topic: <p>主题名称</p>
         # @type Topic: String
-        # @param Type: 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+        # @param Type: <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
         # @type Type: String
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param Namespace: 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        # @param Namespace: <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         # @type Namespace: String
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
-        # @param PartitionNum: 分区数，全局顺序无效
+        # @param PartitionNum: <p>分区数，全局顺序无效</p>
         # @type PartitionNum: Integer
-        # @param TagList: 标签列表
+        # @param TagList: <p>标签列表</p>
         # @type TagList: Array
 
         attr_accessor :Topic, :Type, :ClusterId, :Namespace, :Remark, :PartitionNum, :TagList
@@ -2491,64 +2518,77 @@ module TencentCloud
 
       # CreateRocketMQVipInstance请求参数结构体
       class CreateRocketMQVipInstanceRequest < TencentCloud::Common::AbstractModel
-        # @param Name: 实例名称
+        # @param Name: <p>实例名称</p>
         # @type Name: String
-        # @param Spec: 集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4
+        # @param VpcInfo: <p>VPC信息</p>
+        # @type VpcInfo: :class:`Tencentcloud::Tdmq.v20200217.models.RocketMQVpcInfo`
+        # @param Spec: <p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>
         # @type Spec: String
-        # @param StorageSize: 单节点存储空间，GB为单位，最低200GB
+        # @param StorageSize: <p>单节点存储空间，GB为单位，最低100GB</p>
         # @type StorageSize: Integer
-        # @param ZoneIds: 节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网
+        # @param ZoneIds: <p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>
         # @type ZoneIds: Array
-        # @param VpcInfo: VPC信息
-        # @type VpcInfo: :class:`Tencentcloud::Tdmq.v20200217.models.VpcInfo`
-        # @param TimeSpan: 购买时长，月为单位
-        # @type TimeSpan: Integer
-        # @param NodeCount: 节点数量，创建专享集群时必填
-        # @type NodeCount: Integer
-        # @param GeneralSkuCode: 通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。
+        # @param GeneralSkuCode: <p>通用集群规格标识，新购通用集群时必填，从 <a href="https://cloud.tencent.com/document/api/1179/127066">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href="https://cloud.tencent.com/document/api/1179/46089#GeneralSKU">GeneralSKU</a> 字段获取。</p>
         # @type GeneralSkuCode: String
-        # @param SupportsMigrateToCloud: 是否用于迁移上云，默认为false
-        # @type SupportsMigrateToCloud: Boolean
-        # @param EnablePublic: 是否开启公网
+        # @param NodeCount: <p>节点数量，创建专享集群时必填</p>
+        # @type NodeCount: Integer
+        # @param EnablePublic: <p>是否开启公网</p>
         # @type EnablePublic: Boolean
-        # @param Bandwidth: 公网带宽，在开启公网情况下为必传字段
+        # @param Bandwidth: <p>公网带宽，在开启公网情况下为必传字段</p>
         # @type Bandwidth: Integer
-        # @param IpRules: 公网白名单
+        # @param IpRules: <p>公网白名单</p>
         # @type IpRules: Array
-        # @param Tags: 标签
+        # @param BillingFlow: <p>公网是否按流量计费</p>
+        # @type BillingFlow: Boolean
+        # @param MaxTopicNum: <p>最大topic数量</p>
+        # @type MaxTopicNum: Integer
+        # @param PayMode: <p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>
+        # @type PayMode: String
+        # @param TimeSpan: <p>购买时长，月为单位</p>
+        # @type TimeSpan: Integer
+        # @param RenewFlag: <p>是否自动续费</p>
+        # @type RenewFlag: Integer
+        # @param Tags: <p>标签</p>
         # @type Tags: Array
+        # @param SupportsMigrateToCloud: <p>是否用于迁移上云，默认为false</p>
+        # @type SupportsMigrateToCloud: Boolean
 
-        attr_accessor :Name, :Spec, :StorageSize, :ZoneIds, :VpcInfo, :TimeSpan, :NodeCount, :GeneralSkuCode, :SupportsMigrateToCloud, :EnablePublic, :Bandwidth, :IpRules, :Tags
+        attr_accessor :Name, :VpcInfo, :Spec, :StorageSize, :ZoneIds, :GeneralSkuCode, :NodeCount, :EnablePublic, :Bandwidth, :IpRules, :BillingFlow, :MaxTopicNum, :PayMode, :TimeSpan, :RenewFlag, :Tags, :SupportsMigrateToCloud
+        extend Gem::Deprecate
+        deprecate :SupportsMigrateToCloud, :none, 2026, 12
+        deprecate :SupportsMigrateToCloud=, :none, 2026, 12
 
-        def initialize(name=nil, spec=nil, storagesize=nil, zoneids=nil, vpcinfo=nil, timespan=nil, nodecount=nil, generalskucode=nil, supportsmigratetocloud=nil, enablepublic=nil, bandwidth=nil, iprules=nil, tags=nil)
+        def initialize(name=nil, vpcinfo=nil, spec=nil, storagesize=nil, zoneids=nil, generalskucode=nil, nodecount=nil, enablepublic=nil, bandwidth=nil, iprules=nil, billingflow=nil, maxtopicnum=nil, paymode=nil, timespan=nil, renewflag=nil, tags=nil, supportsmigratetocloud=nil)
           @Name = name
+          @VpcInfo = vpcinfo
           @Spec = spec
           @StorageSize = storagesize
           @ZoneIds = zoneids
-          @VpcInfo = vpcinfo
-          @TimeSpan = timespan
-          @NodeCount = nodecount
           @GeneralSkuCode = generalskucode
-          @SupportsMigrateToCloud = supportsmigratetocloud
+          @NodeCount = nodecount
           @EnablePublic = enablepublic
           @Bandwidth = bandwidth
           @IpRules = iprules
+          @BillingFlow = billingflow
+          @MaxTopicNum = maxtopicnum
+          @PayMode = paymode
+          @TimeSpan = timespan
+          @RenewFlag = renewflag
           @Tags = tags
+          @SupportsMigrateToCloud = supportsmigratetocloud
         end
 
         def deserialize(params)
           @Name = params['Name']
+          unless params['VpcInfo'].nil?
+            @VpcInfo = RocketMQVpcInfo.new
+            @VpcInfo.deserialize(params['VpcInfo'])
+          end
           @Spec = params['Spec']
           @StorageSize = params['StorageSize']
           @ZoneIds = params['ZoneIds']
-          unless params['VpcInfo'].nil?
-            @VpcInfo = VpcInfo.new
-            @VpcInfo.deserialize(params['VpcInfo'])
-          end
-          @TimeSpan = params['TimeSpan']
-          @NodeCount = params['NodeCount']
           @GeneralSkuCode = params['GeneralSkuCode']
-          @SupportsMigrateToCloud = params['SupportsMigrateToCloud']
+          @NodeCount = params['NodeCount']
           @EnablePublic = params['EnablePublic']
           @Bandwidth = params['Bandwidth']
           unless params['IpRules'].nil?
@@ -2559,6 +2599,11 @@ module TencentCloud
               @IpRules << publicaccessrule_tmp
             end
           end
+          @BillingFlow = params['BillingFlow']
+          @MaxTopicNum = params['MaxTopicNum']
+          @PayMode = params['PayMode']
+          @TimeSpan = params['TimeSpan']
+          @RenewFlag = params['RenewFlag']
           unless params['Tags'].nil?
             @Tags = []
             params['Tags'].each do |i|
@@ -2567,12 +2612,13 @@ module TencentCloud
               @Tags << tag_tmp
             end
           end
+          @SupportsMigrateToCloud = params['SupportsMigrateToCloud']
         end
       end
 
       # CreateRocketMQVipInstance返回参数结构体
       class CreateRocketMQVipInstanceResponse < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3149,11 +3195,11 @@ module TencentCloud
 
       # DeleteRabbitMQPermission请求参数结构体
       class DeleteRabbitMQPermissionRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。
+        # @param InstanceId: <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
         # @type InstanceId: String
-        # @param User: 用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。
+        # @param User: <p>用户名，形如 admin。有效的 User 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>
         # @type User: String
-        # @param VirtualHost: VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。
+        # @param VirtualHost: <p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>
         # @type VirtualHost: String
 
         attr_accessor :InstanceId, :User, :VirtualHost
@@ -3173,6 +3219,33 @@ module TencentCloud
 
       # DeleteRabbitMQPermission返回参数结构体
       class DeleteRabbitMQPermissionResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteRabbitMQPrometheusEndpoint请求参数结构体
+      class DeleteRabbitMQPrometheusEndpointRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DeleteRabbitMQPrometheusEndpoint返回参数结构体
+      class DeleteRabbitMQPrometheusEndpointResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -5540,6 +5613,33 @@ module TencentCloud
         end
       end
 
+      # DescribeRabbitMQPrometheusEndpoint请求参数结构体
+      class DescribeRabbitMQPrometheusEndpointRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeRabbitMQPrometheusEndpoint返回参数结构体
+      class DescribeRabbitMQPrometheusEndpointResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeRabbitMQQueueDetail请求参数结构体
       class DescribeRabbitMQQueueDetailRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询
@@ -6032,23 +6132,19 @@ module TencentCloud
 
       # DescribeRabbitMQVirtualHost请求参数结构体
       class DescribeRabbitMQVirtualHostRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群实例Id
+        # @param InstanceId: <p>集群实例Id</p>
         # @type InstanceId: String
-        # @param VirtualHost: vhost名,不传则查询全部
+        # @param VirtualHost: <p>vhost名,不传则查询全部</p>
         # @type VirtualHost: String
-        # @param Offset: 分页Offset
+        # @param Offset: <p>分页Offset</p>
         # @type Offset: Integer
-        # @param Limit: 分页Limit
+        # @param Limit: <p>分页Limit</p>
         # @type Limit: Integer
-        # @param Filters: search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+        # @param Filters: <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
         # @type Filters: :class:`Tencentcloud::Tdmq.v20200217.models.Filter`
-        # @param SortElement: 排序依据的字段：
-        # MessageHeapCount - 消息堆积数；
-        # MessageRateInOut - 生产消费速率之和；
-        # MessageRateIn - 生产速率；
-        # MessageRateOut - 消费速率；
+        # @param SortElement: <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
         # @type SortElement: String
-        # @param SortOrder: 排序顺序，ascend 或 descend
+        # @param SortOrder: <p>排序顺序，ascend 或 descend</p>
         # @type SortOrder: String
 
         attr_accessor :InstanceId, :VirtualHost, :Offset, :Limit, :Filters, :SortElement, :SortOrder
@@ -6079,9 +6175,9 @@ module TencentCloud
 
       # DescribeRabbitMQVirtualHost返回参数结构体
       class DescribeRabbitMQVirtualHostResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 返回vhost数量
+        # @param TotalCount: <p>返回vhost数量</p>
         # @type TotalCount: Integer
-        # @param VirtualHostList: vhost详情列表
+        # @param VirtualHostList: <p>vhost详情列表</p>
         # @type VirtualHostList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -6741,8 +6837,8 @@ module TencentCloud
 
         attr_accessor :ClusterId, :EnvironmentId, :TopicName, :MsgId, :PulsarMsgId, :QueryDlqMsg, :QueryDeadLetterMessage, :Offset, :Limit, :FilterTrackGroup, :QueryDelayMessage
         extend Gem::Deprecate
-        deprecate :QueryDlqMsg, :none, 2026, 9
-        deprecate :QueryDlqMsg=, :none, 2026, 9
+        deprecate :QueryDlqMsg, :none, 2026, 12
+        deprecate :QueryDlqMsg=, :none, 2026, 12
 
         def initialize(clusterid=nil, environmentid=nil, topicname=nil, msgid=nil, pulsarmsgid=nil, querydlqmsg=nil, querydeadlettermessage=nil, offset=nil, limit=nil, filtertrackgroup=nil, querydelaymessage=nil)
           @ClusterId = clusterid
@@ -6793,12 +6889,18 @@ module TencentCloud
         # @type ShowTopicName: String
         # @param MessageTracksCount: <p>消费组消费情况列表总数</p>
         # @type MessageTracksCount: Integer
+        # @param DuplicateMessages: <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DuplicateMessages: Array
+        # @param DuplicateMessagesCount: <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DuplicateMessagesCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Body, :Properties, :ProduceTime, :MsgId, :ProducerAddr, :MessageTracks, :ShowTopicName, :MessageTracksCount, :RequestId
+        attr_accessor :Body, :Properties, :ProduceTime, :MsgId, :ProducerAddr, :MessageTracks, :ShowTopicName, :MessageTracksCount, :DuplicateMessages, :DuplicateMessagesCount, :RequestId
 
-        def initialize(body=nil, properties=nil, producetime=nil, msgid=nil, produceraddr=nil, messagetracks=nil, showtopicname=nil, messagetrackscount=nil, requestid=nil)
+        def initialize(body=nil, properties=nil, producetime=nil, msgid=nil, produceraddr=nil, messagetracks=nil, showtopicname=nil, messagetrackscount=nil, duplicatemessages=nil, duplicatemessagescount=nil, requestid=nil)
           @Body = body
           @Properties = properties
           @ProduceTime = producetime
@@ -6807,6 +6909,8 @@ module TencentCloud
           @MessageTracks = messagetracks
           @ShowTopicName = showtopicname
           @MessageTracksCount = messagetrackscount
+          @DuplicateMessages = duplicatemessages
+          @DuplicateMessagesCount = duplicatemessagescount
           @RequestId = requestid
         end
 
@@ -6826,33 +6930,46 @@ module TencentCloud
           end
           @ShowTopicName = params['ShowTopicName']
           @MessageTracksCount = params['MessageTracksCount']
+          unless params['DuplicateMessages'].nil?
+            @DuplicateMessages = []
+            params['DuplicateMessages'].each do |i|
+              duplicatemsgitem_tmp = DuplicateMsgItem.new
+              duplicatemsgitem_tmp.deserialize(i)
+              @DuplicateMessages << duplicatemsgitem_tmp
+            end
+          end
+          @DuplicateMessagesCount = params['DuplicateMessagesCount']
           @RequestId = params['RequestId']
         end
       end
 
       # DescribeRocketMQMsgTrace请求参数结构体
       class DescribeRocketMQMsgTraceRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群id
+        # @param ClusterId: <p>集群id</p>
         # @type ClusterId: String
-        # @param EnvironmentId: 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        # @param EnvironmentId: <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         # @type EnvironmentId: String
-        # @param TopicName: 主题，rocketmq查询死信时值为groupId
+        # @param TopicName: <p>主题，rocketmq查询死信时值为groupId</p>
         # @type TopicName: String
-        # @param MsgId: 消息id
+        # @param MsgId: <p>消息id</p>
         # @type MsgId: String
-        # @param GroupName: 消费组、订阅
+        # @param GroupName: <p>消费组、订阅</p>
         # @type GroupName: String
-        # @param QueryDLQMsg: 查询死信时该值为true
+        # @param QueryDLQMsg: <p>查询死信时该值为true</p>
         # @type QueryDLQMsg: Boolean
-        # @param QueryDeadLetterMessage: 查询死信时该值为true
+        # @param QueryDeadLetterMessage: <p>查询死信时该值为true</p>
         # @type QueryDeadLetterMessage: String
+        # @param QueryDelayMessage: <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+        # @type QueryDelayMessage: Boolean
+        # @param QueryRetryMessage: <p>是否为重试消息</p>
+        # @type QueryRetryMessage: Boolean
 
-        attr_accessor :ClusterId, :EnvironmentId, :TopicName, :MsgId, :GroupName, :QueryDLQMsg, :QueryDeadLetterMessage
+        attr_accessor :ClusterId, :EnvironmentId, :TopicName, :MsgId, :GroupName, :QueryDLQMsg, :QueryDeadLetterMessage, :QueryDelayMessage, :QueryRetryMessage
         extend Gem::Deprecate
-        deprecate :QueryDLQMsg, :none, 2026, 9
-        deprecate :QueryDLQMsg=, :none, 2026, 9
+        deprecate :QueryDLQMsg, :none, 2026, 12
+        deprecate :QueryDLQMsg=, :none, 2026, 12
 
-        def initialize(clusterid=nil, environmentid=nil, topicname=nil, msgid=nil, groupname=nil, querydlqmsg=nil, querydeadlettermessage=nil)
+        def initialize(clusterid=nil, environmentid=nil, topicname=nil, msgid=nil, groupname=nil, querydlqmsg=nil, querydeadlettermessage=nil, querydelaymessage=nil, queryretrymessage=nil)
           @ClusterId = clusterid
           @EnvironmentId = environmentid
           @TopicName = topicname
@@ -6860,6 +6977,8 @@ module TencentCloud
           @GroupName = groupname
           @QueryDLQMsg = querydlqmsg
           @QueryDeadLetterMessage = querydeadlettermessage
+          @QueryDelayMessage = querydelaymessage
+          @QueryRetryMessage = queryretrymessage
         end
 
         def deserialize(params)
@@ -6870,14 +6989,16 @@ module TencentCloud
           @GroupName = params['GroupName']
           @QueryDLQMsg = params['QueryDLQMsg']
           @QueryDeadLetterMessage = params['QueryDeadLetterMessage']
+          @QueryDelayMessage = params['QueryDelayMessage']
+          @QueryRetryMessage = params['QueryRetryMessage']
         end
       end
 
       # DescribeRocketMQMsgTrace返回参数结构体
       class DescribeRocketMQMsgTraceResponse < TencentCloud::Common::AbstractModel
-        # @param Result: 轨迹详情列表
+        # @param Result: <p>轨迹详情列表</p>
         # @type Result: Array
-        # @param ShowTopicName: 消息轨迹页展示的topic名称
+        # @param ShowTopicName: <p>消息轨迹页展示的topic名称</p>
         # @type ShowTopicName: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -7569,8 +7690,8 @@ module TencentCloud
 
         attr_accessor :ClusterId, :EnvironmentId, :TopicName, :StartTime, :EndTime, :MsgId, :MsgKey, :Offset, :Limit, :TaskRequestId, :QueryDlqMsg, :NumOfLatestMsg, :Tag, :QueryDeadLetterMessage
         extend Gem::Deprecate
-        deprecate :QueryDlqMsg, :none, 2026, 9
-        deprecate :QueryDlqMsg=, :none, 2026, 9
+        deprecate :QueryDlqMsg, :none, 2026, 12
+        deprecate :QueryDlqMsg=, :none, 2026, 12
 
         def initialize(clusterid=nil, environmentid=nil, topicname=nil, starttime=nil, endtime=nil, msgid=nil, msgkey=nil, offset=nil, limit=nil, taskrequestid=nil, querydlqmsg=nil, numoflatestmsg=nil, tag=nil, querydeadlettermessage=nil)
           @ClusterId = clusterid
@@ -8400,6 +8521,43 @@ module TencentCloud
         end
       end
 
+      # 同 UniqKey/MsgId 命中的其它消息项
+      class DuplicateMsgItem < TencentCloud::Common::AbstractModel
+        # @param Body: 消息体
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Body: String
+        # @param Properties: 详情参数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Properties: String
+        # @param ProduceTime: 生产时间
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProduceTime: String
+        # @param MsgId: 消息ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MsgId: String
+        # @param ProducerAddr: 生产者地址
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProducerAddr: String
+
+        attr_accessor :Body, :Properties, :ProduceTime, :MsgId, :ProducerAddr
+
+        def initialize(body=nil, properties=nil, producetime=nil, msgid=nil, produceraddr=nil)
+          @Body = body
+          @Properties = properties
+          @ProduceTime = producetime
+          @MsgId = msgid
+          @ProducerAddr = produceraddr
+        end
+
+        def deserialize(params)
+          @Body = params['Body']
+          @Properties = params['Properties']
+          @ProduceTime = params['ProduceTime']
+          @MsgId = params['MsgId']
+          @ProducerAddr = params['ProducerAddr']
+        end
+      end
+
       # 命名空间信息
       class Environment < TencentCloud::Common::AbstractModel
         # @param EnvironmentId: 命名空间名称
@@ -8585,29 +8743,34 @@ module TencentCloud
 
       # ExportRocketMQMessageDetail请求参数结构体
       class ExportRocketMQMessageDetailRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群id
+        # @param ClusterId: <p>集群id</p>
         # @type ClusterId: String
-        # @param EnvironmentId: 应用命名空间
+        # @param EnvironmentId: <p>应用命名空间</p>
         # @type EnvironmentId: String
-        # @param TopicName: Topic名称
-        # 如果是死信消息 isDlqMsg=true
+        # @param TopicName: <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
         # @type TopicName: String
-        # @param MsgId: 消息id
+        # @param MsgId: <p>消息id</p>
         # @type MsgId: String
-        # @param IncludeMsgBody: 是否包含消息体
+        # @param IncludeMsgBody: <p>是否包含消息体</p>
         # @type IncludeMsgBody: Boolean
-        # @param DeadLetterMsg: 是否死信消息
+        # @param DeadLetterMsg: <p>是否死信消息</p>
         # @type DeadLetterMsg: Boolean
+        # @param QueryRetryMessage: <p>是否为重试消息</p>
+        # @type QueryRetryMessage: Boolean
+        # @param GroupId: <p>导出重试消息时，对应的消费组名称</p>
+        # @type GroupId: String
 
-        attr_accessor :ClusterId, :EnvironmentId, :TopicName, :MsgId, :IncludeMsgBody, :DeadLetterMsg
+        attr_accessor :ClusterId, :EnvironmentId, :TopicName, :MsgId, :IncludeMsgBody, :DeadLetterMsg, :QueryRetryMessage, :GroupId
 
-        def initialize(clusterid=nil, environmentid=nil, topicname=nil, msgid=nil, includemsgbody=nil, deadlettermsg=nil)
+        def initialize(clusterid=nil, environmentid=nil, topicname=nil, msgid=nil, includemsgbody=nil, deadlettermsg=nil, queryretrymessage=nil, groupid=nil)
           @ClusterId = clusterid
           @EnvironmentId = environmentid
           @TopicName = topicname
           @MsgId = msgid
           @IncludeMsgBody = includemsgbody
           @DeadLetterMsg = deadlettermsg
+          @QueryRetryMessage = queryretrymessage
+          @GroupId = groupid
         end
 
         def deserialize(params)
@@ -8617,42 +8780,43 @@ module TencentCloud
           @MsgId = params['MsgId']
           @IncludeMsgBody = params['IncludeMsgBody']
           @DeadLetterMsg = params['DeadLetterMsg']
+          @QueryRetryMessage = params['QueryRetryMessage']
+          @GroupId = params['GroupId']
         end
       end
 
       # ExportRocketMQMessageDetail返回参数结构体
       class ExportRocketMQMessageDetailResponse < TencentCloud::Common::AbstractModel
-        # @param MsgId: 消息id
+        # @param MsgId: <p>消息id</p>
         # @type MsgId: String
-        # @param BornTimestamp: 消息生成时间戳
+        # @param BornTimestamp: <p>消息生成时间戳</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BornTimestamp: Integer
-        # @param StoreTimestamp: 消息存储时间戳
+        # @param StoreTimestamp: <p>消息存储时间戳</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StoreTimestamp: Integer
-        # @param BornHost: 消息生产客户端地址
+        # @param BornHost: <p>消息生产客户端地址</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BornHost: String
-        # @param MsgTag: 消息Tag
+        # @param MsgTag: <p>消息Tag</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgTag: String
-        # @param MsgKey: 消息Key
+        # @param MsgKey: <p>消息Key</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgKey: String
-        # @param Properties: 消息属性
+        # @param Properties: <p>消息属性</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Properties: String
-        # @param ReConsumeTimes: 消息重试次数
+        # @param ReConsumeTimes: <p>消息重试次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ReConsumeTimes: Integer
-        # @param MsgBody: Base64编码格式字符串
+        # @param MsgBody: <p>Base64编码格式字符串</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgBody: String
-        # @param MsgBodyCRC: 消息内容的CRC32 Code
+        # @param MsgBodyCRC: <p>消息内容的CRC32 Code</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgBodyCRC: Integer
-        # @param MsgBodySize: 消息体大小（单位K）
-        # 当大于2048时不返回消息
+        # @param MsgBodySize: <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
         # @type MsgBodySize: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -10848,10 +11012,12 @@ module TencentCloud
         # @type EncryptionStatus: Integer
         # @param AutoExpansionEnabled: <p>是否开启磁盘自动扩容。枚举值：0-关闭，1-开启</p>
         # @type AutoExpansionEnabled: Integer
+        # @param PayMode: <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+        # @type PayMode: Integer
 
-        attr_accessor :ClusterId, :ClusterName, :Remark, :CreateTime, :Status, :Version, :NodeDistribution, :MaxStorage, :CanEditRoute, :BillingLabelVersion, :ExpireTime, :AutoCreateTopicStatus, :DefaultPartitionNumber, :Tenant, :DeleteProtection, :ElasticTpsEnabled, :EncryptionStatus, :AutoExpansionEnabled
+        attr_accessor :ClusterId, :ClusterName, :Remark, :CreateTime, :Status, :Version, :NodeDistribution, :MaxStorage, :CanEditRoute, :BillingLabelVersion, :ExpireTime, :AutoCreateTopicStatus, :DefaultPartitionNumber, :Tenant, :DeleteProtection, :ElasticTpsEnabled, :EncryptionStatus, :AutoExpansionEnabled, :PayMode
 
-        def initialize(clusterid=nil, clustername=nil, remark=nil, createtime=nil, status=nil, version=nil, nodedistribution=nil, maxstorage=nil, caneditroute=nil, billinglabelversion=nil, expiretime=nil, autocreatetopicstatus=nil, defaultpartitionnumber=nil, tenant=nil, deleteprotection=nil, elastictpsenabled=nil, encryptionstatus=nil, autoexpansionenabled=nil)
+        def initialize(clusterid=nil, clustername=nil, remark=nil, createtime=nil, status=nil, version=nil, nodedistribution=nil, maxstorage=nil, caneditroute=nil, billinglabelversion=nil, expiretime=nil, autocreatetopicstatus=nil, defaultpartitionnumber=nil, tenant=nil, deleteprotection=nil, elastictpsenabled=nil, encryptionstatus=nil, autoexpansionenabled=nil, paymode=nil)
           @ClusterId = clusterid
           @ClusterName = clustername
           @Remark = remark
@@ -10870,6 +11036,7 @@ module TencentCloud
           @ElasticTpsEnabled = elastictpsenabled
           @EncryptionStatus = encryptionstatus
           @AutoExpansionEnabled = autoexpansionenabled
+          @PayMode = paymode
         end
 
         def deserialize(params)
@@ -10898,6 +11065,7 @@ module TencentCloud
           @ElasticTpsEnabled = params['ElasticTpsEnabled']
           @EncryptionStatus = params['EncryptionStatus']
           @AutoExpansionEnabled = params['AutoExpansionEnabled']
+          @PayMode = params['PayMode']
         end
       end
 
@@ -10931,10 +11099,16 @@ module TencentCloud
         # @type MaximumElasticStorage: Integer
         # @param TotalTps: <p>当前集群可使用的全量TPS，包括弹性TPS</p>
         # @type TotalTps: Integer
+        # @param TopicsPartitionsUsed: <p>集群当前已使用的总分区数</p>
+        # @type TopicsPartitionsUsed: Integer
+        # @param TopicsUsed: <p>主题已使用数</p>
+        # @type TopicsUsed: Integer
+        # @param MaxTopicsUpperBound: <p>主题可调整上限</p>
+        # @type MaxTopicsUpperBound: Integer
 
-        attr_accessor :SpecName, :MaxTps, :MaxBandWidth, :MaxNamespaces, :MaxTopics, :ScalableTps, :MaxPartitions, :MaxDelayedMessages, :MaxTopicsPartitioned, :BrokerMaxConnections, :BrokerMaxConnectionsPerIp, :MaximumElasticStorage, :TotalTps
+        attr_accessor :SpecName, :MaxTps, :MaxBandWidth, :MaxNamespaces, :MaxTopics, :ScalableTps, :MaxPartitions, :MaxDelayedMessages, :MaxTopicsPartitioned, :BrokerMaxConnections, :BrokerMaxConnectionsPerIp, :MaximumElasticStorage, :TotalTps, :TopicsPartitionsUsed, :TopicsUsed, :MaxTopicsUpperBound
 
-        def initialize(specname=nil, maxtps=nil, maxbandwidth=nil, maxnamespaces=nil, maxtopics=nil, scalabletps=nil, maxpartitions=nil, maxdelayedmessages=nil, maxtopicspartitioned=nil, brokermaxconnections=nil, brokermaxconnectionsperip=nil, maximumelasticstorage=nil, totaltps=nil)
+        def initialize(specname=nil, maxtps=nil, maxbandwidth=nil, maxnamespaces=nil, maxtopics=nil, scalabletps=nil, maxpartitions=nil, maxdelayedmessages=nil, maxtopicspartitioned=nil, brokermaxconnections=nil, brokermaxconnectionsperip=nil, maximumelasticstorage=nil, totaltps=nil, topicspartitionsused=nil, topicsused=nil, maxtopicsupperbound=nil)
           @SpecName = specname
           @MaxTps = maxtps
           @MaxBandWidth = maxbandwidth
@@ -10948,6 +11122,9 @@ module TencentCloud
           @BrokerMaxConnectionsPerIp = brokermaxconnectionsperip
           @MaximumElasticStorage = maximumelasticstorage
           @TotalTps = totaltps
+          @TopicsPartitionsUsed = topicspartitionsused
+          @TopicsUsed = topicsused
+          @MaxTopicsUpperBound = maxtopicsupperbound
         end
 
         def deserialize(params)
@@ -10964,6 +11141,9 @@ module TencentCloud
           @BrokerMaxConnectionsPerIp = params['BrokerMaxConnectionsPerIp']
           @MaximumElasticStorage = params['MaximumElasticStorage']
           @TotalTps = params['TotalTps']
+          @TopicsPartitionsUsed = params['TopicsPartitionsUsed']
+          @TopicsUsed = params['TopicsUsed']
+          @MaxTopicsUpperBound = params['MaxTopicsUpperBound']
         end
       end
 
@@ -12475,8 +12655,8 @@ module TencentCloud
 
         attr_accessor :MaxTpsPerNamespace, :MaxNamespaceNum, :UsedNamespaceNum, :MaxTopicNum, :UsedTopicNum, :MaxGroupNum, :UsedGroupNum, :MaxRetentionTime, :MaxLatencyTime, :MaxQueuesPerTopic, :TopicDistribution, :MaxRoleNum, :MaxTpsLimit
         extend Gem::Deprecate
-        deprecate :MaxTpsPerNamespace, :none, 2026, 9
-        deprecate :MaxTpsPerNamespace=, :none, 2026, 9
+        deprecate :MaxTpsPerNamespace, :none, 2026, 12
+        deprecate :MaxTpsPerNamespace=, :none, 2026, 12
 
         def initialize(maxtpspernamespace=nil, maxnamespacenum=nil, usednamespacenum=nil, maxtopicnum=nil, usedtopicnum=nil, maxgroupnum=nil, usedgroupnum=nil, maxretentiontime=nil, maxlatencytime=nil, maxqueuespertopic=nil, topicdistribution=nil, maxrolenum=nil, maxtpslimit=nil)
           @MaxTpsPerNamespace = maxtpspernamespace
@@ -12637,10 +12817,12 @@ module TencentCloud
         # @param AutoCreateConsumeGroupEnabled: <p>是否开启自动创建消费组</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoCreateConsumeGroupEnabled: Boolean
+        # @param PayMode: <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+        # @type PayMode: Integer
 
-        attr_accessor :ClusterId, :ClusterName, :Region, :CreateTime, :Remark, :PublicEndPoint, :VpcEndPoint, :SupportNamespaceEndpoint, :Vpcs, :IsVip, :RocketMQFlag, :Status, :IsolateTime, :HttpPublicEndpoint, :HttpVpcEndpoint, :InternalEndpoint, :HttpInternalEndpoint, :AclEnabled, :PublicClbId, :Vip, :VpcId, :SupportMigration, :InstanceStatus, :ZoneId, :ZoneIds, :IsFrozen, :AutoCreateTopicEnabled, :AdminFeatureEnabled, :AdminAccessKey, :AdminSecretKey, :EnableDeletionProtection, :AutoCreateConsumeGroupEnabled
+        attr_accessor :ClusterId, :ClusterName, :Region, :CreateTime, :Remark, :PublicEndPoint, :VpcEndPoint, :SupportNamespaceEndpoint, :Vpcs, :IsVip, :RocketMQFlag, :Status, :IsolateTime, :HttpPublicEndpoint, :HttpVpcEndpoint, :InternalEndpoint, :HttpInternalEndpoint, :AclEnabled, :PublicClbId, :Vip, :VpcId, :SupportMigration, :InstanceStatus, :ZoneId, :ZoneIds, :IsFrozen, :AutoCreateTopicEnabled, :AdminFeatureEnabled, :AdminAccessKey, :AdminSecretKey, :EnableDeletionProtection, :AutoCreateConsumeGroupEnabled, :PayMode
 
-        def initialize(clusterid=nil, clustername=nil, region=nil, createtime=nil, remark=nil, publicendpoint=nil, vpcendpoint=nil, supportnamespaceendpoint=nil, vpcs=nil, isvip=nil, rocketmqflag=nil, status=nil, isolatetime=nil, httppublicendpoint=nil, httpvpcendpoint=nil, internalendpoint=nil, httpinternalendpoint=nil, aclenabled=nil, publicclbid=nil, vip=nil, vpcid=nil, supportmigration=nil, instancestatus=nil, zoneid=nil, zoneids=nil, isfrozen=nil, autocreatetopicenabled=nil, adminfeatureenabled=nil, adminaccesskey=nil, adminsecretkey=nil, enabledeletionprotection=nil, autocreateconsumegroupenabled=nil)
+        def initialize(clusterid=nil, clustername=nil, region=nil, createtime=nil, remark=nil, publicendpoint=nil, vpcendpoint=nil, supportnamespaceendpoint=nil, vpcs=nil, isvip=nil, rocketmqflag=nil, status=nil, isolatetime=nil, httppublicendpoint=nil, httpvpcendpoint=nil, internalendpoint=nil, httpinternalendpoint=nil, aclenabled=nil, publicclbid=nil, vip=nil, vpcid=nil, supportmigration=nil, instancestatus=nil, zoneid=nil, zoneids=nil, isfrozen=nil, autocreatetopicenabled=nil, adminfeatureenabled=nil, adminaccesskey=nil, adminsecretkey=nil, enabledeletionprotection=nil, autocreateconsumegroupenabled=nil, paymode=nil)
           @ClusterId = clusterid
           @ClusterName = clustername
           @Region = region
@@ -12673,6 +12855,7 @@ module TencentCloud
           @AdminSecretKey = adminsecretkey
           @EnableDeletionProtection = enabledeletionprotection
           @AutoCreateConsumeGroupEnabled = autocreateconsumegroupenabled
+          @PayMode = paymode
         end
 
         def deserialize(params)
@@ -12687,9 +12870,9 @@ module TencentCloud
           unless params['Vpcs'].nil?
             @Vpcs = []
             params['Vpcs'].each do |i|
-              vpcconfig_tmp = VpcConfig.new
-              vpcconfig_tmp.deserialize(i)
-              @Vpcs << vpcconfig_tmp
+              rocketmqvpcinfo_tmp = RocketMQVpcInfo.new
+              rocketmqvpcinfo_tmp.deserialize(i)
+              @Vpcs << rocketmqvpcinfo_tmp
             end
           end
           @IsVip = params['IsVip']
@@ -12715,6 +12898,7 @@ module TencentCloud
           @AdminSecretKey = params['AdminSecretKey']
           @EnableDeletionProtection = params['EnableDeletionProtection']
           @AutoCreateConsumeGroupEnabled = params['AutoCreateConsumeGroupEnabled']
+          @PayMode = params['PayMode']
         end
       end
 
@@ -12887,10 +13071,10 @@ module TencentCloud
 
         attr_accessor :Name, :ConsumerNum, :TPS, :TotalAccumulative, :ConsumptionMode, :ReadEnabled, :RetryPartitionNum, :CreateTime, :UpdateTime, :ClientProtocol, :Remark, :ConsumerType, :BroadcastEnabled, :GroupType, :RetryMaxTimes, :InstanceId, :Namespace, :SubscribeTopicNum, :TagList
         extend Gem::Deprecate
-        deprecate :TPS, :none, 2026, 9
-        deprecate :TPS=, :none, 2026, 9
-        deprecate :TotalAccumulative, :none, 2026, 9
-        deprecate :TotalAccumulative=, :none, 2026, 9
+        deprecate :TPS, :none, 2026, 12
+        deprecate :TPS=, :none, 2026, 12
+        deprecate :TotalAccumulative, :none, 2026, 12
+        deprecate :TotalAccumulative=, :none, 2026, 12
 
         def initialize(name=nil, consumernum=nil, tps=nil, totalaccumulative=nil, consumptionmode=nil, readenabled=nil, retrypartitionnum=nil, createtime=nil, updatetime=nil, clientprotocol=nil, remark=nil, consumertype=nil, broadcastenabled=nil, grouptype=nil, retrymaxtimes=nil, instanceid=nil, namespace=nil, subscribetopicnum=nil, taglist=nil)
           @Name = name
@@ -12946,30 +13130,31 @@ module TencentCloud
 
       # RocketMQ消费组配置信息
       class RocketMQGroupConfig < TencentCloud::Common::AbstractModel
-        # @param Namespace: 命名空间
+        # @param Namespace: <p>命名空间</p>
         # @type Namespace: String
-        # @param GroupName: 消费组名称
+        # @param GroupName: <p>消费组名称</p>
         # @type GroupName: String
-        # @param ConsumeBroadcastEnable: 是否开启广播消费
+        # @param ConsumeBroadcastEnable: <p>是否开启广播消费</p>
         # @type ConsumeBroadcastEnable: Boolean
-        # @param ConsumeEnable: 是否开启消费
+        # @param ConsumeEnable: <p>是否开启消费</p>
         # @type ConsumeEnable: Boolean
-        # @param Remark: 备注信息
+        # @param Remark: <p>备注信息</p>
         # @type Remark: String
-        # @param ConsumerGroupType: 协议类型，支持以下枚举值
-        # TCP;
-        # HTTP;
+        # @param ConsumerGroupType: <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
         # @type ConsumerGroupType: String
+        # @param TagList: <p>绑定的标签列表</p>
+        # @type TagList: Array
 
-        attr_accessor :Namespace, :GroupName, :ConsumeBroadcastEnable, :ConsumeEnable, :Remark, :ConsumerGroupType
+        attr_accessor :Namespace, :GroupName, :ConsumeBroadcastEnable, :ConsumeEnable, :Remark, :ConsumerGroupType, :TagList
 
-        def initialize(namespace=nil, groupname=nil, consumebroadcastenable=nil, consumeenable=nil, remark=nil, consumergrouptype=nil)
+        def initialize(namespace=nil, groupname=nil, consumebroadcastenable=nil, consumeenable=nil, remark=nil, consumergrouptype=nil, taglist=nil)
           @Namespace = namespace
           @GroupName = groupname
           @ConsumeBroadcastEnable = consumebroadcastenable
           @ConsumeEnable = consumeenable
           @Remark = remark
           @ConsumerGroupType = consumergrouptype
+          @TagList = taglist
         end
 
         def deserialize(params)
@@ -12979,6 +13164,14 @@ module TencentCloud
           @ConsumeEnable = params['ConsumeEnable']
           @Remark = params['Remark']
           @ConsumerGroupType = params['ConsumerGroupType']
+          unless params['TagList'].nil?
+            @TagList = []
+            params['TagList'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @TagList << tag_tmp
+            end
+          end
         end
       end
 
@@ -13161,30 +13354,33 @@ module TencentCloud
 
       # rocketmq消息日志
       class RocketMQMsgLog < TencentCloud::Common::AbstractModel
-        # @param MsgId: 消息id
+        # @param MsgId: <p>消息id</p>
         # @type MsgId: String
-        # @param MsgTag: 消息tag
+        # @param MsgTag: <p>消息tag</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgTag: String
-        # @param MsgKey: 消息key
+        # @param MsgKey: <p>消息key</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MsgKey: String
-        # @param ProducerAddr: 客户端地址
+        # @param ProducerAddr: <p>客户端地址</p>
         # @type ProducerAddr: String
-        # @param ProduceTime: 消息发送时间
+        # @param ProduceTime: <p>消息发送时间</p>
         # @type ProduceTime: String
-        # @param PulsarMsgId: pulsar消息id
+        # @param PulsarMsgId: <p>pulsar消息id</p>
         # @type PulsarMsgId: String
-        # @param DeadLetterResendTimes: 死信重发次数
+        # @param DeadLetterResendTimes: <p>死信重发次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DeadLetterResendTimes: Integer
-        # @param ResendSuccessCount: 死信重发成功次数
+        # @param ResendSuccessCount: <p>死信重发成功次数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResendSuccessCount: Integer
+        # @param EnterDeadLetterTime: <p>消息进入死信队列的时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EnterDeadLetterTime: String
 
-        attr_accessor :MsgId, :MsgTag, :MsgKey, :ProducerAddr, :ProduceTime, :PulsarMsgId, :DeadLetterResendTimes, :ResendSuccessCount
+        attr_accessor :MsgId, :MsgTag, :MsgKey, :ProducerAddr, :ProduceTime, :PulsarMsgId, :DeadLetterResendTimes, :ResendSuccessCount, :EnterDeadLetterTime
 
-        def initialize(msgid=nil, msgtag=nil, msgkey=nil, produceraddr=nil, producetime=nil, pulsarmsgid=nil, deadletterresendtimes=nil, resendsuccesscount=nil)
+        def initialize(msgid=nil, msgtag=nil, msgkey=nil, produceraddr=nil, producetime=nil, pulsarmsgid=nil, deadletterresendtimes=nil, resendsuccesscount=nil, enterdeadlettertime=nil)
           @MsgId = msgid
           @MsgTag = msgtag
           @MsgKey = msgkey
@@ -13193,6 +13389,7 @@ module TencentCloud
           @PulsarMsgId = pulsarmsgid
           @DeadLetterResendTimes = deadletterresendtimes
           @ResendSuccessCount = resendsuccesscount
+          @EnterDeadLetterTime = enterdeadlettertime
         end
 
         def deserialize(params)
@@ -13204,6 +13401,7 @@ module TencentCloud
           @PulsarMsgId = params['PulsarMsgId']
           @DeadLetterResendTimes = params['DeadLetterResendTimes']
           @ResendSuccessCount = params['ResendSuccessCount']
+          @EnterDeadLetterTime = params['EnterDeadLetterTime']
         end
       end
 
@@ -13324,10 +13522,14 @@ module TencentCloud
         # @type TenMQTTSource: :class:`Tencentcloud::Tdmq.v20200217.models.RouterTencentMQTTSource`
         # @param TenMQTTTarget: <p>腾讯云 MQTT 目标集群信息</p>
         # @type TenMQTTTarget: :class:`Tencentcloud::Tdmq.v20200217.models.RouterTencentMQTTTarget`
+        # @param SourceNetworkConnectConfig: <p>源的网络连接配置</p>
+        # @type SourceNetworkConnectConfig: :class:`Tencentcloud::Tdmq.v20200217.models.RouterNetworkConnectConfig`
+        # @param TargetNetworkConnectConfig: <p>目标的网络连接配置</p>
+        # @type TargetNetworkConnectConfig: :class:`Tencentcloud::Tdmq.v20200217.models.RouterNetworkConnectConfig`
 
-        attr_accessor :SourceType, :TargetType, :RemarkName, :AliRocketMQSource, :AliRocketMQTarget, :AliMessageServiceSource, :AliMessageServiceTarget, :TenRocketMQSource, :TenRocketMQTarget, :AliasName, :TenMQTTSource, :TenMQTTTarget
+        attr_accessor :SourceType, :TargetType, :RemarkName, :AliRocketMQSource, :AliRocketMQTarget, :AliMessageServiceSource, :AliMessageServiceTarget, :TenRocketMQSource, :TenRocketMQTarget, :AliasName, :TenMQTTSource, :TenMQTTTarget, :SourceNetworkConnectConfig, :TargetNetworkConnectConfig
 
-        def initialize(sourcetype=nil, targettype=nil, remarkname=nil, alirocketmqsource=nil, alirocketmqtarget=nil, alimessageservicesource=nil, alimessageservicetarget=nil, tenrocketmqsource=nil, tenrocketmqtarget=nil, aliasname=nil, tenmqttsource=nil, tenmqtttarget=nil)
+        def initialize(sourcetype=nil, targettype=nil, remarkname=nil, alirocketmqsource=nil, alirocketmqtarget=nil, alimessageservicesource=nil, alimessageservicetarget=nil, tenrocketmqsource=nil, tenrocketmqtarget=nil, aliasname=nil, tenmqttsource=nil, tenmqtttarget=nil, sourcenetworkconnectconfig=nil, targetnetworkconnectconfig=nil)
           @SourceType = sourcetype
           @TargetType = targettype
           @RemarkName = remarkname
@@ -13340,6 +13542,8 @@ module TencentCloud
           @AliasName = aliasname
           @TenMQTTSource = tenmqttsource
           @TenMQTTTarget = tenmqtttarget
+          @SourceNetworkConnectConfig = sourcenetworkconnectconfig
+          @TargetNetworkConnectConfig = targetnetworkconnectconfig
         end
 
         def deserialize(params)
@@ -13378,6 +13582,14 @@ module TencentCloud
           unless params['TenMQTTTarget'].nil?
             @TenMQTTTarget = RouterTencentMQTTTarget.new
             @TenMQTTTarget.deserialize(params['TenMQTTTarget'])
+          end
+          unless params['SourceNetworkConnectConfig'].nil?
+            @SourceNetworkConnectConfig = RouterNetworkConnectConfig.new
+            @SourceNetworkConnectConfig.deserialize(params['SourceNetworkConnectConfig'])
+          end
+          unless params['TargetNetworkConnectConfig'].nil?
+            @TargetNetworkConnectConfig = RouterNetworkConnectConfig.new
+            @TargetNetworkConnectConfig.deserialize(params['TargetNetworkConnectConfig'])
           end
         end
       end
@@ -13578,29 +13790,28 @@ module TencentCloud
 
       # RocketMQ主题配置信息
       class RocketMQTopicConfig < TencentCloud::Common::AbstractModel
-        # @param Namespace: 命名空间
+        # @param Namespace: <p>命名空间</p>
         # @type Namespace: String
-        # @param TopicName: 主题名称
+        # @param TopicName: <p>主题名称</p>
         # @type TopicName: String
-        # @param Type: 主题类型：
-        # Normal，普通
-        # PartitionedOrder, 分区顺序
-        # Transaction，事务消息
-        # DelayScheduled，延迟/定时消息
+        # @param Type: <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
         # @type Type: String
-        # @param Partitions: 分区个数
+        # @param Partitions: <p>分区个数</p>
         # @type Partitions: Integer
-        # @param Remark: 备注信息
+        # @param Remark: <p>备注信息</p>
         # @type Remark: String
+        # @param TagList: <p>绑定的标签列表</p>
+        # @type TagList: Array
 
-        attr_accessor :Namespace, :TopicName, :Type, :Partitions, :Remark
+        attr_accessor :Namespace, :TopicName, :Type, :Partitions, :Remark, :TagList
 
-        def initialize(namespace=nil, topicname=nil, type=nil, partitions=nil, remark=nil)
+        def initialize(namespace=nil, topicname=nil, type=nil, partitions=nil, remark=nil, taglist=nil)
           @Namespace = namespace
           @TopicName = topicname
           @Type = type
           @Partitions = partitions
           @Remark = remark
+          @TagList = taglist
         end
 
         def deserialize(params)
@@ -13609,6 +13820,14 @@ module TencentCloud
           @Type = params['Type']
           @Partitions = params['Partitions']
           @Remark = params['Remark']
+          unless params['TagList'].nil?
+            @TagList = []
+            params['TagList'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @TagList << tag_tmp
+            end
+          end
         end
       end
 
@@ -13717,6 +13936,30 @@ module TencentCloud
           @Retention = params['Retention']
           @AclEnabled = params['AclEnabled']
           @DestroyTime = params['DestroyTime']
+        end
+      end
+
+      # VPC 信息
+      class RocketMQVpcInfo < TencentCloud::Common::AbstractModel
+        # @param VpcId: <p>vpc信息</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>子网信息</p>
+        # @type SubnetId: String
+        # @param VpcName: <p>VPC 名称</p>
+        # @type VpcName: String
+
+        attr_accessor :VpcId, :SubnetId, :VpcName
+
+        def initialize(vpcid=nil, subnetid=nil, vpcname=nil)
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @VpcName = vpcname
+        end
+
+        def deserialize(params)
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @VpcName = params['VpcName']
         end
       end
 
@@ -13861,6 +14104,43 @@ module TencentCloud
         end
       end
 
+      # 路由任务源/目标的网络连接配置
+      class RouterNetworkConnectConfig < TencentCloud::Common::AbstractModel
+        # @param NetworkConnectType: <p>网络连接方式。<br>VPC：私有网络<br>PUBLIC：公网<br>VGW：专线</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NetworkConnectType: String
+        # @param VpcId: <p>VPC ID，网络连接方式为 VPC 时必填</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VpcId: String
+        # @param SubnetId: <p>子网 ID，网络连接方式为 VPC 时必填</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubnetId: String
+        # @param VgwType: <p>专线类型，网络连接方式为专线时必填。<br>CCN：云联网<br>DCG：专线网关</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VgwType: String
+        # @param ExtraNetworkId: <p>云联网 ID 或专线网关 ID，网络连接方式为专线时必填</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExtraNetworkId: String
+
+        attr_accessor :NetworkConnectType, :VpcId, :SubnetId, :VgwType, :ExtraNetworkId
+
+        def initialize(networkconnecttype=nil, vpcid=nil, subnetid=nil, vgwtype=nil, extranetworkid=nil)
+          @NetworkConnectType = networkconnecttype
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @VgwType = vgwtype
+          @ExtraNetworkId = extranetworkid
+        end
+
+        def deserialize(params)
+          @NetworkConnectType = params['NetworkConnectType']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @VgwType = params['VgwType']
+          @ExtraNetworkId = params['ExtraNetworkId']
+        end
+      end
+
       # rocketmq router的rocketmq源信息
       class RouterRocketMQSource < TencentCloud::Common::AbstractModel
         # @param AccessKey: <p>access key</p>
@@ -13893,10 +14173,16 @@ module TencentCloud
         # @param SourceConsumeConcurrentThreadCount: <p>消费者并发数，0 ～ 100</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SourceConsumeConcurrentThreadCount: Integer
+        # @param AliYunServerlessPublicEndpoint: <p>是否使用阿里云 5.x Serverless 接入</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AliYunServerlessPublicEndpoint: Boolean
+        # @param PayloadSql: <p>消息体过滤与转换表达式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PayloadSql: String
 
-        attr_accessor :AccessKey, :FilterExpression, :FilterFromTimestampMs, :FilterType, :Group, :NameServerAddressList, :SecretKey, :Topic, :Namespace, :SourceConsumeConcurrentThreadCount
+        attr_accessor :AccessKey, :FilterExpression, :FilterFromTimestampMs, :FilterType, :Group, :NameServerAddressList, :SecretKey, :Topic, :Namespace, :SourceConsumeConcurrentThreadCount, :AliYunServerlessPublicEndpoint, :PayloadSql
 
-        def initialize(accesskey=nil, filterexpression=nil, filterfromtimestampms=nil, filtertype=nil, group=nil, nameserveraddresslist=nil, secretkey=nil, topic=nil, namespace=nil, sourceconsumeconcurrentthreadcount=nil)
+        def initialize(accesskey=nil, filterexpression=nil, filterfromtimestampms=nil, filtertype=nil, group=nil, nameserveraddresslist=nil, secretkey=nil, topic=nil, namespace=nil, sourceconsumeconcurrentthreadcount=nil, aliyunserverlesspublicendpoint=nil, payloadsql=nil)
           @AccessKey = accesskey
           @FilterExpression = filterexpression
           @FilterFromTimestampMs = filterfromtimestampms
@@ -13907,6 +14193,8 @@ module TencentCloud
           @Topic = topic
           @Namespace = namespace
           @SourceConsumeConcurrentThreadCount = sourceconsumeconcurrentthreadcount
+          @AliYunServerlessPublicEndpoint = aliyunserverlesspublicendpoint
+          @PayloadSql = payloadsql
         end
 
         def deserialize(params)
@@ -13920,6 +14208,8 @@ module TencentCloud
           @Topic = params['Topic']
           @Namespace = params['Namespace']
           @SourceConsumeConcurrentThreadCount = params['SourceConsumeConcurrentThreadCount']
+          @AliYunServerlessPublicEndpoint = params['AliYunServerlessPublicEndpoint']
+          @PayloadSql = params['PayloadSql']
         end
       end
 
@@ -13943,16 +14233,20 @@ module TencentCloud
         # @param TargetProduceConcurrentThreadCount: <p>生产者并发数，可以不用填，可以在规则创建后修改</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TargetProduceConcurrentThreadCount: Integer
+        # @param AliYunServerlessPublicEndpoint: <p>是否使用阿里云 5.x Serverless 接入</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AliYunServerlessPublicEndpoint: Boolean
 
-        attr_accessor :AccessKey, :NameServerAddressList, :SecretKey, :Topic, :Namespace, :TargetProduceConcurrentThreadCount
+        attr_accessor :AccessKey, :NameServerAddressList, :SecretKey, :Topic, :Namespace, :TargetProduceConcurrentThreadCount, :AliYunServerlessPublicEndpoint
 
-        def initialize(accesskey=nil, nameserveraddresslist=nil, secretkey=nil, topic=nil, namespace=nil, targetproduceconcurrentthreadcount=nil)
+        def initialize(accesskey=nil, nameserveraddresslist=nil, secretkey=nil, topic=nil, namespace=nil, targetproduceconcurrentthreadcount=nil, aliyunserverlesspublicendpoint=nil)
           @AccessKey = accesskey
           @NameServerAddressList = nameserveraddresslist
           @SecretKey = secretkey
           @Topic = topic
           @Namespace = namespace
           @TargetProduceConcurrentThreadCount = targetproduceconcurrentthreadcount
+          @AliYunServerlessPublicEndpoint = aliyunserverlesspublicendpoint
         end
 
         def deserialize(params)
@@ -13962,6 +14256,7 @@ module TencentCloud
           @Topic = params['Topic']
           @Namespace = params['Namespace']
           @TargetProduceConcurrentThreadCount = params['TargetProduceConcurrentThreadCount']
+          @AliYunServerlessPublicEndpoint = params['AliYunServerlessPublicEndpoint']
         end
       end
 
@@ -13991,10 +14286,13 @@ module TencentCloud
         # @param Endpoint: <p>MQTT集群接入点信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Endpoint: String
+        # @param PayloadSql: <p>消息体过滤与转换表达式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PayloadSql: String
 
-        attr_accessor :ClusterId, :Topic, :SourceRegion, :UserName, :Password, :SourceConsumeConcurrentThreadCount, :FilterFromTimestampMs, :Endpoint
+        attr_accessor :ClusterId, :Topic, :SourceRegion, :UserName, :Password, :SourceConsumeConcurrentThreadCount, :FilterFromTimestampMs, :Endpoint, :PayloadSql
 
-        def initialize(clusterid=nil, topic=nil, sourceregion=nil, username=nil, password=nil, sourceconsumeconcurrentthreadcount=nil, filterfromtimestampms=nil, endpoint=nil)
+        def initialize(clusterid=nil, topic=nil, sourceregion=nil, username=nil, password=nil, sourceconsumeconcurrentthreadcount=nil, filterfromtimestampms=nil, endpoint=nil, payloadsql=nil)
           @ClusterId = clusterid
           @Topic = topic
           @SourceRegion = sourceregion
@@ -14003,6 +14301,7 @@ module TencentCloud
           @SourceConsumeConcurrentThreadCount = sourceconsumeconcurrentthreadcount
           @FilterFromTimestampMs = filterfromtimestampms
           @Endpoint = endpoint
+          @PayloadSql = payloadsql
         end
 
         def deserialize(params)
@@ -14014,6 +14313,7 @@ module TencentCloud
           @SourceConsumeConcurrentThreadCount = params['SourceConsumeConcurrentThreadCount']
           @FilterFromTimestampMs = params['FilterFromTimestampMs']
           @Endpoint = params['Endpoint']
+          @PayloadSql = params['PayloadSql']
         end
       end
 
@@ -14104,10 +14404,13 @@ module TencentCloud
         # @param SecretKey: <p>选择腾讯云版RockeMQ类型后，RoleName对应的SecretKey值</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SecretKey: String
+        # @param PayloadSql: <p>消息体过滤与转换表达式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PayloadSql: String
 
-        attr_accessor :FilterExpression, :FilterFromTimestampMs, :FilterType, :Topic, :ClusterId, :Namespace, :SourceConsumeConcurrentThreadCount, :SourceRegion, :RoleName, :AccessKey, :SecretKey
+        attr_accessor :FilterExpression, :FilterFromTimestampMs, :FilterType, :Topic, :ClusterId, :Namespace, :SourceConsumeConcurrentThreadCount, :SourceRegion, :RoleName, :AccessKey, :SecretKey, :PayloadSql
 
-        def initialize(filterexpression=nil, filterfromtimestampms=nil, filtertype=nil, topic=nil, clusterid=nil, namespace=nil, sourceconsumeconcurrentthreadcount=nil, sourceregion=nil, rolename=nil, accesskey=nil, secretkey=nil)
+        def initialize(filterexpression=nil, filterfromtimestampms=nil, filtertype=nil, topic=nil, clusterid=nil, namespace=nil, sourceconsumeconcurrentthreadcount=nil, sourceregion=nil, rolename=nil, accesskey=nil, secretkey=nil, payloadsql=nil)
           @FilterExpression = filterexpression
           @FilterFromTimestampMs = filterfromtimestampms
           @FilterType = filtertype
@@ -14119,6 +14422,7 @@ module TencentCloud
           @RoleName = rolename
           @AccessKey = accesskey
           @SecretKey = secretkey
+          @PayloadSql = payloadsql
         end
 
         def deserialize(params)
@@ -14133,6 +14437,7 @@ module TencentCloud
           @RoleName = params['RoleName']
           @AccessKey = params['AccessKey']
           @SecretKey = params['SecretKey']
+          @PayloadSql = params['PayloadSql']
         end
       end
 
@@ -15229,26 +15534,6 @@ module TencentCloud
           @Ip = params['Ip']
           @Port = params['Port']
           @Remark = params['Remark']
-        end
-      end
-
-      # VPC配置信息
-      class VpcConfig < TencentCloud::Common::AbstractModel
-        # @param VpcId: vpc的id
-        # @type VpcId: String
-        # @param SubnetId: 子网id
-        # @type SubnetId: String
-
-        attr_accessor :VpcId, :SubnetId
-
-        def initialize(vpcid=nil, subnetid=nil)
-          @VpcId = vpcid
-          @SubnetId = subnetid
-        end
-
-        def deserialize(params)
-          @VpcId = params['VpcId']
-          @SubnetId = params['SubnetId']
         end
       end
 

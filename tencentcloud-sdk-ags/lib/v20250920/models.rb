@@ -19,25 +19,28 @@ module TencentCloud
     module V20250920
       # API密钥简略信息
       class APIKeyInfo < TencentCloud::Common::AbstractModel
-        # @param Name: API密钥名称
+        # @param Name: <p>API密钥名称</p>
         # @type Name: String
-        # @param KeyId: API密钥ID
+        # @param KeyId: <p>API密钥ID</p>
         # @type KeyId: String
-        # @param Status: 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+        # @param Status: <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
         # @type Status: String
-        # @param MaskedKey: 隐藏部分字符的API密钥，方便用户辨认
+        # @param MaskedKey: <p>隐藏部分字符的API密钥，方便用户辨认</p>
         # @type MaskedKey: String
-        # @param CreatedAt: API密钥创建时间
+        # @param CreatedAt: <p>API密钥创建时间</p>
         # @type CreatedAt: String
+        # @param LastUsedAt: <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+        # @type LastUsedAt: String
 
-        attr_accessor :Name, :KeyId, :Status, :MaskedKey, :CreatedAt
+        attr_accessor :Name, :KeyId, :Status, :MaskedKey, :CreatedAt, :LastUsedAt
 
-        def initialize(name=nil, keyid=nil, status=nil, maskedkey=nil, createdat=nil)
+        def initialize(name=nil, keyid=nil, status=nil, maskedkey=nil, createdat=nil, lastusedat=nil)
           @Name = name
           @KeyId = keyid
           @Status = status
           @MaskedKey = maskedkey
           @CreatedAt = createdat
+          @LastUsedAt = lastusedat
         end
 
         def deserialize(params)
@@ -46,6 +49,7 @@ module TencentCloud
           @Status = params['Status']
           @MaskedKey = params['MaskedKey']
           @CreatedAt = params['CreatedAt']
+          @LastUsedAt = params['LastUsedAt']
         end
       end
 
@@ -3394,14 +3398,20 @@ module TencentCloud
         # @type NextToken: String
         # @param NeedTotalCount: <p>默认 false；仅控制是否返回精确总数</p>
         # @type NeedTotalCount: Boolean
+        # @param Limit: <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+        # @type Limit: Integer
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
+        # @type Offset: Integer
 
-        attr_accessor :Filters, :MaxResults, :NextToken, :NeedTotalCount
+        attr_accessor :Filters, :MaxResults, :NextToken, :NeedTotalCount, :Limit, :Offset
 
-        def initialize(filters=nil, maxresults=nil, nexttoken=nil, needtotalcount=nil)
+        def initialize(filters=nil, maxresults=nil, nexttoken=nil, needtotalcount=nil, limit=nil, offset=nil)
           @Filters = filters
           @MaxResults = maxresults
           @NextToken = nexttoken
           @NeedTotalCount = needtotalcount
+          @Limit = limit
+          @Offset = offset
         end
 
         def deserialize(params)
@@ -3416,6 +3426,8 @@ module TencentCloud
           @MaxResults = params['MaxResults']
           @NextToken = params['NextToken']
           @NeedTotalCount = params['NeedTotalCount']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
         end
       end
 

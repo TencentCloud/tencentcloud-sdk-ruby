@@ -2625,9 +2625,9 @@ module TencentCloud
 
       # ListClusters请求参数结构体
       class ListClustersRequest < TencentCloud::Common::AbstractModel
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Limit: 每页的数量
+        # @param Limit: <p>每页的数量</p>
         # @type Limit: Integer
 
         attr_accessor :Offset, :Limit
@@ -2645,9 +2645,9 @@ module TencentCloud
 
       # ListClusters返回参数结构体
       class ListClustersResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 总共的文件系统数量
+        # @param TotalCount: <p>总共的文件系统数量</p>
         # @type TotalCount: Integer
-        # @param ClusterInfoList: 集群基本字段列表
+        # @param ClusterInfoList: <p>集群基本字段列表</p>
         # @type ClusterInfoList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

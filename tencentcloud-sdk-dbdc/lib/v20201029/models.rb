@@ -400,10 +400,12 @@ module TencentCloud
         # @type SecurityGroupIds: Array
         # @param DisasterRecoverGroupIds: <p>置放群组ID</p><p>入参限制：仅支持指定一个</p>
         # @type DisasterRecoverGroupIds: Array
+        # @param UserData: <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+        # @type UserData: String
 
-        attr_accessor :Zone, :ImageId, :VpcId, :SubnetId, :NodeType, :NodeCount, :LoginSettings, :Period, :AutoRenew, :NodeName, :AutoVoucher, :VoucherIds, :Tags, :ClientToken, :ChargeType, :NetworkMode, :SystemDisk, :DataDisks, :HostName, :DryRun, :SecurityGroupIds, :DisasterRecoverGroupIds
+        attr_accessor :Zone, :ImageId, :VpcId, :SubnetId, :NodeType, :NodeCount, :LoginSettings, :Period, :AutoRenew, :NodeName, :AutoVoucher, :VoucherIds, :Tags, :ClientToken, :ChargeType, :NetworkMode, :SystemDisk, :DataDisks, :HostName, :DryRun, :SecurityGroupIds, :DisasterRecoverGroupIds, :UserData
 
-        def initialize(zone=nil, imageid=nil, vpcid=nil, subnetid=nil, nodetype=nil, nodecount=nil, loginsettings=nil, period=nil, autorenew=nil, nodename=nil, autovoucher=nil, voucherids=nil, tags=nil, clienttoken=nil, chargetype=nil, networkmode=nil, systemdisk=nil, datadisks=nil, hostname=nil, dryrun=nil, securitygroupids=nil, disasterrecovergroupids=nil)
+        def initialize(zone=nil, imageid=nil, vpcid=nil, subnetid=nil, nodetype=nil, nodecount=nil, loginsettings=nil, period=nil, autorenew=nil, nodename=nil, autovoucher=nil, voucherids=nil, tags=nil, clienttoken=nil, chargetype=nil, networkmode=nil, systemdisk=nil, datadisks=nil, hostname=nil, dryrun=nil, securitygroupids=nil, disasterrecovergroupids=nil, userdata=nil)
           @Zone = zone
           @ImageId = imageid
           @VpcId = vpcid
@@ -426,6 +428,7 @@ module TencentCloud
           @DryRun = dryrun
           @SecurityGroupIds = securitygroupids
           @DisasterRecoverGroupIds = disasterrecovergroupids
+          @UserData = userdata
         end
 
         def deserialize(params)
@@ -471,6 +474,7 @@ module TencentCloud
           @DryRun = params['DryRun']
           @SecurityGroupIds = params['SecurityGroupIds']
           @DisasterRecoverGroupIds = params['DisasterRecoverGroupIds']
+          @UserData = params['UserData']
         end
       end
 

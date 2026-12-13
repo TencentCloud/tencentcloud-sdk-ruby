@@ -2785,27 +2785,28 @@ module TencentCloud
 
       # DescribeJobSavepoint请求参数结构体
       class DescribeJobSavepointRequest < TencentCloud::Common::AbstractModel
-        # @param JobId: 作业 SerialId
+        # @param JobId: <p>作业 SerialId</p>
         # @type JobId: String
-        # @param Limit: 分页参数，单页总数
+        # @param Limit: <p>分页参数，单页总数</p>
         # @type Limit: Integer
-        # @param Offset: 分页参数，偏移量
+        # @param Offset: <p>分页参数，偏移量</p>
         # @type Offset: Integer
-        # @param WorkSpaceId: 工作空间 SerialId
+        # @param WorkSpaceId: <p>工作空间 SerialId</p>
         # @type WorkSpaceId: String
-        # @param RecordTypes: 2 是checkpoint
-        # 1 是触发savepoint
-        # 3 停止触发的savepoint
+        # @param RecordTypes: <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
         # @type RecordTypes: Array
+        # @param JobInstanceSerialId: <p>实例id</p>
+        # @type JobInstanceSerialId: String
 
-        attr_accessor :JobId, :Limit, :Offset, :WorkSpaceId, :RecordTypes
+        attr_accessor :JobId, :Limit, :Offset, :WorkSpaceId, :RecordTypes, :JobInstanceSerialId
 
-        def initialize(jobid=nil, limit=nil, offset=nil, workspaceid=nil, recordtypes=nil)
+        def initialize(jobid=nil, limit=nil, offset=nil, workspaceid=nil, recordtypes=nil, jobinstanceserialid=nil)
           @JobId = jobid
           @Limit = limit
           @Offset = offset
           @WorkSpaceId = workspaceid
           @RecordTypes = recordtypes
+          @JobInstanceSerialId = jobinstanceserialid
         end
 
         def deserialize(params)
@@ -2814,21 +2815,22 @@ module TencentCloud
           @Offset = params['Offset']
           @WorkSpaceId = params['WorkSpaceId']
           @RecordTypes = params['RecordTypes']
+          @JobInstanceSerialId = params['JobInstanceSerialId']
         end
       end
 
       # DescribeJobSavepoint返回参数结构体
       class DescribeJobSavepointResponse < TencentCloud::Common::AbstractModel
-        # @param TotalNumber: 快照列表总数
+        # @param TotalNumber: <p>快照列表总数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TotalNumber: Integer
-        # @param Savepoint: 快照列表
+        # @param Savepoint: <p>快照列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Savepoint: Array
-        # @param RunningSavepoint: 进行中的快照列表
+        # @param RunningSavepoint: <p>进行中的快照列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RunningSavepoint: Array
-        # @param RunningTotalNumber: 进行中的快照列表总数
+        # @param RunningTotalNumber: <p>进行中的快照列表总数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RunningTotalNumber: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

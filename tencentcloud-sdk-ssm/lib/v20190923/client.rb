@@ -416,7 +416,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 该接口用户获取用户SecretsManager服务开通状态。
+        # 该接口用于获取用户SecretsManager服务开通状态。
 
         # @param request: Request instance for GetServiceStatus.
         # @type request: :class:`Tencentcloud::ssm::V20190923::GetServiceStatusRequest`

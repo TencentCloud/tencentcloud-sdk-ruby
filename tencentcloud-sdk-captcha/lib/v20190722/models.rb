@@ -47,11 +47,11 @@ module TencentCloud
 
       # 操作数据查询方法DescribeCaptchaOperData 的返回结果，安全验证码加载耗时type = 1
       class CaptchaOperDataLoadTimeUnit < TencentCloud::Common::AbstractModel
-        # @param DateKey: 时间
+        # @param DateKey: <p>时间</p>
         # @type DateKey: String
-        # @param MarketLoadTime: Market加载时间
+        # @param MarketLoadTime: <p>Market加载时间</p><p>单位：毫秒</p>
         # @type MarketLoadTime: Float
-        # @param AppIdLoadTime: AppId加载时间
+        # @param AppIdLoadTime: <p>AppId加载时间</p><p>单位：毫秒</p>
         # @type AppIdLoadTime: Float
 
         attr_accessor :DateKey, :MarketLoadTime, :AppIdLoadTime
@@ -151,11 +151,11 @@ module TencentCloud
 
       # DescribeCaptchaOperData操作数据查询尝试次数 type = 3
       class CaptchaOperDataTryTimesUnit < TencentCloud::Common::AbstractModel
-        # @param DateKey: 时间
+        # @param DateKey: <p>时间</p>
         # @type DateKey: String
-        # @param CntPerPass: 平均尝试次数
+        # @param CntPerPass: <p>平均尝试次数</p>
         # @type CntPerPass: Array
-        # @param MarketCntPerPass: market平均尝试次数
+        # @param MarketCntPerPass: <p>market平均尝试次数</p>
         # @type MarketCntPerPass: Float
 
         attr_accessor :DateKey, :CntPerPass, :MarketCntPerPass
@@ -344,7 +344,7 @@ module TencentCloud
 
       # DescribeCaptchaAppIdInfo请求参数结构体
       class DescribeCaptchaAppIdInfoRequest < TencentCloud::Common::AbstractModel
-        # @param CaptchaAppId: 验证码应用注册APPID
+        # @param CaptchaAppId: <p>验证码应用注册APPID</p>
         # @type CaptchaAppId: Integer
 
         attr_accessor :CaptchaAppId
@@ -360,36 +360,36 @@ module TencentCloud
 
       # DescribeCaptchaAppIdInfo返回参数结构体
       class DescribeCaptchaAppIdInfoResponse < TencentCloud::Common::AbstractModel
-        # @param SchemeColor: 界面风格
+        # @param SchemeColor: <p>界面风格</p>
         # @type SchemeColor: String
-        # @param Language: 语言
+        # @param Language: <p>语言</p>
         # @type Language: Integer
-        # @param SceneType: 场景
+        # @param SceneType: <p>场景</p>
         # @type SceneType: Integer
-        # @param EvilInterceptGrade: 防控风险等级
+        # @param EvilInterceptGrade: <p>防控风险等级</p>
         # @type EvilInterceptGrade: Integer
-        # @param SmartVerify: 智能验证
+        # @param SmartVerify: <p>智能验证</p>
         # @type SmartVerify: Integer
-        # @param SmartEngine: 智能引擎
+        # @param SmartEngine: <p>智能引擎</p>
         # @type SmartEngine: Integer
-        # @param CapType: 验证码类型
+        # @param CapType: <p>验证码类型</p>
         # @type CapType: Integer
-        # @param AppName: 应用名称
+        # @param AppName: <p>应用名称</p>
         # @type AppName: String
-        # @param DomainLimit: 域名限制
+        # @param DomainLimit: <p>域名限制</p>
         # @type DomainLimit: String
-        # @param MailAlarm: 邮件告警
+        # @param MailAlarm: <p>邮件告警</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MailAlarm: Array
-        # @param TrafficThreshold: 流量控制
+        # @param TrafficThreshold: <p>流量控制</p>
         # @type TrafficThreshold: Integer
-        # @param EncryptKey: 加密key
+        # @param EncryptKey: <p>加密key</p>
         # @type EncryptKey: String
-        # @param TopFullScreen: 是否全屏
+        # @param TopFullScreen: <p>是否全屏</p>
         # @type TopFullScreen: Integer
-        # @param CaptchaCode: 成功返回0 其它失败
+        # @param CaptchaCode: <p>成功返回0 其它失败</p>
         # @type CaptchaCode: Integer
-        # @param CaptchaMsg: 返回操作信息
+        # @param CaptchaMsg: <p>返回操作信息</p>
         # @type CaptchaMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -774,23 +774,23 @@ module TencentCloud
 
       # DescribeCaptchaMiniResult请求参数结构体
       class DescribeCaptchaMiniResultRequest < TencentCloud::Common::AbstractModel
-        # @param CaptchaType: 固定填值：9
+        # @param CaptchaType: <p>固定填值：9</p>
         # @type CaptchaType: Integer
-        # @param Ticket: 验证码返回给用户的票据
+        # @param Ticket: <p>验证码返回给用户的票据</p>
         # @type Ticket: String
-        # @param UserIp: 业务侧获取到的验证码使用者的外网IP
+        # @param UserIp: <p>业务侧获取到的验证码使用者的外网IP</p>
         # @type UserIp: String
-        # @param CaptchaAppId: 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+        # @param CaptchaAppId: <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
         # @type CaptchaAppId: Integer
-        # @param AppSecretKey: 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+        # @param AppSecretKey: <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
         # @type AppSecretKey: String
-        # @param BusinessId: 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+        # @param BusinessId: <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
         # @type BusinessId: Integer
-        # @param SceneId: 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+        # @param SceneId: <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
         # @type SceneId: Integer
-        # @param MacAddress: mac 地址或设备唯一标识
+        # @param MacAddress: <p>mac 地址或设备唯一标识</p>
         # @type MacAddress: String
-        # @param Imei: 手机设备号
+        # @param Imei: <p>手机设备号</p>
         # @type Imei: String
 
         attr_accessor :CaptchaType, :Ticket, :UserIp, :CaptchaAppId, :AppSecretKey, :BusinessId, :SceneId, :MacAddress, :Imei
@@ -822,19 +822,9 @@ module TencentCloud
 
       # DescribeCaptchaMiniResult返回参数结构体
       class DescribeCaptchaMiniResultResponse < TencentCloud::Common::AbstractModel
-        # @param CaptchaCode: 1     ticket verification succeeded     票据验证成功
-        # 7     CaptchaAppId does not match     票据与验证码应用APPID不匹配
-        # 8     ticket expired     票据超时
-        # 10    ticket format error     票据格式不正确
-        # 15    ticket decryption failed     票据解密失败
-        # 16    CaptchaAppId wrong format     检查验证码应用APPID错误
-        # 21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理
-        # 25    invalid ticket     无效票据
-        # 26    system internal error     系统内部错误
-        # 31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费
-        # 100   param err     参数校验错误
+        # @param CaptchaCode: <p>1     ticket verification succeeded     票据验证成功<br>7     CaptchaAppId does not match     票据与验证码应用APPID不匹配<br>8     ticket expired     票据超时<br>10    ticket format error     票据格式不正确<br>15    ticket decryption failed     票据解密失败<br>16    CaptchaAppId wrong format     检查验证码应用APPID错误<br>21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理<br>25    invalid ticket     无效票据<br>26    system internal error     系统内部错误<br>31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费<br>100   param err     参数校验错误</p>
         # @type CaptchaCode: Integer
-        # @param CaptchaMsg: 状态描述及验证错误信息
+        # @param CaptchaMsg: <p>状态描述及验证错误信息</p>
         # @type CaptchaMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -856,27 +846,27 @@ module TencentCloud
 
       # DescribeCaptchaMiniRiskResult请求参数结构体
       class DescribeCaptchaMiniRiskResultRequest < TencentCloud::Common::AbstractModel
-        # @param CaptchaType: 固定填值：9（滑块验证码）
+        # @param CaptchaType: <p>固定填值：9（滑块验证码）</p>
         # @type CaptchaType: Integer
-        # @param Ticket: 验证码返回给用户的票据
+        # @param Ticket: <p>验证码返回给用户的票据</p>
         # @type Ticket: String
-        # @param UserIp: 业务侧获取到的验证码使用者的外网IP
+        # @param UserIp: <p>业务侧获取到的验证码使用者的外网IP</p>
         # @type UserIp: String
-        # @param CaptchaAppId: 验证码应用APPID
+        # @param CaptchaAppId: <p>验证码应用APPID</p>
         # @type CaptchaAppId: Integer
-        # @param AppSecretKey: 用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方
+        # @param AppSecretKey: <p>用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方</p>
         # @type AppSecretKey: String
-        # @param BusinessId: 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+        # @param BusinessId: <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
         # @type BusinessId: Integer
-        # @param SceneId: 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+        # @param SceneId: <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
         # @type SceneId: Integer
-        # @param MacAddress: mac 地址或设备唯一标识
+        # @param MacAddress: <p>mac 地址或设备唯一标识</p>
         # @type MacAddress: String
-        # @param Imei: 手机设备号
+        # @param Imei: <p>手机设备号</p>
         # @type Imei: String
-        # @param SceneCode: 验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。
+        # @param SceneCode: <p>验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。</p>
         # @type SceneCode: Integer
-        # @param WeChatOpenId: 用户操作来源的微信开放账号
+        # @param WeChatOpenId: <p>用户操作来源的微信开放账号</p>
         # @type WeChatOpenId: String
 
         attr_accessor :CaptchaType, :Ticket, :UserIp, :CaptchaAppId, :AppSecretKey, :BusinessId, :SceneId, :MacAddress, :Imei, :SceneCode, :WeChatOpenId
@@ -912,22 +902,11 @@ module TencentCloud
 
       # DescribeCaptchaMiniRiskResult返回参数结构体
       class DescribeCaptchaMiniRiskResultResponse < TencentCloud::Common::AbstractModel
-        # @param CaptchaCode: 1 ticket verification succeeded 票据验证成功
-        # 7 CaptchaAppId does not match 票据与验证码应用APPID不匹配
-        # 8 ticket expired 票据超时
-        # 10 ticket format error 票据格式不正确
-        # 15 ticket decryption failed 票据解密失败
-        # 16 CaptchaAppId wrong format 检查验证码应用APPID错误
-        # 21 ticket error 票据验证错误
-        # 25 bad visitor 策略拦截
-        # 26 system internal error 系统内部错误
-        # 100 param err 参数校验错误
+        # @param CaptchaCode: <p>1 ticket verification succeeded 票据验证成功<br>7 CaptchaAppId does not match 票据与验证码应用APPID不匹配<br>8 ticket expired 票据超时<br>10 ticket format error 票据格式不正确<br>15 ticket decryption failed 票据解密失败<br>16 CaptchaAppId wrong format 检查验证码应用APPID错误<br>21 ticket error 票据验证错误<br>25 bad visitor 策略拦截<br>26 system internal error 系统内部错误<br>100 param err 参数校验错误</p>
         # @type CaptchaCode: Integer
-        # @param CaptchaMsg: 状态描述及验证错误信息
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param CaptchaMsg: <p>状态描述及验证错误信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         # @type CaptchaMsg: String
-        # @param ManageMarketingRiskValue: 拦截策略返回信息
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param ManageMarketingRiskValue: <p>拦截策略返回信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         # @type ManageMarketingRiskValue: :class:`Tencentcloud::Captcha.v20190722.models.OutputManageMarketingRiskValue`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1013,27 +992,27 @@ module TencentCloud
 
       # DescribeCaptchaRceResult请求参数结构体
       class DescribeCaptchaRceResultRequest < TencentCloud::Common::AbstractModel
-        # @param CaptchaType: 固定填值：9。
+        # @param CaptchaType: <p>固定填值：9。</p>
         # @type CaptchaType: Integer
-        # @param Ticket: 前端回调函数返回的用户验证票据
+        # @param Ticket: <p>前端回调函数返回的用户验证票据</p>
         # @type Ticket: String
-        # @param UserIp: 业务侧获取到的验证码使用者的外网IP
+        # @param UserIp: <p>业务侧获取到的验证码使用者的外网IP</p>
         # @type UserIp: String
-        # @param Randstr: 前端回调函数返回的随机字符串
+        # @param Randstr: <p>前端回调函数返回的随机字符串</p>
         # @type Randstr: String
-        # @param CaptchaAppId: 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+        # @param CaptchaAppId: <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
         # @type CaptchaAppId: Integer
-        # @param AppSecretKey: 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+        # @param AppSecretKey: <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
         # @type AppSecretKey: String
-        # @param BusinessId: 预留字段
+        # @param BusinessId: <p>预留字段</p>
         # @type BusinessId: Integer
-        # @param SceneId: 预留字段
+        # @param SceneId: <p>预留字段</p>
         # @type SceneId: Integer
-        # @param MacAddress: mac 地址或设备唯一标识
+        # @param MacAddress: <p>mac 地址或设备唯一标识</p>
         # @type MacAddress: String
-        # @param Imei: 手机设备号
+        # @param Imei: <p>手机设备号</p>
         # @type Imei: String
-        # @param NeedGetCaptchaTime: 是否返回前端获取验证码时间，取值1：需要返回
+        # @param NeedGetCaptchaTime: <p>是否返回前端获取验证码时间，取值1：需要返回</p>
         # @type NeedGetCaptchaTime: Integer
 
         attr_accessor :CaptchaType, :Ticket, :UserIp, :Randstr, :CaptchaAppId, :AppSecretKey, :BusinessId, :SceneId, :MacAddress, :Imei, :NeedGetCaptchaTime
@@ -1069,31 +1048,22 @@ module TencentCloud
 
       # DescribeCaptchaRceResult返回参数结构体
       class DescribeCaptchaRceResultResponse < TencentCloud::Common::AbstractModel
-        # @param CaptchaCode: 1 OK 验证通过
-        # 7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致
-        # 8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验
-        # 9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验
-        # 15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致
-        # 16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】->【基础配置】中获取
-        # 21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。
-        # 100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】>【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成
+        # @param CaptchaCode: <p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
         # @type CaptchaCode: Integer
-        # @param CaptchaMsg: 状态描述及验证错误信息
+        # @param CaptchaMsg: <p>状态描述及验证错误信息</p>
         # @type CaptchaMsg: String
-        # @param EvilLevel: 无感验证模式下，该参数返回验证结果：
-        # EvilLevel=0 请求无恶意
-        # EvilLevel=100 请求有恶意
+        # @param EvilLevel: <p>无感验证模式下，该参数返回验证结果：<br>EvilLevel=0 请求无恶意<br>EvilLevel=100 请求有恶意</p>
         # @type EvilLevel: Integer
-        # @param GetCaptchaTime: 前端获取验证码时间，时间戳格式
+        # @param GetCaptchaTime: <p>前端获取验证码时间，时间戳格式</p>
         # @type GetCaptchaTime: Integer
-        # @param EvilBitmap: 拦截类型
+        # @param EvilBitmap: <p>拦截类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EvilBitmap: Integer
-        # @param SubmitCaptchaTime: 提交验证码时间
+        # @param SubmitCaptchaTime: <p>提交验证码时间</p>
         # @type SubmitCaptchaTime: Integer
-        # @param RceResult: rce检测结果
+        # @param RceResult: <p>rce检测结果</p>
         # @type RceResult: :class:`Tencentcloud::Captcha.v20190722.models.RceResult`
-        # @param DeviceRiskCategory: 设备风险大类
+        # @param DeviceRiskCategory: <p>设备风险大类</p>
         # @type DeviceRiskCategory: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1186,7 +1156,7 @@ module TencentCloud
 
       # DescribeCaptchaResult返回参数结构体
       class DescribeCaptchaResultResponse < TencentCloud::Common::AbstractModel
-        # @param CaptchaCode: <p>1 OK 验证通过<br>7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致<br>8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验<br>9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验<br>15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致<br>16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取<br>21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。<br>100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</p>
+        # @param CaptchaCode: <p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
         # @type CaptchaCode: Integer
         # @param CaptchaMsg: <p>状态描述及验证错误信息</p>
         # @type CaptchaMsg: String
@@ -1298,11 +1268,11 @@ module TencentCloud
 
       # DescribeCaptchaUserAllAppId返回参数结构体
       class DescribeCaptchaUserAllAppIdResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 用户注册的所有Appid和应用名称
+        # @param Data: <p>用户注册的所有Appid和应用名称</p>
         # @type Data: Array
-        # @param CaptchaCode: 成功返回 0  其它失败
+        # @param CaptchaCode: <p>成功返回 0  其它失败</p>
         # @type CaptchaCode: Integer
-        # @param CaptchaMsg: 返回操作信息
+        # @param CaptchaMsg: <p>返回操作信息</p>
         # @type CaptchaMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1593,46 +1563,17 @@ module TencentCloud
 
       # 拦截策略返回信息
       class OutputManageMarketingRiskValue < TencentCloud::Common::AbstractModel
-        # @param UserId: 账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。
-        # AccountType 是 2 时，对应微信的 OpenID/UnionID。
-        # AccountType 是 4 时，对应手机号。
-        # AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。
-        # AccountType 是 0 时，对应账号信息。
-        # AccountType 是 10004 时，对应手机号的 MD5。
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param UserId: <p>账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。<br>AccountType 是 2 时，对应微信的 OpenID/UnionID。<br>AccountType 是 4 时，对应手机号。<br>AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。<br>AccountType 是 0 时，对应账号信息。<br>AccountType 是 10004 时，对应手机号的 MD5。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         # @type UserId: String
-        # @param PostTime: 操作时间戳，单位秒（对应输入参数）。
+        # @param PostTime: <p>操作时间戳，单位秒（对应输入参数）。</p>
         # @type PostTime: Integer
-        # @param AssociateAccount: 对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param AssociateAccount: <p>对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         # @type AssociateAccount: String
-        # @param UserIp: 业务详情
+        # @param UserIp: <p>业务详情</p>
         # @type UserIp: String
-        # @param RiskLevel: 风险值 pass : 无恶意
-        # review：需要人工审核
-        # reject：拒绝，高风险恶意
+        # @param RiskLevel: <p>风险值 pass : 无恶意<br>review：需要人工审核<br>reject：拒绝，高风险恶意</p>
         # @type RiskLevel: String
-        # @param RiskType: 风险类型，请查看下面详细说明
-        # 账号风险
-        #         账号信用低	1	账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素
-        # 	疑似 低活跃账号	11	账号活跃度与正常用户有差异
-        # 	垃圾账号	2	疑似批量注册小号，近期存在严重违规或大量举报
-        # 	疑似小号	21	账号有疑似线上养号，小号等行为
-        # 	疑似 违规账号	22	账号曾有违规行为、曾被举报过、曾因违规被处罚过等
-        # 	无效账号	3	送检账号参数无法成功解析，请检查微信 openid 是否有
-        # 	黑名单	4	该账号在业务侧有过拉黑记录
-        # 	白名单 	5	业务自行有添加过白名单记录
-        # 行为风险
-        #         批量操作	101	存在 ip/设备/环境等因素的聚集性异常
-        # 	疑似 IP 属性聚集 	1011	出现 IP 聚集
-        # 	疑似 设备属性聚集 	1012	出现设备聚集
-        # 	自动机 	103	疑似自动机批量请求
-        # 	微信登录态无效 	104	检查 wxtoken 参数，是否已经失效
-        # 环境风险
-        #         环境异常 	201	操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段
-        # 	疑似 非常用IP请求 	2011	当前请求 IP 非该账号常用 IP
-        # 	疑似 IP 异常 	2012	使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip
-        # 	非公网有效 ip 	205	传进来的 IP 地址为内网 ip 地址或者 ip 保留地
+        # @param RiskType: <p>风险类型，请查看下面详细说明<br>账号风险<br>        账号信用低    1    账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素<br>    疑似 低活跃账号    11    账号活跃度与正常用户有差异<br>    垃圾账号    2    疑似批量注册小号，近期存在严重违规或大量举报<br>    疑似小号    21    账号有疑似线上养号，小号等行为<br>    疑似 违规账号    22    账号曾有违规行为、曾被举报过、曾因违规被处罚过等<br>    无效账号    3    送检账号参数无法成功解析，请检查微信 openid 是否有<br>    黑名单    4    该账号在业务侧有过拉黑记录<br>    白名单     5    业务自行有添加过白名单记录<br>行为风险<br>        批量操作    101    存在 ip/设备/环境等因素的聚集性异常<br>    疑似 IP 属性聚集     1011    出现 IP 聚集<br>    疑似 设备属性聚集     1012    出现设备聚集<br>    自动机     103    疑似自动机批量请求<br>    微信登录态无效     104    检查 wxtoken 参数，是否已经失效<br>环境风险<br>        环境异常     201    操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段<br>    疑似 非常用IP请求     2011    当前请求 IP 非该账号常用 IP<br>    疑似 IP 异常     2012    使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip<br>    非公网有效 ip     205    传进来的 IP 地址为内网 ip 地址或者 ip 保留地</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RiskType: Array
 
@@ -1659,21 +1600,21 @@ module TencentCloud
 
       # 验证码拼装Rce结果，Rce结果部分
       class RceResult < TencentCloud::Common::AbstractModel
-        # @param UserId: 用户ID
+        # @param UserId: <p>用户ID</p>
         # @type UserId: String
-        # @param PostTime: 操作时间戳
+        # @param PostTime: <p>操作时间戳</p>
         # @type PostTime: Integer
-        # @param AssociateAccount: 业务参数
+        # @param AssociateAccount: <p>业务参数</p>
         # @type AssociateAccount: String
-        # @param UserIp: 用户Ip
+        # @param UserIp: <p>用户Ip</p>
         # @type UserIp: String
-        # @param RiskLevel: 风险等级
+        # @param RiskLevel: <p>风险等级</p>
         # @type RiskLevel: String
-        # @param RiskType: 风险类型
+        # @param RiskType: <p>风险类型</p>
         # @type RiskType: Array
-        # @param ConstId: 设备唯一ID
+        # @param ConstId: <p>设备唯一ID</p>
         # @type ConstId: String
-        # @param RiskInformation: 风险扩展参数
+        # @param RiskInformation: <p>风险扩展参数</p>
         # @type RiskInformation: String
 
         attr_accessor :UserId, :PostTime, :AssociateAccount, :UserIp, :RiskLevel, :RiskType, :ConstId, :RiskInformation
@@ -1823,31 +1764,31 @@ module TencentCloud
 
       # UpdateCaptchaAppIdInfo请求参数结构体
       class UpdateCaptchaAppIdInfoRequest < TencentCloud::Common::AbstractModel
-        # @param CaptchaAppId: 验证码应用ID
+        # @param CaptchaAppId: <p>验证码应用ID</p>
         # @type CaptchaAppId: Integer
-        # @param AppName: 应用名
+        # @param AppName: <p>应用名</p>
         # @type AppName: String
-        # @param DomainLimit: 域名限制
+        # @param DomainLimit: <p>域名限制</p>
         # @type DomainLimit: String
-        # @param SceneType: 场景类型
+        # @param SceneType: <p>场景类型</p>
         # @type SceneType: Integer
-        # @param CapType: 验证码类型
+        # @param CapType: <p>验证码类型</p>
         # @type CapType: Integer
-        # @param EvilInterceptGrade: 风险级别
+        # @param EvilInterceptGrade: <p>风险级别</p>
         # @type EvilInterceptGrade: Integer
-        # @param SmartVerify: 智能检测
+        # @param SmartVerify: <p>智能检测</p>
         # @type SmartVerify: Integer
-        # @param SmartEngine: 开启智能引擎
+        # @param SmartEngine: <p>开启智能引擎</p>
         # @type SmartEngine: Integer
-        # @param SchemeColor: web风格
+        # @param SchemeColor: <p>web风格</p>
         # @type SchemeColor: String
-        # @param CaptchaLanguage: 语言
+        # @param CaptchaLanguage: <p>语言</p>
         # @type CaptchaLanguage: Integer
-        # @param MailAlarm: 告警邮箱
+        # @param MailAlarm: <p>告警邮箱</p>
         # @type MailAlarm: String
-        # @param TopFullScreen: 是否全屏
+        # @param TopFullScreen: <p>是否全屏</p>
         # @type TopFullScreen: Integer
-        # @param TrafficThreshold: 流量限制
+        # @param TrafficThreshold: <p>流量限制</p>
         # @type TrafficThreshold: Integer
 
         attr_accessor :CaptchaAppId, :AppName, :DomainLimit, :SceneType, :CapType, :EvilInterceptGrade, :SmartVerify, :SmartEngine, :SchemeColor, :CaptchaLanguage, :MailAlarm, :TopFullScreen, :TrafficThreshold
@@ -1887,9 +1828,9 @@ module TencentCloud
 
       # UpdateCaptchaAppIdInfo返回参数结构体
       class UpdateCaptchaAppIdInfoResponse < TencentCloud::Common::AbstractModel
-        # @param CaptchaCode: 返回码 0 成功，其它失败
+        # @param CaptchaCode: <p>返回码 0 成功，其它失败</p>
         # @type CaptchaCode: Integer
-        # @param CaptchaMsg: 返回操作信息
+        # @param CaptchaMsg: <p>返回操作信息</p>
         # @type CaptchaMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

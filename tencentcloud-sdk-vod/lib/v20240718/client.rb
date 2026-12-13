@@ -181,7 +181,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 创建增量迁移策略。
+        # 修改增量迁移策略。
 
         # @param request: Request instance for ModifyIncrementalMigrationStrategy.
         # @type request: :class:`Tencentcloud::vod::V20240718::ModifyIncrementalMigrationStrategyRequest`

@@ -5752,12 +5752,17 @@ module TencentCloud
 
       # DescribeEnvInfo请求参数结构体
       class DescribeEnvInfoRequest < TencentCloud::Common::AbstractModel
+        # @param EnvId: <p>环境Id</p>
+        # @type EnvId: String
 
+        attr_accessor :EnvId
 
-        def initialize()
+        def initialize(envid=nil)
+          @EnvId = envid
         end
 
         def deserialize(params)
+          @EnvId = params['EnvId']
         end
       end
 
@@ -7916,10 +7921,12 @@ module TencentCloud
         # @type EnvCharged: String
         # @param EnvActivated: <p>是否已激活，可取值：yes/no。</p>
         # @type EnvActivated: String
+        # @param EnvQps: <p>环境QPS配置信息</p>
+        # @type EnvQps: :class:`Tencentcloud::Tcb.v20180608.models.QpsConfig`
 
-        attr_accessor :EnvId, :PackageId, :IsAutoRenew, :Status, :PayMode, :IsolatedTime, :ExpireTime, :CreateTime, :UpdateTime, :IsAlwaysFree, :PaymentChannel, :OrderInfo, :FreeQuota, :EnableOverrun, :ExtPackageType, :EnvCharged, :EnvActivated
+        attr_accessor :EnvId, :PackageId, :IsAutoRenew, :Status, :PayMode, :IsolatedTime, :ExpireTime, :CreateTime, :UpdateTime, :IsAlwaysFree, :PaymentChannel, :OrderInfo, :FreeQuota, :EnableOverrun, :ExtPackageType, :EnvCharged, :EnvActivated, :EnvQps
 
-        def initialize(envid=nil, packageid=nil, isautorenew=nil, status=nil, paymode=nil, isolatedtime=nil, expiretime=nil, createtime=nil, updatetime=nil, isalwaysfree=nil, paymentchannel=nil, orderinfo=nil, freequota=nil, enableoverrun=nil, extpackagetype=nil, envcharged=nil, envactivated=nil)
+        def initialize(envid=nil, packageid=nil, isautorenew=nil, status=nil, paymode=nil, isolatedtime=nil, expiretime=nil, createtime=nil, updatetime=nil, isalwaysfree=nil, paymentchannel=nil, orderinfo=nil, freequota=nil, enableoverrun=nil, extpackagetype=nil, envcharged=nil, envactivated=nil, envqps=nil)
           @EnvId = envid
           @PackageId = packageid
           @IsAutoRenew = isautorenew
@@ -7937,6 +7944,7 @@ module TencentCloud
           @ExtPackageType = extpackagetype
           @EnvCharged = envcharged
           @EnvActivated = envactivated
+          @EnvQps = envqps
         end
 
         def deserialize(params)
@@ -7960,6 +7968,10 @@ module TencentCloud
           @ExtPackageType = params['ExtPackageType']
           @EnvCharged = params['EnvCharged']
           @EnvActivated = params['EnvActivated']
+          unless params['EnvQps'].nil?
+            @EnvQps = QpsConfig.new
+            @EnvQps.deserialize(params['EnvQps'])
+          end
         end
       end
 
@@ -7978,18 +7990,23 @@ module TencentCloud
         # @param Status: <p>环境状态。包含以下取值：</p><li>NORMAL：正常可用</li><li>UNAVAILABLE：服务不可用，可能是尚未初始化或者初始化过程中</li>
         # @type Status: String
         # @param Databases: <p>数据库列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Databases: Array
         # @param Storages: <p>存储列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Storages: Array
         # @param Functions: <p>函数列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Functions: Array
         # @param PackageId: <p>tcb产品套餐ID，参考DescribePackages接口的返回值。</p>
         # @type PackageId: String
         # @param PackageName: <p>套餐中文名称，参考DescribePackages接口的返回值。</p>
         # @type PackageName: String
         # @param LogServices: <p>云日志服务列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type LogServices: Array
         # @param StaticStorages: <p>静态资源信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StaticStorages: Array
         # @param IsAutoDegrade: <p>是否到期自动降为免费版</p>
         # @type IsAutoDegrade: Boolean
@@ -8002,8 +8019,10 @@ module TencentCloud
         # @param Region: <p>环境所属地域</p>
         # @type Region: String
         # @param Tags: <p>环境标签列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Tags: Array
         # @param CustomLogServices: <p>自定义日志服务</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CustomLogServices: Array
         # @param EnvType: <p>环境类型：baas, run, hoting, weda</p>
         # @type EnvType: String
@@ -8019,10 +8038,12 @@ module TencentCloud
         # @type Meta: Array
         # @param PostgreSQL: <p>pg信息</p>
         # @type PostgreSQL: Array
+        # @param PlatformId: <p>平台版套餐id</p>
+        # @type PlatformId: String
 
-        attr_accessor :EnvId, :Source, :Alias, :CreateTime, :UpdateTime, :Status, :Databases, :Storages, :Functions, :PackageId, :PackageName, :LogServices, :StaticStorages, :IsAutoDegrade, :EnvChannel, :PayMode, :IsDefault, :Region, :Tags, :CustomLogServices, :EnvType, :IsDauPackage, :PackageType, :ArchitectureType, :Recycle, :Meta, :PostgreSQL
+        attr_accessor :EnvId, :Source, :Alias, :CreateTime, :UpdateTime, :Status, :Databases, :Storages, :Functions, :PackageId, :PackageName, :LogServices, :StaticStorages, :IsAutoDegrade, :EnvChannel, :PayMode, :IsDefault, :Region, :Tags, :CustomLogServices, :EnvType, :IsDauPackage, :PackageType, :ArchitectureType, :Recycle, :Meta, :PostgreSQL, :PlatformId
 
-        def initialize(envid=nil, source=nil, _alias=nil, createtime=nil, updatetime=nil, status=nil, databases=nil, storages=nil, functions=nil, packageid=nil, packagename=nil, logservices=nil, staticstorages=nil, isautodegrade=nil, envchannel=nil, paymode=nil, isdefault=nil, region=nil, tags=nil, customlogservices=nil, envtype=nil, isdaupackage=nil, packagetype=nil, architecturetype=nil, recycle=nil, meta=nil, postgresql=nil)
+        def initialize(envid=nil, source=nil, _alias=nil, createtime=nil, updatetime=nil, status=nil, databases=nil, storages=nil, functions=nil, packageid=nil, packagename=nil, logservices=nil, staticstorages=nil, isautodegrade=nil, envchannel=nil, paymode=nil, isdefault=nil, region=nil, tags=nil, customlogservices=nil, envtype=nil, isdaupackage=nil, packagetype=nil, architecturetype=nil, recycle=nil, meta=nil, postgresql=nil, platformid=nil)
           @EnvId = envid
           @Source = source
           @Alias = _alias
@@ -8050,6 +8071,7 @@ module TencentCloud
           @Recycle = recycle
           @Meta = meta
           @PostgreSQL = postgresql
+          @PlatformId = platformid
         end
 
         def deserialize(params)
@@ -8143,6 +8165,7 @@ module TencentCloud
               @PostgreSQL << postgresqlinfo_tmp
             end
           end
+          @PlatformId = params['PlatformId']
         end
       end
 
@@ -8485,22 +8508,25 @@ module TencentCloud
 
       # 函数的信息
       class FunctionInfo < TencentCloud::Common::AbstractModel
-        # @param Namespace: 命名空间
+        # @param Namespace: <p>命名空间</p>
         # @type Namespace: String
-        # @param Region: 所属地域。
-        # 当前支持ap-shanghai
+        # @param Region: <p>所属地域。<br>当前支持ap-shanghai</p>
         # @type Region: String
+        # @param Backend: <p>backend</p>
+        # @type Backend: String
 
-        attr_accessor :Namespace, :Region
+        attr_accessor :Namespace, :Region, :Backend
 
-        def initialize(namespace=nil, region=nil)
+        def initialize(namespace=nil, region=nil, backend=nil)
           @Namespace = namespace
           @Region = region
+          @Backend = backend
         end
 
         def deserialize(params)
           @Namespace = params['Namespace']
           @Region = params['Region']
+          @Backend = params['Backend']
         end
       end
 
@@ -10177,17 +10203,17 @@ module TencentCloud
 
       # 云日志服务相关信息
       class LogServiceInfo < TencentCloud::Common::AbstractModel
-        # @param LogsetName: log名
+        # @param LogsetName: <p>log名</p>
         # @type LogsetName: String
-        # @param LogsetId: log-id
+        # @param LogsetId: <p>log-id</p>
         # @type LogsetId: String
-        # @param TopicName: topic名
+        # @param TopicName: <p>topic名</p>
         # @type TopicName: String
-        # @param TopicId: topic-id
+        # @param TopicId: <p>topic-id</p>
         # @type TopicId: String
-        # @param Region: cls日志所属地域
+        # @param Region: <p>cls日志所属地域</p>
         # @type Region: String
-        # @param Period: topic保存时长 默认7天
+        # @param Period: <p>topic保存时长 默认7天</p>
         # @type Period: Integer
 
         attr_accessor :LogsetName, :LogsetId, :TopicName, :TopicId, :Region, :Period
@@ -13225,6 +13251,26 @@ module TencentCloud
         def deserialize(params)
           @TaskId = params['TaskId']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 环境qps配置
+      class QpsConfig < TencentCloud::Common::AbstractModel
+        # @param QpsQuota: 
+        # @type QpsQuota: Integer
+        # @param QpsCustomLimit: 
+        # @type QpsCustomLimit: Integer
+
+        attr_accessor :QpsQuota, :QpsCustomLimit
+
+        def initialize(qpsquota=nil, qpscustomlimit=nil)
+          @QpsQuota = qpsquota
+          @QpsCustomLimit = qpscustomlimit
+        end
+
+        def deserialize(params)
+          @QpsQuota = params['QpsQuota']
+          @QpsCustomLimit = params['QpsCustomLimit']
         end
       end
 

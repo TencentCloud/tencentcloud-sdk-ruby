@@ -269,6 +269,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+
+        # @param request: Request instance for CreateRabbitMQPrometheusEndpoint.
+        # @type request: :class:`Tencentcloud::tdmq::V20200217::CreateRabbitMQPrometheusEndpointRequest`
+        # @rtype: :class:`Tencentcloud::tdmq::V20200217::CreateRabbitMQPrometheusEndpointResponse`
+        def CreateRabbitMQPrometheusEndpoint(request)
+          body = send_request('CreateRabbitMQPrometheusEndpoint', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateRabbitMQPrometheusEndpointResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建RabbitMQ的用户
 
         # @param request: Request instance for CreateRabbitMQUser.
@@ -888,6 +912,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteRabbitMQPermissionResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除 RabbitMQ Prometheus 接入点。
+
+        # @param request: Request instance for DeleteRabbitMQPrometheusEndpoint.
+        # @type request: :class:`Tencentcloud::tdmq::V20200217::DeleteRabbitMQPrometheusEndpointRequest`
+        # @rtype: :class:`Tencentcloud::tdmq::V20200217::DeleteRabbitMQPrometheusEndpointResponse`
+        def DeleteRabbitMQPrometheusEndpoint(request)
+          body = send_request('DeleteRabbitMQPrometheusEndpoint', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteRabbitMQPrometheusEndpointResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1857,6 +1905,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeRabbitMQPermissionResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询 RabbitMQ Prometheus 接入点状态与详情。
+
+        # @param request: Request instance for DescribeRabbitMQPrometheusEndpoint.
+        # @type request: :class:`Tencentcloud::tdmq::V20200217::DescribeRabbitMQPrometheusEndpointRequest`
+        # @rtype: :class:`Tencentcloud::tdmq::V20200217::DescribeRabbitMQPrometheusEndpointResponse`
+        def DescribeRabbitMQPrometheusEndpoint(request)
+          body = send_request('DescribeRabbitMQPrometheusEndpoint', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeRabbitMQPrometheusEndpointResponse.new
             model.deserialize(response['Response'])
             model
           else

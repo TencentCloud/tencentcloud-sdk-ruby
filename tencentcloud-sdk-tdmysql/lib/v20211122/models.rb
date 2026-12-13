@@ -844,16 +844,16 @@ module TencentCloud
         # @type StorageNodeNum: Integer
         # @param InstanceId: <p>源实例id</p>
         # @type InstanceId: String
+        # @param StorageNodeCpu: <p>存储节点CPU核数</p>
+        # @type StorageNodeCpu: Integer
+        # @param StorageNodeMem: <p>存储节点内存大小</p>
+        # @type StorageNodeMem: Integer
         # @param InstanceName: <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
         # @type InstanceName: String
         # @param ResourceTags: <p>标签键值对数组</p>
         # @type ResourceTags: Array
         # @param BackupName: <p>备份回档名称</p>
         # @type BackupName: String
-        # @param StorageNodeCpu: <p>存储节点CPU核数</p>
-        # @type StorageNodeCpu: Integer
-        # @param StorageNodeMem: <p>存储节点内存大小</p>
-        # @type StorageNodeMem: Integer
         # @param CreateVersion: <p>创建版本</p>
         # @type CreateVersion: String
         # @param Vport: <p>创建端口号</p>
@@ -873,9 +873,9 @@ module TencentCloud
         # @param SecurityGroupIds: <p>安全组id列表</p>
         # @type SecurityGroupIds: Array
 
-        attr_accessor :Zone, :VpcId, :SubnetId, :SpecCode, :Disk, :StorageNodeNum, :InstanceId, :InstanceName, :ResourceTags, :BackupName, :StorageNodeCpu, :StorageNodeMem, :CreateVersion, :Vport, :RecoverTime, :InstanceType, :StorageType, :Zones, :FullReplications, :InstanceMode, :SecurityGroupIds
+        attr_accessor :Zone, :VpcId, :SubnetId, :SpecCode, :Disk, :StorageNodeNum, :InstanceId, :StorageNodeCpu, :StorageNodeMem, :InstanceName, :ResourceTags, :BackupName, :CreateVersion, :Vport, :RecoverTime, :InstanceType, :StorageType, :Zones, :FullReplications, :InstanceMode, :SecurityGroupIds
 
-        def initialize(zone=nil, vpcid=nil, subnetid=nil, speccode=nil, disk=nil, storagenodenum=nil, instanceid=nil, instancename=nil, resourcetags=nil, backupname=nil, storagenodecpu=nil, storagenodemem=nil, createversion=nil, vport=nil, recovertime=nil, instancetype=nil, storagetype=nil, zones=nil, fullreplications=nil, instancemode=nil, securitygroupids=nil)
+        def initialize(zone=nil, vpcid=nil, subnetid=nil, speccode=nil, disk=nil, storagenodenum=nil, instanceid=nil, storagenodecpu=nil, storagenodemem=nil, instancename=nil, resourcetags=nil, backupname=nil, createversion=nil, vport=nil, recovertime=nil, instancetype=nil, storagetype=nil, zones=nil, fullreplications=nil, instancemode=nil, securitygroupids=nil)
           @Zone = zone
           @VpcId = vpcid
           @SubnetId = subnetid
@@ -883,11 +883,11 @@ module TencentCloud
           @Disk = disk
           @StorageNodeNum = storagenodenum
           @InstanceId = instanceid
+          @StorageNodeCpu = storagenodecpu
+          @StorageNodeMem = storagenodemem
           @InstanceName = instancename
           @ResourceTags = resourcetags
           @BackupName = backupname
-          @StorageNodeCpu = storagenodecpu
-          @StorageNodeMem = storagenodemem
           @CreateVersion = createversion
           @Vport = vport
           @RecoverTime = recovertime
@@ -907,6 +907,8 @@ module TencentCloud
           @Disk = params['Disk']
           @StorageNodeNum = params['StorageNodeNum']
           @InstanceId = params['InstanceId']
+          @StorageNodeCpu = params['StorageNodeCpu']
+          @StorageNodeMem = params['StorageNodeMem']
           @InstanceName = params['InstanceName']
           unless params['ResourceTags'].nil?
             @ResourceTags = []
@@ -917,8 +919,6 @@ module TencentCloud
             end
           end
           @BackupName = params['BackupName']
-          @StorageNodeCpu = params['StorageNodeCpu']
-          @StorageNodeMem = params['StorageNodeMem']
           @CreateVersion = params['CreateVersion']
           @Vport = params['Vport']
           @RecoverTime = params['RecoverTime']
