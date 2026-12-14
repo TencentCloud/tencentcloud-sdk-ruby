@@ -17,6 +17,30 @@
 module TencentCloud
   module Csip
     module V20221121
+      # 主机上的单个 AI Agent 信息
+      class AIAgentAgentInfo < TencentCloud::Common::AbstractModel
+        # @param AgentName: <p>AI Agent 名称，如 OpenClaw、ClaudeCode、Hermes</p>
+        # @type AgentName: String
+        # @param AgentModel: <p>AI Agent 使用的模型列表</p>
+        # @type AgentModel: Array
+        # @param IdentityTimeFirst: <p>该 Agent 的发现时间（首次识别时间）</p>
+        # @type IdentityTimeFirst: String
+
+        attr_accessor :AgentName, :AgentModel, :IdentityTimeFirst
+
+        def initialize(agentname=nil, agentmodel=nil, identitytimefirst=nil)
+          @AgentName = agentname
+          @AgentModel = agentmodel
+          @IdentityTimeFirst = identitytimefirst
+        end
+
+        def deserialize(params)
+          @AgentName = params['AgentName']
+          @AgentModel = params['AgentModel']
+          @IdentityTimeFirst = params['IdentityTimeFirst']
+        end
+      end
+
       # Ai Agent 资产信息列表项
       class AIAgentAsset < TencentCloud::Common::AbstractModel
         # @param ID: <p>ID 标识</p>
@@ -192,6 +216,176 @@ module TencentCloud
         end
       end
 
+      # AI Agent 主机信息
+      class AIAgentHost < TencentCloud::Common::AbstractModel
+        # @param UUID: <p>主机 UUID</p>
+        # @type UUID: String
+        # @param InstanceID: <p>实例 ID</p>
+        # @type InstanceID: String
+        # @param InstanceName: <p>实例名称</p>
+        # @type InstanceName: String
+        # @param AgentList: <p>该主机上的 AI Agent 列表</p>
+        # @type AgentList: Array
+        # @param MetadataRiskList: <p>主机元数据风险列表，主机上任一 Agent 命中即计入</p><p>枚举值：</p><ul><li>AK_TMP：元数据可获取临时密钥</li><li>USER_DATA：元数据可获取用户数据</li></ul>
+        # @type MetadataRiskList: Array
+        # @param IdentityTimeFirst: <p>首次识别时间</p>
+        # @type IdentityTimeFirst: String
+        # @param IdentityTimeLast: <p>最近识别时间</p>
+        # @type IdentityTimeLast: String
+        # @param IdentityMethod: <p>资产识别方式</p><p>枚举值：</p><ul><li>ASSET：资产识别</li><li>NETWORK：网络识别</li></ul>
+        # @type IdentityMethod: String
+        # @param SandboxStat: <p>该主机的沙箱信息：流量/命令沙箱插件状态与各模块统计</p>
+        # @type SandboxStat: :class:`Tencentcloud::Csip.v20221121.models.AIAgentHostSandbox`
+        # @param SkillStat: <p>该主机的技能扫描统计</p>
+        # @type SkillStat: :class:`Tencentcloud::Csip.v20221121.models.SkillHostStat`
+        # @param PayStatus: <p>主机付费版本</p><p>枚举值：</p><ul><li>空（付费版本不可知：云主机信息缺失）</li><li>BASIC：基础版</li><li>PRO：专业版</li><li>ULTIMATE：旗舰版</li><li>CHEAP_PRO：普惠版</li></ul>
+        # @type PayStatus: String
+        # @param MachineInfo: <p>主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域</p>
+        # @type MachineInfo: :class:`Tencentcloud::Csip.v20221121.models.AIAgentMachineInfo`
+
+        attr_accessor :UUID, :InstanceID, :InstanceName, :AgentList, :MetadataRiskList, :IdentityTimeFirst, :IdentityTimeLast, :IdentityMethod, :SandboxStat, :SkillStat, :PayStatus, :MachineInfo
+
+        def initialize(uuid=nil, instanceid=nil, instancename=nil, agentlist=nil, metadatarisklist=nil, identitytimefirst=nil, identitytimelast=nil, identitymethod=nil, sandboxstat=nil, skillstat=nil, paystatus=nil, machineinfo=nil)
+          @UUID = uuid
+          @InstanceID = instanceid
+          @InstanceName = instancename
+          @AgentList = agentlist
+          @MetadataRiskList = metadatarisklist
+          @IdentityTimeFirst = identitytimefirst
+          @IdentityTimeLast = identitytimelast
+          @IdentityMethod = identitymethod
+          @SandboxStat = sandboxstat
+          @SkillStat = skillstat
+          @PayStatus = paystatus
+          @MachineInfo = machineinfo
+        end
+
+        def deserialize(params)
+          @UUID = params['UUID']
+          @InstanceID = params['InstanceID']
+          @InstanceName = params['InstanceName']
+          unless params['AgentList'].nil?
+            @AgentList = []
+            params['AgentList'].each do |i|
+              aiagentagentinfo_tmp = AIAgentAgentInfo.new
+              aiagentagentinfo_tmp.deserialize(i)
+              @AgentList << aiagentagentinfo_tmp
+            end
+          end
+          @MetadataRiskList = params['MetadataRiskList']
+          @IdentityTimeFirst = params['IdentityTimeFirst']
+          @IdentityTimeLast = params['IdentityTimeLast']
+          @IdentityMethod = params['IdentityMethod']
+          unless params['SandboxStat'].nil?
+            @SandboxStat = AIAgentHostSandbox.new
+            @SandboxStat.deserialize(params['SandboxStat'])
+          end
+          unless params['SkillStat'].nil?
+            @SkillStat = SkillHostStat.new
+            @SkillStat.deserialize(params['SkillStat'])
+          end
+          @PayStatus = params['PayStatus']
+          unless params['MachineInfo'].nil?
+            @MachineInfo = AIAgentMachineInfo.new
+            @MachineInfo.deserialize(params['MachineInfo'])
+          end
+        end
+      end
+
+      # 主机沙箱信息：插件状态为主机级，ModuleStat 为各沙箱模块统计
+      class AIAgentHostSandbox < TencentCloud::Common::AbstractModel
+        # @param TrafficPluginInstallStatus: <p>流量沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+        # @type TrafficPluginInstallStatus: String
+        # @param TrafficPluginActivityTime: <p>流量沙箱插件最近活跃时间</p>
+        # @type TrafficPluginActivityTime: String
+        # @param TrafficPluginStatus: <p>流量沙箱插件细分状态，安装失败时给出具体原因</p><p>枚举值：</p><ul><li>SUCCESS：成功</li><li>NOT_SUPPORT：cgroup/netns/内核不支持</li><li>CONTAINER_NOT_FOUND：容器未找到</li><li>REQUIRE_RESTART：需重启目标进程</li><li>CA_FAILED：CA 证书安装失败</li><li>EBPF_FAILED：eBPF 挂载失败</li><li>IPTABLE_FAILED：iptables 规则安装失败</li><li>REDIRECT_FAILED：重定向器失效</li></ul>
+        # @type TrafficPluginStatus: String
+        # @param TrafficPluginMessage: <p>流量沙箱插件状态文案（由细分状态按请求语言生成）</p>
+        # @type TrafficPluginMessage: String
+        # @param CommandPluginInstallStatus: <p>命令沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+        # @type CommandPluginInstallStatus: String
+        # @param AutoHookEnable: <p>流量沙箱自动 hook 开关，true：开启，false：关闭</p>
+        # @type AutoHookEnable: Boolean
+        # @param ModuleStat: <p>各沙箱模块统计（ACL/DLP/LLM_AUDIT）</p>
+        # @type ModuleStat: Array
+
+        attr_accessor :TrafficPluginInstallStatus, :TrafficPluginActivityTime, :TrafficPluginStatus, :TrafficPluginMessage, :CommandPluginInstallStatus, :AutoHookEnable, :ModuleStat
+
+        def initialize(trafficplugininstallstatus=nil, trafficpluginactivitytime=nil, trafficpluginstatus=nil, trafficpluginmessage=nil, commandplugininstallstatus=nil, autohookenable=nil, modulestat=nil)
+          @TrafficPluginInstallStatus = trafficplugininstallstatus
+          @TrafficPluginActivityTime = trafficpluginactivitytime
+          @TrafficPluginStatus = trafficpluginstatus
+          @TrafficPluginMessage = trafficpluginmessage
+          @CommandPluginInstallStatus = commandplugininstallstatus
+          @AutoHookEnable = autohookenable
+          @ModuleStat = modulestat
+        end
+
+        def deserialize(params)
+          @TrafficPluginInstallStatus = params['TrafficPluginInstallStatus']
+          @TrafficPluginActivityTime = params['TrafficPluginActivityTime']
+          @TrafficPluginStatus = params['TrafficPluginStatus']
+          @TrafficPluginMessage = params['TrafficPluginMessage']
+          @CommandPluginInstallStatus = params['CommandPluginInstallStatus']
+          @AutoHookEnable = params['AutoHookEnable']
+          unless params['ModuleStat'].nil?
+            @ModuleStat = []
+            params['ModuleStat'].each do |i|
+              sandboxhoststat_tmp = SandboxHostStat.new
+              sandboxhoststat_tmp.deserialize(i)
+              @ModuleStat << sandboxhoststat_tmp
+            end
+          end
+        end
+      end
+
+      # 主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域
+      class AIAgentMachineInfo < TencentCloud::Common::AbstractModel
+        # @param MachineType: <p>机器所属专区类型</p><p>枚举值：</p><ul><li>CVM：云服务器</li><li>BM：黑石</li><li>ECM：边缘计算</li><li>LH：轻量应用服务器</li><li>EKS-NATIVE：TKE原生节点</li><li>Other：混合云专区</li></ul>
+        # @type MachineType: String
+        # @param AgentStatus: <p>主机 agent 状态</p><p>枚举值：</p><ul><li>在线： ONLINE</li><li>离线： OFFLINE</li><li>未安装： UNINSTALL</li></ul>
+        # @type AgentStatus: String
+        # @param WanIP: <p>公网 IP</p>
+        # @type WanIP: String
+        # @param PrivateIP: <p>内网 IP</p>
+        # @type PrivateIP: String
+        # @param TagItems: <p>资产标签列表，包含标签 ID、键值、中英文名称和颜色</p>
+        # @type TagItems: Array
+        # @param Quuid: <p>云主机唯一标识</p>
+        # @type Quuid: String
+        # @param RegionId: <p>地域数字 ID</p>
+        # @type RegionId: Integer
+
+        attr_accessor :MachineType, :AgentStatus, :WanIP, :PrivateIP, :TagItems, :Quuid, :RegionId
+
+        def initialize(machinetype=nil, agentstatus=nil, wanip=nil, privateip=nil, tagitems=nil, quuid=nil, regionid=nil)
+          @MachineType = machinetype
+          @AgentStatus = agentstatus
+          @WanIP = wanip
+          @PrivateIP = privateip
+          @TagItems = tagitems
+          @Quuid = quuid
+          @RegionId = regionid
+        end
+
+        def deserialize(params)
+          @MachineType = params['MachineType']
+          @AgentStatus = params['AgentStatus']
+          @WanIP = params['WanIP']
+          @PrivateIP = params['PrivateIP']
+          unless params['TagItems'].nil?
+            @TagItems = []
+            params['TagItems'].each do |i|
+              minitagitem_tmp = MiniTagItem.new
+              minitagitem_tmp.deserialize(i)
+              @TagItems << minitagitem_tmp
+            end
+          end
+          @Quuid = params['Quuid']
+          @RegionId = params['RegionId']
+        end
+      end
+
       # AI Agent 的 skill 详情
       class AIAgentSkillInfo < TencentCloud::Common::AbstractModel
         # @param Name: skill 名称
@@ -217,6 +411,26 @@ module TencentCloud
           @Path = params['Path']
           @Version = params['Version']
           @Description = params['Description']
+        end
+      end
+
+      # AI Agent 资产统计项（按主机资产 AgentName 分组）
+      class AIAgentStat < TencentCloud::Common::AbstractModel
+        # @param Name: <p>AI Agent 名称</p>
+        # @type Name: String
+        # @param Count: <p>该 AgentName 下的主机资产数</p>
+        # @type Count: Integer
+
+        attr_accessor :Name, :Count
+
+        def initialize(name=nil, count=nil)
+          @Name = name
+          @Count = count
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Count = params['Count']
         end
       end
 
@@ -16743,6 +16957,26 @@ module TencentCloud
         end
       end
 
+      # 资产凭据统计（按凭据指纹去重的凭据组数）
+      class CredStat < TencentCloud::Common::AbstractModel
+        # @param LocalCount: <p>未托管的凭据组数（按凭据指纹去重）</p>
+        # @type LocalCount: Integer
+        # @param EscrowCount: <p>已托管的凭据组数（按凭据指纹去重）</p>
+        # @type EscrowCount: Integer
+
+        attr_accessor :LocalCount, :EscrowCount
+
+        def initialize(localcount=nil, escrowcount=nil)
+          @LocalCount = localcount
+          @EscrowCount = escrowcount
+        end
+
+        def deserialize(params)
+          @LocalCount = params['LocalCount']
+          @EscrowCount = params['EscrowCount']
+        end
+      end
+
       # 生效机器范围，用于指定凭证在哪些机器上生效
       class CredentialEffectScope < TencentCloud::Common::AbstractModel
         # @param Exclude: 是否排除模式
@@ -19474,6 +19708,128 @@ module TencentCloud
             end
           end
           @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAIAgentHostList请求参数结构体
+      class DescribeAIAgentHostListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选器</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeAIAgentHostList返回参数结构体
+      class DescribeAIAgentHostListResponse < TencentCloud::Common::AbstractModel
+        # @param HostList: <p>AI Agent 主机列表</p>
+        # @type HostList: Array
+        # @param TotalCount: <p>主机总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :HostList, :TotalCount, :RequestId
+
+        def initialize(hostlist=nil, totalcount=nil, requestid=nil)
+          @HostList = hostlist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['HostList'].nil?
+            @HostList = []
+            params['HostList'].each do |i|
+              aiagenthost_tmp = AIAgentHost.new
+              aiagenthost_tmp.deserialize(i)
+              @HostList << aiagenthost_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAIAgentOverview请求参数结构体
+      class DescribeAIAgentOverviewRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeAIAgentOverview返回参数结构体
+      class DescribeAIAgentOverviewResponse < TencentCloud::Common::AbstractModel
+        # @param AIAgentStat: <p>AI Agent 资产统计列表（按主机资产 AgentName 分组）</p>
+        # @type AIAgentStat: Array
+        # @param SandboxStat: <p>沙箱模块统计列表（ACL/DLP/LLM_AUDIT），含规则开启数、主机生效覆盖、未处理告警与今日新增告警</p>
+        # @type SandboxStat: Array
+        # @param SkillScanStat: <p>技能扫描统计</p>
+        # @type SkillScanStat: :class:`Tencentcloud::Csip.v20221121.models.SkillScanStat`
+        # @param CredStat: <p>资产凭据统计（按凭据指纹去重的凭据组数）</p>
+        # @type CredStat: :class:`Tencentcloud::Csip.v20221121.models.CredStat`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AIAgentStat, :SandboxStat, :SkillScanStat, :CredStat, :RequestId
+
+        def initialize(aiagentstat=nil, sandboxstat=nil, skillscanstat=nil, credstat=nil, requestid=nil)
+          @AIAgentStat = aiagentstat
+          @SandboxStat = sandboxstat
+          @SkillScanStat = skillscanstat
+          @CredStat = credstat
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AIAgentStat'].nil?
+            @AIAgentStat = []
+            params['AIAgentStat'].each do |i|
+              aiagentstat_tmp = AIAgentStat.new
+              aiagentstat_tmp.deserialize(i)
+              @AIAgentStat << aiagentstat_tmp
+            end
+          end
+          unless params['SandboxStat'].nil?
+            @SandboxStat = []
+            params['SandboxStat'].each do |i|
+              sandboxstat_tmp = SandboxStat.new
+              sandboxstat_tmp.deserialize(i)
+              @SandboxStat << sandboxstat_tmp
+            end
+          end
+          unless params['SkillScanStat'].nil?
+            @SkillScanStat = SkillScanStat.new
+            @SkillScanStat.deserialize(params['SkillScanStat'])
+          end
+          unless params['CredStat'].nil?
+            @CredStat = CredStat.new
+            @CredStat.deserialize(params['CredStat'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -71502,6 +71858,74 @@ module TencentCloud
         end
       end
 
+      # 主机列表中单台主机的沙箱模块统计
+      class SandboxHostStat < TencentCloud::Common::AbstractModel
+        # @param Name: <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+        # @type Name: String
+        # @param Status: <p>该模块规则在本主机的生效状态</p><p>枚举值：</p><ul><li>ON：有已开启规则覆盖该主机</li><li>OFF：无已开启规则覆盖该主机</li></ul>
+        # @type Status: String
+        # @param RuleCount: <p>覆盖该主机的主机规则数（未删除，含已关闭）</p>
+        # @type RuleCount: Integer
+        # @param AlertCount: <p>该主机的未处理告警数</p>
+        # @type AlertCount: Integer
+
+        attr_accessor :Name, :Status, :RuleCount, :AlertCount
+
+        def initialize(name=nil, status=nil, rulecount=nil, alertcount=nil)
+          @Name = name
+          @Status = status
+          @RuleCount = rulecount
+          @AlertCount = alertcount
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Status = params['Status']
+          @RuleCount = params['RuleCount']
+          @AlertCount = params['AlertCount']
+        end
+      end
+
+      # 概览页沙箱模块统计（资产口径仅主机）
+      class SandboxStat < TencentCloud::Common::AbstractModel
+        # @param Name: <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+        # @type Name: String
+        # @param RuleEnabledCount: <p>已开启规则数</p>
+        # @type RuleEnabledCount: Integer
+        # @param RuleCount: <p>规则总数，即未删除的自定义规则数</p>
+        # @type RuleCount: Integer
+        # @param AssetEnabledCount: <p>已生效资产数，即至少被该模块一条已开启的主机规则覆盖的主机数</p>
+        # @type AssetEnabledCount: Integer
+        # @param AssetCount: <p>资产总数，即 AI Agent 主机数</p>
+        # @type AssetCount: Integer
+        # @param AlertCount: <p>未处理告警数</p>
+        # @type AlertCount: Integer
+        # @param AlertNewCount: <p>今日新增告警数，按告警首次产生时间统计</p>
+        # @type AlertNewCount: Integer
+
+        attr_accessor :Name, :RuleEnabledCount, :RuleCount, :AssetEnabledCount, :AssetCount, :AlertCount, :AlertNewCount
+
+        def initialize(name=nil, ruleenabledcount=nil, rulecount=nil, assetenabledcount=nil, assetcount=nil, alertcount=nil, alertnewcount=nil)
+          @Name = name
+          @RuleEnabledCount = ruleenabledcount
+          @RuleCount = rulecount
+          @AssetEnabledCount = assetenabledcount
+          @AssetCount = assetcount
+          @AlertCount = alertcount
+          @AlertNewCount = alertnewcount
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @RuleEnabledCount = params['RuleEnabledCount']
+          @RuleCount = params['RuleCount']
+          @AssetEnabledCount = params['AssetEnabledCount']
+          @AssetCount = params['AssetCount']
+          @AlertCount = params['AlertCount']
+          @AlertNewCount = params['AlertNewCount']
+        end
+      end
+
       # ScanBaselineAssetItemList请求参数结构体
       class ScanBaselineAssetItemListRequest < TencentCloud::Common::AbstractModel
         # @param PolicyType: <p>基线策略类型。取值：</p><ul><li>SYSTEM：系统策略（CSIP 内置）</li><li>SELF：用户自定义策略</li></ul>
@@ -72582,6 +73006,22 @@ module TencentCloud
         end
       end
 
+      # 主机列表中单台主机的技能扫描统计
+      class SkillHostStat < TencentCloud::Common::AbstractModel
+        # @param AlertCount: <p>该主机的技能扫描未处理告警数</p>
+        # @type AlertCount: Integer
+
+        attr_accessor :AlertCount
+
+        def initialize(alertcount=nil)
+          @AlertCount = alertcount
+        end
+
+        def deserialize(params)
+          @AlertCount = params['AlertCount']
+        end
+      end
+
       # 融合规则目录项
       class SkillRuleCatalogItem < TencentCloud::Common::AbstractModel
         # @param RuleID: 融合规则 ID
@@ -72852,6 +73292,30 @@ module TencentCloud
         def deserialize(params)
           @RuleID = params['RuleID']
           @Description = params['Description']
+        end
+      end
+
+      # 技能扫描统计（租户维度）
+      class SkillScanStat < TencentCloud::Common::AbstractModel
+        # @param AlertCount: <p>技能扫描未处理告警数</p>
+        # @type AlertCount: Integer
+        # @param AlertNewCount: <p>今日新增告警数，按告警首次产生时间统计</p>
+        # @type AlertNewCount: Integer
+        # @param AssetCount: <p>AI Agent 主机总数</p>
+        # @type AssetCount: Integer
+
+        attr_accessor :AlertCount, :AlertNewCount, :AssetCount
+
+        def initialize(alertcount=nil, alertnewcount=nil, assetcount=nil)
+          @AlertCount = alertcount
+          @AlertNewCount = alertnewcount
+          @AssetCount = assetcount
+        end
+
+        def deserialize(params)
+          @AlertCount = params['AlertCount']
+          @AlertNewCount = params['AlertNewCount']
+          @AssetCount = params['AssetCount']
         end
       end
 

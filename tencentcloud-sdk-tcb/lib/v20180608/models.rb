@@ -1242,15 +1242,19 @@ module TencentCloud
       class CloudAppFilter < TencentCloud::Common::AbstractModel
         # @param ServiceNameList: <p>云应用过滤列表</p>
         # @type ServiceNameList: Array
+        # @param DeployTypes: <p>同时过滤多种类型资源</p>
+        # @type DeployTypes: Array
 
-        attr_accessor :ServiceNameList
+        attr_accessor :ServiceNameList, :DeployTypes
 
-        def initialize(servicenamelist=nil)
+        def initialize(servicenamelist=nil, deploytypes=nil)
           @ServiceNameList = servicenamelist
+          @DeployTypes = deploytypes
         end
 
         def deserialize(params)
           @ServiceNameList = params['ServiceNameList']
+          @DeployTypes = params['DeployTypes']
         end
       end
 

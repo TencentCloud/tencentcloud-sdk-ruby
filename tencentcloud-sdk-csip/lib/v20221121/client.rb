@@ -4113,6 +4113,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取 AI Agent 主机列表，含主机标识、主机基础信息（机器类型、公网/内网 IP、标签、云主机唯一标识和地域）、主机上的 Agent 列表（名称/模型）、元数据风险、识别时间与识别方式、沙箱信息（插件状态、各模块规则生效状态/规则数/未处理告警数）、技能扫描未处理告警数与付费版本。筛选支持：InstanceID/InstanceId（精确）、InstanceName（模糊，按资产名搜索）、AgentName（精确，多值 OR）、Quuid（云主机唯一标识，多值 OR）、MachineType（机器类型，多值 OR）、Region（地域，精确）、TagList（资产标签名，多值 OR；出参为 TagItems 结构化标签列表）、PayStatus（付费版本，多值 OR，可选值与出参枚举一致：BASIC/PRO/ULTIMATE/CHEAP_PRO）；多维筛选之间为 AND
+
+        # @param request: Request instance for DescribeAIAgentHostList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeAIAgentHostListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeAIAgentHostListResponse`
+        def DescribeAIAgentHostList(request)
+          body = send_request('DescribeAIAgentHostList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAIAgentHostListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取 AI Agent 概览统计数据，含 AI Agent 资产统计、沙箱模块规则开启/生效覆盖与告警统计、技能扫描告警统计、资产凭据统计
+
+        # @param request: Request instance for DescribeAIAgentOverview.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeAIAgentOverviewRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeAIAgentOverviewResponse`
+        def DescribeAIAgentOverview(request)
+          body = send_request('DescribeAIAgentOverview', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAIAgentOverviewResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取 AI Agent skill 列表
 
         # @param request: Request instance for DescribeAIAgentSkillList.

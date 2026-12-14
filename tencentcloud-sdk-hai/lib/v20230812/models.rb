@@ -2758,6 +2758,42 @@ module TencentCloud
         end
       end
 
+      # UpdateInferServiceRenewFlag请求参数结构体
+      class UpdateInferServiceRenewFlagRequest < TencentCloud::Common::AbstractModel
+        # @param ServiceId: <p>服务ID</p>
+        # @type ServiceId: String
+        # @param RenewFlag: <p>自动续费标识：NOTIFY_AND_AUTO_RENEW/NOTIFY_AND_MANUAL_RENEW/DISABLE_NOTIFY_AND_MANUAL_RENEW</p>
+        # @type RenewFlag: String
+
+        attr_accessor :ServiceId, :RenewFlag
+
+        def initialize(serviceid=nil, renewflag=nil)
+          @ServiceId = serviceid
+          @RenewFlag = renewflag
+        end
+
+        def deserialize(params)
+          @ServiceId = params['ServiceId']
+          @RenewFlag = params['RenewFlag']
+        end
+      end
+
+      # UpdateInferServiceRenewFlag返回参数结构体
+      class UpdateInferServiceRenewFlagResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # UpdateServiceConfigs请求参数结构体
       class UpdateServiceConfigsRequest < TencentCloud::Common::AbstractModel
         # @param ServiceId: <p>服务ID</p>

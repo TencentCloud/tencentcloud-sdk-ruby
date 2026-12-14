@@ -18070,6 +18070,54 @@ module TencentCloud
         end
       end
 
+      # ModifySSL请求参数结构体
+      class ModifySSLRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群ID</p>
+        # @type ClusterId: String
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+        # @param CertType: <p>证书类型</p><p>枚举值：</p><ul><li>platform： 云端证书</li><li>custom： 自定义证书</li></ul>
+        # @type CertType: String
+        # @param CertId: <p>证书ID，CertType=custom 时必传</p>
+        # @type CertId: String
+
+        attr_accessor :ClusterId, :InstanceId, :CertType, :CertId
+
+        def initialize(clusterid=nil, instanceid=nil, certtype=nil, certid=nil)
+          @ClusterId = clusterid
+          @InstanceId = instanceid
+          @CertType = certtype
+          @CertId = certid
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @InstanceId = params['InstanceId']
+          @CertType = params['CertType']
+          @CertId = params['CertId']
+        end
+      end
+
+      # ModifySSL返回参数结构体
+      class ModifySSLResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyServerlessStrategy请求参数结构体
       class ModifyServerlessStrategyRequest < TencentCloud::Common::AbstractModel
         # @param ClusterId: <p>serverless集群id</p>

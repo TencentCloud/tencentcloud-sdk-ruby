@@ -325,17 +325,21 @@ module TencentCloud
         # @type Username: String
         # @param Token: <p>用户凭证</p>
         # @type Token: String
+        # @param UserName: <p>用户名</p>
+        # @type UserName: String
 
-        attr_accessor :Username, :Token
+        attr_accessor :Username, :Token, :UserName
 
-        def initialize(username=nil, token=nil)
+        def initialize(username=nil, token=nil, username=nil)
           @Username = username
           @Token = token
+          @UserName = username
         end
 
         def deserialize(params)
           @Username = params['Username']
           @Token = params['Token']
+          @UserName = params['UserName']
         end
       end
 
@@ -1000,6 +1004,34 @@ module TencentCloud
         end
       end
 
+      # cfs简要信息
+      class CFSVolumeInfo < TencentCloud::Common::AbstractModel
+        # @param Type: <p>cfs类型</p>
+        # @type Type: String
+        # @param FileSystemId: <p>cfs的id</p>
+        # @type FileSystemId: String
+        # @param SubPath: <p>挂载的子目录</p>
+        # @type SubPath: String
+        # @param Disable: <p>是否禁用cfs</p>
+        # @type Disable: Boolean
+
+        attr_accessor :Type, :FileSystemId, :SubPath, :Disable
+
+        def initialize(type=nil, filesystemid=nil, subpath=nil, disable=nil)
+          @Type = type
+          @FileSystemId = filesystemid
+          @SubPath = subpath
+          @Disable = disable
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @FileSystemId = params['FileSystemId']
+          @SubPath = params['SubPath']
+          @Disable = params['Disable']
+        end
+      end
+
       # 容器集群Pod服务CLB设置
       class CLBSetting < TencentCloud::Common::AbstractModel
         # @param CLBType: CLB类型，PUBLIC_IP表示支持公网CLB和INTERNAL_IP表示支持内网CLB字段
@@ -1480,15 +1512,25 @@ module TencentCloud
         # @param MetaDBGroupInfo: <p>元数据信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MetaDBGroupInfo: Array
+        # @param IsTerminateProtection: <p>是否开启实例保护</p>
+        # @type IsTerminateProtection: Boolean
+        # @param CFSVolumeList: <p>CFS挂载信息</p>
+        # @type CFSVolumeList: Array
+        # @param SupportMultiDB: <p>集群是否支持多db场景</p>
+        # @type SupportMultiDB: Boolean
+        # @param MetaDB: <p>元数据库信息</p>
+        # @type MetaDB: String
+        # @param KdcSource: <p>KDC来源</p>
+        # @type KdcSource: String
 
-        attr_accessor :Id, :ClusterId, :Ftitle, :ClusterName, :RegionId, :ZoneId, :AppId, :Uin, :ProjectId, :VpcId, :SubnetId, :Status, :AddTime, :RunTime, :Config, :MasterIp, :EmrVersion, :ChargeType, :TradeVersion, :ResourceOrderId, :IsTradeCluster, :AlarmInfo, :IsWoodpeckerCluster, :MetaDb, :Tags, :HiveMetaDb, :ServiceClass, :AliasInfo, :ProductId, :Zone, :SceneName, :SceneServiceClass, :SceneEmrVersion, :DisplayName, :VpcName, :SubnetName, :ClusterExternalServiceInfo, :UniqVpcId, :UniqSubnetId, :TopologyInfoList, :IsMultiZoneCluster, :IsCvmReplace, :ClusterTitle, :ConfigDetail, :BindFileSystemNum, :ClusterRelationInfoList, :RedisId, :IsIOHungSelfRecovery, :MetaDBGroupInfo
+        attr_accessor :Id, :ClusterId, :Ftitle, :ClusterName, :RegionId, :ZoneId, :AppId, :Uin, :ProjectId, :VpcId, :SubnetId, :Status, :AddTime, :RunTime, :Config, :MasterIp, :EmrVersion, :ChargeType, :TradeVersion, :ResourceOrderId, :IsTradeCluster, :AlarmInfo, :IsWoodpeckerCluster, :MetaDb, :Tags, :HiveMetaDb, :ServiceClass, :AliasInfo, :ProductId, :Zone, :SceneName, :SceneServiceClass, :SceneEmrVersion, :DisplayName, :VpcName, :SubnetName, :ClusterExternalServiceInfo, :UniqVpcId, :UniqSubnetId, :TopologyInfoList, :IsMultiZoneCluster, :IsCvmReplace, :ClusterTitle, :ConfigDetail, :BindFileSystemNum, :ClusterRelationInfoList, :RedisId, :IsIOHungSelfRecovery, :MetaDBGroupInfo, :IsTerminateProtection, :CFSVolumeList, :SupportMultiDB, :MetaDB, :KdcSource
         extend Gem::Deprecate
         deprecate :Ftitle, :none, 2026, 12
         deprecate :Ftitle=, :none, 2026, 12
         deprecate :Config, :none, 2026, 12
         deprecate :Config=, :none, 2026, 12
 
-        def initialize(id=nil, clusterid=nil, ftitle=nil, clustername=nil, regionid=nil, zoneid=nil, appid=nil, uin=nil, projectid=nil, vpcid=nil, subnetid=nil, status=nil, addtime=nil, runtime=nil, config=nil, masterip=nil, emrversion=nil, chargetype=nil, tradeversion=nil, resourceorderid=nil, istradecluster=nil, alarminfo=nil, iswoodpeckercluster=nil, metadb=nil, tags=nil, hivemetadb=nil, serviceclass=nil, aliasinfo=nil, productid=nil, zone=nil, scenename=nil, sceneserviceclass=nil, sceneemrversion=nil, displayname=nil, vpcname=nil, subnetname=nil, clusterexternalserviceinfo=nil, uniqvpcid=nil, uniqsubnetid=nil, topologyinfolist=nil, ismultizonecluster=nil, iscvmreplace=nil, clustertitle=nil, configdetail=nil, bindfilesystemnum=nil, clusterrelationinfolist=nil, redisid=nil, isiohungselfrecovery=nil, metadbgroupinfo=nil)
+        def initialize(id=nil, clusterid=nil, ftitle=nil, clustername=nil, regionid=nil, zoneid=nil, appid=nil, uin=nil, projectid=nil, vpcid=nil, subnetid=nil, status=nil, addtime=nil, runtime=nil, config=nil, masterip=nil, emrversion=nil, chargetype=nil, tradeversion=nil, resourceorderid=nil, istradecluster=nil, alarminfo=nil, iswoodpeckercluster=nil, metadb=nil, tags=nil, hivemetadb=nil, serviceclass=nil, aliasinfo=nil, productid=nil, zone=nil, scenename=nil, sceneserviceclass=nil, sceneemrversion=nil, displayname=nil, vpcname=nil, subnetname=nil, clusterexternalserviceinfo=nil, uniqvpcid=nil, uniqsubnetid=nil, topologyinfolist=nil, ismultizonecluster=nil, iscvmreplace=nil, clustertitle=nil, configdetail=nil, bindfilesystemnum=nil, clusterrelationinfolist=nil, redisid=nil, isiohungselfrecovery=nil, metadbgroupinfo=nil, isterminateprotection=nil, cfsvolumelist=nil, supportmultidb=nil, metadb=nil, kdcsource=nil)
           @Id = id
           @ClusterId = clusterid
           @Ftitle = ftitle
@@ -1538,6 +1580,11 @@ module TencentCloud
           @RedisId = redisid
           @IsIOHungSelfRecovery = isiohungselfrecovery
           @MetaDBGroupInfo = metadbgroupinfo
+          @IsTerminateProtection = isterminateprotection
+          @CFSVolumeList = cfsvolumelist
+          @SupportMultiDB = supportmultidb
+          @MetaDB = metadb
+          @KdcSource = kdcsource
         end
 
         def deserialize(params)
@@ -1631,6 +1678,18 @@ module TencentCloud
               @MetaDBGroupInfo << custommetadbinfo_tmp
             end
           end
+          @IsTerminateProtection = params['IsTerminateProtection']
+          unless params['CFSVolumeList'].nil?
+            @CFSVolumeList = []
+            params['CFSVolumeList'].each do |i|
+              cfsvolumeinfo_tmp = CFSVolumeInfo.new
+              cfsvolumeinfo_tmp.deserialize(i)
+              @CFSVolumeList << cfsvolumeinfo_tmp
+            end
+          end
+          @SupportMultiDB = params['SupportMultiDB']
+          @MetaDB = params['MetaDB']
+          @KdcSource = params['KdcSource']
         end
       end
 
@@ -2365,10 +2424,16 @@ module TencentCloud
         # @type EnableCbsSysEncryptFlag: Boolean
         # @param MetaDBGroupInfo: <p>自定义metadb数据</p>
         # @type MetaDBGroupInfo: Array
+        # @param CFSVolumes: <p>CFS信息</p>
+        # @type CFSVolumes: Array
+        # @param KdcSource: <p>kdc来源</p>
+        # @type KdcSource: String
+        # @param ExternalKdcInfo: <p>外部kdc信息</p>
+        # @type ExternalKdcInfo: :class:`Tencentcloud::Emr.v20190103.models.ExternalKdcInfo`
 
-        attr_accessor :ProductVersion, :EnableSupportHAFlag, :InstanceName, :InstanceChargeType, :LoginSettings, :SceneSoftwareConfig, :InstanceChargePrepaid, :SecurityGroupIds, :ScriptBootstrapActionConfig, :ClientToken, :NeedMasterWan, :EnableRemoteLoginFlag, :EnableKerberosFlag, :CustomConf, :Tags, :DisasterRecoverGroupIds, :EnableCbsEncryptFlag, :MetaDBInfo, :DependService, :ZoneResourceConfiguration, :CosBucket, :NodeMarks, :LoadBalancerId, :DefaultMetaVersion, :NeedCdbAudit, :SgIP, :PartitionNumber, :WebUiVersion, :EnableCbsSysEncryptFlag, :MetaDBGroupInfo
+        attr_accessor :ProductVersion, :EnableSupportHAFlag, :InstanceName, :InstanceChargeType, :LoginSettings, :SceneSoftwareConfig, :InstanceChargePrepaid, :SecurityGroupIds, :ScriptBootstrapActionConfig, :ClientToken, :NeedMasterWan, :EnableRemoteLoginFlag, :EnableKerberosFlag, :CustomConf, :Tags, :DisasterRecoverGroupIds, :EnableCbsEncryptFlag, :MetaDBInfo, :DependService, :ZoneResourceConfiguration, :CosBucket, :NodeMarks, :LoadBalancerId, :DefaultMetaVersion, :NeedCdbAudit, :SgIP, :PartitionNumber, :WebUiVersion, :EnableCbsSysEncryptFlag, :MetaDBGroupInfo, :CFSVolumes, :KdcSource, :ExternalKdcInfo
 
-        def initialize(productversion=nil, enablesupporthaflag=nil, instancename=nil, instancechargetype=nil, loginsettings=nil, scenesoftwareconfig=nil, instancechargeprepaid=nil, securitygroupids=nil, scriptbootstrapactionconfig=nil, clienttoken=nil, needmasterwan=nil, enableremoteloginflag=nil, enablekerberosflag=nil, customconf=nil, tags=nil, disasterrecovergroupids=nil, enablecbsencryptflag=nil, metadbinfo=nil, dependservice=nil, zoneresourceconfiguration=nil, cosbucket=nil, nodemarks=nil, loadbalancerid=nil, defaultmetaversion=nil, needcdbaudit=nil, sgip=nil, partitionnumber=nil, webuiversion=nil, enablecbssysencryptflag=nil, metadbgroupinfo=nil)
+        def initialize(productversion=nil, enablesupporthaflag=nil, instancename=nil, instancechargetype=nil, loginsettings=nil, scenesoftwareconfig=nil, instancechargeprepaid=nil, securitygroupids=nil, scriptbootstrapactionconfig=nil, clienttoken=nil, needmasterwan=nil, enableremoteloginflag=nil, enablekerberosflag=nil, customconf=nil, tags=nil, disasterrecovergroupids=nil, enablecbsencryptflag=nil, metadbinfo=nil, dependservice=nil, zoneresourceconfiguration=nil, cosbucket=nil, nodemarks=nil, loadbalancerid=nil, defaultmetaversion=nil, needcdbaudit=nil, sgip=nil, partitionnumber=nil, webuiversion=nil, enablecbssysencryptflag=nil, metadbgroupinfo=nil, cfsvolumes=nil, kdcsource=nil, externalkdcinfo=nil)
           @ProductVersion = productversion
           @EnableSupportHAFlag = enablesupporthaflag
           @InstanceName = instancename
@@ -2399,6 +2464,9 @@ module TencentCloud
           @WebUiVersion = webuiversion
           @EnableCbsSysEncryptFlag = enablecbssysencryptflag
           @MetaDBGroupInfo = metadbgroupinfo
+          @CFSVolumes = cfsvolumes
+          @KdcSource = kdcsource
+          @ExternalKdcInfo = externalkdcinfo
         end
 
         def deserialize(params)
@@ -2485,6 +2553,19 @@ module TencentCloud
               custommetadbinfo_tmp.deserialize(i)
               @MetaDBGroupInfo << custommetadbinfo_tmp
             end
+          end
+          unless params['CFSVolumes'].nil?
+            @CFSVolumes = []
+            params['CFSVolumes'].each do |i|
+              cfsvolume_tmp = CFSVolume.new
+              cfsvolume_tmp.deserialize(i)
+              @CFSVolumes << cfsvolume_tmp
+            end
+          end
+          @KdcSource = params['KdcSource']
+          unless params['ExternalKdcInfo'].nil?
+            @ExternalKdcInfo = ExternalKdcInfo.new
+            @ExternalKdcInfo.deserialize(params['ExternalKdcInfo'])
           end
         end
       end
@@ -3022,10 +3103,15 @@ module TencentCloud
         # @type DefaultMetaVersion: String
         # @param LinkInstanceId: <p>CDBId</p>
         # @type LinkInstanceId: String
+        # @param Clustertype: 
+        # @type Clustertype: String
 
-        attr_accessor :MetaDataJdbcUrl, :MetaDataUser, :MetaDataPass, :MetaType, :UnifyMetaInstanceId, :Components, :DefaultMetaVersion, :LinkInstanceId
+        attr_accessor :MetaDataJdbcUrl, :MetaDataUser, :MetaDataPass, :MetaType, :UnifyMetaInstanceId, :Components, :DefaultMetaVersion, :LinkInstanceId, :Clustertype
+        extend Gem::Deprecate
+        deprecate :Clustertype, :none, 2026, 12
+        deprecate :Clustertype=, :none, 2026, 12
 
-        def initialize(metadatajdbcurl=nil, metadatauser=nil, metadatapass=nil, metatype=nil, unifymetainstanceid=nil, components=nil, defaultmetaversion=nil, linkinstanceid=nil)
+        def initialize(metadatajdbcurl=nil, metadatauser=nil, metadatapass=nil, metatype=nil, unifymetainstanceid=nil, components=nil, defaultmetaversion=nil, linkinstanceid=nil, clustertype=nil)
           @MetaDataJdbcUrl = metadatajdbcurl
           @MetaDataUser = metadatauser
           @MetaDataPass = metadatapass
@@ -3034,6 +3120,7 @@ module TencentCloud
           @Components = components
           @DefaultMetaVersion = defaultmetaversion
           @LinkInstanceId = linkinstanceid
+          @Clustertype = clustertype
         end
 
         def deserialize(params)
@@ -3045,6 +3132,7 @@ module TencentCloud
           @Components = params['Components']
           @DefaultMetaVersion = params['DefaultMetaVersion']
           @LinkInstanceId = params['LinkInstanceId']
+          @Clustertype = params['Clustertype']
         end
       end
 
@@ -5776,13 +5864,16 @@ module TencentCloud
       class DescribeMetaDBInfoResponse < TencentCloud::Common::AbstractModel
         # @param MetaDBGroupInfo: <p>自定义db数据</p>
         # @type MetaDBGroupInfo: Array
+        # @param TCQASoftwareList: <p>TCQA元数据信息</p>
+        # @type TCQASoftwareList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :MetaDBGroupInfo, :RequestId
+        attr_accessor :MetaDBGroupInfo, :TCQASoftwareList, :RequestId
 
-        def initialize(metadbgroupinfo=nil, requestid=nil)
+        def initialize(metadbgroupinfo=nil, tcqasoftwarelist=nil, requestid=nil)
           @MetaDBGroupInfo = metadbgroupinfo
+          @TCQASoftwareList = tcqasoftwarelist
           @RequestId = requestid
         end
 
@@ -5793,6 +5884,14 @@ module TencentCloud
               custommetadbinfo_tmp = CustomMetaDBInfo.new
               custommetadbinfo_tmp.deserialize(i)
               @MetaDBGroupInfo << custommetadbinfo_tmp
+            end
+          end
+          unless params['TCQASoftwareList'].nil?
+            @TCQASoftwareList = []
+            params['TCQASoftwareList'].each do |i|
+              tcqasoftware_tmp = TCQASoftware.new
+              tcqasoftware_tmp.deserialize(i)
+              @TCQASoftwareList << tcqasoftware_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -8555,6 +8654,122 @@ module TencentCloud
         end
       end
 
+      # 外部HDFS信息
+      class ExternalHdfsInfo < TencentCloud::Common::AbstractModel
+        # @param Depend: <p>是否依赖外部</p>
+        # @type Depend: Boolean
+        # @param NameService: <p>namenode服务id</p>
+        # @type NameService: String
+        # @param NameNodes: <p>namenode地址</p>
+        # @type NameNodes: Array
+
+        attr_accessor :Depend, :NameService, :NameNodes
+
+        def initialize(depend=nil, nameservice=nil, namenodes=nil)
+          @Depend = depend
+          @NameService = nameservice
+          @NameNodes = namenodes
+        end
+
+        def deserialize(params)
+          @Depend = params['Depend']
+          @NameService = params['NameService']
+          unless params['NameNodes'].nil?
+            @NameNodes = []
+            params['NameNodes'].each do |i|
+              externalhdfsnamenode_tmp = ExternalHdfsNameNode.new
+              externalhdfsnamenode_tmp.deserialize(i)
+              @NameNodes << externalhdfsnamenode_tmp
+            end
+          end
+        end
+      end
+
+      # 外部hdfs信息
+      class ExternalHdfsNameNode < TencentCloud::Common::AbstractModel
+        # @param Name: <p>namenode名称</p>
+        # @type Name: String
+        # @param RpcAddress: <p>rpc地址</p>
+        # @type RpcAddress: String
+        # @param HttpAddress: <p>http地址</p>
+        # @type HttpAddress: String
+
+        attr_accessor :Name, :RpcAddress, :HttpAddress
+
+        def initialize(name=nil, rpcaddress=nil, httpaddress=nil)
+          @Name = name
+          @RpcAddress = rpcaddress
+          @HttpAddress = httpaddress
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @RpcAddress = params['RpcAddress']
+          @HttpAddress = params['HttpAddress']
+        end
+      end
+
+      # 外部KDC信息
+      class ExternalKdcInfo < TencentCloud::Common::AbstractModel
+        # @param RealmName: <p>realm域名</p>
+        # @type RealmName: String
+        # @param KdcHosts: <p>kdc地址</p>
+        # @type KdcHosts: Array
+        # @param CredentialMode: <p>凭据模式</p>
+        # @type CredentialMode: String
+        # @param KAdminHosts: <p>KAdmin地址</p>
+        # @type KAdminHosts: Array
+        # @param KAdminPrincipal: <p>KAdmin的principal</p>
+        # @type KAdminPrincipal: String
+        # @param KAdminPassword: <p>KAdmin密码</p>
+        # @type KAdminPassword: String
+        # @param ServiceCredentials: <p>凭据</p>
+        # @type ServiceCredentials: Array
+        # @param DependServicesHDFS: <p>依赖HDFS服务</p>
+        # @type DependServicesHDFS: :class:`Tencentcloud::Emr.v20190103.models.ExternalHdfsInfo`
+        # @param DependServicesZooKeeper: <p>依赖zookeeper服务</p>
+        # @type DependServicesZooKeeper: :class:`Tencentcloud::Emr.v20190103.models.ExternalZkInfo`
+
+        attr_accessor :RealmName, :KdcHosts, :CredentialMode, :KAdminHosts, :KAdminPrincipal, :KAdminPassword, :ServiceCredentials, :DependServicesHDFS, :DependServicesZooKeeper
+
+        def initialize(realmname=nil, kdchosts=nil, credentialmode=nil, kadminhosts=nil, kadminprincipal=nil, kadminpassword=nil, servicecredentials=nil, dependserviceshdfs=nil, dependserviceszookeeper=nil)
+          @RealmName = realmname
+          @KdcHosts = kdchosts
+          @CredentialMode = credentialmode
+          @KAdminHosts = kadminhosts
+          @KAdminPrincipal = kadminprincipal
+          @KAdminPassword = kadminpassword
+          @ServiceCredentials = servicecredentials
+          @DependServicesHDFS = dependserviceshdfs
+          @DependServicesZooKeeper = dependserviceszookeeper
+        end
+
+        def deserialize(params)
+          @RealmName = params['RealmName']
+          @KdcHosts = params['KdcHosts']
+          @CredentialMode = params['CredentialMode']
+          @KAdminHosts = params['KAdminHosts']
+          @KAdminPrincipal = params['KAdminPrincipal']
+          @KAdminPassword = params['KAdminPassword']
+          unless params['ServiceCredentials'].nil?
+            @ServiceCredentials = []
+            params['ServiceCredentials'].each do |i|
+              servicecredential_tmp = ServiceCredential.new
+              servicecredential_tmp.deserialize(i)
+              @ServiceCredentials << servicecredential_tmp
+            end
+          end
+          unless params['DependServicesHDFS'].nil?
+            @DependServicesHDFS = ExternalHdfsInfo.new
+            @DependServicesHDFS.deserialize(params['DependServicesHDFS'])
+          end
+          unless params['DependServicesZooKeeper'].nil?
+            @DependServicesZooKeeper = ExternalZkInfo.new
+            @DependServicesZooKeeper.deserialize(params['DependServicesZooKeeper'])
+          end
+        end
+      end
+
       # 共用组件信息
       class ExternalService < TencentCloud::Common::AbstractModel
         # @param ShareType: 共用组件类型，EMR/CUSTOM
@@ -8587,6 +8802,26 @@ module TencentCloud
               @CustomServiceDefineList << customservicedefine_tmp
             end
           end
+        end
+      end
+
+      # 外部zk信息
+      class ExternalZkInfo < TencentCloud::Common::AbstractModel
+        # @param Depend: <p>是否依赖外部</p>
+        # @type Depend: Boolean
+        # @param Hosts: <p>主机ip端口</p>
+        # @type Hosts: Array
+
+        attr_accessor :Depend, :Hosts
+
+        def initialize(depend=nil, hosts=nil)
+          @Depend = depend
+          @Hosts = hosts
+        end
+
+        def deserialize(params)
+          @Depend = params['Depend']
+          @Hosts = params['Hosts']
         end
       end
 
@@ -8629,9 +8864,9 @@ module TencentCloud
 
       # Emr集群列表实例自定义查询过滤
       class Filters < TencentCloud::Common::AbstractModel
-        # @param Name: 字段名称
+        # @param Name: <p>字段名称</p>
         # @type Name: String
-        # @param Values: 过滤字段值
+        # @param Values: <p>过滤字段值</p>
         # @type Values: Array
 
         attr_accessor :Name, :Values
@@ -8699,21 +8934,25 @@ module TencentCloud
 
       # 任务参数描述
       class FlowParamsDesc < TencentCloud::Common::AbstractModel
-        # @param PKey: 参数key
+        # @param PKey: <p>参数key</p>
         # @type PKey: String
-        # @param PValue: 参数value
+        # @param PValue: <p>参数value</p>
         # @type PValue: String
+        # @param Tips: <p>提示信息</p>
+        # @type Tips: String
 
-        attr_accessor :PKey, :PValue
+        attr_accessor :PKey, :PValue, :Tips
 
-        def initialize(pkey=nil, pvalue=nil)
+        def initialize(pkey=nil, pvalue=nil, tips=nil)
           @PKey = pkey
           @PValue = pvalue
+          @Tips = tips
         end
 
         def deserialize(params)
           @PKey = params['PKey']
           @PValue = params['PValue']
+          @Tips = params['Tips']
         end
       end
 
@@ -9102,10 +9341,12 @@ module TencentCloud
         # @type ImagePullSecret: :class:`Tencentcloud::Emr.v20190103.models.ImagePullSecret`
         # @param ImagePullPolicy: <p>镜像拉取策略</p>
         # @type ImagePullPolicy: String
+        # @param UserName: <p>用户名</p>
+        # @type UserName: String
 
-        attr_accessor :ImageMode, :Region, :LegacyCCR, :FullImageUrl, :MainVersion, :RegistryUrl, :NamespaceName, :RepoName, :Tag, :Username, :Password, :ImagePullSecret, :ImagePullPolicy
+        attr_accessor :ImageMode, :Region, :LegacyCCR, :FullImageUrl, :MainVersion, :RegistryUrl, :NamespaceName, :RepoName, :Tag, :Username, :Password, :ImagePullSecret, :ImagePullPolicy, :UserName
 
-        def initialize(imagemode=nil, region=nil, legacyccr=nil, fullimageurl=nil, mainversion=nil, registryurl=nil, namespacename=nil, reponame=nil, tag=nil, username=nil, password=nil, imagepullsecret=nil, imagepullpolicy=nil)
+        def initialize(imagemode=nil, region=nil, legacyccr=nil, fullimageurl=nil, mainversion=nil, registryurl=nil, namespacename=nil, reponame=nil, tag=nil, username=nil, password=nil, imagepullsecret=nil, imagepullpolicy=nil, username=nil)
           @ImageMode = imagemode
           @Region = region
           @LegacyCCR = legacyccr
@@ -9119,6 +9360,7 @@ module TencentCloud
           @Password = password
           @ImagePullSecret = imagepullsecret
           @ImagePullPolicy = imagepullpolicy
+          @UserName = username
         end
 
         def deserialize(params)
@@ -9138,6 +9380,7 @@ module TencentCloud
             @ImagePullSecret.deserialize(params['ImagePullSecret'])
           end
           @ImagePullPolicy = params['ImagePullPolicy']
+          @UserName = params['UserName']
         end
       end
 
@@ -9409,10 +9652,14 @@ module TencentCloud
         # @type NeedCdbAudit: Integer
         # @param MetaDBGroupInfo: <p>自定义db数据</p>
         # @type MetaDBGroupInfo: Array
+        # @param KdcSource: <p>kdc来源</p>
+        # @type KdcSource: String
+        # @param ExternalKdcInfo: <p>外部kdc信息</p>
+        # @type ExternalKdcInfo: :class:`Tencentcloud::Emr.v20190103.models.ExternalKdcInfo`
 
-        attr_accessor :TimeUnit, :TimeSpan, :Currency, :PayMode, :SupportHA, :Software, :ResourceSpec, :Placement, :VPCSettings, :MetaType, :UnifyMetaInstanceId, :MetaDBInfo, :ProductId, :SceneName, :ExternalService, :VersionID, :MultiZoneSettings, :DefaultMetaVersion, :NeedCdbAudit, :MetaDBGroupInfo
+        attr_accessor :TimeUnit, :TimeSpan, :Currency, :PayMode, :SupportHA, :Software, :ResourceSpec, :Placement, :VPCSettings, :MetaType, :UnifyMetaInstanceId, :MetaDBInfo, :ProductId, :SceneName, :ExternalService, :VersionID, :MultiZoneSettings, :DefaultMetaVersion, :NeedCdbAudit, :MetaDBGroupInfo, :KdcSource, :ExternalKdcInfo
 
-        def initialize(timeunit=nil, timespan=nil, currency=nil, paymode=nil, supportha=nil, software=nil, resourcespec=nil, placement=nil, vpcsettings=nil, metatype=nil, unifymetainstanceid=nil, metadbinfo=nil, productid=nil, scenename=nil, externalservice=nil, versionid=nil, multizonesettings=nil, defaultmetaversion=nil, needcdbaudit=nil, metadbgroupinfo=nil)
+        def initialize(timeunit=nil, timespan=nil, currency=nil, paymode=nil, supportha=nil, software=nil, resourcespec=nil, placement=nil, vpcsettings=nil, metatype=nil, unifymetainstanceid=nil, metadbinfo=nil, productid=nil, scenename=nil, externalservice=nil, versionid=nil, multizonesettings=nil, defaultmetaversion=nil, needcdbaudit=nil, metadbgroupinfo=nil, kdcsource=nil, externalkdcinfo=nil)
           @TimeUnit = timeunit
           @TimeSpan = timespan
           @Currency = currency
@@ -9433,6 +9680,8 @@ module TencentCloud
           @DefaultMetaVersion = defaultmetaversion
           @NeedCdbAudit = needcdbaudit
           @MetaDBGroupInfo = metadbgroupinfo
+          @KdcSource = kdcsource
+          @ExternalKdcInfo = externalkdcinfo
         end
 
         def deserialize(params)
@@ -9488,6 +9737,11 @@ module TencentCloud
               custommetadbinfo_tmp.deserialize(i)
               @MetaDBGroupInfo << custommetadbinfo_tmp
             end
+          end
+          @KdcSource = params['KdcSource']
+          unless params['ExternalKdcInfo'].nil?
+            @ExternalKdcInfo = ExternalKdcInfo.new
+            @ExternalKdcInfo.deserialize(params['ExternalKdcInfo'])
           end
         end
       end
@@ -11806,15 +12060,18 @@ module TencentCloud
         # @type ClientToken: String
         # @param DiskSize: <p>存储空间大小，需要是100的倍数，且不允许比当前存储空间小（只允许扩容）</p><p>单位：GB</p>
         # @type DiskSize: Integer
+        # @param NodeType: <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+        # @type NodeType: String
 
-        attr_accessor :InstanceId, :Zone, :NodeNum, :ClientToken, :DiskSize
+        attr_accessor :InstanceId, :Zone, :NodeNum, :ClientToken, :DiskSize, :NodeType
 
-        def initialize(instanceid=nil, zone=nil, nodenum=nil, clienttoken=nil, disksize=nil)
+        def initialize(instanceid=nil, zone=nil, nodenum=nil, clienttoken=nil, disksize=nil, nodetype=nil)
           @InstanceId = instanceid
           @Zone = zone
           @NodeNum = nodenum
           @ClientToken = clienttoken
           @DiskSize = disksize
+          @NodeType = nodetype
         end
 
         def deserialize(params)
@@ -11823,6 +12080,7 @@ module TencentCloud
           @NodeNum = params['NodeNum']
           @ClientToken = params['ClientToken']
           @DiskSize = params['DiskSize']
+          @NodeType = params['NodeType']
         end
       end
 
@@ -12570,10 +12828,12 @@ module TencentCloud
         # @type InstanceType: String
         # @param AgentInstalled: <p>是否已安装EMR Agent</p>
         # @type AgentInstalled: Boolean
+        # @param AutoScaleGroupName: <p>弹性伸缩组名称</p>
+        # @type AutoScaleGroupName: String
 
-        attr_accessor :AppId, :SerialNo, :OrderNo, :WanIp, :Flag, :Spec, :CpuNum, :MemSize, :MemDesc, :RegionId, :ZoneId, :ApplyTime, :FreeTime, :DiskSize, :NameTag, :Services, :StorageType, :RootSize, :ChargeType, :CdbIp, :CdbPort, :HwDiskSize, :HwDiskSizeDesc, :HwMemSize, :HwMemSizeDesc, :ExpireTime, :EmrResourceId, :IsAutoRenew, :DeviceClass, :Mutable, :MCMultiDisk, :CdbNodeInfo, :Ip, :Destroyable, :Tags, :AutoFlag, :HardwareResourceType, :IsDynamicSpec, :DynamicPodSpec, :SupportModifyPayMode, :RootStorageType, :Zone, :SubnetInfo, :Clients, :CurrentTime, :IsFederation, :DeviceName, :ServiceClient, :DisableApiTermination, :TradeVersion, :ServicesStatus, :Remark, :SharedClusterId, :SharedClusterIdDesc, :TimingResource, :TkeClusterId, :ConfigurableServices, :NodeMark, :UnderwriteSetAutoRenew, :GpuDesc, :DiskHealthIssues, :NodeGroupId, :NodeGroupName, :NodeType, :ImageId, :ImageName, :GpuDriverVersion, :CUDAVersion, :CUDNNVersion, :InstanceType, :AgentInstalled
+        attr_accessor :AppId, :SerialNo, :OrderNo, :WanIp, :Flag, :Spec, :CpuNum, :MemSize, :MemDesc, :RegionId, :ZoneId, :ApplyTime, :FreeTime, :DiskSize, :NameTag, :Services, :StorageType, :RootSize, :ChargeType, :CdbIp, :CdbPort, :HwDiskSize, :HwDiskSizeDesc, :HwMemSize, :HwMemSizeDesc, :ExpireTime, :EmrResourceId, :IsAutoRenew, :DeviceClass, :Mutable, :MCMultiDisk, :CdbNodeInfo, :Ip, :Destroyable, :Tags, :AutoFlag, :HardwareResourceType, :IsDynamicSpec, :DynamicPodSpec, :SupportModifyPayMode, :RootStorageType, :Zone, :SubnetInfo, :Clients, :CurrentTime, :IsFederation, :DeviceName, :ServiceClient, :DisableApiTermination, :TradeVersion, :ServicesStatus, :Remark, :SharedClusterId, :SharedClusterIdDesc, :TimingResource, :TkeClusterId, :ConfigurableServices, :NodeMark, :UnderwriteSetAutoRenew, :GpuDesc, :DiskHealthIssues, :NodeGroupId, :NodeGroupName, :NodeType, :ImageId, :ImageName, :GpuDriverVersion, :CUDAVersion, :CUDNNVersion, :InstanceType, :AgentInstalled, :AutoScaleGroupName
 
-        def initialize(appid=nil, serialno=nil, orderno=nil, wanip=nil, flag=nil, spec=nil, cpunum=nil, memsize=nil, memdesc=nil, regionid=nil, zoneid=nil, applytime=nil, freetime=nil, disksize=nil, nametag=nil, services=nil, storagetype=nil, rootsize=nil, chargetype=nil, cdbip=nil, cdbport=nil, hwdisksize=nil, hwdisksizedesc=nil, hwmemsize=nil, hwmemsizedesc=nil, expiretime=nil, emrresourceid=nil, isautorenew=nil, deviceclass=nil, mutable=nil, mcmultidisk=nil, cdbnodeinfo=nil, ip=nil, destroyable=nil, tags=nil, autoflag=nil, hardwareresourcetype=nil, isdynamicspec=nil, dynamicpodspec=nil, supportmodifypaymode=nil, rootstoragetype=nil, zone=nil, subnetinfo=nil, clients=nil, currenttime=nil, isfederation=nil, devicename=nil, serviceclient=nil, disableapitermination=nil, tradeversion=nil, servicesstatus=nil, remark=nil, sharedclusterid=nil, sharedclusteriddesc=nil, timingresource=nil, tkeclusterid=nil, configurableservices=nil, nodemark=nil, underwritesetautorenew=nil, gpudesc=nil, diskhealthissues=nil, nodegroupid=nil, nodegroupname=nil, nodetype=nil, imageid=nil, imagename=nil, gpudriverversion=nil, cudaversion=nil, cudnnversion=nil, instancetype=nil, agentinstalled=nil)
+        def initialize(appid=nil, serialno=nil, orderno=nil, wanip=nil, flag=nil, spec=nil, cpunum=nil, memsize=nil, memdesc=nil, regionid=nil, zoneid=nil, applytime=nil, freetime=nil, disksize=nil, nametag=nil, services=nil, storagetype=nil, rootsize=nil, chargetype=nil, cdbip=nil, cdbport=nil, hwdisksize=nil, hwdisksizedesc=nil, hwmemsize=nil, hwmemsizedesc=nil, expiretime=nil, emrresourceid=nil, isautorenew=nil, deviceclass=nil, mutable=nil, mcmultidisk=nil, cdbnodeinfo=nil, ip=nil, destroyable=nil, tags=nil, autoflag=nil, hardwareresourcetype=nil, isdynamicspec=nil, dynamicpodspec=nil, supportmodifypaymode=nil, rootstoragetype=nil, zone=nil, subnetinfo=nil, clients=nil, currenttime=nil, isfederation=nil, devicename=nil, serviceclient=nil, disableapitermination=nil, tradeversion=nil, servicesstatus=nil, remark=nil, sharedclusterid=nil, sharedclusteriddesc=nil, timingresource=nil, tkeclusterid=nil, configurableservices=nil, nodemark=nil, underwritesetautorenew=nil, gpudesc=nil, diskhealthissues=nil, nodegroupid=nil, nodegroupname=nil, nodetype=nil, imageid=nil, imagename=nil, gpudriverversion=nil, cudaversion=nil, cudnnversion=nil, instancetype=nil, agentinstalled=nil, autoscalegroupname=nil)
           @AppId = appid
           @SerialNo = serialno
           @OrderNo = orderno
@@ -12645,6 +12905,7 @@ module TencentCloud
           @CUDNNVersion = cudnnversion
           @InstanceType = instancetype
           @AgentInstalled = agentinstalled
+          @AutoScaleGroupName = autoscalegroupname
         end
 
         def deserialize(params)
@@ -12746,6 +13007,7 @@ module TencentCloud
           @CUDNNVersion = params['CUDNNVersion']
           @InstanceType = params['InstanceType']
           @AgentInstalled = params['AgentInstalled']
+          @AutoScaleGroupName = params['AutoScaleGroupName']
         end
       end
 
@@ -14386,36 +14648,40 @@ module TencentCloud
 
       # 预执行脚本配置
       class PreExecuteFileSetting < TencentCloud::Common::AbstractModel
-        # @param Path: 脚本在COS上路径
+        # @param Path: <p>脚本在COS上路径</p>
         # @type Path: String
-        # @param Args: 执行脚本参数
+        # @param Args: <p>执行脚本参数</p>
         # @type Args: String
-        # @param Bucket: COS的Bucket名称
+        # @param Bucket: <p>COS的Bucket名称</p>
         # @type Bucket: String
-        # @param Region: COS的Region名称
+        # @param Region: <p>COS的Region名称</p>
         # @type Region: String
-        # @param Domain: COS的Domain数据
+        # @param Domain: <p>COS的Domain数据</p>
         # @type Domain: String
-        # @param RunOrder: 执行顺序
+        # @param RunOrder: <p>执行顺序</p>
         # @type RunOrder: Integer
-        # @param WhenRun: resourceAfter 或 clusterAfter
+        # @param WhenRun: <p>resourceAfter（资源申请完成、主机初始化完成后）、clusterBefore（软件安装完成后、集群启动前）、clusterAfter（集群启动完成后）、serviceBefore（节点销毁（缩容）流程中）</p>
         # @type WhenRun: String
-        # @param CosFileName: 脚本文件名
+        # @param CosFileName: <p>脚本文件名</p>
         # @type CosFileName: String
-        # @param CosFileURI: 脚本的cos地址
+        # @param CosFileURI: <p>脚本的cos地址</p>
         # @type CosFileURI: String
-        # @param CosSecretId: cos的SecretId
+        # @param CosSecretId: <p>cos的SecretId</p>
         # @type CosSecretId: String
-        # @param CosSecretKey: Cos的SecretKey
+        # @param CosSecretKey: <p>Cos的SecretKey</p>
         # @type CosSecretKey: String
-        # @param AppId: cos的appid
+        # @param AppId: <p>cos的appid</p>
         # @type AppId: String
-        # @param Remark: 备注
+        # @param Remark: <p>备注</p>
         # @type Remark: String
+        # @param NodeTypes: <p>节点类型</p>
+        # @type NodeTypes: Array
+        # @param FailurePolicy: <p>脚本执行规则</p>
+        # @type FailurePolicy: String
 
-        attr_accessor :Path, :Args, :Bucket, :Region, :Domain, :RunOrder, :WhenRun, :CosFileName, :CosFileURI, :CosSecretId, :CosSecretKey, :AppId, :Remark
+        attr_accessor :Path, :Args, :Bucket, :Region, :Domain, :RunOrder, :WhenRun, :CosFileName, :CosFileURI, :CosSecretId, :CosSecretKey, :AppId, :Remark, :NodeTypes, :FailurePolicy
 
-        def initialize(path=nil, args=nil, bucket=nil, region=nil, domain=nil, runorder=nil, whenrun=nil, cosfilename=nil, cosfileuri=nil, cossecretid=nil, cossecretkey=nil, appid=nil, remark=nil)
+        def initialize(path=nil, args=nil, bucket=nil, region=nil, domain=nil, runorder=nil, whenrun=nil, cosfilename=nil, cosfileuri=nil, cossecretid=nil, cossecretkey=nil, appid=nil, remark=nil, nodetypes=nil, failurepolicy=nil)
           @Path = path
           @Args = args
           @Bucket = bucket
@@ -14429,6 +14695,8 @@ module TencentCloud
           @CosSecretKey = cossecretkey
           @AppId = appid
           @Remark = remark
+          @NodeTypes = nodetypes
+          @FailurePolicy = failurepolicy
         end
 
         def deserialize(params)
@@ -14445,6 +14713,8 @@ module TencentCloud
           @CosSecretKey = params['CosSecretKey']
           @AppId = params['AppId']
           @Remark = params['Remark']
+          @NodeTypes = params['NodeTypes']
+          @FailurePolicy = params['FailurePolicy']
         end
       end
 
@@ -16217,6 +16487,38 @@ module TencentCloud
         end
       end
 
+      # 组件在kdc相关配置信息
+      class ServiceCredential < TencentCloud::Common::AbstractModel
+        # @param Service: <p>服务</p>
+        # @type Service: String
+        # @param Principal: <p>principal名称</p>
+        # @type Principal: String
+        # @param KeyTabUrl: <p>keytab的下载地址</p>
+        # @type KeyTabUrl: String
+        # @param KeyTabMd5: <p>下载文件的md5</p>
+        # @type KeyTabMd5: String
+        # @param HttpPrincipal: <p>服务的principal</p>
+        # @type HttpPrincipal: String
+
+        attr_accessor :Service, :Principal, :KeyTabUrl, :KeyTabMd5, :HttpPrincipal
+
+        def initialize(service=nil, principal=nil, keytaburl=nil, keytabmd5=nil, httpprincipal=nil)
+          @Service = service
+          @Principal = principal
+          @KeyTabUrl = keytaburl
+          @KeyTabMd5 = keytabmd5
+          @HttpPrincipal = httpprincipal
+        end
+
+        def deserialize(params)
+          @Service = params['Service']
+          @Principal = params['Principal']
+          @KeyTabUrl = params['KeyTabUrl']
+          @KeyTabMd5 = params['KeyTabMd5']
+          @HttpPrincipal = params['HttpPrincipal']
+        end
+      end
+
       # 节点部署配置信息，给tf侧同学使用
       class ServiceDeploy < TencentCloud::Common::AbstractModel
         # @param SoftwareName: <p>组件名称</p>
@@ -16653,44 +16955,48 @@ module TencentCloud
 
       # 任务步骤详情
       class StageInfoDetail < TencentCloud::Common::AbstractModel
-        # @param Stage: 步骤
+        # @param Stage: <p>步骤</p>
         # @type Stage: String
-        # @param Name: 步骤名
+        # @param Name: <p>步骤名</p>
         # @type Name: String
-        # @param IsShow: 是否展示
+        # @param IsShow: <p>是否展示</p>
         # @type IsShow: Boolean
-        # @param IsSubFlow: 是否子流程
+        # @param IsSubFlow: <p>是否子流程</p>
         # @type IsSubFlow: Boolean
-        # @param SubFlowFlag: 子流程标签
+        # @param SubFlowFlag: <p>子流程标签</p>
         # @type SubFlowFlag: String
-        # @param Status: 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+        # @param Status: <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
         # @type Status: Integer
-        # @param Desc: 步骤运行状态描述
+        # @param Desc: <p>步骤运行状态描述</p>
         # @type Desc: String
-        # @param Progress: 运行进度
+        # @param Progress: <p>运行进度</p>
         # @type Progress: Float
-        # @param Starttime: 开始时间
+        # @param Starttime: <p>结束时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Starttime: String
-        # @param Endtime: 结束时间
+        # @param Endtime: <p>开始时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Endtime: String
-        # @param HadWoodDetail: 是否有详情信息
+        # @param HadWoodDetail: <p>是否有详情信息</p>
         # @type HadWoodDetail: Boolean
-        # @param WoodJobId: Wood子流程Id
+        # @param WoodJobId: <p>Wood子流程Id</p>
         # @type WoodJobId: Integer
-        # @param LanguageKey: 多语言版本Key
+        # @param LanguageKey: <p>多语言版本Key</p>
         # @type LanguageKey: String
-        # @param FailedReason: 如果stage失败，失败原因
+        # @param FailedReason: <p>如果stage失败，失败原因</p>
         # @type FailedReason: String
-        # @param TimeConsuming: 步骤耗时
+        # @param TimeConsuming: <p>步骤耗时</p>
         # @type TimeConsuming: String
-        # @param Id: id，前端用
+        # @param Id: <p>id，前端用</p>
         # @type Id: Integer
+        # @param EndTime: <p>开始时间</p>
+        # @type EndTime: String
+        # @param StartTime: <p>结束时间</p>
+        # @type StartTime: String
 
-        attr_accessor :Stage, :Name, :IsShow, :IsSubFlow, :SubFlowFlag, :Status, :Desc, :Progress, :Starttime, :Endtime, :HadWoodDetail, :WoodJobId, :LanguageKey, :FailedReason, :TimeConsuming, :Id
+        attr_accessor :Stage, :Name, :IsShow, :IsSubFlow, :SubFlowFlag, :Status, :Desc, :Progress, :Starttime, :Endtime, :HadWoodDetail, :WoodJobId, :LanguageKey, :FailedReason, :TimeConsuming, :Id, :EndTime, :StartTime
 
-        def initialize(stage=nil, name=nil, isshow=nil, issubflow=nil, subflowflag=nil, status=nil, desc=nil, progress=nil, starttime=nil, endtime=nil, hadwooddetail=nil, woodjobid=nil, languagekey=nil, failedreason=nil, timeconsuming=nil, id=nil)
+        def initialize(stage=nil, name=nil, isshow=nil, issubflow=nil, subflowflag=nil, status=nil, desc=nil, progress=nil, starttime=nil, endtime=nil, hadwooddetail=nil, woodjobid=nil, languagekey=nil, failedreason=nil, timeconsuming=nil, id=nil, endtime=nil, starttime=nil)
           @Stage = stage
           @Name = name
           @IsShow = isshow
@@ -16707,6 +17013,8 @@ module TencentCloud
           @FailedReason = failedreason
           @TimeConsuming = timeconsuming
           @Id = id
+          @EndTime = endtime
+          @StartTime = starttime
         end
 
         def deserialize(params)
@@ -16726,6 +17034,8 @@ module TencentCloud
           @FailedReason = params['FailedReason']
           @TimeConsuming = params['TimeConsuming']
           @Id = params['Id']
+          @EndTime = params['EndTime']
+          @StartTime = params['StartTime']
         end
       end
 
@@ -17114,6 +17424,34 @@ module TencentCloud
 
         def deserialize(params)
           @RequestId = params['RequestId']
+        end
+      end
+
+      # TcqaSoftware
+      class TCQASoftware < TencentCloud::Common::AbstractModel
+        # @param SoftName: <p>软件名称</p>
+        # @type SoftName: String
+        # @param SpaceId: <p>加速空间ID</p>
+        # @type SpaceId: String
+        # @param SpaceName: <p>加速空间名称</p>
+        # @type SpaceName: String
+        # @param Capacity: <p>容量大小</p>
+        # @type Capacity: Integer
+
+        attr_accessor :SoftName, :SpaceId, :SpaceName, :Capacity
+
+        def initialize(softname=nil, spaceid=nil, spacename=nil, capacity=nil)
+          @SoftName = softname
+          @SpaceId = spaceid
+          @SpaceName = spacename
+          @Capacity = capacity
+        end
+
+        def deserialize(params)
+          @SoftName = params['SoftName']
+          @SpaceId = params['SpaceId']
+          @SpaceName = params['SpaceName']
+          @Capacity = params['Capacity']
         end
       end
 
@@ -17899,25 +18237,31 @@ module TencentCloud
 
       # 添加的用户信息列表
       class UserInfoForUserManager < TencentCloud::Common::AbstractModel
-        # @param UserName: 用户名
+        # @param UserName: <p>用户名</p>
         # @type UserName: String
-        # @param UserGroup: 用户所属的组
+        # @param UserGroup: <p>用户所属的组</p>
         # @type UserGroup: String
-        # @param PassWord: 密码
+        # @param PassWord: <p>密码</p>
         # @type PassWord: String
-        # @param ReMark: 备注
+        # @param ReMark: <p>备注</p>
         # @type ReMark: String
-        # @param Groups: 用户副组
+        # @param Groups: <p>用户副组</p>
         # @type Groups: Array
+        # @param Password: <p>密码</p>
+        # @type Password: String
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
 
-        attr_accessor :UserName, :UserGroup, :PassWord, :ReMark, :Groups
+        attr_accessor :UserName, :UserGroup, :PassWord, :ReMark, :Groups, :Password, :Remark
 
-        def initialize(username=nil, usergroup=nil, password=nil, remark=nil, groups=nil)
+        def initialize(username=nil, usergroup=nil, password=nil, remark=nil, groups=nil, password=nil, remark=nil)
           @UserName = username
           @UserGroup = usergroup
           @PassWord = password
           @ReMark = remark
           @Groups = groups
+          @Password = password
+          @Remark = remark
         end
 
         def deserialize(params)
@@ -17926,6 +18270,8 @@ module TencentCloud
           @PassWord = params['PassWord']
           @ReMark = params['ReMark']
           @Groups = params['Groups']
+          @Password = params['Password']
+          @Remark = params['Remark']
         end
       end
 

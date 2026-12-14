@@ -1671,27 +1671,57 @@ module TencentCloud
 
       # CreateRabbitMQPrometheusEndpoint请求参数结构体
       class CreateRabbitMQPrometheusEndpointRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        # @type InstanceId: String
+        # @param VpcId: <p>私有网络 VPC ID</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>子网 ID</p>
+        # @type SubnetId: String
 
+        attr_accessor :InstanceId, :VpcId, :SubnetId
 
-        def initialize()
+        def initialize(instanceid=nil, vpcid=nil, subnetid=nil)
+          @InstanceId = instanceid
+          @VpcId = vpcid
+          @SubnetId = subnetid
         end
 
         def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
         end
       end
 
       # CreateRabbitMQPrometheusEndpoint返回参数结构体
       class CreateRabbitMQPrometheusEndpointResponse < TencentCloud::Common::AbstractModel
+        # @param Status: <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、CREATE_FAILURE（创建失败）</p>
+        # @type Status: String
+        # @param ErrorMessage: <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorMessage: String
+        # @param PrometheusEndpointInfo: <p>接入点详情（仅 Status 为 ON 时存在，幂等复用场景）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PrometheusEndpointInfo: :class:`Tencentcloud::Tdmq.v20200217.models.PrometheusEndpointInfo`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Status, :ErrorMessage, :PrometheusEndpointInfo, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(status=nil, errormessage=nil, prometheusendpointinfo=nil, requestid=nil)
+          @Status = status
+          @ErrorMessage = errormessage
+          @PrometheusEndpointInfo = prometheusendpointinfo
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @Status = params['Status']
+          @ErrorMessage = params['ErrorMessage']
+          unless params['PrometheusEndpointInfo'].nil?
+            @PrometheusEndpointInfo = PrometheusEndpointInfo.new
+            @PrometheusEndpointInfo.deserialize(params['PrometheusEndpointInfo'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -3235,27 +3265,48 @@ module TencentCloud
 
       # DeleteRabbitMQPrometheusEndpoint请求参数结构体
       class DeleteRabbitMQPrometheusEndpointRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        # @type InstanceId: String
+        # @param VpcId: <p>私有网络 VPC ID</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>子网 ID</p>
+        # @type SubnetId: String
+        # @param VpcEndpoint: <p>接入点端点地址，格式为 &lt;IP&gt;:&lt;Port&gt;，例如 10.0.0.1:15692</p>
+        # @type VpcEndpoint: String
 
+        attr_accessor :InstanceId, :VpcId, :SubnetId, :VpcEndpoint
 
-        def initialize()
+        def initialize(instanceid=nil, vpcid=nil, subnetid=nil, vpcendpoint=nil)
+          @InstanceId = instanceid
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @VpcEndpoint = vpcendpoint
         end
 
         def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @VpcEndpoint = params['VpcEndpoint']
         end
       end
 
       # DeleteRabbitMQPrometheusEndpoint返回参数结构体
       class DeleteRabbitMQPrometheusEndpointResponse < TencentCloud::Common::AbstractModel
+        # @param Message: <p>处理说明信息</p>
+        # @type Message: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Message, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(message=nil, requestid=nil)
+          @Message = message
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @Message = params['Message']
           @RequestId = params['RequestId']
         end
       end
@@ -5615,27 +5666,49 @@ module TencentCloud
 
       # DescribeRabbitMQPrometheusEndpoint请求参数结构体
       class DescribeRabbitMQPrometheusEndpointRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        # @type InstanceId: String
 
+        attr_accessor :InstanceId
 
-        def initialize()
+        def initialize(instanceid=nil)
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
+          @InstanceId = params['InstanceId']
         end
       end
 
       # DescribeRabbitMQPrometheusEndpoint返回参数结构体
       class DescribeRabbitMQPrometheusEndpointResponse < TencentCloud::Common::AbstractModel
+        # @param Status: <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、OFF（已关闭）、CREATE_FAILURE（创建失败）</p>
+        # @type Status: String
+        # @param ErrorMessage: <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorMessage: String
+        # @param PrometheusEndpointInfo: <p>接入点详情（仅 Status 为 ON 时存在）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PrometheusEndpointInfo: :class:`Tencentcloud::Tdmq.v20200217.models.PrometheusEndpointInfo`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Status, :ErrorMessage, :PrometheusEndpointInfo, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(status=nil, errormessage=nil, prometheusendpointinfo=nil, requestid=nil)
+          @Status = status
+          @ErrorMessage = errormessage
+          @PrometheusEndpointInfo = prometheusendpointinfo
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @Status = params['Status']
+          @ErrorMessage = params['ErrorMessage']
+          unless params['PrometheusEndpointInfo'].nil?
+            @PrometheusEndpointInfo = PrometheusEndpointInfo.new
+            @PrometheusEndpointInfo.deserialize(params['PrometheusEndpointInfo'])
+          end
           @RequestId = params['RequestId']
         end
       end

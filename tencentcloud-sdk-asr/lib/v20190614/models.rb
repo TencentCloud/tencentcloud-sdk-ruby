@@ -1801,10 +1801,14 @@ module TencentCloud
         # @type LlmResults: Array
         # @param SpeakerContextId: <p>说话人上下文 ID</p>
         # @type SpeakerContextId: String
+        # @param LangType: <p>本音频的语种（仅用于 16k_auto_lang）</p>
+        # @type LangType: String
+        # @param EngineModelType: <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+        # @type EngineModelType: String
 
-        attr_accessor :TaskId, :Status, :StatusStr, :Result, :ErrorMsg, :ResultDetail, :AudioDuration, :LlmResults, :SpeakerContextId
+        attr_accessor :TaskId, :Status, :StatusStr, :Result, :ErrorMsg, :ResultDetail, :AudioDuration, :LlmResults, :SpeakerContextId, :LangType, :EngineModelType
 
-        def initialize(taskid=nil, status=nil, statusstr=nil, result=nil, errormsg=nil, resultdetail=nil, audioduration=nil, llmresults=nil, speakercontextid=nil)
+        def initialize(taskid=nil, status=nil, statusstr=nil, result=nil, errormsg=nil, resultdetail=nil, audioduration=nil, llmresults=nil, speakercontextid=nil, langtype=nil, enginemodeltype=nil)
           @TaskId = taskid
           @Status = status
           @StatusStr = statusstr
@@ -1814,6 +1818,8 @@ module TencentCloud
           @AudioDuration = audioduration
           @LlmResults = llmresults
           @SpeakerContextId = speakercontextid
+          @LangType = langtype
+          @EngineModelType = enginemodeltype
         end
 
         def deserialize(params)
@@ -1840,6 +1846,8 @@ module TencentCloud
             end
           end
           @SpeakerContextId = params['SpeakerContextId']
+          @LangType = params['LangType']
+          @EngineModelType = params['EngineModelType']
         end
       end
 

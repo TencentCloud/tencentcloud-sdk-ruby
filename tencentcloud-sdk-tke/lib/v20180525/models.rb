@@ -3680,42 +3680,42 @@ module TencentCloud
 
       # CreateImageCache请求参数结构体
       class CreateImageCacheRequest < TencentCloud::Common::AbstractModel
-        # @param Images: 用于制作镜像缓存的容器镜像列表
+        # @param Images: <p>用于制作镜像缓存的容器镜像列表</p>
         # @type Images: Array
-        # @param SubnetId: 实例所属子网 ID
+        # @param SubnetId: <p>实例所属子网 ID</p>
         # @type SubnetId: String
-        # @param VpcId: 实例所属 VPC ID
+        # @param VpcId: <p>实例所属 VPC ID</p>
         # @type VpcId: String
-        # @param ImageCacheName: 镜像缓存名称
+        # @param ImageCacheName: <p>镜像缓存名称</p>
         # @type ImageCacheName: String
-        # @param SecurityGroupIds: 安全组 ID
+        # @param SecurityGroupIds: <p>安全组 ID</p>
         # @type SecurityGroupIds: Array
-        # @param ImageRegistryCredentials: 镜像仓库凭证数组
+        # @param ImageRegistryCredentials: <p>镜像仓库凭证数组</p>
         # @type ImageRegistryCredentials: Array
-        # @param ExistedEipId: 用来绑定容器实例的已有EIP
+        # @param ExistedEipId: <p>用来绑定容器实例的已有EIP</p>
         # @type ExistedEipId: String
-        # @param AutoCreateEip: 是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥
+        # @param AutoCreateEip: <p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>
         # @type AutoCreateEip: Boolean
-        # @param AutoCreateEipAttribute: 自动创建EIP的可选参数。若传此参数，则会自动创建EIP。
-        # 另外此参数和ExistedEipIds互斥
+        # @param AutoCreateEipAttribute: <p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>
         # @type AutoCreateEipAttribute: :class:`Tencentcloud::Tke.v20180525.models.EipAttribute`
-        # @param ImageCacheSize: 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+        # @param ImageCacheSize: <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
         # @type ImageCacheSize: Integer
-        # @param RetentionDays: 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        # @param RetentionDays: <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         # @type RetentionDays: Integer
-        # @param RegistrySkipVerifyList: 指定拉取镜像仓库的镜像时不校验证书。如["harbor.example.com"]。
+        # @param RegistrySkipVerifyList: <p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>
         # @type RegistrySkipVerifyList: Array
-        # @param RegistryHttpEndPointList: 指定拉取镜像仓库的镜像时使用 HTTP 协议。如["harbor.example.com"]。
+        # @param RegistryHttpEndPointList: <p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>
         # @type RegistryHttpEndPointList: Array
-        # @param ResolveConfig: 自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：
-        # "nameserver 4.4.4.4\nnameserver 8.8.8.8"
+        # @param ResolveConfig: <p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\nnameserver 8.8.8.8&quot;</p>
         # @type ResolveConfig: String
-        # @param Tags: 腾讯云标签
+        # @param Tags: <p>腾讯云标签</p>
         # @type Tags: Array
+        # @param ImageCacheSizeRange: <p>镜像缓存盘的动态容量区间</p>
+        # @type ImageCacheSizeRange: :class:`Tencentcloud::Tke.v20180525.models.ImageCacheSizeRange`
 
-        attr_accessor :Images, :SubnetId, :VpcId, :ImageCacheName, :SecurityGroupIds, :ImageRegistryCredentials, :ExistedEipId, :AutoCreateEip, :AutoCreateEipAttribute, :ImageCacheSize, :RetentionDays, :RegistrySkipVerifyList, :RegistryHttpEndPointList, :ResolveConfig, :Tags
+        attr_accessor :Images, :SubnetId, :VpcId, :ImageCacheName, :SecurityGroupIds, :ImageRegistryCredentials, :ExistedEipId, :AutoCreateEip, :AutoCreateEipAttribute, :ImageCacheSize, :RetentionDays, :RegistrySkipVerifyList, :RegistryHttpEndPointList, :ResolveConfig, :Tags, :ImageCacheSizeRange
 
-        def initialize(images=nil, subnetid=nil, vpcid=nil, imagecachename=nil, securitygroupids=nil, imageregistrycredentials=nil, existedeipid=nil, autocreateeip=nil, autocreateeipattribute=nil, imagecachesize=nil, retentiondays=nil, registryskipverifylist=nil, registryhttpendpointlist=nil, resolveconfig=nil, tags=nil)
+        def initialize(images=nil, subnetid=nil, vpcid=nil, imagecachename=nil, securitygroupids=nil, imageregistrycredentials=nil, existedeipid=nil, autocreateeip=nil, autocreateeipattribute=nil, imagecachesize=nil, retentiondays=nil, registryskipverifylist=nil, registryhttpendpointlist=nil, resolveconfig=nil, tags=nil, imagecachesizerange=nil)
           @Images = images
           @SubnetId = subnetid
           @VpcId = vpcid
@@ -3731,6 +3731,7 @@ module TencentCloud
           @RegistryHttpEndPointList = registryhttpendpointlist
           @ResolveConfig = resolveconfig
           @Tags = tags
+          @ImageCacheSizeRange = imagecachesizerange
         end
 
         def deserialize(params)
@@ -3766,12 +3767,16 @@ module TencentCloud
               @Tags << tag_tmp
             end
           end
+          unless params['ImageCacheSizeRange'].nil?
+            @ImageCacheSizeRange = ImageCacheSizeRange.new
+            @ImageCacheSizeRange.deserialize(params['ImageCacheSizeRange'])
+          end
         end
       end
 
       # CreateImageCache返回参数结构体
       class CreateImageCacheResponse < TencentCloud::Common::AbstractModel
-        # @param ImageCacheId: 镜像缓存Id
+        # @param ImageCacheId: <p>镜像缓存Id</p>
         # @type ImageCacheId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -14569,46 +14574,46 @@ module TencentCloud
 
       # 镜像缓存的信息
       class ImageCache < TencentCloud::Common::AbstractModel
-        # @param ImageCacheId: 镜像缓存Id
+        # @param ImageCacheId: <p>镜像缓存Id</p>
         # @type ImageCacheId: String
-        # @param ImageCacheName: 镜像缓存名称
+        # @param ImageCacheName: <p>镜像缓存名称</p>
         # @type ImageCacheName: String
-        # @param ImageCacheSize: 镜像缓存大小。单位：GiB
+        # @param ImageCacheSize: <p>镜像缓存大小。单位：GiB</p>
         # @type ImageCacheSize: Integer
-        # @param Images: 镜像缓存包含的镜像列表
+        # @param Images: <p>镜像缓存包含的镜像列表</p>
         # @type Images: Array
-        # @param CreationTime: 创建时间
+        # @param CreationTime: <p>创建时间</p>
         # @type CreationTime: String
-        # @param ExpireDateTime: 到期时间
+        # @param ExpireDateTime: <p>到期时间</p>
         # @type ExpireDateTime: String
-        # @param Events: 镜像缓存事件信息
+        # @param Events: <p>镜像缓存事件信息</p>
         # @type Events: Array
-        # @param LastMatchedTime: 最新一次匹配到镜像缓存的时间
+        # @param LastMatchedTime: <p>最新一次匹配到镜像缓存的时间</p>
         # @type LastMatchedTime: String
-        # @param SnapshotId: 镜像缓存对应的快照Id
+        # @param SnapshotId: <p>镜像缓存对应的快照Id</p>
         # @type SnapshotId: String
-        # @param Status: 镜像缓存状态，可能取值：
-        # Pending：创建中
-        # Ready：创建完成
-        # Failed：创建失败
-        # Updating：更新中
-        # UpdateFailed：更新失败
-        # 只有状态为Ready时，才能正常使用镜像缓存
+        # @param Status: <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
         # @type Status: String
-        # @param RetentionDays: 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        # @param RetentionDays: <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         # @type RetentionDays: Integer
-        # @param ImageRegistryCredentials: 镜像拉取凭证
+        # @param ImageRegistryCredentials: <p>镜像拉取凭证</p>
         # @type ImageRegistryCredentials: Array
-        # @param Tags: 腾讯云标签
+        # @param Tags: <p>腾讯云标签</p>
         # @type Tags: Array
-        # @param ImageCacheType: 镜像缓存类型
+        # @param ImageCacheType: <p>镜像缓存类型</p>
         # @type ImageCacheType: String
-        # @param Snapshotter: 镜像缓存所属snapshotter类型
+        # @param Snapshotter: <p>镜像缓存所属snapshotter类型</p>
         # @type Snapshotter: String
+        # @param ImageCacheSizeRange: <p>镜像缓存盘的动态容量区间</p>
+        # @type ImageCacheSizeRange: :class:`Tencentcloud::Tke.v20180525.models.ImageCacheSizeRange`
+        # @param SnapshotDiskSize: <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+        # @type SnapshotDiskSize: Integer
+        # @param SnapshotUsedSizeMiB: <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+        # @type SnapshotUsedSizeMiB: Integer
 
-        attr_accessor :ImageCacheId, :ImageCacheName, :ImageCacheSize, :Images, :CreationTime, :ExpireDateTime, :Events, :LastMatchedTime, :SnapshotId, :Status, :RetentionDays, :ImageRegistryCredentials, :Tags, :ImageCacheType, :Snapshotter
+        attr_accessor :ImageCacheId, :ImageCacheName, :ImageCacheSize, :Images, :CreationTime, :ExpireDateTime, :Events, :LastMatchedTime, :SnapshotId, :Status, :RetentionDays, :ImageRegistryCredentials, :Tags, :ImageCacheType, :Snapshotter, :ImageCacheSizeRange, :SnapshotDiskSize, :SnapshotUsedSizeMiB
 
-        def initialize(imagecacheid=nil, imagecachename=nil, imagecachesize=nil, images=nil, creationtime=nil, expiredatetime=nil, events=nil, lastmatchedtime=nil, snapshotid=nil, status=nil, retentiondays=nil, imageregistrycredentials=nil, tags=nil, imagecachetype=nil, snapshotter=nil)
+        def initialize(imagecacheid=nil, imagecachename=nil, imagecachesize=nil, images=nil, creationtime=nil, expiredatetime=nil, events=nil, lastmatchedtime=nil, snapshotid=nil, status=nil, retentiondays=nil, imageregistrycredentials=nil, tags=nil, imagecachetype=nil, snapshotter=nil, imagecachesizerange=nil, snapshotdisksize=nil, snapshotusedsizemib=nil)
           @ImageCacheId = imagecacheid
           @ImageCacheName = imagecachename
           @ImageCacheSize = imagecachesize
@@ -14624,6 +14629,9 @@ module TencentCloud
           @Tags = tags
           @ImageCacheType = imagecachetype
           @Snapshotter = snapshotter
+          @ImageCacheSizeRange = imagecachesizerange
+          @SnapshotDiskSize = snapshotdisksize
+          @SnapshotUsedSizeMiB = snapshotusedsizemib
         end
 
         def deserialize(params)
@@ -14663,6 +14671,12 @@ module TencentCloud
           end
           @ImageCacheType = params['ImageCacheType']
           @Snapshotter = params['Snapshotter']
+          unless params['ImageCacheSizeRange'].nil?
+            @ImageCacheSizeRange = ImageCacheSizeRange.new
+            @ImageCacheSizeRange.deserialize(params['ImageCacheSizeRange'])
+          end
+          @SnapshotDiskSize = params['SnapshotDiskSize']
+          @SnapshotUsedSizeMiB = params['SnapshotUsedSizeMiB']
         end
       end
 
@@ -14699,6 +14713,30 @@ module TencentCloud
           @Message = params['Message']
           @FirstTimestamp = params['FirstTimestamp']
           @LastTimestamp = params['LastTimestamp']
+        end
+      end
+
+      # 手动镜像缓存盘的动态容量区间，单位为 GiB。满足 `10 ≤ Min ≤ Max ≤ 32000`。`Step` 为每次扩容的增量，取值 `1–32000`，省略时默认 `20`。
+      class ImageCacheSizeRange < TencentCloud::Common::AbstractModel
+        # @param Min: <p>动态扩容镜像缓存盘下限</p>
+        # @type Min: Integer
+        # @param Max: <p>动态扩容镜像缓存盘最大值</p>
+        # @type Max: Integer
+        # @param Step: <p>动态扩容镜像缓存盘每次扩容大小</p>
+        # @type Step: Integer
+
+        attr_accessor :Min, :Max, :Step
+
+        def initialize(min=nil, max=nil, step=nil)
+          @Min = min
+          @Max = max
+          @Step = step
+        end
+
+        def deserialize(params)
+          @Min = params['Min']
+          @Max = params['Max']
+          @Step = params['Step']
         end
       end
 
@@ -22469,26 +22507,28 @@ module TencentCloud
 
       # UpdateImageCache请求参数结构体
       class UpdateImageCacheRequest < TencentCloud::Common::AbstractModel
-        # @param ImageCacheId: 镜像缓存ID
+        # @param ImageCacheId: <p>镜像缓存ID</p>
         # @type ImageCacheId: String
-        # @param ImageCacheName: 镜像缓存名称
+        # @param ImageCacheName: <p>镜像缓存名称</p>
         # @type ImageCacheName: String
-        # @param ImageRegistryCredentials: 镜像仓库凭证数组
+        # @param ImageRegistryCredentials: <p>镜像仓库凭证数组</p>
         # @type ImageRegistryCredentials: Array
-        # @param Images: 用于制作镜像缓存的容器镜像列表
+        # @param Images: <p>用于制作镜像缓存的容器镜像列表</p>
         # @type Images: Array
-        # @param ImageCacheSize: 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+        # @param ImageCacheSize: <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
         # @type ImageCacheSize: Integer
-        # @param RetentionDays: 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        # @param RetentionDays: <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         # @type RetentionDays: Integer
-        # @param SecurityGroupIds: 安全组Id
+        # @param SecurityGroupIds: <p>安全组Id</p>
         # @type SecurityGroupIds: Array
-        # @param Tags: 腾讯云标签
+        # @param Tags: <p>腾讯云标签</p>
         # @type Tags: Array
+        # @param ImageCacheSizeRange: <p>镜像缓存盘的动态容量区间</p>
+        # @type ImageCacheSizeRange: :class:`Tencentcloud::Tke.v20180525.models.ImageCacheSizeRange`
 
-        attr_accessor :ImageCacheId, :ImageCacheName, :ImageRegistryCredentials, :Images, :ImageCacheSize, :RetentionDays, :SecurityGroupIds, :Tags
+        attr_accessor :ImageCacheId, :ImageCacheName, :ImageRegistryCredentials, :Images, :ImageCacheSize, :RetentionDays, :SecurityGroupIds, :Tags, :ImageCacheSizeRange
 
-        def initialize(imagecacheid=nil, imagecachename=nil, imageregistrycredentials=nil, images=nil, imagecachesize=nil, retentiondays=nil, securitygroupids=nil, tags=nil)
+        def initialize(imagecacheid=nil, imagecachename=nil, imageregistrycredentials=nil, images=nil, imagecachesize=nil, retentiondays=nil, securitygroupids=nil, tags=nil, imagecachesizerange=nil)
           @ImageCacheId = imagecacheid
           @ImageCacheName = imagecachename
           @ImageRegistryCredentials = imageregistrycredentials
@@ -22497,6 +22537,7 @@ module TencentCloud
           @RetentionDays = retentiondays
           @SecurityGroupIds = securitygroupids
           @Tags = tags
+          @ImageCacheSizeRange = imagecachesizerange
         end
 
         def deserialize(params)
@@ -22521,6 +22562,10 @@ module TencentCloud
               tag_tmp.deserialize(i)
               @Tags << tag_tmp
             end
+          end
+          unless params['ImageCacheSizeRange'].nil?
+            @ImageCacheSizeRange = ImageCacheSizeRange.new
+            @ImageCacheSizeRange.deserialize(params['ImageCacheSizeRange'])
           end
         end
       end

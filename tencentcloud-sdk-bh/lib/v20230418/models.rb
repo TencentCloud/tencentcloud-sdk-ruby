@@ -263,79 +263,77 @@ module TencentCloud
 
       # 访问权限
       class Acl < TencentCloud::Common::AbstractModel
-        # @param Id: 访问权限ID
+        # @param Id: <p>访问权限ID</p>
         # @type Id: Integer
-        # @param Name: 访问权限名称
+        # @param Name: <p>访问权限名称</p>
         # @type Name: String
-        # @param AllowDiskRedirect: 是否开启磁盘映射
+        # @param AllowDiskRedirect: <p>是否开启磁盘映射</p>
         # @type AllowDiskRedirect: Boolean
-        # @param AllowClipFileUp: 是否开启剪贴板文件上行
+        # @param AllowClipFileUp: <p>是否开启剪贴板文件上行</p>
         # @type AllowClipFileUp: Boolean
-        # @param AllowClipFileDown: 是否开启剪贴板文件下行
+        # @param AllowClipFileDown: <p>是否开启剪贴板文件下行</p>
         # @type AllowClipFileDown: Boolean
-        # @param AllowClipTextUp: 是否开启剪贴板文本（目前含图片）上行
+        # @param AllowClipTextUp: <p>是否开启剪贴板文本（目前含图片）上行</p>
         # @type AllowClipTextUp: Boolean
-        # @param AllowClipTextDown: 是否开启剪贴板文本（目前含图片）下行
+        # @param AllowClipTextDown: <p>是否开启剪贴板文本（目前含图片）下行</p>
         # @type AllowClipTextDown: Boolean
-        # @param AllowFileUp: 是否开启文件传输上传
+        # @param AllowFileUp: <p>是否开启文件传输上传</p>
         # @type AllowFileUp: Boolean
-        # @param MaxFileUpSize: 文件传输上传大小限制（预留参数，暂未启用）
+        # @param MaxFileUpSize: <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
         # @type MaxFileUpSize: Integer
-        # @param AllowFileDown: 是否开启文件传输下载
+        # @param AllowFileDown: <p>是否开启文件传输下载</p>
         # @type AllowFileDown: Boolean
-        # @param MaxFileDownSize: 文件传输下载大小限制（预留参数，暂未启用）
+        # @param MaxFileDownSize: <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
         # @type MaxFileDownSize: Integer
-        # @param AllowAnyAccount: 是否允许任意账号登录
+        # @param AllowAnyAccount: <p>是否允许任意账号登录</p>
         # @type AllowAnyAccount: Boolean
-        # @param UserSet: 关联的用户列表
+        # @param UserSet: <p>关联的用户列表</p>
         # @type UserSet: Array
-        # @param UserGroupSet: 关联的用户组列表
+        # @param UserGroupSet: <p>关联的用户组列表</p>
         # @type UserGroupSet: Array
-        # @param DeviceSet: 关联的资产列表
+        # @param DeviceSet: <p>关联的资产列表</p>
         # @type DeviceSet: Array
-        # @param DeviceGroupSet: 关联的资产组列表
+        # @param DeviceGroupSet: <p>关联的资产组列表</p>
         # @type DeviceGroupSet: Array
-        # @param AccountSet: 关联的账号列表
+        # @param AccountSet: <p>关联的账号列表</p>
         # @type AccountSet: Array
-        # @param CmdTemplateSet: 关联的高危命令模板列表
+        # @param CmdTemplateSet: <p>关联的高危命令模板列表</p>
         # @type CmdTemplateSet: Array
-        # @param AllowDiskFileUp: 是否开启 RDP 磁盘映射文件上传
+        # @param AllowDiskFileUp: <p>是否开启 RDP 磁盘映射文件上传</p>
         # @type AllowDiskFileUp: Boolean
-        # @param AllowDiskFileDown: 是否开启 RDP 磁盘映射文件下载
+        # @param AllowDiskFileDown: <p>是否开启 RDP 磁盘映射文件下载</p>
         # @type AllowDiskFileDown: Boolean
-        # @param AllowShellFileUp: 是否开启 rz sz 文件上传
+        # @param AllowShellFileUp: <p>是否开启 rz sz 文件上传</p>
         # @type AllowShellFileUp: Boolean
-        # @param AllowShellFileDown: 是否开启 rz sz 文件下载
+        # @param AllowShellFileDown: <p>是否开启 rz sz 文件下载</p>
         # @type AllowShellFileDown: Boolean
-        # @param AllowFileDel: 是否开启 SFTP 文件删除
+        # @param AllowFileDel: <p>是否开启 SFTP 文件删除</p>
         # @type AllowFileDel: Boolean
-        # @param ValidateFrom: 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-        # 生效、失效时间不填则访问权限长期有效
+        # @param ValidateFrom: <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         # @type ValidateFrom: String
-        # @param ValidateTo: 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-        # 生效、失效时间不填则访问权限长期有效
+        # @param ValidateTo: <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         # @type ValidateTo: String
-        # @param Status: 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        # @param Status: <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
         # @type Status: Integer
-        # @param Department: 所属部门的信息
+        # @param Department: <p>所属部门的信息</p>
         # @type Department: :class:`Tencentcloud::Bh.v20230418.models.Department`
-        # @param AllowAccessCredential: 是否允许使用访问串，默认允许
+        # @param AllowAccessCredential: <p>是否允许使用访问串，默认允许</p>
         # @type AllowAccessCredential: Boolean
-        # @param ACTemplateSet: 关联的数据库高危命令列表
+        # @param ACTemplateSet: <p>关联的数据库高危命令列表</p>
         # @type ACTemplateSet: Array
-        # @param WhiteCmds: 关联的白命令命令
+        # @param WhiteCmds: <p>关联的白命令命令</p>
         # @type WhiteCmds: Array
-        # @param AllowKeyboardLogger: 是否允许记录键盘
+        # @param AllowKeyboardLogger: <p>是否允许记录键盘</p>
         # @type AllowKeyboardLogger: Boolean
-        # @param AppAssetSet: 关联的应用资产列表
+        # @param AppAssetSet: <p>关联的应用资产列表</p>
         # @type AppAssetSet: Array
-        # @param AclType: 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+        # @param AclType: <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
         # @type AclType: Integer
-        # @param TicketId: 权限所属工单id
+        # @param TicketId: <p>权限所属工单id</p>
         # @type TicketId: String
-        # @param TicketName: 权限所属工单名称
+        # @param TicketName: <p>权限所属工单名称</p>
         # @type TicketName: String
-        # @param MaxAccessCredentialDuration: 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+        # @param MaxAccessCredentialDuration: <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
         # @type MaxAccessCredentialDuration: Integer
 
         attr_accessor :Id, :Name, :AllowDiskRedirect, :AllowClipFileUp, :AllowClipFileDown, :AllowClipTextUp, :AllowClipTextDown, :AllowFileUp, :MaxFileUpSize, :AllowFileDown, :MaxFileDownSize, :AllowAnyAccount, :UserSet, :UserGroupSet, :DeviceSet, :DeviceGroupSet, :AccountSet, :CmdTemplateSet, :AllowDiskFileUp, :AllowDiskFileDown, :AllowShellFileUp, :AllowShellFileDown, :AllowFileDel, :ValidateFrom, :ValidateTo, :Status, :Department, :AllowAccessCredential, :ACTemplateSet, :WhiteCmds, :AllowKeyboardLogger, :AppAssetSet, :AclType, :TicketId, :TicketName, :MaxAccessCredentialDuration
@@ -878,11 +876,11 @@ module TencentCloud
 
       # BindDeviceAccountKubeconfig请求参数结构体
       class BindDeviceAccountKubeconfigRequest < TencentCloud::Common::AbstractModel
-        # @param Id: 容器账号Id
+        # @param Id: <p>容器账号Id</p>
         # @type Id: Integer
-        # @param Kubeconfig: 容器账号凭据
+        # @param Kubeconfig: <p>容器账号凭据</p>
         # @type Kubeconfig: String
-        # @param ManageDimension: 托管维度。1-集群
+        # @param ManageDimension: <p>托管维度（未使用）</p>
         # @type ManageDimension: Integer
 
         attr_accessor :Id, :Kubeconfig, :ManageDimension
@@ -1459,67 +1457,65 @@ module TencentCloud
 
       # CreateAcl请求参数结构体
       class CreateAclRequest < TencentCloud::Common::AbstractModel
-        # @param Name: 权限名称，最大32字符，不能包含空白字符
+        # @param Name: <p>权限名称，最大32字符，不能包含空白字符</p>
         # @type Name: String
-        # @param AllowDiskRedirect: 是否开启磁盘映射
+        # @param AllowDiskRedirect: <p>是否开启磁盘映射</p>
         # @type AllowDiskRedirect: Boolean
-        # @param AllowAnyAccount: 是否允许任意账号登录
+        # @param AllowAnyAccount: <p>是否允许任意账号登录</p>
         # @type AllowAnyAccount: Boolean
-        # @param AllowClipFileUp: 是否开启剪贴板文件上行
+        # @param AllowClipFileUp: <p>是否开启剪贴板文件上行</p>
         # @type AllowClipFileUp: Boolean
-        # @param AllowClipFileDown: 是否开启剪贴板文件下行
+        # @param AllowClipFileDown: <p>是否开启剪贴板文件下行</p>
         # @type AllowClipFileDown: Boolean
-        # @param AllowClipTextUp: 是否开启剪贴板文本（含图片）上行
+        # @param AllowClipTextUp: <p>是否开启剪贴板文本（含图片）上行</p>
         # @type AllowClipTextUp: Boolean
-        # @param AllowClipTextDown: 是否开启剪贴板文本（含图片）下行
+        # @param AllowClipTextDown: <p>是否开启剪贴板文本（含图片）下行</p>
         # @type AllowClipTextDown: Boolean
-        # @param AllowFileUp: 是否开启 SFTP 文件上传
+        # @param AllowFileUp: <p>是否开启 SFTP 文件上传</p>
         # @type AllowFileUp: Boolean
-        # @param MaxFileUpSize: 文件传输上传大小限制（预留参数，目前暂未使用）
+        # @param MaxFileUpSize: <p>文件传输上传大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
         # @type MaxFileUpSize: Integer
-        # @param AllowFileDown: 是否开启 SFTP 文件下载
+        # @param AllowFileDown: <p>是否开启 SFTP 文件下载</p>
         # @type AllowFileDown: Boolean
-        # @param MaxFileDownSize: 文件传输下载大小限制（预留参数，目前暂未使用）
+        # @param MaxFileDownSize: <p>文件传输下载大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
         # @type MaxFileDownSize: Integer
-        # @param UserIdSet: 关联的用户ID集合
+        # @param UserIdSet: <p>关联的用户ID集合</p>
         # @type UserIdSet: Array
-        # @param UserGroupIdSet: 关联的用户组ID
+        # @param UserGroupIdSet: <p>关联的用户组ID</p>
         # @type UserGroupIdSet: Array
-        # @param DeviceIdSet: 关联的资产ID集合
+        # @param DeviceIdSet: <p>关联的资产ID集合</p>
         # @type DeviceIdSet: Array
-        # @param AppAssetIdSet: 关联的应用资产ID集合
+        # @param AppAssetIdSet: <p>关联的应用资产ID集合</p>
         # @type AppAssetIdSet: Array
-        # @param DeviceGroupIdSet: 关联的资产组ID
+        # @param DeviceGroupIdSet: <p>关联的资产组ID</p>
         # @type DeviceGroupIdSet: Array
-        # @param AccountSet: 关联的账号
+        # @param AccountSet: <p>关联的账号</p>
         # @type AccountSet: Array
-        # @param CmdTemplateIdSet: 关联的高危命令模板ID
+        # @param CmdTemplateIdSet: <p>关联的高危命令模板ID</p>
         # @type CmdTemplateIdSet: Array
-        # @param ACTemplateIdSet: 关联高危DB模板ID
+        # @param ACTemplateIdSet: <p>关联高危DB模板ID</p>
         # @type ACTemplateIdSet: Array
-        # @param AllowDiskFileUp: 是否开启rdp磁盘映射文件上传
+        # @param AllowDiskFileUp: <p>是否开启rdp磁盘映射文件上传</p>
         # @type AllowDiskFileUp: Boolean
-        # @param AllowDiskFileDown: 是否开启rdp磁盘映射文件下载
+        # @param AllowDiskFileDown: <p>是否开启rdp磁盘映射文件下载</p>
         # @type AllowDiskFileDown: Boolean
-        # @param AllowShellFileUp: 是否开启rz sz文件上传
+        # @param AllowShellFileUp: <p>是否开启rz sz文件上传</p>
         # @type AllowShellFileUp: Boolean
-        # @param AllowShellFileDown: 是否开启rz sz文件下载
+        # @param AllowShellFileDown: <p>是否开启rz sz文件下载</p>
         # @type AllowShellFileDown: Boolean
-        # @param AllowFileDel: 是否开启 SFTP 文件删除
+        # @param AllowFileDel: <p>是否开启 SFTP 文件删除</p>
         # @type AllowFileDel: Boolean
-        # @param ValidateFrom: 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-        # 生效、失效时间不填则访问权限长期有效
+        # @param ValidateFrom: <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         # @type ValidateFrom: String
-        # @param ValidateTo: 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-        # 生效、失效时间不填则访问权限长期有效
+        # @param ValidateTo: <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         # @type ValidateTo: String
-        # @param DepartmentId: 访问权限所属部门的ID
+        # @param DepartmentId: <p>访问权限所属部门的ID</p>
         # @type DepartmentId: String
-        # @param AllowAccessCredential: 是否允许使用访问串，默认允许
+        # @param AllowAccessCredential: <p>是否允许使用访问串，默认允许</p>
         # @type AllowAccessCredential: Boolean
-        # @param AllowKeyboardLogger: 是否允许键盘记录
+        # @param AllowKeyboardLogger: <p>是否允许键盘记录</p>
         # @type AllowKeyboardLogger: Boolean
-        # @param MaxAccessCredentialDuration: 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+        # @param MaxAccessCredentialDuration: <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
         # @type MaxAccessCredentialDuration: Integer
 
         attr_accessor :Name, :AllowDiskRedirect, :AllowAnyAccount, :AllowClipFileUp, :AllowClipFileDown, :AllowClipTextUp, :AllowClipTextDown, :AllowFileUp, :MaxFileUpSize, :AllowFileDown, :MaxFileDownSize, :UserIdSet, :UserGroupIdSet, :DeviceIdSet, :AppAssetIdSet, :DeviceGroupIdSet, :AccountSet, :CmdTemplateIdSet, :ACTemplateIdSet, :AllowDiskFileUp, :AllowDiskFileDown, :AllowShellFileUp, :AllowShellFileDown, :AllowFileDel, :ValidateFrom, :ValidateTo, :DepartmentId, :AllowAccessCredential, :AllowKeyboardLogger, :MaxAccessCredentialDuration
@@ -1593,7 +1589,7 @@ module TencentCloud
 
       # CreateAcl返回参数结构体
       class CreateAclResponse < TencentCloud::Common::AbstractModel
-        # @param Id: 新建成功的访问权限ID
+        # @param Id: <p>新建成功的访问权限ID</p>
         # @type Id: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -1963,7 +1959,7 @@ module TencentCloud
         # @type VpcId: String
         # @param SubnetId: <p>部署堡垒机的SubnetId</p>
         # @type SubnetId: String
-        # @param ResourceEdition: <p>资源类型。取值:standard/pro</p>
+        # @param ResourceEdition: <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
         # @type ResourceEdition: String
         # @param ResourceNode: <p>资源节点数</p>
         # @type ResourceNode: Integer
@@ -2152,9 +2148,9 @@ module TencentCloud
 
       # CreateUserGroup请求参数结构体
       class CreateUserGroupRequest < TencentCloud::Common::AbstractModel
-        # @param Name: 用户组名，最大长度32字符
+        # @param Name: <p>用户组名，最大长度32字符</p>
         # @type Name: String
-        # @param DepartmentId: 用户组所属部门的ID，如：1.2.3
+        # @param DepartmentId: <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
         # @type DepartmentId: String
 
         attr_accessor :Name, :DepartmentId
@@ -2172,7 +2168,7 @@ module TencentCloud
 
       # CreateUserGroup返回参数结构体
       class CreateUserGroupResponse < TencentCloud::Common::AbstractModel
-        # @param Id: 新建成功的用户组ID
+        # @param Id: <p>新建成功的用户组ID</p>
         # @type Id: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -2192,27 +2188,25 @@ module TencentCloud
 
       # CreateUser请求参数结构体
       class CreateUserRequest < TencentCloud::Common::AbstractModel
-        # @param UserName: 用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符
+        # @param UserName: <p>用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符</p>
         # @type UserName: String
-        # @param RealName: 用户姓名，最大长度20个字符，不能包含空白字符
+        # @param RealName: <p>用户姓名，最大长度20个字符，不能包含空白字符</p>
         # @type RealName: String
-        # @param Phone: 按照"国家地区代码|手机号"的格式输入，如: "+86|xxxxxxxx"。手机号和邮箱参数至少传一项
+        # @param Phone: <p>按照&quot;国家地区代码|手机号&quot;的格式输入，如: &quot;+86|xxxxxxxx&quot;。手机号和邮箱参数至少传一项</p>
         # @type Phone: String
-        # @param Email: 电子邮件。手机号和邮箱参数至少传一项
+        # @param Email: <p>电子邮件。手机号和邮箱参数至少传一项</p>
         # @type Email: String
-        # @param ValidateFrom: 用户生效时间，如:"2021-09-22T00:00:00+00:00"
-        # 生效、失效时间不填则用户长期有效
+        # @param ValidateFrom: <p>用户生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
         # @type ValidateFrom: String
-        # @param ValidateTo: 用户失效时间，如:"2021-09-23T00:00:00+00:00"
-        # 生效、失效时间不填则用户长期有效
+        # @param ValidateTo: <p>用户失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
         # @type ValidateTo: String
-        # @param GroupIdSet: 所属用户组ID集合
+        # @param GroupIdSet: <p>所属用户组ID集合</p>
         # @type GroupIdSet: Array
-        # @param AuthType: 认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0
+        # @param AuthType: <p>认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0</p>
         # @type AuthType: Integer
-        # @param ValidateTime: 访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问
+        # @param ValidateTime: <p>访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问</p>
         # @type ValidateTime: String
-        # @param DepartmentId: 所属部门ID，如：“1.2.3”
+        # @param DepartmentId: <p>所属部门ID，如：“1.2.3”</p>
         # @type DepartmentId: String
 
         attr_accessor :UserName, :RealName, :Phone, :Email, :ValidateFrom, :ValidateTo, :GroupIdSet, :AuthType, :ValidateTime, :DepartmentId
@@ -2246,7 +2240,7 @@ module TencentCloud
 
       # CreateUser返回参数结构体
       class CreateUserResponse < TencentCloud::Common::AbstractModel
-        # @param Id: 新建用户的ID
+        # @param Id: <p>新建用户的ID</p>
         # @type Id: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3028,31 +3022,31 @@ module TencentCloud
 
       # DescribeAcls请求参数结构体
       class DescribeAclsRequest < TencentCloud::Common::AbstractModel
-        # @param IdSet: 访问权限ID集合
+        # @param IdSet: <p>访问权限ID集合</p>
         # @type IdSet: Array
-        # @param Name: 访问权限名称，模糊查询，最长64字符
+        # @param Name: <p>访问权限名称，模糊查询，最长64字符</p>
         # @type Name: String
-        # @param Offset: 分页偏移位置，默认值为0
+        # @param Offset: <p>分页偏移位置，默认值为0</p>
         # @type Offset: Integer
-        # @param Limit: 每页条目数量，默认20，最大500
+        # @param Limit: <p>每页条目数量，默认20，最大500</p>
         # @type Limit: Integer
-        # @param Exact: 是否根据Name进行精确查询，默认值false
+        # @param Exact: <p>是否根据Name进行精确查询，默认值false</p>
         # @type Exact: Boolean
-        # @param AuthorizedUserIdSet: 有访问权限的用户ID集合
+        # @param AuthorizedUserIdSet: <p>有访问权限的用户ID集合</p>
         # @type AuthorizedUserIdSet: Array
-        # @param AuthorizedDeviceIdSet: 有访问权限的资产ID集合
+        # @param AuthorizedDeviceIdSet: <p>有访问权限的资产ID集合</p>
         # @type AuthorizedDeviceIdSet: Array
-        # @param AuthorizedAppAssetIdSet: 有访问权限的应用资产ID集合
+        # @param AuthorizedAppAssetIdSet: <p>有访问权限的应用资产ID集合</p>
         # @type AuthorizedAppAssetIdSet: Array
-        # @param Status: 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        # @param Status: <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
         # @type Status: Integer
-        # @param StatusSet: 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        # @param StatusSet: <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
         # @type StatusSet: Array
-        # @param DepartmentId: 部门ID，用于过滤属于某个部门的访问权限
+        # @param DepartmentId: <p>部门ID，用于过滤属于某个部门的访问权限</p>
         # @type DepartmentId: String
-        # @param ExactAccount: 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+        # @param ExactAccount: <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
         # @type ExactAccount: Boolean
-        # @param Filters: 过滤数组
+        # @param Filters: <p>过滤数组</p>
         # @type Filters: Array
 
         attr_accessor :IdSet, :Name, :Offset, :Limit, :Exact, :AuthorizedUserIdSet, :AuthorizedDeviceIdSet, :AuthorizedAppAssetIdSet, :Status, :StatusSet, :DepartmentId, :ExactAccount, :Filters
@@ -3099,9 +3093,9 @@ module TencentCloud
 
       # DescribeAcls返回参数结构体
       class DescribeAclsResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 访问权限总数
+        # @param TotalCount: <p>访问权限总数</p>
         # @type TotalCount: Integer
-        # @param AclSet: 访问权限列表
+        # @param AclSet: <p>访问权限列表</p>
         # @type AclSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3203,15 +3197,15 @@ module TencentCloud
 
       # DescribeChangePwdTaskDetail请求参数结构体
       class DescribeChangePwdTaskDetailRequest < TencentCloud::Common::AbstractModel
-        # @param OperationId: 改密任务Id
+        # @param OperationId: <p>改密任务Id</p>
         # @type OperationId: String
-        # @param DepartmentId: 所属部门ID，如：“1.2.3”
+        # @param DepartmentId: <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
         # @type DepartmentId: String
-        # @param Filters: 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+        # @param Filters: <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
         # @type Filters: Array
-        # @param Offset: 分页偏移位置，默认0
+        # @param Offset: <p>分页偏移位置，默认0</p>
         # @type Offset: Integer
-        # @param Limit: 每页条目。默认20
+        # @param Limit: <p>每页条目。默认20</p>
         # @type Limit: Integer
 
         attr_accessor :OperationId, :DepartmentId, :Filters, :Offset, :Limit
@@ -3242,9 +3236,9 @@ module TencentCloud
 
       # DescribeChangePwdTaskDetail返回参数结构体
       class DescribeChangePwdTaskDetailResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 总数
+        # @param TotalCount: <p>总数</p>
         # @type TotalCount: Integer
-        # @param Details: 任务详情
+        # @param Details: <p>任务详情</p>
         # @type Details: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3444,15 +3438,15 @@ module TencentCloud
 
       # DescribeDeviceAccounts请求参数结构体
       class DescribeDeviceAccountsRequest < TencentCloud::Common::AbstractModel
-        # @param IdSet: 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+        # @param IdSet: <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
         # @type IdSet: Array
-        # @param Account: 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+        # @param Account: <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
         # @type Account: String
-        # @param DeviceId: 主机ID，未使用IdSet时必须携带
+        # @param DeviceId: <p>主机ID，未使用IdSet时必须携带</p>
         # @type DeviceId: Integer
-        # @param Offset: 分页偏移位置，默认值为0
+        # @param Offset: <p>分页偏移位置，默认值为0</p>
         # @type Offset: Integer
-        # @param Limit: 每页条目数量，默认20
+        # @param Limit: <p>每页条目数量，默认20</p>
         # @type Limit: Integer
 
         attr_accessor :IdSet, :Account, :DeviceId, :Offset, :Limit
@@ -3476,9 +3470,9 @@ module TencentCloud
 
       # DescribeDeviceAccounts返回参数结构体
       class DescribeDeviceAccountsResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 记录总数
+        # @param TotalCount: <p>记录总数</p>
         # @type TotalCount: Integer
-        # @param DeviceAccountSet: 账号信息列表
+        # @param DeviceAccountSet: <p>账号信息列表</p>
         # @type DeviceAccountSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3796,7 +3790,7 @@ module TencentCloud
         # @type ResourceIdSet: Array
         # @param KindSet: <p>可提供按照多种类型过滤, 1 - Linux, 2 - Windows, 3 - MySQL, 4 - SQLServer</p>
         # @type KindSet: Array
-        # @param ManagedAccount: <p>资产是否包含托管账号。1，包含；0，不包含</p>
+        # @param ManagedAccount: <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
         # @type ManagedAccount: String
         # @param DepartmentId: <p>过滤条件，可按照部门ID进行过滤</p>
         # @type DepartmentId: String
@@ -3905,11 +3899,11 @@ module TencentCloud
 
       # DescribeDomains请求参数结构体
       class DescribeDomainsRequest < TencentCloud::Common::AbstractModel
-        # @param Limit: 每页条目数量，默认20，最大500
+        # @param Limit: <p>每页条目数量，默认20，最大500</p>
         # @type Limit: Integer
-        # @param Filters: 过滤数组
+        # @param Filters: <p>条件过滤</p>
         # @type Filters: Array
-        # @param Offset: 分页偏移位置，默认值为0
+        # @param Offset: <p>分页偏移位置，默认值为0</p>
         # @type Offset: Integer
 
         attr_accessor :Limit, :Filters, :Offset
@@ -3936,9 +3930,9 @@ module TencentCloud
 
       # DescribeDomains返回参数结构体
       class DescribeDomainsResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 网络域总数
+        # @param TotalCount: <p>网络域总数</p>
         # @type TotalCount: Integer
-        # @param DomainSet: 网络域列表
+        # @param DomainSet: <p>网络域列表</p>
         # @type DomainSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -4282,7 +4276,7 @@ module TencentCloud
       class DescribeResourcesRequest < TencentCloud::Common::AbstractModel
         # @param ApCode: <p>地域码, 如: ap-guangzhou</p>
         # @type ApCode: String
-        # @param VpcId: <p>按照堡垒机开通的 VPC 实例ID查询</p>
+        # @param VpcId: <p>堡垒机开通时指定的VPC ID</p>
         # @type VpcId: String
         # @param ResourceIds: <p>资源ID集合，当传入ID集合时忽略 ApCode 和 VpcId</p>
         # @type ResourceIds: Array
@@ -5188,23 +5182,23 @@ module TencentCloud
 
       # 网络域
       class Domain < TencentCloud::Common::AbstractModel
-        # @param Id: 自增id
+        # @param Id: <p>自增id</p>
         # @type Id: Integer
-        # @param DomainId: 网络域id
+        # @param DomainId: <p>网络域id</p>
         # @type DomainId: String
-        # @param DomainName: 网络域名称
+        # @param DomainName: <p>网络域名称</p>
         # @type DomainName: String
-        # @param ResourceId: 堡垒机id
+        # @param ResourceId: <p>堡垒机id</p>
         # @type ResourceId: String
-        # @param WhiteIpSet: ip，网段
+        # @param WhiteIpSet: <p>ip或网段</p><p>参数格式：ip：192.168.0.1；网段 192.168.0.0/24</p>
         # @type WhiteIpSet: Array
-        # @param Enabled: 是否启用  默认 1启用 0禁用
+        # @param Enabled: <p>是否启用  默认 1启用 0禁用</p>
         # @type Enabled: Integer
-        # @param Status: 状态 0-已断开  1-已连接
+        # @param Status: <p>状态 0-已断开  1-已连接</p>
         # @type Status: Integer
-        # @param CreateTime: 网络域创建时间
+        # @param CreateTime: <p>网络域创建时间</p>
         # @type CreateTime: String
-        # @param Default: 是否资源默认网络域 1-资源默认网络域 0-用户添加网络域
+        # @param Default: <p>是否资源默认网络域 1-资源默认网络域 0-用户添加网络域</p>
         # @type Default: Integer
 
         attr_accessor :Id, :DomainId, :DomainName, :ResourceId, :WhiteIpSet, :Enabled, :Status, :CreateTime, :Default
@@ -5302,7 +5296,7 @@ module TencentCloud
       class EnableIntranetAccessRequest < TencentCloud::Common::AbstractModel
         # @param ResourceId: <p>堡垒机实例id</p>
         # @type ResourceId: String
-        # @param VpcId: <p>开通内网访问的vpc id</p>
+        # @param VpcId: <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
         # @type VpcId: String
         # @param VpcName: <p>vpc名称</p>
         # @type VpcName: String
@@ -5630,46 +5624,46 @@ module TencentCloud
 
       # LDAP配置信息
       class LDAPSetting < TencentCloud::Common::AbstractModel
-        # @param Enable: 是否开启LDAP认证，false-不开启，true-开启
+        # @param Enable: <p>是否开启LDAP认证，false-不开启，true-开启</p>
         # @type Enable: Boolean
-        # @param Ip: 服务器地址
+        # @param Ip: <p>服务器地址</p>
         # @type Ip: String
-        # @param IpBackup: 备用服务器地址
+        # @param IpBackup: <p>备用服务器地址</p>
         # @type IpBackup: String
-        # @param Port: 服务端口
+        # @param Port: <p>服务端口</p>
         # @type Port: Integer
-        # @param EnableSSL: 是否开启SSL，false-不开启，true-开启
+        # @param EnableSSL: <p>是否开启SSL，false-不开启，true-开启</p>
         # @type EnableSSL: Boolean
-        # @param BaseDN: Base DN
+        # @param BaseDN: <p>Base DN</p>
         # @type BaseDN: String
-        # @param AdminAccount: 管理员账号
+        # @param AdminAccount: <p>管理员账号</p>
         # @type AdminAccount: String
-        # @param AttributeUser: 用户属性
+        # @param AttributeUser: <p>用户属性</p>
         # @type AttributeUser: String
-        # @param AttributeUserName: 用户名属性
+        # @param AttributeUserName: <p>用户名属性</p>
         # @type AttributeUserName: String
-        # @param AutoSync: 自动同步，false-不开启，true-开启
+        # @param AutoSync: <p>自动同步，false-不开启，true-开启</p>
         # @type AutoSync: Boolean
-        # @param Overwrite: 覆盖用户信息，false-不开启，true-开启
+        # @param Overwrite: <p>覆盖用户信息，false-不开启，true-开启</p>
         # @type Overwrite: Boolean
-        # @param SyncPeriod: 同步周期，30～60000之间的整数
+        # @param SyncPeriod: <p>同步周期，30～60000之间的整数</p>
         # @type SyncPeriod: Integer
-        # @param SyncAll: 是否同步全部，false-不开启，true-开启
+        # @param SyncAll: <p>是否同步全部，false-不开启，true-开启</p>
         # @type SyncAll: Boolean
-        # @param SyncUnitSet: 同步OU列表
+        # @param SyncUnitSet: <p>同步OU列表</p>
         # @type SyncUnitSet: Array
-        # @param AttributeUnit: 组织单元属性
+        # @param AttributeUnit: <p>组织单元属性</p>
         # @type AttributeUnit: String
-        # @param AttributeRealName: 用户姓名属性
+        # @param AttributeRealName: <p>用户姓名属性</p>
         # @type AttributeRealName: String
-        # @param AttributePhone: 手机号属性
+        # @param AttributePhone: <p>手机号属性</p>
         # @type AttributePhone: String
-        # @param AttributeEmail: 邮箱属性
+        # @param AttributeEmail: <p>邮箱属性</p>
         # @type AttributeEmail: String
-        # @param ResourceId: 请求LDAP服务的堡垒机实例
+        # @param ResourceId: <p>请求LDAP服务的堡垒机实例</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceId: String
-        # @param DomainId: 网络域Id
+        # @param DomainId: <p>网络域Id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DomainId: String
 
@@ -5724,17 +5718,17 @@ module TencentCloud
 
       # 登录日志
       class LoginEvent < TencentCloud::Common::AbstractModel
-        # @param UserName: 用户名
+        # @param UserName: <p>用户名</p>
         # @type UserName: String
-        # @param RealName: 姓名
+        # @param RealName: <p>姓名</p>
         # @type RealName: String
-        # @param Time: 操作时间
+        # @param Time: <p>操作时间</p>
         # @type Time: String
-        # @param SourceIp: 来源IP
+        # @param SourceIp: <p>来源IP</p>
         # @type SourceIp: String
-        # @param Entry: 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+        # @param Entry: <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
         # @type Entry: Integer
-        # @param Result: 操作结果，1-成功，2-失败
+        # @param Result: <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
         # @type Result: Integer
 
         attr_accessor :UserName, :RealName, :Time, :SourceIp, :Entry, :Result
@@ -5796,7 +5790,7 @@ module TencentCloud
 
       # ModifyAccessWhiteListAutoStatus请求参数结构体
       class ModifyAccessWhiteListAutoStatusRequest < TencentCloud::Common::AbstractModel
-        # @param AllowAuto: true：放开自动添加IP；false：不放开自动添加IP
+        # @param AllowAuto: <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
         # @type AllowAuto: Boolean
 
         attr_accessor :AllowAuto
@@ -5900,69 +5894,67 @@ module TencentCloud
 
       # ModifyAcl请求参数结构体
       class ModifyAclRequest < TencentCloud::Common::AbstractModel
-        # @param Name: 访问权限名称，最大32字符，不能包含空白字符
+        # @param Name: <p>访问权限名称，最大32字符，不能包含空白字符</p>
         # @type Name: String
-        # @param AllowDiskRedirect: 是否开启磁盘映射
+        # @param AllowDiskRedirect: <p>是否开启磁盘映射</p>
         # @type AllowDiskRedirect: Boolean
-        # @param AllowAnyAccount: 是否允许任意账号登录
+        # @param AllowAnyAccount: <p>是否允许任意账号登录</p>
         # @type AllowAnyAccount: Boolean
-        # @param Id: 访问权限ID
+        # @param Id: <p>访问权限ID</p>
         # @type Id: Integer
-        # @param AllowClipFileUp: 是否开启剪贴板文件上行，不传时默认为false
+        # @param AllowClipFileUp: <p>是否开启剪贴板文件上行，不传时默认为false</p>
         # @type AllowClipFileUp: Boolean
-        # @param AllowClipFileDown: 是否开启剪贴板文件下行，不传时默认为false
+        # @param AllowClipFileDown: <p>是否开启剪贴板文件下行，不传时默认为false</p>
         # @type AllowClipFileDown: Boolean
-        # @param AllowClipTextUp: 是否开启剪贴板文本（含图片）上行，不传时默认为false
+        # @param AllowClipTextUp: <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
         # @type AllowClipTextUp: Boolean
-        # @param AllowClipTextDown: 是否开启剪贴板文本（含图片）下行，不传时默认为false
+        # @param AllowClipTextDown: <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
         # @type AllowClipTextDown: Boolean
-        # @param AllowFileUp: 是否开启文件传输上传，不传时默认为false
+        # @param AllowFileUp: <p>是否开启文件传输上传，不传时默认为false</p>
         # @type AllowFileUp: Boolean
-        # @param MaxFileUpSize: 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+        # @param MaxFileUpSize: <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
         # @type MaxFileUpSize: Integer
-        # @param AllowFileDown: 是否开启文件传输下载，不传时默认为false
+        # @param AllowFileDown: <p>是否开启文件传输下载，不传时默认为false</p>
         # @type AllowFileDown: Boolean
-        # @param MaxFileDownSize: 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+        # @param MaxFileDownSize: <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
         # @type MaxFileDownSize: Integer
-        # @param UserIdSet: 关联的用户ID
+        # @param UserIdSet: <p>关联的用户ID</p>
         # @type UserIdSet: Array
-        # @param UserGroupIdSet: 关联的用户组ID
+        # @param UserGroupIdSet: <p>关联的用户组ID</p>
         # @type UserGroupIdSet: Array
-        # @param DeviceIdSet: 关联的资产ID
+        # @param DeviceIdSet: <p>关联的资产ID</p>
         # @type DeviceIdSet: Array
-        # @param AppAssetIdSet: 关联的应用资产ID集合，不传时表示不选择任何应用资产
+        # @param AppAssetIdSet: <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
         # @type AppAssetIdSet: Array
-        # @param DeviceGroupIdSet: 关联的资产组ID，不传时表示不选择任何资产组
+        # @param DeviceGroupIdSet: <p>关联的资产组ID，不传时表示不选择任何资产组</p>
         # @type DeviceGroupIdSet: Array
-        # @param AccountSet: 关联的资产账号，不传时表示不选择任何资产账号
+        # @param AccountSet: <p>关联的资产账号，不传时表示不选择任何资产账号</p>
         # @type AccountSet: Array
-        # @param CmdTemplateIdSet: 关联的高危命令模板ID，不传时表示不选择任何模板
+        # @param CmdTemplateIdSet: <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
         # @type CmdTemplateIdSet: Array
-        # @param ACTemplateIdSet: 关联高危DB模板ID，不传时表示不选择任何模板
+        # @param ACTemplateIdSet: <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
         # @type ACTemplateIdSet: Array
-        # @param AllowDiskFileUp: 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+        # @param AllowDiskFileUp: <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
         # @type AllowDiskFileUp: Boolean
-        # @param AllowDiskFileDown: 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+        # @param AllowDiskFileDown: <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
         # @type AllowDiskFileDown: Boolean
-        # @param AllowShellFileUp: 是否开启rz sz文件上传，不传时默认为false
+        # @param AllowShellFileUp: <p>是否开启rz sz文件上传，不传时默认为false</p>
         # @type AllowShellFileUp: Boolean
-        # @param AllowShellFileDown: 是否开启rz sz文件下载，不传时默认为false
+        # @param AllowShellFileDown: <p>是否开启rz sz文件下载，不传时默认为false</p>
         # @type AllowShellFileDown: Boolean
-        # @param AllowFileDel: 是否开启 SFTP 文件删除，不传时默认为false
+        # @param AllowFileDel: <p>是否开启 SFTP 文件删除，不传时默认为false</p>
         # @type AllowFileDel: Boolean
-        # @param ValidateFrom: 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-        # 生效、失效时间不填则访问权限长期有效
+        # @param ValidateFrom: <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         # @type ValidateFrom: String
-        # @param ValidateTo: 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-        # 生效、失效时间不填则访问权限长期有效
+        # @param ValidateTo: <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         # @type ValidateTo: String
-        # @param DepartmentId: 权限所属部门的ID，如：1.2.3
+        # @param DepartmentId: <p>权限所属部门的ID，如：1.2.3</p>
         # @type DepartmentId: String
-        # @param AllowAccessCredential: 是否允许使用访问串，不传时默认为true
+        # @param AllowAccessCredential: <p>是否允许使用访问串，不传时默认为true</p>
         # @type AllowAccessCredential: Boolean
-        # @param AllowKeyboardLogger: 是否允许键盘记录，不传时默认为false
+        # @param AllowKeyboardLogger: <p>是否允许键盘记录，不传时默认为false</p>
         # @type AllowKeyboardLogger: Boolean
-        # @param MaxAccessCredentialDuration: 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+        # @param MaxAccessCredentialDuration: <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
         # @type MaxAccessCredentialDuration: Integer
 
         attr_accessor :Name, :AllowDiskRedirect, :AllowAnyAccount, :Id, :AllowClipFileUp, :AllowClipFileDown, :AllowClipTextUp, :AllowClipTextDown, :AllowFileUp, :MaxFileUpSize, :AllowFileDown, :MaxFileDownSize, :UserIdSet, :UserGroupIdSet, :DeviceIdSet, :AppAssetIdSet, :DeviceGroupIdSet, :AccountSet, :CmdTemplateIdSet, :ACTemplateIdSet, :AllowDiskFileUp, :AllowDiskFileDown, :AllowShellFileUp, :AllowShellFileDown, :AllowFileDel, :ValidateFrom, :ValidateTo, :DepartmentId, :AllowAccessCredential, :AllowKeyboardLogger, :MaxAccessCredentialDuration
@@ -6413,7 +6405,7 @@ module TencentCloud
         # @type AutoSync: Boolean
         # @param Overwrite: <p>覆盖用户信息，false-不开启，true-开启</p>
         # @type Overwrite: Boolean
-        # @param SyncPeriod: <p>同步周期，30～60000之间的整数</p>
+        # @param SyncPeriod: <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
         # @type SyncPeriod: Integer
         # @param SyncAll: <p>是否同步全部，false-不开启，true-开启</p>
         # @type SyncAll: Boolean
@@ -6983,23 +6975,23 @@ module TencentCloud
 
       # 运维任务信息
       class OperationTask < TencentCloud::Common::AbstractModel
-        # @param Id: 运维任务主键ID
+        # @param Id: <p>运维任务主键ID</p>
         # @type Id: Integer
-        # @param OperationId: 运维任务ID
+        # @param OperationId: <p>运维任务ID</p>
         # @type OperationId: String
-        # @param Name: 运维任务名称
+        # @param Name: <p>运维任务名称</p>
         # @type Name: String
-        # @param UserName: 创建用户
+        # @param UserName: <p>创建用户</p>
         # @type UserName: String
-        # @param RealName: 运维人员姓名
+        # @param RealName: <p>运维人员姓名</p>
         # @type RealName: String
-        # @param Type: 任务类型，1 - 手工执行任务， 2 - 周期性任务
+        # @param Type: <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
         # @type Type: Integer
-        # @param Period: 周期性任务执行间隔，单位天
+        # @param Period: <p>周期性任务执行间隔时间</p><p>单位：天</p>
         # @type Period: Integer
-        # @param NextTime: 执行账户
+        # @param NextTime: <p>下次执行时间</p>
         # @type NextTime: String
-        # @param FirstTime: 下一次执行时间
+        # @param FirstTime: <p>首次执行时间</p>
         # @type FirstTime: String
 
         attr_accessor :Id, :OperationId, :Name, :UserName, :RealName, :Type, :Period, :NextTime, :FirstTime
@@ -7611,9 +7603,9 @@ module TencentCloud
 
       # 立即执行改密任务的入参
       class RunChangePwdTaskDetail < TencentCloud::Common::AbstractModel
-        # @param DeviceId: 资产id
+        # @param DeviceId: <p>资产id</p>
         # @type DeviceId: Integer
-        # @param Account: 资产账号
+        # @param Account: <p>资产账号</p>
         # @type Account: String
 
         attr_accessor :DeviceId, :Account
@@ -7972,7 +7964,7 @@ module TencentCloud
         # @type DeviceDepartmentId: String
         # @param DeviceDepartmentName: <p>设备部门名称</p>
         # @type DeviceDepartmentName: String
-        # @param Size: <p>会话大小</p>
+        # @param Size: <p>会话大小</p><p>单位：Byte</p>
         # @type Size: Integer
         # @param SignValue: <p>签名值</p>
         # @type SignValue: String
@@ -8036,7 +8028,7 @@ module TencentCloud
 
       # SearchFileBySid请求参数结构体
       class SearchFileBySidRequest < TencentCloud::Common::AbstractModel
-        # @param Sid: <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+        # @param Sid: <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
         # @type Sid: String
         # @param AuditLog: <p>是否创建审计日志,通过查看按钮调用时为true,其他为false</p>
         # @type AuditLog: Boolean
@@ -8138,7 +8130,7 @@ module TencentCloud
         # @type FileCurr: String
         # @param FileNew: <p>method为重命名、移动文件时代表移动后的新位置.其他情况为null</p>
         # @type FileNew: String
-        # @param Size: <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+        # @param Size: <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
         # @type Size: Integer
         # @param Action: <p>堡垒机拦截情况, 1-已放行，  2-已阻断</p>
         # @type Action: Integer
@@ -8327,7 +8319,7 @@ module TencentCloud
         # @type FromIp: String
         # @param Protocol: <p>协议</p>
         # @type Protocol: String
-        # @param Size: <p>文件大小</p>
+        # @param Size: <p>文件大小</p><p>单位：Byte</p>
         # @type Size: Integer
         # @param ConfirmTime: <p>复核时间</p>
         # @type ConfirmTime: String
@@ -8474,43 +8466,43 @@ module TencentCloud
 
       # SearchSession请求参数结构体
       class SearchSessionRequest < TencentCloud::Common::AbstractModel
-        # @param PrivateIp: 内部Ip
+        # @param PrivateIp: <p>内部Ip</p>
         # @type PrivateIp: String
-        # @param PublicIp: 外部Ip
+        # @param PublicIp: <p>外部Ip</p>
         # @type PublicIp: String
-        # @param UserName: 用户名，长度不超过20
+        # @param UserName: <p>用户名，长度不超过20</p>
         # @type UserName: String
-        # @param Account: 账号，长度不超过64
+        # @param Account: <p>账号，长度不超过64</p>
         # @type Account: String
-        # @param FromIp: 来源Ip
+        # @param FromIp: <p>来源Ip</p>
         # @type FromIp: String
-        # @param StartTime: 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+        # @param StartTime: <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
         # @type StartTime: String
-        # @param EndTime: 搜索区间的结束时间
+        # @param EndTime: <p>搜索区间的结束时间</p>
         # @type EndTime: String
-        # @param Kind: 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+        # @param Kind: <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
         # @type Kind: Integer
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Limit: 分页的页内记录数，默认为20，最大200
+        # @param Limit: <p>分页的页内记录数，默认为20，最大200</p>
         # @type Limit: Integer
-        # @param RealName: 姓名，长度不超过20
+        # @param RealName: <p>姓名，长度不超过20</p>
         # @type RealName: String
-        # @param DeviceName: 主机名，长度不超过64
+        # @param DeviceName: <p>主机名，长度不超过64</p>
         # @type DeviceName: String
-        # @param Status: 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+        # @param Status: <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
         # @type Status: Integer
-        # @param StatusSet: 状态，1为活跃，2为结束，3为强制离线
+        # @param StatusSet: <p>状态，1为活跃，2为结束，3为强制离线</p>
         # @type StatusSet: Array
-        # @param Id: 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+        # @param Id: <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
         # @type Id: String
-        # @param AppAssetKindSet: 应用资产类型, 1-web
+        # @param AppAssetKindSet: <p>应用资产类型, 1-web</p>
         # @type AppAssetKindSet: Array
-        # @param AppAssetUrl: 应用资产Url
+        # @param AppAssetUrl: <p>应用资产Url</p>
         # @type AppAssetUrl: String
-        # @param DeviceKind: 资产类型
+        # @param DeviceKind: <p>资产类型</p>
         # @type DeviceKind: String
-        # @param DeviceKindSet: 资产类型 Linux, EKS,TKE
+        # @param DeviceKindSet: <p>资产类型 Linux, EKS,TKE</p>
         # @type DeviceKindSet: Array
 
         attr_accessor :PrivateIp, :PublicIp, :UserName, :Account, :FromIp, :StartTime, :EndTime, :Kind, :Offset, :Limit, :RealName, :DeviceName, :Status, :StatusSet, :Id, :AppAssetKindSet, :AppAssetUrl, :DeviceKind, :DeviceKindSet
@@ -8562,9 +8554,9 @@ module TencentCloud
 
       # SearchSession返回参数结构体
       class SearchSessionResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 记录数
+        # @param TotalCount: <p>记录数</p>
         # @type TotalCount: Integer
-        # @param SessionSet: 会话信息列表
+        # @param SessionSet: <p>会话信息列表</p>
         # @type SessionSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -8811,63 +8803,63 @@ module TencentCloud
 
       # 搜索字符或图形会话时返回的SessionResul结构体
       class SessionResult < TencentCloud::Common::AbstractModel
-        # @param UserName: 用户名
+        # @param UserName: <p>用户名</p>
         # @type UserName: String
-        # @param RealName: 姓名
+        # @param RealName: <p>姓名</p>
         # @type RealName: String
-        # @param Account: 主机账号
+        # @param Account: <p>主机账号</p>
         # @type Account: String
-        # @param StartTime: 开始时间
+        # @param StartTime: <p>开始时间</p>
         # @type StartTime: String
-        # @param EndTime: 结束时间
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: String
-        # @param Size: 会话大小
+        # @param Size: <p>会话大小</p><p>单位：Byte</p>
         # @type Size: Integer
-        # @param InstanceId: 设备ID
+        # @param InstanceId: <p>设备ID</p>
         # @type InstanceId: String
-        # @param DeviceName: 设备名
+        # @param DeviceName: <p>设备名</p>
         # @type DeviceName: String
-        # @param PrivateIp: 内部Ip
+        # @param PrivateIp: <p>内部Ip</p>
         # @type PrivateIp: String
-        # @param PublicIp: 外部Ip
+        # @param PublicIp: <p>外部Ip</p>
         # @type PublicIp: String
-        # @param FromIp: 来源Ip
+        # @param FromIp: <p>来源Ip</p>
         # @type FromIp: String
-        # @param Duration: 会话持续时长
+        # @param Duration: <p>会话持续时长</p><p>单位：秒</p>
         # @type Duration: Float
-        # @param Count: 该会话内命令数量 ，搜索图形会话时该字段无意义
+        # @param Count: <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
         # @type Count: Integer
-        # @param DangerCount: 该会话内高危命令数，搜索图形时该字段无意义
+        # @param DangerCount: <p>该会话内高危命令数，搜索图形时该字段无意义</p>
         # @type DangerCount: Integer
-        # @param Status: 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+        # @param Status: <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
         # @type Status: Integer
-        # @param Id: 会话Id
+        # @param Id: <p>会话Id</p>
         # @type Id: String
-        # @param ApCode: 设备所属的地域
+        # @param ApCode: <p>设备所属的地域</p>
         # @type ApCode: String
-        # @param Protocol: 会话协议
+        # @param Protocol: <p>会话协议</p>
         # @type Protocol: String
-        # @param AppAssetKind: 应用资产类型：1-web
+        # @param AppAssetKind: <p>应用资产类型：1-web</p>
         # @type AppAssetKind: Integer
-        # @param AppAssetUrl: 应用资产url
+        # @param AppAssetUrl: <p>应用资产url</p>
         # @type AppAssetUrl: String
-        # @param ReplayType: 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+        # @param ReplayType: <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
         # @type ReplayType: Integer
-        # @param DeviceKind: 会话资产类型
+        # @param DeviceKind: <p>会话资产类型</p>
         # @type DeviceKind: String
-        # @param Namespace: K8S集群命名空间
+        # @param Namespace: <p>K8S集群命名空间</p>
         # @type Namespace: String
-        # @param Workload: K8S集群工作负载
+        # @param Workload: <p>K8S集群工作负载</p>
         # @type Workload: String
-        # @param PodName: K8S集群容器名称
+        # @param PodName: <p>K8S集群容器名称</p>
         # @type PodName: String
-        # @param Mode: 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+        # @param Mode: <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
         # @type Mode: Integer
-        # @param DisableMonitor: 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+        # @param DisableMonitor: <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
         # @type DisableMonitor: Integer
-        # @param RealTimeBandwidthIn: 实时入带宽，单位Mbps
+        # @param RealTimeBandwidthIn: <p>实时入带宽，单位Mbps</p>
         # @type RealTimeBandwidthIn: Float
-        # @param RealTimeBandwidthOut: 实时出带宽，单位Mbps
+        # @param RealTimeBandwidthOut: <p>实时出带宽，单位Mbps</p>
         # @type RealTimeBandwidthOut: Float
 
         attr_accessor :UserName, :RealName, :Account, :StartTime, :EndTime, :Size, :InstanceId, :DeviceName, :PrivateIp, :PublicIp, :FromIp, :Duration, :Count, :DangerCount, :Status, :Id, :ApCode, :Protocol, :AppAssetKind, :AppAssetUrl, :ReplayType, :DeviceKind, :Namespace, :Workload, :PodName, :Mode, :DisableMonitor, :RealTimeBandwidthIn, :RealTimeBandwidthOut

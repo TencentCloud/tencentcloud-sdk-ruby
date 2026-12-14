@@ -18823,7 +18823,7 @@ module TencentCloud
 
       # DescribeTaskDetail返回参数结构体
       class DescribeTaskDetailResponse < TencentCloud::Common::AbstractModel
-        # @param TaskType: <p>任务类型，取值：<li>Procedure：视频处理任务；</li><li>EditMedia：视频编辑任务；</li><li>SplitMedia：视频拆条任务；</li><li>ComposeMedia：制作媒体文件任务；</li><li>WechatPublish：微信发布任务；</li><li>WechatMiniProgramPublish：微信小程序视频发布任务；</li><li>PullUpload：拉取上传媒体文件任务；</li><li>FastClipMedia：快速剪辑任务；</li><li>RemoveWatermarkTask：智能去除水印任务；</li><li>DescribeFileAttributesTask：获取文件属性任务；</li><li>RebuildMedia：音画质重生任务（不推荐使用）；</li><li>ReviewAudioVideo：音视频审核任务；</li><li>ExtractTraceWatermark：提取溯源水印任务；</li><li>ExtractCopyRightWatermark：提取版权水印任务；</li><li>QualityInspect：音画质检测任务；</li><li>QualityEnhance：音画质重生任务；</li><li>ComplexAdaptiveDynamicStreaming：复杂自适应码流任务；</li><li>ProcessMediaByMPS：MPS 视频处理任务；</li><li>AigcImageTask：AIGC 生图任务；</li><li>SceneAigcImageTask：场景化 AIGC 生图任务；</li><li>AigcVideoTask：AIGC 生视频任务；</li><li>AigcAudioTask：AIGC 生音频任务；</li><li>ImportMediaKnowledge：导入媒体知识任务。</li><li>SceneAigcVideoTask：场景化 AIGC 生视频任务；</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> CreateAigcAdvancedCustomElement：创建自定义主体任务</li><li>CreateAigcCustomVoice：创建自定义音色任务</li><li>CreateAigcSubject：创建主体任务</li><li>AigcVideoRedrawTask：AIGC 视频转绘任务</li><li>CreateAigcAudioClone：AIGC 声音复刻任务</li><li>DescribeAigcFaceInfoAsync：异步获取 AIGC 人脸信息任务</li><li>WandAsrTask：WAND 语音识别</li><li>AigcHunyuan3DTask：AIGC 混元 3D 任务</li><li>DesignVoiceAsync：音色设计</li><li>CloneVoiceAsync：音色克隆</li><li>TextToSpeechAsync：语音生成</li><li>VideoDubbingAsync：视频翻译配音</li><li>VideoDepthEstimation: 视频深度估计任务</li></p>
+        # @param TaskType: <p>任务类型，取值：<li>Procedure：视频处理任务；</li><li>EditMedia：视频编辑任务；</li><li>SplitMedia：视频拆条任务；</li><li>ComposeMedia：制作媒体文件任务；</li><li>WechatPublish：微信发布任务；</li><li>WechatMiniProgramPublish：微信小程序视频发布任务；</li><li>PullUpload：拉取上传媒体文件任务；</li><li>FastClipMedia：快速剪辑任务；</li><li>RemoveWatermarkTask：智能去除水印任务；</li><li>DescribeFileAttributesTask：获取文件属性任务；</li><li>RebuildMedia：音画质重生任务（不推荐使用）；</li><li>ReviewAudioVideo：音视频审核任务；</li><li>ExtractTraceWatermark：提取溯源水印任务；</li><li>ExtractCopyRightWatermark：提取版权水印任务；</li><li>QualityInspect：音画质检测任务；</li><li>QualityEnhance：音画质重生任务；</li><li>ComplexAdaptiveDynamicStreaming：复杂自适应码流任务；</li><li>ProcessMediaByMPS：MPS 视频处理任务；</li><li>AigcImageTask：AIGC 生图任务；</li><li>SceneAigcImageTask：场景化 AIGC 生图任务；</li><li>AigcVideoTask：AIGC 生视频任务；</li><li>AigcAudioTask：AIGC 生音频任务；</li><li>ImportMediaKnowledge：导入媒体知识任务。</li><li>SceneAigcVideoTask：场景化 AIGC 生视频任务；</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> ExtractBlindWatermark：提取数字水印任务。</li><li> CreateAigcAdvancedCustomElement：创建自定义主体任务</li><li>CreateAigcCustomVoice：创建自定义音色任务</li><li>CreateAigcSubject：创建主体任务</li><li>AigcVideoRedrawTask：AIGC 视频转绘任务</li><li>CreateAigcAudioClone：AIGC 声音复刻任务</li><li>DescribeAigcFaceInfoAsync：异步获取 AIGC 人脸信息任务</li><li>WandAsrTask：WAND 语音识别</li><li>AigcHunyuan3DTask：AIGC 混元 3D 任务</li><li>DesignVoiceAsync：音色设计</li><li>CloneVoiceAsync：音色克隆</li><li>TextToSpeechAsync：语音生成</li><li>VideoDubbingAsync：视频翻译配音</li><li>VideoDepthEstimation: 视频深度估计任务</li><li>VideoCharacterSwap: 视频人物重建任务</li><li>VideoFaceSwap: 视频形象重建任务</li></p>
         # @type TaskType: String
         # @param Status: <p>任务状态，取值：</p><li>WAITING：等待中；</li><li>PROCESSING：处理中；</li><li>FINISH：已完成；</li><li>ABORTED：已终止。</li>
         # @type Status: String
@@ -18947,12 +18947,16 @@ module TencentCloud
         # @type SearchMediaBySemanticsAsync: :class:`Tencentcloud::Vod.v20180717.models.SearchMediaBySemanticsAsync`
         # @param CloneViralTask: <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
         # @type CloneViralTask: :class:`Tencentcloud::Vod.v20180717.models.CloneViralTask`
+        # @param VideoFaceSwapTask: <p>视频形象重建任务信息，仅当 TaskType 为 VideoFaceSwap 时，该字段有值。</p>
+        # @type VideoFaceSwapTask: :class:`Tencentcloud::Vod.v20180717.models.VideoFaceSwap`
+        # @param VideoCharacterSwapTask: <p>视频人物重建任务信息，仅当 TaskType 为 VideoCharacterSwap 时，该字段有值。</p>
+        # @type VideoCharacterSwapTask: :class:`Tencentcloud::Vod.v20180717.models.VideoCharacterSwap`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TaskType, :Status, :CreateTime, :BeginProcessTime, :FinishTime, :ProcedureTask, :EditMediaTask, :WechatPublishTask, :ComposeMediaTask, :SplitMediaTask, :WechatMiniProgramPublishTask, :PullUploadTask, :TranscodeTask, :ConcatTask, :ClipTask, :CreateImageSpriteTask, :SnapshotByTimeOffsetTask, :RemoveWatermarkTask, :RebuildMediaTask, :ExtractTraceWatermarkTask, :ExtractCopyRightWatermarkTask, :ReviewAudioVideoTask, :ReduceMediaBitrateTask, :DescribeFileAttributesTask, :QualityInspectTask, :QualityEnhanceTask, :ComplexAdaptiveDynamicStreamingTask, :ProcessMediaByMPSTask, :AigcImageTask, :AigcVideoTask, :ImportMediaKnowledge, :SceneAigcImageTask, :SceneAigcVideoTask, :ProcessImageAsyncTask, :ExtractBlindWatermarkTask, :CreateAigcAdvancedCustomElementTask, :CreateAigcCustomVoiceTask, :CreateAigcSubjectTask, :AigcVideoRedrawTask, :AigcAudioTask, :CreateAigcAudioCloneTask, :DescribeAigcFaceInfoAsyncTask, :AigcHunyuan3DTask, :DesignVoiceAsyncTask, :CloneVoiceAsyncTask, :TextToSpeechAsyncTask, :VideoDubbingAsyncTask, :VideoDepthEstimationTask, :DNATask, :SearchMediaBySemanticsAsync, :CloneViralTask, :RequestId
+        attr_accessor :TaskType, :Status, :CreateTime, :BeginProcessTime, :FinishTime, :ProcedureTask, :EditMediaTask, :WechatPublishTask, :ComposeMediaTask, :SplitMediaTask, :WechatMiniProgramPublishTask, :PullUploadTask, :TranscodeTask, :ConcatTask, :ClipTask, :CreateImageSpriteTask, :SnapshotByTimeOffsetTask, :RemoveWatermarkTask, :RebuildMediaTask, :ExtractTraceWatermarkTask, :ExtractCopyRightWatermarkTask, :ReviewAudioVideoTask, :ReduceMediaBitrateTask, :DescribeFileAttributesTask, :QualityInspectTask, :QualityEnhanceTask, :ComplexAdaptiveDynamicStreamingTask, :ProcessMediaByMPSTask, :AigcImageTask, :AigcVideoTask, :ImportMediaKnowledge, :SceneAigcImageTask, :SceneAigcVideoTask, :ProcessImageAsyncTask, :ExtractBlindWatermarkTask, :CreateAigcAdvancedCustomElementTask, :CreateAigcCustomVoiceTask, :CreateAigcSubjectTask, :AigcVideoRedrawTask, :AigcAudioTask, :CreateAigcAudioCloneTask, :DescribeAigcFaceInfoAsyncTask, :AigcHunyuan3DTask, :DesignVoiceAsyncTask, :CloneVoiceAsyncTask, :TextToSpeechAsyncTask, :VideoDubbingAsyncTask, :VideoDepthEstimationTask, :DNATask, :SearchMediaBySemanticsAsync, :CloneViralTask, :VideoFaceSwapTask, :VideoCharacterSwapTask, :RequestId
 
-        def initialize(tasktype=nil, status=nil, createtime=nil, beginprocesstime=nil, finishtime=nil, proceduretask=nil, editmediatask=nil, wechatpublishtask=nil, composemediatask=nil, splitmediatask=nil, wechatminiprogrampublishtask=nil, pulluploadtask=nil, transcodetask=nil, concattask=nil, cliptask=nil, createimagespritetask=nil, snapshotbytimeoffsettask=nil, removewatermarktask=nil, rebuildmediatask=nil, extracttracewatermarktask=nil, extractcopyrightwatermarktask=nil, reviewaudiovideotask=nil, reducemediabitratetask=nil, describefileattributestask=nil, qualityinspecttask=nil, qualityenhancetask=nil, complexadaptivedynamicstreamingtask=nil, processmediabympstask=nil, aigcimagetask=nil, aigcvideotask=nil, importmediaknowledge=nil, sceneaigcimagetask=nil, sceneaigcvideotask=nil, processimageasynctask=nil, extractblindwatermarktask=nil, createaigcadvancedcustomelementtask=nil, createaigccustomvoicetask=nil, createaigcsubjecttask=nil, aigcvideoredrawtask=nil, aigcaudiotask=nil, createaigcaudioclonetask=nil, describeaigcfaceinfoasynctask=nil, aigchunyuan3dtask=nil, designvoiceasynctask=nil, clonevoiceasynctask=nil, texttospeechasynctask=nil, videodubbingasynctask=nil, videodepthestimationtask=nil, dnatask=nil, searchmediabysemanticsasync=nil, cloneviraltask=nil, requestid=nil)
+        def initialize(tasktype=nil, status=nil, createtime=nil, beginprocesstime=nil, finishtime=nil, proceduretask=nil, editmediatask=nil, wechatpublishtask=nil, composemediatask=nil, splitmediatask=nil, wechatminiprogrampublishtask=nil, pulluploadtask=nil, transcodetask=nil, concattask=nil, cliptask=nil, createimagespritetask=nil, snapshotbytimeoffsettask=nil, removewatermarktask=nil, rebuildmediatask=nil, extracttracewatermarktask=nil, extractcopyrightwatermarktask=nil, reviewaudiovideotask=nil, reducemediabitratetask=nil, describefileattributestask=nil, qualityinspecttask=nil, qualityenhancetask=nil, complexadaptivedynamicstreamingtask=nil, processmediabympstask=nil, aigcimagetask=nil, aigcvideotask=nil, importmediaknowledge=nil, sceneaigcimagetask=nil, sceneaigcvideotask=nil, processimageasynctask=nil, extractblindwatermarktask=nil, createaigcadvancedcustomelementtask=nil, createaigccustomvoicetask=nil, createaigcsubjecttask=nil, aigcvideoredrawtask=nil, aigcaudiotask=nil, createaigcaudioclonetask=nil, describeaigcfaceinfoasynctask=nil, aigchunyuan3dtask=nil, designvoiceasynctask=nil, clonevoiceasynctask=nil, texttospeechasynctask=nil, videodubbingasynctask=nil, videodepthestimationtask=nil, dnatask=nil, searchmediabysemanticsasync=nil, cloneviraltask=nil, videofaceswaptask=nil, videocharacterswaptask=nil, requestid=nil)
           @TaskType = tasktype
           @Status = status
           @CreateTime = createtime
@@ -19004,6 +19008,8 @@ module TencentCloud
           @DNATask = dnatask
           @SearchMediaBySemanticsAsync = searchmediabysemanticsasync
           @CloneViralTask = cloneviraltask
+          @VideoFaceSwapTask = videofaceswaptask
+          @VideoCharacterSwapTask = videocharacterswaptask
           @RequestId = requestid
         end
 
@@ -19196,6 +19202,14 @@ module TencentCloud
           unless params['CloneViralTask'].nil?
             @CloneViralTask = CloneViralTask.new
             @CloneViralTask.deserialize(params['CloneViralTask'])
+          end
+          unless params['VideoFaceSwapTask'].nil?
+            @VideoFaceSwapTask = VideoFaceSwap.new
+            @VideoFaceSwapTask.deserialize(params['VideoFaceSwapTask'])
+          end
+          unless params['VideoCharacterSwapTask'].nil?
+            @VideoCharacterSwapTask = VideoCharacterSwap.new
+            @VideoCharacterSwapTask.deserialize(params['VideoCharacterSwapTask'])
           end
           @RequestId = params['RequestId']
         end
@@ -21772,6 +21786,26 @@ module TencentCloud
               @OutputFile << facerecognitionoutputfileinfo_tmp
             end
           end
+        end
+      end
+
+      # 视频形象信息
+      class FaceSwapPerson < TencentCloud::Common::AbstractModel
+        # @param SrcImages: <p>源人脸数组。需输入该人物的全部参考图（同一个人的不同角度/表情）。</p>
+        # @type SrcImages: Array
+        # @param DstImage: <p>目标人脸图。</p>
+        # @type DstImage: String
+
+        attr_accessor :SrcImages, :DstImage
+
+        def initialize(srcimages=nil, dstimage=nil)
+          @SrcImages = srcimages
+          @DstImage = dstimage
+        end
+
+        def deserialize(params)
+          @SrcImages = params['SrcImages']
+          @DstImage = params['DstImage']
         end
       end
 
@@ -40497,6 +40531,189 @@ module TencentCloud
         end
       end
 
+      # 视频人物重建任务信息。
+      class VideoCharacterSwap < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID。</p>
+        # @type TaskId: String
+        # @param Status: <p>任务状态。</p><p>枚举值：</p><ul><li>PROCESSING： 处理中。</li><li>FINISH： 已完成。</li></ul>
+        # @type Status: String
+        # @param ErrCode: <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+        # @type ErrCode: Integer
+        # @param ErrCodeExt: <p>扩展错误码。空字符串表示成功，其它值表示失败。</p>
+        # @type ErrCodeExt: String
+        # @param Message: <p>错误信息。</p>
+        # @type Message: String
+        # @param Progress: <p>任务进度，取值范围 [0-100] 。</p>
+        # @type Progress: Integer
+        # @param Input: <p>视频人物重建任务输入。</p>
+        # @type Input: :class:`Tencentcloud::Vod.v20180717.models.VideoCharacterSwapInput`
+        # @param Output: <p>视频人物重建任务输出。</p>
+        # @type Output: :class:`Tencentcloud::Vod.v20180717.models.VideoCharacterSwapOutput`
+        # @param SessionId: <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        # @type SessionId: String
+        # @param SessionContext: <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+        # @type SessionContext: String
+
+        attr_accessor :TaskId, :Status, :ErrCode, :ErrCodeExt, :Message, :Progress, :Input, :Output, :SessionId, :SessionContext
+
+        def initialize(taskid=nil, status=nil, errcode=nil, errcodeext=nil, message=nil, progress=nil, input=nil, output=nil, sessionid=nil, sessioncontext=nil)
+          @TaskId = taskid
+          @Status = status
+          @ErrCode = errcode
+          @ErrCodeExt = errcodeext
+          @Message = message
+          @Progress = progress
+          @Input = input
+          @Output = output
+          @SessionId = sessionid
+          @SessionContext = sessioncontext
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Status = params['Status']
+          @ErrCode = params['ErrCode']
+          @ErrCodeExt = params['ErrCodeExt']
+          @Message = params['Message']
+          @Progress = params['Progress']
+          unless params['Input'].nil?
+            @Input = VideoCharacterSwapInput.new
+            @Input.deserialize(params['Input'])
+          end
+          unless params['Output'].nil?
+            @Output = VideoCharacterSwapOutput.new
+            @Output.deserialize(params['Output'])
+          end
+          @SessionId = params['SessionId']
+          @SessionContext = params['SessionContext']
+        end
+      end
+
+      # 视频人物重建任务输入。
+      class VideoCharacterSwapInput < TencentCloud::Common::AbstractModel
+        # @param Url: <p>需编辑的输入视频 URL。</p>
+        # @type Url: String
+        # @param CharacterUrl: <p>新角色图片 URL。</p>
+        # @type CharacterUrl: String
+        # @param OutputConfig: <p>视频任务重建任务输出配置。</p>
+        # @type OutputConfig: :class:`Tencentcloud::Vod.v20180717.models.VideoCharacterSwapOutputConfig`
+
+        attr_accessor :Url, :CharacterUrl, :OutputConfig
+
+        def initialize(url=nil, characterurl=nil, outputconfig=nil)
+          @Url = url
+          @CharacterUrl = characterurl
+          @OutputConfig = outputconfig
+        end
+
+        def deserialize(params)
+          @Url = params['Url']
+          @CharacterUrl = params['CharacterUrl']
+          unless params['OutputConfig'].nil?
+            @OutputConfig = VideoCharacterSwapOutputConfig.new
+            @OutputConfig.deserialize(params['OutputConfig'])
+          end
+        end
+      end
+
+      # 视频人物重建任务输出
+      class VideoCharacterSwapOutput < TencentCloud::Common::AbstractModel
+        # @param FileInfos: <p>视频任务重建任务输出文件信息。</p>
+        # @type FileInfos: Array
+
+        attr_accessor :FileInfos
+
+        def initialize(fileinfos=nil)
+          @FileInfos = fileinfos
+        end
+
+        def deserialize(params)
+          unless params['FileInfos'].nil?
+            @FileInfos = []
+            params['FileInfos'].each do |i|
+              videocharacterswapoutputfileinfo_tmp = VideoCharacterSwapOutputFileInfo.new
+              videocharacterswapoutputfileinfo_tmp.deserialize(i)
+              @FileInfos << videocharacterswapoutputfileinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 视频人物重建任务输出配置信息。
+      class VideoCharacterSwapOutputConfig < TencentCloud::Common::AbstractModel
+        # @param StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        # @type StorageMode: String
+        # @param MediaName: <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        # @type MediaName: String
+        # @param ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        # @type ClassId: Integer
+        # @param ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        # @type ExpireTime: String
+
+        attr_accessor :StorageMode, :MediaName, :ClassId, :ExpireTime
+
+        def initialize(storagemode=nil, medianame=nil, classid=nil, expiretime=nil)
+          @StorageMode = storagemode
+          @MediaName = medianame
+          @ClassId = classid
+          @ExpireTime = expiretime
+        end
+
+        def deserialize(params)
+          @StorageMode = params['StorageMode']
+          @MediaName = params['MediaName']
+          @ClassId = params['ClassId']
+          @ExpireTime = params['ExpireTime']
+        end
+      end
+
+      # 视频人物重建任务输出文件信息
+      class VideoCharacterSwapOutputFileInfo < TencentCloud::Common::AbstractModel
+        # @param StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Permanent： 永久存储。</li><li>Temporary： 临时存储。</li></ul><p>默认值：Temporary</p>
+        # @type StorageMode: String
+        # @param MediaName: <p>输出文件名，最长 64 个字符。缺省由系统指定生成文件名。当 StorageMode 为 Permanent 时有效。</p>
+        # @type MediaName: String
+        # @param ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。当 StorageMode 为 Permanent 时有效。</p>
+        # @type ClassId: Integer
+        # @param ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        # @type ExpireTime: String
+        # @param FileType: <p>文件类型，例如 mp4 等。</p>
+        # @type FileType: String
+        # @param FileUrl: <p>媒体文件播放地址。</p>
+        # @type FileUrl: String
+        # @param FileId: <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+        # @type FileId: String
+        # @param MetaData: <p>输出视频的元信息。</p>
+        # @type MetaData: :class:`Tencentcloud::Vod.v20180717.models.MediaMetaData`
+
+        attr_accessor :StorageMode, :MediaName, :ClassId, :ExpireTime, :FileType, :FileUrl, :FileId, :MetaData
+
+        def initialize(storagemode=nil, medianame=nil, classid=nil, expiretime=nil, filetype=nil, fileurl=nil, fileid=nil, metadata=nil)
+          @StorageMode = storagemode
+          @MediaName = medianame
+          @ClassId = classid
+          @ExpireTime = expiretime
+          @FileType = filetype
+          @FileUrl = fileurl
+          @FileId = fileid
+          @MetaData = metadata
+        end
+
+        def deserialize(params)
+          @StorageMode = params['StorageMode']
+          @MediaName = params['MediaName']
+          @ClassId = params['ClassId']
+          @ExpireTime = params['ExpireTime']
+          @FileType = params['FileType']
+          @FileUrl = params['FileUrl']
+          @FileId = params['FileId']
+          unless params['MetaData'].nil?
+            @MetaData = MediaMetaData.new
+            @MetaData.deserialize(params['MetaData'])
+          end
+        end
+      end
+
       # 即时转码视频模板配置。
       class VideoConfigureInfo < TencentCloud::Common::AbstractModel
         # @param Width: 视频流宽度（或长边）的最大值，取值范围：0 和 [128, 1920]，单位：px。
@@ -41041,6 +41258,196 @@ module TencentCloud
           unless params['FrameRateWithDen'].nil?
             @FrameRateWithDen = FrameRateWithDenInfo.new
             @FrameRateWithDen.deserialize(params['FrameRateWithDen'])
+          end
+        end
+      end
+
+      # 视频形象重建任务信息。
+      class VideoFaceSwap < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID。</p>
+        # @type TaskId: String
+        # @param Status: <p>任务状态。</p><p>枚举值：</p><ul><li>PROCESSING： 处理中。</li><li>FINISH： 已完成。</li></ul>
+        # @type Status: String
+        # @param ErrCode: <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+        # @type ErrCode: Integer
+        # @param ErrCodeExt: <p>扩展错误码。空字符串表示成功，其它值表示失败。</p>
+        # @type ErrCodeExt: String
+        # @param Message: <p>错误信息。</p>
+        # @type Message: String
+        # @param Progress: <p>任务进度，取值范围 [0-100] 。</p>
+        # @type Progress: Integer
+        # @param Input: <p>视频形象重建任务输入。</p>
+        # @type Input: :class:`Tencentcloud::Vod.v20180717.models.VideoFaceSwapInput`
+        # @param Output: <p>视频形象重建任务输出。</p>
+        # @type Output: :class:`Tencentcloud::Vod.v20180717.models.VideoFaceSwapOutput`
+        # @param SessionId: <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        # @type SessionId: String
+        # @param SessionContext: <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+        # @type SessionContext: String
+
+        attr_accessor :TaskId, :Status, :ErrCode, :ErrCodeExt, :Message, :Progress, :Input, :Output, :SessionId, :SessionContext
+
+        def initialize(taskid=nil, status=nil, errcode=nil, errcodeext=nil, message=nil, progress=nil, input=nil, output=nil, sessionid=nil, sessioncontext=nil)
+          @TaskId = taskid
+          @Status = status
+          @ErrCode = errcode
+          @ErrCodeExt = errcodeext
+          @Message = message
+          @Progress = progress
+          @Input = input
+          @Output = output
+          @SessionId = sessionid
+          @SessionContext = sessioncontext
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Status = params['Status']
+          @ErrCode = params['ErrCode']
+          @ErrCodeExt = params['ErrCodeExt']
+          @Message = params['Message']
+          @Progress = params['Progress']
+          unless params['Input'].nil?
+            @Input = VideoFaceSwapInput.new
+            @Input.deserialize(params['Input'])
+          end
+          unless params['Output'].nil?
+            @Output = VideoFaceSwapOutput.new
+            @Output.deserialize(params['Output'])
+          end
+          @SessionId = params['SessionId']
+          @SessionContext = params['SessionContext']
+        end
+      end
+
+      # 视频形象重建任务输入
+      class VideoFaceSwapInput < TencentCloud::Common::AbstractModel
+        # @param Url: <p>需编辑的输入视频 URL。</p>
+        # @type Url: String
+        # @param Persons: <p>需编辑的人物。</p>
+        # @type Persons: Array
+        # @param OutputConfig: <p>视频形象重建任务输出配置。</p>
+        # @type OutputConfig: :class:`Tencentcloud::Vod.v20180717.models.VideoFaceSwapOutputConfig`
+
+        attr_accessor :Url, :Persons, :OutputConfig
+
+        def initialize(url=nil, persons=nil, outputconfig=nil)
+          @Url = url
+          @Persons = persons
+          @OutputConfig = outputconfig
+        end
+
+        def deserialize(params)
+          @Url = params['Url']
+          unless params['Persons'].nil?
+            @Persons = []
+            params['Persons'].each do |i|
+              faceswapperson_tmp = FaceSwapPerson.new
+              faceswapperson_tmp.deserialize(i)
+              @Persons << faceswapperson_tmp
+            end
+          end
+          unless params['OutputConfig'].nil?
+            @OutputConfig = VideoFaceSwapOutputConfig.new
+            @OutputConfig.deserialize(params['OutputConfig'])
+          end
+        end
+      end
+
+      # 视频形象重建任务输出
+      class VideoFaceSwapOutput < TencentCloud::Common::AbstractModel
+        # @param FileInfos: <p>视频形象重建任务输出文件信息。</p>
+        # @type FileInfos: Array
+
+        attr_accessor :FileInfos
+
+        def initialize(fileinfos=nil)
+          @FileInfos = fileinfos
+        end
+
+        def deserialize(params)
+          unless params['FileInfos'].nil?
+            @FileInfos = []
+            params['FileInfos'].each do |i|
+              videofaceswapoutputfileinfo_tmp = VideoFaceSwapOutputFileInfo.new
+              videofaceswapoutputfileinfo_tmp.deserialize(i)
+              @FileInfos << videofaceswapoutputfileinfo_tmp
+            end
+          end
+        end
+      end
+
+      # 视频形象重制任务输出配置
+      class VideoFaceSwapOutputConfig < TencentCloud::Common::AbstractModel
+        # @param StorageMode: <p>存储模式</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId</li></ul><p>默认值：Temporary</p>
+        # @type StorageMode: String
+        # @param MediaName: <p>输出文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        # @type MediaName: String
+        # @param ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        # @type ClassId: Integer
+        # @param ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        # @type ExpireTime: String
+
+        attr_accessor :StorageMode, :MediaName, :ClassId, :ExpireTime
+
+        def initialize(storagemode=nil, medianame=nil, classid=nil, expiretime=nil)
+          @StorageMode = storagemode
+          @MediaName = medianame
+          @ClassId = classid
+          @ExpireTime = expiretime
+        end
+
+        def deserialize(params)
+          @StorageMode = params['StorageMode']
+          @MediaName = params['MediaName']
+          @ClassId = params['ClassId']
+          @ExpireTime = params['ExpireTime']
+        end
+      end
+
+      # 视频形象重建任务输出文件信息
+      class VideoFaceSwapOutputFileInfo < TencentCloud::Common::AbstractModel
+        # @param StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Permanent： 永久存储。</li><li>Temporary： 临时存储。</li></ul><p>默认值：Temporary</p>
+        # @type StorageMode: String
+        # @param MediaName: <p>输出文件名，最长 64 个字符。缺省由系统指定生成文件名。当 StorageMode 为 Permanent 时有效。</p>
+        # @type MediaName: String
+        # @param ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。当 StorageMode 为 Permanent 时有效。</p>
+        # @type ClassId: Integer
+        # @param ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        # @type ExpireTime: String
+        # @param FileType: <p>文件类型，例如 mp4 等。</p>
+        # @type FileType: String
+        # @param FileUrl: <p>媒体文件播放地址。</p>
+        # @type FileUrl: String
+        # @param FileId: <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+        # @type FileId: String
+        # @param MetaData: <p>输出视频的元信息。</p>
+        # @type MetaData: :class:`Tencentcloud::Vod.v20180717.models.MediaMetaData`
+
+        attr_accessor :StorageMode, :MediaName, :ClassId, :ExpireTime, :FileType, :FileUrl, :FileId, :MetaData
+
+        def initialize(storagemode=nil, medianame=nil, classid=nil, expiretime=nil, filetype=nil, fileurl=nil, fileid=nil, metadata=nil)
+          @StorageMode = storagemode
+          @MediaName = medianame
+          @ClassId = classid
+          @ExpireTime = expiretime
+          @FileType = filetype
+          @FileUrl = fileurl
+          @FileId = fileid
+          @MetaData = metadata
+        end
+
+        def deserialize(params)
+          @StorageMode = params['StorageMode']
+          @MediaName = params['MediaName']
+          @ClassId = params['ClassId']
+          @ExpireTime = params['ExpireTime']
+          @FileType = params['FileType']
+          @FileUrl = params['FileUrl']
+          @FileId = params['FileId']
+          unless params['MetaData'].nil?
+            @MetaData = MediaMetaData.new
+            @MetaData.deserialize(params['MetaData'])
           end
         end
       end

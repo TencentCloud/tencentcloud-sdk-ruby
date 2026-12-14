@@ -19,21 +19,29 @@ module TencentCloud
     module V20260715
       # AddConsoleUsers请求参数结构体
       class AddConsoleUsersRequest < TencentCloud::Common::AbstractModel
-        # @param UserUins: <p>用户 UIN 列表，单次最多100个</p>
-        # @type UserUins: Array
-        # @param RoleIds: <p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>
+        # @param RoleIds: <p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>
         # @type RoleIds: Array
+        # @param UserUins: <p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>
+        # @type UserUins: Array
+        # @param UserNames: <p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>
+        # @type UserNames: Array
+        # @param CamRoleId: <p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>
+        # @type CamRoleId: String
 
-        attr_accessor :UserUins, :RoleIds
+        attr_accessor :RoleIds, :UserUins, :UserNames, :CamRoleId
 
-        def initialize(useruins=nil, roleids=nil)
-          @UserUins = useruins
+        def initialize(roleids=nil, useruins=nil, usernames=nil, camroleid=nil)
           @RoleIds = roleids
+          @UserUins = useruins
+          @UserNames = usernames
+          @CamRoleId = camroleid
         end
 
         def deserialize(params)
-          @UserUins = params['UserUins']
           @RoleIds = params['RoleIds']
+          @UserUins = params['UserUins']
+          @UserNames = params['UserNames']
+          @CamRoleId = params['CamRoleId']
         end
       end
 
@@ -62,7 +70,7 @@ module TencentCloud
 
       # 添加控制台用户响应
       class AddConsoleUsersRsp < TencentCloud::Common::AbstractModel
-        # @param Status: 操作是否成功
+        # @param Status: <p>操作是否成功</p>
         # @type Status: Boolean
 
         attr_accessor :Status
@@ -11014,8 +11022,6 @@ module TencentCloud
         # @type Control: Integer
         # @param Types: <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
         # @type Types: Array
-        # @param KeyWord: <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-        # @type KeyWord: String
         # @param OrderBy: <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
         # @type OrderBy: Array
         # @param SourceTypes: <p>来源类型筛选（可选，不传不过滤）</p><p>枚举值：</p><ul><li>1：系统标签（由系统初始化注入）</li><li>2：自定义标签（用户创建）</li></ul>
@@ -11033,15 +11039,14 @@ module TencentCloud
         # @param Keyword: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
         # @type Keyword: String
 
-        attr_accessor :WorkspaceId, :TagIds, :TagNames, :Control, :Types, :KeyWord, :OrderBy, :SourceTypes, :SecurityTypes, :PolicyBindStatus, :Shared, :PageNumber, :PageSize, :Keyword
+        attr_accessor :WorkspaceId, :TagIds, :TagNames, :Control, :Types, :OrderBy, :SourceTypes, :SecurityTypes, :PolicyBindStatus, :Shared, :PageNumber, :PageSize, :Keyword
 
-        def initialize(workspaceid=nil, tagids=nil, tagnames=nil, control=nil, types=nil, keyword=nil, orderby=nil, sourcetypes=nil, securitytypes=nil, policybindstatus=nil, shared=nil, pagenumber=nil, pagesize=nil, keyword=nil)
+        def initialize(workspaceid=nil, tagids=nil, tagnames=nil, control=nil, types=nil, orderby=nil, sourcetypes=nil, securitytypes=nil, policybindstatus=nil, shared=nil, pagenumber=nil, pagesize=nil, keyword=nil)
           @WorkspaceId = workspaceid
           @TagIds = tagids
           @TagNames = tagnames
           @Control = control
           @Types = types
-          @KeyWord = keyword
           @OrderBy = orderby
           @SourceTypes = sourcetypes
           @SecurityTypes = securitytypes
@@ -11058,7 +11063,6 @@ module TencentCloud
           @TagNames = params['TagNames']
           @Control = params['Control']
           @Types = params['Types']
-          @KeyWord = params['KeyWord']
           @OrderBy = params['OrderBy']
           @SourceTypes = params['SourceTypes']
           @SecurityTypes = params['SecurityTypes']

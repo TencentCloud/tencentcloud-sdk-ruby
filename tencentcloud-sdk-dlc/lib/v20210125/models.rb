@@ -9392,190 +9392,194 @@ module TencentCloud
 
       # DataEngine详细信息
       class DataEngineInfo < TencentCloud::Common::AbstractModel
-        # @param DataEngineName: DataEngine名称
+        # @param DataEngineName: <p>DataEngine名称</p>
         # @type DataEngineName: String
-        # @param EngineType: 引擎类型 spark/presto
+        # @param EngineType: <p>引擎类型 spark/presto</p>
         # @type EngineType: String
-        # @param ClusterType: 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+        # @param ClusterType: <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
         # @type ClusterType: String
-        # @param QuotaId: 引用ID
+        # @param QuotaId: <p>引用ID</p>
         # @type QuotaId: String
-        # @param State: 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+        # @param State: <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
         # @type State: Integer
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: Integer
-        # @param UpdateTime: 更新时间
+        # @param UpdateTime: <p>更新时间</p>
         # @type UpdateTime: Integer
-        # @param Size: 集群规格
+        # @param Size: <p>集群规格</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Size: Integer
-        # @param Mode: 计费模式 0共享模式 1按量计费 2包年包月
+        # @param Mode: <p>计费模式 0共享模式 1按量计费 2包年包月</p>
         # @type Mode: Integer
-        # @param MinClusters: 最小集群数
+        # @param MinClusters: <p>最小集群数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MinClusters: Integer
-        # @param MaxClusters: 最大集群数
+        # @param MaxClusters: <p>最大集群数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxClusters: Integer
-        # @param AutoResume: 是否自动恢复
+        # @param AutoResume: <p>是否自动恢复</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoResume: Boolean
-        # @param SpendAfter: 自动恢复时间
+        # @param SpendAfter: <p>自动恢复时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SpendAfter: Integer
-        # @param CidrBlock: 集群网段
+        # @param CidrBlock: <p>集群网段</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CidrBlock: String
-        # @param DefaultDataEngine: 是否为默认引擎
+        # @param DefaultDataEngine: <p>是否为默认引擎</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DefaultDataEngine: Boolean
-        # @param Message: 返回信息
+        # @param Message: <p>返回信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Message: String
-        # @param DataEngineId: 引擎id
+        # @param DataEngineId: <p>引擎id</p>
         # @type DataEngineId: String
-        # @param SubAccountUin: 操作者
+        # @param SubAccountUin: <p>操作者</p>
         # @type SubAccountUin: String
-        # @param ExpireTime: 到期时间
+        # @param ExpireTime: <p>到期时间</p>
         # @type ExpireTime: String
-        # @param IsolatedTime: 隔离时间
+        # @param IsolatedTime: <p>隔离时间</p>
         # @type IsolatedTime: String
-        # @param ReversalTime: 冲正时间
+        # @param ReversalTime: <p>冲正时间</p>
         # @type ReversalTime: String
-        # @param UserAlias: 用户名称
+        # @param UserAlias: <p>用户名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UserAlias: String
-        # @param TagList: 标签对集合
+        # @param TagList: <p>标签对集合</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TagList: Array
-        # @param Permissions: 引擎拥有的权限
+        # @param Permissions: <p>引擎拥有的权限</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Permissions: Array
-        # @param AutoSuspend: 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+        # @param AutoSuspend: <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoSuspend: Boolean
-        # @param CrontabResumeSuspend: 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+        # @param CrontabResumeSuspend: <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CrontabResumeSuspend: Integer
-        # @param CrontabResumeSuspendStrategy: 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+        # @param CrontabResumeSuspendStrategy: <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CrontabResumeSuspendStrategy: :class:`Tencentcloud::Dlc.v20210125.models.CrontabResumeSuspendStrategy`
-        # @param EngineExecType: 引擎执行任务类型，有效值：SQL/BATCH
+        # @param EngineExecType: <p>引擎执行任务类型，有效值：SQL/BATCH</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineExecType: String
-        # @param RenewFlag: 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+        # @param RenewFlag: <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RenewFlag: Integer
-        # @param AutoSuspendTime: 集群自动挂起时间
+        # @param AutoSuspendTime: <p>集群自动挂起时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoSuspendTime: Integer
-        # @param NetworkConnectionSet: 网络连接配置
+        # @param NetworkConnectionSet: <p>网络连接配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NetworkConnectionSet: Array
-        # @param UiURL: ui的跳转地址
+        # @param UiURL: <p>ui的跳转地址</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UiURL: String
-        # @param ResourceType: 引擎的资源类型
+        # @param ResourceType: <p>引擎的资源类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ResourceType: String
-        # @param ImageVersionId: 集群镜像版本ID
+        # @param ImageVersionId: <p>集群镜像版本ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ImageVersionId: String
-        # @param ChildImageVersionId: 集群镜像小版本ID
+        # @param ChildImageVersionId: <p>集群镜像小版本ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ChildImageVersionId: String
-        # @param ImageVersionName: 集群镜像版本名字
+        # @param ImageVersionName: <p>集群镜像版本名字</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ImageVersionName: String
-        # @param StartStandbyCluster: 是否开启备集群
+        # @param StartStandbyCluster: <p>是否开启备集群</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StartStandbyCluster: Boolean
-        # @param ElasticSwitch: spark jar 包年包月集群是否开启弹性
+        # @param ElasticSwitch: <p>spark jar 包年包月集群是否开启弹性</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ElasticSwitch: Boolean
-        # @param ElasticLimit: spark jar 包年包月集群弹性上限
+        # @param ElasticLimit: <p>spark jar 包年包月集群弹性上限</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ElasticLimit: Integer
-        # @param DefaultHouse: 是否为默认引擎
+        # @param DefaultHouse: <p>是否为默认引擎</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DefaultHouse: Boolean
-        # @param MaxConcurrency: 单个集群任务最大并发数
+        # @param MaxConcurrency: <p>单个集群任务最大并发数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxConcurrency: Integer
-        # @param TolerableQueueTime: 任务排队上限时间
+        # @param TolerableQueueTime: <p>任务排队上限时间</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TolerableQueueTime: Integer
-        # @param UserAppId: 用户appid
+        # @param UserAppId: <p>用户appid</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UserAppId: Integer
-        # @param UserUin: 用户uin
+        # @param UserUin: <p>用户uin</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UserUin: String
-        # @param SessionResourceTemplate: SessionResourceTemplate
+        # @param SessionResourceTemplate: <p>SessionResourceTemplate</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SessionResourceTemplate: :class:`Tencentcloud::Dlc.v20210125.models.SessionResourceTemplate`
-        # @param AutoAuthorization: 自动授权开关
+        # @param AutoAuthorization: <p>自动授权开关</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoAuthorization: Boolean
-        # @param EngineGeneration: 引擎版本，支持Native/SuperSQL
+        # @param EngineGeneration: <p>引擎版本，支持Native/SuperSQL</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineGeneration: String
-        # @param EngineTypeDetail: 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+        # @param EngineTypeDetail: <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineTypeDetail: String
-        # @param EngineNetworkId: 引擎网络ID
+        # @param EngineNetworkId: <p>引擎网络ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineNetworkId: String
-        # @param EngineResourceGroupCount: 标准引擎关联的资源组个数
+        # @param EngineResourceGroupCount: <p>标准引擎关联的资源组个数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineResourceGroupCount: Integer
-        # @param EngineResourceUsedCU: 引擎当前使用量（Cu）
+        # @param EngineResourceUsedCU: <p>引擎当前使用量（Cu）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineResourceUsedCU: Integer
-        # @param AccessInfos: 引擎的访问信息
+        # @param AccessInfos: <p>引擎的访问信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AccessInfos: Array
-        # @param EngineNetworkName: 引擎所在网络名称
+        # @param EngineNetworkName: <p>引擎所在网络名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EngineNetworkName: String
-        # @param IsPoolMode: 是否使用预留池
+        # @param IsPoolMode: <p>是否使用预留池</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IsPoolMode: String
-        # @param IsSupportAI: 是否支持AI，false: 不支持；true：支持
+        # @param IsSupportAI: <p>是否支持AI，false: 不支持；true：支持</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IsSupportAI: Boolean
-        # @param GatewayId: 网关id
+        # @param GatewayId: <p>网关id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GatewayId: String
-        # @param GatewayState: 网关状态
+        # @param GatewayState: <p>网关状态</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GatewayState: Integer
-        # @param IsAIGateway: 是否能执行AI任务
+        # @param IsAIGateway: <p>是否能执行AI任务</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IsAIGateway: Boolean
-        # @param IsAIEngine: 1:AI引擎，0:非AI引擎
+        # @param IsAIEngine: <p>1:AI引擎，0:非AI引擎</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IsAIEngine: Integer
-        # @param ScheduleElasticityConf: 引擎资源弹性伸缩策略
+        # @param ScheduleElasticityConf: <p>引擎资源弹性伸缩策略</p>
         # @type ScheduleElasticityConf: :class:`Tencentcloud::Dlc.v20210125.models.ScheduleElasticityConf`
-        # @param GPUInfo: GPU 信息
+        # @param GPUInfo: <p>GPU 信息</p>
         # @type GPUInfo: :class:`Tencentcloud::Dlc.v20210125.models.GPUInfo`
-        # @param EngineResourceUsedGPU: GPU 使用量
+        # @param EngineResourceUsedGPU: <p>GPU 使用量</p>
         # @type EngineResourceUsedGPU: Integer
-        # @param GPUTotalSize: GPU 总规格
+        # @param GPUTotalSize: <p>GPU 总规格</p>
         # @type GPUTotalSize: Integer
-        # @param InstanceModel: GPU 机型
+        # @param InstanceModel: <p>GPU 机型</p>
         # @type InstanceModel: String
-        # @param NodeNum: 节点数量
+        # @param NodeNum: <p>节点数量</p>
         # @type NodeNum: Integer
-        # @param SizeWithElastic: 引擎规格，包含负载弹性或分时弹性
+        # @param SizeWithElastic: <p>引擎规格，包含负载弹性或分时弹性</p>
         # @type SizeWithElastic: Integer
-        # @param MaxElasticSize: 最大弹性值，包含负载弹性或分时弹性
+        # @param MaxElasticSize: <p>最大弹性值，包含负载弹性或分时弹性</p>
         # @type MaxElasticSize: Integer
+        # @param EngineTenantType: <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+        # @type EngineTenantType: Integer
+        # @param SupportTccMultiTenant: <p>是否支持多租</p>
+        # @type SupportTccMultiTenant: Boolean
 
-        attr_accessor :DataEngineName, :EngineType, :ClusterType, :QuotaId, :State, :CreateTime, :UpdateTime, :Size, :Mode, :MinClusters, :MaxClusters, :AutoResume, :SpendAfter, :CidrBlock, :DefaultDataEngine, :Message, :DataEngineId, :SubAccountUin, :ExpireTime, :IsolatedTime, :ReversalTime, :UserAlias, :TagList, :Permissions, :AutoSuspend, :CrontabResumeSuspend, :CrontabResumeSuspendStrategy, :EngineExecType, :RenewFlag, :AutoSuspendTime, :NetworkConnectionSet, :UiURL, :ResourceType, :ImageVersionId, :ChildImageVersionId, :ImageVersionName, :StartStandbyCluster, :ElasticSwitch, :ElasticLimit, :DefaultHouse, :MaxConcurrency, :TolerableQueueTime, :UserAppId, :UserUin, :SessionResourceTemplate, :AutoAuthorization, :EngineGeneration, :EngineTypeDetail, :EngineNetworkId, :EngineResourceGroupCount, :EngineResourceUsedCU, :AccessInfos, :EngineNetworkName, :IsPoolMode, :IsSupportAI, :GatewayId, :GatewayState, :IsAIGateway, :IsAIEngine, :ScheduleElasticityConf, :GPUInfo, :EngineResourceUsedGPU, :GPUTotalSize, :InstanceModel, :NodeNum, :SizeWithElastic, :MaxElasticSize
+        attr_accessor :DataEngineName, :EngineType, :ClusterType, :QuotaId, :State, :CreateTime, :UpdateTime, :Size, :Mode, :MinClusters, :MaxClusters, :AutoResume, :SpendAfter, :CidrBlock, :DefaultDataEngine, :Message, :DataEngineId, :SubAccountUin, :ExpireTime, :IsolatedTime, :ReversalTime, :UserAlias, :TagList, :Permissions, :AutoSuspend, :CrontabResumeSuspend, :CrontabResumeSuspendStrategy, :EngineExecType, :RenewFlag, :AutoSuspendTime, :NetworkConnectionSet, :UiURL, :ResourceType, :ImageVersionId, :ChildImageVersionId, :ImageVersionName, :StartStandbyCluster, :ElasticSwitch, :ElasticLimit, :DefaultHouse, :MaxConcurrency, :TolerableQueueTime, :UserAppId, :UserUin, :SessionResourceTemplate, :AutoAuthorization, :EngineGeneration, :EngineTypeDetail, :EngineNetworkId, :EngineResourceGroupCount, :EngineResourceUsedCU, :AccessInfos, :EngineNetworkName, :IsPoolMode, :IsSupportAI, :GatewayId, :GatewayState, :IsAIGateway, :IsAIEngine, :ScheduleElasticityConf, :GPUInfo, :EngineResourceUsedGPU, :GPUTotalSize, :InstanceModel, :NodeNum, :SizeWithElastic, :MaxElasticSize, :EngineTenantType, :SupportTccMultiTenant
 
-        def initialize(dataenginename=nil, enginetype=nil, clustertype=nil, quotaid=nil, state=nil, createtime=nil, updatetime=nil, size=nil, mode=nil, minclusters=nil, maxclusters=nil, autoresume=nil, spendafter=nil, cidrblock=nil, defaultdataengine=nil, message=nil, dataengineid=nil, subaccountuin=nil, expiretime=nil, isolatedtime=nil, reversaltime=nil, useralias=nil, taglist=nil, permissions=nil, autosuspend=nil, crontabresumesuspend=nil, crontabresumesuspendstrategy=nil, engineexectype=nil, renewflag=nil, autosuspendtime=nil, networkconnectionset=nil, uiurl=nil, resourcetype=nil, imageversionid=nil, childimageversionid=nil, imageversionname=nil, startstandbycluster=nil, elasticswitch=nil, elasticlimit=nil, defaulthouse=nil, maxconcurrency=nil, tolerablequeuetime=nil, userappid=nil, useruin=nil, sessionresourcetemplate=nil, autoauthorization=nil, enginegeneration=nil, enginetypedetail=nil, enginenetworkid=nil, engineresourcegroupcount=nil, engineresourceusedcu=nil, accessinfos=nil, enginenetworkname=nil, ispoolmode=nil, issupportai=nil, gatewayid=nil, gatewaystate=nil, isaigateway=nil, isaiengine=nil, scheduleelasticityconf=nil, gpuinfo=nil, engineresourceusedgpu=nil, gputotalsize=nil, instancemodel=nil, nodenum=nil, sizewithelastic=nil, maxelasticsize=nil)
+        def initialize(dataenginename=nil, enginetype=nil, clustertype=nil, quotaid=nil, state=nil, createtime=nil, updatetime=nil, size=nil, mode=nil, minclusters=nil, maxclusters=nil, autoresume=nil, spendafter=nil, cidrblock=nil, defaultdataengine=nil, message=nil, dataengineid=nil, subaccountuin=nil, expiretime=nil, isolatedtime=nil, reversaltime=nil, useralias=nil, taglist=nil, permissions=nil, autosuspend=nil, crontabresumesuspend=nil, crontabresumesuspendstrategy=nil, engineexectype=nil, renewflag=nil, autosuspendtime=nil, networkconnectionset=nil, uiurl=nil, resourcetype=nil, imageversionid=nil, childimageversionid=nil, imageversionname=nil, startstandbycluster=nil, elasticswitch=nil, elasticlimit=nil, defaulthouse=nil, maxconcurrency=nil, tolerablequeuetime=nil, userappid=nil, useruin=nil, sessionresourcetemplate=nil, autoauthorization=nil, enginegeneration=nil, enginetypedetail=nil, enginenetworkid=nil, engineresourcegroupcount=nil, engineresourceusedcu=nil, accessinfos=nil, enginenetworkname=nil, ispoolmode=nil, issupportai=nil, gatewayid=nil, gatewaystate=nil, isaigateway=nil, isaiengine=nil, scheduleelasticityconf=nil, gpuinfo=nil, engineresourceusedgpu=nil, gputotalsize=nil, instancemodel=nil, nodenum=nil, sizewithelastic=nil, maxelasticsize=nil, enginetenanttype=nil, supporttccmultitenant=nil)
           @DataEngineName = dataenginename
           @EngineType = enginetype
           @ClusterType = clustertype
@@ -9643,6 +9647,8 @@ module TencentCloud
           @NodeNum = nodenum
           @SizeWithElastic = sizewithelastic
           @MaxElasticSize = maxelasticsize
+          @EngineTenantType = enginetenanttype
+          @SupportTccMultiTenant = supporttccmultitenant
         end
 
         def deserialize(params)
@@ -9746,6 +9752,8 @@ module TencentCloud
           @NodeNum = params['NodeNum']
           @SizeWithElastic = params['SizeWithElastic']
           @MaxElasticSize = params['MaxElasticSize']
+          @EngineTenantType = params['EngineTenantType']
+          @SupportTccMultiTenant = params['SupportTccMultiTenant']
         end
       end
 
@@ -10355,51 +10363,55 @@ module TencentCloud
 
       # 数据源信息
       class DatasourceConnectionInfo < TencentCloud::Common::AbstractModel
-        # @param Id: 数据源数字Id
+        # @param Id: <p>数据源数字Id</p>
         # @type Id: Integer
-        # @param DatasourceConnectionId: 数据源字符串Id
+        # @param DatasourceConnectionId: <p>数据源字符串Id</p>
         # @type DatasourceConnectionId: String
-        # @param DatasourceConnectionName: 数据源名称
+        # @param DatasourceConnectionName: <p>数据源名称</p>
         # @type DatasourceConnectionName: String
-        # @param DatasourceConnectionDesc: 数据源描述
+        # @param DatasourceConnectionDesc: <p>数据源描述</p>
         # @type DatasourceConnectionDesc: String
-        # @param DatasourceConnectionType: 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+        # @param DatasourceConnectionType: <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
         # @type DatasourceConnectionType: String
-        # @param DatasourceConnectionConfig: 数据源属性
+        # @param DatasourceConnectionConfig: <p>数据源属性</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DatasourceConnectionConfig: :class:`Tencentcloud::Dlc.v20210125.models.DatasourceConnectionConfig`
-        # @param State: 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+        # @param State: <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
         # @type State: Integer
-        # @param Region: 地域
+        # @param Region: <p>地域</p>
         # @type Region: String
-        # @param AppId: 用户AppId
+        # @param AppId: <p>用户AppId</p>
         # @type AppId: String
-        # @param CreateTime: 数据源创建时间
+        # @param CreateTime: <p>数据源创建时间</p>
         # @type CreateTime: String
-        # @param UpdateTime: 数据源最近一次更新时间
+        # @param UpdateTime: <p>数据源最近一次更新时间</p>
         # @type UpdateTime: String
-        # @param Message: 数据源同步失败原因
+        # @param Message: <p>数据源同步失败原因</p>
         # @type Message: String
-        # @param DataEngines: 数据源绑定的计算引擎信息
+        # @param DataEngines: <p>数据源绑定的计算引擎信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DataEngines: Array
-        # @param UserAlias: 创建人
+        # @param UserAlias: <p>创建人</p>
         # @type UserAlias: String
-        # @param NetworkConnectionSet: 网络配置列表
+        # @param NetworkConnectionSet: <p>网络配置列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NetworkConnectionSet: Array
-        # @param ConnectivityState: 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+        # @param ConnectivityState: <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
         # @type ConnectivityState: Integer
-        # @param ConnectivityTips: 连通性测试提示信息
+        # @param ConnectivityTips: <p>连通性测试提示信息</p>
         # @type ConnectivityTips: String
-        # @param CustomConfig: 自定义参数
+        # @param CustomConfig: <p>自定义参数</p>
         # @type CustomConfig: Array
-        # @param AllowRollback: 是否允许回退
+        # @param AllowRollback: <p>是否允许回退</p>
         # @type AllowRollback: Boolean
+        # @param CatalogTenantType: <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+        # @type CatalogTenantType: Integer
+        # @param SupportTccMultiTenant: <p>是否支持多租</p>
+        # @type SupportTccMultiTenant: Boolean
 
-        attr_accessor :Id, :DatasourceConnectionId, :DatasourceConnectionName, :DatasourceConnectionDesc, :DatasourceConnectionType, :DatasourceConnectionConfig, :State, :Region, :AppId, :CreateTime, :UpdateTime, :Message, :DataEngines, :UserAlias, :NetworkConnectionSet, :ConnectivityState, :ConnectivityTips, :CustomConfig, :AllowRollback
+        attr_accessor :Id, :DatasourceConnectionId, :DatasourceConnectionName, :DatasourceConnectionDesc, :DatasourceConnectionType, :DatasourceConnectionConfig, :State, :Region, :AppId, :CreateTime, :UpdateTime, :Message, :DataEngines, :UserAlias, :NetworkConnectionSet, :ConnectivityState, :ConnectivityTips, :CustomConfig, :AllowRollback, :CatalogTenantType, :SupportTccMultiTenant
 
-        def initialize(id=nil, datasourceconnectionid=nil, datasourceconnectionname=nil, datasourceconnectiondesc=nil, datasourceconnectiontype=nil, datasourceconnectionconfig=nil, state=nil, region=nil, appid=nil, createtime=nil, updatetime=nil, message=nil, dataengines=nil, useralias=nil, networkconnectionset=nil, connectivitystate=nil, connectivitytips=nil, customconfig=nil, allowrollback=nil)
+        def initialize(id=nil, datasourceconnectionid=nil, datasourceconnectionname=nil, datasourceconnectiondesc=nil, datasourceconnectiontype=nil, datasourceconnectionconfig=nil, state=nil, region=nil, appid=nil, createtime=nil, updatetime=nil, message=nil, dataengines=nil, useralias=nil, networkconnectionset=nil, connectivitystate=nil, connectivitytips=nil, customconfig=nil, allowrollback=nil, catalogtenanttype=nil, supporttccmultitenant=nil)
           @Id = id
           @DatasourceConnectionId = datasourceconnectionid
           @DatasourceConnectionName = datasourceconnectionname
@@ -10419,6 +10431,8 @@ module TencentCloud
           @ConnectivityTips = connectivitytips
           @CustomConfig = customconfig
           @AllowRollback = allowrollback
+          @CatalogTenantType = catalogtenanttype
+          @SupportTccMultiTenant = supporttccmultitenant
         end
 
         def deserialize(params)
@@ -10465,6 +10479,8 @@ module TencentCloud
             end
           end
           @AllowRollback = params['AllowRollback']
+          @CatalogTenantType = params['CatalogTenantType']
+          @SupportTccMultiTenant = params['SupportTccMultiTenant']
         end
       end
 

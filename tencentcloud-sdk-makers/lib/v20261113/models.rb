@@ -1077,6 +1077,140 @@ module TencentCloud
         end
       end
 
+      # CreateEnvironment请求参数结构体
+      class CreateEnvironmentRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param Name: <p>环境名称，2~32 个字符</p>
+        # @type Name: String
+        # @param Slug: <p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>
+        # @type Slug: String
+        # @param Branches: <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>
+        # @type Branches: Array
+        # @param AutoDeploy: <p>推送关联分支时是否自动部署，默认 false</p>
+        # @type AutoDeploy: Boolean
+        # @param EnvVars: <p>环境专属环境变量，创建后作用域固定为当前环境</p>
+        # @type EnvVars: Array
+
+        attr_accessor :ZoneId, :ProjectId, :Name, :Slug, :Branches, :AutoDeploy, :EnvVars
+
+        def initialize(zoneid=nil, projectid=nil, name=nil, slug=nil, branches=nil, autodeploy=nil, envvars=nil)
+          @ZoneId = zoneid
+          @ProjectId = projectid
+          @Name = name
+          @Slug = slug
+          @Branches = branches
+          @AutoDeploy = autodeploy
+          @EnvVars = envvars
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+          @Name = params['Name']
+          @Slug = params['Slug']
+          @Branches = params['Branches']
+          @AutoDeploy = params['AutoDeploy']
+          unless params['EnvVars'].nil?
+            @EnvVars = []
+            params['EnvVars'].each do |i|
+              environmentvariableinput_tmp = EnvironmentVariableInput.new
+              environmentvariableinput_tmp.deserialize(i)
+              @EnvVars << environmentvariableinput_tmp
+            end
+          end
+        end
+      end
+
+      # CreateEnvironment返回参数结构体
+      class CreateEnvironmentResponse < TencentCloud::Common::AbstractModel
+        # @param Slug: <p>创建成功的环境标识</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Slug: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Slug, :RequestId
+
+        def initialize(slug=nil, requestid=nil)
+          @Slug = slug
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Slug = params['Slug']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateEventSubscriptions请求参数结构体
+      class CreateEventSubscriptionsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param EventTypes: <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+        # @type EventTypes: Array
+        # @param NotificationType: <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+        # @type NotificationType: String
+        # @param ProjectIds: <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+        # @type ProjectIds: Array
+        # @param TargetUrl: <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+        # @type TargetUrl: String
+        # @param WebhookToken: <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+        # @type WebhookToken: String
+        # @param IsActive: <p>是否启用订阅，默认 true</p>
+        # @type IsActive: Boolean
+
+        attr_accessor :ZoneId, :EventTypes, :NotificationType, :ProjectIds, :TargetUrl, :WebhookToken, :IsActive
+
+        def initialize(zoneid=nil, eventtypes=nil, notificationtype=nil, projectids=nil, targeturl=nil, webhooktoken=nil, isactive=nil)
+          @ZoneId = zoneid
+          @EventTypes = eventtypes
+          @NotificationType = notificationtype
+          @ProjectIds = projectids
+          @TargetUrl = targeturl
+          @WebhookToken = webhooktoken
+          @IsActive = isactive
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @EventTypes = params['EventTypes']
+          @NotificationType = params['NotificationType']
+          @ProjectIds = params['ProjectIds']
+          @TargetUrl = params['TargetUrl']
+          @WebhookToken = params['WebhookToken']
+          @IsActive = params['IsActive']
+        end
+      end
+
+      # CreateEventSubscriptions返回参数结构体
+      class CreateEventSubscriptionsResponse < TencentCloud::Common::AbstractModel
+        # @param SubscriptionId: <p>订阅 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubscriptionId: String
+        # @param WebhookToken: <p>Webhook 鉴权 Token。请妥善保存，查询接口不会再返回</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type WebhookToken: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SubscriptionId, :WebhookToken, :RequestId
+
+        def initialize(subscriptionid=nil, webhooktoken=nil, requestid=nil)
+          @SubscriptionId = subscriptionid
+          @WebhookToken = webhooktoken
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SubscriptionId = params['SubscriptionId']
+          @WebhookToken = params['WebhookToken']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateProject请求参数结构体
       class CreateProjectRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -1573,6 +1707,82 @@ module TencentCloud
         def deserialize(params)
           @DatabaseId = params['DatabaseId']
           @Status = params['Status']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEnvironment请求参数结构体
+      class DeleteEnvironmentRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param Slug: <p>要删除的环境标识（不区分大小写）</p>
+        # @type Slug: String
+
+        attr_accessor :ZoneId, :ProjectId, :Slug
+
+        def initialize(zoneid=nil, projectid=nil, slug=nil)
+          @ZoneId = zoneid
+          @ProjectId = projectid
+          @Slug = slug
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+          @Slug = params['Slug']
+        end
+      end
+
+      # DeleteEnvironment返回参数结构体
+      class DeleteEnvironmentResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEventSubscriptions请求参数结构体
+      class DeleteEventSubscriptionsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param SubscriptionIds: <p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>
+        # @type SubscriptionIds: Array
+
+        attr_accessor :ZoneId, :SubscriptionIds
+
+        def initialize(zoneid=nil, subscriptionids=nil)
+          @ZoneId = zoneid
+          @SubscriptionIds = subscriptionids
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @SubscriptionIds = params['SubscriptionIds']
+        end
+      end
+
+      # DeleteEventSubscriptions返回参数结构体
+      class DeleteEventSubscriptionsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -2764,6 +2974,79 @@ module TencentCloud
         end
       end
 
+      # DescribeEventSubscriptions请求参数结构体
+      class DescribeEventSubscriptionsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param PageNumber: <p>页码，从 1 开始</p>
+        # @type PageNumber: Integer
+        # @param PageSize: <p>每页条数，取值 1~100</p>
+        # @type PageSize: Integer
+        # @param ProjectId: <p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>
+        # @type ProjectId: String
+        # @param EventType: <p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>
+        # @type EventType: String
+        # @param NotificationType: <p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>
+        # @type NotificationType: String
+        # @param IsActive: <p>按启用状态筛选</p>
+        # @type IsActive: Boolean
+
+        attr_accessor :ZoneId, :PageNumber, :PageSize, :ProjectId, :EventType, :NotificationType, :IsActive
+
+        def initialize(zoneid=nil, pagenumber=nil, pagesize=nil, projectid=nil, eventtype=nil, notificationtype=nil, isactive=nil)
+          @ZoneId = zoneid
+          @PageNumber = pagenumber
+          @PageSize = pagesize
+          @ProjectId = projectid
+          @EventType = eventtype
+          @NotificationType = notificationtype
+          @IsActive = isactive
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
+          @ProjectId = params['ProjectId']
+          @EventType = params['EventType']
+          @NotificationType = params['NotificationType']
+          @IsActive = params['IsActive']
+        end
+      end
+
+      # DescribeEventSubscriptions返回参数结构体
+      class DescribeEventSubscriptionsResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>符合条件的订阅总数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param SubscriptionList: <p>订阅列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubscriptionList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :SubscriptionList, :RequestId
+
+        def initialize(totalcount=nil, subscriptionlist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @SubscriptionList = subscriptionlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['SubscriptionList'].nil?
+            @SubscriptionList = []
+            params['SubscriptionList'].each do |i|
+              eventsubscription_tmp = EventSubscription.new
+              eventsubscription_tmp.deserialize(i)
+              @SubscriptionList << eventsubscription_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeProjectDatabases请求参数结构体
       class DescribeProjectDatabasesRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
@@ -3488,6 +3771,91 @@ module TencentCloud
         end
       end
 
+      # 环境专属环境变量
+      class EnvironmentVariableInput < TencentCloud::Common::AbstractModel
+        # @param Id: <p>环境变量 ID。仅 ModifyEnvironment 使用：传入已有变量的 ID 表示按 ID 修改该变量（可改 Key）；CreateEnvironment 忽略此字段</p>
+        # @type Id: Integer
+        # @param Key: <p>变量名，最长 255 个字符，同一请求内不可重复</p>
+        # @type Key: String
+        # @param Value: <p>变量值，最长 1000 个字符</p>
+        # @type Value: String
+        # @param Comment: <p>备注，最长 255 个字符</p>
+        # @type Comment: String
+
+        attr_accessor :Id, :Key, :Value, :Comment
+
+        def initialize(id=nil, key=nil, value=nil, comment=nil)
+          @Id = id
+          @Key = key
+          @Value = value
+          @Comment = comment
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Key = params['Key']
+          @Value = params['Value']
+          @Comment = params['Comment']
+        end
+      end
+
+      # 事件订阅详情
+      class EventSubscription < TencentCloud::Common::AbstractModel
+        # @param SubscriptionId: <p>订阅 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubscriptionId: String
+        # @param ZoneId: <p>站点 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ZoneId: String
+        # @param ProjectIds: <p>订阅的项目 ID 列表；为 null 表示订阅站点下全部项目</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectIds: Array
+        # @param EventTypes: <p>订阅的事件类型列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EventTypes: Array
+        # @param NotificationType: <p>通知方式：webhook（Webhook 推送）、internal（站内信）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NotificationType: String
+        # @param TargetUrl: <p>Webhook 推送地址；非 webhook 方式为 null</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TargetUrl: String
+        # @param IsActive: <p>是否启用</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IsActive: Boolean
+        # @param CreatedAt: <p>创建时间，ISO 8601 格式（UTC）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CreatedAt: String
+        # @param UpdatedAt: <p>更新时间，ISO 8601 格式（UTC）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UpdatedAt: String
+
+        attr_accessor :SubscriptionId, :ZoneId, :ProjectIds, :EventTypes, :NotificationType, :TargetUrl, :IsActive, :CreatedAt, :UpdatedAt
+
+        def initialize(subscriptionid=nil, zoneid=nil, projectids=nil, eventtypes=nil, notificationtype=nil, targeturl=nil, isactive=nil, createdat=nil, updatedat=nil)
+          @SubscriptionId = subscriptionid
+          @ZoneId = zoneid
+          @ProjectIds = projectids
+          @EventTypes = eventtypes
+          @NotificationType = notificationtype
+          @TargetUrl = targeturl
+          @IsActive = isactive
+          @CreatedAt = createdat
+          @UpdatedAt = updatedat
+        end
+
+        def deserialize(params)
+          @SubscriptionId = params['SubscriptionId']
+          @ZoneId = params['ZoneId']
+          @ProjectIds = params['ProjectIds']
+          @EventTypes = params['EventTypes']
+          @NotificationType = params['NotificationType']
+          @TargetUrl = params['TargetUrl']
+          @IsActive = params['IsActive']
+          @CreatedAt = params['CreatedAt']
+          @UpdatedAt = params['UpdatedAt']
+        end
+      end
+
       # ExecuteDatabaseStatement请求参数结构体
       class ExecuteDatabaseStatementRequest < TencentCloud::Common::AbstractModel
         # @param DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
@@ -3802,6 +4170,130 @@ module TencentCloud
           @DatabaseId = params['DatabaseId']
           @ProjectId = params['ProjectId']
           @Alias = params['Alias']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyEnvironment请求参数结构体
+      class ModifyEnvironmentRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # @type ProjectId: String
+        # @param Slug: <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
+        # @type Slug: String
+        # @param Name: <p>环境名称，2~32 个字符；内置环境不允许修改</p>
+        # @type Name: String
+        # @param Branches: <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+        # @type Branches: Array
+        # @param AutoDeploy: <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+        # @type AutoDeploy: Boolean
+        # @param EnvVars: <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+        # @type EnvVars: Array
+
+        attr_accessor :ZoneId, :ProjectId, :Slug, :Name, :Branches, :AutoDeploy, :EnvVars
+
+        def initialize(zoneid=nil, projectid=nil, slug=nil, name=nil, branches=nil, autodeploy=nil, envvars=nil)
+          @ZoneId = zoneid
+          @ProjectId = projectid
+          @Slug = slug
+          @Name = name
+          @Branches = branches
+          @AutoDeploy = autodeploy
+          @EnvVars = envvars
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @ProjectId = params['ProjectId']
+          @Slug = params['Slug']
+          @Name = params['Name']
+          @Branches = params['Branches']
+          @AutoDeploy = params['AutoDeploy']
+          unless params['EnvVars'].nil?
+            @EnvVars = []
+            params['EnvVars'].each do |i|
+              environmentvariableinput_tmp = EnvironmentVariableInput.new
+              environmentvariableinput_tmp.deserialize(i)
+              @EnvVars << environmentvariableinput_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyEnvironment返回参数结构体
+      class ModifyEnvironmentResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyEventSubscriptions请求参数结构体
+      class ModifyEventSubscriptionsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param SubscriptionId: <p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>
+        # @type SubscriptionId: String
+        # @param ProjectIds: <p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>
+        # @type ProjectIds: Array
+        # @param EventTypes: <p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+        # @type EventTypes: Array
+        # @param TargetUrl: <p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>
+        # @type TargetUrl: String
+        # @param WebhookToken: <p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>
+        # @type WebhookToken: String
+        # @param IsActive: <p>是否启用订阅；不传则保持不变</p>
+        # @type IsActive: Boolean
+
+        attr_accessor :ZoneId, :SubscriptionId, :ProjectIds, :EventTypes, :TargetUrl, :WebhookToken, :IsActive
+
+        def initialize(zoneid=nil, subscriptionid=nil, projectids=nil, eventtypes=nil, targeturl=nil, webhooktoken=nil, isactive=nil)
+          @ZoneId = zoneid
+          @SubscriptionId = subscriptionid
+          @ProjectIds = projectids
+          @EventTypes = eventtypes
+          @TargetUrl = targeturl
+          @WebhookToken = webhooktoken
+          @IsActive = isactive
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @SubscriptionId = params['SubscriptionId']
+          @ProjectIds = params['ProjectIds']
+          @EventTypes = params['EventTypes']
+          @TargetUrl = params['TargetUrl']
+          @WebhookToken = params['WebhookToken']
+          @IsActive = params['IsActive']
+        end
+      end
+
+      # ModifyEventSubscriptions返回参数结构体
+      class ModifyEventSubscriptionsResponse < TencentCloud::Common::AbstractModel
+        # @param SubscriptionId: <p>被修改的订阅 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubscriptionId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SubscriptionId, :RequestId
+
+        def initialize(subscriptionid=nil, requestid=nil)
+          @SubscriptionId = subscriptionid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SubscriptionId = params['SubscriptionId']
           @RequestId = params['RequestId']
         end
       end

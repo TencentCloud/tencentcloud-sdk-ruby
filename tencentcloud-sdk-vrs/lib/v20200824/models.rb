@@ -81,7 +81,7 @@ module TencentCloud
         # @type VoiceName: String
         # @param VoiceGender: <p>音色性别:</p><p>1-male</p><p>2-female</p>
         # @type VoiceGender: Integer
-        # @param VoiceLanguage: <p>语言类型：</p><p>1-中文</p>
+        # @param VoiceLanguage: <p>语言类型：</p><p>1-中文<br>2-英文<br>3-粤语</p><p>说明：3-粤语仅当 EngineType 为 YTLX_V2 时支持。</p>
         # @type VoiceLanguage: Integer
         # @param AudioIdList: <p>音频ID集合。（一句话声音复刻仅需填写一个音质检测接口返回的AudioId）</p>
         # @type AudioIdList: Array

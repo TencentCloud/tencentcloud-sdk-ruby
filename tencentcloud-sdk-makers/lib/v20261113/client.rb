@@ -149,6 +149,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。
+
+        # @param request: Request instance for CreateEnvironment.
+        # @type request: :class:`Tencentcloud::makers::V20261113::CreateEnvironmentRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::CreateEnvironmentResponse`
+        def CreateEnvironment(request)
+          body = send_request('CreateEnvironment', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateEnvironmentResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。
+
+        # @param request: Request instance for CreateEventSubscriptions.
+        # @type request: :class:`Tencentcloud::makers::V20261113::CreateEventSubscriptionsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::CreateEventSubscriptionsResponse`
+        def CreateEventSubscriptions(request)
+          body = send_request('CreateEventSubscriptions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateEventSubscriptionsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建项目。上传制品时 Provider 传 Upload，Channel 传 Custom。
 
         # @param request: Request instance for CreateProject.
@@ -231,6 +279,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteDatabaseResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。
+
+        # @param request: Request instance for DeleteEnvironment.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DeleteEnvironmentRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DeleteEnvironmentResponse`
+        def DeleteEnvironment(request)
+          body = send_request('DeleteEnvironment', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteEnvironmentResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。
+
+        # @param request: Request instance for DeleteEventSubscriptions.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DeleteEventSubscriptionsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DeleteEventSubscriptionsResponse`
+        def DeleteEventSubscriptions(request)
+          body = send_request('DeleteEventSubscriptions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteEventSubscriptionsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -653,6 +749,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。
+
+        # @param request: Request instance for DescribeEventSubscriptions.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribeEventSubscriptionsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribeEventSubscriptionsResponse`
+        def DescribeEventSubscriptions(request)
+          body = send_request('DescribeEventSubscriptions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeEventSubscriptionsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
 
         # @param request: Request instance for DescribeProjectDatabases.
@@ -879,6 +999,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyDatabaseBindingResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
+
+        # @param request: Request instance for ModifyEnvironment.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ModifyEnvironmentRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ModifyEnvironmentResponse`
+        def ModifyEnvironment(request)
+          body = send_request('ModifyEnvironment', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyEnvironmentResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。
+
+        # @param request: Request instance for ModifyEventSubscriptions.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ModifyEventSubscriptionsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ModifyEventSubscriptionsResponse`
+        def ModifyEventSubscriptions(request)
+          body = send_request('ModifyEventSubscriptions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyEventSubscriptionsResponse.new
             model.deserialize(response['Response'])
             model
           else

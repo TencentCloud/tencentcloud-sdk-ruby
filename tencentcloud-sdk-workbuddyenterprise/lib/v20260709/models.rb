@@ -450,6 +450,65 @@ module TencentCloud
         end
       end
 
+      # 能力介绍的内容块，按 Type 取用对应字段：text 用 Text；image 用 URL/Alt；video 用 URL/Poster/Alt/DurationSeconds
+      class CapabilityBlock < TencentCloud::Common::AbstractModel
+        # @param Type: <p>块类型：text / image / video，其他取值拒绝</p>
+        # @type Type: String
+        # @param Text: <p>文字块正文；Type=text 时必填，最多 2000 字符，不得携带 URL/Poster</p>
+        # @type Text: String
+        # @param Url: <p>Url</p>
+        # @type Url: String
+        # @param Alt: <p>图片替代文本 / 视频标题，最多 120 字符</p>
+        # @type Alt: String
+        # @param Poster: <p>视频封面；Type=video 时 URL 与 Poster 至少一个，只有 Poster 表示仅封面预览</p>
+        # @type Poster: String
+        # @param DurationSeconds: <p>视频时长（秒），仅展示用，0 表示未知，不能为负</p>
+        # @type DurationSeconds: Integer
+
+        attr_accessor :Type, :Text, :Url, :Alt, :Poster, :DurationSeconds
+
+        def initialize(type=nil, text=nil, url=nil, alt=nil, poster=nil, durationseconds=nil)
+          @Type = type
+          @Text = text
+          @Url = url
+          @Alt = alt
+          @Poster = poster
+          @DurationSeconds = durationseconds
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Text = params['Text']
+          @Url = params['Url']
+          @Alt = params['Alt']
+          @Poster = params['Poster']
+          @DurationSeconds = params['DurationSeconds']
+        end
+      end
+
+      # Agent 的能力介绍，有序块数组；未配置时不返回该字段，客户端回退 Agent 的 Description
+      class CapabilityIntro < TencentCloud::Common::AbstractModel
+        # @param Blocks: <p>有序内容块，顺序即展示顺序；最多 8 块，图片块 ≤6，视频块 ≤1，序列化后不超过 32 KB</p>
+        # @type Blocks: Array
+
+        attr_accessor :Blocks
+
+        def initialize(blocks=nil)
+          @Blocks = blocks
+        end
+
+        def deserialize(params)
+          unless params['Blocks'].nil?
+            @Blocks = []
+            params['Blocks'].each do |i|
+              capabilityblock_tmp = CapabilityBlock.new
+              capabilityblock_tmp.deserialize(i)
+              @Blocks << capabilityblock_tmp
+            end
+          end
+        end
+      end
+
       # 聊天接入点。EndpointType 现在就引入枚举：当前仅返回一个 PUBLIC 元素，将来新增私网端点与 VPC 属性为纯增量。
       class ChatEndpoint < TencentCloud::Common::AbstractModel
         # @param EndpointType: 接入点类型：PUBLIC（公网）/ PRIVATE（私网，预留）
@@ -810,10 +869,12 @@ module TencentCloud
         # @type AccountId: String
         # @param MemoryEnabled: <p>记忆开关</p>
         # @type MemoryEnabled: Boolean
+        # @param CapabilityIntro: <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+        # @type CapabilityIntro: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.CapabilityIntro`
 
-        attr_accessor :AgentName, :Description, :AvatarUrl, :Model, :Manifest, :ConnectorSet, :AccountId, :MemoryEnabled
+        attr_accessor :AgentName, :Description, :AvatarUrl, :Model, :Manifest, :ConnectorSet, :AccountId, :MemoryEnabled, :CapabilityIntro
 
-        def initialize(agentname=nil, description=nil, avatarurl=nil, model=nil, manifest=nil, connectorset=nil, accountid=nil, memoryenabled=nil)
+        def initialize(agentname=nil, description=nil, avatarurl=nil, model=nil, manifest=nil, connectorset=nil, accountid=nil, memoryenabled=nil, capabilityintro=nil)
           @AgentName = agentname
           @Description = description
           @AvatarUrl = avatarurl
@@ -822,6 +883,7 @@ module TencentCloud
           @ConnectorSet = connectorset
           @AccountId = accountid
           @MemoryEnabled = memoryenabled
+          @CapabilityIntro = capabilityintro
         end
 
         def deserialize(params)
@@ -840,6 +902,10 @@ module TencentCloud
           end
           @AccountId = params['AccountId']
           @MemoryEnabled = params['MemoryEnabled']
+          unless params['CapabilityIntro'].nil?
+            @CapabilityIntro = CapabilityIntro.new
+            @CapabilityIntro.deserialize(params['CapabilityIntro'])
+          end
         end
       end
 
@@ -5093,7 +5159,7 @@ module TencentCloud
 
       # Skill 列表项（按列表页展示裁剪：名称/版本/描述/状态/操作五列 + 编排所需的 Source 与 DownloadUrl）
       class SkillItem < TencentCloud::Common::AbstractModel
-        # @param Source: 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+        # @param Source: <p>技能来源：builtin、custom</p>
         # @type Source: String
         # @param Name: <p>slug（仅 custom 返回）</p>
         # @type Name: String
@@ -5112,14 +5178,18 @@ module TencentCloud
         # @param SkillVersion: <p>当前生效版本号</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SkillVersion: String
-        # @param CreateTime: 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+        # @param CreateTime: <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
         # @type CreateTime: String
-        # @param UpdateTime: 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+        # @param UpdateTime: <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
         # @type UpdateTime: String
+        # @param Status: <p>启停状态：enabled、disabled</p>
+        # @type Status: String
+        # @param ScanStatus: <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+        # @type ScanStatus: String
 
-        attr_accessor :Source, :Name, :DisplayName, :Description, :Icon, :Enabled, :DownloadUrl, :SkillId, :SkillVersion, :CreateTime, :UpdateTime
+        attr_accessor :Source, :Name, :DisplayName, :Description, :Icon, :Enabled, :DownloadUrl, :SkillId, :SkillVersion, :CreateTime, :UpdateTime, :Status, :ScanStatus
 
-        def initialize(source=nil, name=nil, displayname=nil, description=nil, icon=nil, enabled=nil, downloadurl=nil, skillid=nil, skillversion=nil, createtime=nil, updatetime=nil)
+        def initialize(source=nil, name=nil, displayname=nil, description=nil, icon=nil, enabled=nil, downloadurl=nil, skillid=nil, skillversion=nil, createtime=nil, updatetime=nil, status=nil, scanstatus=nil)
           @Source = source
           @Name = name
           @DisplayName = displayname
@@ -5131,6 +5201,8 @@ module TencentCloud
           @SkillVersion = skillversion
           @CreateTime = createtime
           @UpdateTime = updatetime
+          @Status = status
+          @ScanStatus = scanstatus
         end
 
         def deserialize(params)
@@ -5145,6 +5217,8 @@ module TencentCloud
           @SkillVersion = params['SkillVersion']
           @CreateTime = params['CreateTime']
           @UpdateTime = params['UpdateTime']
+          @Status = params['Status']
+          @ScanStatus = params['ScanStatus']
         end
       end
 

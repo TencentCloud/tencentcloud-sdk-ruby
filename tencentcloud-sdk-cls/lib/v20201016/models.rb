@@ -1142,6 +1142,33 @@ module TencentCloud
         end
       end
 
+      # 日志附加信息
+      class AppendFieldConfigInfo < TencentCloud::Common::AbstractModel
+        # @param SourceFields: <p>系统来源字段，系统自动获取对应值。可选值：uin、region、topic_id、logset_id</p>
+        # @type SourceFields: Array
+        # @param CustomFields: <p>自定义字段键值对。</p><p>入参限制：最多可以创建5个自定义字段键值对；自定义字段名非空、同一任务内不重复、不得与已选来源字段 Key 重复。</p>
+        # @type CustomFields: Array
+
+        attr_accessor :SourceFields, :CustomFields
+
+        def initialize(sourcefields=nil, customfields=nil)
+          @SourceFields = sourcefields
+          @CustomFields = customfields
+        end
+
+        def deserialize(params)
+          @SourceFields = params['SourceFields']
+          unless params['CustomFields'].nil?
+            @CustomFields = []
+            params['CustomFields'].each do |i|
+              customfield_tmp = CustomField.new
+              customfield_tmp.deserialize(i)
+              @CustomFields << customfield_tmp
+            end
+          end
+        end
+      end
+
       # ApplyConfigToMachineGroup请求参数结构体
       class ApplyConfigToMachineGroupRequest < TencentCloud::Common::AbstractModel
         # @param ConfigId: 采集配置ID
@@ -1295,10 +1322,12 @@ module TencentCloud
         # @type CreateTime: Integer
         # @param UpdateTime: <p>更新时间</p><p>单位：秒级时间戳</p>
         # @type UpdateTime: Integer
+        # @param AppendFieldConfig: <p>日志附加信息配置</p>
+        # @type AppendFieldConfig: :class:`Tencentcloud::Cls.v20201016.models.AppendFieldConfigInfo`
 
-        attr_accessor :TaskId, :TaskName, :Uin, :SourceTopicConfig, :TargetTopicConfig, :DeliverRule, :Compliance, :Status, :Enable, :Progress, :HasServicesLog, :CreateTime, :UpdateTime
+        attr_accessor :TaskId, :TaskName, :Uin, :SourceTopicConfig, :TargetTopicConfig, :DeliverRule, :Compliance, :Status, :Enable, :Progress, :HasServicesLog, :CreateTime, :UpdateTime, :AppendFieldConfig
 
-        def initialize(taskid=nil, taskname=nil, uin=nil, sourcetopicconfig=nil, targettopicconfig=nil, deliverrule=nil, compliance=nil, status=nil, enable=nil, progress=nil, hasserviceslog=nil, createtime=nil, updatetime=nil)
+        def initialize(taskid=nil, taskname=nil, uin=nil, sourcetopicconfig=nil, targettopicconfig=nil, deliverrule=nil, compliance=nil, status=nil, enable=nil, progress=nil, hasserviceslog=nil, createtime=nil, updatetime=nil, appendfieldconfig=nil)
           @TaskId = taskid
           @TaskName = taskname
           @Uin = uin
@@ -1312,6 +1341,7 @@ module TencentCloud
           @HasServicesLog = hasserviceslog
           @CreateTime = createtime
           @UpdateTime = updatetime
+          @AppendFieldConfig = appendfieldconfig
         end
 
         def deserialize(params)
@@ -1337,6 +1367,10 @@ module TencentCloud
           @HasServicesLog = params['HasServicesLog']
           @CreateTime = params['CreateTime']
           @UpdateTime = params['UpdateTime']
+          unless params['AppendFieldConfig'].nil?
+            @AppendFieldConfig = AppendFieldConfigInfo.new
+            @AppendFieldConfig.deserialize(params['AppendFieldConfig'])
+          end
         end
       end
 
@@ -3543,16 +3577,19 @@ module TencentCloud
         # @type Compliance: Integer
         # @param HasServicesLog: <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul><p>默认值：2</p>
         # @type HasServicesLog: Integer
+        # @param AppendFieldConfig: <p>日志附加信息配置</p>
+        # @type AppendFieldConfig: :class:`Tencentcloud::Cls.v20201016.models.AppendFieldConfigInfo`
 
-        attr_accessor :TaskName, :SourceTopicConfig, :TargetTopicConfig, :DeliverRule, :Compliance, :HasServicesLog
+        attr_accessor :TaskName, :SourceTopicConfig, :TargetTopicConfig, :DeliverRule, :Compliance, :HasServicesLog, :AppendFieldConfig
 
-        def initialize(taskname=nil, sourcetopicconfig=nil, targettopicconfig=nil, deliverrule=nil, compliance=nil, hasserviceslog=nil)
+        def initialize(taskname=nil, sourcetopicconfig=nil, targettopicconfig=nil, deliverrule=nil, compliance=nil, hasserviceslog=nil, appendfieldconfig=nil)
           @TaskName = taskname
           @SourceTopicConfig = sourcetopicconfig
           @TargetTopicConfig = targettopicconfig
           @DeliverRule = deliverrule
           @Compliance = compliance
           @HasServicesLog = hasserviceslog
+          @AppendFieldConfig = appendfieldconfig
         end
 
         def deserialize(params)
@@ -3571,6 +3608,10 @@ module TencentCloud
           end
           @Compliance = params['Compliance']
           @HasServicesLog = params['HasServicesLog']
+          unless params['AppendFieldConfig'].nil?
+            @AppendFieldConfig = AppendFieldConfigInfo.new
+            @AppendFieldConfig.deserialize(params['AppendFieldConfig'])
+          end
         end
       end
 
@@ -6589,6 +6630,26 @@ module TencentCloud
         end
       end
 
+      # 自定义字段键值对
+      class CustomField < TencentCloud::Common::AbstractModel
+        # @param Key: <p>自定义字段键</p><p>入参限制：不能以“source_”开头；不能为空字符串；长度最多为64</p>
+        # @type Key: String
+        # @param Value: <p>自定义字段值</p><p>入参限制：长度最多为128；不能为空字符串</p>
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
       # 自定义 KMS 密钥
       class CustomKmsInfo < TencentCloud::Common::AbstractModel
         # @param KmsRegion: <p>KMS支持的地域，详见 腾讯云-密钥管理系统 官方文档</p><p>参数格式：ap-guangzhou</p>
@@ -8781,17 +8842,25 @@ module TencentCloud
 
       # 投递规则
       class DeliverRule < TencentCloud::Common::AbstractModel
-        # @param DataScope: <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul><p>本次仅支持3新增数据。后续支持： 2自定义时间范围和1历史+新增数据</p>
+        # @param DataScope: <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul>
         # @type DataScope: Integer
+        # @param StartTime: <p>开始时间</p><p>单位：秒级时间戳</p><p>DataScope为1、2时必填；DataScope为3时不填写</p>
+        # @type StartTime: Integer
+        # @param EndTime: <p>结束时间，不填则持续投递</p><p>单位：秒级时间戳</p><p>DataScope为2时必填；DataScope为1、3时不填写</p>
+        # @type EndTime: Integer
 
-        attr_accessor :DataScope
+        attr_accessor :DataScope, :StartTime, :EndTime
 
-        def initialize(datascope=nil)
+        def initialize(datascope=nil, starttime=nil, endtime=nil)
           @DataScope = datascope
+          @StartTime = starttime
+          @EndTime = endtime
         end
 
         def deserialize(params)
           @DataScope = params['DataScope']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
         end
       end
 
@@ -17534,10 +17603,12 @@ module TencentCloud
         # @type Enable: Integer
         # @param HasServicesLog: <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul>
         # @type HasServicesLog: Integer
+        # @param AppendFieldConfig: <p>日志附加信息配置</p>
+        # @type AppendFieldConfig: :class:`Tencentcloud::Cls.v20201016.models.AppendFieldConfigInfo`
 
-        attr_accessor :TaskId, :TaskName, :SourceTopicConfig, :TargetTopicConfig, :DeliverRule, :Enable, :HasServicesLog
+        attr_accessor :TaskId, :TaskName, :SourceTopicConfig, :TargetTopicConfig, :DeliverRule, :Enable, :HasServicesLog, :AppendFieldConfig
 
-        def initialize(taskid=nil, taskname=nil, sourcetopicconfig=nil, targettopicconfig=nil, deliverrule=nil, enable=nil, hasserviceslog=nil)
+        def initialize(taskid=nil, taskname=nil, sourcetopicconfig=nil, targettopicconfig=nil, deliverrule=nil, enable=nil, hasserviceslog=nil, appendfieldconfig=nil)
           @TaskId = taskid
           @TaskName = taskname
           @SourceTopicConfig = sourcetopicconfig
@@ -17545,6 +17616,7 @@ module TencentCloud
           @DeliverRule = deliverrule
           @Enable = enable
           @HasServicesLog = hasserviceslog
+          @AppendFieldConfig = appendfieldconfig
         end
 
         def deserialize(params)
@@ -17564,6 +17636,10 @@ module TencentCloud
           end
           @Enable = params['Enable']
           @HasServicesLog = params['HasServicesLog']
+          unless params['AppendFieldConfig'].nil?
+            @AppendFieldConfig = AppendFieldConfigInfo.new
+            @AppendFieldConfig.deserialize(params['AppendFieldConfig'])
+          end
         end
       end
 
