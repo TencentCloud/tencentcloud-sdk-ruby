@@ -5543,6 +5543,328 @@ module TencentCloud
         end
       end
 
+      # MongoDB 产品会话查询特有参数。
+      class DescribeProcessListMongodbParams < TencentCloud::Common::AbstractModel
+        # @param Id: <p>线程的ID，用于筛选线程列表。</p>
+        # @type Id: Integer
+        # @param Host: <p>线程的操作主机地址，用于筛选线程列表。</p>
+        # @type Host: String
+        # @param Db: <p>线程的操作数据库，用于筛选线程列表，如果是多个使用 &#39;,&#39; 分割。</p>
+        # @type Db: String
+        # @param Command: <p>命令过滤条件（本地扩展参数，非 v1 官方入参）。</p>
+        # @type Command: String
+        # @param Time: <p>线程的操作时长最小值，单位秒，用于筛选操作时长大于该值的线程列表。</p>
+        # @type Time: Integer
+        # @param Type: <p>命令类型，如果是多个使用 &#39;,&#39; 分割。</p>
+        # @type Type: String
+
+        attr_accessor :Id, :Host, :Db, :Command, :Time, :Type
+
+        def initialize(id=nil, host=nil, db=nil, command=nil, time=nil, type=nil)
+          @Id = id
+          @Host = host
+          @Db = db
+          @Command = command
+          @Time = time
+          @Type = type
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Host = params['Host']
+          @Db = params['Db']
+          @Command = params['Command']
+          @Time = params['Time']
+          @Type = params['Type']
+        end
+      end
+
+      # MySQL 系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）会话查询特有参数。
+      class DescribeProcessListMysqlParams < TencentCloud::Common::AbstractModel
+        # @param User: <p>用户名过滤条件。</p>
+        # @type User: String
+        # @param Host: <p>主机地址过滤条件。</p>
+        # @type Host: String
+        # @param Db: <p>数据库名过滤条件。</p>
+        # @type Db: String
+        # @param Command: <p>命令过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+        # @type Command: String
+        # @param Time: <p>执行时间阈值（秒）过滤条件。</p>
+        # @type Time: Integer
+        # @param Id: <p>会话ID过滤条件。</p>
+        # @type Id: Integer
+        # @param State: <p>会话状态过滤条件。</p>
+        # @type State: String
+        # @param Info: <p>SQL信息过滤条件。</p>
+        # @type Info: String
+        # @param StatDimensions: <p>会话统计维度，目前仅支持 SqlTag。示例：[{&quot;Dimension&quot;:&quot;SqlTag&quot;,&quot;Data&quot;:[&quot;p=position&quot;,&quot;c=idCard&quot;]}]。</p>
+        # @type StatDimensions: Array
+
+        attr_accessor :User, :Host, :Db, :Command, :Time, :Id, :State, :Info, :StatDimensions
+
+        def initialize(user=nil, host=nil, db=nil, command=nil, time=nil, id=nil, state=nil, info=nil, statdimensions=nil)
+          @User = user
+          @Host = host
+          @Db = db
+          @Command = command
+          @Time = time
+          @Id = id
+          @State = state
+          @Info = info
+          @StatDimensions = statdimensions
+        end
+
+        def deserialize(params)
+          @User = params['User']
+          @Host = params['Host']
+          @Db = params['Db']
+          @Command = params['Command']
+          @Time = params['Time']
+          @Id = params['Id']
+          @State = params['State']
+          @Info = params['Info']
+          unless params['StatDimensions'].nil?
+            @StatDimensions = []
+            params['StatDimensions'].each do |i|
+              statdimension_tmp = StatDimension.new
+              statdimension_tmp.deserialize(i)
+              @StatDimensions << statdimension_tmp
+            end
+          end
+        end
+      end
+
+      # PostgreSQL 产品会话查询特有参数。
+      class DescribeProcessListPostgresParams < TencentCloud::Common::AbstractModel
+        # @param State: <p>会话状态过滤条件。</p>
+        # @type State: String
+        # @param Pid: <p>进程ID过滤条件。</p>
+        # @type Pid: Integer
+        # @param Host: <p>主机地址过滤条件。</p>
+        # @type Host: String
+        # @param DbName: <p>数据库名过滤条件。</p>
+        # @type DbName: String
+        # @param UserName: <p>用户名过滤条件。</p>
+        # @type UserName: String
+        # @param Info: <p>SQL信息过滤条件。</p>
+        # @type Info: String
+        # @param AppName: <p>应用名过滤条件。</p>
+        # @type AppName: String
+        # @param StatementStart: <p>语句开始时间过滤条件。</p>
+        # @type StatementStart: String
+
+        attr_accessor :State, :Pid, :Host, :DbName, :UserName, :Info, :AppName, :StatementStart
+
+        def initialize(state=nil, pid=nil, host=nil, dbname=nil, username=nil, info=nil, appname=nil, statementstart=nil)
+          @State = state
+          @Pid = pid
+          @Host = host
+          @DbName = dbname
+          @UserName = username
+          @Info = info
+          @AppName = appname
+          @StatementStart = statementstart
+        end
+
+        def deserialize(params)
+          @State = params['State']
+          @Pid = params['Pid']
+          @Host = params['Host']
+          @DbName = params['DbName']
+          @UserName = params['UserName']
+          @Info = params['Info']
+          @AppName = params['AppName']
+          @StatementStart = params['StatementStart']
+        end
+      end
+
+      # Redis 产品会话查询特有参数。
+      class DescribeProcessListRedisParams < TencentCloud::Common::AbstractModel
+        # @param Offset: <p>偏移量，默认为0。</p>
+        # @type Offset: Integer
+
+        attr_accessor :Offset
+
+        def initialize(offset=nil)
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @Offset = params['Offset']
+        end
+      end
+
+      # SQL Server 产品会话查询特有参数。列名与 PAAS ExecuteDBBrainQuery SqlNo=2 模板 Filter 白名单对齐（id/user/host/db/command/state/time/info）。
+      class DescribeProcessListSqlServerParams < TencentCloud::Common::AbstractModel
+        # @param SessionId: <p>会话ID过滤条件。</p>
+        # @type SessionId: Integer
+        # @param HostName: <p>主机名过滤条件，模糊匹配。</p>
+        # @type HostName: String
+        # @param LoginName: <p>登录名过滤条件。</p>
+        # @type LoginName: String
+        # @param DbName: <p>数据库名过滤条件。</p>
+        # @type DbName: String
+        # @param Status: <p>会话状态过滤条件，如 running / sleeping / suspended。</p>
+        # @type Status: String
+        # @param Command: <p>命令类型过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+        # @type Command: String
+        # @param SqlText: <p>SQL 文本模糊过滤条件。</p>
+        # @type SqlText: String
+        # @param Time: <p>执行时长阈值（秒）过滤条件，仅返回执行时长不小于该值的会话。</p>
+        # @type Time: Integer
+
+        attr_accessor :SessionId, :HostName, :LoginName, :DbName, :Status, :Command, :SqlText, :Time
+
+        def initialize(sessionid=nil, hostname=nil, loginname=nil, dbname=nil, status=nil, command=nil, sqltext=nil, time=nil)
+          @SessionId = sessionid
+          @HostName = hostname
+          @LoginName = loginname
+          @DbName = dbname
+          @Status = status
+          @Command = command
+          @SqlText = sqltext
+          @Time = time
+        end
+
+        def deserialize(params)
+          @SessionId = params['SessionId']
+          @HostName = params['HostName']
+          @LoginName = params['LoginName']
+          @DbName = params['DbName']
+          @Status = params['Status']
+          @Command = params['Command']
+          @SqlText = params['SqlText']
+          @Time = params['Time']
+        end
+      end
+
+      # DescribeProcessListV2请求参数结构体
+      class DescribeProcessListV2Request < TencentCloud::Common::AbstractModel
+        # @param Product: <p>服务产品类型，支持值包括：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）。</p>
+        # @type Product: String
+        # @param InstanceId: <p>实例ID。</p>
+        # @type InstanceId: String
+        # @param InstanceNodeId: <p>实例节点ID。</p>
+        # @type InstanceNodeId: String
+        # @param NodeIds: <p>节点ID列表。</p>
+        # @type NodeIds: Array
+        # @param Limit: <p>查询数目，默认为20。</p>
+        # @type Limit: Integer
+        # @param Statistics: <p>是否返回统计信息。</p>
+        # @type Statistics: Boolean
+        # @param Mysql: <p>MySQL系列产品(mysql, cynosdb, dcdb, mariadb, tdstore, dbbrain-mysql)特有参数。</p>
+        # @type Mysql: :class:`Tencentcloud::Dbbrain.v20210527.models.DescribeProcessListMysqlParams`
+        # @param Mongodb: <p>MongoDB特有参数。</p>
+        # @type Mongodb: :class:`Tencentcloud::Dbbrain.v20210527.models.DescribeProcessListMongodbParams`
+        # @param Postgres: <p>PostgreSQL特有参数。</p>
+        # @type Postgres: :class:`Tencentcloud::Dbbrain.v20210527.models.DescribeProcessListPostgresParams`
+        # @param Redis: <p>Redis特有参数。</p>
+        # @type Redis: :class:`Tencentcloud::Dbbrain.v20210527.models.DescribeProcessListRedisParams`
+        # @param Sqlserver: <p>SQL Server特有参数。</p>
+        # @type Sqlserver: :class:`Tencentcloud::Dbbrain.v20210527.models.DescribeProcessListSqlServerParams`
+
+        attr_accessor :Product, :InstanceId, :InstanceNodeId, :NodeIds, :Limit, :Statistics, :Mysql, :Mongodb, :Postgres, :Redis, :Sqlserver
+
+        def initialize(product=nil, instanceid=nil, instancenodeid=nil, nodeids=nil, limit=nil, statistics=nil, mysql=nil, mongodb=nil, postgres=nil, redis=nil, sqlserver=nil)
+          @Product = product
+          @InstanceId = instanceid
+          @InstanceNodeId = instancenodeid
+          @NodeIds = nodeids
+          @Limit = limit
+          @Statistics = statistics
+          @Mysql = mysql
+          @Mongodb = mongodb
+          @Postgres = postgres
+          @Redis = redis
+          @Sqlserver = sqlserver
+        end
+
+        def deserialize(params)
+          @Product = params['Product']
+          @InstanceId = params['InstanceId']
+          @InstanceNodeId = params['InstanceNodeId']
+          @NodeIds = params['NodeIds']
+          @Limit = params['Limit']
+          @Statistics = params['Statistics']
+          unless params['Mysql'].nil?
+            @Mysql = DescribeProcessListMysqlParams.new
+            @Mysql.deserialize(params['Mysql'])
+          end
+          unless params['Mongodb'].nil?
+            @Mongodb = DescribeProcessListMongodbParams.new
+            @Mongodb.deserialize(params['Mongodb'])
+          end
+          unless params['Postgres'].nil?
+            @Postgres = DescribeProcessListPostgresParams.new
+            @Postgres.deserialize(params['Postgres'])
+          end
+          unless params['Redis'].nil?
+            @Redis = DescribeProcessListRedisParams.new
+            @Redis.deserialize(params['Redis'])
+          end
+          unless params['Sqlserver'].nil?
+            @Sqlserver = DescribeProcessListSqlServerParams.new
+            @Sqlserver.deserialize(params['Sqlserver'])
+          end
+        end
+      end
+
+      # DescribeProcessListV2返回参数结构体
+      class DescribeProcessListV2Response < TencentCloud::Common::AbstractModel
+        # @param MysqlResult: <p>MySQL系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。当产品为 mysql/cynosdb/tdstore/dcdb/mariadb 时返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MysqlResult: :class:`Tencentcloud::Dbbrain.v20210527.models.MysqlProcessResult`
+        # @param MongodbResult: <p>MongoDB产品的会话列表结果。当产品为 mongodb 时返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MongodbResult: :class:`Tencentcloud::Dbbrain.v20210527.models.MongodbProcessResult`
+        # @param PostgresResult: <p>PostgreSQL产品的会话列表结果。当产品为 postgres 时返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PostgresResult: :class:`Tencentcloud::Dbbrain.v20210527.models.PostgresProcessResult`
+        # @param RedisResult: <p>Redis产品的会话列表结果。当产品为 redis 时返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RedisResult: :class:`Tencentcloud::Dbbrain.v20210527.models.RedisProcessResult`
+        # @param SqlserverResult: <p>SQL Server产品的会话列表结果。当产品为 sqlserver 时返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlserverResult: :class:`Tencentcloud::Dbbrain.v20210527.models.SqlServerProcessResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :MysqlResult, :MongodbResult, :PostgresResult, :RedisResult, :SqlserverResult, :RequestId
+
+        def initialize(mysqlresult=nil, mongodbresult=nil, postgresresult=nil, redisresult=nil, sqlserverresult=nil, requestid=nil)
+          @MysqlResult = mysqlresult
+          @MongodbResult = mongodbresult
+          @PostgresResult = postgresresult
+          @RedisResult = redisresult
+          @SqlserverResult = sqlserverresult
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['MysqlResult'].nil?
+            @MysqlResult = MysqlProcessResult.new
+            @MysqlResult.deserialize(params['MysqlResult'])
+          end
+          unless params['MongodbResult'].nil?
+            @MongodbResult = MongodbProcessResult.new
+            @MongodbResult.deserialize(params['MongodbResult'])
+          end
+          unless params['PostgresResult'].nil?
+            @PostgresResult = PostgresProcessResult.new
+            @PostgresResult.deserialize(params['PostgresResult'])
+          end
+          unless params['RedisResult'].nil?
+            @RedisResult = RedisProcessResult.new
+            @RedisResult.deserialize(params['RedisResult'])
+          end
+          unless params['SqlserverResult'].nil?
+            @SqlserverResult = SqlServerProcessResult.new
+            @SqlserverResult.deserialize(params['SqlserverResult'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeProxyProcessStatistics请求参数结构体
       class DescribeProxyProcessStatisticsRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: 实例 ID。可通过 [DescribeDiagDBInstances](https://cloud.tencent.com/document/api/1130/57798) 接口获取。
@@ -7481,17 +7803,21 @@ module TencentCloud
         # @param MongodbObjects: <p>MongoDB 产品库级空间对象列表。当产品为 mongodb 时返回。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MongodbObjects: Array
+        # @param SqlServerObjects: <p>SQL Server 产品库级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构，库级查询额外返回 LogLength（日志空间，MB）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlServerObjects: Array
         # @param Timestamp: <p>数据采集时间戳（秒）。</p>
         # @type Timestamp: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :MysqlObjects, :PostgresObjects, :MongodbObjects, :Timestamp, :RequestId
+        attr_accessor :MysqlObjects, :PostgresObjects, :MongodbObjects, :SqlServerObjects, :Timestamp, :RequestId
 
-        def initialize(mysqlobjects=nil, postgresobjects=nil, mongodbobjects=nil, timestamp=nil, requestid=nil)
+        def initialize(mysqlobjects=nil, postgresobjects=nil, mongodbobjects=nil, sqlserverobjects=nil, timestamp=nil, requestid=nil)
           @MysqlObjects = mysqlobjects
           @PostgresObjects = postgresobjects
           @MongodbObjects = mongodbobjects
+          @SqlServerObjects = sqlserverobjects
           @Timestamp = timestamp
           @RequestId = requestid
         end
@@ -7519,6 +7845,14 @@ module TencentCloud
               mongodbschemaspaceitem_tmp = MongoDBSchemaSpaceItem.new
               mongodbschemaspaceitem_tmp.deserialize(i)
               @MongodbObjects << mongodbschemaspaceitem_tmp
+            end
+          end
+          unless params['SqlServerObjects'].nil?
+            @SqlServerObjects = []
+            params['SqlServerObjects'].each do |i|
+              sqlserverspaceobjectitem_tmp = SqlServerSpaceObjectItem.new
+              sqlserverspaceobjectitem_tmp.deserialize(i)
+              @SqlServerObjects << sqlserverspaceobjectitem_tmp
             end
           end
           @Timestamp = params['Timestamp']
@@ -7699,17 +8033,21 @@ module TencentCloud
         # @param MongodbObjects: <p>MongoDB 产品表级（集合级）空间对象列表。当产品为 mongodb 时返回。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MongodbObjects: Array
+        # @param SqlServerObjects: <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlServerObjects: Array
         # @param Timestamp: <p>数据采集时间戳（秒）。</p>
         # @type Timestamp: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :MysqlObjects, :PostgresObjects, :MongodbObjects, :Timestamp, :RequestId
+        attr_accessor :MysqlObjects, :PostgresObjects, :MongodbObjects, :SqlServerObjects, :Timestamp, :RequestId
 
-        def initialize(mysqlobjects=nil, postgresobjects=nil, mongodbobjects=nil, timestamp=nil, requestid=nil)
+        def initialize(mysqlobjects=nil, postgresobjects=nil, mongodbobjects=nil, sqlserverobjects=nil, timestamp=nil, requestid=nil)
           @MysqlObjects = mysqlobjects
           @PostgresObjects = postgresobjects
           @MongodbObjects = mongodbobjects
+          @SqlServerObjects = sqlserverobjects
           @Timestamp = timestamp
           @RequestId = requestid
         end
@@ -7737,6 +8075,14 @@ module TencentCloud
               mongodbtablespaceitem_tmp = MongoDBTableSpaceItem.new
               mongodbtablespaceitem_tmp.deserialize(i)
               @MongodbObjects << mongodbtablespaceitem_tmp
+            end
+          end
+          unless params['SqlServerObjects'].nil?
+            @SqlServerObjects = []
+            params['SqlServerObjects'].each do |i|
+              sqlserverspaceobjectitem_tmp = SqlServerSpaceObjectItem.new
+              sqlserverspaceobjectitem_tmp.deserialize(i)
+              @SqlServerObjects << sqlserverspaceobjectitem_tmp
             end
           end
           @Timestamp = params['Timestamp']
@@ -9368,7 +9714,7 @@ module TencentCloud
         end
       end
 
-      # MongoDB 产品集合级空间对象项，包含顶层标识字段与嵌套 Collection 明细。
+      # MongoDB 产品表级（集合级）空间对象项，描述单个集合的空间使用统计信息。
       class MongoDBTableSpaceItem < TencentCloud::Common::AbstractModel
         # @param AppId: 应用 Id（AppId）。
         # 注意：此字段可能返回 null，表示取不到有效值。
@@ -9409,6 +9755,26 @@ module TencentCloud
           unless params['Collection'].nil?
             @Collection = MongoCollectionDetail.new
             @Collection.deserialize(params['Collection'])
+          end
+        end
+      end
+
+      # MongoDB 产品的会话列表结果。
+      class MongodbProcessResult < TencentCloud::Common::AbstractModel
+        # @param ProcessList: <p>会话列表数据。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessList: :class:`Tencentcloud::Dbbrain.v20210527.models.MongoDBProcessList`
+
+        attr_accessor :ProcessList
+
+        def initialize(processlist=nil)
+          @ProcessList = processlist
+        end
+
+        def deserialize(params)
+          unless params['ProcessList'].nil?
+            @ProcessList = MongoDBProcessList.new
+            @ProcessList.deserialize(params['ProcessList'])
           end
         end
       end
@@ -9593,6 +9959,112 @@ module TencentCloud
         end
       end
 
+      # MySQL 系列产品单个会话项。
+      class MySqlProcessItem < TencentCloud::Common::AbstractModel
+        # @param ID: <p>线程ID。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ID: String
+        # @param User: <p>线程的操作账号名。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type User: String
+        # @param Host: <p>线程的操作主机地址。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Host: String
+        # @param DB: <p>线程的操作数据库。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DB: String
+        # @param State: <p>线程的操作状态。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type State: String
+        # @param Command: <p>线程的执行类型。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Command: String
+        # @param Time: <p>线程的操作时长，单位秒。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Time: String
+        # @param Info: <p>线程的操作语句。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Info: String
+        # @param SqlType: <p>SQL 类型。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlType: String
+        # @param NodeId: <p>节点ID（仅 TDStore 产品返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeId: String
+
+        attr_accessor :ID, :User, :Host, :DB, :State, :Command, :Time, :Info, :SqlType, :NodeId
+
+        def initialize(id=nil, user=nil, host=nil, db=nil, state=nil, command=nil, time=nil, info=nil, sqltype=nil, nodeid=nil)
+          @ID = id
+          @User = user
+          @Host = host
+          @DB = db
+          @State = state
+          @Command = command
+          @Time = time
+          @Info = info
+          @SqlType = sqltype
+          @NodeId = nodeid
+        end
+
+        def deserialize(params)
+          @ID = params['ID']
+          @User = params['User']
+          @Host = params['Host']
+          @DB = params['DB']
+          @State = params['State']
+          @Command = params['Command']
+          @Time = params['Time']
+          @Info = params['Info']
+          @SqlType = params['SqlType']
+          @NodeId = params['NodeId']
+        end
+      end
+
+      # MySQL 系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。
+      class MysqlProcessResult < TencentCloud::Common::AbstractModel
+        # @param ProcessList: <p>实时线程列表。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessList: Array
+        # @param Statistics: <p>SQL 会话统计信息。仅当请求参数中包含 StatDimensions 时可能返回。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Statistics: Array
+        # @param ProcessStatistics: <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessStatistics: :class:`Tencentcloud::Dbbrain.v20210527.models.ProcessStatistics`
+
+        attr_accessor :ProcessList, :Statistics, :ProcessStatistics
+
+        def initialize(processlist=nil, statistics=nil, processstatistics=nil)
+          @ProcessList = processlist
+          @Statistics = statistics
+          @ProcessStatistics = processstatistics
+        end
+
+        def deserialize(params)
+          unless params['ProcessList'].nil?
+            @ProcessList = []
+            params['ProcessList'].each do |i|
+              mysqlprocessitem_tmp = MySqlProcessItem.new
+              mysqlprocessitem_tmp.deserialize(i)
+              @ProcessList << mysqlprocessitem_tmp
+            end
+          end
+          unless params['Statistics'].nil?
+            @Statistics = []
+            params['Statistics'].each do |i|
+              processstatisticinfo_tmp = ProcessStatisticInfo.new
+              processstatisticinfo_tmp.deserialize(i)
+              @Statistics << processstatisticinfo_tmp
+            end
+          end
+          unless params['ProcessStatistics'].nil?
+            @ProcessStatistics = ProcessStatistics.new
+            @ProcessStatistics.deserialize(params['ProcessStatistics'])
+          end
+        end
+      end
+
       # MySQL 系列产品空间对象项（单表明细）。
       class MysqlSpaceObjectItem < TencentCloud::Common::AbstractModel
         # @param TableSchema: <p>数据库名。</p>
@@ -9657,6 +10129,33 @@ module TencentCloud
           @DataFree = params['DataFree']
           @FragRatio = params['FragRatio']
           @PhysicalFileSize = params['PhysicalFileSize']
+        end
+      end
+
+      # 节点维度的会话统计项（仅 TDStore 产品返回）。
+      class NodeStatItem < TencentCloud::Common::AbstractModel
+        # @param NodeId: <p>节点ID。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeId: String
+        # @param Count: <p>总数。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Count: Integer
+        # @param Running: <p>活跃数。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Running: Integer
+
+        attr_accessor :NodeId, :Count, :Running
+
+        def initialize(nodeid=nil, count=nil, running=nil)
+          @NodeId = nodeid
+          @Count = count
+          @Running = running
+        end
+
+        def deserialize(params)
+          @NodeId = params['NodeId']
+          @Count = params['Count']
+          @Running = params['Running']
         end
       end
 
@@ -9737,6 +10236,130 @@ module TencentCloud
           @ExecutionContextId = params['ExecutionContextId']
           @ProcessId = params['ProcessId']
           @SessionId = params['SessionId']
+        end
+      end
+
+      # PostgreSQL 单个会话详情，列名全大写（对齐 v1 handler upperNames）。
+      class PostgresProcessItem < TencentCloud::Common::AbstractModel
+        # @param PID: <p>进程ID（后端进程 pid）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PID: String
+        # @param Host: <p>客户端 IP。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Host: String
+        # @param ClientPort: <p>客户端端口。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ClientPort: String
+        # @param DB: <p>数据库名。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DB: String
+        # @param User: <p>用户名。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type User: String
+        # @param Info: <p>SQL 语句。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Info: String
+        # @param AppName: <p>应用名。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AppName: String
+        # @param StatementStart: <p>语句开始时间。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StatementStart: String
+        # @param State: <p>会话状态。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type State: String
+        # @param SqlId: <p>SQL ID（模板 ID）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlId: String
+        # @param TimeSec: <p>运行时间，单位秒。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeSec: String
+
+        attr_accessor :PID, :Host, :ClientPort, :DB, :User, :Info, :AppName, :StatementStart, :State, :SqlId, :TimeSec
+
+        def initialize(pid=nil, host=nil, clientport=nil, db=nil, user=nil, info=nil, appname=nil, statementstart=nil, state=nil, sqlid=nil, timesec=nil)
+          @PID = pid
+          @Host = host
+          @ClientPort = clientport
+          @DB = db
+          @User = user
+          @Info = info
+          @AppName = appname
+          @StatementStart = statementstart
+          @State = state
+          @SqlId = sqlid
+          @TimeSec = timesec
+        end
+
+        def deserialize(params)
+          @PID = params['PID']
+          @Host = params['Host']
+          @ClientPort = params['ClientPort']
+          @DB = params['DB']
+          @User = params['User']
+          @Info = params['Info']
+          @AppName = params['AppName']
+          @StatementStart = params['StatementStart']
+          @State = params['State']
+          @SqlId = params['SqlId']
+          @TimeSec = params['TimeSec']
+        end
+      end
+
+      # PostgreSQL 会话列表数据结构：{"Names":[...], "Data":[{...}, ...]}。
+      class PostgresProcessList < TencentCloud::Common::AbstractModel
+        # @param Names: <p>列名字段。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Names: Array
+        # @param Data: <p>接口返回数据详情。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+
+        attr_accessor :Names, :Data
+
+        def initialize(names=nil, data=nil)
+          @Names = names
+          @Data = data
+        end
+
+        def deserialize(params)
+          @Names = params['Names']
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              postgresprocessitem_tmp = PostgresProcessItem.new
+              postgresprocessitem_tmp.deserialize(i)
+              @Data << postgresprocessitem_tmp
+            end
+          end
+        end
+      end
+
+      # PostgreSQL 产品的会话列表结果。
+      class PostgresProcessResult < TencentCloud::Common::AbstractModel
+        # @param ProcessList: <p>会话列表数据。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessList: :class:`Tencentcloud::Dbbrain.v20210527.models.PostgresProcessList`
+        # @param ProcessStatistics: <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessStatistics: :class:`Tencentcloud::Dbbrain.v20210527.models.ProcessStatistics`
+
+        attr_accessor :ProcessList, :ProcessStatistics
+
+        def initialize(processlist=nil, processstatistics=nil)
+          @ProcessList = processlist
+          @ProcessStatistics = processstatistics
+        end
+
+        def deserialize(params)
+          unless params['ProcessList'].nil?
+            @ProcessList = PostgresProcessList.new
+            @ProcessList.deserialize(params['ProcessList'])
+          end
+          unless params['ProcessStatistics'].nil?
+            @ProcessStatistics = ProcessStatistics.new
+            @ProcessStatistics.deserialize(params['ProcessStatistics'])
+          end
         end
       end
 
@@ -9875,6 +10498,107 @@ module TencentCloud
           end
           @AllConnSum = params['AllConnSum']
           @ActiveConnSum = params['ActiveConnSum']
+        end
+      end
+
+      # 会话统计信息（按指定维度聚合，维度值由 Dimension 字段标识，如 SqlTag）。
+      class ProcessStatisticInfo < TencentCloud::Common::AbstractModel
+        # @param Dimension: <p>统计分析的维度，如 SqlTag。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Dimension: String
+        # @param Data: <p>统计分析的维度下的统计数据详情。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+
+        attr_accessor :Dimension, :Data
+
+        def initialize(dimension=nil, data=nil)
+          @Dimension = dimension
+          @Data = data
+        end
+
+        def deserialize(params)
+          @Dimension = params['Dimension']
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              statisticdatainfo_tmp = StatisticDataInfo.new
+              statisticdatainfo_tmp.deserialize(i)
+              @Data << statisticdatainfo_tmp
+            end
+          end
+        end
+      end
+
+      # 会话统计信息（仅在请求 Statistics=true 时返回）。按 User/Host/DB/SqlTpl/Node 维度返回。
+      class ProcessStatistics < TencentCloud::Common::AbstractModel
+        # @param UserStatistics: <p>按用户维度的统计列表。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UserStatistics: Array
+        # @param HostStatistics: <p>按主机维度的统计列表。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HostStatistics: Array
+        # @param DBStatistics: <p>按数据库维度的统计列表。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DBStatistics: Array
+        # @param SqlTplStatistics: <p>按SQL模板维度的统计列表。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlTplStatistics: Array
+        # @param NodeStatistics: <p>按节点维度的统计列表（仅TDStore产品返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeStatistics: Array
+
+        attr_accessor :UserStatistics, :HostStatistics, :DBStatistics, :SqlTplStatistics, :NodeStatistics
+
+        def initialize(userstatistics=nil, hoststatistics=nil, dbstatistics=nil, sqltplstatistics=nil, nodestatistics=nil)
+          @UserStatistics = userstatistics
+          @HostStatistics = hoststatistics
+          @DBStatistics = dbstatistics
+          @SqlTplStatistics = sqltplstatistics
+          @NodeStatistics = nodestatistics
+        end
+
+        def deserialize(params)
+          unless params['UserStatistics'].nil?
+            @UserStatistics = []
+            params['UserStatistics'].each do |i|
+              statitem_tmp = StatItem.new
+              statitem_tmp.deserialize(i)
+              @UserStatistics << statitem_tmp
+            end
+          end
+          unless params['HostStatistics'].nil?
+            @HostStatistics = []
+            params['HostStatistics'].each do |i|
+              statitem_tmp = StatItem.new
+              statitem_tmp.deserialize(i)
+              @HostStatistics << statitem_tmp
+            end
+          end
+          unless params['DBStatistics'].nil?
+            @DBStatistics = []
+            params['DBStatistics'].each do |i|
+              statitem_tmp = StatItem.new
+              statitem_tmp.deserialize(i)
+              @DBStatistics << statitem_tmp
+            end
+          end
+          unless params['SqlTplStatistics'].nil?
+            @SqlTplStatistics = []
+            params['SqlTplStatistics'].each do |i|
+              sqltplstatitem_tmp = SqlTplStatItem.new
+              sqltplstatitem_tmp.deserialize(i)
+              @SqlTplStatistics << sqltplstatitem_tmp
+            end
+          end
+          unless params['NodeStatistics'].nil?
+            @NodeStatistics = []
+            params['NodeStatistics'].each do |i|
+              nodestatitem_tmp = NodeStatItem.new
+              nodestatitem_tmp.deserialize(i)
+              @NodeStatistics << nodestatitem_tmp
+            end
+          end
         end
       end
 
@@ -10232,6 +10956,97 @@ module TencentCloud
           @ItemCount = params['ItemCount']
           @Count = params['Count']
           @MaxElementSize = params['MaxElementSize']
+        end
+      end
+
+      # Redis 单个会话详情。ProxyId 与 NodeId 二选一：proxy 模式下返回 ProxyId，直连模式下返回 NodeId。
+      class RedisProcessItem < TencentCloud::Common::AbstractModel
+        # @param Id: <p>会话 ID。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: Integer
+        # @param Address: <p>访问来源，IP 地址和端口号。格式：IP:Port。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Address: String
+        # @param FileDescriptor: <p>文件描述符。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FileDescriptor: Integer
+        # @param Name: <p>会话名称，使用 CLIENT SETNAME 命令设置。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param LastCommand: <p>最后一次执行的命令。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LastCommand: String
+        # @param Age: <p>会话存活时间，单位：秒。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Age: Integer
+        # @param Idle: <p>最后一次执行命令后空闲的时间，单位：秒。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Idle: Integer
+        # @param ProxyId: <p>会话所属的 Proxy 节点 ID（仅在 proxy 模式下返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProxyId: String
+        # @param NodeId: <p>会话所属的 Node 节点 ID（仅在直连模式下返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeId: String
+
+        attr_accessor :Id, :Address, :FileDescriptor, :Name, :LastCommand, :Age, :Idle, :ProxyId, :NodeId
+
+        def initialize(id=nil, address=nil, filedescriptor=nil, name=nil, lastcommand=nil, age=nil, idle=nil, proxyid=nil, nodeid=nil)
+          @Id = id
+          @Address = address
+          @FileDescriptor = filedescriptor
+          @Name = name
+          @LastCommand = lastcommand
+          @Age = age
+          @Idle = idle
+          @ProxyId = proxyid
+          @NodeId = nodeid
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Address = params['Address']
+          @FileDescriptor = params['FileDescriptor']
+          @Name = params['Name']
+          @LastCommand = params['LastCommand']
+          @Age = params['Age']
+          @Idle = params['Idle']
+          @ProxyId = params['ProxyId']
+          @NodeId = params['NodeId']
+        end
+      end
+
+      # Redis 产品的会话列表结果。Proxy 模式返回 Processes + ProxyCount；直连模式返回 Processes + NodeCount。
+      class RedisProcessResult < TencentCloud::Common::AbstractModel
+        # @param Processes: <p>实时会话详情列表。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Processes: Array
+        # @param ProxyCount: <p>该实例的 Proxy 节点数量，可用于分页查询（仅在 proxy 模式下返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProxyCount: Integer
+        # @param NodeCount: <p>该实例的 Node 节点数量，可用于分页查询（仅在直连模式下返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeCount: Integer
+
+        attr_accessor :Processes, :ProxyCount, :NodeCount
+
+        def initialize(processes=nil, proxycount=nil, nodecount=nil)
+          @Processes = processes
+          @ProxyCount = proxycount
+          @NodeCount = nodecount
+        end
+
+        def deserialize(params)
+          unless params['Processes'].nil?
+            @Processes = []
+            params['Processes'].each do |i|
+              redisprocessitem_tmp = RedisProcessItem.new
+              redisprocessitem_tmp.deserialize(i)
+              @Processes << redisprocessitem_tmp
+            end
+          end
+          @ProxyCount = params['ProxyCount']
+          @NodeCount = params['NodeCount']
         end
       end
 
@@ -10899,39 +11714,151 @@ module TencentCloud
         end
       end
 
-      # SQL Server 产品空间对象项（单表明细）。字段命名与 MySQL 同构（TableSchema/TableName/Engine/TableRows/TotalLength/DataLength/IndexLength/DataFree，单位 MB），无 FragRatio / PhysicalFileSize。
+      # SQL Server 单个会话详情，字段与前端会话列表页面保持精简 8 列结构，来源于 sys.dm_exec_sessions + sys.dm_exec_requests + sys.dm_exec_sql_text。
+      class SqlServerProcessItem < TencentCloud::Common::AbstractModel
+        # @param ID: <p>会话ID。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ID: String
+        # @param User: <p>登录用户名。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type User: String
+        # @param Host: <p>客户端主机名或 IP。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Host: String
+        # @param DB: <p>所在数据库。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DB: String
+        # @param Command: <p>命令类型。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Command: String
+        # @param State: <p>会话状态，如 running / sleeping / suspended。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type State: String
+        # @param TimeSec: <p>运行时间，单位秒。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeSec: String
+        # @param Info: <p>当前执行的 SQL 文本。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Info: String
+
+        attr_accessor :ID, :User, :Host, :DB, :Command, :State, :TimeSec, :Info
+
+        def initialize(id=nil, user=nil, host=nil, db=nil, command=nil, state=nil, timesec=nil, info=nil)
+          @ID = id
+          @User = user
+          @Host = host
+          @DB = db
+          @Command = command
+          @State = state
+          @TimeSec = timesec
+          @Info = info
+        end
+
+        def deserialize(params)
+          @ID = params['ID']
+          @User = params['User']
+          @Host = params['Host']
+          @DB = params['DB']
+          @Command = params['Command']
+          @State = params['State']
+          @TimeSec = params['TimeSec']
+          @Info = params['Info']
+        end
+      end
+
+      # SQL Server 会话列表数据结构：{"Names":[...], "Data":[{...}, ...]}。
+      class SqlServerProcessList < TencentCloud::Common::AbstractModel
+        # @param Names: <p>列名字段。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Names: Array
+        # @param Data: <p>接口返回数据详情。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Data: Array
+
+        attr_accessor :Names, :Data
+
+        def initialize(names=nil, data=nil)
+          @Names = names
+          @Data = data
+        end
+
+        def deserialize(params)
+          @Names = params['Names']
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              sqlserverprocessitem_tmp = SqlServerProcessItem.new
+              sqlserverprocessitem_tmp.deserialize(i)
+              @Data << sqlserverprocessitem_tmp
+            end
+          end
+        end
+      end
+
+      # SQL Server 产品的会话列表结果。
+      class SqlServerProcessResult < TencentCloud::Common::AbstractModel
+        # @param ProcessList: <p>会话列表数据。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessList: :class:`Tencentcloud::Dbbrain.v20210527.models.SqlServerProcessList`
+        # @param ProcessStatistics: <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProcessStatistics: :class:`Tencentcloud::Dbbrain.v20210527.models.ProcessStatistics`
+
+        attr_accessor :ProcessList, :ProcessStatistics
+
+        def initialize(processlist=nil, processstatistics=nil)
+          @ProcessList = processlist
+          @ProcessStatistics = processstatistics
+        end
+
+        def deserialize(params)
+          unless params['ProcessList'].nil?
+            @ProcessList = SqlServerProcessList.new
+            @ProcessList.deserialize(params['ProcessList'])
+          end
+          unless params['ProcessStatistics'].nil?
+            @ProcessStatistics = ProcessStatistics.new
+            @ProcessStatistics.deserialize(params['ProcessStatistics'])
+          end
+        end
+      end
+
+      # SQL Server 产品空间对象项。字段结构与 MysqlSpaceObjectItem 同构，无 FragRatio / PhysicalFileSize。库级查询额外返回 LogLength（日志空间，MB），恒等式：DataLength + LogLength = TotalLength。
       class SqlServerSpaceObjectItem < TencentCloud::Common::AbstractModel
-        # @param TableSchema: <p>数据库名。</p>
+        # @param TableSchema: 数据库名。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TableSchema: String
-        # @param TableName: <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+        # @param TableName: 表名（Level=TABLE 时返回），库内限定名 schema.table。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TableName: String
-        # @param Engine: <p>存储引擎标识，固定为 SqlServer。</p>
+        # @param Engine: 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Engine: String
-        # @param TableStatus: <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+        # @param TableStatus: 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TableStatus: Integer
-        # @param TableRows: <p>行数。</p>
+        # @param TableRows: 行数。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TableRows: Integer
-        # @param TotalLength: <p>总使用空间（MB）。</p>
+        # @param TotalLength: 总使用空间（MB）。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TotalLength: Float
-        # @param DataLength: <p>数据空间（MB）。</p>
+        # @param DataLength: 数据空间（MB）。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DataLength: Float
-        # @param IndexLength: <p>索引空间（MB）。</p>
+        # @param IndexLength: 索引空间（MB）。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IndexLength: Float
-        # @param DataFree: <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+        # @param LogLength: 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LogLength: Float
+        # @param DataFree: 碎片空间（MB），对应保留空洞 reserved-used。
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DataFree: Float
 
-        attr_accessor :TableSchema, :TableName, :Engine, :TableStatus, :TableRows, :TotalLength, :DataLength, :IndexLength, :DataFree
+        attr_accessor :TableSchema, :TableName, :Engine, :TableStatus, :TableRows, :TotalLength, :DataLength, :IndexLength, :LogLength, :DataFree
 
-        def initialize(tableschema=nil, tablename=nil, engine=nil, tablestatus=nil, tablerows=nil, totallength=nil, datalength=nil, indexlength=nil, datafree=nil)
+        def initialize(tableschema=nil, tablename=nil, engine=nil, tablestatus=nil, tablerows=nil, totallength=nil, datalength=nil, indexlength=nil, loglength=nil, datafree=nil)
           @TableSchema = tableschema
           @TableName = tablename
           @Engine = engine
@@ -10940,6 +11867,7 @@ module TencentCloud
           @TotalLength = totallength
           @DataLength = datalength
           @IndexLength = indexlength
+          @LogLength = loglength
           @DataFree = datafree
         end
 
@@ -10952,20 +11880,73 @@ module TencentCloud
           @TotalLength = params['TotalLength']
           @DataLength = params['DataLength']
           @IndexLength = params['IndexLength']
+          @LogLength = params['LogLength']
           @DataFree = params['DataFree']
         end
       end
 
-      # 会话统计的维度信息,可以多个维度
-      class StatDimension < TencentCloud::Common::AbstractModel
-        # @param Dimension: 维度名称，目前仅支持：SqlTag。
-        # @type Dimension: String
-        # @param Data: SQL 标签过滤与统计信息
-        # 示例：
+      # SQL 模板维度的会话统计项。
+      class SqlTplStatItem < TencentCloud::Common::AbstractModel
+        # @param SqlTpl: <p>SQL模板。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlTpl: String
+        # @param SqlType: <p>SQL类型。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlType: String
+        # @param SqlExample: <p>SQL示例。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SqlExample: String
+        # @param SchemaExample: <p>Schema示例。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SchemaExample: String
+        # @param Count: <p>总数。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Count: Integer
+        # @param Running: <p>活跃数。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Running: Integer
+        # @param TimeSum: <p>总执行时间。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeSum: Integer
+        # @param TimeMax: <p>最大执行时间。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeMax: Integer
+        # @param TimeAvg: <p>平均执行时间。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeAvg: Integer
 
-        # 示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-        # 示例 2：[p] 统计包含 p 标签的 SQL 会话。
-        # 示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+        attr_accessor :SqlTpl, :SqlType, :SqlExample, :SchemaExample, :Count, :Running, :TimeSum, :TimeMax, :TimeAvg
+
+        def initialize(sqltpl=nil, sqltype=nil, sqlexample=nil, schemaexample=nil, count=nil, running=nil, timesum=nil, timemax=nil, timeavg=nil)
+          @SqlTpl = sqltpl
+          @SqlType = sqltype
+          @SqlExample = sqlexample
+          @SchemaExample = schemaexample
+          @Count = count
+          @Running = running
+          @TimeSum = timesum
+          @TimeMax = timemax
+          @TimeAvg = timeavg
+        end
+
+        def deserialize(params)
+          @SqlTpl = params['SqlTpl']
+          @SqlType = params['SqlType']
+          @SqlExample = params['SqlExample']
+          @SchemaExample = params['SchemaExample']
+          @Count = params['Count']
+          @Running = params['Running']
+          @TimeSum = params['TimeSum']
+          @TimeMax = params['TimeMax']
+          @TimeAvg = params['TimeAvg']
+        end
+      end
+
+      # 会话统计维度定义。
+      class StatDimension < TencentCloud::Common::AbstractModel
+        # @param Dimension: <p>维度名称，目前仅支持：SqlTag。</p>
+        # @type Dimension: String
+        # @param Data: <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
         # @type Data: Array
 
         attr_accessor :Dimension, :Data
@@ -10978,6 +11959,53 @@ module TencentCloud
         def deserialize(params)
           @Dimension = params['Dimension']
           @Data = params['Data']
+        end
+      end
+
+      # 会话统计基础项，按 User/Host/DB 维度使用。
+      class StatItem < TencentCloud::Common::AbstractModel
+        # @param User: <p>用户名（按用户维度统计时返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type User: String
+        # @param Host: <p>主机地址（按主机维度统计时返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Host: String
+        # @param DB: <p>数据库名（按数据库维度统计时返回）。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DB: String
+        # @param Count: <p>总数。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Count: Integer
+        # @param Running: <p>活跃数。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Running: Integer
+        # @param TimeSum: <p>总执行时间。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeSum: Integer
+        # @param TimeAvg: <p>平均执行时间。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TimeAvg: Integer
+
+        attr_accessor :User, :Host, :DB, :Count, :Running, :TimeSum, :TimeAvg
+
+        def initialize(user=nil, host=nil, db=nil, count=nil, running=nil, timesum=nil, timeavg=nil)
+          @User = user
+          @Host = host
+          @DB = db
+          @Count = count
+          @Running = running
+          @TimeSum = timesum
+          @TimeAvg = timeavg
+        end
+
+        def deserialize(params)
+          @User = params['User']
+          @Host = params['Host']
+          @DB = params['DB']
+          @Count = params['Count']
+          @Running = params['Running']
+          @TimeSum = params['TimeSum']
+          @TimeAvg = params['TimeAvg']
         end
       end
 

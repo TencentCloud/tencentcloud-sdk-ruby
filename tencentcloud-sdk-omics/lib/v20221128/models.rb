@@ -136,8 +136,8 @@ module TencentCloud
 
         attr_accessor :Type, :ApplicationVersionId, :Name, :Description, :Entrypoint, :CreateTime, :CreatorName, :CreatorId, :GitInfo, :GitSource, :CosSource
         extend Gem::Deprecate
-        deprecate :GitInfo, :none, 2026, 11
-        deprecate :GitInfo=, :none, 2026, 11
+        deprecate :GitInfo, :none, 2026, 12
+        deprecate :GitInfo=, :none, 2026, 12
 
         def initialize(type=nil, applicationversionid=nil, name=nil, description=nil, entrypoint=nil, createtime=nil, creatorname=nil, creatorid=nil, gitinfo=nil, gitsource=nil, cossource=nil)
           @Type = type
@@ -2045,10 +2045,12 @@ module TencentCloud
         # @type IsolateTime: String
         # @param Message: <p>消息</p>
         # @type Message: String
+        # @param DeleteProtected: <p>是否开启删除保护</p>
+        # @type DeleteProtected: Boolean
 
-        attr_accessor :ClusterId, :Name, :Description, :Status, :Scheduler, :VPCId, :NodeCount, :Tags, :CreateTime, :Type, :OsName, :SchedulerVersion, :VPCCIDRBlock, :ConfirmDeadline, :StatusReason, :IsolateTime, :Message
+        attr_accessor :ClusterId, :Name, :Description, :Status, :Scheduler, :VPCId, :NodeCount, :Tags, :CreateTime, :Type, :OsName, :SchedulerVersion, :VPCCIDRBlock, :ConfirmDeadline, :StatusReason, :IsolateTime, :Message, :DeleteProtected
 
-        def initialize(clusterid=nil, name=nil, description=nil, status=nil, scheduler=nil, vpcid=nil, nodecount=nil, tags=nil, createtime=nil, type=nil, osname=nil, schedulerversion=nil, vpccidrblock=nil, confirmdeadline=nil, statusreason=nil, isolatetime=nil, message=nil)
+        def initialize(clusterid=nil, name=nil, description=nil, status=nil, scheduler=nil, vpcid=nil, nodecount=nil, tags=nil, createtime=nil, type=nil, osname=nil, schedulerversion=nil, vpccidrblock=nil, confirmdeadline=nil, statusreason=nil, isolatetime=nil, message=nil, deleteprotected=nil)
           @ClusterId = clusterid
           @Name = name
           @Description = description
@@ -2066,6 +2068,7 @@ module TencentCloud
           @StatusReason = statusreason
           @IsolateTime = isolatetime
           @Message = message
+          @DeleteProtected = deleteprotected
         end
 
         def deserialize(params)
@@ -2093,6 +2096,7 @@ module TencentCloud
           @StatusReason = params['StatusReason']
           @IsolateTime = params['IsolateTime']
           @Message = params['Message']
+          @DeleteProtected = params['DeleteProtected']
         end
       end
 
@@ -2920,8 +2924,8 @@ module TencentCloud
 
         attr_accessor :RunUuid, :ProjectId, :ApplicationId, :RunGroupId, :EnvironmentId, :UserDefinedId, :TableId, :TableRowUuid, :Status, :Input, :Option, :ExecutionTime, :Cache, :ErrorMessage, :CreateTime, :UpdateTime
         extend Gem::Deprecate
-        deprecate :Option, :none, 2026, 11
-        deprecate :Option=, :none, 2026, 11
+        deprecate :Option, :none, 2026, 12
+        deprecate :Option=, :none, 2026, 12
 
         def initialize(runuuid=nil, projectid=nil, applicationid=nil, rungroupid=nil, environmentid=nil, userdefinedid=nil, tableid=nil, tablerowuuid=nil, status=nil, input=nil, option=nil, executiontime=nil, cache=nil, errormessage=nil, createtime=nil, updatetime=nil)
           @RunUuid = runuuid

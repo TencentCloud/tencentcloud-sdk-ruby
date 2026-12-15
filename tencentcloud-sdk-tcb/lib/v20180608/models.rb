@@ -3176,6 +3176,54 @@ module TencentCloud
         end
       end
 
+      # 资源监控曲线返回数据
+      class CurveDataItem < TencentCloud::Common::AbstractModel
+        # @param ResourceID: <p>资源id</p>
+        # @type ResourceID: String
+        # @param SubresourceID: <p>子资源id</p>
+        # @type SubresourceID: String
+        # @param Values: <p>监控曲线数值列表</p>
+        # @type Values: Array
+        # @param Time: <p>监控曲线对应的时间戳列表</p>
+        # @type Time: Array
+
+        attr_accessor :ResourceID, :SubresourceID, :Values, :Time
+
+        def initialize(resourceid=nil, subresourceid=nil, values=nil, time=nil)
+          @ResourceID = resourceid
+          @SubresourceID = subresourceid
+          @Values = values
+          @Time = time
+        end
+
+        def deserialize(params)
+          @ResourceID = params['ResourceID']
+          @SubresourceID = params['SubresourceID']
+          @Values = params['Values']
+          @Time = params['Time']
+        end
+      end
+
+      # 查询指定资源监控曲线的参数
+      class CurveResource < TencentCloud::Common::AbstractModel
+        # @param ResourceID: <p>资源id</p>
+        # @type ResourceID: String
+        # @param SubresourceID: <p>子资源id</p>
+        # @type SubresourceID: String
+
+        attr_accessor :ResourceID, :SubresourceID
+
+        def initialize(resourceid=nil, subresourceid=nil)
+          @ResourceID = resourceid
+          @SubresourceID = subresourceid
+        end
+
+        def deserialize(params)
+          @ResourceID = params['ResourceID']
+          @SubresourceID = params['SubresourceID']
+        end
+      end
+
       # 自定义OAuth Provider
       class CustomAuthProvider < TencentCloud::Common::AbstractModel
         # @param Id: <p>Provider主键(UUID)</p>
@@ -5457,10 +5505,12 @@ module TencentCloud
         # @type ThirdResource: String
         # @param Period: <p>统计周期(单位秒)，非必传，传入时仅支持传入300，3600，86400。不传采用默认以下默认规则：当时间区间为1天内, 统计周期为300；当时间区间选择为1天以上, 15天以下, 统计周期为3600； 当时间区间选择为15天以上, 180天以下, 统计周期为86400。<br>如果传入period，需遵循以下规则。EndTime-StartTime的时间范围不超过1 天，Period可以取300或3600；EndTime-StartTime的时间范围满足超过1天且不超过3 天，Period可以取300或3600或86400；EndTime-StartTime的时间范围超过3天时，Period可以取3600或86400。</p>
         # @type Period: Integer
+        # @param Resources: <p>批量查询监控数据的资源id列表，支持的指标如下：</p><h4>云函数相关指标</h4><li> FunctionCU: 资源用量</li><li> FunctionInvocation: 调用次数 </li><li> FunctionFlux: 外网出流量, 单位千字节(KB) </li><li> FunctionThrottle: 受限次数 </li><li> FunctionConcurrentExecutions: 并发执行个数</li><li> FunctionTimeout: 函数执行超时次数</li><li> FunctionGBs: 资源用量, 单位Mb*Ms </li><li> FunctionError: 云错误次数 </li><li> FunctionDuration: 运行时间, 单位毫秒 </li><li> FunctionConcurrencyMemoryMB: 并发执行内存量 </li><li>FunctionMemOverFlow：内存超限次数</li><li> FunctionIdleProvisioned: 预置并发闲置量 </li><li> FunctionProvisionedConcurrency: 预置并发个数 </li><h4>文档型数据库相关指标</h4><li> DbRead: 数据库读请求数 </li><li> DbWrite: 数据库写请求数 </li><li> DbCostTime10ms: 数据库耗时在10ms-50ms请求数 </li><li> DbCostTime50ms: 数据库耗时在50ms-100ms请求数 </li><li> DbCostTime100ms: 数据库耗时在100ms以上请求数 </li><li> DbSizepkg: 数据库容量，单位MB </li><h4>数据库连接器相关指标</h4><li> MongoConnectorRead: 数据库连接器读请求数 </li><li> MongoConnectorWrite: 数据库连接器写请求数 </li><li> MongoConnectorCostTime10ms: 数据库连接器耗时在10ms-50ms请求数 </li><li> MongoConnectorCostTime50ms: 数据库连接器耗时在50ms-100ms请求数 </li><li> MongoConnectorCostTime100ms: 数据库连接器耗时在100ms以上请求数 </li><li> MongoConnectorInvokeNum: 数据库连接器调用次数</li><h4>大模型相关指标</h4><li>AIPromptTokenNumPkg：输入Token</li><li>AICompletionTokenNumPkg：输出Token</li><li>AITotalTokenNumPkg：总Token</li><h4>知识库相关指标</h4><li>KnowledgeBaseCapacity：容量，单位bytes</li><h4>HTTP 网关展示相关指标</h4>  <li>GatewayShowHttpInvokeNum: HTTP 请求次数</li>  <li>GatewayShowHttpCostTotal: HTTP 请求累计耗时</li>  <li>GatewayShowHttpHTTP2XX: HTTP 2xx 响应次数</li>  <li>GatewayShowHttpHTTP4XX: HTTP 4xx 响应次数</li>  <li>GatewayShowHttpHTTP5XX: HTTP 5xx 响应次数</li>  <li>GatewayShowHttpHTTPError: HTTP 错误响应次数</li>  <li>GatewayShowHttpHTTP401: HTTP 401 响应次数</li>  <li>GatewayShowHttpHTTP403: HTTP 403 响应次数</li>  <li>GatewayShowHttpHTTP502: HTTP 502 响应次数</li><h4>网关资源 QPS 相关指标</h4>  <li>GatewayTraceResourceQPS: 资源在统计周期内的峰值每秒请求数</li>
+        # @type Resources: Array
 
-        attr_accessor :EnvId, :MetricName, :StartTime, :EndTime, :ResourceID, :WxAppId, :SubresourceID, :ThirdResource, :Period
+        attr_accessor :EnvId, :MetricName, :StartTime, :EndTime, :ResourceID, :WxAppId, :SubresourceID, :ThirdResource, :Period, :Resources
 
-        def initialize(envid=nil, metricname=nil, starttime=nil, endtime=nil, resourceid=nil, wxappid=nil, subresourceid=nil, thirdresource=nil, period=nil)
+        def initialize(envid=nil, metricname=nil, starttime=nil, endtime=nil, resourceid=nil, wxappid=nil, subresourceid=nil, thirdresource=nil, period=nil, resources=nil)
           @EnvId = envid
           @MetricName = metricname
           @StartTime = starttime
@@ -5470,6 +5520,7 @@ module TencentCloud
           @SubresourceID = subresourceid
           @ThirdResource = thirdresource
           @Period = period
+          @Resources = resources
         end
 
         def deserialize(params)
@@ -5482,6 +5533,14 @@ module TencentCloud
           @SubresourceID = params['SubresourceID']
           @ThirdResource = params['ThirdResource']
           @Period = params['Period']
+          unless params['Resources'].nil?
+            @Resources = []
+            params['Resources'].each do |i|
+              curveresource_tmp = CurveResource.new
+              curveresource_tmp.deserialize(i)
+              @Resources << curveresource_tmp
+            end
+          end
         end
       end
 
@@ -5503,12 +5562,14 @@ module TencentCloud
         # @type NewValues: Array
         # @param Statistics: <p>聚合方式， &quot;last&quot;  表示取时间段内最后一个值，“max”表示取时间段内最大值，“avg”表示取时间段内的平均值</p>
         # @type Statistics: String
+        # @param CurveDataList: <p>批量返回的资源的监控曲线列表</p>
+        # @type CurveDataList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :StartTime, :EndTime, :MetricName, :Period, :Values, :Time, :NewValues, :Statistics, :RequestId
+        attr_accessor :StartTime, :EndTime, :MetricName, :Period, :Values, :Time, :NewValues, :Statistics, :CurveDataList, :RequestId
 
-        def initialize(starttime=nil, endtime=nil, metricname=nil, period=nil, values=nil, time=nil, newvalues=nil, statistics=nil, requestid=nil)
+        def initialize(starttime=nil, endtime=nil, metricname=nil, period=nil, values=nil, time=nil, newvalues=nil, statistics=nil, curvedatalist=nil, requestid=nil)
           @StartTime = starttime
           @EndTime = endtime
           @MetricName = metricname
@@ -5517,6 +5578,7 @@ module TencentCloud
           @Time = time
           @NewValues = newvalues
           @Statistics = statistics
+          @CurveDataList = curvedatalist
           @RequestId = requestid
         end
 
@@ -5529,6 +5591,14 @@ module TencentCloud
           @Time = params['Time']
           @NewValues = params['NewValues']
           @Statistics = params['Statistics']
+          unless params['CurveDataList'].nil?
+            @CurveDataList = []
+            params['CurveDataList'].each do |i|
+              curvedataitem_tmp = CurveDataItem.new
+              curvedataitem_tmp.deserialize(i)
+              @CurveDataList << curvedataitem_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end

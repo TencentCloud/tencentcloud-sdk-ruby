@@ -2130,6 +2130,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 更新serverless数据接入
+
+        # @param request: Request instance for UpdateServerlessDi.
+        # @type request: :class:`Tencentcloud::es::V20180416::UpdateServerlessDiRequest`
+        # @rtype: :class:`Tencentcloud::es::V20180416::UpdateServerlessDiResponse`
+        def UpdateServerlessDi(request)
+          body = send_request('UpdateServerlessDi', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateServerlessDiResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 更新Serverless索引
 
         # @param request: Request instance for UpdateServerlessInstance.

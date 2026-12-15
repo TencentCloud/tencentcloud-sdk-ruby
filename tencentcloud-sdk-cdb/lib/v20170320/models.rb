@@ -55,13 +55,15 @@ module TencentCloud
         # @type MaxUserConnections: Integer
         # @param OpenCam: <p>用户账号是否开启了密码轮转</p>
         # @type OpenCam: Boolean
+        # @param AccountLockStatus: <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+        # @type AccountLockStatus: String
 
-        attr_accessor :Notes, :Host, :User, :ModifyTime, :ModifyPasswordTime, :CreateTime, :MaxUserConnections, :OpenCam
+        attr_accessor :Notes, :Host, :User, :ModifyTime, :ModifyPasswordTime, :CreateTime, :MaxUserConnections, :OpenCam, :AccountLockStatus
         extend Gem::Deprecate
         deprecate :CreateTime, :none, 2026, 12
         deprecate :CreateTime=, :none, 2026, 12
 
-        def initialize(notes=nil, host=nil, user=nil, modifytime=nil, modifypasswordtime=nil, createtime=nil, maxuserconnections=nil, opencam=nil)
+        def initialize(notes=nil, host=nil, user=nil, modifytime=nil, modifypasswordtime=nil, createtime=nil, maxuserconnections=nil, opencam=nil, accountlockstatus=nil)
           @Notes = notes
           @Host = host
           @User = user
@@ -70,6 +72,7 @@ module TencentCloud
           @CreateTime = createtime
           @MaxUserConnections = maxuserconnections
           @OpenCam = opencam
+          @AccountLockStatus = accountlockstatus
         end
 
         def deserialize(params)
@@ -81,6 +84,7 @@ module TencentCloud
           @CreateTime = params['CreateTime']
           @MaxUserConnections = params['MaxUserConnections']
           @OpenCam = params['OpenCam']
+          @AccountLockStatus = params['AccountLockStatus']
         end
       end
 
@@ -10155,6 +10159,33 @@ module TencentCloud
         end
       end
 
+      # LockAccount请求参数结构体
+      class LockAccountRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # LockAccount返回参数结构体
+      class LockAccountResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 审计日志命中规则模板的基本信息
       class LogRuleTemplateInfo < TencentCloud::Common::AbstractModel
         # @param RuleTemplateId: 模板ID。
@@ -15227,6 +15258,33 @@ module TencentCloud
         def deserialize(params)
           @StartTime = params['StartTime']
           @EndTime = params['EndTime']
+        end
+      end
+
+      # UnlockAccount请求参数结构体
+      class UnlockAccountRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # UnlockAccount返回参数结构体
+      class UnlockAccountResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
         end
       end
 

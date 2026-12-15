@@ -24047,10 +24047,12 @@ module TencentCloud
         # @type BillingMode: Integer
         # @param NewBillingMode: <p>如果有异步任务，任务成功后的新计费模式</p><p>枚举值：</p><ul><li>0： 按使用功能计费</li><li>1： 按原始日志量计费（目前仅面向少部分客户支持）</li></ul>
         # @type NewBillingMode: Integer
+        # @param EnableClsAuditLog: <p>是否开启查询记录日志</p>
+        # @type EnableClsAuditLog: Boolean
 
-        attr_accessor :LogsetId, :TopicId, :TopicName, :PartitionCount, :Index, :AssumerUin, :AssumerName, :CreateTime, :Status, :Tags, :RoleName, :AutoSplit, :MaxSplitPartitions, :StorageType, :Period, :SubAssumerName, :Describes, :HotPeriod, :KeyId, :CustomKmsInfo, :BizType, :IsWebTracking, :Extends, :TopicAsyncTaskID, :MigrationStatus, :EffectiveDate, :IsSourceFrom, :BillingMode, :NewBillingMode
+        attr_accessor :LogsetId, :TopicId, :TopicName, :PartitionCount, :Index, :AssumerUin, :AssumerName, :CreateTime, :Status, :Tags, :RoleName, :AutoSplit, :MaxSplitPartitions, :StorageType, :Period, :SubAssumerName, :Describes, :HotPeriod, :KeyId, :CustomKmsInfo, :BizType, :IsWebTracking, :Extends, :TopicAsyncTaskID, :MigrationStatus, :EffectiveDate, :IsSourceFrom, :BillingMode, :NewBillingMode, :EnableClsAuditLog
 
-        def initialize(logsetid=nil, topicid=nil, topicname=nil, partitioncount=nil, index=nil, assumeruin=nil, assumername=nil, createtime=nil, status=nil, tags=nil, rolename=nil, autosplit=nil, maxsplitpartitions=nil, storagetype=nil, period=nil, subassumername=nil, describes=nil, hotperiod=nil, keyid=nil, customkmsinfo=nil, biztype=nil, iswebtracking=nil, extends=nil, topicasynctaskid=nil, migrationstatus=nil, effectivedate=nil, issourcefrom=nil, billingmode=nil, newbillingmode=nil)
+        def initialize(logsetid=nil, topicid=nil, topicname=nil, partitioncount=nil, index=nil, assumeruin=nil, assumername=nil, createtime=nil, status=nil, tags=nil, rolename=nil, autosplit=nil, maxsplitpartitions=nil, storagetype=nil, period=nil, subassumername=nil, describes=nil, hotperiod=nil, keyid=nil, customkmsinfo=nil, biztype=nil, iswebtracking=nil, extends=nil, topicasynctaskid=nil, migrationstatus=nil, effectivedate=nil, issourcefrom=nil, billingmode=nil, newbillingmode=nil, enableclsauditlog=nil)
           @LogsetId = logsetid
           @TopicId = topicid
           @TopicName = topicname
@@ -24080,6 +24082,7 @@ module TencentCloud
           @IsSourceFrom = issourcefrom
           @BillingMode = billingmode
           @NewBillingMode = newbillingmode
+          @EnableClsAuditLog = enableclsauditlog
         end
 
         def deserialize(params)
@@ -24125,6 +24128,7 @@ module TencentCloud
           @IsSourceFrom = params['IsSourceFrom']
           @BillingMode = params['BillingMode']
           @NewBillingMode = params['NewBillingMode']
+          @EnableClsAuditLog = params['EnableClsAuditLog']
         end
       end
 

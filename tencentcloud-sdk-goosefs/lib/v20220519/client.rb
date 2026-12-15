@@ -629,7 +629,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 列出所有的数据流通任务
+        # 列出所有的数据流动任务
 
         # @param request: Request instance for DescribeDataRepositoryTasks.
         # @type request: :class:`Tencentcloud::goosefs::V20220519::DescribeDataRepositoryTasksRequest`

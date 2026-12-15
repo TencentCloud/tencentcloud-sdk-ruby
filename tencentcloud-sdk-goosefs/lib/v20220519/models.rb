@@ -1104,7 +1104,7 @@ module TencentCloud
         end
       end
 
-      # 数据流通任务属性
+      # 数据流动任务属性
       class DataRepositoryTaskAttribute < TencentCloud::Common::AbstractModel
         # @param TaskType: <p>数据流通任务类型, FS_TO_COS(文件系统到COS Bucket),或者Bucket到文件系统(COS_TO_FS)</p>
         # @type TaskType: String
@@ -1161,15 +1161,19 @@ module TencentCloud
         # @param CustomSrcPath: <p>自定义数据源路径(暂时仅支持清单过滤使用)</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CustomSrcPath: String
+        # @param FilePerSec: <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+        # @type FilePerSec: Integer
+        # @param BytesPerSec: <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+        # @type BytesPerSec: Integer
 
-        attr_accessor :TaskType, :Bucket, :TaskPath, :TotalCapacity, :FinishedCapacity, :TaskCreateTime, :TaskStartTime, :TaskEndTime, :TaskStatus, :TaskId, :TaskName, :TaskFailMsg, :TotalFileNumber, :FinishedFileNumber, :TextLocation, :RepositoryType, :EnableDataFlowSubPath, :DataFlowSubPath, :EnableCustomDestPath, :CustomDestPath, :IsTaskPathAbsolute, :OutputBucket, :OutputPrefix, :EnableCustomSrcPath, :CustomSrcPath
+        attr_accessor :TaskType, :Bucket, :TaskPath, :TotalCapacity, :FinishedCapacity, :TaskCreateTime, :TaskStartTime, :TaskEndTime, :TaskStatus, :TaskId, :TaskName, :TaskFailMsg, :TotalFileNumber, :FinishedFileNumber, :TextLocation, :RepositoryType, :EnableDataFlowSubPath, :DataFlowSubPath, :EnableCustomDestPath, :CustomDestPath, :IsTaskPathAbsolute, :OutputBucket, :OutputPrefix, :EnableCustomSrcPath, :CustomSrcPath, :FilePerSec, :BytesPerSec
         extend Gem::Deprecate
         deprecate :EnableDataFlowSubPath, :none, 2026, 12
         deprecate :EnableDataFlowSubPath=, :none, 2026, 12
         deprecate :DataFlowSubPath, :none, 2026, 12
         deprecate :DataFlowSubPath=, :none, 2026, 12
 
-        def initialize(tasktype=nil, bucket=nil, taskpath=nil, totalcapacity=nil, finishedcapacity=nil, taskcreatetime=nil, taskstarttime=nil, taskendtime=nil, taskstatus=nil, taskid=nil, taskname=nil, taskfailmsg=nil, totalfilenumber=nil, finishedfilenumber=nil, textlocation=nil, repositorytype=nil, enabledataflowsubpath=nil, dataflowsubpath=nil, enablecustomdestpath=nil, customdestpath=nil, istaskpathabsolute=nil, outputbucket=nil, outputprefix=nil, enablecustomsrcpath=nil, customsrcpath=nil)
+        def initialize(tasktype=nil, bucket=nil, taskpath=nil, totalcapacity=nil, finishedcapacity=nil, taskcreatetime=nil, taskstarttime=nil, taskendtime=nil, taskstatus=nil, taskid=nil, taskname=nil, taskfailmsg=nil, totalfilenumber=nil, finishedfilenumber=nil, textlocation=nil, repositorytype=nil, enabledataflowsubpath=nil, dataflowsubpath=nil, enablecustomdestpath=nil, customdestpath=nil, istaskpathabsolute=nil, outputbucket=nil, outputprefix=nil, enablecustomsrcpath=nil, customsrcpath=nil, filepersec=nil, bytespersec=nil)
           @TaskType = tasktype
           @Bucket = bucket
           @TaskPath = taskpath
@@ -1195,6 +1199,8 @@ module TencentCloud
           @OutputPrefix = outputprefix
           @EnableCustomSrcPath = enablecustomsrcpath
           @CustomSrcPath = customsrcpath
+          @FilePerSec = filepersec
+          @BytesPerSec = bytespersec
         end
 
         def deserialize(params)
@@ -1223,6 +1229,8 @@ module TencentCloud
           @OutputPrefix = params['OutputPrefix']
           @EnableCustomSrcPath = params['EnableCustomSrcPath']
           @CustomSrcPath = params['CustomSrcPath']
+          @FilePerSec = params['FilePerSec']
+          @BytesPerSec = params['BytesPerSec']
         end
       end
 
@@ -1671,11 +1679,11 @@ module TencentCloud
 
       # DescribeDataRepositoryTasks请求参数结构体
       class DescribeDataRepositoryTasksRequest < TencentCloud::Common::AbstractModel
-        # @param FileSystemId: 文件系统ID
+        # @param FileSystemId: <p>文件系统ID</p>
         # @type FileSystemId: String
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Limit: 最大返回数量
+        # @param Limit: <p>最大返回数量</p>
         # @type Limit: Integer
 
         attr_accessor :FileSystemId, :Offset, :Limit
@@ -1695,9 +1703,9 @@ module TencentCloud
 
       # DescribeDataRepositoryTasks返回参数结构体
       class DescribeDataRepositoryTasksResponse < TencentCloud::Common::AbstractModel
-        # @param DataRepositoryTaskList: 数据流通任务列表
+        # @param DataRepositoryTaskList: <p>数据流动任务列表</p>
         # @type DataRepositoryTaskList: Array
-        # @param TotalCount: 任务总数
+        # @param TotalCount: <p>任务总数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

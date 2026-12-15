@@ -4411,13 +4411,29 @@ module TencentCloud
         end
       end
 
+      # 数据接入serverless目的端
+      class DiSinkServerless < TencentCloud::Common::AbstractModel
+        # @param ServerlessId: serverless实例ID
+        # @type ServerlessId: String
+
+        attr_accessor :ServerlessId
+
+        def initialize(serverlessid=nil)
+          @ServerlessId = serverlessid
+        end
+
+        def deserialize(params)
+          @ServerlessId = params['ServerlessId']
+        end
+      end
+
       # 数据接入cvm数据源
       class DiSourceCvm < TencentCloud::Common::AbstractModel
-        # @param VpcId: 数据源所属vpc id，创建后不允许修改
+        # @param VpcId: <p>数据源所属vpc id，创建后不允许修改</p>
         # @type VpcId: String
-        # @param CvmIds: cvm列表
+        # @param CvmIds: <p>cvm列表</p>
         # @type CvmIds: Array
-        # @param LogPaths: 采集路径列表，支持通配符
+        # @param LogPaths: <p>采集路径列表，支持通配符</p>
         # @type LogPaths: Array
 
         attr_accessor :VpcId, :CvmIds, :LogPaths
@@ -4437,25 +4453,25 @@ module TencentCloud
 
       # 数据接入tke数据源
       class DiSourceTke < TencentCloud::Common::AbstractModel
-        # @param VpcId: 数据源所属vpc id，创建后不允许修改
+        # @param VpcId: <p>数据源所属vpc id，创建后不允许修改</p>
         # @type VpcId: String
-        # @param TkeId: tke实例id，创建后不允许修改
+        # @param TkeId: <p>tke实例id，创建后不允许修改</p>
         # @type TkeId: String
-        # @param IncludeNamespaces: tke包含的命名空间
+        # @param IncludeNamespaces: <p>tke包含的命名空间</p>
         # @type IncludeNamespaces: Array
-        # @param ExcludeNamespaces: tke不包含的命名空间
+        # @param ExcludeNamespaces: <p>tke不包含的命名空间</p>
         # @type ExcludeNamespaces: Array
-        # @param ContainerName: tke容器名称
+        # @param ContainerName: <p>tke容器名称</p>
         # @type ContainerName: String
-        # @param LogFilters: tke日志内容过滤
+        # @param LogFilters: <p>tke日志内容过滤</p>
         # @type LogFilters: String
-        # @param ConfigContent: tke beats配置项
+        # @param ConfigContent: <p>tke beats配置项</p>
         # @type ConfigContent: String
-        # @param PodLabel: tke pod标签
+        # @param PodLabel: <p>tke pod标签</p>
         # @type PodLabel: Array
-        # @param InputType: /
+        # @param InputType: <p>/</p>
         # @type InputType: String
-        # @param InputPath: tke 日志采集路径
+        # @param InputPath: <p>tke 日志采集路径</p>
         # @type InputPath: String
 
         attr_accessor :VpcId, :TkeId, :IncludeNamespaces, :ExcludeNamespaces, :ContainerName, :LogFilters, :ConfigContent, :PodLabel, :InputType, :InputPath
@@ -11233,6 +11249,63 @@ module TencentCloud
 
       # UpdateRequestTargetNodeTypes返回参数结构体
       class UpdateRequestTargetNodeTypesResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # UpdateServerlessDi请求参数结构体
+      class UpdateServerlessDiRequest < TencentCloud::Common::AbstractModel
+        # @param DiId: 数据接入id
+        # @type DiId: String
+        # @param DiSourceCvm: 变更cvm数据源配置
+        # @type DiSourceCvm: :class:`Tencentcloud::Es.v20180416.models.DiSourceCvm`
+        # @param DiSourceTke: 变更tke数据源配置
+        # @type DiSourceTke: :class:`Tencentcloud::Es.v20180416.models.DiSourceTke`
+        # @param DiSinkServerless: 目的端serverless
+        # @type DiSinkServerless: :class:`Tencentcloud::Es.v20180416.models.DiSinkServerless`
+        # @param ServerlessId: 目的端serverless索引id
+        # @type ServerlessId: String
+
+        attr_accessor :DiId, :DiSourceCvm, :DiSourceTke, :DiSinkServerless, :ServerlessId
+
+        def initialize(diid=nil, disourcecvm=nil, disourcetke=nil, disinkserverless=nil, serverlessid=nil)
+          @DiId = diid
+          @DiSourceCvm = disourcecvm
+          @DiSourceTke = disourcetke
+          @DiSinkServerless = disinkserverless
+          @ServerlessId = serverlessid
+        end
+
+        def deserialize(params)
+          @DiId = params['DiId']
+          unless params['DiSourceCvm'].nil?
+            @DiSourceCvm = DiSourceCvm.new
+            @DiSourceCvm.deserialize(params['DiSourceCvm'])
+          end
+          unless params['DiSourceTke'].nil?
+            @DiSourceTke = DiSourceTke.new
+            @DiSourceTke.deserialize(params['DiSourceTke'])
+          end
+          unless params['DiSinkServerless'].nil?
+            @DiSinkServerless = DiSinkServerless.new
+            @DiSinkServerless.deserialize(params['DiSinkServerless'])
+          end
+          @ServerlessId = params['ServerlessId']
+        end
+      end
+
+      # UpdateServerlessDi返回参数结构体
+      class UpdateServerlessDiResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

@@ -1704,9 +1704,9 @@ module TencentCloud
 
       # 免鉴权信息
       class AnonymousInfo < TencentCloud::Common::AbstractModel
-        # @param Operations: 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+        # @param Operations: <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
         # @type Operations: Array
-        # @param Conditions: 条件列表
+        # @param Conditions: <p>条件列表</p>
         # @type Conditions: Array
 
         attr_accessor :Operations, :Conditions
@@ -2732,13 +2732,13 @@ module TencentCloud
 
       # 攻击日志详情
       class AttackLogInfo < TencentCloud::Common::AbstractModel
-        # @param Content: 攻击日志的详情内容
+        # @param Content: <p>攻击日志的详情内容</p>
         # @type Content: String
-        # @param FileName: CLS返回内容
+        # @param FileName: <p>日志文件名称</p>
         # @type FileName: String
-        # @param Source: CLS返回内容
+        # @param Source: <p>日志来源</p>
         # @type Source: String
-        # @param TimeStamp: CLS返回内容
+        # @param TimeStamp: <p>日志时间</p>
         # @type TimeStamp: String
 
         attr_accessor :Content, :FileName, :Source, :TimeStamp
@@ -6404,7 +6404,7 @@ module TencentCloud
 
       # DeleteBatchIpAccessControl请求参数结构体
       class DeleteBatchIpAccessControlRequest < TencentCloud::Common::AbstractModel
-        # @param Ids: 规则ID列表，支持批量删除
+        # @param Ids: 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
         # @type Ids: Array
 
         attr_accessor :Ids
@@ -6508,7 +6508,7 @@ module TencentCloud
 
       # DeleteCCRule返回参数结构体
       class DeleteCCRuleResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 一般为null
+        # @param Data: 删除结果信息，正常情况下为null
         # @type Data: String
         # @param RuleId: 操作的规则Id
         # @type RuleId: Integer
@@ -6534,7 +6534,7 @@ module TencentCloud
       class DeleteCustomRuleRequest < TencentCloud::Common::AbstractModel
         # @param Domain: 删除的域名
         # @type Domain: String
-        # @param RuleId: 删除的规则ID
+        # @param RuleId: 删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看
         # 说明：支持批量删除，多个规则ID用英文逗号分隔
         # 与DomainRuleIdList二选一，优先使用DomainRuleIdList
         # @type RuleId: String
@@ -6656,7 +6656,7 @@ module TencentCloud
 
       # DeleteDomainWhiteRules返回参数结构体
       class DeleteDomainWhiteRulesResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 出参
+        # @param Data: 删除结果信息，正常情况下为null
         # @type Data: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -6820,7 +6820,7 @@ module TencentCloud
         # @type RuleIds: Array
         # @param DeleteAll: 是否删除对应的域名下的所有黑/白IP名单，true表示全部删除，false表示只删除指定IP名单，批量防护不支持
         # @type DeleteAll: Boolean
-        # @param SourceType: 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+        # @param SourceType: 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
         # @type SourceType: String
         # @param ActionType: IP黑白名单类型，40为IP白名单，42为IP黑名单，在DeleteAll为true的时候必传此参数
         # @type ActionType: Integer
@@ -7151,7 +7151,7 @@ module TencentCloud
       class DeleteSessionRequest < TencentCloud::Common::AbstractModel
         # @param Domain: 域名
         # @type Domain: String
-        # @param Edition: clb-waf 或者 sprta-waf
+        # @param Edition: clb-waf 或者 sparta-waf
         # @type Edition: String
         # @param SessionID: 要删除的SessionID
         # @type SessionID: Integer
@@ -8852,7 +8852,7 @@ module TencentCloud
 
       # DescribeBatchCustomRuleList返回参数结构体
       class DescribeBatchCustomRuleListResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 操作成功
+        # @param Data: 批量自定义规则列表数据
         # @type Data: :class:`Tencentcloud::Waf.v20180125.models.BatchCustomRuleListData`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -14800,7 +14800,7 @@ module TencentCloud
       class FreshAntiFakeUrlRequest < TencentCloud::Common::AbstractModel
         # @param Domain: 域名
         # @type Domain: String
-        # @param Id: Id
+        # @param Id: 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
         # @type Id: Integer
 
         attr_accessor :Domain, :Id
@@ -16463,7 +16463,7 @@ module TencentCloud
         # @type ValidTs: Integer
         # @param ValidStatus: 生效状态
         # @type ValidStatus: Integer
-        # @param RuleId: 55000001
+        # @param RuleId: 黑白名单规则ID
         # @type RuleId: Integer
         # @param IpList: IP列表
         # @type IpList: Array
@@ -18247,7 +18247,7 @@ module TencentCloud
       class ModifyAntiFakeUrlStatusRequest < TencentCloud::Common::AbstractModel
         # @param Domain: 域名
         # @type Domain: String
-        # @param Status: 防篡改规则状态，0表示关闭，1表示开启
+        # @param Status: 防篡改规则状态，0或2表示关闭，1或3表示开启
         # @type Status: Integer
         # @param Ids: Id列表
         # @type Ids: Array
@@ -18819,7 +18819,7 @@ module TencentCloud
 
       # ModifyAttackWhiteRule返回参数结构体
       class ModifyAttackWhiteRuleResponse < TencentCloud::Common::AbstractModel
-        # @param RuleId: 规则总数
+        # @param RuleId: 被修改的规则ID
         # @type RuleId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -20403,7 +20403,7 @@ module TencentCloud
         # @type InstanceId: String
         # @param Edition: WAF实例类型，sparta-waf表示SAAS型WAF，clb-waf表示负载均衡型WAF
         # @type Edition: String
-        # @param SourceType: 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+        # @param SourceType: 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
         # @type SourceType: String
         # @param Note: 备注
         # @type Note: String
@@ -24992,70 +24992,63 @@ module TencentCloud
 
       # 主题基本信息
       class TopicInfo < TencentCloud::Common::AbstractModel
-        # @param LogsetId: 日志集ID
+        # @param LogsetId: <p>日志集ID</p>
         # @type LogsetId: String
-        # @param TopicId: 主题ID
+        # @param TopicId: <p>主题ID</p>
         # @type TopicId: String
-        # @param TopicName: 主题名称
+        # @param TopicName: <p>主题名称</p>
         # @type TopicName: String
-        # @param PartitionCount: 主题分区个数
+        # @param PartitionCount: <p>主题分区个数</p>
         # @type PartitionCount: Integer
-        # @param Index: 主题是否开启索引（主题类型需为日志主题）
+        # @param Index: <p>主题是否开启索引（主题类型需为日志主题）</p>
         # @type Index: Boolean
-        # @param AssumerName: 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+        # @param AssumerName: <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AssumerName: String
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
-        # @param Status: 主题是否开启采集，true：开启采集；false：关闭采集。
-        # 创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-        # 控制台目前不支持修改此参数。
+        # @param Status: <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
         # @type Status: Boolean
-        # @param Tags: 主题绑定的标签信息
+        # @param Tags: <p>主题绑定的标签信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Tags: Array
-        # @param AutoSplit: 该主题是否开启自动分裂
+        # @param AutoSplit: <p>该主题是否开启自动分裂</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AutoSplit: Boolean
-        # @param MaxSplitPartitions: 若开启自动分裂的话，该主题能够允许的最大分区数
+        # @param MaxSplitPartitions: <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxSplitPartitions: Integer
-        # @param StorageType: 主题的存储类型
+        # @param StorageType: <p>主题的存储类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StorageType: String
-        # @param Period: 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+        # @param Period: <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Period: Integer
-        # @param SubAssumerName: 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+        # @param SubAssumerName: <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SubAssumerName: String
-        # @param Describes: 主题描述
+        # @param Describes: <p>主题描述</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Describes: String
-        # @param HotPeriod: 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-        # 标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-        # HotPeriod=0为没有开启日志沉降。
+        # @param HotPeriod: <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HotPeriod: Integer
-        # @param BizType: 主题类型。
-        # - 0: 日志主题
-        # - 1: 指标主题
+        # @param BizType: <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type BizType: Integer
-        # @param IsWebTracking: 免鉴权开关。 false：关闭； true：开启。
-        # 开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+        # @param IsWebTracking: <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IsWebTracking: Boolean
-        # @param Extends: 日志主题扩展信息
+        # @param Extends: <p>日志主题扩展信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Extends: :class:`Tencentcloud::Waf.v20180125.models.TopicExtendInfo`
-        # @param TopicAsyncTaskID: 异步迁移任务ID
+        # @param TopicAsyncTaskID: <p>异步迁移任务ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TopicAsyncTaskID: String
-        # @param MigrationStatus: 异步迁移状态
+        # @param MigrationStatus: <p>异步迁移状态</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MigrationStatus: Integer
-        # @param EffectiveDate: 异步迁移完成后，预计生效日期
+        # @param EffectiveDate: <p>异步迁移完成后，预计生效日期</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EffectiveDate: String
 
@@ -25472,7 +25465,7 @@ module TencentCloud
         # @type Domain: String
         # @param Value: 状态值
         # @type Value: Integer
-        # @param Edition: 版本：clb-waf, spart-waf
+        # @param Edition: 版本：clb-waf, sparta-waf
         # @type Edition: String
 
         attr_accessor :Domain, :Value, :Edition
@@ -25562,11 +25555,11 @@ module TencentCloud
         # @type ActionRatio: Integer
         # @param Source: 规则来源
         # @type Source: String
-        # @param JobType: forever
+        # @param JobType: 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
         # @type JobType: String
-        # @param JobDateTime: 无
+        # @param JobDateTime: 定时或周期任务时间配置
         # @type JobDateTime: :class:`Tencentcloud::Waf.v20180125.models.JobDateTime`
-        # @param ExpireTime: 0
+        # @param ExpireTime: 规则过期时间（秒级Unix时间戳），0表示永不过期
         # @type ExpireTime: Integer
         # @param ValidStatus: 有效性
         # @type ValidStatus: Integer

@@ -2118,10 +2118,16 @@ module TencentCloud
         # @type DNSConfig: :class:`Tencentcloud::Ags.v20250920.models.DNSConfig`
         # @param SecurityContext: <p>沙箱安全上下文</p>
         # @type SecurityContext: :class:`Tencentcloud::Ags.v20250920.models.SecurityContext`
+        # @param LivenessProbe: <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+        # @type LivenessProbe: :class:`Tencentcloud::Ags.v20250920.models.LivenessProbeConfiguration`
+        # @param RestartPolicy: <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+        # @type RestartPolicy: String
+        # @param RestartConfig: <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+        # @type RestartConfig: :class:`Tencentcloud::Ags.v20250920.models.RestartConfiguration`
 
-        attr_accessor :Image, :ImageRegistryType, :Command, :Args, :Env, :Ports, :Resources, :Probe, :DNSConfig, :SecurityContext
+        attr_accessor :Image, :ImageRegistryType, :Command, :Args, :Env, :Ports, :Resources, :Probe, :DNSConfig, :SecurityContext, :LivenessProbe, :RestartPolicy, :RestartConfig
 
-        def initialize(image=nil, imageregistrytype=nil, command=nil, args=nil, env=nil, ports=nil, resources=nil, probe=nil, dnsconfig=nil, securitycontext=nil)
+        def initialize(image=nil, imageregistrytype=nil, command=nil, args=nil, env=nil, ports=nil, resources=nil, probe=nil, dnsconfig=nil, securitycontext=nil, livenessprobe=nil, restartpolicy=nil, restartconfig=nil)
           @Image = image
           @ImageRegistryType = imageregistrytype
           @Command = command
@@ -2132,6 +2138,9 @@ module TencentCloud
           @Probe = probe
           @DNSConfig = dnsconfig
           @SecurityContext = securitycontext
+          @LivenessProbe = livenessprobe
+          @RestartPolicy = restartpolicy
+          @RestartConfig = restartconfig
         end
 
         def deserialize(params)
@@ -2171,6 +2180,15 @@ module TencentCloud
             @SecurityContext = SecurityContext.new
             @SecurityContext.deserialize(params['SecurityContext'])
           end
+          unless params['LivenessProbe'].nil?
+            @LivenessProbe = LivenessProbeConfiguration.new
+            @LivenessProbe.deserialize(params['LivenessProbe'])
+          end
+          @RestartPolicy = params['RestartPolicy']
+          unless params['RestartConfig'].nil?
+            @RestartConfig = RestartConfiguration.new
+            @RestartConfig.deserialize(params['RestartConfig'])
+          end
         end
       end
 
@@ -2198,10 +2216,16 @@ module TencentCloud
         # @type DNSConfig: :class:`Tencentcloud::Ags.v20250920.models.DNSConfig`
         # @param SecurityContext: <p>沙箱安全上下文</p>
         # @type SecurityContext: :class:`Tencentcloud::Ags.v20250920.models.SecurityContext`
+        # @param LivenessProbe: <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+        # @type LivenessProbe: :class:`Tencentcloud::Ags.v20250920.models.LivenessProbeConfiguration`
+        # @param RestartPolicy: <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+        # @type RestartPolicy: String
+        # @param RestartConfig: <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+        # @type RestartConfig: :class:`Tencentcloud::Ags.v20250920.models.RestartConfiguration`
 
-        attr_accessor :Image, :ImageRegistryType, :ImageDigest, :Command, :Args, :Env, :Ports, :Resources, :Probe, :DNSConfig, :SecurityContext
+        attr_accessor :Image, :ImageRegistryType, :ImageDigest, :Command, :Args, :Env, :Ports, :Resources, :Probe, :DNSConfig, :SecurityContext, :LivenessProbe, :RestartPolicy, :RestartConfig
 
-        def initialize(image=nil, imageregistrytype=nil, imagedigest=nil, command=nil, args=nil, env=nil, ports=nil, resources=nil, probe=nil, dnsconfig=nil, securitycontext=nil)
+        def initialize(image=nil, imageregistrytype=nil, imagedigest=nil, command=nil, args=nil, env=nil, ports=nil, resources=nil, probe=nil, dnsconfig=nil, securitycontext=nil, livenessprobe=nil, restartpolicy=nil, restartconfig=nil)
           @Image = image
           @ImageRegistryType = imageregistrytype
           @ImageDigest = imagedigest
@@ -2213,6 +2237,9 @@ module TencentCloud
           @Probe = probe
           @DNSConfig = dnsconfig
           @SecurityContext = securitycontext
+          @LivenessProbe = livenessprobe
+          @RestartPolicy = restartpolicy
+          @RestartConfig = restartconfig
         end
 
         def deserialize(params)
@@ -2252,6 +2279,15 @@ module TencentCloud
           unless params['SecurityContext'].nil?
             @SecurityContext = SecurityContext.new
             @SecurityContext.deserialize(params['SecurityContext'])
+          end
+          unless params['LivenessProbe'].nil?
+            @LivenessProbe = LivenessProbeConfiguration.new
+            @LivenessProbe.deserialize(params['LivenessProbe'])
+          end
+          @RestartPolicy = params['RestartPolicy']
+          unless params['RestartConfig'].nil?
+            @RestartConfig = RestartConfiguration.new
+            @RestartConfig.deserialize(params['RestartConfig'])
           end
         end
       end
@@ -5413,6 +5449,45 @@ module TencentCloud
         end
       end
 
+      # 业务主容器存活探针。仅支持 HTTP GET，配置时必须指定 HttpGet 的路径和端口。配置 LivenessProbe、RestartPolicy 或 RestartConfig 中任一项时，若工具与实例配置合并后的重启策略为 Always（含默认值），必须提供有效的 LivenessProbe。Never 时仅保存探针配置，不执行存活探测。初始延迟、超时、周期以秒计，默认分别为 30、3、10。成功阈值固定为 1，失败阈值默认 3。
+      class LivenessProbeConfiguration < TencentCloud::Common::AbstractModel
+        # @param HttpGet: <p>HTTP GET 探测配置</p>
+        # @type HttpGet: :class:`Tencentcloud::Ags.v20250920.models.HttpGetAction`
+        # @param InitialDelaySeconds: <p>业务容器开始运行后，首次存活探测前的等待时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：30</p>
+        # @type InitialDelaySeconds: Integer
+        # @param TimeoutSeconds: <p>单次 HTTP 存活探测的超时时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：3</p><p>填写超过 5 秒的值时，实际按 5 秒执行。</p>
+        # @type TimeoutSeconds: Integer
+        # @param PeriodSeconds: <p>相邻两次存活探测的时间间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：10</p><p>填写小于 10 秒的值时，实际按 10 秒执行。</p>
+        # @type PeriodSeconds: Integer
+        # @param SuccessThreshold: <p>判定存活探测成功所需的连续成功次数，仅支持 1</p><p>默认值：1</p>
+        # @type SuccessThreshold: Integer
+        # @param FailureThreshold: <p>判定业务容器存活探测失败所需的连续失败次数</p><p>取值范围：[1, 2147483647]</p><p>默认值：3</p><p>填写 1 或 2 时按 3 次生效。达到阈值后，系统根据重启策略和重启次数上限决定是否重启业务容器。</p>
+        # @type FailureThreshold: Integer
+
+        attr_accessor :HttpGet, :InitialDelaySeconds, :TimeoutSeconds, :PeriodSeconds, :SuccessThreshold, :FailureThreshold
+
+        def initialize(httpget=nil, initialdelayseconds=nil, timeoutseconds=nil, periodseconds=nil, successthreshold=nil, failurethreshold=nil)
+          @HttpGet = httpget
+          @InitialDelaySeconds = initialdelayseconds
+          @TimeoutSeconds = timeoutseconds
+          @PeriodSeconds = periodseconds
+          @SuccessThreshold = successthreshold
+          @FailureThreshold = failurethreshold
+        end
+
+        def deserialize(params)
+          unless params['HttpGet'].nil?
+            @HttpGet = HttpGetAction.new
+            @HttpGet.deserialize(params['HttpGet'])
+          end
+          @InitialDelaySeconds = params['InitialDelaySeconds']
+          @TimeoutSeconds = params['TimeoutSeconds']
+          @PeriodSeconds = params['PeriodSeconds']
+          @SuccessThreshold = params['SuccessThreshold']
+          @FailureThreshold = params['FailureThreshold']
+        end
+      end
+
       # 沙箱工具日志采集相关配置
       class LogConfiguration < TencentCloud::Common::AbstractModel
         # @param CLSConfig: <p>日志推送CLS的配置。</p>
@@ -6213,6 +6288,30 @@ module TencentCloud
           @Memory = params['Memory']
           @Storage = params['Storage']
           @GPUResourceGroupId = params['GPUResourceGroupId']
+        end
+      end
+
+      # 沙箱自动重启配置，用于设置最大重启次数、重启计数重置间隔和最大基础退避间隔。各字段均为可选，启动实例时按字段覆盖工具配置；未指定的字段继承工具配置或使用服务默认策略。仅在重启策略允许自动重启时生效。
+      class RestartConfiguration < TencentCloud::Common::AbstractModel
+        # @param MaxRestarts: <p>业务容器连续异常时允许的最大自动重启次数</p><p>取值范围：[0, 2147483647]</p><p>默认值：5</p><p>0 表示不限次数。启动实例时优先继承工具配置。显式启用自动重启且实例和工具均未设置此项时，默认最多重启 5 次。每次判断是否重启前，若距上次记录的重启时间已达到 StableDurationSeconds，则先将重启计数清零。</p>
+        # @type MaxRestarts: Integer
+        # @param StableDurationSeconds: <p>自动重启计数的重置间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>判断是否重启时，若距上次记录的重启时间已达到该间隔，则先将重启计数清零。此间隔按经过的时间计算，不要求期间每次探测都成功。实例和工具均未设置时，使用运行节点的配置。</p>
+        # @type StableDurationSeconds: Integer
+        # @param MaxIntervalSeconds: <p>连续自动重启时基础退避间隔的上限</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>该上限在加入随机抖动前生效，实际等待时间可能超过该值。初始退避间隔由运行节点配置决定，不受该上限限制。首次重启前若没有历史重启记录，无需等待退避间隔。实例和工具均未设置时，使用运行节点的配置。</p>
+        # @type MaxIntervalSeconds: Integer
+
+        attr_accessor :MaxRestarts, :StableDurationSeconds, :MaxIntervalSeconds
+
+        def initialize(maxrestarts=nil, stabledurationseconds=nil, maxintervalseconds=nil)
+          @MaxRestarts = maxrestarts
+          @StableDurationSeconds = stabledurationseconds
+          @MaxIntervalSeconds = maxintervalseconds
+        end
+
+        def deserialize(params)
+          @MaxRestarts = params['MaxRestarts']
+          @StableDurationSeconds = params['StableDurationSeconds']
+          @MaxIntervalSeconds = params['MaxIntervalSeconds']
         end
       end
 

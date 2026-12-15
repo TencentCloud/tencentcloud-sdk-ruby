@@ -5999,10 +5999,18 @@ module TencentCloud
         # @param Avatar: <p>用户头像</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Avatar: String
+        # @param Health: 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+        # @type Health: :class:`Tencentcloud::Databuddy.v20260715.models.AnalysisAgentHealth`
+        # @param PrepareStatus: <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+        # @type PrepareStatus: String
+        # @param PrepareError: <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+        # @type PrepareError: String
+        # @param ReportStyle: <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+        # @type ReportStyle: String
 
-        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :UpdateUserUin, :ModifyTime, :ExampleQuestions, :PermissionInfo, :KbId, :SpaceType, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :OwnerName, :Avatar
+        attr_accessor :AnalysisSpaceId, :Name, :Description, :CreateUserUin, :CreateTime, :UpdateUserUin, :ModifyTime, :ExampleQuestions, :PermissionInfo, :KbId, :SpaceType, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :OwnerName, :Avatar, :Health, :PrepareStatus, :PrepareError, :ReportStyle
 
-        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, updateuseruin=nil, modifytime=nil, examplequestions=nil, permissioninfo=nil, kbid=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, ownername=nil, avatar=nil)
+        def initialize(analysisspaceid=nil, name=nil, description=nil, createuseruin=nil, createtime=nil, updateuseruin=nil, modifytime=nil, examplequestions=nil, permissioninfo=nil, kbid=nil, spacetype=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, ownername=nil, avatar=nil, health=nil, preparestatus=nil, prepareerror=nil, reportstyle=nil)
           @AnalysisSpaceId = analysisspaceid
           @Name = name
           @Description = description
@@ -6021,6 +6029,10 @@ module TencentCloud
           @ShowSql = showsql
           @OwnerName = ownername
           @Avatar = avatar
+          @Health = health
+          @PrepareStatus = preparestatus
+          @PrepareError = prepareerror
+          @ReportStyle = reportstyle
         end
 
         def deserialize(params)
@@ -6045,6 +6057,13 @@ module TencentCloud
           @ShowSql = params['ShowSql']
           @OwnerName = params['OwnerName']
           @Avatar = params['Avatar']
+          unless params['Health'].nil?
+            @Health = AnalysisAgentHealth.new
+            @Health.deserialize(params['Health'])
+          end
+          @PrepareStatus = params['PrepareStatus']
+          @PrepareError = params['PrepareError']
+          @ReportStyle = params['ReportStyle']
         end
       end
 

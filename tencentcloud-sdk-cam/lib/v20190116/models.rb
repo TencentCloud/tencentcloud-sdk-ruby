@@ -747,29 +747,29 @@ module TencentCloud
       class CreateMessageReceiverRequest < TencentCloud::Common::AbstractModel
         # @param Name: <p>消息接收人的用户名</p>
         # @type Name: String
-        # @param CountryCode: <p>手机号国际区号，国内为86</p>
-        # @type CountryCode: String
         # @param Email: <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
         # @type Email: String
+        # @param CountryCode: <p>手机号国际区号，国内为86</p>
+        # @type CountryCode: String
         # @param PhoneNumber: <p>手机号码, 例如：132****2492</p>
         # @type PhoneNumber: String
         # @param Remark: <p>消息接收人的备注，选填</p>
         # @type Remark: String
 
-        attr_accessor :Name, :CountryCode, :Email, :PhoneNumber, :Remark
+        attr_accessor :Name, :Email, :CountryCode, :PhoneNumber, :Remark
 
-        def initialize(name=nil, countrycode=nil, email=nil, phonenumber=nil, remark=nil)
+        def initialize(name=nil, email=nil, countrycode=nil, phonenumber=nil, remark=nil)
           @Name = name
-          @CountryCode = countrycode
           @Email = email
+          @CountryCode = countrycode
           @PhoneNumber = phonenumber
           @Remark = remark
         end
 
         def deserialize(params)
           @Name = params['Name']
-          @CountryCode = params['CountryCode']
           @Email = params['Email']
+          @CountryCode = params['CountryCode']
           @PhoneNumber = params['PhoneNumber']
           @Remark = params['Remark']
         end
@@ -2292,8 +2292,8 @@ module TencentCloud
 
         attr_accessor :Policies, :Roles, :Idps, :User, :Group, :Member, :IdentityProviders, :RequestId
         extend Gem::Deprecate
-        deprecate :Idps, :none, 2026, 9
-        deprecate :Idps=, :none, 2026, 9
+        deprecate :Idps, :none, 2026, 12
+        deprecate :Idps=, :none, 2026, 12
 
         def initialize(policies=nil, roles=nil, idps=nil, user=nil, group=nil, member=nil, identityproviders=nil, requestid=nil)
           @Policies = policies

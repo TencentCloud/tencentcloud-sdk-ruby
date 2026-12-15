@@ -161,15 +161,27 @@ module TencentCloud
         # @type ShellFileList: Array
         # @param TimeOut: <p>单节点的任务超时时间</p>
         # @type TimeOut: Integer
+        # @param Cycle: <p>周期任务设置</p>
+        # @type Cycle: :class:`Tencentcloud::Emr.v20190103.models.Cycle`
+        # @param StartDate: <p>周期开始时间</p>
+        # @type StartDate: String
+        # @param EndDate: <p>周期结束时间</p>
+        # @type EndDate: String
+        # @param ExecuteType: <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+        # @type ExecuteType: Integer
 
-        attr_accessor :InstanceId, :HostUUIDList, :CustomTaskName, :ShellFileList, :TimeOut
+        attr_accessor :InstanceId, :HostUUIDList, :CustomTaskName, :ShellFileList, :TimeOut, :Cycle, :StartDate, :EndDate, :ExecuteType
 
-        def initialize(instanceid=nil, hostuuidlist=nil, customtaskname=nil, shellfilelist=nil, timeout=nil)
+        def initialize(instanceid=nil, hostuuidlist=nil, customtaskname=nil, shellfilelist=nil, timeout=nil, cycle=nil, startdate=nil, enddate=nil, executetype=nil)
           @InstanceId = instanceid
           @HostUUIDList = hostuuidlist
           @CustomTaskName = customtaskname
           @ShellFileList = shellfilelist
           @TimeOut = timeout
+          @Cycle = cycle
+          @StartDate = startdate
+          @EndDate = enddate
+          @ExecuteType = executetype
         end
 
         def deserialize(params)
@@ -185,6 +197,13 @@ module TencentCloud
             end
           end
           @TimeOut = params['TimeOut']
+          unless params['Cycle'].nil?
+            @Cycle = Cycle.new
+            @Cycle.deserialize(params['Cycle'])
+          end
+          @StartDate = params['StartDate']
+          @EndDate = params['EndDate']
+          @ExecuteType = params['ExecuteType']
         end
       end
 
@@ -192,18 +211,22 @@ module TencentCloud
       class AddShellScriptTaskResponse < TencentCloud::Common::AbstractModel
         # @param FlowId: <p>流程ID</p>
         # @type FlowId: Integer
+        # @param ScheduleId: <p>周期任务id</p>
+        # @type ScheduleId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :FlowId, :RequestId
+        attr_accessor :FlowId, :ScheduleId, :RequestId
 
-        def initialize(flowid=nil, requestid=nil)
+        def initialize(flowid=nil, scheduleid=nil, requestid=nil)
           @FlowId = flowid
+          @ScheduleId = scheduleid
           @RequestId = requestid
         end
 
         def deserialize(params)
           @FlowId = params['FlowId']
+          @ScheduleId = params['ScheduleId']
           @RequestId = params['RequestId']
         end
       end
@@ -3177,6 +3200,33 @@ module TencentCloud
         def deserialize(params)
           @Name = params['Name']
           @Value = params['Value']
+        end
+      end
+
+      # 周期任务
+      class Cycle < TencentCloud::Common::AbstractModel
+        # @param Unit: <p>周期类型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Unit: Integer
+        # @param Days: <p>执行天数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Days: Array
+        # @param Time: <p>执行时间</p><p>参数格式：hh-mm-ss</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Time: String
+
+        attr_accessor :Unit, :Days, :Time
+
+        def initialize(unit=nil, days=nil, time=nil)
+          @Unit = unit
+          @Days = days
+          @Time = time
+        end
+
+        def deserialize(params)
+          @Unit = params['Unit']
+          @Days = params['Days']
+          @Time = params['Time']
         end
       end
 

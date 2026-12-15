@@ -29699,19 +29699,19 @@ module TencentCloud
 
       # ModifyPartitionQueue请求参数结构体
       class ModifyPartitionQueueRequest < TencentCloud::Common::AbstractModel
-        # @param Id: <p>资源队列ID</p>
+        # @param Id: 资源队列ID
         # @type Id: Integer
-        # @param PartitionCode: <p>分区编码</p>
+        # @param PartitionCode: 分区编码
         # @type PartitionCode: String
-        # @param QueueName: <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
+        # @param QueueName: 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
         # @type QueueName: String
-        # @param Alias: <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
+        # @param Alias: 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
         # @type Alias: String
-        # @param Description: <p>队列描述</p>
+        # @param Description: 队列描述
         # @type Description: String
-        # @param ResourceUsages: <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+        # @param ResourceUsages: 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
         # @type ResourceUsages: Array
-        # @param QueueType: <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+        # @param QueueType: 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
         # @type QueueType: Integer
         # @param MaxElasticCu: <p>队列混合弹性上限（CU，可选）：HybridElasticEnabled=true（开通）时必传；只传本字段（不传开关）时仅已开通混合弹性的队列允许修改。须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu。仅传 MaxElasticCu（不传 QueueType / ResourceUsages / HybridElasticEnabled）时只更新上限，不触发队列配额刷新；已有弹性量高于新上限时不会被立即缩减，由后续缩容决策自然回落</p>
         # @type MaxElasticCu: Integer

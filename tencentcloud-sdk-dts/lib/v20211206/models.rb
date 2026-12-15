@@ -347,22 +347,45 @@ module TencentCloud
         end
       end
 
+      # 一致性校验任务额外参数
+      class CompareKeyValuePairOpt < TencentCloud::Common::AbstractModel
+        # @param Key: 选项key
+        # @type Key: String
+        # @param Value: 选项value
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
       # 一致性对比对象配置
       class CompareObject < TencentCloud::Common::AbstractModel
-        # @param ObjectMode: 对象模式 整实例-all,部分对象-partial
+        # @param ObjectMode: <p>对象模式 整实例-all,部分对象-partial</p>
         # @type ObjectMode: String
-        # @param ObjectItems: 对象列表
+        # @param ObjectItems: <p>对象列表</p>
         # @type ObjectItems: Array
-        # @param AdvancedObjects: 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+        # @param AdvancedObjects: <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AdvancedObjects: Array
+        # @param ExtraAttr: <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+        # @type ExtraAttr: Array
 
-        attr_accessor :ObjectMode, :ObjectItems, :AdvancedObjects
+        attr_accessor :ObjectMode, :ObjectItems, :AdvancedObjects, :ExtraAttr
 
-        def initialize(objectmode=nil, objectitems=nil, advancedobjects=nil)
+        def initialize(objectmode=nil, objectitems=nil, advancedobjects=nil, extraattr=nil)
           @ObjectMode = objectmode
           @ObjectItems = objectitems
           @AdvancedObjects = advancedobjects
+          @ExtraAttr = extraattr
         end
 
         def deserialize(params)
@@ -376,6 +399,14 @@ module TencentCloud
             end
           end
           @AdvancedObjects = params['AdvancedObjects']
+          unless params['ExtraAttr'].nil?
+            @ExtraAttr = []
+            params['ExtraAttr'].each do |i|
+              comparekeyvaluepairopt_tmp = CompareKeyValuePairOpt.new
+              comparekeyvaluepairopt_tmp.deserialize(i)
+              @ExtraAttr << comparekeyvaluepairopt_tmp
+            end
+          end
         end
       end
 

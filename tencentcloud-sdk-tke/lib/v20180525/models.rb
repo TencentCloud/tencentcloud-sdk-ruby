@@ -14172,15 +14172,15 @@ module TencentCloud
 
       # GPU相关的参数，包括驱动版本，CUDA版本，cuDNN版本以及是否开启MIG
       class GPUArgs < TencentCloud::Common::AbstractModel
-        # @param CUDA: CUDA版本信息
+        # @param CUDA: <p>CUDA版本信息</p>
         # @type CUDA: :class:`Tencentcloud::Tke.v20180525.models.DriverVersion`
-        # @param CUDNN: cuDNN版本信息
+        # @param CUDNN: <p>cuDNN版本信息</p>
         # @type CUDNN: :class:`Tencentcloud::Tke.v20180525.models.CUDNN`
-        # @param CustomDriver: 自定义GPU驱动信息
+        # @param CustomDriver: <p>自定义GPU驱动信息</p>
         # @type CustomDriver: :class:`Tencentcloud::Tke.v20180525.models.CustomDriver`
-        # @param Driver: GPU驱动版本信息
+        # @param Driver: <p>GPU驱动版本信息</p>
         # @type Driver: :class:`Tencentcloud::Tke.v20180525.models.DriverVersion`
-        # @param MIGEnable: 是否启用MIG特性
+        # @param MIGEnable: <p>是否启用MIG特性</p>
         # @type MIGEnable: Boolean
 
         attr_accessor :CUDA, :CUDNN, :CustomDriver, :Driver, :MIGEnable
