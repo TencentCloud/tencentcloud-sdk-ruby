@@ -12324,7 +12324,7 @@ module TencentCloud
       class PGConfig < TencentCloud::Common::AbstractModel
         # @param PGSpec: <p>规格</p><ul><li>pg.it.micro1：0.5核 1 GiB，磁盘 20～16000 GB </li><li>pg.it.small2：1 核 2 GiB，磁盘 20～32000 GB </li><li>pg.it.medium4：2 核 4 GiB，磁盘 20～32000 GB </li><li>pg.it.medium6：2 核 6 GiB，磁盘 20～32000 GB </li><li>pg.it.large8：4 核 8 GiB，磁盘 20～32000 GB </li><li>pg.it.2xlarge16：8 核 16 GiB，磁盘 20～32000 GB </li><li>pg.it.4xlarge32：16 核 32 GiB，磁盘 20～32000 GB </li><li>pg.it.8xlarge64：32 核 64 GiB，磁盘 20～32000 GB</li></ul>
         # @type PGSpec: String
-        # @param PGStorage: <p>磁盘大小</p><p>单位：GB</p>
+        # @param PGStorage: <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
         # @type PGStorage: Integer
         # @param TenantType: <p>实例类型（微型/标准）</p><ul><li>SHARED：微型</li><li>DEDICATED：标准</li><li>仅满足要求的套餐支持标准pg；仅有标准pg支持指定pg参数（如规格、磁盘）</li></ul>
         # @type TenantType: String

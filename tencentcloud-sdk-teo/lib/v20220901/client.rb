@@ -185,6 +185,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 检查资源是否存在
+
+        # @param request: Request instance for CheckResource.
+        # @type request: :class:`Tencentcloud::teo::V20220901::CheckResourceRequest`
+        # @rtype: :class:`Tencentcloud::teo::V20220901::CheckResourceResponse`
+        def CheckResource(request)
+          body = send_request('CheckResource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CheckResourceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口用于多通道安全加速网关回源 IP 网段发生变更时，确认已将最新回源 IP 网段更新至源站防火墙。
 
         # @param request: Request instance for ConfirmMultiPathGatewayOriginACL.
@@ -799,6 +823,31 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。
+        # 同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。
+
+        # @param request: Request instance for CreateLogStore.
+        # @type request: :class:`Tencentcloud::teo::V20220901::CreateLogStoreRequest`
+        # @rtype: :class:`Tencentcloud::teo::V20220901::CreateLogStoreResponse`
+        def CreateLogStore(request)
+          body = send_request('CreateLogStore', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLogStoreResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 通过本接口创建多通道安全加速网关，包括云上网关（腾讯云创建和管理的网关）和自有网关（用户部署的私有网关），需要通过接口 DescribeMultiPathGateway，查询状态为 online 即创建成功。
 
         # @param request: Request instance for CreateMultiPathGateway.
@@ -1004,10 +1053,10 @@ module TencentCloud
         # | --- | --- |
         # | 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |
 
-        # 当 `TaskType` 为 `log_analysis` 时：
+        # 当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：
 
         # - 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。
-        # - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。
+        # - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。
 
         # **建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。
 
@@ -1672,6 +1721,32 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteLoadBalancerResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。
+        # 删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。
+        # 若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。
+
+        # @param request: Request instance for DeleteLogStore.
+        # @type request: :class:`Tencentcloud::teo::V20220901::DeleteLogStoreRequest`
+        # @rtype: :class:`Tencentcloud::teo::V20220901::DeleteLogStoreResponse`
+        def DeleteLogStore(request)
+          body = send_request('DeleteLogStore', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLogStoreResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -3203,6 +3278,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeLogAnalysisStatisticsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。
+
+        # @param request: Request instance for DescribeLogStores.
+        # @type request: :class:`Tencentcloud::teo::V20220901::DescribeLogStoresRequest`
+        # @rtype: :class:`Tencentcloud::teo::V20220901::DescribeLogStoresResponse`
+        def DescribeLogStores(request)
+          body = send_request('DescribeLogStores', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogStoresResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -5334,6 +5433,32 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyLoadBalancerResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 通过本接口修改日志库。
+        # 根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。
+        # 当前可支持修改日志库内日志留存时长（RetentionDays）。
+
+        # @param request: Request instance for ModifyLogStore.
+        # @type request: :class:`Tencentcloud::teo::V20220901::ModifyLogStoreRequest`
+        # @rtype: :class:`Tencentcloud::teo::V20220901::ModifyLogStoreResponse`
+        def ModifyLogStore(request)
+          body = send_request('ModifyLogStore', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLogStoreResponse.new
             model.deserialize(response['Response'])
             model
           else

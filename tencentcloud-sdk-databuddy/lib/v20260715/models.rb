@@ -890,11 +890,11 @@ module TencentCloud
         end
       end
 
-      # AutoML配置
+      # AutoML配置（仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要）。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 的默认值见字段说明
       class AutoMlConf < TencentCloud::Common::AbstractModel
-        # @param EvaluationMetric: 评估指标：acc/auc/f1/mse/mae/rmse
+        # @param EvaluationMetric: 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
         # @type EvaluationMetric: String
-        # @param SearchSpace: 搜索空间列表
+        # @param SearchSpace: 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
         # @type SearchSpace: Array
         # @param MaxRuntimeMinutes: 最大运行时间（分钟），默认60
         # @type MaxRuntimeMinutes: Integer
@@ -1882,7 +1882,7 @@ module TencentCloud
 
       # CreateExperiment请求参数结构体
       class CreateExperimentRequest < TencentCloud::Common::AbstractModel
-        # @param WorkspaceId: <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+        # @param WorkspaceId: <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>
         # @type WorkspaceId: String
         # @param Name: <p>实验名称（必填），同一工作空间内唯一</p>
         # @type Name: String
@@ -1890,15 +1890,15 @@ module TencentCloud
         # @type Type: String
         # @param Description: <p>实验描述（可选），建议长度不超过 1024 字符</p>
         # @type Description: String
-        # @param StudioId: <p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
+        # @param StudioId: <p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>
         # @type StudioId: String
-        # @param Tags: <p>实验标签列表（可选），key/value 均为字符串</p>
+        # @param Tags: <p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>
         # @type Tags: Array
-        # @param AutoMlConf: <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
+        # @param AutoMlConf: <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>
         # @type AutoMlConf: :class:`Tencentcloud::Databuddy.v20260715.models.AutoMlConf`
-        # @param TrainingData: <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
+        # @param TrainingData: <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>
         # @type TrainingData: :class:`Tencentcloud::Databuddy.v20260715.models.TrainingData`
-        # @param ResourceGroupId: <p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
+        # @param ResourceGroupId: <p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>
         # @type ResourceGroupId: String
 
         attr_accessor :WorkspaceId, :Name, :Type, :Description, :StudioId, :Tags, :AutoMlConf, :TrainingData, :ResourceGroupId
@@ -4944,11 +4944,11 @@ module TencentCloud
         end
       end
 
-      # 实验标签
+      # 实验标签（调用方自定义的 key/value 键值对，非数据资产标签）
       class ExperimentTag < TencentCloud::Common::AbstractModel
-        # @param Key: 标签键
+        # @param Key: 标签键（调用方自定义，系统保留 key 会被忽略）
         # @type Key: String
-        # @param Value: 标签值
+        # @param Value: 标签值（调用方自定义）
         # @type Value: String
 
         attr_accessor :Key, :Value
@@ -5088,13 +5088,13 @@ module TencentCloud
 
       # FeatureLookup
       class FeatureLookup < TencentCloud::Common::AbstractModel
-        # @param TableName: 特征表全名
+        # @param TableName: 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
         # @type TableName: String
-        # @param LookupKey: 关联键
+        # @param LookupKey: 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
         # @type LookupKey: Array
-        # @param TimestampLookupKey: 时间戳关联键
+        # @param TimestampLookupKey: 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
         # @type TimestampLookupKey: String
-        # @param FeatureNames: 特征列名列表
+        # @param FeatureNames: 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         # @type FeatureNames: Array
 
         attr_accessor :TableName, :LookupKey, :TimestampLookupKey, :FeatureNames
@@ -8604,7 +8604,7 @@ module TencentCloud
 
       # 标签列信息
       class Label < TencentCloud::Common::AbstractModel
-        # @param ColumnName: 列名
+        # @param ColumnName: 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         # @type ColumnName: String
         # @param MissingValueImputation: 缺失值填充
         # @type MissingValueImputation: String
@@ -16172,10 +16172,16 @@ module TencentCloud
         # @type SecurityTypes: Array
         # @param MaskPolicy: 关联的脱敏策略简要信息（仅Type=4时回填）
         # @type MaskPolicy: :class:`Tencentcloud::Databuddy.v20260715.models.TagMaskPolicyBrief`
+        # @param IsDeleted: 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+        # @type IsDeleted: Boolean
+        # @param DeletedBy: 删除人 UIN（仅 IsDeleted=true 时有值）
+        # @type DeletedBy: String
+        # @param DeletedTime: 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+        # @type DeletedTime: String
 
-        attr_accessor :TagId, :TagName, :Description, :WorkspaceId, :Control, :CreateUserUin, :UpdateUserUin, :CreateTime, :ModifyTime, :TagValues, :Type, :SourceType, :SecurityTypes, :MaskPolicy
+        attr_accessor :TagId, :TagName, :Description, :WorkspaceId, :Control, :CreateUserUin, :UpdateUserUin, :CreateTime, :ModifyTime, :TagValues, :Type, :SourceType, :SecurityTypes, :MaskPolicy, :IsDeleted, :DeletedBy, :DeletedTime
 
-        def initialize(tagid=nil, tagname=nil, description=nil, workspaceid=nil, control=nil, createuseruin=nil, updateuseruin=nil, createtime=nil, modifytime=nil, tagvalues=nil, type=nil, sourcetype=nil, securitytypes=nil, maskpolicy=nil)
+        def initialize(tagid=nil, tagname=nil, description=nil, workspaceid=nil, control=nil, createuseruin=nil, updateuseruin=nil, createtime=nil, modifytime=nil, tagvalues=nil, type=nil, sourcetype=nil, securitytypes=nil, maskpolicy=nil, isdeleted=nil, deletedby=nil, deletedtime=nil)
           @TagId = tagid
           @TagName = tagname
           @Description = description
@@ -16190,6 +16196,9 @@ module TencentCloud
           @SourceType = sourcetype
           @SecurityTypes = securitytypes
           @MaskPolicy = maskpolicy
+          @IsDeleted = isdeleted
+          @DeletedBy = deletedby
+          @DeletedTime = deletedtime
         end
 
         def deserialize(params)
@@ -16217,6 +16226,9 @@ module TencentCloud
             @MaskPolicy = TagMaskPolicyBrief.new
             @MaskPolicy.deserialize(params['MaskPolicy'])
           end
+          @IsDeleted = params['IsDeleted']
+          @DeletedBy = params['DeletedBy']
+          @DeletedTime = params['DeletedTime']
         end
       end
 
@@ -16781,29 +16793,29 @@ module TencentCloud
 
       # 训练数据配置
       class TrainingData < TencentCloud::Common::AbstractModel
-        # @param Catalog: Catalog名称
+        # @param Catalog: Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
         # @type Catalog: String
-        # @param Schema: Schema名称
+        # @param Schema: Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
         # @type Schema: String
-        # @param Table: Table名称
+        # @param Table: Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
         # @type Table: String
-        # @param TargetLabel: 目标标签列
+        # @param TargetLabel: 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
         # @type TargetLabel: :class:`Tencentcloud::Databuddy.v20260715.models.Label`
-        # @param DiscardedLabels: 忽略的列
+        # @param DiscardedLabels: 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         # @type DiscardedLabels: Array
-        # @param PredictionLabel: 预测列
+        # @param PredictionLabel: 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         # @type PredictionLabel: :class:`Tencentcloud::Databuddy.v20260715.models.Label`
         # @param EvaluationInterval: 时间间隔单位
         # @type EvaluationInterval: String
         # @param ForecastHorizon: 时序步长
         # @type ForecastHorizon: Integer
-        # @param StorageCatalog: 结果集Catalog名称
+        # @param StorageCatalog: 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
         # @type StorageCatalog: String
-        # @param StorageSchema: 结果集Schema名称
+        # @param StorageSchema: 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
         # @type StorageSchema: String
-        # @param StorageTable: 结果集Table名称
+        # @param StorageTable: 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
         # @type StorageTable: String
-        # @param SelectedLabels: 选中的列
+        # @param SelectedLabels: 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         # @type SelectedLabels: Array
         # @param FeatureLookup: 特征查找配置
         # @type FeatureLookup: Array

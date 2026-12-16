@@ -4147,6 +4147,58 @@ module TencentCloud
         end
       end
 
+      # DeleteCloudStorageVideo请求参数结构体
+      class DeleteCloudStorageVideoRequest < TencentCloud::Common::AbstractModel
+        # @param ProductId: <p>产品id</p>
+        # @type ProductId: String
+        # @param DeviceName: <p>设备名</p>
+        # @type DeviceName: String
+        # @param StartTime: <p>指定删除视频的开始时间</p><p>参数格式：秒级时间戳</p>
+        # @type StartTime: String
+        # @param EndTime: <p>指定删除视频的结束时间</p><p>参数格式：秒级时间戳</p>
+        # @type EndTime: String
+        # @param ChannelId: <p>通道id</p>
+        # @type ChannelId: String
+        # @param FileId: <p>视频fileId,与时间范围(StartTIme/EndTime)二选一</p>
+        # @type FileId: String
+
+        attr_accessor :ProductId, :DeviceName, :StartTime, :EndTime, :ChannelId, :FileId
+
+        def initialize(productid=nil, devicename=nil, starttime=nil, endtime=nil, channelid=nil, fileid=nil)
+          @ProductId = productid
+          @DeviceName = devicename
+          @StartTime = starttime
+          @EndTime = endtime
+          @ChannelId = channelid
+          @FileId = fileid
+        end
+
+        def deserialize(params)
+          @ProductId = params['ProductId']
+          @DeviceName = params['DeviceName']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @ChannelId = params['ChannelId']
+          @FileId = params['FileId']
+        end
+      end
+
+      # DeleteCloudStorageVideo返回参数结构体
+      class DeleteCloudStorageVideoResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteDevice请求参数结构体
       class DeleteDeviceRequest < TencentCloud::Common::AbstractModel
         # @param ProductId: 产品ID。

@@ -13434,25 +13434,28 @@ module TencentCloud
 
       # DescribeNatGatewayFlowMonitorDetail请求参数结构体
       class DescribeNatGatewayFlowMonitorDetailRequest < TencentCloud::Common::AbstractModel
-        # @param TimePoint: 时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：`2019-03-24T10:51:23+08:00`。
+        # @param TimePoint: <p>时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：<code>2019-03-24T10:51:23+08:00</code>。</p>
         # @type TimePoint: String
-        # @param NatGatewayId: NAT网关的ID，形如：`nat-ig8xpno8`。
+        # @param NatGatewayId: <p>NAT网关的ID，形如：<code>nat-ig8xpno8</code>。</p>
         # @type NatGatewayId: String
-        # @param TopN: 展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。
+        # @param TopN: <p>展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。</p>
         # @type TopN: Integer
-        # @param OrderField: 排序字段。支持：入包量`InPkg`、出包量`OutPkg`、入流量`InTraffic`、出流量`OutTraffic`，标准型nat额外支持 并发连接数`ConcurrentConnectionCount` 、新建连接速率`NewConnectionRate`。默认值`OutTraffic`。
+        # @param PrivateIpAddress: <p>VPC内部IPv4地址，精确匹配</p>
+        # @type PrivateIpAddress: String
+        # @param OrderField: <p>排序字段。支持：入包量<code>InPkg</code>、出包量<code>OutPkg</code>、入流量<code>InTraffic</code>、出流量<code>OutTraffic</code>，标准型nat额外支持 并发连接数<code>ConcurrentConnectionCount</code> 、新建连接速率<code>NewConnectionRate</code>。默认值<code>OutTraffic</code>。</p>
         # @type OrderField: String
-        # @param AggregationTimeRange: 聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。
+        # @param AggregationTimeRange: <p>聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。</p>
         # @type AggregationTimeRange: Integer
-        # @param AllMetricMode: 是否查询全部指标。默认值：True，表示查询全部指标。
+        # @param AllMetricMode: <p>是否查询全部指标。默认值：True，表示查询全部指标。</p>
         # @type AllMetricMode: Boolean
 
-        attr_accessor :TimePoint, :NatGatewayId, :TopN, :OrderField, :AggregationTimeRange, :AllMetricMode
+        attr_accessor :TimePoint, :NatGatewayId, :TopN, :PrivateIpAddress, :OrderField, :AggregationTimeRange, :AllMetricMode
 
-        def initialize(timepoint=nil, natgatewayid=nil, topn=nil, orderfield=nil, aggregationtimerange=nil, allmetricmode=nil)
+        def initialize(timepoint=nil, natgatewayid=nil, topn=nil, privateipaddress=nil, orderfield=nil, aggregationtimerange=nil, allmetricmode=nil)
           @TimePoint = timepoint
           @NatGatewayId = natgatewayid
           @TopN = topn
+          @PrivateIpAddress = privateipaddress
           @OrderField = orderfield
           @AggregationTimeRange = aggregationtimerange
           @AllMetricMode = allmetricmode
@@ -13462,6 +13465,7 @@ module TencentCloud
           @TimePoint = params['TimePoint']
           @NatGatewayId = params['NatGatewayId']
           @TopN = params['TopN']
+          @PrivateIpAddress = params['PrivateIpAddress']
           @OrderField = params['OrderField']
           @AggregationTimeRange = params['AggregationTimeRange']
           @AllMetricMode = params['AllMetricMode']
@@ -13470,9 +13474,9 @@ module TencentCloud
 
       # DescribeNatGatewayFlowMonitorDetail返回参数结构体
       class DescribeNatGatewayFlowMonitorDetailResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 符合条件的对象数。
+        # @param TotalCount: <p>符合条件的对象数。</p>
         # @type TotalCount: Integer
-        # @param NatGatewayFlowMonitorDetailSet: 网关流量监控明细。
+        # @param NatGatewayFlowMonitorDetailSet: <p>网关流量监控明细。</p>
         # @type NatGatewayFlowMonitorDetailSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -25208,24 +25212,28 @@ module TencentCloud
 
       # nat网关流量监控明细。
       class NatGatewayFlowMonitorDetail < TencentCloud::Common::AbstractModel
-        # @param PrivateIpAddress: 来源`IP`。
+        # @param PrivateIpAddress: <p>来源<code>IP</code>。</p>
         # @type PrivateIpAddress: String
-        # @param InPkg: 入包量。
+        # @param InPkg: <p>入包量。</p>
         # @type InPkg: Integer
-        # @param OutPkg: 出包量。
+        # @param OutPkg: <p>出包量。</p>
         # @type OutPkg: Integer
-        # @param InTraffic: 入流量，单位：`Byte`。
+        # @param InTraffic: <p>入流量，单位：<code>Byte</code>。</p>
         # @type InTraffic: Integer
-        # @param OutTraffic: 出流量，单位：`Byte`。
+        # @param OutTraffic: <p>出流量，单位：<code>Byte</code>。</p>
         # @type OutTraffic: Integer
-        # @param ConcurrentConnectionCount: 并发连接数。仅标准型nat支持此参数。
+        # @param ConcurrentConnectionCount: <p>并发连接数。仅标准型nat支持此参数。</p>
         # @type ConcurrentConnectionCount: Integer
-        # @param NewConnectionRate: 新建连接速率。仅标准型nat支持此参数。
+        # @param NewConnectionRate: <p>新建连接速率。仅标准型nat支持此参数。</p>
         # @type NewConnectionRate: Integer
+        # @param InBandwidthLimit: <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+        # @type InBandwidthLimit: Float
+        # @param OutBandwidthLimit: <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+        # @type OutBandwidthLimit: Float
 
-        attr_accessor :PrivateIpAddress, :InPkg, :OutPkg, :InTraffic, :OutTraffic, :ConcurrentConnectionCount, :NewConnectionRate
+        attr_accessor :PrivateIpAddress, :InPkg, :OutPkg, :InTraffic, :OutTraffic, :ConcurrentConnectionCount, :NewConnectionRate, :InBandwidthLimit, :OutBandwidthLimit
 
-        def initialize(privateipaddress=nil, inpkg=nil, outpkg=nil, intraffic=nil, outtraffic=nil, concurrentconnectioncount=nil, newconnectionrate=nil)
+        def initialize(privateipaddress=nil, inpkg=nil, outpkg=nil, intraffic=nil, outtraffic=nil, concurrentconnectioncount=nil, newconnectionrate=nil, inbandwidthlimit=nil, outbandwidthlimit=nil)
           @PrivateIpAddress = privateipaddress
           @InPkg = inpkg
           @OutPkg = outpkg
@@ -25233,6 +25241,8 @@ module TencentCloud
           @OutTraffic = outtraffic
           @ConcurrentConnectionCount = concurrentconnectioncount
           @NewConnectionRate = newconnectionrate
+          @InBandwidthLimit = inbandwidthlimit
+          @OutBandwidthLimit = outbandwidthlimit
         end
 
         def deserialize(params)
@@ -25243,6 +25253,8 @@ module TencentCloud
           @OutTraffic = params['OutTraffic']
           @ConcurrentConnectionCount = params['ConcurrentConnectionCount']
           @NewConnectionRate = params['NewConnectionRate']
+          @InBandwidthLimit = params['InBandwidthLimit']
+          @OutBandwidthLimit = params['OutBandwidthLimit']
         end
       end
 

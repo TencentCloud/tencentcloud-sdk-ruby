@@ -13038,10 +13038,12 @@ module TencentCloud
         # @param Tags: <p>标签</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Tags: Array
+        # @param RawResourceUrl: <p>原始URL</p>
+        # @type RawResourceUrl: String
 
-        attr_accessor :AppId, :EventId, :ViewId, :EventType, :EventCategory, :EventName, :Timestamp, :Date, :Platform, :AppVersion, :SdkVersion, :IssueId, :Fingerprint, :IsSourceMapped, :ExceptionStacks, :ExceptionFrames, :EventProperties, :SessionId, :UserId, :DeviceId, :PageUrl, :NormalizedPageUrl, :PageTitle, :ResourceUrl, :ResourceType, :TargetElement, :TargetText, :LogLevel, :Ip, :Country, :Province, :City, :Isp, :NetworkType, :DeviceType, :Os, :Browser, :Environment, :Measurements, :Tags
+        attr_accessor :AppId, :EventId, :ViewId, :EventType, :EventCategory, :EventName, :Timestamp, :Date, :Platform, :AppVersion, :SdkVersion, :IssueId, :Fingerprint, :IsSourceMapped, :ExceptionStacks, :ExceptionFrames, :EventProperties, :SessionId, :UserId, :DeviceId, :PageUrl, :NormalizedPageUrl, :PageTitle, :ResourceUrl, :ResourceType, :TargetElement, :TargetText, :LogLevel, :Ip, :Country, :Province, :City, :Isp, :NetworkType, :DeviceType, :Os, :Browser, :Environment, :Measurements, :Tags, :RawResourceUrl
 
-        def initialize(appid=nil, eventid=nil, viewid=nil, eventtype=nil, eventcategory=nil, eventname=nil, timestamp=nil, date=nil, platform=nil, appversion=nil, sdkversion=nil, issueid=nil, fingerprint=nil, issourcemapped=nil, exceptionstacks=nil, exceptionframes=nil, eventproperties=nil, sessionid=nil, userid=nil, deviceid=nil, pageurl=nil, normalizedpageurl=nil, pagetitle=nil, resourceurl=nil, resourcetype=nil, targetelement=nil, targettext=nil, loglevel=nil, ip=nil, country=nil, province=nil, city=nil, isp=nil, networktype=nil, devicetype=nil, os=nil, browser=nil, environment=nil, measurements=nil, tags=nil)
+        def initialize(appid=nil, eventid=nil, viewid=nil, eventtype=nil, eventcategory=nil, eventname=nil, timestamp=nil, date=nil, platform=nil, appversion=nil, sdkversion=nil, issueid=nil, fingerprint=nil, issourcemapped=nil, exceptionstacks=nil, exceptionframes=nil, eventproperties=nil, sessionid=nil, userid=nil, deviceid=nil, pageurl=nil, normalizedpageurl=nil, pagetitle=nil, resourceurl=nil, resourcetype=nil, targetelement=nil, targettext=nil, loglevel=nil, ip=nil, country=nil, province=nil, city=nil, isp=nil, networktype=nil, devicetype=nil, os=nil, browser=nil, environment=nil, measurements=nil, tags=nil, rawresourceurl=nil)
           @AppId = appid
           @EventId = eventid
           @ViewId = viewid
@@ -13082,6 +13084,7 @@ module TencentCloud
           @Environment = environment
           @Measurements = measurements
           @Tags = tags
+          @RawResourceUrl = rawresourceurl
         end
 
         def deserialize(params)
@@ -13160,6 +13163,7 @@ module TencentCloud
               @Tags << stringkeyvalue_tmp
             end
           end
+          @RawResourceUrl = params['RawResourceUrl']
         end
       end
 
@@ -13325,10 +13329,12 @@ module TencentCloud
         # @type ExceptionStacks: Array
         # @param Tags: <p>事件标签列表。APM 全链路时包含 Key=trace_id，Value 为 32 位 hex TraceId（不是整段 traceparent）。无标签时省略或空数组。</p>
         # @type Tags: Array
+        # @param RawResourceUrl: <p>原始URL</p>
+        # @type RawResourceUrl: String
 
-        attr_accessor :EventId, :EventType, :EventName, :EventCategory, :Timestamp, :SessionId, :ViewId, :UserId, :DeviceId, :PageUrl, :NormalizedPageUrl, :Referrer, :PageTitle, :Platform, :AppVersion, :Os, :Browser, :DeviceType, :Country, :Province, :City, :Isp, :NetworkType, :Ip, :ResourceUrl, :ResourceType, :TargetElement, :TargetText, :LogLevel, :IssueId, :IsSourceMapped, :Measurements, :EventProperties, :ExceptionStacks, :Tags
+        attr_accessor :EventId, :EventType, :EventName, :EventCategory, :Timestamp, :SessionId, :ViewId, :UserId, :DeviceId, :PageUrl, :NormalizedPageUrl, :Referrer, :PageTitle, :Platform, :AppVersion, :Os, :Browser, :DeviceType, :Country, :Province, :City, :Isp, :NetworkType, :Ip, :ResourceUrl, :ResourceType, :TargetElement, :TargetText, :LogLevel, :IssueId, :IsSourceMapped, :Measurements, :EventProperties, :ExceptionStacks, :Tags, :RawResourceUrl
 
-        def initialize(eventid=nil, eventtype=nil, eventname=nil, eventcategory=nil, timestamp=nil, sessionid=nil, viewid=nil, userid=nil, deviceid=nil, pageurl=nil, normalizedpageurl=nil, referrer=nil, pagetitle=nil, platform=nil, appversion=nil, os=nil, browser=nil, devicetype=nil, country=nil, province=nil, city=nil, isp=nil, networktype=nil, ip=nil, resourceurl=nil, resourcetype=nil, targetelement=nil, targettext=nil, loglevel=nil, issueid=nil, issourcemapped=nil, measurements=nil, eventproperties=nil, exceptionstacks=nil, tags=nil)
+        def initialize(eventid=nil, eventtype=nil, eventname=nil, eventcategory=nil, timestamp=nil, sessionid=nil, viewid=nil, userid=nil, deviceid=nil, pageurl=nil, normalizedpageurl=nil, referrer=nil, pagetitle=nil, platform=nil, appversion=nil, os=nil, browser=nil, devicetype=nil, country=nil, province=nil, city=nil, isp=nil, networktype=nil, ip=nil, resourceurl=nil, resourcetype=nil, targetelement=nil, targettext=nil, loglevel=nil, issueid=nil, issourcemapped=nil, measurements=nil, eventproperties=nil, exceptionstacks=nil, tags=nil, rawresourceurl=nil)
           @EventId = eventid
           @EventType = eventtype
           @EventName = eventname
@@ -13364,6 +13370,7 @@ module TencentCloud
           @EventProperties = eventproperties
           @ExceptionStacks = exceptionstacks
           @Tags = tags
+          @RawResourceUrl = rawresourceurl
         end
 
         def deserialize(params)
@@ -13430,6 +13437,7 @@ module TencentCloud
               @Tags << stringkeyvalue_tmp
             end
           end
+          @RawResourceUrl = params['RawResourceUrl']
         end
       end
 

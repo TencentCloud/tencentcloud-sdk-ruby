@@ -3125,6 +3125,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取播放域名，ip 访问控制，黑白名单信息。
+
+        # @param request: Request instance for DescribeDomainBlackWhiteIpList.
+        # @type request: :class:`Tencentcloud::live::V20180801::DescribeDomainBlackWhiteIpListRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DescribeDomainBlackWhiteIpListResponse`
+        def DescribeDomainBlackWhiteIpList(request)
+          body = send_request('DescribeDomainBlackWhiteIpList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDomainBlackWhiteIpListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 该接口为监控数据接口，数据采集及统计方式与计费数据不同，仅供运营分析使用，不能用于计费对账参考。
         # 查询按省份和运营商分组的下行播放数据。
 

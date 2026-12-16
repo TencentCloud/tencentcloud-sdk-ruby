@@ -983,19 +983,26 @@ module TencentCloud
         # @type VersionId: String
         # @param MetricEntry: <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
         # @type MetricEntry: String
+        # @param SessionConfig: 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+        # @type SessionConfig: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfig`
 
-        attr_accessor :AgentId, :VersionId, :MetricEntry
+        attr_accessor :AgentId, :VersionId, :MetricEntry, :SessionConfig
 
-        def initialize(agentid=nil, versionid=nil, metricentry=nil)
+        def initialize(agentid=nil, versionid=nil, metricentry=nil, sessionconfig=nil)
           @AgentId = agentid
           @VersionId = versionid
           @MetricEntry = metricentry
+          @SessionConfig = sessionconfig
         end
 
         def deserialize(params)
           @AgentId = params['AgentId']
           @VersionId = params['VersionId']
           @MetricEntry = params['MetricEntry']
+          unless params['SessionConfig'].nil?
+            @SessionConfig = SessionConfig.new
+            @SessionConfig.deserialize(params['SessionConfig'])
+          end
         end
       end
 
@@ -5060,6 +5067,324 @@ module TencentCloud
           @CreatedTime = params['CreatedTime']
           @UploadedTime = params['UploadedTime']
           @ExpiredTime = params['ExpiredTime']
+        end
+      end
+
+      # 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+      class SessionConfig < TencentCloud::Common::AbstractModel
+        # @param Skills: 会话级 Skill 声明集合；不传=不动
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Skills: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfigSkillSet`
+        # @param Experts: 会话级专家声明集合；不传=不动
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Experts: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfigExpertSet`
+        # @param Mcp: 会话级 MCP 声明集合（connectorId 简写或自定义 mcpJson）；不传=不动
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mcp: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfigMCPSet`
+        # @param SystemPrompt: 会话级系统提示词调整；不传=不动
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SystemPrompt: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfigSystemPrompt`
+        # @param Model: 会话级临时模型覆盖（单值，只有覆盖语义）；空串=不动
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Model: String
+        # @param Envs: 会话级环境变量集合；不传=不动
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Envs: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfigEnvSet`
+
+        attr_accessor :Skills, :Experts, :Mcp, :SystemPrompt, :Model, :Envs
+
+        def initialize(skills=nil, experts=nil, mcp=nil, systemprompt=nil, model=nil, envs=nil)
+          @Skills = skills
+          @Experts = experts
+          @Mcp = mcp
+          @SystemPrompt = systemprompt
+          @Model = model
+          @Envs = envs
+        end
+
+        def deserialize(params)
+          unless params['Skills'].nil?
+            @Skills = SessionConfigSkillSet.new
+            @Skills.deserialize(params['Skills'])
+          end
+          unless params['Experts'].nil?
+            @Experts = SessionConfigExpertSet.new
+            @Experts.deserialize(params['Experts'])
+          end
+          unless params['Mcp'].nil?
+            @Mcp = SessionConfigMCPSet.new
+            @Mcp.deserialize(params['Mcp'])
+          end
+          unless params['SystemPrompt'].nil?
+            @SystemPrompt = SessionConfigSystemPrompt.new
+            @SystemPrompt.deserialize(params['SystemPrompt'])
+          end
+          @Model = params['Model']
+          unless params['Envs'].nil?
+            @Envs = SessionConfigEnvSet.new
+            @Envs.deserialize(params['Envs'])
+          end
+        end
+      end
+
+      # 一条会话级环境变量
+      class SessionConfigEnv < TencentCloud::Common::AbstractModel
+        # @param Key: 环境变量名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Key: String
+        # @param Value: 环境变量值
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: String
+
+        attr_accessor :Key, :Value
+
+        def initialize(key=nil, value=nil)
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
+      # 会话级环境变量集合
+      class SessionConfigEnvSet < TencentCloud::Common::AbstractModel
+        # @param Mode: append（默认）| override；env 仅同 key 覆盖
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mode: String
+        # @param Items: 环境变量条目列表；缺省=不动，[]=按 mode 执行
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
+
+        attr_accessor :Mode, :Items
+
+        def initialize(mode=nil, items=nil)
+          @Mode = mode
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              sessionconfigenv_tmp = SessionConfigEnv.new
+              sessionconfigenv_tmp.deserialize(i)
+              @Items << sessionconfigenv_tmp
+            end
+          end
+        end
+      end
+
+      # 一条会话级专家声明
+      class SessionConfigExpert < TencentCloud::Common::AbstractModel
+        # @param Id: 专家标识（必填）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Source: 专家来源：market（市场/内置）| custom（本企业自建），空=market
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Source: String
+
+        attr_accessor :Id, :Source
+
+        def initialize(id=nil, source=nil)
+          @Id = id
+          @Source = source
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Source = params['Source']
+        end
+      end
+
+      # 会话级专家声明集合
+      class SessionConfigExpertSet < TencentCloud::Common::AbstractModel
+        # @param Mode: append（默认）追加 | override 覆盖
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mode: String
+        # @param Items: 专家条目列表；缺省=不动，[]=按 mode 执行
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
+
+        attr_accessor :Mode, :Items
+
+        def initialize(mode=nil, items=nil)
+          @Mode = mode
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              sessionconfigexpert_tmp = SessionConfigExpert.new
+              sessionconfigexpert_tmp.deserialize(i)
+              @Items << sessionconfigexpert_tmp
+            end
+          end
+        end
+      end
+
+      # 一条会话级 MCP 声明，connectorId 与 name+mcpJson 二选一
+      class SessionConfigMCP < TencentCloud::Common::AbstractModel
+        # @param ConnectorId: 连接器 id（简写形态必填，与 mcpJson 互斥）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ConnectorId: String
+        # @param Name: 条目名（自定义形态必填）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param McpJson: 自定义 MCP 配置原文（对象形态，≤64KB，{"mcpServers":{...}}）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type McpJson: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfigMCPJson`
+
+        attr_accessor :ConnectorId, :Name, :McpJson
+
+        def initialize(connectorid=nil, name=nil, mcpjson=nil)
+          @ConnectorId = connectorid
+          @Name = name
+          @McpJson = mcpjson
+        end
+
+        def deserialize(params)
+          @ConnectorId = params['ConnectorId']
+          @Name = params['Name']
+          unless params['McpJson'].nil?
+            @McpJson = SessionConfigMCPJson.new
+            @McpJson.deserialize(params['McpJson'])
+          end
+        end
+      end
+
+      # 自定义 MCP 配置原文（JSON 对象，仅允许 mcpServers，形如 {"mcpServers":{...}}）
+      class SessionConfigMCPJson < TencentCloud::Common::AbstractModel
+        # @param McpServers: mcpServers 映射（JSON Map：key 为 server 名，value 为 {type,url,headers} 对象）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type McpServers: String
+
+        attr_accessor :McpServers
+
+        def initialize(mcpservers=nil)
+          @McpServers = mcpservers
+        end
+
+        def deserialize(params)
+          @McpServers = params['McpServers']
+        end
+      end
+
+      # 会话级 MCP 声明集合
+      class SessionConfigMCPSet < TencentCloud::Common::AbstractModel
+        # @param Mode: append（默认）追加 | override 覆盖
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mode: String
+        # @param Items: MCP 条目列表；缺省=不动，[]=按 mode 执行
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
+
+        attr_accessor :Mode, :Items
+
+        def initialize(mode=nil, items=nil)
+          @Mode = mode
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              sessionconfigmcp_tmp = SessionConfigMCP.new
+              sessionconfigmcp_tmp.deserialize(i)
+              @Items << sessionconfigmcp_tmp
+            end
+          end
+        end
+      end
+
+      # 一条会话级 Skill 声明
+      class SessionConfigSkill < TencentCloud::Common::AbstractModel
+        # @param Type: 资源来源：builtin（平台内置/市场）| custom（本企业自建）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+        # @param Id: 资源标识（必填）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Version: 期望版本（可选，空=最新可用）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Version: String
+        # @param AuthEnterpriseId: 授权方企业 ID（仅 authorized 使用，本期保留字段）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AuthEnterpriseId: String
+
+        attr_accessor :Type, :Id, :Version, :AuthEnterpriseId
+
+        def initialize(type=nil, id=nil, version=nil, authenterpriseid=nil)
+          @Type = type
+          @Id = id
+          @Version = version
+          @AuthEnterpriseId = authenterpriseid
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Id = params['Id']
+          @Version = params['Version']
+          @AuthEnterpriseId = params['AuthEnterpriseId']
+        end
+      end
+
+      # 会话级 Skill 声明集合
+      class SessionConfigSkillSet < TencentCloud::Common::AbstractModel
+        # @param Mode: append（默认）追加 | override 覆盖
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mode: String
+        # @param Items: Skill 条目列表；缺省=不动，[]=按 mode 执行
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Items: Array
+
+        attr_accessor :Mode, :Items
+
+        def initialize(mode=nil, items=nil)
+          @Mode = mode
+          @Items = items
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              sessionconfigskill_tmp = SessionConfigSkill.new
+              sessionconfigskill_tmp.deserialize(i)
+              @Items << sessionconfigskill_tmp
+            end
+          end
+        end
+      end
+
+      # 会话级系统提示词调整
+      class SessionConfigSystemPrompt < TencentCloud::Common::AbstractModel
+        # @param Mode: append（默认，拼在基础 SP 之后）| replace（整体替换基础 SP）
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mode: String
+        # @param Content: 追加或替换的内容
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Content: String
+
+        attr_accessor :Mode, :Content
+
+        def initialize(mode=nil, content=nil)
+          @Mode = mode
+          @Content = content
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          @Content = params['Content']
         end
       end
 

@@ -2272,15 +2272,18 @@ module TencentCloud
         # @type RouterDescribe: String
         # @param DecisionModelConfig: <p>意图路由使用决策模型配置</p>
         # @type DecisionModelConfig: :class:`Tencentcloud::Clb.v20180317.models.IntentRouterDecisionModelConfig`
+        # @param DecisionThreshold: <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        # @type DecisionThreshold: Float
 
-        attr_accessor :ModelRouterId, :RouteName, :Tiers, :RouterDescribe, :DecisionModelConfig
+        attr_accessor :ModelRouterId, :RouteName, :Tiers, :RouterDescribe, :DecisionModelConfig, :DecisionThreshold
 
-        def initialize(modelrouterid=nil, routename=nil, tiers=nil, routerdescribe=nil, decisionmodelconfig=nil)
+        def initialize(modelrouterid=nil, routename=nil, tiers=nil, routerdescribe=nil, decisionmodelconfig=nil, decisionthreshold=nil)
           @ModelRouterId = modelrouterid
           @RouteName = routename
           @Tiers = tiers
           @RouterDescribe = routerdescribe
           @DecisionModelConfig = decisionmodelconfig
+          @DecisionThreshold = decisionthreshold
         end
 
         def deserialize(params)
@@ -2299,6 +2302,7 @@ module TencentCloud
             @DecisionModelConfig = IntentRouterDecisionModelConfig.new
             @DecisionModelConfig.deserialize(params['DecisionModelConfig'])
           end
+          @DecisionThreshold = params['DecisionThreshold']
         end
       end
 
@@ -8679,10 +8683,12 @@ module TencentCloud
         # @type DecisionModelConfig: :class:`Tencentcloud::Clb.v20180317.models.IntentRouterDecisionModelConfig`
         # @param UpdatedTime: <p>更新时间（ISO 8601格式）。</p>
         # @type UpdatedTime: String
+        # @param DecisionThreshold: <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        # @type DecisionThreshold: Float
 
-        attr_accessor :CreatedTime, :IntentRouterId, :RouteName, :RouterDescribe, :Status, :Tiers, :DecisionModelConfig, :UpdatedTime
+        attr_accessor :CreatedTime, :IntentRouterId, :RouteName, :RouterDescribe, :Status, :Tiers, :DecisionModelConfig, :UpdatedTime, :DecisionThreshold
 
-        def initialize(createdtime=nil, intentrouterid=nil, routename=nil, routerdescribe=nil, status=nil, tiers=nil, decisionmodelconfig=nil, updatedtime=nil)
+        def initialize(createdtime=nil, intentrouterid=nil, routename=nil, routerdescribe=nil, status=nil, tiers=nil, decisionmodelconfig=nil, updatedtime=nil, decisionthreshold=nil)
           @CreatedTime = createdtime
           @IntentRouterId = intentrouterid
           @RouteName = routename
@@ -8691,6 +8697,7 @@ module TencentCloud
           @Tiers = tiers
           @DecisionModelConfig = decisionmodelconfig
           @UpdatedTime = updatedtime
+          @DecisionThreshold = decisionthreshold
         end
 
         def deserialize(params)
@@ -8712,6 +8719,7 @@ module TencentCloud
             @DecisionModelConfig.deserialize(params['DecisionModelConfig'])
           end
           @UpdatedTime = params['UpdatedTime']
+          @DecisionThreshold = params['DecisionThreshold']
         end
       end
 
@@ -8743,19 +8751,23 @@ module TencentCloud
       class IntentRouterTierItem < TencentCloud::Common::AbstractModel
         # @param Models: <p>该分层下的模型显示名称列表。</p>
         # @type Models: Array
-        # @param TierName: <p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default： 默认</li><li>general_chat： 通用对话</li><li>transformation_rewrite： 转换与改写</li><li>knowledge_qa： 知识问答</li><li>summarization： 摘要</li><li>extraction_structuring： 抽取与结构化输出</li><li>content_generation： 内容生成</li><li>coding_technical： 编码与技术</li><li>data_math_analysis： 数据、数学与分析</li><li>reasoning_planning： 推理与规划</li><li>tool_agentic_workflow： 工具与智能体工作流</li></ul>
+        # @param TierName: <p>Tier 标识。</p>
         # @type TierName: String
+        # @param TierDescription: <p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+        # @type TierDescription: String
 
-        attr_accessor :Models, :TierName
+        attr_accessor :Models, :TierName, :TierDescription
 
-        def initialize(models=nil, tiername=nil)
+        def initialize(models=nil, tiername=nil, tierdescription=nil)
           @Models = models
           @TierName = tiername
+          @TierDescription = tierdescription
         end
 
         def deserialize(params)
           @Models = params['Models']
           @TierName = params['TierName']
+          @TierDescription = params['TierDescription']
         end
       end
 
@@ -11644,16 +11656,19 @@ module TencentCloud
         # @type Tiers: Array
         # @param DecisionModelConfig: <p>意图路由使用决策模型配置</p>
         # @type DecisionModelConfig: :class:`Tencentcloud::Clb.v20180317.models.IntentRouterDecisionModelConfig`
+        # @param DecisionThreshold: <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        # @type DecisionThreshold: Float
 
-        attr_accessor :IntentRouterId, :ModelRouterId, :RouteName, :RouterDescribe, :Tiers, :DecisionModelConfig
+        attr_accessor :IntentRouterId, :ModelRouterId, :RouteName, :RouterDescribe, :Tiers, :DecisionModelConfig, :DecisionThreshold
 
-        def initialize(intentrouterid=nil, modelrouterid=nil, routename=nil, routerdescribe=nil, tiers=nil, decisionmodelconfig=nil)
+        def initialize(intentrouterid=nil, modelrouterid=nil, routename=nil, routerdescribe=nil, tiers=nil, decisionmodelconfig=nil, decisionthreshold=nil)
           @IntentRouterId = intentrouterid
           @ModelRouterId = modelrouterid
           @RouteName = routename
           @RouterDescribe = routerdescribe
           @Tiers = tiers
           @DecisionModelConfig = decisionmodelconfig
+          @DecisionThreshold = decisionthreshold
         end
 
         def deserialize(params)
@@ -11673,6 +11688,7 @@ module TencentCloud
             @DecisionModelConfig = IntentRouterDecisionModelConfig.new
             @DecisionModelConfig.deserialize(params['DecisionModelConfig'])
           end
+          @DecisionThreshold = params['DecisionThreshold']
         end
       end
 
@@ -16031,23 +16047,27 @@ module TencentCloud
         end
       end
 
-      # 意图路由分层配置对象。支持两种分层协议（二选一，不可混用）：① 复杂度分层——必须包含全部 4 个固定分层：SIMPLE/MEDIUM/COMPLEX/REASONING；② 语义分层——包含 default 及各语义 Tier。TierName 取值见下。
+      # 意图路由分层配置对象。
       class TierItem < TencentCloud::Common::AbstractModel
         # @param Models: <p>该分层下的模型显示名称列表。</p><p>至少包含一个模型，模型名称必须是已关联到该模型路由实例的模型。同一分层内不允许重复模型名称。</p>
         # @type Models: Array
-        # @param TierName: <p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default：默认</li><li>general_chat：通用对话</li><li>transformation_rewrite：转换与改写</li><li>knowledge_qa：知识问答</li><li>summarization：摘要</li><li>extraction_structuring：抽取与结构化输出</li><li>content_generation：内容生成</li><li>coding_technical：编码与技术</li><li>data_math_analysis：数据、数学与分析</li><li>reasoning_planning：推理与规划</li><li>tool_agentic_workflow：工具与智能体工作流</li></ul>
+        # @param TierName: <p>Tier 标识。</p>
         # @type TierName: String
+        # @param TierDescription: <p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+        # @type TierDescription: String
 
-        attr_accessor :Models, :TierName
+        attr_accessor :Models, :TierName, :TierDescription
 
-        def initialize(models=nil, tiername=nil)
+        def initialize(models=nil, tiername=nil, tierdescription=nil)
           @Models = models
           @TierName = tiername
+          @TierDescription = tierdescription
         end
 
         def deserialize(params)
           @Models = params['Models']
           @TierName = params['TierName']
+          @TierDescription = params['TierDescription']
         end
       end
 

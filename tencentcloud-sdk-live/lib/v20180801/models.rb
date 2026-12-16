@@ -8819,6 +8819,62 @@ module TencentCloud
         end
       end
 
+      # DescribeDomainBlackWhiteIpList请求参数结构体
+      class DescribeDomainBlackWhiteIpListRequest < TencentCloud::Common::AbstractModel
+        # @param Domain: 域名
+        # @type Domain: String
+
+        attr_accessor :Domain
+
+        def initialize(domain=nil)
+          @Domain = domain
+        end
+
+        def deserialize(params)
+          @Domain = params['Domain']
+        end
+      end
+
+      # DescribeDomainBlackWhiteIpList返回参数结构体
+      class DescribeDomainBlackWhiteIpListResponse < TencentCloud::Common::AbstractModel
+        # @param Type: 黑白名单标识。
+        # 1: 白名单。
+        # 2: 黑名单。
+        # @type Type: Integer
+        # @param Ips: ip、ip段，逗号分隔。为空标识未配置。
+        # @type Ips: String
+        # @param Action: 调度状态：
+        # open 表示打开。
+        # stop 表示关闭。
+        # @type Action: String
+        # @param Status: 配置状态：
+        # on 表示开启状态。
+        # opening 表示正在开启。
+        # stopping 表示正在关闭。
+        # off 表示关闭状态。
+        # @type Status: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Type, :Ips, :Action, :Status, :RequestId
+
+        def initialize(type=nil, ips=nil, action=nil, status=nil, requestid=nil)
+          @Type = type
+          @Ips = ips
+          @Action = action
+          @Status = status
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Ips = params['Ips']
+          @Action = params['Action']
+          @Status = params['Status']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeGroupProIspPlayInfoList请求参数结构体
       class DescribeGroupProIspPlayInfoListRequest < TencentCloud::Common::AbstractModel
         # @param StartTime: 起始时间点，

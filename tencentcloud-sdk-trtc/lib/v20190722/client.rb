@@ -270,6 +270,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 图片同步内容理解接口
+
+        # @param request: Request instance for CreateImageModerationSync.
+        # @type request: :class:`Tencentcloud::trtc::V20190722::CreateImageModerationSyncRequest`
+        # @rtype: :class:`Tencentcloud::trtc::V20190722::CreateImageModerationSyncResponse`
+        def CreateImageModerationSync(request)
+          body = send_request('CreateImageModerationSync', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageModerationSyncResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 启动一路直播流审核。服务端异步拉流、定频截帧、音频切片、送审，通过回调返回结果。一次一个任务（一路流）。您可以通过此接口实现如下目标：
         # ●指定内容参数（LiveModerationParams）来指定内容理解需要的详细参数。
         # ●指定存储参数（LiveModerationStorageParams）将命中的切片文件指定上传到您希望的云存储，目前支持腾讯云（对象存储COS）以及第三方AWS（S3）和阿里云（OSS）

@@ -40714,6 +40714,73 @@ module TencentCloud
         end
       end
 
+      # VideoCharacterSwap请求参数结构体
+      class VideoCharacterSwapRequest < TencentCloud::Common::AbstractModel
+        # @param Url: <p>需编辑的输入视频 URL。</p>
+        # @type Url: String
+        # @param CharacterUrl: <p>新角色图片 URL。</p>
+        # @type CharacterUrl: String
+        # @param SubAppId: <p><b>点播<a href="https://cloud.tencent.com/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+        # @type SubAppId: Integer
+        # @param OutputConfig: <p>编辑任务的输出媒体文件配置。</p>
+        # @type OutputConfig: :class:`Tencentcloud::Vod.v20180717.models.VideoCharacterSwapOutputConfig`
+        # @param SessionId: <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        # @type SessionId: String
+        # @param SessionContext: <p>来源上下文，用于透传用户请求信息，任务完成回调将返回该字段值，最长 1000 个字符。</p>
+        # @type SessionContext: String
+        # @param TasksPriority: <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+        # @type TasksPriority: Integer
+        # @param ExtInfo: <p>保留字段，特殊用途时使用。</p>
+        # @type ExtInfo: String
+
+        attr_accessor :Url, :CharacterUrl, :SubAppId, :OutputConfig, :SessionId, :SessionContext, :TasksPriority, :ExtInfo
+
+        def initialize(url=nil, characterurl=nil, subappid=nil, outputconfig=nil, sessionid=nil, sessioncontext=nil, taskspriority=nil, extinfo=nil)
+          @Url = url
+          @CharacterUrl = characterurl
+          @SubAppId = subappid
+          @OutputConfig = outputconfig
+          @SessionId = sessionid
+          @SessionContext = sessioncontext
+          @TasksPriority = taskspriority
+          @ExtInfo = extinfo
+        end
+
+        def deserialize(params)
+          @Url = params['Url']
+          @CharacterUrl = params['CharacterUrl']
+          @SubAppId = params['SubAppId']
+          unless params['OutputConfig'].nil?
+            @OutputConfig = VideoCharacterSwapOutputConfig.new
+            @OutputConfig.deserialize(params['OutputConfig'])
+          end
+          @SessionId = params['SessionId']
+          @SessionContext = params['SessionContext']
+          @TasksPriority = params['TasksPriority']
+          @ExtInfo = params['ExtInfo']
+        end
+      end
+
+      # VideoCharacterSwap返回参数结构体
+      class VideoCharacterSwapResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID。</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 即时转码视频模板配置。
       class VideoConfigureInfo < TencentCloud::Common::AbstractModel
         # @param Width: 视频流宽度（或长边）的最大值，取值范围：0 和 [128, 1920]，单位：px。
@@ -41449,6 +41516,80 @@ module TencentCloud
             @MetaData = MediaMetaData.new
             @MetaData.deserialize(params['MetaData'])
           end
+        end
+      end
+
+      # VideoFaceSwap请求参数结构体
+      class VideoFaceSwapRequest < TencentCloud::Common::AbstractModel
+        # @param Url: <p>需编辑的输入视频 URL。</p>
+        # @type Url: String
+        # @param Persons: <p>需编辑的角色。</p>
+        # @type Persons: Array
+        # @param SubAppId: <p><b>点播<a href="https://cloud.tencent.com/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+        # @type SubAppId: Integer
+        # @param OutputConfig: <p>编辑任务的输出媒体文件配置。</p>
+        # @type OutputConfig: :class:`Tencentcloud::Vod.v20180717.models.VideoFaceSwapOutputConfig`
+        # @param SessionId: <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        # @type SessionId: String
+        # @param SessionContext: <p>来源上下文，用于透传用户请求信息，任务完成回调将返回该字段值，最长 1000 个字符。</p>
+        # @type SessionContext: String
+        # @param TasksPriority: <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+        # @type TasksPriority: Integer
+        # @param ExtInfo: <p>保留字段，特殊用途时使用。</p>
+        # @type ExtInfo: String
+
+        attr_accessor :Url, :Persons, :SubAppId, :OutputConfig, :SessionId, :SessionContext, :TasksPriority, :ExtInfo
+
+        def initialize(url=nil, persons=nil, subappid=nil, outputconfig=nil, sessionid=nil, sessioncontext=nil, taskspriority=nil, extinfo=nil)
+          @Url = url
+          @Persons = persons
+          @SubAppId = subappid
+          @OutputConfig = outputconfig
+          @SessionId = sessionid
+          @SessionContext = sessioncontext
+          @TasksPriority = taskspriority
+          @ExtInfo = extinfo
+        end
+
+        def deserialize(params)
+          @Url = params['Url']
+          unless params['Persons'].nil?
+            @Persons = []
+            params['Persons'].each do |i|
+              faceswapperson_tmp = FaceSwapPerson.new
+              faceswapperson_tmp.deserialize(i)
+              @Persons << faceswapperson_tmp
+            end
+          end
+          @SubAppId = params['SubAppId']
+          unless params['OutputConfig'].nil?
+            @OutputConfig = VideoFaceSwapOutputConfig.new
+            @OutputConfig.deserialize(params['OutputConfig'])
+          end
+          @SessionId = params['SessionId']
+          @SessionContext = params['SessionContext']
+          @TasksPriority = params['TasksPriority']
+          @ExtInfo = params['ExtInfo']
+        end
+      end
+
+      # VideoFaceSwap返回参数结构体
+      class VideoFaceSwapResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID。</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
         end
       end
 

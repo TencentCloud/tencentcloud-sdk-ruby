@@ -180,10 +180,18 @@ module TencentCloud
         # @type KnowledgeBaseIds: Array
         # @param ArchVersion: <p>版本信息</p>
         # @type ArchVersion: String
+        # @param ClientRequestId: <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+        # @type ClientRequestId: String
+        # @param Operation: <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+        # @type Operation: String
+        # @param QueueId: <p>目标排队消息 ID，run_now 必填</p>
+        # @type QueueId: String
+        # @param CommandId: <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+        # @type CommandId: String
 
-        attr_accessor :SessionId, :InstanceId, :Question, :Context, :Model, :DeepThinking, :DataSourceIds, :AgentType, :OldRecordId, :KnowledgeBaseIds, :ArchVersion
+        attr_accessor :SessionId, :InstanceId, :Question, :Context, :Model, :DeepThinking, :DataSourceIds, :AgentType, :OldRecordId, :KnowledgeBaseIds, :ArchVersion, :ClientRequestId, :Operation, :QueueId, :CommandId
 
-        def initialize(sessionid=nil, instanceid=nil, question=nil, context=nil, model=nil, deepthinking=nil, datasourceids=nil, agenttype=nil, oldrecordid=nil, knowledgebaseids=nil, archversion=nil)
+        def initialize(sessionid=nil, instanceid=nil, question=nil, context=nil, model=nil, deepthinking=nil, datasourceids=nil, agenttype=nil, oldrecordid=nil, knowledgebaseids=nil, archversion=nil, clientrequestid=nil, operation=nil, queueid=nil, commandid=nil)
           @SessionId = sessionid
           @InstanceId = instanceid
           @Question = question
@@ -195,6 +203,10 @@ module TencentCloud
           @OldRecordId = oldrecordid
           @KnowledgeBaseIds = knowledgebaseids
           @ArchVersion = archversion
+          @ClientRequestId = clientrequestid
+          @Operation = operation
+          @QueueId = queueid
+          @CommandId = commandid
         end
 
         def deserialize(params)
@@ -209,6 +221,10 @@ module TencentCloud
           @OldRecordId = params['OldRecordId']
           @KnowledgeBaseIds = params['KnowledgeBaseIds']
           @ArchVersion = params['ArchVersion']
+          @ClientRequestId = params['ClientRequestId']
+          @Operation = params['Operation']
+          @QueueId = params['QueueId']
+          @CommandId = params['CommandId']
         end
       end
 
@@ -1652,27 +1668,35 @@ module TencentCloud
 
       # StopChatAI请求参数结构体
       class StopChatAIRequest < TencentCloud::Common::AbstractModel
-        # @param SessionId: 会话ID
+        # @param SessionId: <p>会话ID</p>
         # @type SessionId: String
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
+        # @param ProjectId: <p>项目id</p>
+        # @type ProjectId: String
+        # @param RunId: <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+        # @type RunId: String
 
-        attr_accessor :SessionId, :InstanceId
+        attr_accessor :SessionId, :InstanceId, :ProjectId, :RunId
 
-        def initialize(sessionid=nil, instanceid=nil)
+        def initialize(sessionid=nil, instanceid=nil, projectid=nil, runid=nil)
           @SessionId = sessionid
           @InstanceId = instanceid
+          @ProjectId = projectid
+          @RunId = runid
         end
 
         def deserialize(params)
           @SessionId = params['SessionId']
           @InstanceId = params['InstanceId']
+          @ProjectId = params['ProjectId']
+          @RunId = params['RunId']
         end
       end
 
       # StopChatAI返回参数结构体
       class StopChatAIResponse < TencentCloud::Common::AbstractModel
-        # @param SessionId: 会话
+        # @param SessionId: <p>会话</p>
         # @type SessionId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

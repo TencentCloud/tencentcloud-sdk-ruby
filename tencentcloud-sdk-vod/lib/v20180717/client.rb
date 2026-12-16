@@ -6214,6 +6214,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 该接口用于视频重制，接口调用会产生实际费用。
+
+        # @param request: Request instance for VideoCharacterSwap.
+        # @type request: :class:`Tencentcloud::vod::V20180717::VideoCharacterSwapRequest`
+        # @rtype: :class:`Tencentcloud::vod::V20180717::VideoCharacterSwapResponse`
+        def VideoCharacterSwap(request)
+          body = send_request('VideoCharacterSwap', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = VideoCharacterSwapResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 视频深度估计接口。输入视频，输出灰度深度视频，白色为近、黑色为远。深度值为单视频内归一化的相对深度。输出存储由 OutputConfig 控制，默认临时存储 7 天后过期。任务提交成功后返回任务 ID，可通过 DescribeTaskDetail 查询结果
 
         # @param request: Request instance for VideoDepthEstimation.
@@ -6224,6 +6248,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = VideoDepthEstimationResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 该接口用于视频形象重制，接口调用会产生实际费用。
+
+        # @param request: Request instance for VideoFaceSwap.
+        # @type request: :class:`Tencentcloud::vod::V20180717::VideoFaceSwapRequest`
+        # @rtype: :class:`Tencentcloud::vod::V20180717::VideoFaceSwapResponse`
+        def VideoFaceSwap(request)
+          body = send_request('VideoFaceSwap', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = VideoFaceSwapResponse.new
             model.deserialize(response['Response'])
             model
           else

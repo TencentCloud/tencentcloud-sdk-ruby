@@ -3115,6 +3115,37 @@ module TencentCloud
         end
       end
 
+      # CheckResource请求参数结构体
+      class CheckResourceRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # CheckResource返回参数结构体
+      class CheckResourceResponse < TencentCloud::Common::AbstractModel
+        # @param IsExistsResource: <p>资源是否存在</p>
+        # @type IsExistsResource: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :IsExistsResource, :RequestId
+
+        def initialize(isexistsresource=nil, requestid=nil)
+          @IsExistsResource = isexistsresource
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @IsExistsResource = params['IsExistsResource']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 客户端认证规则
       class ClientAttestationRule < TencentCloud::Common::AbstractModel
         # @param Id: <p>客户端认证规则的 ID。<br>通过规则 ID 可支持不同的规则配置操作：<br> <li> <b>增加</b>新规则：ID 为空或不指定 ID 参数；</li><li> <b>修改</b>已有规则：指定需要更新/修改的规则 ID；</li><li> <b>删除</b>已有规则：BotManagement 参数中，ClientAttestationRule 列表中未包含的已有规则将被删除。</li></p>
@@ -5343,6 +5374,54 @@ module TencentCloud
         end
       end
 
+      # CreateLogStore请求参数结构体
+      class CreateLogStoreRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>日志库所属站点 ID 。</p>
+        # @type ZoneId: String
+        # @param LogType: <p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+        # @type LogType: String
+        # @param Area: <p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+        # @type Area: String
+        # @param RetentionDays: <p>日志库内日志留存时长，单位：天。可选值：</p><ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><p></p>
+        # @type RetentionDays: Integer
+
+        attr_accessor :ZoneId, :LogType, :Area, :RetentionDays
+
+        def initialize(zoneid=nil, logtype=nil, area=nil, retentiondays=nil)
+          @ZoneId = zoneid
+          @LogType = logtype
+          @Area = area
+          @RetentionDays = retentiondays
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @LogType = params['LogType']
+          @Area = params['Area']
+          @RetentionDays = params['RetentionDays']
+        end
+      end
+
+      # CreateLogStore返回参数结构体
+      class CreateLogStoreResponse < TencentCloud::Common::AbstractModel
+        # @param LogStoreId: <p>本次创建出的日志库 ID 。</p>
+        # @type LogStoreId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :LogStoreId, :RequestId
+
+        def initialize(logstoreid=nil, requestid=nil)
+          @LogStoreId = logstoreid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @LogStoreId = params['LogStoreId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateMultiPathGatewayLine请求参数结构体
       class CreateMultiPathGatewayLineRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: 站点 ID 。
@@ -5856,7 +5935,7 @@ module TencentCloud
         # @type LogType: String
         # @param TaskName: <p>实时日志投递任务的名称，格式为数字、英文、-和_组合，最多 200 个字符。</p>
         # @type TaskName: String
-        # @param TaskType: <p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>
+        # @param TaskType: <p>实时日志投递任务类型，取值有：</p><ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul><p></p>
         # @type TaskType: String
         # @param EntityList: <p>实时日志投递任务对应的实体列表。取值示例如下：<ul><li>七层域名：domain.example.com</li><li>四层代理实例：sid-2s69eb5wcms7</li><li>边缘函数实例：test-zone-2mxigizoh9l9-1257626257</li></ul></p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1552/103413">DescribeL4Proxy</a></p>
         # @type EntityList: Array
@@ -8057,6 +8136,42 @@ module TencentCloud
 
       # DeleteLoadBalancer返回参数结构体
       class DeleteLoadBalancerResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLogStore请求参数结构体
+      class DeleteLogStoreRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>待删除的日志库所属站点 ID 。</p>
+        # @type ZoneId: String
+        # @param LogStoreId: <p>待删除的日志库 ID 。</p>
+        # @type LogStoreId: String
+
+        attr_accessor :ZoneId, :LogStoreId
+
+        def initialize(zoneid=nil, logstoreid=nil)
+          @ZoneId = zoneid
+          @LogStoreId = logstoreid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @LogStoreId = params['LogStoreId']
+        end
+      end
+
+      # DeleteLogStore返回参数结构体
+      class DeleteLogStoreResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -11953,6 +12068,72 @@ module TencentCloud
               @Records << statisticsrecord_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogStores请求参数结构体
+      class DescribeLogStoresRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneIds: <p>站点 ID 集合。最多传入 100 个站点 ID，若需查询腾讯云主账号下所有站点数据，请用 <code>["*"]</code> 代替，查询账号级别数据需具备本接口全部站点资源权限。</p>
+        # @type ZoneIds: Array
+        # @param Filters: <p>过滤条件，Filters.Values 的上限为 20。详细的过滤条件如下：</p><ul><li>log-store-id：按日志库 ID 过滤；</li><li>area：按数据区域过滤，取值有： <ol>mainland：中国大陆;</ol><ol>overseas：全球（不含中国大陆）；</ol></li><li>log-type：按日志类型过滤，取值有： <ol>l7-access-logs：七层访问日志；</ol><ol>web-attack：托管规则日志。</ol></li></ul><p></p>
+        # @type Filters: Array
+        # @param Limit: <p>分页查询限制数目，默认值：20，最大值 100。</p>
+        # @type Limit: Integer
+        # @param Offset: <p>分页查询偏移量，默认为 0。</p>
+        # @type Offset: Integer
+
+        attr_accessor :ZoneIds, :Filters, :Limit, :Offset
+
+        def initialize(zoneids=nil, filters=nil, limit=nil, offset=nil)
+          @ZoneIds = zoneids
+          @Filters = filters
+          @Limit = limit
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @ZoneIds = params['ZoneIds']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              advancedfilter_tmp = AdvancedFilter.new
+              advancedfilter_tmp.deserialize(i)
+              @Filters << advancedfilter_tmp
+            end
+          end
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+        end
+      end
+
+      # DescribeLogStores返回参数结构体
+      class DescribeLogStoresResponse < TencentCloud::Common::AbstractModel
+        # @param LogStores: <p>符合条件的日志库列表。</p>
+        # @type LogStores: Array
+        # @param TotalCount: <p>符合条件的日志库总数。</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :LogStores, :TotalCount, :RequestId
+
+        def initialize(logstores=nil, totalcount=nil, requestid=nil)
+          @LogStores = logstores
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['LogStores'].nil?
+            @LogStores = []
+            params['LogStores'].each do |i|
+              logstore_tmp = LogStore.new
+              logstore_tmp.deserialize(i)
+              @LogStores << logstore_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end
@@ -19689,6 +19870,82 @@ module TencentCloud
         end
       end
 
+      # 日志分析日志库。
+      class LogStore < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>日志库所属站点 ID 。</p>
+        # @type ZoneId: String
+        # @param LogStoreId: <p>日志库 ID 。</p>
+        # @type LogStoreId: String
+        # @param LogType: <p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+        # @type LogType: String
+        # @param Area: <p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+        # @type Area: String
+        # @param UsedStorageSize: <p>日志库当前存储量，单位：<code>Byte</code> 。</p>
+        # @type UsedStorageSize: Integer
+        # @param RetentionDays: <p>日志库内日志留存时长，单位：天。取值有：</p><ul><li>31；</li><li>183；</li><li>365。</li></ul><p></p>
+        # @type RetentionDays: Integer
+        # @param DataSources: <p>日志库内日志来源明细列表。</p>
+        # @type DataSources: Array
+        # @param CreateTime: <p>创建时间。</p>
+        # @type CreateTime: String
+        # @param UpdateTime: <p>更新时间。</p>
+        # @type UpdateTime: String
+
+        attr_accessor :ZoneId, :LogStoreId, :LogType, :Area, :UsedStorageSize, :RetentionDays, :DataSources, :CreateTime, :UpdateTime
+
+        def initialize(zoneid=nil, logstoreid=nil, logtype=nil, area=nil, usedstoragesize=nil, retentiondays=nil, datasources=nil, createtime=nil, updatetime=nil)
+          @ZoneId = zoneid
+          @LogStoreId = logstoreid
+          @LogType = logtype
+          @Area = area
+          @UsedStorageSize = usedstoragesize
+          @RetentionDays = retentiondays
+          @DataSources = datasources
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @LogStoreId = params['LogStoreId']
+          @LogType = params['LogType']
+          @Area = params['Area']
+          @UsedStorageSize = params['UsedStorageSize']
+          @RetentionDays = params['RetentionDays']
+          unless params['DataSources'].nil?
+            @DataSources = []
+            params['DataSources'].each do |i|
+              logstoredatasource_tmp = LogStoreDataSource.new
+              logstoredatasource_tmp.deserialize(i)
+              @DataSources << logstoredatasource_tmp
+            end
+          end
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 日志库内日志来源，当前支持的日志来源为实时日志投递任务。
+      # 可通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询对应实时日志投递任务详情。
+      class LogStoreDataSource < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>实时日志投递任务归属站点 ID 。</p>
+        # @type ZoneId: String
+        # @param RealtimeLogDeliveryTaskId: <p>写入本日志库的实时日志投递任务 ID 。</p>
+        # @type RealtimeLogDeliveryTaskId: String
+
+        attr_accessor :ZoneId, :RealtimeLogDeliveryTaskId
+
+        def initialize(zoneid=nil, realtimelogdeliverytaskid=nil)
+          @ZoneId = zoneid
+          @RealtimeLogDeliveryTaskId = realtimelogdeliverytaskid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @RealtimeLogDeliveryTaskId = params['RealtimeLogDeliveryTaskId']
+        end
+      end
+
       # 投递到 EdgeOne 日志库的配置信息，可通过 DescribeLogStores 接口查询可配置的日志库。
       class LogStoreDeliveryInfo < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>推送目标日志库所属站点 ID。</p>
@@ -21539,6 +21796,46 @@ module TencentCloud
 
       # ModifyLoadBalancer返回参数结构体
       class ModifyLoadBalancerResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLogStore请求参数结构体
+      class ModifyLogStoreRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>待修改的日志库所属站点 ID。</p>
+        # @type ZoneId: String
+        # @param LogStoreId: <p>待修改的日志库 ID 。</p>
+        # @type LogStoreId: String
+        # @param RetentionDays: <p>日志库内日志留存时长，单位：天。可选值：<ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><strong>注意</strong>：修改日志存储时长后，已有日志与新增日志将统一按照修改后存储时长淘汰，预计 24 小时左右生效。<strong>上一次修改生效前不可再次修改，请谨慎修改</strong>。</p>
+        # @type RetentionDays: Integer
+
+        attr_accessor :ZoneId, :LogStoreId, :RetentionDays
+
+        def initialize(zoneid=nil, logstoreid=nil, retentiondays=nil)
+          @ZoneId = zoneid
+          @LogStoreId = logstoreid
+          @RetentionDays = retentiondays
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @LogStoreId = params['LogStoreId']
+          @RetentionDays = params['RetentionDays']
+        end
+      end
+
+      # ModifyLogStore返回参数结构体
+      class ModifyLogStoreResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

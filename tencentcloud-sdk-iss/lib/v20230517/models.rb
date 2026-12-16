@@ -3452,25 +3452,28 @@ module TencentCloud
 
       # DescribeRecordPlaybackUrl请求参数结构体
       class DescribeRecordPlaybackUrlRequest < TencentCloud::Common::AbstractModel
-        # @param ChannelId: 设备通道ID
+        # @param ChannelId: <p>设备通道ID</p>
         # @type ChannelId: String
-        # @param StartTime: 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+        # @param StartTime: <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
         # @type StartTime: Integer
-        # @param EndTime: 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+        # @param EndTime: <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
         # @type EndTime: Integer
-        # @param IsInternal: 是否获取内网地址
+        # @param IsInternal: <p>是否获取内网地址</p>
         # @type IsInternal: Boolean
-        # @param CorrectTimestamp: 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+        # @param CorrectTimestamp: <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
         # @type CorrectTimestamp: Boolean
+        # @param Scale: <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+        # @type Scale: Float
 
-        attr_accessor :ChannelId, :StartTime, :EndTime, :IsInternal, :CorrectTimestamp
+        attr_accessor :ChannelId, :StartTime, :EndTime, :IsInternal, :CorrectTimestamp, :Scale
 
-        def initialize(channelid=nil, starttime=nil, endtime=nil, isinternal=nil, correcttimestamp=nil)
+        def initialize(channelid=nil, starttime=nil, endtime=nil, isinternal=nil, correcttimestamp=nil, scale=nil)
           @ChannelId = channelid
           @StartTime = starttime
           @EndTime = endtime
           @IsInternal = isinternal
           @CorrectTimestamp = correcttimestamp
+          @Scale = scale
         end
 
         def deserialize(params)
@@ -3479,12 +3482,13 @@ module TencentCloud
           @EndTime = params['EndTime']
           @IsInternal = params['IsInternal']
           @CorrectTimestamp = params['CorrectTimestamp']
+          @Scale = params['Scale']
         end
       end
 
       # DescribeRecordPlaybackUrl返回参数结构体
       class DescribeRecordPlaybackUrlResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 返回结果
+        # @param Data: <p>返回结果</p>
         # @type Data: :class:`Tencentcloud::Iss.v20230517.models.RecordPlaybackUrl`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
