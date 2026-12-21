@@ -19369,6 +19369,74 @@ module TencentCloud
         end
       end
 
+      # SendAvatarRealtimeCommand请求参数结构体
+      class SendAvatarRealtimeCommandRequest < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，通常是实时会话直播流ID</p>
+        # @type ChannelId: String
+        # @param ImageUrl: <p>切换形象时的形象图</p>
+        # @type ImageUrl: String
+        # @param Command: <p>实时会话切换形象命令</p><p>枚举值：</p><ul><li>switch_avatar： 切换形象</li><li>baseline_reset： 复位</li></ul>
+        # @type Command: String
+        # @param SwitchOnReady: <p>是否形象准备好就切</p><p>枚举值：</p><ul><li>false： 转场视频播完再切</li><li>true： 形象准备就绪就切</li></ul><p>默认值：false</p>
+        # @type SwitchOnReady: String
+        # @param SwitchVideos: <p>转场视频</p><p>最大支持十个转场视频</p>
+        # @type SwitchVideos: Array
+
+        attr_accessor :ChannelId, :ImageUrl, :Command, :SwitchOnReady, :SwitchVideos
+
+        def initialize(channelid=nil, imageurl=nil, command=nil, switchonready=nil, switchvideos=nil)
+          @ChannelId = channelid
+          @ImageUrl = imageurl
+          @Command = command
+          @SwitchOnReady = switchonready
+          @SwitchVideos = switchvideos
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @ImageUrl = params['ImageUrl']
+          @Command = params['Command']
+          @SwitchOnReady = params['SwitchOnReady']
+          @SwitchVideos = params['SwitchVideos']
+        end
+      end
+
+      # SendAvatarRealtimeCommand返回参数结构体
+      class SendAvatarRealtimeCommandResponse < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param LiveId: <p>实时编辑会话ID</p>
+        # @type LiveId: String
+        # @param OperationId: <p>操作ID</p>
+        # @type OperationId: String
+        # @param Command: <p>命令类型</p>
+        # @type Command: String
+        # @param Status: <p>切换状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>preparing： 准备中</li><li>running： 运行中</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 没找到频道</li></ul>
+        # @type Status: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ChannelId, :LiveId, :OperationId, :Command, :Status, :RequestId
+
+        def initialize(channelid=nil, liveid=nil, operationid=nil, command=nil, status=nil, requestid=nil)
+          @ChannelId = channelid
+          @LiveId = liveid
+          @OperationId = operationid
+          @Command = command
+          @Status = status
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @LiveId = params['LiveId']
+          @OperationId = params['OperationId']
+          @Command = params['Command']
+          @Status = params['Status']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # SendAvatarRealtimeText请求参数结构体
       class SendAvatarRealtimeTextRequest < TencentCloud::Common::AbstractModel
         # @param ChannelId: <p>通道ID，通常是实时会话直播流ID</p>

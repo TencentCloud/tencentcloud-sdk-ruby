@@ -1624,6 +1624,54 @@ module TencentCloud
         end
       end
 
+      # CreateServerlessSpaceUser请求参数结构体
+      class CreateServerlessSpaceUserRequest < TencentCloud::Common::AbstractModel
+        # @param SpaceId: <p>空间的ID</p>
+        # @type SpaceId: String
+        # @param Username: <p>创建索引的用户名</p>
+        # @type Username: String
+        # @param Password: <p>创建索引的密码</p>
+        # @type Password: String
+        # @param PrivilegeType: <p>索引权限</p>
+        # @type PrivilegeType: Integer
+        # @param IndicesScope: <p>索引名称数组</p>
+        # @type IndicesScope: Array
+
+        attr_accessor :SpaceId, :Username, :Password, :PrivilegeType, :IndicesScope
+
+        def initialize(spaceid=nil, username=nil, password=nil, privilegetype=nil, indicesscope=nil)
+          @SpaceId = spaceid
+          @Username = username
+          @Password = password
+          @PrivilegeType = privilegetype
+          @IndicesScope = indicesscope
+        end
+
+        def deserialize(params)
+          @SpaceId = params['SpaceId']
+          @Username = params['Username']
+          @Password = params['Password']
+          @PrivilegeType = params['PrivilegeType']
+          @IndicesScope = params['IndicesScope']
+        end
+      end
+
+      # CreateServerlessSpaceUser返回参数结构体
+      class CreateServerlessSpaceUserResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateServerlessSpaceV2请求参数结构体
       class CreateServerlessSpaceV2Request < TencentCloud::Common::AbstractModel
         # @param VpcInfo: vpc信息

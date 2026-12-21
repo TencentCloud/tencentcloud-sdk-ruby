@@ -23369,10 +23369,13 @@ module TencentCloud
         # @type BusinessStatus: String
         # @param BillingInfo: <p>费用信息（组件级计费明细 JSON 字符串，格式与 Service.BillingInfo 一致，前端可复用同一渲染逻辑）</p>
         # @type BillingInfo: String
+        # @param PodInfos: <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PodInfos: Array
 
-        attr_accessor :Name, :Type, :ImageInfo, :ResourceConfig, :Status, :ResourceSpec, :BusinessStatus, :BillingInfo
+        attr_accessor :Name, :Type, :ImageInfo, :ResourceConfig, :Status, :ResourceSpec, :BusinessStatus, :BillingInfo, :PodInfos
 
-        def initialize(name=nil, type=nil, imageinfo=nil, resourceconfig=nil, status=nil, resourcespec=nil, businessstatus=nil, billinginfo=nil)
+        def initialize(name=nil, type=nil, imageinfo=nil, resourceconfig=nil, status=nil, resourcespec=nil, businessstatus=nil, billinginfo=nil, podinfos=nil)
           @Name = name
           @Type = type
           @ImageInfo = imageinfo
@@ -23381,6 +23384,7 @@ module TencentCloud
           @ResourceSpec = resourcespec
           @BusinessStatus = businessstatus
           @BillingInfo = billinginfo
+          @PodInfos = podinfos
         end
 
         def deserialize(params)
@@ -23401,6 +23405,14 @@ module TencentCloud
           end
           @BusinessStatus = params['BusinessStatus']
           @BillingInfo = params['BillingInfo']
+          unless params['PodInfos'].nil?
+            @PodInfos = []
+            params['PodInfos'].each do |i|
+              pod_tmp = Pod.new
+              pod_tmp.deserialize(i)
+              @PodInfos << pod_tmp
+            end
+          end
         end
       end
 
@@ -24615,10 +24627,10 @@ module TencentCloud
 
       # 描述腾讯云标签
       class Tag < TencentCloud::Common::AbstractModel
-        # @param TagKey: 标签键
+        # @param TagKey: <p>标签键</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TagKey: String
-        # @param TagValue: 标签值
+        # @param TagValue: <p>标签值</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TagValue: String
 

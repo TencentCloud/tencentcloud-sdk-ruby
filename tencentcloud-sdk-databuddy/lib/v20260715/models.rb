@@ -11138,11 +11138,13 @@ module TencentCloud
         # @type OrderBys: Array
 
         attr_accessor :WorkspaceId, :IdList, :KeyWord, :Keyword, :OwnerList, :UpdateUserList, :StartUpdateTime, :EndUpdateTime, :MetadataStatusList, :OrderByUpdateTime, :PageNumber, :PageSize, :DatasourceId, :FilterNullDatasource, :CatalogSource, :OrphanOnly, :DomainIdList, :OrderBys
+        extend Gem::Deprecate
+        deprecate :KeyWord, :none, 2026, 12
+        deprecate :KeyWord=, :none, 2026, 12
 
-        def initialize(workspaceid=nil, idlist=nil, keyword=nil, keyword=nil, ownerlist=nil, updateuserlist=nil, startupdatetime=nil, endupdatetime=nil, metadatastatuslist=nil, orderbyupdatetime=nil, pagenumber=nil, pagesize=nil, datasourceid=nil, filternulldatasource=nil, catalogsource=nil, orphanonly=nil, domainidlist=nil, orderbys=nil)
+        def initialize(workspaceid=nil, idlist=nil, keyword=nil, ownerlist=nil, updateuserlist=nil, startupdatetime=nil, endupdatetime=nil, metadatastatuslist=nil, orderbyupdatetime=nil, pagenumber=nil, pagesize=nil, datasourceid=nil, filternulldatasource=nil, catalogsource=nil, orphanonly=nil, domainidlist=nil, orderbys=nil)
           @WorkspaceId = workspaceid
           @IdList = idlist
-          @KeyWord = keyword
           @Keyword = keyword
           @OwnerList = ownerlist
           @UpdateUserList = updateuserlist
@@ -11163,7 +11165,6 @@ module TencentCloud
         def deserialize(params)
           @WorkspaceId = params['WorkspaceId']
           @IdList = params['IdList']
-          @KeyWord = params['KeyWord']
           @Keyword = params['Keyword']
           @OwnerList = params['OwnerList']
           @UpdateUserList = params['UpdateUserList']

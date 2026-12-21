@@ -6368,19 +6368,22 @@ module TencentCloud
 
       # CreateVulFix请求参数结构体
       class CreateVulFixRequest < TencentCloud::Common::AbstractModel
-        # @param CreateVulFixTaskQuuids: 漏洞对应要修复的主机列表
+        # @param CreateVulFixTaskQuuids: <p>漏洞对应要修复的主机列表</p>
         # @type CreateVulFixTaskQuuids: Array
-        # @param SaveDays: 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+        # @param SaveDays: <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
         # @type SaveDays: Integer
-        # @param SnapshotName: 快照名称
+        # @param SnapshotName: <p>快照名称</p>
         # @type SnapshotName: String
+        # @param SnapshotExceptionQuuids: <p>主机跳过快照并直接修复</p>
+        # @type SnapshotExceptionQuuids: Array
 
-        attr_accessor :CreateVulFixTaskQuuids, :SaveDays, :SnapshotName
+        attr_accessor :CreateVulFixTaskQuuids, :SaveDays, :SnapshotName, :SnapshotExceptionQuuids
 
-        def initialize(createvulfixtaskquuids=nil, savedays=nil, snapshotname=nil)
+        def initialize(createvulfixtaskquuids=nil, savedays=nil, snapshotname=nil, snapshotexceptionquuids=nil)
           @CreateVulFixTaskQuuids = createvulfixtaskquuids
           @SaveDays = savedays
           @SnapshotName = snapshotname
+          @SnapshotExceptionQuuids = snapshotexceptionquuids
         end
 
         def deserialize(params)
@@ -6394,12 +6397,13 @@ module TencentCloud
           end
           @SaveDays = params['SaveDays']
           @SnapshotName = params['SnapshotName']
+          @SnapshotExceptionQuuids = params['SnapshotExceptionQuuids']
         end
       end
 
       # CreateVulFix返回参数结构体
       class CreateVulFixResponse < TencentCloud::Common::AbstractModel
-        # @param FixId: 任务id
+        # @param FixId: <p>任务id</p>
         # @type FixId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

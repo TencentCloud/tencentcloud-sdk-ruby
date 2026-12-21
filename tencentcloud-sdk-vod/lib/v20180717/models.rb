@@ -7909,6 +7909,108 @@ module TencentCloud
         end
       end
 
+      # CloneViral请求参数结构体
+      class CloneViralRequest < TencentCloud::Common::AbstractModel
+        # @param SubAppId: <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+        # @type SubAppId: Integer
+        # @param FileInfos: <p>参考视频，有且只能有一个。</p>
+        # @type FileInfos: Array
+        # @param Mode: <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+        # @type Mode: String
+        # @param Product: <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+        # @type Product: :class:`Tencentcloud::Vod.v20180717.models.CloneViralProduct`
+        # @param Content: <p>内容/风格相关参数。</p>
+        # @type Content: :class:`Tencentcloud::Vod.v20180717.models.CloneViralContent`
+        # @param Persona: <p>模特形象相关参数。</p>
+        # @type Persona: :class:`Tencentcloud::Vod.v20180717.models.CloneViralPersona`
+        # @param Reference: <p>其他参考素材（如背景、服装）。</p>
+        # @type Reference: :class:`Tencentcloud::Vod.v20180717.models.CloneViralReference`
+        # @param OutputConfig: <p>输出配置信息。</p>
+        # @type OutputConfig: :class:`Tencentcloud::Vod.v20180717.models.CloneViralOutputConfig`
+        # @param SessionId: <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        # @type SessionId: String
+        # @param SessionContext: <p>来源上下文，用于透传用户请求信息，音画质重生完成回调将返回该字段值，最长 1000 个字符。</p>
+        # @type SessionContext: String
+        # @param TasksPriority: <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+        # @type TasksPriority: Integer
+        # @param ExtInfo: <p>保留字段，特殊用途时使用。</p>
+        # @type ExtInfo: String
+
+        attr_accessor :SubAppId, :FileInfos, :Mode, :Product, :Content, :Persona, :Reference, :OutputConfig, :SessionId, :SessionContext, :TasksPriority, :ExtInfo
+
+        def initialize(subappid=nil, fileinfos=nil, mode=nil, product=nil, content=nil, persona=nil, reference=nil, outputconfig=nil, sessionid=nil, sessioncontext=nil, taskspriority=nil, extinfo=nil)
+          @SubAppId = subappid
+          @FileInfos = fileinfos
+          @Mode = mode
+          @Product = product
+          @Content = content
+          @Persona = persona
+          @Reference = reference
+          @OutputConfig = outputconfig
+          @SessionId = sessionid
+          @SessionContext = sessioncontext
+          @TasksPriority = taskspriority
+          @ExtInfo = extinfo
+        end
+
+        def deserialize(params)
+          @SubAppId = params['SubAppId']
+          unless params['FileInfos'].nil?
+            @FileInfos = []
+            params['FileInfos'].each do |i|
+              cloneviralinputfileinfo_tmp = CloneViralInputFileInfo.new
+              cloneviralinputfileinfo_tmp.deserialize(i)
+              @FileInfos << cloneviralinputfileinfo_tmp
+            end
+          end
+          @Mode = params['Mode']
+          unless params['Product'].nil?
+            @Product = CloneViralProduct.new
+            @Product.deserialize(params['Product'])
+          end
+          unless params['Content'].nil?
+            @Content = CloneViralContent.new
+            @Content.deserialize(params['Content'])
+          end
+          unless params['Persona'].nil?
+            @Persona = CloneViralPersona.new
+            @Persona.deserialize(params['Persona'])
+          end
+          unless params['Reference'].nil?
+            @Reference = CloneViralReference.new
+            @Reference.deserialize(params['Reference'])
+          end
+          unless params['OutputConfig'].nil?
+            @OutputConfig = CloneViralOutputConfig.new
+            @OutputConfig.deserialize(params['OutputConfig'])
+          end
+          @SessionId = params['SessionId']
+          @SessionContext = params['SessionContext']
+          @TasksPriority = params['TasksPriority']
+          @ExtInfo = params['ExtInfo']
+        end
+      end
+
+      # CloneViral返回参数结构体
+      class CloneViralResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID。</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 爆款复刻任务信息。
       class CloneViralTask < TencentCloud::Common::AbstractModel
         # @param TaskId: <p>任务 ID。</p>

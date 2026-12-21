@@ -246,29 +246,17 @@ module TencentCloud
 
       # CreateReconstructDocumentFlow请求参数结构体
       class CreateReconstructDocumentFlowRequest < TencentCloud::Common::AbstractModel
-        # @param FileType: 文件类型。**支持的文件类型：**- `WPS、PDF`、`DOC`、`DOCX`、`XLS`、`XLSX`、`PPT`、`PPTX`、`MD`、`TXT`、`PNG`、`JPG`、`JPEG`、`CSV`、`HTML`、`EPUB`、`BMP`、`GIF`、`WEBP`、`HEIC`、`EPS`、`ICNS`、`IM`、`PCX`、`PPM`、`TIFF`、`XBM`、`HEIF`、`JP2`**支持的文件大小：** - `PDF` 最大300M - `WPS`、`DOCX`、`DOC`、`PPT`、`PPTX` 最大 200M - `TXT`、`MD` 最大10M - 其他 最大20M
+        # @param FileType: <p>文件类型。<strong>支持的文件类型：</strong>- <code>WPS、PDF</code>、<code>DOC</code>、<code>DOCX</code>、<code>XLS</code>、<code>XLSX</code>、<code>PPT</code>、<code>PPTX</code>、<code>MD</code>、<code>TXT</code>、<code>PNG</code>、<code>JPG</code>、<code>JPEG</code>、<code>CSV</code>、<code>HTML</code>、<code>EPUB</code>、<code>BMP</code>、<code>GIF</code>、<code>WEBP</code>、<code>HEIC</code>、<code>TIFF</code>、<code>HEIF</code> <strong>支持的文件大小：</strong> - <code>PDF</code> 最大300M - <code>WPS</code>、<code>DOCX</code>、<code>DOC</code>、<code>PPT</code>、<code>PPTX</code> 最大 200M - <code>TXT</code>、<code>MD</code> 最大10M - 其他 最大20M</p>
         # @type FileType: String
-        # @param FileUrl: 说明：文件的 URL 地址。
-        # 备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。
-        # 参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
+        # @param FileUrl: <p>说明：文件的 URL 地址。<br>备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p>
         # @type FileUrl: String
-        # @param FileBase64: 文件的 Base64 值。
-        # 支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF
-        # 支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-        # 支持的图片像素：单边介于20-10000px之间。
-        # 文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
+        # @param FileBase64: <p>文件的 Base64 值。<br>支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF<br>支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。<br>文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p>
         # @type FileBase64: String
-        # @param FileStartPageNumber: 说明：文档的起始页码。
-        # 备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-        # 默认值：无
+        # @param FileStartPageNumber: <p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
         # @type FileStartPageNumber: Integer
-        # @param FileEndPageNumber: 说明：文档的结束页码。
-        # 备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。
-        # 默认值：无
+        # @param FileEndPageNumber: <p>说明：文档的结束页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。<br>默认值：无</p>
         # @type FileEndPageNumber: Integer
-        # @param Config: 说明：创建文档解析任务配置信息。
-        # 备注：可设置结果的返回格式
-        # 默认值：无
+        # @param Config: <p>说明：创建文档解析任务配置信息。<br>备注：可设置结果的返回格式<br>默认值：无</p>
         # @type Config: :class:`Tencentcloud::Lkeap.v20240522.models.CreateReconstructDocumentFlowConfig`
 
         attr_accessor :FileType, :FileUrl, :FileBase64, :FileStartPageNumber, :FileEndPageNumber, :Config
@@ -297,7 +285,7 @@ module TencentCloud
 
       # CreateReconstructDocumentFlow返回参数结构体
       class CreateReconstructDocumentFlowResponse < TencentCloud::Common::AbstractModel
-        # @param TaskId: 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+        # @param TaskId: <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
         # @type TaskId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -338,10 +326,10 @@ module TencentCloud
 
         attr_accessor :TableResultType, :ResultType, :EnableMllm, :MaxChunkSize, :IgnoreFailedPage, :SplitResultType, :SplitTableResultType, :ReturnPageFormat, :PageFormat
         extend Gem::Deprecate
-        deprecate :TableResultType, :none, 2026, 11
-        deprecate :TableResultType=, :none, 2026, 11
-        deprecate :ResultType, :none, 2026, 11
-        deprecate :ResultType=, :none, 2026, 11
+        deprecate :TableResultType, :none, 2026, 12
+        deprecate :TableResultType=, :none, 2026, 12
+        deprecate :ResultType, :none, 2026, 12
+        deprecate :ResultType=, :none, 2026, 12
 
         def initialize(tableresulttype=nil, resulttype=nil, enablemllm=nil, maxchunksize=nil, ignorefailedpage=nil, splitresulttype=nil, splittableresulttype=nil, returnpageformat=nil, pageformat=nil)
           @TableResultType = tableresulttype
@@ -395,8 +383,8 @@ module TencentCloud
 
         attr_accessor :FileType, :FileUrl, :FileName, :FileBase64, :FileStartPageNumber, :FileEndPageNumber, :Config
         extend Gem::Deprecate
-        deprecate :FileBase64, :none, 2026, 11
-        deprecate :FileBase64=, :none, 2026, 11
+        deprecate :FileBase64, :none, 2026, 12
+        deprecate :FileBase64=, :none, 2026, 12
 
         def initialize(filetype=nil, fileurl=nil, filename=nil, filebase64=nil, filestartpagenumber=nil, fileendpagenumber=nil, config=nil)
           @FileType = filetype
@@ -488,8 +476,8 @@ module TencentCloud
 
         attr_accessor :PageNumber, :TotalToken, :TotalTokens, :SplitTokens, :MllmTokens, :SuccessPageNum, :FailPageNum, :FileSize
         extend Gem::Deprecate
-        deprecate :TotalToken, :none, 2026, 11
-        deprecate :TotalToken=, :none, 2026, 11
+        deprecate :TotalToken, :none, 2026, 12
+        deprecate :TotalToken=, :none, 2026, 12
 
         def initialize(pagenumber=nil, totaltoken=nil, totaltokens=nil, splittokens=nil, mllmtokens=nil, successpagenum=nil, failpagenum=nil, filesize=nil)
           @PageNumber = pagenumber
@@ -682,8 +670,8 @@ module TencentCloud
 
         attr_accessor :Status, :DocumentRecognizeResultUrl, :FailedPages, :Usage, :Error, :TaskErrInfo, :RequestId
         extend Gem::Deprecate
-        deprecate :Error, :none, 2026, 11
-        deprecate :Error=, :none, 2026, 11
+        deprecate :Error, :none, 2026, 12
+        deprecate :Error=, :none, 2026, 12
 
         def initialize(status=nil, documentrecognizeresulturl=nil, failedpages=nil, usage=nil, error=nil, taskerrinfo=nil, requestid=nil)
           @Status = status
@@ -771,8 +759,8 @@ module TencentCloud
 
         attr_accessor :Status, :DocumentRecognizeResultUrl, :FailedPages, :Usage, :Error, :RequestId
         extend Gem::Deprecate
-        deprecate :FailedPages, :none, 2026, 11
-        deprecate :FailedPages=, :none, 2026, 11
+        deprecate :FailedPages, :none, 2026, 12
+        deprecate :FailedPages=, :none, 2026, 12
 
         def initialize(status=nil, documentrecognizeresulturl=nil, failedpages=nil, usage=nil, error=nil, requestid=nil)
           @Status = status
@@ -954,28 +942,17 @@ module TencentCloud
 
       # ReconstructDocumentSSE请求参数结构体
       class ReconstructDocumentSSERequest < TencentCloud::Common::AbstractModel
-        # @param FileType: 支持解析的文件类型。**支持的文件类型**：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、EPS、ICNS、IM、PCX、PPM、TIFF、XBM、HEIF、JP2**支持的文件大小**：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M
+        # @param FileType: <p>支持解析的文件类型。<strong>支持的文件类型</strong>：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、TIFF、HEIF <strong>支持的文件大小</strong>：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M</p>
         # @type FileType: String
-        # @param FileUrl: 文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-        # 参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
-
-        # 默认值：无
+        # @param FileUrl: <p>文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p><p>默认值：无</p>
         # @type FileUrl: String
-        # @param FileBase64: 说明：文件的 Base64 值。
-        # 备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-        # 支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-
-        # 默认值：无
+        # @param FileBase64: <p>说明：文件的 Base64 值。<br>备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p><p>默认值：无</p>
         # @type FileBase64: String
-        # @param FileStartPageNumber: 说明：文档的起始页码。
-        # 备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-        # 默认值：无
+        # @param FileStartPageNumber: <p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
         # @type FileStartPageNumber: Integer
-        # @param FileEndPageNumber: 说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无
+        # @param FileEndPageNumber: <p>说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无</p>
         # @type FileEndPageNumber: Integer
-        # @param Config: 说明：文档解析配置信息
-        # 备注：可设置返回markdown结果的格式
-        # 默认值：无
+        # @param Config: <p>说明：文档解析配置信息<br>备注：可设置返回markdown结果的格式<br>默认值：无</p>
         # @type Config: :class:`Tencentcloud::Lkeap.v20240522.models.ReconstructDocumentSSEConfig`
 
         attr_accessor :FileType, :FileUrl, :FileBase64, :FileStartPageNumber, :FileEndPageNumber, :Config
@@ -1004,21 +981,21 @@ module TencentCloud
 
       # ReconstructDocumentSSE返回参数结构体
       class ReconstructDocumentSSEResponse < TencentCloud::Common::AbstractModel
-        # @param TaskId: 任务ID。本次请求的唯一标识
+        # @param TaskId: <p>任务ID。本次请求的唯一标识</p>
         # @type TaskId: String
-        # @param ResponseType: 响应类型。1：返回进度信息， 2：返回解析结果
+        # @param ResponseType: <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
         # @type ResponseType: String
-        # @param Progress: 进度。0~100
+        # @param Progress: <p>进度。0~100</p>
         # @type Progress: String
-        # @param ProgressMessage: 进度信息。
+        # @param ProgressMessage: <p>进度信息。</p>
         # @type ProgressMessage: String
-        # @param DocumentRecognizeResultUrl: 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
+        # @param DocumentRecognizeResultUrl: <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
         # @type DocumentRecognizeResultUrl: String
-        # @param FailedPages: 文档解析失败的页码。
+        # @param FailedPages: <p>文档解析失败的页码。</p>
         # @type FailedPages: Array
-        # @param FailPageNum: 文档解析失败页数
+        # @param FailPageNum: <p>文档解析失败页数</p>
         # @type FailPageNum: Integer
-        # @param SuccessPageNum: 文档解析成功页数
+        # @param SuccessPageNum: <p>文档解析成功页数</p>
         # @type SuccessPageNum: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
         # @type RequestId: String

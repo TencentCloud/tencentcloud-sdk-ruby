@@ -1605,10 +1605,14 @@ module TencentCloud
         # @type UpdateTime: Integer
         # @param Identity: <p>身份信息</p>
         # @type Identity: :class:`Tencentcloud::Csip.v20221121.models.AIScheduleUserIdentity`
+        # @param ScheduleType: <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+        # @type ScheduleType: String
+        # @param ConfigId: <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+        # @type ConfigId: String
 
-        attr_accessor :ScheduleId, :Name, :Prompts, :Status, :Triggers, :MaxFireCount, :CurrentFireCount, :StartTime, :EndTime, :CreateTime, :UpdateTime, :Identity
+        attr_accessor :ScheduleId, :Name, :Prompts, :Status, :Triggers, :MaxFireCount, :CurrentFireCount, :StartTime, :EndTime, :CreateTime, :UpdateTime, :Identity, :ScheduleType, :ConfigId
 
-        def initialize(scheduleid=nil, name=nil, prompts=nil, status=nil, triggers=nil, maxfirecount=nil, currentfirecount=nil, starttime=nil, endtime=nil, createtime=nil, updatetime=nil, identity=nil)
+        def initialize(scheduleid=nil, name=nil, prompts=nil, status=nil, triggers=nil, maxfirecount=nil, currentfirecount=nil, starttime=nil, endtime=nil, createtime=nil, updatetime=nil, identity=nil, scheduletype=nil, configid=nil)
           @ScheduleId = scheduleid
           @Name = name
           @Prompts = prompts
@@ -1621,6 +1625,8 @@ module TencentCloud
           @CreateTime = createtime
           @UpdateTime = updatetime
           @Identity = identity
+          @ScheduleType = scheduletype
+          @ConfigId = configid
         end
 
         def deserialize(params)
@@ -1646,6 +1652,8 @@ module TencentCloud
             @Identity = AIScheduleUserIdentity.new
             @Identity.deserialize(params['Identity'])
           end
+          @ScheduleType = params['ScheduleType']
+          @ConfigId = params['ConfigId']
         end
       end
 
@@ -1715,10 +1723,12 @@ module TencentCloud
         # @type TaskName: String
         # @param Prompts: <p>定时任务提示词</p>
         # @type Prompts: String
+        # @param ScheduleType: <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+        # @type ScheduleType: String
 
-        attr_accessor :TaskId, :ScheduleId, :TriggerId, :SessionId, :Status, :Result, :ScheduledTime, :StartTime, :EndTime, :CreateTime, :UpdateTime, :TaskName, :Prompts
+        attr_accessor :TaskId, :ScheduleId, :TriggerId, :SessionId, :Status, :Result, :ScheduledTime, :StartTime, :EndTime, :CreateTime, :UpdateTime, :TaskName, :Prompts, :ScheduleType
 
-        def initialize(taskid=nil, scheduleid=nil, triggerid=nil, sessionid=nil, status=nil, result=nil, scheduledtime=nil, starttime=nil, endtime=nil, createtime=nil, updatetime=nil, taskname=nil, prompts=nil)
+        def initialize(taskid=nil, scheduleid=nil, triggerid=nil, sessionid=nil, status=nil, result=nil, scheduledtime=nil, starttime=nil, endtime=nil, createtime=nil, updatetime=nil, taskname=nil, prompts=nil, scheduletype=nil)
           @TaskId = taskid
           @ScheduleId = scheduleid
           @TriggerId = triggerid
@@ -1732,6 +1742,7 @@ module TencentCloud
           @UpdateTime = updatetime
           @TaskName = taskname
           @Prompts = prompts
+          @ScheduleType = scheduletype
         end
 
         def deserialize(params)
@@ -1748,6 +1759,7 @@ module TencentCloud
           @UpdateTime = params['UpdateTime']
           @TaskName = params['TaskName']
           @Prompts = params['Prompts']
+          @ScheduleType = params['ScheduleType']
         end
       end
 
@@ -6241,6 +6253,46 @@ module TencentCloud
           end
           @AbnormalCount = params['AbnormalCount']
           @IsAccess = params['IsAccess']
+        end
+      end
+
+      # 密码破解判定规则（出参）
+      class BruteAttackConfigRuleEDR < TencentCloud::Common::AbstractModel
+        # @param TimeRange: <p>判定时长，单位分钟</p>
+        # @type TimeRange: Integer
+        # @param LoginFailTimes: <p>判定阈值，登录失败（爆破）次数，大于0</p>
+        # @type LoginFailTimes: Integer
+
+        attr_accessor :TimeRange, :LoginFailTimes
+
+        def initialize(timerange=nil, loginfailtimes=nil)
+          @TimeRange = timerange
+          @LoginFailTimes = loginfailtimes
+        end
+
+        def deserialize(params)
+          @TimeRange = params['TimeRange']
+          @LoginFailTimes = params['LoginFailTimes']
+        end
+      end
+
+      # 密码破解判定规则（入参）
+      class BruteAttackConfigRuleEDRInput < TencentCloud::Common::AbstractModel
+        # @param TimeRange: <p>判定时长，单位分钟，取值1、5、10、15、20、30、60，各档不允许重复</p>
+        # @type TimeRange: Integer
+        # @param LoginFailTimes: <p>判定阈值，登录失败（爆破）次数，大于0</p>
+        # @type LoginFailTimes: Integer
+
+        attr_accessor :TimeRange, :LoginFailTimes
+
+        def initialize(timerange=nil, loginfailtimes=nil)
+          @TimeRange = timerange
+          @LoginFailTimes = loginfailtimes
+        end
+
+        def deserialize(params)
+          @TimeRange = params['TimeRange']
+          @LoginFailTimes = params['LoginFailTimes']
         end
       end
 
@@ -16629,6 +16681,8 @@ module TencentCloud
       class CreateVulFixTaskRequest < TencentCloud::Common::AbstractModel
         # @param FixItems: <p>修复项列表，每项指定一个漏洞/KB补丁及其需要修复的主机<br>入参限制：最多100项，总实例数不超过5000</p>
         # @type FixItems: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
         # @param Timeout: <p>最大修复时间<br>单位：秒<br>默认值：3600</p>
         # @type Timeout: Integer
         # @param CreateSnapshot: <p>是否在修复前创建磁盘快照<br>默认值：false</p>
@@ -16637,18 +16691,19 @@ module TencentCloud
         # @type SnapshotName: String
         # @param SaveDays: <p>快照保存天数，CreateSnapshot为true时有效</p>
         # @type SaveDays: Integer
-        # @param MemberId: 集团账号的成员id
-        # @type MemberId: Array
+        # @param SkipSnapshotInstanceIds: <p>不打快照的实例ID</p>
+        # @type SkipSnapshotInstanceIds: Array
 
-        attr_accessor :FixItems, :Timeout, :CreateSnapshot, :SnapshotName, :SaveDays, :MemberId
+        attr_accessor :FixItems, :MemberId, :Timeout, :CreateSnapshot, :SnapshotName, :SaveDays, :SkipSnapshotInstanceIds
 
-        def initialize(fixitems=nil, timeout=nil, createsnapshot=nil, snapshotname=nil, savedays=nil, memberid=nil)
+        def initialize(fixitems=nil, memberid=nil, timeout=nil, createsnapshot=nil, snapshotname=nil, savedays=nil, skipsnapshotinstanceids=nil)
           @FixItems = fixitems
+          @MemberId = memberid
           @Timeout = timeout
           @CreateSnapshot = createsnapshot
           @SnapshotName = snapshotname
           @SaveDays = savedays
-          @MemberId = memberid
+          @SkipSnapshotInstanceIds = skipsnapshotinstanceids
         end
 
         def deserialize(params)
@@ -16660,11 +16715,12 @@ module TencentCloud
               @FixItems << vulfixitem_tmp
             end
           end
+          @MemberId = params['MemberId']
           @Timeout = params['Timeout']
           @CreateSnapshot = params['CreateSnapshot']
           @SnapshotName = params['SnapshotName']
           @SaveDays = params['SaveDays']
-          @MemberId = params['MemberId']
+          @SkipSnapshotInstanceIds = params['SkipSnapshotInstanceIds']
         end
       end
 
@@ -23840,6 +23896,109 @@ module TencentCloud
 
         def deserialize(params)
           @UserConf = params['UserConf']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeBruteAttackConfigEDR请求参数结构体
+      class DescribeBruteAttackConfigEDRRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeBruteAttackConfigEDR返回参数结构体
+      class DescribeBruteAttackConfigEDRResponse < TencentCloud::Common::AbstractModel
+        # @param Rules: <p>自定义规则（判定规则）当前生效档位，1-5条；IsDefault=true时为默认规则集的展示子集（默认3条）</p>
+        # @type Rules: Array
+        # @param BanByRule: <p>自定义规则阻断开关：0-关 1-开</p>
+        # @type BanByRule: Integer
+        # @param BanBlackIp: <p>内置黑IP阻断开关：0-关 1-开</p>
+        # @type BanBlackIp: Integer
+        # @param BanVulIp: <p>内置漏洞IP阻断开关：0-关 1-开</p>
+        # @type BanVulIp: Integer
+        # @param BanTtl: <p>阻断时长，单位秒；IsDefault=true时为默认值3600</p>
+        # @type BanTtl: Integer
+        # @param CustomScope: <p>自定义规则生效资产范围：0-指定主机（CustomQuuids或CustomTagIds命中） 1-全部主机</p>
+        # @type CustomScope: Integer
+        # @param CustomQuuids: <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+        # @type CustomQuuids: Array
+        # @param CustomExcludeQuuids: <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+        # @type CustomExcludeQuuids: Array
+        # @param CustomTagIds: <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+        # @type CustomTagIds: Array
+        # @param SystemScope: <p>内置规则生效资产范围：0-指定主机（SystemQuuids或SystemTagIds命中） 1-全部主机</p>
+        # @type SystemScope: Integer
+        # @param SystemQuuids: <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+        # @type SystemQuuids: Array
+        # @param SystemExcludeQuuids: <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+        # @type SystemExcludeQuuids: Array
+        # @param SystemTagIds: <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+        # @type SystemTagIds: Array
+        # @param IsDefault: <p>true表示该租户从未保存过判定规则，Rules与BanTtl为默认值（未落库）；false表示库中已保存的配置</p>
+        # @type IsDefault: Boolean
+        # @param ModifyTime: <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+        # @type ModifyTime: String
+        # @param OpenSmartMode: <p>是否开启智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type OpenSmartMode: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Rules, :BanByRule, :BanBlackIp, :BanVulIp, :BanTtl, :CustomScope, :CustomQuuids, :CustomExcludeQuuids, :CustomTagIds, :SystemScope, :SystemQuuids, :SystemExcludeQuuids, :SystemTagIds, :IsDefault, :ModifyTime, :OpenSmartMode, :RequestId
+
+        def initialize(rules=nil, banbyrule=nil, banblackip=nil, banvulip=nil, banttl=nil, customscope=nil, customquuids=nil, customexcludequuids=nil, customtagids=nil, systemscope=nil, systemquuids=nil, systemexcludequuids=nil, systemtagids=nil, isdefault=nil, modifytime=nil, opensmartmode=nil, requestid=nil)
+          @Rules = rules
+          @BanByRule = banbyrule
+          @BanBlackIp = banblackip
+          @BanVulIp = banvulip
+          @BanTtl = banttl
+          @CustomScope = customscope
+          @CustomQuuids = customquuids
+          @CustomExcludeQuuids = customexcludequuids
+          @CustomTagIds = customtagids
+          @SystemScope = systemscope
+          @SystemQuuids = systemquuids
+          @SystemExcludeQuuids = systemexcludequuids
+          @SystemTagIds = systemtagids
+          @IsDefault = isdefault
+          @ModifyTime = modifytime
+          @OpenSmartMode = opensmartmode
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Rules'].nil?
+            @Rules = []
+            params['Rules'].each do |i|
+              bruteattackconfigruleedr_tmp = BruteAttackConfigRuleEDR.new
+              bruteattackconfigruleedr_tmp.deserialize(i)
+              @Rules << bruteattackconfigruleedr_tmp
+            end
+          end
+          @BanByRule = params['BanByRule']
+          @BanBlackIp = params['BanBlackIp']
+          @BanVulIp = params['BanVulIp']
+          @BanTtl = params['BanTtl']
+          @CustomScope = params['CustomScope']
+          @CustomQuuids = params['CustomQuuids']
+          @CustomExcludeQuuids = params['CustomExcludeQuuids']
+          @CustomTagIds = params['CustomTagIds']
+          @SystemScope = params['SystemScope']
+          @SystemQuuids = params['SystemQuuids']
+          @SystemExcludeQuuids = params['SystemExcludeQuuids']
+          @SystemTagIds = params['SystemTagIds']
+          @IsDefault = params['IsDefault']
+          @ModifyTime = params['ModifyTime']
+          @OpenSmartMode = params['OpenSmartMode']
           @RequestId = params['RequestId']
         end
       end
@@ -44097,6 +44256,102 @@ module TencentCloud
         end
       end
 
+      # DescribeRiskLoginDetectConfigEDR请求参数结构体
+      class DescribeRiskLoginDetectConfigEDRRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeRiskLoginDetectConfigEDR返回参数结构体
+      class DescribeRiskLoginDetectConfigEDRResponse < TencentCloud::Common::AbstractModel
+        # @param OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        # @type OverseasIPEnable: Integer
+        # @param OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @type OverseasIPLevel: Integer
+        # @param UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
+        # @type UnusualAreaEnable: Integer
+        # @param UnusualAreaLevel: <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @type UnusualAreaLevel: Integer
+        # @param OffWorkTimeEnable: <p>非工作时间登录开关：0-关 1-开</p>
+        # @type OffWorkTimeEnable: Integer
+        # @param OffWorkTimeLevel: <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @type OffWorkTimeLevel: Integer
+        # @param WorkTimeStart: <p>合法工作时段起，HH:MM（00:00-23:59）</p>
+        # @type WorkTimeStart: String
+        # @param WorkTimeEnd: <p>合法工作时段止，HH:MM（00:00-23:59）</p>
+        # @type WorkTimeEnd: String
+        # @param WorkDays: <p>生效星期，逗号分隔1-7（1=周一），空串表示全部</p>
+        # @type WorkDays: String
+        # @param AutoLearnEnable: <p>登录基线自动学习开关：0-关 1-开</p>
+        # @type AutoLearnEnable: Integer
+        # @param Scope: <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机</p>
+        # @type Scope: Integer
+        # @param Quuids: <p>自选主机QUUID列表（Scope=0时有效）</p>
+        # @type Quuids: Array
+        # @param ExcludeQuuids: <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+        # @type ExcludeQuuids: Array
+        # @param TagIds: <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+        # @type TagIds: Array
+        # @param IsDefault: <p>true表示该租户无配置记录，本响应为按付费等级构造的默认配置（未落库）；false表示库中已保存的配置</p>
+        # @type IsDefault: Boolean
+        # @param ModifyTime: <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+        # @type ModifyTime: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :OverseasIPEnable, :OverseasIPLevel, :UnusualAreaEnable, :UnusualAreaLevel, :OffWorkTimeEnable, :OffWorkTimeLevel, :WorkTimeStart, :WorkTimeEnd, :WorkDays, :AutoLearnEnable, :Scope, :Quuids, :ExcludeQuuids, :TagIds, :IsDefault, :ModifyTime, :RequestId
+
+        def initialize(overseasipenable=nil, overseasiplevel=nil, unusualareaenable=nil, unusualarealevel=nil, offworktimeenable=nil, offworktimelevel=nil, worktimestart=nil, worktimeend=nil, workdays=nil, autolearnenable=nil, scope=nil, quuids=nil, excludequuids=nil, tagids=nil, isdefault=nil, modifytime=nil, requestid=nil)
+          @OverseasIPEnable = overseasipenable
+          @OverseasIPLevel = overseasiplevel
+          @UnusualAreaEnable = unusualareaenable
+          @UnusualAreaLevel = unusualarealevel
+          @OffWorkTimeEnable = offworktimeenable
+          @OffWorkTimeLevel = offworktimelevel
+          @WorkTimeStart = worktimestart
+          @WorkTimeEnd = worktimeend
+          @WorkDays = workdays
+          @AutoLearnEnable = autolearnenable
+          @Scope = scope
+          @Quuids = quuids
+          @ExcludeQuuids = excludequuids
+          @TagIds = tagids
+          @IsDefault = isdefault
+          @ModifyTime = modifytime
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @OverseasIPEnable = params['OverseasIPEnable']
+          @OverseasIPLevel = params['OverseasIPLevel']
+          @UnusualAreaEnable = params['UnusualAreaEnable']
+          @UnusualAreaLevel = params['UnusualAreaLevel']
+          @OffWorkTimeEnable = params['OffWorkTimeEnable']
+          @OffWorkTimeLevel = params['OffWorkTimeLevel']
+          @WorkTimeStart = params['WorkTimeStart']
+          @WorkTimeEnd = params['WorkTimeEnd']
+          @WorkDays = params['WorkDays']
+          @AutoLearnEnable = params['AutoLearnEnable']
+          @Scope = params['Scope']
+          @Quuids = params['Quuids']
+          @ExcludeQuuids = params['ExcludeQuuids']
+          @TagIds = params['TagIds']
+          @IsDefault = params['IsDefault']
+          @ModifyTime = params['ModifyTime']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeRiskRuleDetail请求参数结构体
       class DescribeRiskRuleDetailRequest < TencentCloud::Common::AbstractModel
         # @param RiskRuleId: <p>风险规则ID</p>
@@ -62686,6 +62941,101 @@ module TencentCloud
         end
       end
 
+      # ModifyBruteAttackConfigEDR请求参数结构体
+      class ModifyBruteAttackConfigEDRRequest < TencentCloud::Common::AbstractModel
+        # @param Rules: <p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>
+        # @type Rules: Array
+        # @param BanByRule: <p>自定义规则阻断开关：0-关 1-开</p>
+        # @type BanByRule: Integer
+        # @param BanBlackIp: <p>内置黑IP阻断开关：0-关 1-开</p>
+        # @type BanBlackIp: Integer
+        # @param BanVulIp: <p>内置漏洞IP阻断开关：0-关 1-开</p>
+        # @type BanVulIp: Integer
+        # @param BanTtl: <p>阻断时长，单位秒，最小300</p>
+        # @type BanTtl: Integer
+        # @param CustomScope: <p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>
+        # @type CustomScope: Integer
+        # @param SystemScope: <p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>
+        # @type SystemScope: Integer
+        # @param OpenSmartMode: <p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type OpenSmartMode: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param CustomQuuids: <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+        # @type CustomQuuids: Array
+        # @param CustomExcludeQuuids: <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+        # @type CustomExcludeQuuids: Array
+        # @param CustomTagIds: <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+        # @type CustomTagIds: Array
+        # @param SystemQuuids: <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+        # @type SystemQuuids: Array
+        # @param SystemExcludeQuuids: <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+        # @type SystemExcludeQuuids: Array
+        # @param SystemTagIds: <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+        # @type SystemTagIds: Array
+
+        attr_accessor :Rules, :BanByRule, :BanBlackIp, :BanVulIp, :BanTtl, :CustomScope, :SystemScope, :OpenSmartMode, :MemberId, :CustomQuuids, :CustomExcludeQuuids, :CustomTagIds, :SystemQuuids, :SystemExcludeQuuids, :SystemTagIds
+
+        def initialize(rules=nil, banbyrule=nil, banblackip=nil, banvulip=nil, banttl=nil, customscope=nil, systemscope=nil, opensmartmode=nil, memberid=nil, customquuids=nil, customexcludequuids=nil, customtagids=nil, systemquuids=nil, systemexcludequuids=nil, systemtagids=nil)
+          @Rules = rules
+          @BanByRule = banbyrule
+          @BanBlackIp = banblackip
+          @BanVulIp = banvulip
+          @BanTtl = banttl
+          @CustomScope = customscope
+          @SystemScope = systemscope
+          @OpenSmartMode = opensmartmode
+          @MemberId = memberid
+          @CustomQuuids = customquuids
+          @CustomExcludeQuuids = customexcludequuids
+          @CustomTagIds = customtagids
+          @SystemQuuids = systemquuids
+          @SystemExcludeQuuids = systemexcludequuids
+          @SystemTagIds = systemtagids
+        end
+
+        def deserialize(params)
+          unless params['Rules'].nil?
+            @Rules = []
+            params['Rules'].each do |i|
+              bruteattackconfigruleedrinput_tmp = BruteAttackConfigRuleEDRInput.new
+              bruteattackconfigruleedrinput_tmp.deserialize(i)
+              @Rules << bruteattackconfigruleedrinput_tmp
+            end
+          end
+          @BanByRule = params['BanByRule']
+          @BanBlackIp = params['BanBlackIp']
+          @BanVulIp = params['BanVulIp']
+          @BanTtl = params['BanTtl']
+          @CustomScope = params['CustomScope']
+          @SystemScope = params['SystemScope']
+          @OpenSmartMode = params['OpenSmartMode']
+          @MemberId = params['MemberId']
+          @CustomQuuids = params['CustomQuuids']
+          @CustomExcludeQuuids = params['CustomExcludeQuuids']
+          @CustomTagIds = params['CustomTagIds']
+          @SystemQuuids = params['SystemQuuids']
+          @SystemExcludeQuuids = params['SystemExcludeQuuids']
+          @SystemTagIds = params['SystemTagIds']
+        end
+      end
+
+      # ModifyBruteAttackConfigEDR返回参数结构体
+      class ModifyBruteAttackConfigEDRResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyBruteAttackRules请求参数结构体
       class ModifyBruteAttackRulesRequest < TencentCloud::Common::AbstractModel
         # @param Rules: <p>暴力破解判断规则</p>
@@ -67743,6 +68093,94 @@ module TencentCloud
           @TaskId = params['TaskId']
           @Status = params['Status']
           @UnAuthAsset = params['UnAuthAsset']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyRiskLoginDetectConfigEDR请求参数结构体
+      class ModifyRiskLoginDetectConfigEDRRequest < TencentCloud::Common::AbstractModel
+        # @param OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        # @type OverseasIPEnable: Integer
+        # @param OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @type OverseasIPLevel: Integer
+        # @param UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
+        # @type UnusualAreaEnable: Integer
+        # @param UnusualAreaLevel: <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @type UnusualAreaLevel: Integer
+        # @param OffWorkTimeEnable: <p>非工作时间登录开关：0-关 1-开</p>
+        # @type OffWorkTimeEnable: Integer
+        # @param OffWorkTimeLevel: <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @type OffWorkTimeLevel: Integer
+        # @param WorkTimeStart: <p>合法工作时段起，格式HH:MM，如08:00</p>
+        # @type WorkTimeStart: String
+        # @param WorkTimeEnd: <p>合法工作时段止，格式HH:MM，如18:00</p>
+        # @type WorkTimeEnd: String
+        # @param AutoLearnEnable: <p>登录基线自动学习开关：0-关 1-开</p>
+        # @type AutoLearnEnable: Integer
+        # @param Scope: <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>
+        # @type Scope: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param WorkDays: <p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>
+        # @type WorkDays: String
+        # @param Quuids: <p>自选主机QUUID列表（Scope=0时有效）</p>
+        # @type Quuids: Array
+        # @param ExcludeQuuids: <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+        # @type ExcludeQuuids: Array
+        # @param TagIds: <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+        # @type TagIds: Array
+
+        attr_accessor :OverseasIPEnable, :OverseasIPLevel, :UnusualAreaEnable, :UnusualAreaLevel, :OffWorkTimeEnable, :OffWorkTimeLevel, :WorkTimeStart, :WorkTimeEnd, :AutoLearnEnable, :Scope, :MemberId, :WorkDays, :Quuids, :ExcludeQuuids, :TagIds
+
+        def initialize(overseasipenable=nil, overseasiplevel=nil, unusualareaenable=nil, unusualarealevel=nil, offworktimeenable=nil, offworktimelevel=nil, worktimestart=nil, worktimeend=nil, autolearnenable=nil, scope=nil, memberid=nil, workdays=nil, quuids=nil, excludequuids=nil, tagids=nil)
+          @OverseasIPEnable = overseasipenable
+          @OverseasIPLevel = overseasiplevel
+          @UnusualAreaEnable = unusualareaenable
+          @UnusualAreaLevel = unusualarealevel
+          @OffWorkTimeEnable = offworktimeenable
+          @OffWorkTimeLevel = offworktimelevel
+          @WorkTimeStart = worktimestart
+          @WorkTimeEnd = worktimeend
+          @AutoLearnEnable = autolearnenable
+          @Scope = scope
+          @MemberId = memberid
+          @WorkDays = workdays
+          @Quuids = quuids
+          @ExcludeQuuids = excludequuids
+          @TagIds = tagids
+        end
+
+        def deserialize(params)
+          @OverseasIPEnable = params['OverseasIPEnable']
+          @OverseasIPLevel = params['OverseasIPLevel']
+          @UnusualAreaEnable = params['UnusualAreaEnable']
+          @UnusualAreaLevel = params['UnusualAreaLevel']
+          @OffWorkTimeEnable = params['OffWorkTimeEnable']
+          @OffWorkTimeLevel = params['OffWorkTimeLevel']
+          @WorkTimeStart = params['WorkTimeStart']
+          @WorkTimeEnd = params['WorkTimeEnd']
+          @AutoLearnEnable = params['AutoLearnEnable']
+          @Scope = params['Scope']
+          @MemberId = params['MemberId']
+          @WorkDays = params['WorkDays']
+          @Quuids = params['Quuids']
+          @ExcludeQuuids = params['ExcludeQuuids']
+          @TagIds = params['TagIds']
+        end
+      end
+
+      # ModifyRiskLoginDetectConfigEDR返回参数结构体
+      class ModifyRiskLoginDetectConfigEDRResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -78025,13 +78463,14 @@ module TencentCloud
         end
       end
 
-      # 漏洞修复项，指定一个漏洞/KB补丁及其需要修复的目标主机
+      # 漏洞修复项，指定一个漏洞或KB补丁及其目标主机
       class VulFixItem < TencentCloud::Common::AbstractModel
-        # @param InstanceIds: <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+        # @param InstanceIds: 需要修复的主机实例ID列表
+        # 入参限制：单项最多3000个实例ID
         # @type InstanceIds: Array
-        # @param VulId: <p>漏洞ID，VulId和KBId二选一</p>
+        # @param VulId: 漏洞ID，与KBId二选一
         # @type VulId: Integer
-        # @param KBId: <p>KB补丁ID，VulId和KBId二选一</p>
+        # @param KBId: KB补丁ID，与VulId二选一
         # @type KBId: Integer
 
         attr_accessor :InstanceIds, :VulId, :KBId

@@ -9795,17 +9795,17 @@ module TencentCloud
 
       # ModifyDBInstanceSSL请求参数结构体
       class ModifyDBInstanceSSLRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param Type: 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+        # @param Type: <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
         # @type Type: String
-        # @param WaitSwitch: 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+        # @param WaitSwitch: <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
         # @type WaitSwitch: Integer
-        # @param IsKMS: 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+        # @param IsKMS: <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
         # @type IsKMS: Integer
-        # @param KeyId: IsKMS为1时必填
+        # @param KeyId: <p>IsKMS为1时必填</p>
         # @type KeyId: String
-        # @param KeyRegion: IsKMS为1时必填
+        # @param KeyRegion: <p>IsKMS为1时必填</p>
         # @type KeyRegion: String
 
         attr_accessor :InstanceId, :Type, :WaitSwitch, :IsKMS, :KeyId, :KeyRegion
@@ -9831,7 +9831,7 @@ module TencentCloud
 
       # ModifyDBInstanceSSL返回参数结构体
       class ModifyDBInstanceSSLResponse < TencentCloud::Common::AbstractModel
-        # @param FlowId: 异步任务流程ID
+        # @param FlowId: <p>异步任务流程ID</p>
         # @type FlowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

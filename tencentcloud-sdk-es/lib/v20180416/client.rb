@@ -269,6 +269,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建Serverless空间子用户
+
+        # @param request: Request instance for CreateServerlessSpaceUser.
+        # @type request: :class:`Tencentcloud::es::V20180416::CreateServerlessSpaceUserRequest`
+        # @rtype: :class:`Tencentcloud::es::V20180416::CreateServerlessSpaceUserResponse`
+        def CreateServerlessSpaceUser(request)
+          body = send_request('CreateServerlessSpaceUser', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateServerlessSpaceUserResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建Serverless索引空间
 
         # @param request: Request instance for CreateServerlessSpaceV2.

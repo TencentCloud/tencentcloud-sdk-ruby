@@ -13125,9 +13125,9 @@ module TencentCloud
 
       # DescribeSkillSecScanResult请求参数结构体
       class DescribeSkillSecScanResultRequest < TencentCloud::Common::AbstractModel
-        # @param ServiceId: <p>服务ID</p>
+        # @param ServiceId: <p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p>
         # @type ServiceId: String
-        # @param ContentHash: <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p>
+        # @param ContentHash: <p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p>
         # @type ContentHash: String
         # @param Lang: <p>返回语言。支持 zh / en，默认 zh</p>
         # @type Lang: String
@@ -13149,22 +13149,62 @@ module TencentCloud
 
       # DescribeSkillSecScanResult返回参数结构体
       class DescribeSkillSecScanResultResponse < TencentCloud::Common::AbstractModel
-        # @param Data: <p>检测结果</p>
+        # @param ResultCode: <p>总体检测结论。</p><p>枚举值：</p><ul><li>0：未知</li><li>1：命中违规</li><li>2：无违规</li></ul>
+        # @type ResultCode: Integer
+        # @param Data: <p>废弃，请使用AppSecResult字段</p>
         # @type Data: :class:`Tencentcloud::Waf.v20180125.models.SkillScanQueryData`
+        # @param AppSecResult: <p>应用安全检测结果</p>
+        # @type AppSecResult: :class:`Tencentcloud::Waf.v20180125.models.SkillAppSecResult`
+        # @param ContentSecResult: <p>内容安全检测结果</p>
+        # @type ContentSecResult: :class:`Tencentcloud::Waf.v20180125.models.SkillContentSecResult`
+        # @param LinkSecResult: <p>链接推广检测结果</p>
+        # @type LinkSecResult: Array
+        # @param VirusDetectionResult: <p>病毒识别检测结果</p>
+        # @type VirusDetectionResult: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Data, :RequestId
+        attr_accessor :ResultCode, :Data, :AppSecResult, :ContentSecResult, :LinkSecResult, :VirusDetectionResult, :RequestId
 
-        def initialize(data=nil, requestid=nil)
+        def initialize(resultcode=nil, data=nil, appsecresult=nil, contentsecresult=nil, linksecresult=nil, virusdetectionresult=nil, requestid=nil)
+          @ResultCode = resultcode
           @Data = data
+          @AppSecResult = appsecresult
+          @ContentSecResult = contentsecresult
+          @LinkSecResult = linksecresult
+          @VirusDetectionResult = virusdetectionresult
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @ResultCode = params['ResultCode']
           unless params['Data'].nil?
             @Data = SkillScanQueryData.new
             @Data.deserialize(params['Data'])
+          end
+          unless params['AppSecResult'].nil?
+            @AppSecResult = SkillAppSecResult.new
+            @AppSecResult.deserialize(params['AppSecResult'])
+          end
+          unless params['ContentSecResult'].nil?
+            @ContentSecResult = SkillContentSecResult.new
+            @ContentSecResult.deserialize(params['ContentSecResult'])
+          end
+          unless params['LinkSecResult'].nil?
+            @LinkSecResult = []
+            params['LinkSecResult'].each do |i|
+              skilllinksecresult_tmp = SkillLinkSecResult.new
+              skilllinksecresult_tmp.deserialize(i)
+              @LinkSecResult << skilllinksecresult_tmp
+            end
+          end
+          unless params['VirusDetectionResult'].nil?
+            @VirusDetectionResult = []
+            params['VirusDetectionResult'].each do |i|
+              skillvirusdetectionresult_tmp = SkillVirusDetectionResult.new
+              skillvirusdetectionresult_tmp.deserialize(i)
+              @VirusDetectionResult << skillvirusdetectionresult_tmp
+            end
           end
           @RequestId = params['RequestId']
         end
@@ -24576,6 +24616,155 @@ module TencentCloud
         end
       end
 
+      # 应用安全检测结果
+      class SkillAppSecResult < TencentCloud::Common::AbstractModel
+        # @param Status: <p>检测状态：success（检测完成，有结果）、scanning（检测进行中）、not_found（无记录）、failed（检测失败）</p><p>枚举值：</p><ul><li>success： 检测完成，有结果</li><li>scanning： 检测进行中</li><li>not_found： 无记录</li><li>failed： 检测失败</li></ul>
+        # @type Status: String
+        # @param ResultCode: <p>应用安全检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>
+        # @type ResultCode: Integer
+        # @param SkillName: <p>Skill 名称，用于页面展示、结果列表呈现和人工研判</p>
+        # @type SkillName: String
+        # @param SkillDescription: <p>Skill 描述，通常来自 Skill 元数据或说明信息，用于帮助调用方理解 Skill 的用途</p>
+        # @type SkillDescription: String
+        # @param ContentHash: <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest</p>
+        # @type ContentHash: String
+        # @param RiskLevel: <p>风险等级：malicious（恶意）、suspicious（可疑）、benign（可信）</p>
+        # @type RiskLevel: String
+        # @param RiskDescription: <p>本次检测结果的综合风险摘要，用于概括主要风险、攻击链或关键行为；历史结果中该字段可能缺失或为空。传 lang=en 时返回英文文案</p>
+        # @type RiskDescription: String
+        # @param Mitigation: <p>综合处置建议字段，位于应用安全结果顶层，用于给出本次检测结果的总体修复、缓解或人工处置建议</p>
+        # @type Mitigation: String
+        # @param SecurityScore: <p>安全评分（0-100，分数越高越安全）</p><p>取值范围：[0, 100]</p>
+        # @type SecurityScore: Integer
+        # @param EngineVersion: <p>本次扫描使用的引擎版本号</p>
+        # @type EngineVersion: Integer
+        # @param CapabilityTags: <p>Skill 的能力标签列表，对外固定返回格式为 [{id,name}]。该字段用于描述 Skill 具备的能力特征或适用场景，便于调用方做检索、展示或分类；不等同于风险标签，也不表示风险高低或命中规则结果。当 lang=en 时，仅 name 会切换为英文，id 保持不变</p>
+        # @type CapabilityTags: Array
+        # @param RuleCatalog: <p>融合规则目录全集，key 为融合 rule_id（9xxxx），value 为风险类别名称；包含所有融合规则类别，调用方可据此展示分类标签，无需本地维护映射表。传 lang=en 时返回英文名称。该对象是名称映射表，不表达主标签优先级</p>
+        # @type RuleCatalog: Array
+        # @param ScanItems: <p>扫描结果详情，按子引擎分组，每个元素包含 scan_type（引擎类型）和 rule_list（命中的规则列表）；规则中的 rule_id 使用融合编码（9xxxx），可与 rule_catalog 交叉引用。传 lang=en 时，description 返回英文文本</p>
+        # @type ScanItems: Array
+        # @param ReportUrl: <p>综合安全审计报告地址。调用方可通过 report_url_expire_hours 指定有效期，不传时默认返回 1 年有效期地址</p>
+        # @type ReportUrl: String
+        # @param ScannedAt: <p>扫描完成时间</p>
+        # @type ScannedAt: String
+        # @param CreatedAt: <p>任务创建时间</p>
+        # @type CreatedAt: String
+        # @param FailedAt: <p>失败时间</p>
+        # @type FailedAt: String
+        # @param Message: <p>失败原因描述</p>
+        # @type Message: String
+
+        attr_accessor :Status, :ResultCode, :SkillName, :SkillDescription, :ContentHash, :RiskLevel, :RiskDescription, :Mitigation, :SecurityScore, :EngineVersion, :CapabilityTags, :RuleCatalog, :ScanItems, :ReportUrl, :ScannedAt, :CreatedAt, :FailedAt, :Message
+
+        def initialize(status=nil, resultcode=nil, skillname=nil, skilldescription=nil, contenthash=nil, risklevel=nil, riskdescription=nil, mitigation=nil, securityscore=nil, engineversion=nil, capabilitytags=nil, rulecatalog=nil, scanitems=nil, reporturl=nil, scannedat=nil, createdat=nil, failedat=nil, message=nil)
+          @Status = status
+          @ResultCode = resultcode
+          @SkillName = skillname
+          @SkillDescription = skilldescription
+          @ContentHash = contenthash
+          @RiskLevel = risklevel
+          @RiskDescription = riskdescription
+          @Mitigation = mitigation
+          @SecurityScore = securityscore
+          @EngineVersion = engineversion
+          @CapabilityTags = capabilitytags
+          @RuleCatalog = rulecatalog
+          @ScanItems = scanitems
+          @ReportUrl = reporturl
+          @ScannedAt = scannedat
+          @CreatedAt = createdat
+          @FailedAt = failedat
+          @Message = message
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+          @ResultCode = params['ResultCode']
+          @SkillName = params['SkillName']
+          @SkillDescription = params['SkillDescription']
+          @ContentHash = params['ContentHash']
+          @RiskLevel = params['RiskLevel']
+          @RiskDescription = params['RiskDescription']
+          @Mitigation = params['Mitigation']
+          @SecurityScore = params['SecurityScore']
+          @EngineVersion = params['EngineVersion']
+          unless params['CapabilityTags'].nil?
+            @CapabilityTags = []
+            params['CapabilityTags'].each do |i|
+              skillscancapabilitytag_tmp = SkillScanCapabilityTag.new
+              skillscancapabilitytag_tmp.deserialize(i)
+              @CapabilityTags << skillscancapabilitytag_tmp
+            end
+          end
+          unless params['RuleCatalog'].nil?
+            @RuleCatalog = []
+            params['RuleCatalog'].each do |i|
+              skillrulecatalogitem_tmp = SkillRuleCatalogItem.new
+              skillrulecatalogitem_tmp.deserialize(i)
+              @RuleCatalog << skillrulecatalogitem_tmp
+            end
+          end
+          unless params['ScanItems'].nil?
+            @ScanItems = []
+            params['ScanItems'].each do |i|
+              skillscanitem_tmp = SkillScanItem.new
+              skillscanitem_tmp.deserialize(i)
+              @ScanItems << skillscanitem_tmp
+            end
+          end
+          @ReportUrl = params['ReportUrl']
+          @ScannedAt = params['ScannedAt']
+          @CreatedAt = params['CreatedAt']
+          @FailedAt = params['FailedAt']
+          @Message = params['Message']
+        end
+      end
+
+      # Skill内容安全检测结果
+      class SkillContentSecResult < TencentCloud::Common::AbstractModel
+        # @param ResultCode: <p>内容安全检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>
+        # @type ResultCode: Integer
+        # @param ResultLabel: <p>内容安全检测标签。</p><p>枚举值：</p><ul><li>1：社会</li><li>2：违法（含翻墙代理工具）</li><li>3：色情</li><li>4：其他违规</li><li>5：欺诈</li><li>6：广告</li><li>p：政治</li></ul>
+        # @type ResultLabel: String
+
+        attr_accessor :ResultCode, :ResultLabel
+
+        def initialize(resultcode=nil, resultlabel=nil)
+          @ResultCode = resultcode
+          @ResultLabel = resultlabel
+        end
+
+        def deserialize(params)
+          @ResultCode = params['ResultCode']
+          @ResultLabel = params['ResultLabel']
+        end
+      end
+
+      # Skill链接推广检测结果
+      class SkillLinkSecResult < TencentCloud::Common::AbstractModel
+        # @param ResultCode: <p>链接安全检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>
+        # @type ResultCode: Integer
+        # @param ResultType: <p>链接推广违规标签。</p><p>枚举值：</p><ul><li>1：钓鱼欺诈</li><li>2：信息欺诈</li><li>3：虚假广告</li><li>4：恶意程序</li><li>5：博彩赌博</li><li>6：色情内容</li><li>7：垃圾信息</li><li>8：非法内容</li></ul>
+        # @type ResultType: Integer
+        # @param Url: <p>本次送检的链接</p>
+        # @type Url: String
+
+        attr_accessor :ResultCode, :ResultType, :Url
+
+        def initialize(resultcode=nil, resulttype=nil, url=nil)
+          @ResultCode = resultcode
+          @ResultType = resulttype
+          @Url = url
+        end
+
+        def deserialize(params)
+          @ResultCode = params['ResultCode']
+          @ResultType = params['ResultType']
+          @Url = params['Url']
+        end
+      end
+
       # skills检测命中规则名录
       class SkillRuleCatalogItem < TencentCloud::Common::AbstractModel
         # @param Key: <p>规则分类标识（如 static_analysis、ai_analysis）</p>
@@ -24643,7 +24832,7 @@ module TencentCloud
         end
       end
 
-      # skills检测结果列表
+      # skills检测结果列表（已废弃，请使用AppSecResult）
       class SkillScanQueryData < TencentCloud::Common::AbstractModel
         # @param Status: <p>检测状态：success（检测完成，有结果）、scanning（检测进行中）、not_found（无记录）、failed（检测失败）</p><p>枚举值：</p><ul><li>success： 检测完成，有结果</li><li>scanning： 检测进行中</li><li>not_found： 无记录</li><li>failed： 检测失败</li></ul>
         # @type Status: String
@@ -24762,7 +24951,7 @@ module TencentCloud
 
       # skills 上检测接口返回信息
       class SkillScanUploadData < TencentCloud::Common::AbstractModel
-        # @param ContentHash: <p>文件的 SHA256 Hash，用于轮询查询接口</p>
+        # @param ContentHash: <p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p>
         # @type ContentHash: String
         # @param Status: <p>固定为 scanning，表示任务已接收</p>
         # @type Status: String
@@ -24781,6 +24970,26 @@ module TencentCloud
           @ContentHash = params['ContentHash']
           @Status = params['Status']
           @Message = params['Message']
+        end
+      end
+
+      # Skill病毒识别检测结果
+      class SkillVirusDetectionResult < TencentCloud::Common::AbstractModel
+        # @param ResultCode: <p>病毒识别检测结论。</p><p>枚举值：</p><ul><li>0：未知（检测失败或超时）</li><li>1：命中违规</li><li>2：无违规</li></ul>
+        # @type ResultCode: Integer
+        # @param VirusName: <p>插件包检测出的病毒名称</p>
+        # @type VirusName: String
+
+        attr_accessor :ResultCode, :VirusName
+
+        def initialize(resultcode=nil, virusname=nil)
+          @ResultCode = resultcode
+          @VirusName = virusname
+        end
+
+        def deserialize(params)
+          @ResultCode = params['ResultCode']
+          @VirusName = params['VirusName']
         end
       end
 
@@ -25894,22 +26103,26 @@ module TencentCloud
       class UploadSkillSecScanRequest < TencentCloud::Common::AbstractModel
         # @param ServiceId: <p>服务ID</p>
         # @type ServiceId: String
-        # @param FileData: <p>zip压缩包base64编码后的数据</p>
+        # @param FileData: <p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p>
         # @type FileData: String
+        # @param FileUrl: <p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p>
+        # @type FileUrl: String
         # @param FileName: <p>skills文件压缩之后的文件名，.zip结尾</p>
         # @type FileName: String
 
-        attr_accessor :ServiceId, :FileData, :FileName
+        attr_accessor :ServiceId, :FileData, :FileUrl, :FileName
 
-        def initialize(serviceid=nil, filedata=nil, filename=nil)
+        def initialize(serviceid=nil, filedata=nil, fileurl=nil, filename=nil)
           @ServiceId = serviceid
           @FileData = filedata
+          @FileUrl = fileurl
           @FileName = filename
         end
 
         def deserialize(params)
           @ServiceId = params['ServiceId']
           @FileData = params['FileData']
+          @FileUrl = params['FileUrl']
           @FileName = params['FileName']
         end
       end

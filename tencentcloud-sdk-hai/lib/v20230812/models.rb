@@ -2802,13 +2802,16 @@ module TencentCloud
         # @type TargetReplicas: Integer
         # @param DeploymentConfigs: <p>启动参数、环境变量等参数</p>
         # @type DeploymentConfigs: Array
+        # @param ServiceName: <p>服务名称</p>
+        # @type ServiceName: String
 
-        attr_accessor :ServiceId, :TargetReplicas, :DeploymentConfigs
+        attr_accessor :ServiceId, :TargetReplicas, :DeploymentConfigs, :ServiceName
 
-        def initialize(serviceid=nil, targetreplicas=nil, deploymentconfigs=nil)
+        def initialize(serviceid=nil, targetreplicas=nil, deploymentconfigs=nil, servicename=nil)
           @ServiceId = serviceid
           @TargetReplicas = targetreplicas
           @DeploymentConfigs = deploymentconfigs
+          @ServiceName = servicename
         end
 
         def deserialize(params)
@@ -2822,6 +2825,7 @@ module TencentCloud
               @DeploymentConfigs << deploymentconfig_tmp
             end
           end
+          @ServiceName = params['ServiceName']
         end
       end
 

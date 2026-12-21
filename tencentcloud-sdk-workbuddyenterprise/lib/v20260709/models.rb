@@ -2971,12 +2971,18 @@ module TencentCloud
         # @type EffectiveEnd: String
         # @param DeliveryTargetSet: <p>投递目标集合（BOT_CHANNEL / WEBHOOK 可并存）</p>
         # @type DeliveryTargetSet: Array
+        # @param FrequencyType: <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FrequencyType: String
+        # @param ScheduleDesc: <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ScheduleDesc: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TaskId, :TaskKey, :TaskName, :Description, :AgentId, :CronExpr, :Status, :LastRunTime, :NextRunTime, :CreatedTime, :ModifiedTime, :AgentConfig, :EffectiveStart, :EffectiveEnd, :DeliveryTargetSet, :RequestId
+        attr_accessor :TaskId, :TaskKey, :TaskName, :Description, :AgentId, :CronExpr, :Status, :LastRunTime, :NextRunTime, :CreatedTime, :ModifiedTime, :AgentConfig, :EffectiveStart, :EffectiveEnd, :DeliveryTargetSet, :FrequencyType, :ScheduleDesc, :RequestId
 
-        def initialize(taskid=nil, taskkey=nil, taskname=nil, description=nil, agentid=nil, cronexpr=nil, status=nil, lastruntime=nil, nextruntime=nil, createdtime=nil, modifiedtime=nil, agentconfig=nil, effectivestart=nil, effectiveend=nil, deliverytargetset=nil, requestid=nil)
+        def initialize(taskid=nil, taskkey=nil, taskname=nil, description=nil, agentid=nil, cronexpr=nil, status=nil, lastruntime=nil, nextruntime=nil, createdtime=nil, modifiedtime=nil, agentconfig=nil, effectivestart=nil, effectiveend=nil, deliverytargetset=nil, frequencytype=nil, scheduledesc=nil, requestid=nil)
           @TaskId = taskid
           @TaskKey = taskkey
           @TaskName = taskname
@@ -2992,6 +2998,8 @@ module TencentCloud
           @EffectiveStart = effectivestart
           @EffectiveEnd = effectiveend
           @DeliveryTargetSet = deliverytargetset
+          @FrequencyType = frequencytype
+          @ScheduleDesc = scheduledesc
           @RequestId = requestid
         end
 
@@ -3021,6 +3029,8 @@ module TencentCloud
               @DeliveryTargetSet << deliverytarget_tmp
             end
           end
+          @FrequencyType = params['FrequencyType']
+          @ScheduleDesc = params['ScheduleDesc']
           @RequestId = params['RequestId']
         end
       end
@@ -4642,6 +4652,65 @@ module TencentCloud
         end
       end
 
+      # ModifyAgentSession请求参数结构体
+      class ModifyAgentSessionRequest < TencentCloud::Common::AbstractModel
+        # @param SessionId: 会话 ID（必填）
+        # @type SessionId: String
+        # @param AgentId: Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致
+        # @type AgentId: String
+        # @param SessionName: 新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填
+        # @type SessionName: String
+        # @param SessionConfig: 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。
+        # @type SessionConfig: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.SessionConfig`
+
+        attr_accessor :SessionId, :AgentId, :SessionName, :SessionConfig
+
+        def initialize(sessionid=nil, agentid=nil, sessionname=nil, sessionconfig=nil)
+          @SessionId = sessionid
+          @AgentId = agentid
+          @SessionName = sessionname
+          @SessionConfig = sessionconfig
+        end
+
+        def deserialize(params)
+          @SessionId = params['SessionId']
+          @AgentId = params['AgentId']
+          @SessionName = params['SessionName']
+          unless params['SessionConfig'].nil?
+            @SessionConfig = SessionConfig.new
+            @SessionConfig.deserialize(params['SessionConfig'])
+          end
+        end
+      end
+
+      # ModifyAgentSession返回参数结构体
+      class ModifyAgentSessionResponse < TencentCloud::Common::AbstractModel
+        # @param SessionId: 会话 ID
+        # @type SessionId: String
+        # @param SessionName: 修改后的会话名称（已去除首尾空白）；只改配置时回显会话当前名称
+        # @type SessionName: String
+        # @param SessionConfigProcessed: 本次请求的 SessionConfig 是否已被服务端处理；请求带了配置且处理成功时为 true，未携带配置时缺省
+        # @type SessionConfigProcessed: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SessionId, :SessionName, :SessionConfigProcessed, :RequestId
+
+        def initialize(sessionid=nil, sessionname=nil, sessionconfigprocessed=nil, requestid=nil)
+          @SessionId = sessionid
+          @SessionName = sessionname
+          @SessionConfigProcessed = sessionconfigprocessed
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SessionId = params['SessionId']
+          @SessionName = params['SessionName']
+          @SessionConfigProcessed = params['SessionConfigProcessed']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyAgentVersion请求参数结构体
       class ModifyAgentVersionRequest < TencentCloud::Common::AbstractModel
         # @param AgentId: <p>Agent 业务 ID</p>
@@ -4915,10 +4984,13 @@ module TencentCloud
         # @param Result: <p>执行结果预览（前 50 字符），仅用于列表页展示；完整结果请调用 DescribeScheduledTaskLog</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Result: String
+        # @param Creator: <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Creator: String
 
-        attr_accessor :LogId, :TaskKey, :TriggerType, :Status, :StartTime, :EndTime, :DurationMs, :DeliveryStatus, :SessionId, :ErrorMessage, :SessionName, :Result
+        attr_accessor :LogId, :TaskKey, :TriggerType, :Status, :StartTime, :EndTime, :DurationMs, :DeliveryStatus, :SessionId, :ErrorMessage, :SessionName, :Result, :Creator
 
-        def initialize(logid=nil, taskkey=nil, triggertype=nil, status=nil, starttime=nil, endtime=nil, durationms=nil, deliverystatus=nil, sessionid=nil, errormessage=nil, sessionname=nil, result=nil)
+        def initialize(logid=nil, taskkey=nil, triggertype=nil, status=nil, starttime=nil, endtime=nil, durationms=nil, deliverystatus=nil, sessionid=nil, errormessage=nil, sessionname=nil, result=nil, creator=nil)
           @LogId = logid
           @TaskKey = taskkey
           @TriggerType = triggertype
@@ -4931,6 +5003,7 @@ module TencentCloud
           @ErrorMessage = errormessage
           @SessionName = sessionname
           @Result = result
+          @Creator = creator
         end
 
         def deserialize(params)
@@ -4946,6 +5019,7 @@ module TencentCloud
           @ErrorMessage = params['ErrorMessage']
           @SessionName = params['SessionName']
           @Result = params['Result']
+          @Creator = params['Creator']
         end
       end
 
@@ -4981,10 +5055,22 @@ module TencentCloud
         # @param AgentConfig: <p>任务 Agent 配置（Prompt/Model/AgentId）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AgentConfig: :class:`Tencentcloud::Workbuddyenterprise.v20260709.models.AgentConfig`
+        # @param Description: <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+        # @param FrequencyType: <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FrequencyType: String
+        # @param ScheduleDesc: <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ScheduleDesc: String
+        # @param Creator: <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Creator: String
 
-        attr_accessor :TaskId, :TaskKey, :TaskName, :AgentId, :CronExpr, :Status, :LastRunTime, :NextRunTime, :CreatedTime, :AgentConfig
+        attr_accessor :TaskId, :TaskKey, :TaskName, :AgentId, :CronExpr, :Status, :LastRunTime, :NextRunTime, :CreatedTime, :AgentConfig, :Description, :FrequencyType, :ScheduleDesc, :Creator
 
-        def initialize(taskid=nil, taskkey=nil, taskname=nil, agentid=nil, cronexpr=nil, status=nil, lastruntime=nil, nextruntime=nil, createdtime=nil, agentconfig=nil)
+        def initialize(taskid=nil, taskkey=nil, taskname=nil, agentid=nil, cronexpr=nil, status=nil, lastruntime=nil, nextruntime=nil, createdtime=nil, agentconfig=nil, description=nil, frequencytype=nil, scheduledesc=nil, creator=nil)
           @TaskId = taskid
           @TaskKey = taskkey
           @TaskName = taskname
@@ -4995,6 +5081,10 @@ module TencentCloud
           @NextRunTime = nextruntime
           @CreatedTime = createdtime
           @AgentConfig = agentconfig
+          @Description = description
+          @FrequencyType = frequencytype
+          @ScheduleDesc = scheduledesc
+          @Creator = creator
         end
 
         def deserialize(params)
@@ -5011,6 +5101,10 @@ module TencentCloud
             @AgentConfig = AgentConfig.new
             @AgentConfig.deserialize(params['AgentConfig'])
           end
+          @Description = params['Description']
+          @FrequencyType = params['FrequencyType']
+          @ScheduleDesc = params['ScheduleDesc']
+          @Creator = params['Creator']
         end
       end
 

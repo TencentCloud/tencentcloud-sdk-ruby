@@ -40,6 +40,77 @@ module TencentCloud
         end
       end
 
+      # 激活事件
+      class Activate < TencentCloud::Common::AbstractModel
+        # @param ActivationType: 广告激活类型。示例：first_install（首次安装）、reinstall（重复安装）、upgrade（升级）
+        # @type ActivationType: String
+        # @param AdvertiserId: 广告主标识
+        # @type AdvertiserId: String
+        # @param AdvertisingId: 广告标识符，如 OAID、IDFA、CAID 的值
+        # @type AdvertisingId: String
+        # @param AdvertisingType: 广告标识符类型。示例：OAID、IDFA、CAID
+        # @type AdvertisingType: String
+        # @param BillingType: 广告结算方式。示例：CPA、CPC、CPI、CPS、oCPX
+        # @type BillingType: String
+        # @param CampaignId: 广告系列ID
+        # @type CampaignId: String
+        # @param ChannelId: 广告渠道标识（媒体/联盟/应用市场）
+        # @type ChannelId: String
+        # @param ChannelType: 广告渠道类型。示例：feed、app_store、alliance、agency、own
+        # @type ChannelType: String
+        # @param ClickId: 媒体点击标识
+        # @type ClickId: String
+        # @param ClickTimestamp: 广告点击时间，毫秒级时间戳
+        # @type ClickTimestamp: Integer
+        # @param Cust: 与RCE-PRO约定的定制化信息。为K:V格式的对象数组
+        # @type Cust: Array
+        # @param InstallTimestamp: 应用启动时间，毫秒级时间戳
+        # @type InstallTimestamp: Integer
+        # @param SubChannelId: 广告子渠道标识（子渠道/渠道包）
+        # @type SubChannelId: String
+
+        attr_accessor :ActivationType, :AdvertiserId, :AdvertisingId, :AdvertisingType, :BillingType, :CampaignId, :ChannelId, :ChannelType, :ClickId, :ClickTimestamp, :Cust, :InstallTimestamp, :SubChannelId
+
+        def initialize(activationtype=nil, advertiserid=nil, advertisingid=nil, advertisingtype=nil, billingtype=nil, campaignid=nil, channelid=nil, channeltype=nil, clickid=nil, clicktimestamp=nil, cust=nil, installtimestamp=nil, subchannelid=nil)
+          @ActivationType = activationtype
+          @AdvertiserId = advertiserid
+          @AdvertisingId = advertisingid
+          @AdvertisingType = advertisingtype
+          @BillingType = billingtype
+          @CampaignId = campaignid
+          @ChannelId = channelid
+          @ChannelType = channeltype
+          @ClickId = clickid
+          @ClickTimestamp = clicktimestamp
+          @Cust = cust
+          @InstallTimestamp = installtimestamp
+          @SubChannelId = subchannelid
+        end
+
+        def deserialize(params)
+          @ActivationType = params['ActivationType']
+          @AdvertiserId = params['AdvertiserId']
+          @AdvertisingId = params['AdvertisingId']
+          @AdvertisingType = params['AdvertisingType']
+          @BillingType = params['BillingType']
+          @CampaignId = params['CampaignId']
+          @ChannelId = params['ChannelId']
+          @ChannelType = params['ChannelType']
+          @ClickId = params['ClickId']
+          @ClickTimestamp = params['ClickTimestamp']
+          unless params['Cust'].nil?
+            @Cust = []
+            params['Cust'].each do |i|
+              cust_tmp = Cust.new
+              cust_tmp.deserialize(i)
+              @Cust << cust_tmp
+            end
+          end
+          @InstallTimestamp = params['InstallTimestamp']
+          @SubChannelId = params['SubChannelId']
+        end
+      end
+
       # 添加好友事件详情
       class AddFriendEvent < TencentCloud::Common::AbstractModel
         # @param ServerId: <p>所属服务器ID，允许空串</p>
@@ -477,9 +548,9 @@ module TencentCloud
 
       # AssessRisk请求参数结构体
       class AssessRiskRequest < TencentCloud::Common::AbstractModel
-        # @param EventCode: <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+        # @param EventCode: <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
         # @type EventCode: String
-        # @param EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        # @param EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         # @type EventTime: String
         # @param SessionId: <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
         # @type SessionId: String
@@ -487,7 +558,7 @@ module TencentCloud
         # @type DeviceToken: String
         # @param UserIp: <p>客户端 IP 地址（IPv4或IPv6）</p>
         # @type UserIp: String
-        # @param EventDetail: <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+        # @param EventDetail: <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
         # @type EventDetail: :class:`Tencentcloud::Rce.v20260130.models.EventDetail`
         # @param UserId: <p>用户在您系统中的唯一ID</p>
         # @type UserId: String
@@ -1510,10 +1581,12 @@ module TencentCloud
         # @type Booking: :class:`Tencentcloud::Rce.v20260130.models.BookingEvent`
         # @param AccountSecurity: <p>账号安全</p>
         # @type AccountSecurity: :class:`Tencentcloud::Rce.v20260130.models.AccountSecurityEvent`
+        # @param Activate: <p>激活</p>
+        # @type Activate: :class:`Tencentcloud::Rce.v20260130.models.Activate`
 
-        attr_accessor :Login, :Register, :CreateOrder, :Transaction, :Sms, :ChargeBack, :Logout, :ModifyAccount, :ModifyPassword, :SecurityVerification, :AddPromotion, :Redeem, :Withdraw, :CustEvent, :ScanCode, :LuckyDraw, :Task, :Invitation, :ClaimRedPacket, :Browse, :Chat, :ModifyRole, :AddFriend, :ModifyGuild, :Search, :Booking, :AccountSecurity
+        attr_accessor :Login, :Register, :CreateOrder, :Transaction, :Sms, :ChargeBack, :Logout, :ModifyAccount, :ModifyPassword, :SecurityVerification, :AddPromotion, :Redeem, :Withdraw, :CustEvent, :ScanCode, :LuckyDraw, :Task, :Invitation, :ClaimRedPacket, :Browse, :Chat, :ModifyRole, :AddFriend, :ModifyGuild, :Search, :Booking, :AccountSecurity, :Activate
 
-        def initialize(login=nil, register=nil, createorder=nil, transaction=nil, sms=nil, chargeback=nil, logout=nil, modifyaccount=nil, modifypassword=nil, securityverification=nil, addpromotion=nil, redeem=nil, withdraw=nil, custevent=nil, scancode=nil, luckydraw=nil, task=nil, invitation=nil, claimredpacket=nil, browse=nil, chat=nil, modifyrole=nil, addfriend=nil, modifyguild=nil, search=nil, booking=nil, accountsecurity=nil)
+        def initialize(login=nil, register=nil, createorder=nil, transaction=nil, sms=nil, chargeback=nil, logout=nil, modifyaccount=nil, modifypassword=nil, securityverification=nil, addpromotion=nil, redeem=nil, withdraw=nil, custevent=nil, scancode=nil, luckydraw=nil, task=nil, invitation=nil, claimredpacket=nil, browse=nil, chat=nil, modifyrole=nil, addfriend=nil, modifyguild=nil, search=nil, booking=nil, accountsecurity=nil, activate=nil)
           @Login = login
           @Register = register
           @CreateOrder = createorder
@@ -1541,6 +1614,7 @@ module TencentCloud
           @Search = search
           @Booking = booking
           @AccountSecurity = accountsecurity
+          @Activate = activate
         end
 
         def deserialize(params)
@@ -1651,6 +1725,10 @@ module TencentCloud
           unless params['AccountSecurity'].nil?
             @AccountSecurity = AccountSecurityEvent.new
             @AccountSecurity.deserialize(params['AccountSecurity'])
+          end
+          unless params['Activate'].nil?
+            @Activate = Activate.new
+            @Activate.deserialize(params['Activate'])
           end
         end
       end
@@ -2716,7 +2794,7 @@ module TencentCloud
       class ReportEventRequest < TencentCloud::Common::AbstractModel
         # @param EventCode: <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li><li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
         # @type EventCode: String
-        # @param EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        # @param EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         # @type EventTime: String
         # @param SessionId: <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
         # @type SessionId: String

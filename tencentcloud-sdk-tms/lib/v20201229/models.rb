@@ -533,12 +533,17 @@ module TencentCloud
         # @type SourceLanguage: String
         # @param Type: <p>服务类型，枚举值包括 TEXT 和 TEXT_AIGC：<br>TEXT：内容安全<br>TEXT_AIGC：AI生成识别</p>
         # @type Type: String
-        # @param SessionId: <p>适用于上下文关联审核场景，若多条文本内容需要联合审核，通过该字段关联会话。</p>
+        # @param SessionId: <p>用于上下文关联审核场景。当该字段传入非空字符串时，本次接口调用将自动升级为流式审核：对于相同的 <code>sessionId</code>，审核服务会把同一 session 下的历史文本与本次文本拼接后再送审。</p><p><strong>调用限制</strong></p><ol><li><strong>单次文本长度</strong>：单次调用的原始文本超过 2000 字符时，<code>sessionId</code> 将失效，本次调用降级为普通审核。</li><li><strong>请求串行</strong>：同一 <code>sessionId</code> 的请求需串行发起，即下一次请求须在上一次请求返回后再发起。</li><li><strong>上下文容量</strong>：同一 session 的上下文最多保留 2000 字符，超出部分优先丢弃最早的历史文本。</li></ol>
         # @type SessionId: String
         # @param BizTag: <p>该参数是送审客户的自定义参数，可用于标记客户的一些内部信息方便做审核明细取数筛选，没有特殊需求客户可不填写</p>
         # @type BizTag: String
 
         attr_accessor :Content, :BizType, :DataId, :User, :Device, :SourceLanguage, :Type, :SessionId, :BizTag
+        extend Gem::Deprecate
+        deprecate :Device, :none, 2026, 12
+        deprecate :Device=, :none, 2026, 12
+        deprecate :SourceLanguage, :none, 2026, 12
+        deprecate :SourceLanguage=, :none, 2026, 12
 
         def initialize(content=nil, biztype=nil, dataid=nil, user=nil, device=nil, sourcelanguage=nil, type=nil, sessionid=nil, biztag=nil)
           @Content = content
@@ -710,6 +715,29 @@ module TencentCloud
         # @type SendTime: Integer
 
         attr_accessor :UserId, :Nickname, :AccountType, :Gender, :Age, :Level, :Phone, :HeadUrl, :Desc, :RoomId, :ReceiverId, :SendTime
+        extend Gem::Deprecate
+        deprecate :Nickname, :none, 2026, 12
+        deprecate :Nickname=, :none, 2026, 12
+        deprecate :AccountType, :none, 2026, 12
+        deprecate :AccountType=, :none, 2026, 12
+        deprecate :Gender, :none, 2026, 12
+        deprecate :Gender=, :none, 2026, 12
+        deprecate :Age, :none, 2026, 12
+        deprecate :Age=, :none, 2026, 12
+        deprecate :Level, :none, 2026, 12
+        deprecate :Level=, :none, 2026, 12
+        deprecate :Phone, :none, 2026, 12
+        deprecate :Phone=, :none, 2026, 12
+        deprecate :HeadUrl, :none, 2026, 12
+        deprecate :HeadUrl=, :none, 2026, 12
+        deprecate :Desc, :none, 2026, 12
+        deprecate :Desc=, :none, 2026, 12
+        deprecate :RoomId, :none, 2026, 12
+        deprecate :RoomId=, :none, 2026, 12
+        deprecate :ReceiverId, :none, 2026, 12
+        deprecate :ReceiverId=, :none, 2026, 12
+        deprecate :SendTime, :none, 2026, 12
+        deprecate :SendTime=, :none, 2026, 12
 
         def initialize(userid=nil, nickname=nil, accounttype=nil, gender=nil, age=nil, level=nil, phone=nil, headurl=nil, desc=nil, roomid=nil, receiverid=nil, sendtime=nil)
           @UserId = userid

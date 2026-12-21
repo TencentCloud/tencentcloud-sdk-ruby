@@ -12205,10 +12205,12 @@ module TencentCloud
         # @type EndPage: String
         # @param HasStruggle: <p>是否有挣扎事件</p>
         # @type HasStruggle: Boolean
+        # @param StatsOnly: <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+        # @type StatsOnly: Boolean
 
-        attr_accessor :AppId, :StartTime, :EndTime, :Platform, :Filters, :TopPagesPerStep, :MinSessionThreshold, :StartPage, :EndPage, :HasStruggle
+        attr_accessor :AppId, :StartTime, :EndTime, :Platform, :Filters, :TopPagesPerStep, :MinSessionThreshold, :StartPage, :EndPage, :HasStruggle, :StatsOnly
 
-        def initialize(appid=nil, starttime=nil, endtime=nil, platform=nil, filters=nil, toppagesperstep=nil, minsessionthreshold=nil, startpage=nil, endpage=nil, hasstruggle=nil)
+        def initialize(appid=nil, starttime=nil, endtime=nil, platform=nil, filters=nil, toppagesperstep=nil, minsessionthreshold=nil, startpage=nil, endpage=nil, hasstruggle=nil, statsonly=nil)
           @AppId = appid
           @StartTime = starttime
           @EndTime = endtime
@@ -12219,6 +12221,7 @@ module TencentCloud
           @StartPage = startpage
           @EndPage = endpage
           @HasStruggle = hasstruggle
+          @StatsOnly = statsonly
         end
 
         def deserialize(params)
@@ -12232,6 +12235,7 @@ module TencentCloud
           @StartPage = params['StartPage']
           @EndPage = params['EndPage']
           @HasStruggle = params['HasStruggle']
+          @StatsOnly = params['StatsOnly']
         end
       end
 

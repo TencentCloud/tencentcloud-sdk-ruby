@@ -6409,6 +6409,30 @@ module TencentCloud
 
         # 调用该接口，用于临时驱动数字人播报。
 
+        # @param request: Request instance for SendAvatarRealtimeCommand.
+        # @type request: :class:`Tencentcloud::live::V20180801::SendAvatarRealtimeCommandRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::SendAvatarRealtimeCommandResponse`
+        def SendAvatarRealtimeCommand(request)
+          body = send_request('SendAvatarRealtimeCommand', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = SendAvatarRealtimeCommandResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 调用该接口，用于临时驱动数字人播报。
+
         # @param request: Request instance for SendAvatarRealtimeText.
         # @type request: :class:`Tencentcloud::live::V20180801::SendAvatarRealtimeTextRequest`
         # @rtype: :class:`Tencentcloud::live::V20180801::SendAvatarRealtimeTextResponse`
