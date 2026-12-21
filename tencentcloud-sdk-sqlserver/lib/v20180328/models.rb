@@ -2804,8 +2804,8 @@ module TencentCloud
 
         attr_accessor :IsSubscribed, :CollationName, :IsAutoCleanupOn, :IsBrokerEnabled, :IsCdcEnabled, :IsDbChainingOn, :IsEncrypted, :IsFulltextEnabled, :IsMirroring, :IsPublished, :IsReadCommittedSnapshotOn, :IsTrustworthyOn, :MirroringState, :Name, :RecoveryModelDesc, :RetentionPeriod, :StateDesc, :UserAccessDesc, :CreateTime, :IsFullTextEnabled, :IsAvailabilityGroups, :AGSyncState
         extend Gem::Deprecate
-        deprecate :IsFulltextEnabled, :none, 2026, 10
-        deprecate :IsFulltextEnabled=, :none, 2026, 10
+        deprecate :IsFulltextEnabled, :none, 2026, 12
+        deprecate :IsFulltextEnabled=, :none, 2026, 12
 
         def initialize(issubscribed=nil, collationname=nil, isautocleanupon=nil, isbrokerenabled=nil, iscdcenabled=nil, isdbchainingon=nil, isencrypted=nil, ismirroring=nil, ispublished=nil, isreadcommittedsnapshoton=nil, istrustworthyon=nil, mirroringstate=nil, name=nil, recoverymodeldesc=nil, retentionperiod=nil, statedesc=nil, useraccessdesc=nil, createtime=nil, isfulltextenabled=nil, isavailabilitygroups=nil, agsyncstate=nil)
           @IsSubscribed = issubscribed
@@ -7241,8 +7241,8 @@ module TencentCloud
 
         attr_accessor :TotalCount, :Slowlogs, :SlowLogs, :RequestId
         extend Gem::Deprecate
-        deprecate :Slowlogs, :none, 2026, 10
-        deprecate :Slowlogs=, :none, 2026, 10
+        deprecate :Slowlogs, :none, 2026, 12
+        deprecate :Slowlogs=, :none, 2026, 12
 
         def initialize(totalcount=nil, slowlogs=nil, requestid=nil)
           @TotalCount = totalcount
@@ -7466,8 +7466,8 @@ module TencentCloud
 
         attr_accessor :BucketName, :Region, :Path, :TmpSecretId, :TmpSecretKey, :XCosSecurityToken, :StartTime, :ExpiredTime, :CosSecurityToken, :RequestId
         extend Gem::Deprecate
-        deprecate :XCosSecurityToken, :none, 2026, 10
-        deprecate :XCosSecurityToken=, :none, 2026, 10
+        deprecate :XCosSecurityToken, :none, 2026, 12
+        deprecate :XCosSecurityToken=, :none, 2026, 12
 
         def initialize(bucketname=nil, region=nil, path=nil, tmpsecretid=nil, tmpsecretkey=nil, xcossecuritytoken=nil, starttime=nil, expiredtime=nil, cossecuritytoken=nil, requestid=nil)
           @BucketName = bucketname
@@ -7545,8 +7545,8 @@ module TencentCloud
 
         attr_accessor :BucketName, :Region, :Path, :TmpSecretId, :TmpSecretKey, :XCosSecurityToken, :StartTime, :ExpiredTime, :CosSecurityToken, :RequestId
         extend Gem::Deprecate
-        deprecate :XCosSecurityToken, :none, 2026, 10
-        deprecate :XCosSecurityToken=, :none, 2026, 10
+        deprecate :XCosSecurityToken, :none, 2026, 12
+        deprecate :XCosSecurityToken=, :none, 2026, 12
 
         def initialize(bucketname=nil, region=nil, path=nil, tmpsecretid=nil, tmpsecretkey=nil, xcossecuritytoken=nil, starttime=nil, expiredtime=nil, cossecuritytoken=nil, requestid=nil)
           @BucketName = bucketname
@@ -9421,8 +9421,8 @@ module TencentCloud
 
         attr_accessor :Errno, :Msg, :Code, :RequestId
         extend Gem::Deprecate
-        deprecate :Errno, :none, 2026, 10
-        deprecate :Errno=, :none, 2026, 10
+        deprecate :Errno, :none, 2026, 12
+        deprecate :Errno=, :none, 2026, 12
 
         def initialize(errno=nil, msg=nil, code=nil, requestid=nil)
           @Errno = errno
@@ -11007,6 +11007,46 @@ module TencentCloud
         end
       end
 
+      # PauseDBInstance请求参数结构体
+      class PauseDBInstanceRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+        # @param WaitSwitch: <p>暂停设置，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+        # @type WaitSwitch: Integer
+
+        attr_accessor :InstanceId, :WaitSwitch
+
+        def initialize(instanceid=nil, waitswitch=nil)
+          @InstanceId = instanceid
+          @WaitSwitch = waitswitch
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @WaitSwitch = params['WaitSwitch']
+        end
+      end
+
+      # PauseDBInstance返回参数结构体
+      class PauseDBInstanceResponse < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>任务id</p>
+        # @type FlowId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FlowId, :RequestId
+
+        def initialize(flowid=nil, requestid=nil)
+          @FlowId = flowid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 参考价格，该价格为CPU、内存规格价格，不包括磁盘用量，实际价格以询价接口为准。
       class Price < TencentCloud::Common::AbstractModel
         # @param PrepaidPrice: 包年包月参考价格，单位-分
@@ -12481,6 +12521,46 @@ module TencentCloud
       # StartBackupMigration返回参数结构体
       class StartBackupMigrationResponse < TencentCloud::Common::AbstractModel
         # @param FlowId: 流程ID
+        # @type FlowId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FlowId, :RequestId
+
+        def initialize(flowid=nil, requestid=nil)
+          @FlowId = flowid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # StartDBInstance请求参数结构体
+      class StartDBInstanceRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+        # @param WaitSwitch: <p>暂停设置，0-立刻暂停，1-维护时间窗口内暂停，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+        # @type WaitSwitch: Integer
+
+        attr_accessor :InstanceId, :WaitSwitch
+
+        def initialize(instanceid=nil, waitswitch=nil)
+          @InstanceId = instanceid
+          @WaitSwitch = waitswitch
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @WaitSwitch = params['WaitSwitch']
+        end
+      end
+
+      # StartDBInstance返回参数结构体
+      class StartDBInstanceResponse < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>任务id</p>
         # @type FlowId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

@@ -1313,6 +1313,396 @@ module TencentCloud
         end
       end
 
+      # 已启用且当前网关版本支持的多模态模型计费目录。
+      class AIGWLLMModelBillingCatalog < TencentCloud::Common::AbstractModel
+        # @param CatalogId: 目录稳定ID，新ID为32位无连字符UUID，客户端使用返回值。
+        # @type CatalogId: String
+        # @param CatalogVersion: 目录版本，保存单价时原样提交。
+        # @type CatalogVersion: Integer
+        # @param Provider: 供应商type标识。
+        # @type Provider: String
+        # @param ModelName: 模型ID。
+        # @type ModelName: String
+        # @param DisplayName: 目录模型展示名。
+        # @type DisplayName: String
+        # @param SceneType: 非Chat场景：Embedding / Rerank / Video / ASR / TTS / Image。
+        # @type SceneType: String
+        # @param PriceUnits: 可选计价单位数组，非空且不重复，仅包含同量纲已适配单位；创建单价选择一个PriceUnit提交。
+        # @type PriceUnits: Array
+        # @param SupportedOperations: 操作展示信息，不参与计费选择。
+        # @type SupportedOperations: Array
+        # @param PriceItemDefinitions: 固定计费项定义，不返回Unit、Metric或Conditions。
+        # @type PriceItemDefinitions: Array
+        # @param MinGatewayVersion: 最低网关版本，本期多模态计价至少为3.9.9。
+        # @type MinGatewayVersion: String
+        # @param Available: 目录是否可用，当前只返回可用项。
+        # @type Available: Boolean
+        # @param UnavailableReason: 不可用原因；当前会过滤不可用目录，此字段通常省略。
+        # @type UnavailableReason: String
+
+        attr_accessor :CatalogId, :CatalogVersion, :Provider, :ModelName, :DisplayName, :SceneType, :PriceUnits, :SupportedOperations, :PriceItemDefinitions, :MinGatewayVersion, :Available, :UnavailableReason
+
+        def initialize(catalogid=nil, catalogversion=nil, provider=nil, modelname=nil, displayname=nil, scenetype=nil, priceunits=nil, supportedoperations=nil, priceitemdefinitions=nil, mingatewayversion=nil, available=nil, unavailablereason=nil)
+          @CatalogId = catalogid
+          @CatalogVersion = catalogversion
+          @Provider = provider
+          @ModelName = modelname
+          @DisplayName = displayname
+          @SceneType = scenetype
+          @PriceUnits = priceunits
+          @SupportedOperations = supportedoperations
+          @PriceItemDefinitions = priceitemdefinitions
+          @MinGatewayVersion = mingatewayversion
+          @Available = available
+          @UnavailableReason = unavailablereason
+        end
+
+        def deserialize(params)
+          @CatalogId = params['CatalogId']
+          @CatalogVersion = params['CatalogVersion']
+          @Provider = params['Provider']
+          @ModelName = params['ModelName']
+          @DisplayName = params['DisplayName']
+          @SceneType = params['SceneType']
+          @PriceUnits = params['PriceUnits']
+          @SupportedOperations = params['SupportedOperations']
+          unless params['PriceItemDefinitions'].nil?
+            @PriceItemDefinitions = []
+            params['PriceItemDefinitions'].each do |i|
+              aigwllmmodelbillingitemdefinition_tmp = AIGWLLMModelBillingItemDefinition.new
+              aigwllmmodelbillingitemdefinition_tmp.deserialize(i)
+              @PriceItemDefinitions << aigwllmmodelbillingitemdefinition_tmp
+            end
+          end
+          @MinGatewayVersion = params['MinGatewayVersion']
+          @Available = params['Available']
+          @UnavailableReason = params['UnavailableReason']
+        end
+      end
+
+      # 多模态模型计费目录查询结果。
+      class AIGWLLMModelBillingCatalogsResult < TencentCloud::Common::AbstractModel
+        # @param Items: 分页后的可用目录列表。
+        # @type Items: Array
+        # @param TotalCount: 分页前目录总数。
+        # @type TotalCount: Integer
+
+        attr_accessor :Items, :TotalCount
+
+        def initialize(items=nil, totalcount=nil)
+          @Items = items
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              aigwllmmodelbillingcatalog_tmp = AIGWLLMModelBillingCatalog.new
+              aigwllmmodelbillingcatalog_tmp.deserialize(i)
+              @Items << aigwllmmodelbillingcatalog_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+        end
+      end
+
+      # 模型支持的固定计费项定义。
+      class AIGWLLMModelBillingItemDefinition < TencentCloud::Common::AbstractModel
+        # @param ItemCode: 固定计费项编码。
+        # @type ItemCode: String
+        # @param DisplayName: 计费项或固定档位的展示说明。
+        # @type DisplayName: String
+
+        attr_accessor :ItemCode, :DisplayName
+
+        def initialize(itemcode=nil, displayname=nil)
+          @ItemCode = itemcode
+          @DisplayName = displayname
+        end
+
+        def deserialize(params)
+          @ItemCode = params['ItemCode']
+          @DisplayName = params['DisplayName']
+        end
+      end
+
+      # AI网关模型单价
+      class AIGWLLMModelPrice < TencentCloud::Common::AbstractModel
+        # @param ModelPriceId: <p>模型单价UUID</p>
+        # @type ModelPriceId: String
+        # @param ProviderName: <p>模型供应商名称</p>
+        # @type ProviderName: String
+        # @param CustomProviderName: <p>自定义模型供应商名称</p>
+        # @type CustomProviderName: String
+        # @param CustomProviderId: <p>绑定的自定义供应商 ID。未绑定时不返回。</p>
+        # @type CustomProviderId: String
+        # @param ModelName: <p>模型名称</p>
+        # @type ModelName: String
+        # @param Currency: <p>模型单价货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+        # @type Currency: String
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+        # @param PriceUnit: <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        # @type PriceUnit: String
+        # @param PriceType: <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价为 Fixed。</p>
+        # @type PriceType: String
+        # @param CachedInputPrice: <p>模型命中缓存输入单价</p>
+        # @type CachedInputPrice: String
+        # @param CreateTime: <p>模型单价配置创建时间</p>
+        # @type CreateTime: String
+        # @param UpdateTime: <p>模型单价配置更新时间</p>
+        # @type UpdateTime: String
+        # @param Tiers: <p>模型阶梯价配置</p>
+        # @type Tiers: Array
+        # @param OfficialPriceStatus: <p>官方当前价格状态</p>
+        # @type OfficialPriceStatus: :class:`Tencentcloud::Cngw.v20230418.models.AIGWOfficialModelPriceItem`
+        # @param ExtParams: <p>额外参数</p>
+        # @type ExtParams: Array
+        # @param Provider: <p>模型供应商</p>
+        # @type Provider: String
+        # @param TimePeriods: <p>分时段计费单价配置</p>
+        # @type TimePeriods: Array
+        # @param DefaultPrice: <p>分时段计价未命中任何时段时使用的默认价格</p>
+        # @type DefaultPrice: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        # @param SceneType: <p>模型计价场景为 Chat、Embedding、Rerank、Video、ASR、TTS 或 Image。</p>
+        # @type SceneType: String
+        # @param CatalogId: <p>模型单价绑定的计费目录 ID。</p>
+        # @type CatalogId: String
+        # @param CatalogVersion: <p>模型单价绑定的计费目录版本。</p>
+        # @type CatalogVersion: Integer
+        # @param PriceItems: <p>已配置的计费项及单价，所有计费项共用 PriceUnit。</p>
+        # @type PriceItems: Array
+        # @param ProviderId: <p>供应商 ID，优先返回绑定的自定义供应商 ID，否则返回目录 ID（查不到时省略）。</p>
+        # @type ProviderId: String
+
+        attr_accessor :ModelPriceId, :ProviderName, :CustomProviderName, :CustomProviderId, :ModelName, :Currency, :InputPrice, :OutputPrice, :PriceUnit, :PriceType, :CachedInputPrice, :CreateTime, :UpdateTime, :Tiers, :OfficialPriceStatus, :ExtParams, :Provider, :TimePeriods, :DefaultPrice, :SceneType, :CatalogId, :CatalogVersion, :PriceItems, :ProviderId
+
+        def initialize(modelpriceid=nil, providername=nil, customprovidername=nil, customproviderid=nil, modelname=nil, currency=nil, inputprice=nil, outputprice=nil, priceunit=nil, pricetype=nil, cachedinputprice=nil, createtime=nil, updatetime=nil, tiers=nil, officialpricestatus=nil, extparams=nil, provider=nil, timeperiods=nil, defaultprice=nil, scenetype=nil, catalogid=nil, catalogversion=nil, priceitems=nil, providerid=nil)
+          @ModelPriceId = modelpriceid
+          @ProviderName = providername
+          @CustomProviderName = customprovidername
+          @CustomProviderId = customproviderid
+          @ModelName = modelname
+          @Currency = currency
+          @InputPrice = inputprice
+          @OutputPrice = outputprice
+          @PriceUnit = priceunit
+          @PriceType = pricetype
+          @CachedInputPrice = cachedinputprice
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+          @Tiers = tiers
+          @OfficialPriceStatus = officialpricestatus
+          @ExtParams = extparams
+          @Provider = provider
+          @TimePeriods = timeperiods
+          @DefaultPrice = defaultprice
+          @SceneType = scenetype
+          @CatalogId = catalogid
+          @CatalogVersion = catalogversion
+          @PriceItems = priceitems
+          @ProviderId = providerid
+        end
+
+        def deserialize(params)
+          @ModelPriceId = params['ModelPriceId']
+          @ProviderName = params['ProviderName']
+          @CustomProviderName = params['CustomProviderName']
+          @CustomProviderId = params['CustomProviderId']
+          @ModelName = params['ModelName']
+          @Currency = params['Currency']
+          @InputPrice = params['InputPrice']
+          @OutputPrice = params['OutputPrice']
+          @PriceUnit = params['PriceUnit']
+          @PriceType = params['PriceType']
+          @CachedInputPrice = params['CachedInputPrice']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+          unless params['Tiers'].nil?
+            @Tiers = []
+            params['Tiers'].each do |i|
+              aigwllmmodelpricetier_tmp = AIGWLLMModelPriceTier.new
+              aigwllmmodelpricetier_tmp.deserialize(i)
+              @Tiers << aigwllmmodelpricetier_tmp
+            end
+          end
+          unless params['OfficialPriceStatus'].nil?
+            @OfficialPriceStatus = AIGWOfficialModelPriceItem.new
+            @OfficialPriceStatus.deserialize(params['OfficialPriceStatus'])
+          end
+          unless params['ExtParams'].nil?
+            @ExtParams = []
+            params['ExtParams'].each do |i|
+              keyvalue_tmp = KeyValue.new
+              keyvalue_tmp.deserialize(i)
+              @ExtParams << keyvalue_tmp
+            end
+          end
+          @Provider = params['Provider']
+          unless params['TimePeriods'].nil?
+            @TimePeriods = []
+            params['TimePeriods'].each do |i|
+              aigwmodelpricetimeperioditem_tmp = AIGWModelPriceTimePeriodItem.new
+              aigwmodelpricetimeperioditem_tmp.deserialize(i)
+              @TimePeriods << aigwmodelpricetimeperioditem_tmp
+            end
+          end
+          unless params['DefaultPrice'].nil?
+            @DefaultPrice = AIGWModelPriceDefaultPrice.new
+            @DefaultPrice.deserialize(params['DefaultPrice'])
+          end
+          @SceneType = params['SceneType']
+          @CatalogId = params['CatalogId']
+          @CatalogVersion = params['CatalogVersion']
+          unless params['PriceItems'].nil?
+            @PriceItems = []
+            params['PriceItems'].each do |i|
+              aigwllmmodelpricebillingitem_tmp = AIGWLLMModelPriceBillingItem.new
+              aigwllmmodelpricebillingitem_tmp.deserialize(i)
+              @PriceItems << aigwllmmodelpricebillingitem_tmp
+            end
+          end
+          @ProviderId = params['ProviderId']
+        end
+      end
+
+      # 模型单价固定计费项，共用顶层PriceUnit。
+      class AIGWLLMModelPriceBillingItem < TencentCloud::Common::AbstractModel
+        # @param ItemCode: 目录返回的固定计费项编码，不支持自定义条件表达式。
+        # @type ItemCode: String
+        # @param Price: 非负十进制人民币单价字符串，最多8位整数和8位小数，允许零价，不支持科学计数法。
+        # @type Price: String
+
+        attr_accessor :ItemCode, :Price
+
+        def initialize(itemcode=nil, price=nil)
+          @ItemCode = itemcode
+          @Price = price
+        end
+
+        def deserialize(params)
+          @ItemCode = params['ItemCode']
+          @Price = params['Price']
+        end
+      end
+
+      # AI网关创建模型服务单价响应结果
+      class AIGWLLMModelPriceCreationResult < TencentCloud::Common::AbstractModel
+        # @param Success: <p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+        # @type Success: Boolean
+        # @param ModelPriceId: <p>模型单价Id</p>
+        # @type ModelPriceId: String
+
+        attr_accessor :Success, :ModelPriceId
+
+        def initialize(success=nil, modelpriceid=nil)
+          @Success = success
+          @ModelPriceId = modelpriceid
+        end
+
+        def deserialize(params)
+          @Success = params['Success']
+          @ModelPriceId = params['ModelPriceId']
+        end
+      end
+
+      # AI网关查询模型单价列表响应结果
+      class AIGWLLMModelPriceListResult < TencentCloud::Common::AbstractModel
+        # @param DataList: <p>模型单价配置列表</p>
+        # @type DataList: Array
+        # @param ProviderList: <p>当前筛选条件下分页前的供应商列表，按供应商类型升序。</p>
+        # @type ProviderList: Array
+        # @param TotalCount: <p>记录总数</p>
+        # @type TotalCount: Integer
+
+        attr_accessor :DataList, :ProviderList, :TotalCount
+
+        def initialize(datalist=nil, providerlist=nil, totalcount=nil)
+          @DataList = datalist
+          @ProviderList = providerlist
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          unless params['DataList'].nil?
+            @DataList = []
+            params['DataList'].each do |i|
+              aigwllmmodelprice_tmp = AIGWLLMModelPrice.new
+              aigwllmmodelprice_tmp.deserialize(i)
+              @DataList << aigwllmmodelprice_tmp
+            end
+          end
+          unless params['ProviderList'].nil?
+            @ProviderList = []
+            params['ProviderList'].each do |i|
+              aigwllmmodelpriceprovider_tmp = AIGWLLMModelPriceProvider.new
+              aigwllmmodelpriceprovider_tmp.deserialize(i)
+              @ProviderList << aigwllmmodelpriceprovider_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+        end
+      end
+
+      # 模型单价供应商出参
+      class AIGWLLMModelPriceProvider < TencentCloud::Common::AbstractModel
+        # @param Provider: <p>供应商类型标识，如 openai。</p>
+        # @type Provider: String
+        # @param ProviderName: <p>供应商名称</p>
+        # @type ProviderName: String
+
+        attr_accessor :Provider, :ProviderName
+
+        def initialize(provider=nil, providername=nil)
+          @Provider = provider
+          @ProviderName = providername
+        end
+
+        def deserialize(params)
+          @Provider = params['Provider']
+          @ProviderName = params['ProviderName']
+        end
+      end
+
+      # AI网关模型阶梯价
+      class AIGWLLMModelPriceTier < TencentCloud::Common::AbstractModel
+        # @param TierIndex: <p>阶梯价阶梯索引</p><p>取值范围：[1, 5]</p>
+        # @type TierIndex: Integer
+        # @param MinPromptTokens: <p>最小输入Token数</p>
+        # @type MinPromptTokens: Integer
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+        # @param MaxPromptTokens: <p>最大输入Token数</p>
+        # @type MaxPromptTokens: Integer
+        # @param CachedInputPrice: <p>缓存命中模型输入单价</p>
+        # @type CachedInputPrice: String
+
+        attr_accessor :TierIndex, :MinPromptTokens, :InputPrice, :OutputPrice, :MaxPromptTokens, :CachedInputPrice
+
+        def initialize(tierindex=nil, minprompttokens=nil, inputprice=nil, outputprice=nil, maxprompttokens=nil, cachedinputprice=nil)
+          @TierIndex = tierindex
+          @MinPromptTokens = minprompttokens
+          @InputPrice = inputprice
+          @OutputPrice = outputprice
+          @MaxPromptTokens = maxprompttokens
+          @CachedInputPrice = cachedinputprice
+        end
+
+        def deserialize(params)
+          @TierIndex = params['TierIndex']
+          @MinPromptTokens = params['MinPromptTokens']
+          @InputPrice = params['InputPrice']
+          @OutputPrice = params['OutputPrice']
+          @MaxPromptTokens = params['MaxPromptTokens']
+          @CachedInputPrice = params['CachedInputPrice']
+        end
+      end
+
       # 模型服务二级路由配置
       class AIGWLLMModelServiceSubRoute < TencentCloud::Common::AbstractModel
         # @param SelectedTypes: <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
@@ -1748,6 +2138,111 @@ module TencentCloud
             end
           end
           @Scope = params['Scope']
+        end
+      end
+
+      # 模型访问组详情
+      class AIGWMAGDetail < TencentCloud::Common::AbstractModel
+        # @param MagInfo: <p>MAG 基础信息</p>
+        # @type MagInfo: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMAGInfo`
+        # @param ReferencedByConsumerGroups: <p>引用该 MAG 的消费者组 ID 列表</p>
+        # @type ReferencedByConsumerGroups: Array
+
+        attr_accessor :MagInfo, :ReferencedByConsumerGroups
+
+        def initialize(maginfo=nil, referencedbyconsumergroups=nil)
+          @MagInfo = maginfo
+          @ReferencedByConsumerGroups = referencedbyconsumergroups
+        end
+
+        def deserialize(params)
+          unless params['MagInfo'].nil?
+            @MagInfo = AIGWMAGInfo.new
+            @MagInfo.deserialize(params['MagInfo'])
+          end
+          @ReferencedByConsumerGroups = params['ReferencedByConsumerGroups']
+        end
+      end
+
+      # 模型访问组信息
+      class AIGWMAGInfo < TencentCloud::Common::AbstractModel
+        # @param MagId: <p>MAG ID</p>
+        # @type MagId: String
+        # @param Name: <p>MAG名字</p>
+        # @type Name: String
+        # @param Description: <p>MAG描述</p>
+        # @type Description: String
+        # @param ModelNames: <p>模型列表</p>
+        # @type ModelNames: Array
+        # @param ModelCount: <p>包含的模型数量</p>
+        # @type ModelCount: Integer
+        # @param ReferencedByCount: <p>被引用的授权记录数</p>
+        # @type ReferencedByCount: Integer
+        # @param CreatedAt: <p>创建时间</p>
+        # @type CreatedAt: String
+        # @param UpdatedAt: <p>修改时间</p>
+        # @type UpdatedAt: String
+        # @param AllowedModels: <p>模型 + 供应商明细</p>
+        # @type AllowedModels: Array
+
+        attr_accessor :MagId, :Name, :Description, :ModelNames, :ModelCount, :ReferencedByCount, :CreatedAt, :UpdatedAt, :AllowedModels
+
+        def initialize(magid=nil, name=nil, description=nil, modelnames=nil, modelcount=nil, referencedbycount=nil, createdat=nil, updatedat=nil, allowedmodels=nil)
+          @MagId = magid
+          @Name = name
+          @Description = description
+          @ModelNames = modelnames
+          @ModelCount = modelcount
+          @ReferencedByCount = referencedbycount
+          @CreatedAt = createdat
+          @UpdatedAt = updatedat
+          @AllowedModels = allowedmodels
+        end
+
+        def deserialize(params)
+          @MagId = params['MagId']
+          @Name = params['Name']
+          @Description = params['Description']
+          @ModelNames = params['ModelNames']
+          @ModelCount = params['ModelCount']
+          @ReferencedByCount = params['ReferencedByCount']
+          @CreatedAt = params['CreatedAt']
+          @UpdatedAt = params['UpdatedAt']
+          unless params['AllowedModels'].nil?
+            @AllowedModels = []
+            params['AllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @AllowedModels << aigwallowedmodel_tmp
+            end
+          end
+        end
+      end
+
+      # 模型访问组列表
+      class AIGWMAGList < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param MagList: <p>MAG列表</p>
+        # @type MagList: Array
+
+        attr_accessor :TotalCount, :MagList
+
+        def initialize(totalcount=nil, maglist=nil)
+          @TotalCount = totalcount
+          @MagList = maglist
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['MagList'].nil?
+            @MagList = []
+            params['MagList'].each do |i|
+              aigwmaginfo_tmp = AIGWMAGInfo.new
+              aigwmaginfo_tmp.deserialize(i)
+              @MagList << aigwmaginfo_tmp
+            end
+          end
         end
       end
 
@@ -2558,6 +3053,74 @@ module TencentCloud
         end
       end
 
+      # 分时段计价未命中任何时段时使用的默认价格。
+      class AIGWModelPriceDefaultPrice < TencentCloud::Common::AbstractModel
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param CachedInputPrice: <p>模型缓存命中输入单价</p>
+        # @type CachedInputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+
+        attr_accessor :InputPrice, :CachedInputPrice, :OutputPrice
+
+        def initialize(inputprice=nil, cachedinputprice=nil, outputprice=nil)
+          @InputPrice = inputprice
+          @CachedInputPrice = cachedinputprice
+          @OutputPrice = outputprice
+        end
+
+        def deserialize(params)
+          @InputPrice = params['InputPrice']
+          @CachedInputPrice = params['CachedInputPrice']
+          @OutputPrice = params['OutputPrice']
+        end
+      end
+
+      # AI 网关模型分时计价时段
+      class AIGWModelPriceTimePeriodItem < TencentCloud::Common::AbstractModel
+        # @param PeriodIndex: <p>时段序号，取值范围 1～10；在同一 <code>TimePeriods</code> 数组内必须从 1 连续编号。</p><p>取值范围：[1, 10]</p>
+        # @type PeriodIndex: Integer
+        # @param PeriodName: <p>计费时段展示名称，允许不同时段使用相同名称。</p>
+        # @type PeriodName: String
+        # @param ApplicableDay: <p>适用日：<code>Everyday</code>（每天）、<code>Weekday</code>（周一至周五）或 <code>Weekend</code>（周六、周日）。按请求时间戳和实例时区判定。</p><p>枚举值：</p><ul><li>Everyday： 每天</li><li>Weekday： 工作日</li><li>Weekend： 周末</li></ul>
+        # @type ApplicableDay: String
+        # @param StartTime: <p>网关实例所在时区的开始时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，包含该边界。</p><p>参数格式：HH:MM</p>
+        # @type StartTime: String
+        # @param EndTime: <p>网关实例所在时区的结束时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，不包含该边界；<code>00:00</code>～<code>00:00</code> 表示全天，其他相同起止时间非法，早于开始时间表示跨零点。</p><p>参数格式：HH:MM</p>
+        # @type EndTime: String
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+        # @param CachedInputPrice: <p>缓存命中模型输入单价</p>
+        # @type CachedInputPrice: String
+
+        attr_accessor :PeriodIndex, :PeriodName, :ApplicableDay, :StartTime, :EndTime, :InputPrice, :OutputPrice, :CachedInputPrice
+
+        def initialize(periodindex=nil, periodname=nil, applicableday=nil, starttime=nil, endtime=nil, inputprice=nil, outputprice=nil, cachedinputprice=nil)
+          @PeriodIndex = periodindex
+          @PeriodName = periodname
+          @ApplicableDay = applicableday
+          @StartTime = starttime
+          @EndTime = endtime
+          @InputPrice = inputprice
+          @OutputPrice = outputprice
+          @CachedInputPrice = cachedinputprice
+        end
+
+        def deserialize(params)
+          @PeriodIndex = params['PeriodIndex']
+          @PeriodName = params['PeriodName']
+          @ApplicableDay = params['ApplicableDay']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @InputPrice = params['InputPrice']
+          @OutputPrice = params['OutputPrice']
+          @CachedInputPrice = params['CachedInputPrice']
+        end
+      end
+
       # 模型名字重写规则
       class AIGWModelRewriteRule < TencentCloud::Common::AbstractModel
         # @param SourceModel: <p>原始模型</p>
@@ -2842,6 +3405,71 @@ module TencentCloud
           @ClientSecret = params['ClientSecret']
           @IssuerURL = params['IssuerURL']
           @ConsumerClaimValue = params['ConsumerClaimValue']
+        end
+      end
+
+      # AI网关模型官方价格结构
+      class AIGWOfficialModelPriceItem < TencentCloud::Common::AbstractModel
+        # @param PriceType: <p>单价类型</p><p>枚举值：</p><ul><li>Fixed： 固定价</li><li>Tiered： 阶梯价</li></ul>
+        # @type PriceType: String
+        # @param PriceUnit: <p>单价计量单位</p><p>枚举值：</p><ul><li>Per1KTokens： 每1千Tokens</li><li>Per1MTokens： 每1百万Tokens</li></ul>
+        # @type PriceUnit: String
+        # @param Currency: <p>货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币元</li></ul><p>当前仅支持CNY</p>
+        # @type Currency: String
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param CachedInputPrice: <p>缓存命中模型输入单价</p>
+        # @type CachedInputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+        # @param Tiers: <p>阶梯价配置</p>
+        # @type Tiers: Array
+        # @param TimePeriods: <p>分时段计费单价配置</p>
+        # @type TimePeriods: Array
+        # @param DefaultPrice: <p>分时段计价未命中任何时段时使用的默认价格</p>
+        # @type DefaultPrice: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+
+        attr_accessor :PriceType, :PriceUnit, :Currency, :InputPrice, :CachedInputPrice, :OutputPrice, :Tiers, :TimePeriods, :DefaultPrice
+
+        def initialize(pricetype=nil, priceunit=nil, currency=nil, inputprice=nil, cachedinputprice=nil, outputprice=nil, tiers=nil, timeperiods=nil, defaultprice=nil)
+          @PriceType = pricetype
+          @PriceUnit = priceunit
+          @Currency = currency
+          @InputPrice = inputprice
+          @CachedInputPrice = cachedinputprice
+          @OutputPrice = outputprice
+          @Tiers = tiers
+          @TimePeriods = timeperiods
+          @DefaultPrice = defaultprice
+        end
+
+        def deserialize(params)
+          @PriceType = params['PriceType']
+          @PriceUnit = params['PriceUnit']
+          @Currency = params['Currency']
+          @InputPrice = params['InputPrice']
+          @CachedInputPrice = params['CachedInputPrice']
+          @OutputPrice = params['OutputPrice']
+          unless params['Tiers'].nil?
+            @Tiers = []
+            params['Tiers'].each do |i|
+              aigwllmmodelpricetier_tmp = AIGWLLMModelPriceTier.new
+              aigwllmmodelpricetier_tmp.deserialize(i)
+              @Tiers << aigwllmmodelpricetier_tmp
+            end
+          end
+          unless params['TimePeriods'].nil?
+            @TimePeriods = []
+            params['TimePeriods'].each do |i|
+              aigwmodelpricetimeperioditem_tmp = AIGWModelPriceTimePeriodItem.new
+              aigwmodelpricetimeperioditem_tmp.deserialize(i)
+              @TimePeriods << aigwmodelpricetimeperioditem_tmp
+            end
+          end
+          unless params['DefaultPrice'].nil?
+            @DefaultPrice = AIGWModelPriceDefaultPrice.new
+            @DefaultPrice.deserialize(params['DefaultPrice'])
+          end
         end
       end
 
@@ -6096,6 +6724,68 @@ module TencentCloud
         end
       end
 
+      # CreateAIGWMAG请求参数结构体
+      class CreateAIGWMAGRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param Name: <p>MAG 名称</p>
+        # @type Name: String
+        # @param ModelNames: <p>模型名称列表</p>
+        # @type ModelNames: Array
+        # @param Description: <p>描述</p>
+        # @type Description: String
+        # @param AllowedModels: <p>模型和供应商明细</p>
+        # @type AllowedModels: Array
+
+        attr_accessor :GatewayId, :Name, :ModelNames, :Description, :AllowedModels
+
+        def initialize(gatewayid=nil, name=nil, modelnames=nil, description=nil, allowedmodels=nil)
+          @GatewayId = gatewayid
+          @Name = name
+          @ModelNames = modelnames
+          @Description = description
+          @AllowedModels = allowedmodels
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Name = params['Name']
+          @ModelNames = params['ModelNames']
+          @Description = params['Description']
+          unless params['AllowedModels'].nil?
+            @AllowedModels = []
+            params['AllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @AllowedModels << aigwallowedmodel_tmp
+            end
+          end
+        end
+      end
+
+      # CreateAIGWMAG返回参数结构体
+      class CreateAIGWMAGResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>创建结果。包含成功标识与新建资源 ID。</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CNAPIGwCreateCommonResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateCloudNativeAPIGatewayAIQuota请求参数结构体
       class CreateCloudNativeAPIGatewayAIQuotaRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例 id</p>
@@ -6547,6 +7237,148 @@ module TencentCloud
         def deserialize(params)
           @Result = params['Result']
           @ModelAPIId = params['ModelAPIId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+      class CreateCloudNativeAPIGatewayLLMModelPriceRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param Provider: <p>模型提供商的Type类型</p>
+        # @type Provider: String
+        # @param ModelName: <p>模型名称</p>
+        # @type ModelName: String
+        # @param PriceType: <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+        # @type PriceType: String
+        # @param PriceUnit: <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        # @type PriceUnit: String
+        # @param Currency: <p>模型单价货币类型</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+        # @type Currency: String
+        # @param CustomProviderName: <p>自定义供应商名称</p>
+        # @type CustomProviderName: String
+        # @param CustomProviderId: <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+        # @type CustomProviderId: String
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+        # @param CachedInputPrice: <p>缓存命中模型输入单价</p>
+        # @type CachedInputPrice: String
+        # @param Tiers: <p>模型阶梯价</p>
+        # @type Tiers: Array
+        # @param TimePeriods: <p>分时段计价配置</p>
+        # @type TimePeriods: Array
+        # @param DefaultPrice: <p>分时段计价未命中任意时间段时的默认单价</p>
+        # @type DefaultPrice: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        # @param ExtParams: <p>额外参数</p>
+        # @type ExtParams: Array
+        # @param SceneType: <p>模型场景支持 Chat、Embedding、Rerank、Video、ASR、TTS、Image，多模态创建时使用目录返回的场景。</p>
+        # @type SceneType: String
+        # @param CatalogId: <p>目录接口返回的稳定ID；新ID为32位无连字符UUID，兼容历史ID，上限64字符。多模态创建必填。</p>
+        # @type CatalogId: String
+        # @param CatalogVersion: <p>启用中的目录版本，多模态创建时必填。</p>
+        # @type CatalogVersion: Integer
+        # @param PriceItems: <p>多模态创建时填写 1 至 256 个目录计费项及单价，序列化后最多 65535 字节。</p>
+        # @type PriceItems: Array
+
+        attr_accessor :GatewayId, :Provider, :ModelName, :PriceType, :PriceUnit, :Currency, :CustomProviderName, :CustomProviderId, :InputPrice, :OutputPrice, :CachedInputPrice, :Tiers, :TimePeriods, :DefaultPrice, :ExtParams, :SceneType, :CatalogId, :CatalogVersion, :PriceItems
+
+        def initialize(gatewayid=nil, provider=nil, modelname=nil, pricetype=nil, priceunit=nil, currency=nil, customprovidername=nil, customproviderid=nil, inputprice=nil, outputprice=nil, cachedinputprice=nil, tiers=nil, timeperiods=nil, defaultprice=nil, extparams=nil, scenetype=nil, catalogid=nil, catalogversion=nil, priceitems=nil)
+          @GatewayId = gatewayid
+          @Provider = provider
+          @ModelName = modelname
+          @PriceType = pricetype
+          @PriceUnit = priceunit
+          @Currency = currency
+          @CustomProviderName = customprovidername
+          @CustomProviderId = customproviderid
+          @InputPrice = inputprice
+          @OutputPrice = outputprice
+          @CachedInputPrice = cachedinputprice
+          @Tiers = tiers
+          @TimePeriods = timeperiods
+          @DefaultPrice = defaultprice
+          @ExtParams = extparams
+          @SceneType = scenetype
+          @CatalogId = catalogid
+          @CatalogVersion = catalogversion
+          @PriceItems = priceitems
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Provider = params['Provider']
+          @ModelName = params['ModelName']
+          @PriceType = params['PriceType']
+          @PriceUnit = params['PriceUnit']
+          @Currency = params['Currency']
+          @CustomProviderName = params['CustomProviderName']
+          @CustomProviderId = params['CustomProviderId']
+          @InputPrice = params['InputPrice']
+          @OutputPrice = params['OutputPrice']
+          @CachedInputPrice = params['CachedInputPrice']
+          unless params['Tiers'].nil?
+            @Tiers = []
+            params['Tiers'].each do |i|
+              aigwllmmodelpricetier_tmp = AIGWLLMModelPriceTier.new
+              aigwllmmodelpricetier_tmp.deserialize(i)
+              @Tiers << aigwllmmodelpricetier_tmp
+            end
+          end
+          unless params['TimePeriods'].nil?
+            @TimePeriods = []
+            params['TimePeriods'].each do |i|
+              aigwmodelpricetimeperioditem_tmp = AIGWModelPriceTimePeriodItem.new
+              aigwmodelpricetimeperioditem_tmp.deserialize(i)
+              @TimePeriods << aigwmodelpricetimeperioditem_tmp
+            end
+          end
+          unless params['DefaultPrice'].nil?
+            @DefaultPrice = AIGWModelPriceDefaultPrice.new
+            @DefaultPrice.deserialize(params['DefaultPrice'])
+          end
+          unless params['ExtParams'].nil?
+            @ExtParams = []
+            params['ExtParams'].each do |i|
+              keyvalue_tmp = KeyValue.new
+              keyvalue_tmp.deserialize(i)
+              @ExtParams << keyvalue_tmp
+            end
+          end
+          @SceneType = params['SceneType']
+          @CatalogId = params['CatalogId']
+          @CatalogVersion = params['CatalogVersion']
+          unless params['PriceItems'].nil?
+            @PriceItems = []
+            params['PriceItems'].each do |i|
+              aigwllmmodelpricebillingitem_tmp = AIGWLLMModelPriceBillingItem.new
+              aigwllmmodelpricebillingitem_tmp.deserialize(i)
+              @PriceItems << aigwllmmodelpricebillingitem_tmp
+            end
+          end
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+      class CreateCloudNativeAPIGatewayLLMModelPriceResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>创建模型单价配置结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMModelPriceCreationResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMModelPriceCreationResult.new
+            @Result.deserialize(params['Result'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -8503,6 +9335,42 @@ module TencentCloud
         end
       end
 
+      # DeleteAIGWMAG请求参数结构体
+      class DeleteAIGWMAGRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param MagId: <p>MAG ID</p>
+        # @type MagId: String
+
+        attr_accessor :GatewayId, :MagId
+
+        def initialize(gatewayid=nil, magid=nil)
+          @GatewayId = gatewayid
+          @MagId = magid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @MagId = params['MagId']
+        end
+      end
+
+      # DeleteAIGWMAG返回参数结构体
+      class DeleteAIGWMAGResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteCloudNativeAPIGatewayAIQuota请求参数结构体
       class DeleteCloudNativeAPIGatewayAIQuotaRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例Id</p>
@@ -8775,6 +9643,49 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+      class DeleteCloudNativeAPIGatewayLLMModelPriceRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param Id: <p>模型价格ID</p>
+        # @type Id: Integer
+        # @param ModelPriceId: <p>模型单价配置UUID</p>
+        # @type ModelPriceId: String
+
+        attr_accessor :GatewayId, :Id, :ModelPriceId
+        extend Gem::Deprecate
+        deprecate :Id, :none, 2026, 12
+        deprecate :Id=, :none, 2026, 12
+
+        def initialize(gatewayid=nil, id=nil, modelpriceid=nil)
+          @GatewayId = gatewayid
+          @Id = id
+          @ModelPriceId = modelpriceid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+          @ModelPriceId = params['ModelPriceId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+      class DeleteCloudNativeAPIGatewayLLMModelPriceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -9686,6 +10597,170 @@ module TencentCloud
         end
       end
 
+      # DescribeAIGWLLMModelBillingCatalogs请求参数结构体
+      class DescribeAIGWLLMModelBillingCatalogsRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID。</p>
+        # @type GatewayId: String
+        # @param Provider: <p>供应商type，最多64字符。</p>
+        # @type Provider: String
+        # @param SceneTypes: <p>最多6项：Embedding / Rerank / Video / ASR / TTS / Image。</p>
+        # @type SceneTypes: Array
+        # @param CatalogId: <p>按目录ID精确筛选，上限64字符，新ID为32位无连字符UUID。</p>
+        # @type CatalogId: String
+        # @param Keyword: <p>匹配模型ID及目录模型展示名，最多128字符。</p>
+        # @type Keyword: String
+        # @param Limit: <p>每页条数，默认20，最大200。</p>
+        # @type Limit: Integer
+        # @param Offset: <p>分页偏移量，默认0。</p>
+        # @type Offset: Integer
+
+        attr_accessor :GatewayId, :Provider, :SceneTypes, :CatalogId, :Keyword, :Limit, :Offset
+
+        def initialize(gatewayid=nil, provider=nil, scenetypes=nil, catalogid=nil, keyword=nil, limit=nil, offset=nil)
+          @GatewayId = gatewayid
+          @Provider = provider
+          @SceneTypes = scenetypes
+          @CatalogId = catalogid
+          @Keyword = keyword
+          @Limit = limit
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Provider = params['Provider']
+          @SceneTypes = params['SceneTypes']
+          @CatalogId = params['CatalogId']
+          @Keyword = params['Keyword']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+        end
+      end
+
+      # DescribeAIGWLLMModelBillingCatalogs返回参数结构体
+      class DescribeAIGWLLMModelBillingCatalogsResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>模型计费目录查询结果。</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMModelBillingCatalogsResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMModelBillingCatalogsResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAIGWMAGList请求参数结构体
+      class DescribeAIGWMAGListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param Limit: <p>每页条数</p>
+        # @type Limit: Integer
+        # @param Offset: <p>起始位置</p>
+        # @type Offset: Integer
+        # @param Filters: <p>过滤条件：支持 Name（MAG 名称）/ ModelName（模型名称，如 gpt-4o）/ Provider（供应商）</p>
+        # @type Filters: Array
+
+        attr_accessor :GatewayId, :Limit, :Offset, :Filters
+
+        def initialize(gatewayid=nil, limit=nil, offset=nil, filters=nil)
+          @GatewayId = gatewayid
+          @Limit = limit
+          @Offset = offset
+          @Filters = filters
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeAIGWMAGList返回参数结构体
+      class DescribeAIGWMAGListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>分组列表</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMAGList`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWMAGList.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAIGWMAG请求参数结构体
+      class DescribeAIGWMAGRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param MagId: <p>MAG ID</p>
+        # @type MagId: String
+
+        attr_accessor :GatewayId, :MagId
+
+        def initialize(gatewayid=nil, magid=nil)
+          @GatewayId = gatewayid
+          @MagId = magid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @MagId = params['MagId']
+        end
+      end
+
+      # DescribeAIGWMAG返回参数结构体
+      class DescribeAIGWMAGResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>MAG详情</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWMAGDetail`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWMAGDetail.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCNGWServicesWithRoutes请求参数结构体
       class DescribeCNGWServicesWithRoutesRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关ID</p>
@@ -10297,6 +11372,72 @@ module TencentCloud
         def deserialize(params)
           unless params['Result'].nil?
             @Result = ListCloudNativeAPIGatewayLLMModelAPI.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMModelPriceList请求参数结构体
+      class DescribeCloudNativeAPIGatewayLLMModelPriceListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param Filters: 过滤条件，Name支持Provider、PriceType、PriceUnit、CustomProviderName、CustomProviderId、SceneType；SceneType仅作分类，不改变价格唯一身份。
+        # @type Filters: Array
+        # @param Keyword: <p>模型服务/模型供应商 关键字模糊查询</p>
+        # @type Keyword: String
+        # @param Limit: <p>分页查询限制</p>
+        # @type Limit: Integer
+        # @param Offset: <p>分页查询偏移量</p>
+        # @type Offset: Integer
+        # @param OnlyApplicableOfficialPrice: 是否仅返回可应用官方价的单价。可选且不设置默认值；显式传入优先于旧拼写OnlyAppliableOfficialPrice，包括false。
+        # @type OnlyApplicableOfficialPrice: Boolean
+
+        attr_accessor :GatewayId, :Filters, :Keyword, :Limit, :Offset, :OnlyApplicableOfficialPrice
+
+        def initialize(gatewayid=nil, filters=nil, keyword=nil, limit=nil, offset=nil, onlyapplicableofficialprice=nil)
+          @GatewayId = gatewayid
+          @Filters = filters
+          @Keyword = keyword
+          @Limit = limit
+          @Offset = offset
+          @OnlyApplicableOfficialPrice = onlyapplicableofficialprice
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Keyword = params['Keyword']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          @OnlyApplicableOfficialPrice = params['OnlyApplicableOfficialPrice']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMModelPriceList返回参数结构体
+      class DescribeCloudNativeAPIGatewayLLMModelPriceListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>模型单价配置列表查询结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMModelPriceListResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMModelPriceListResult.new
             @Result.deserialize(params['Result'])
           end
           @RequestId = params['RequestId']
@@ -12193,6 +13334,65 @@ module TencentCloud
         end
       end
 
+      # ModifyAIGWMAG请求参数结构体
+      class ModifyAIGWMAGRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param MagId: <p>MAG ID</p>
+        # @type MagId: String
+        # @param Name: <p>MAG名称</p>
+        # @type Name: String
+        # @param ModelNames: <p>模型名称列表</p>
+        # @type ModelNames: Array
+        # @param Description: <p>MAG描述</p>
+        # @type Description: String
+        # @param AllowedModels: <p>模型和供应商明细</p>
+        # @type AllowedModels: Array
+
+        attr_accessor :GatewayId, :MagId, :Name, :ModelNames, :Description, :AllowedModels
+
+        def initialize(gatewayid=nil, magid=nil, name=nil, modelnames=nil, description=nil, allowedmodels=nil)
+          @GatewayId = gatewayid
+          @MagId = magid
+          @Name = name
+          @ModelNames = modelnames
+          @Description = description
+          @AllowedModels = allowedmodels
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @MagId = params['MagId']
+          @Name = params['Name']
+          @ModelNames = params['ModelNames']
+          @Description = params['Description']
+          unless params['AllowedModels'].nil?
+            @AllowedModels = []
+            params['AllowedModels'].each do |i|
+              aigwallowedmodel_tmp = AIGWAllowedModel.new
+              aigwallowedmodel_tmp.deserialize(i)
+              @AllowedModels << aigwallowedmodel_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyAIGWMAG返回参数结构体
+      class ModifyAIGWMAGResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyCloudNativeAPIGatewayAIQuota请求参数结构体
       class ModifyCloudNativeAPIGatewayAIQuotaRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例Id</p>
@@ -12580,6 +13780,152 @@ module TencentCloud
 
         def deserialize(params)
           @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+      class ModifyCloudNativeAPIGatewayLLMModelPriceRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例Id</p>
+        # @type GatewayId: String
+        # @param Id: <p>模型单价配置Id</p>
+        # @type Id: Integer
+        # @param ModelPriceId: <p>模型单价配置UUID</p>
+        # @type ModelPriceId: String
+        # @param InputPrice: <p>模型输入单价</p>
+        # @type InputPrice: String
+        # @param OutputPrice: <p>模型输出单价</p>
+        # @type OutputPrice: String
+        # @param PriceType: <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+        # @type PriceType: String
+        # @param PriceUnit: <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        # @type PriceUnit: String
+        # @param Currency: <p>货币单位，当前只支持CNY</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul>
+        # @type Currency: String
+        # @param CachedInputPrice: <p>模型命中缓存输入单价</p>
+        # @type CachedInputPrice: String
+        # @param Tiers: <p>模型阶梯价配置</p>
+        # @type Tiers: Array
+        # @param Provider: <p>模型供应商type</p>
+        # @type Provider: String
+        # @param ModelName: <p>模型名称</p>
+        # @type ModelName: String
+        # @param CustomProviderName: <p>自定义模型供应商名称</p>
+        # @type CustomProviderName: String
+        # @param CustomProviderId: <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+        # @type CustomProviderId: String
+        # @param ExtParams: <p>额外信息列表</p>
+        # @type ExtParams: Array
+        # @param TimePeriods: <p>分时段计费单价配置</p>
+        # @type TimePeriods: Array
+        # @param DefaultPrice: <p>分时段计费为命中任一时段时的默认单价</p>
+        # @type DefaultPrice: :class:`Tencentcloud::Cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        # @param SceneType: <p>已有多模态单价的模型场景，传入时须与原值一致。</p>
+        # @type SceneType: String
+        # @param CatalogId: <p>已有多模态单价绑定的目录 ID，传入时须与原值一致。</p>
+        # @type CatalogId: String
+        # @param CatalogVersion: <p>已有多模态单价绑定的目录版本，传入时须与原值一致。</p>
+        # @type CatalogVersion: Integer
+        # @param PriceItems: <p>传入时用 1 至 256 个目录计费项完整替换原列表，序列化后最多 65535 字节。</p>
+        # @type PriceItems: Array
+
+        attr_accessor :GatewayId, :Id, :ModelPriceId, :InputPrice, :OutputPrice, :PriceType, :PriceUnit, :Currency, :CachedInputPrice, :Tiers, :Provider, :ModelName, :CustomProviderName, :CustomProviderId, :ExtParams, :TimePeriods, :DefaultPrice, :SceneType, :CatalogId, :CatalogVersion, :PriceItems
+        extend Gem::Deprecate
+        deprecate :Id, :none, 2026, 12
+        deprecate :Id=, :none, 2026, 12
+
+        def initialize(gatewayid=nil, id=nil, modelpriceid=nil, inputprice=nil, outputprice=nil, pricetype=nil, priceunit=nil, currency=nil, cachedinputprice=nil, tiers=nil, provider=nil, modelname=nil, customprovidername=nil, customproviderid=nil, extparams=nil, timeperiods=nil, defaultprice=nil, scenetype=nil, catalogid=nil, catalogversion=nil, priceitems=nil)
+          @GatewayId = gatewayid
+          @Id = id
+          @ModelPriceId = modelpriceid
+          @InputPrice = inputprice
+          @OutputPrice = outputprice
+          @PriceType = pricetype
+          @PriceUnit = priceunit
+          @Currency = currency
+          @CachedInputPrice = cachedinputprice
+          @Tiers = tiers
+          @Provider = provider
+          @ModelName = modelname
+          @CustomProviderName = customprovidername
+          @CustomProviderId = customproviderid
+          @ExtParams = extparams
+          @TimePeriods = timeperiods
+          @DefaultPrice = defaultprice
+          @SceneType = scenetype
+          @CatalogId = catalogid
+          @CatalogVersion = catalogversion
+          @PriceItems = priceitems
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+          @ModelPriceId = params['ModelPriceId']
+          @InputPrice = params['InputPrice']
+          @OutputPrice = params['OutputPrice']
+          @PriceType = params['PriceType']
+          @PriceUnit = params['PriceUnit']
+          @Currency = params['Currency']
+          @CachedInputPrice = params['CachedInputPrice']
+          unless params['Tiers'].nil?
+            @Tiers = []
+            params['Tiers'].each do |i|
+              aigwllmmodelpricetier_tmp = AIGWLLMModelPriceTier.new
+              aigwllmmodelpricetier_tmp.deserialize(i)
+              @Tiers << aigwllmmodelpricetier_tmp
+            end
+          end
+          @Provider = params['Provider']
+          @ModelName = params['ModelName']
+          @CustomProviderName = params['CustomProviderName']
+          @CustomProviderId = params['CustomProviderId']
+          unless params['ExtParams'].nil?
+            @ExtParams = []
+            params['ExtParams'].each do |i|
+              keyvalue_tmp = KeyValue.new
+              keyvalue_tmp.deserialize(i)
+              @ExtParams << keyvalue_tmp
+            end
+          end
+          unless params['TimePeriods'].nil?
+            @TimePeriods = []
+            params['TimePeriods'].each do |i|
+              aigwmodelpricetimeperioditem_tmp = AIGWModelPriceTimePeriodItem.new
+              aigwmodelpricetimeperioditem_tmp.deserialize(i)
+              @TimePeriods << aigwmodelpricetimeperioditem_tmp
+            end
+          end
+          unless params['DefaultPrice'].nil?
+            @DefaultPrice = AIGWModelPriceDefaultPrice.new
+            @DefaultPrice.deserialize(params['DefaultPrice'])
+          end
+          @SceneType = params['SceneType']
+          @CatalogId = params['CatalogId']
+          @CatalogVersion = params['CatalogVersion']
+          unless params['PriceItems'].nil?
+            @PriceItems = []
+            params['PriceItems'].each do |i|
+              aigwllmmodelpricebillingitem_tmp = AIGWLLMModelPriceBillingItem.new
+              aigwllmmodelpricebillingitem_tmp.deserialize(i)
+              @PriceItems << aigwllmmodelpricebillingitem_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+      class ModifyCloudNativeAPIGatewayLLMModelPriceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end

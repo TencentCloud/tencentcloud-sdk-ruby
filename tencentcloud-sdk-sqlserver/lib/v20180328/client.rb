@@ -3319,6 +3319,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+
+        # @param request: Request instance for PauseDBInstance.
+        # @type request: :class:`Tencentcloud::sqlserver::V20180328::PauseDBInstanceRequest`
+        # @rtype: :class:`Tencentcloud::sqlserver::V20180328::PauseDBInstanceResponse`
+        def PauseDBInstance(request)
+          body = send_request('PauseDBInstance', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = PauseDBInstanceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口（QueryMigrationCheckProcess）的作用是查询迁移检查任务的进度，适用于迁移源的类型为TencentDB for SQLServer 的迁移方式
 
         # @param request: Request instance for QueryMigrationCheckProcess.
@@ -3594,6 +3618,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = StartBackupMigrationResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+
+        # @param request: Request instance for StartDBInstance.
+        # @type request: :class:`Tencentcloud::sqlserver::V20180328::StartDBInstanceRequest`
+        # @rtype: :class:`Tencentcloud::sqlserver::V20180328::StartDBInstanceResponse`
+        def StartDBInstance(request)
+          body = send_request('StartDBInstance', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = StartDBInstanceResponse.new
             model.deserialize(response['Response'])
             model
           else

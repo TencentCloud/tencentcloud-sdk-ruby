@@ -7721,60 +7721,62 @@ module TencentCloud
 
       # 合规化审批单
       class CrossBorderCompliance < TencentCloud::Common::AbstractModel
-        # @param ServiceProvider: 服务商，可选值：`UNICOM`。
+        # @param ServiceProvider: <p>服务商，可选值：<code>UNICOM</code>。</p>
         # @type ServiceProvider: String
-        # @param ComplianceId: 合规化审批单`ID`。
+        # @param ComplianceId: <p>合规化审批单<code>ID</code>。</p>
         # @type ComplianceId: Integer
-        # @param Company: 公司全称。
+        # @param Company: <p>公司全称。</p>
         # @type Company: String
-        # @param UniformSocialCreditCode: 统一社会信用代码。
+        # @param UniformSocialCreditCode: <p>统一社会信用代码。</p>
         # @type UniformSocialCreditCode: String
-        # @param LegalPerson: 法定代表人。
+        # @param LegalPerson: <p>法定代表人。</p>
         # @type LegalPerson: String
-        # @param IssuingAuthority: 发证机关。
+        # @param IssuingAuthority: <p>发证机关。</p>
         # @type IssuingAuthority: String
-        # @param BusinessLicense: 营业执照。
+        # @param BusinessLicense: <p>营业执照。</p>
         # @type BusinessLicense: String
-        # @param BusinessAddress: 营业执照住所。
+        # @param BusinessAddress: <p>营业执照住所。</p>
         # @type BusinessAddress: String
-        # @param PostCode: 邮编。
+        # @param PostCode: <p>邮编。</p>
         # @type PostCode: Integer
-        # @param Manager: 经办人。
+        # @param Manager: <p>经办人。</p>
         # @type Manager: String
-        # @param ManagerId: 经办人身份证号。
+        # @param ManagerId: <p>经办人身份证号。</p>
         # @type ManagerId: String
-        # @param ManagerIdCard: 经办人身份证。
+        # @param ManagerIdCard: <p>经办人身份证。</p>
         # @type ManagerIdCard: String
-        # @param ManagerAddress: 经办人身份证地址。
+        # @param ManagerAddress: <p>经办人身份证地址。</p>
         # @type ManagerAddress: String
-        # @param ManagerTelephone: 经办人联系电话。
+        # @param ManagerTelephone: <p>经办人联系电话。</p>
         # @type ManagerTelephone: String
-        # @param Email: 电子邮箱。
+        # @param Email: <p>电子邮箱。</p>
         # @type Email: String
-        # @param ServiceHandlingForm: 服务受理单。
+        # @param ServiceHandlingForm: <p>服务受理单。</p>
         # @type ServiceHandlingForm: String
-        # @param AuthorizationLetter: 授权函。
+        # @param AuthorizationLetter: <p>授权函。</p>
         # @type AuthorizationLetter: String
-        # @param SafetyCommitment: 信息安全承诺书。
+        # @param SafetyCommitment: <p>信息安全承诺书。</p>
         # @type SafetyCommitment: String
-        # @param ServiceStartDate: 服务开始时间。
+        # @param ServiceStartDate: <p>服务开始时间。</p>
         # @type ServiceStartDate: String
-        # @param ServiceEndDate: 服务截止时间。
+        # @param ServiceEndDate: <p>服务截止时间。</p>
         # @type ServiceEndDate: String
-        # @param State: 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+        # @param State: <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
         # @type State: String
-        # @param CreatedTime: 审批单创建时间。
+        # @param CreatedTime: <p>审批单创建时间。</p>
         # @type CreatedTime: String
-        # @param LegalPersonId: 法定代表人身份证号。
+        # @param LegalPersonId: <p>法定代表人身份证号。</p>
         # @type LegalPersonId: String
-        # @param LegalPersonIdCard: 法定代表人身份证。
+        # @param LegalPersonIdCard: <p>法定代表人身份证。</p>
         # @type LegalPersonIdCard: String
-        # @param WhiteListFlag: 白名单开关是否开启
+        # @param WhiteListFlag: <p>白名单开关是否开启</p>
         # @type WhiteListFlag: Boolean
+        # @param AccountType: <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+        # @type AccountType: String
 
-        attr_accessor :ServiceProvider, :ComplianceId, :Company, :UniformSocialCreditCode, :LegalPerson, :IssuingAuthority, :BusinessLicense, :BusinessAddress, :PostCode, :Manager, :ManagerId, :ManagerIdCard, :ManagerAddress, :ManagerTelephone, :Email, :ServiceHandlingForm, :AuthorizationLetter, :SafetyCommitment, :ServiceStartDate, :ServiceEndDate, :State, :CreatedTime, :LegalPersonId, :LegalPersonIdCard, :WhiteListFlag
+        attr_accessor :ServiceProvider, :ComplianceId, :Company, :UniformSocialCreditCode, :LegalPerson, :IssuingAuthority, :BusinessLicense, :BusinessAddress, :PostCode, :Manager, :ManagerId, :ManagerIdCard, :ManagerAddress, :ManagerTelephone, :Email, :ServiceHandlingForm, :AuthorizationLetter, :SafetyCommitment, :ServiceStartDate, :ServiceEndDate, :State, :CreatedTime, :LegalPersonId, :LegalPersonIdCard, :WhiteListFlag, :AccountType
 
-        def initialize(serviceprovider=nil, complianceid=nil, company=nil, uniformsocialcreditcode=nil, legalperson=nil, issuingauthority=nil, businesslicense=nil, businessaddress=nil, postcode=nil, manager=nil, managerid=nil, manageridcard=nil, manageraddress=nil, managertelephone=nil, email=nil, servicehandlingform=nil, authorizationletter=nil, safetycommitment=nil, servicestartdate=nil, serviceenddate=nil, state=nil, createdtime=nil, legalpersonid=nil, legalpersonidcard=nil, whitelistflag=nil)
+        def initialize(serviceprovider=nil, complianceid=nil, company=nil, uniformsocialcreditcode=nil, legalperson=nil, issuingauthority=nil, businesslicense=nil, businessaddress=nil, postcode=nil, manager=nil, managerid=nil, manageridcard=nil, manageraddress=nil, managertelephone=nil, email=nil, servicehandlingform=nil, authorizationletter=nil, safetycommitment=nil, servicestartdate=nil, serviceenddate=nil, state=nil, createdtime=nil, legalpersonid=nil, legalpersonidcard=nil, whitelistflag=nil, accounttype=nil)
           @ServiceProvider = serviceprovider
           @ComplianceId = complianceid
           @Company = company
@@ -7800,6 +7802,7 @@ module TencentCloud
           @LegalPersonId = legalpersonid
           @LegalPersonIdCard = legalpersonidcard
           @WhiteListFlag = whitelistflag
+          @AccountType = accounttype
         end
 
         def deserialize(params)
@@ -7828,6 +7831,7 @@ module TencentCloud
           @LegalPersonId = params['LegalPersonId']
           @LegalPersonIdCard = params['LegalPersonIdCard']
           @WhiteListFlag = params['WhiteListFlag']
+          @AccountType = params['AccountType']
         end
       end
 
@@ -11051,23 +11055,34 @@ module TencentCloud
 
       # DescribeCcnPolicyBasedRoutingRule请求参数结构体
       class DescribeCcnPolicyBasedRoutingRuleRequest < TencentCloud::Common::AbstractModel
-        # @param CcnId: 云联网 ID
+        # @param CcnId: <p>云联网 ID</p>
         # @type CcnId: String
-        # @param Offset: 偏移量
+        # @param Filters: <p>过滤条件</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Limit: 返回数量
+        # @param Limit: <p>返回数量</p>
         # @type Limit: Integer
 
-        attr_accessor :CcnId, :Offset, :Limit
+        attr_accessor :CcnId, :Filters, :Offset, :Limit
 
-        def initialize(ccnid=nil, offset=nil, limit=nil)
+        def initialize(ccnid=nil, filters=nil, offset=nil, limit=nil)
           @CcnId = ccnid
+          @Filters = filters
           @Offset = offset
           @Limit = limit
         end
 
         def deserialize(params)
           @CcnId = params['CcnId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
           @Offset = params['Offset']
           @Limit = params['Limit']
         end
@@ -11075,9 +11090,9 @@ module TencentCloud
 
       # DescribeCcnPolicyBasedRoutingRule返回参数结构体
       class DescribeCcnPolicyBasedRoutingRuleResponse < TencentCloud::Common::AbstractModel
-        # @param CcnPolicyBasedRoutingRuleSet: 云联网策略路由下一跳信息
+        # @param CcnPolicyBasedRoutingRuleSet: <p>云联网策略路由下一跳信息</p>
         # @type CcnPolicyBasedRoutingRuleSet: Array
-        # @param TotalCount: 符合条件的对象数
+        # @param TotalCount: <p>符合条件的对象数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

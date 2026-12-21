@@ -749,6 +749,84 @@ module TencentCloud
         end
       end
 
+      # AddBlockPage请求参数结构体
+      class AddBlockPageRequest < TencentCloud::Common::AbstractModel
+        # @param Name: <p>展示的名称，长度不能超过30个字符</p>
+        # @type Name: String
+        # @param Status: <p>HTTP状态码，可选的为2XX、4XX、624（CLB-WAF类型的域名只允许应用状态码为624的自定义拦截页面）</p>
+        # @type Status: Integer
+        # @param ContentType: <p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        # @type ContentType: String
+        # @param Html: <p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        # @type Html: String
+        # @param CustomHeaders: <p>自定义头部信息</p>
+        # @type CustomHeaders: Array
+        # @param Id: <p>记录ID，新增传空；编辑则传对应ID接口</p>
+        # @type Id: String
+        # @param Desc: <p>页面描述</p>
+        # @type Desc: String
+        # @param Tags: <p>标签信息</p>
+        # @type Tags: Array
+
+        attr_accessor :Name, :Status, :ContentType, :Html, :CustomHeaders, :Id, :Desc, :Tags
+
+        def initialize(name=nil, status=nil, contenttype=nil, html=nil, customheaders=nil, id=nil, desc=nil, tags=nil)
+          @Name = name
+          @Status = status
+          @ContentType = contenttype
+          @Html = html
+          @CustomHeaders = customheaders
+          @Id = id
+          @Desc = desc
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Status = params['Status']
+          @ContentType = params['ContentType']
+          @Html = params['Html']
+          unless params['CustomHeaders'].nil?
+            @CustomHeaders = []
+            params['CustomHeaders'].each do |i|
+              customheader_tmp = CustomHeader.new
+              customheader_tmp.deserialize(i)
+              @CustomHeaders << customheader_tmp
+            end
+          end
+          @Id = params['Id']
+          @Desc = params['Desc']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              taginfo_tmp = TagInfo.new
+              taginfo_tmp.deserialize(i)
+              @Tags << taginfo_tmp
+            end
+          end
+        end
+      end
+
+      # AddBlockPage返回参数结构体
+      class AddBlockPageResponse < TencentCloud::Common::AbstractModel
+        # @param Id: <p>页面id</p>
+        # @type Id: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Id, :RequestId
+
+        def initialize(id=nil, requestid=nil)
+          @Id = id
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # AddBypassAllRule请求参数结构体
       class AddBypassAllRuleRequest < TencentCloud::Common::AbstractModel
 
@@ -1097,6 +1175,84 @@ module TencentCloud
 
         def deserialize(params)
           @Domain = params['Domain']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # AddResponsePage请求参数结构体
+      class AddResponsePageRequest < TencentCloud::Common::AbstractModel
+        # @param Name: <p>展示的名称，长度不能超过30个字符</p>
+        # @type Name: String
+        # @param Status: <p>HTTP状态码，可选的为5XX</p>
+        # @type Status: Integer
+        # @param ContentType: <p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        # @type ContentType: String
+        # @param Html: <p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        # @type Html: String
+        # @param CustomHeaders: <p>自定义头部信息</p>
+        # @type CustomHeaders: Array
+        # @param Id: <p>记录ID，新增传空；编辑则传对应ID接口</p>
+        # @type Id: String
+        # @param Desc: <p>页面描述</p>
+        # @type Desc: String
+        # @param Tags: <p>标签信息</p>
+        # @type Tags: Array
+
+        attr_accessor :Name, :Status, :ContentType, :Html, :CustomHeaders, :Id, :Desc, :Tags
+
+        def initialize(name=nil, status=nil, contenttype=nil, html=nil, customheaders=nil, id=nil, desc=nil, tags=nil)
+          @Name = name
+          @Status = status
+          @ContentType = contenttype
+          @Html = html
+          @CustomHeaders = customheaders
+          @Id = id
+          @Desc = desc
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Status = params['Status']
+          @ContentType = params['ContentType']
+          @Html = params['Html']
+          unless params['CustomHeaders'].nil?
+            @CustomHeaders = []
+            params['CustomHeaders'].each do |i|
+              customheader_tmp = CustomHeader.new
+              customheader_tmp.deserialize(i)
+              @CustomHeaders << customheader_tmp
+            end
+          end
+          @Id = params['Id']
+          @Desc = params['Desc']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              taginfo_tmp = TagInfo.new
+              taginfo_tmp.deserialize(i)
+              @Tags << taginfo_tmp
+            end
+          end
+        end
+      end
+
+      # AddResponsePage返回参数结构体
+      class AddResponsePageResponse < TencentCloud::Common::AbstractModel
+        # @param Id: <p>页面id</p>
+        # @type Id: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Id, :RequestId
+
+        def initialize(id=nil, requestid=nil)
+          @Id = id
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
           @RequestId = params['RequestId']
         end
       end
@@ -6066,6 +6222,136 @@ module TencentCloud
         end
       end
 
+      # 自定义拦截页面的自定义头部信息
+      class CustomHeader < TencentCloud::Common::AbstractModel
+        # @param Key: 自定义头部Key信息
+        # @type Key: String
+        # @param Value: 自定义头部Value信息
+        # @type Value: String
+        # @param Type: 自定义头部类型：default: 内置; custom: 自定义
+        # @type Type: String
+
+        attr_accessor :Key, :Value, :Type
+
+        def initialize(key=nil, value=nil, type=nil)
+          @Key = key
+          @Value = value
+          @Type = type
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+          @Type = params['Type']
+        end
+      end
+
+      # 自定义页面信息
+      class CustomPageItem < TencentCloud::Common::AbstractModel
+        # @param ID: <p>自定义页面ID</p>
+        # @type ID: String
+        # @param Name: <p>页面名</p>
+        # @type Name: String
+        # @param Type: <p>拦截或响应</p>
+        # @type Type: String
+        # @param Source: <p>系统默认或自定义</p>
+        # @type Source: String
+        # @param Status: <p>响应码</p>
+        # @type Status: Integer
+        # @param ContentType: <p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        # @type ContentType: String
+        # @param Html: <p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        # @type Html: String
+        # @param CustomHeaders: <p>自定义头部信息</p>
+        # @type CustomHeaders: Array
+        # @param Mode: <p>0待审核，1审核通过，2审核拒绝</p>
+        # @type Mode: Integer
+        # @param Description: <p>页面描述</p>
+        # @type Description: String
+        # @param PageRuleCount: <p>页面的引用次数</p>
+        # @type PageRuleCount: Integer
+        # @param CreateTime: <p>插入时间</p>
+        # @type CreateTime: String
+        # @param TagInfos: <p>标签信息</p>
+        # @type TagInfos: Array
+
+        attr_accessor :ID, :Name, :Type, :Source, :Status, :ContentType, :Html, :CustomHeaders, :Mode, :Description, :PageRuleCount, :CreateTime, :TagInfos
+
+        def initialize(id=nil, name=nil, type=nil, source=nil, status=nil, contenttype=nil, html=nil, customheaders=nil, mode=nil, description=nil, pagerulecount=nil, createtime=nil, taginfos=nil)
+          @ID = id
+          @Name = name
+          @Type = type
+          @Source = source
+          @Status = status
+          @ContentType = contenttype
+          @Html = html
+          @CustomHeaders = customheaders
+          @Mode = mode
+          @Description = description
+          @PageRuleCount = pagerulecount
+          @CreateTime = createtime
+          @TagInfos = taginfos
+        end
+
+        def deserialize(params)
+          @ID = params['ID']
+          @Name = params['Name']
+          @Type = params['Type']
+          @Source = params['Source']
+          @Status = params['Status']
+          @ContentType = params['ContentType']
+          @Html = params['Html']
+          unless params['CustomHeaders'].nil?
+            @CustomHeaders = []
+            params['CustomHeaders'].each do |i|
+              customheader_tmp = CustomHeader.new
+              customheader_tmp.deserialize(i)
+              @CustomHeaders << customheader_tmp
+            end
+          end
+          @Mode = params['Mode']
+          @Description = params['Description']
+          @PageRuleCount = params['PageRuleCount']
+          @CreateTime = params['CreateTime']
+          unless params['TagInfos'].nil?
+            @TagInfos = []
+            params['TagInfos'].each do |i|
+              taginfo_tmp = TagInfo.new
+              taginfo_tmp.deserialize(i)
+              @TagInfos << taginfo_tmp
+            end
+          end
+        end
+      end
+
+      # 拦截页面或响应页面的引用规则
+      class CustomPageRuleItem < TencentCloud::Common::AbstractModel
+        # @param Domain: 域名
+        # @type Domain: String
+        # @param Type: 规则属于哪个模块，可选值为：domain、bot、api_limit、applet、acl、cc
+        # @type Type: String
+        # @param RuleID: 规则ID，为空表示应用在整个域名
+        # @type RuleID: String
+        # @param SceneID: 场景ID，如果是bot自定义规则，则返回场景ID用于跳转查询
+        # @type SceneID: String
+
+        attr_accessor :Domain, :Type, :RuleID, :SceneID
+
+        def initialize(domain=nil, type=nil, ruleid=nil, sceneid=nil)
+          @Domain = domain
+          @Type = type
+          @RuleID = ruleid
+          @SceneID = sceneid
+        end
+
+        def deserialize(params)
+          @Domain = params['Domain']
+          @Type = params['Type']
+          @RuleID = params['RuleID']
+          @SceneID = params['SceneID']
+        end
+      end
+
       # 计费下单响应实体
       class DealData < TencentCloud::Common::AbstractModel
         # @param DealNames: 订单号列表，元素个数与请求包的goods数组的元素个数一致，商品详情与订单按顺序对应
@@ -6420,6 +6706,38 @@ module TencentCloud
 
       # DeleteBatchIpAccessControl返回参数结构体
       class DeleteBatchIpAccessControlResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteBlockPage请求参数结构体
+      class DeleteBlockPageRequest < TencentCloud::Common::AbstractModel
+        # @param Id: <p>拦截页面的Id</p>
+        # @type Id: Integer
+
+        attr_accessor :Id
+
+        def initialize(id=nil)
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+        end
+      end
+
+      # DeleteBlockPage返回参数结构体
+      class DeleteBlockPageResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -7143,6 +7461,38 @@ module TencentCloud
             @BaseInfo = RateLimitCommonRsp.new
             @BaseInfo.deserialize(params['BaseInfo'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteResponsePage请求参数结构体
+      class DeleteResponsePageRequest < TencentCloud::Common::AbstractModel
+        # @param Id: 响应页面的Id
+        # @type Id: Integer
+
+        attr_accessor :Id
+
+        def initialize(id=nil)
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+        end
+      end
+
+      # DeleteResponsePage返回参数结构体
+      class DeleteResponsePageResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -9621,6 +9971,134 @@ module TencentCloud
               @Ciphers << tlsciphers_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCustomPage请求参数结构体
+      class DescribeCustomPageRequest < TencentCloud::Common::AbstractModel
+        # @param Filters: <p>过滤条件，支持Type、Source、ContentType、Mode进行过滤</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移</p>
+        # @type Offset: Integer
+        # @param Limit: <p>容量</p>
+        # @type Limit: Integer
+
+        attr_accessor :Filters, :Offset, :Limit
+
+        def initialize(filters=nil, offset=nil, limit=nil)
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filtersitemnew_tmp = FiltersItemNew.new
+              filtersitemnew_tmp.deserialize(i)
+              @Filters << filtersitemnew_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeCustomPage返回参数结构体
+      class DescribeCustomPageResponse < TencentCloud::Common::AbstractModel
+        # @param Pages: <p>用户自定义页面</p>
+        # @type Pages: Array
+        # @param TotalCount: <p>此appid支持的自定义拦截页面数量上限</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Pages, :TotalCount, :RequestId
+
+        def initialize(pages=nil, totalcount=nil, requestid=nil)
+          @Pages = pages
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Pages'].nil?
+            @Pages = []
+            params['Pages'].each do |i|
+              custompageitem_tmp = CustomPageItem.new
+              custompageitem_tmp.deserialize(i)
+              @Pages << custompageitem_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCustomPageRule请求参数结构体
+      class DescribeCustomPageRuleRequest < TencentCloud::Common::AbstractModel
+        # @param PageId: 自定义页面ID
+        # @type PageId: String
+        # @param Filters: 支持Domain、RuleID进行过滤
+        # @type Filters: Array
+        # @param Offset: 偏移
+        # @type Offset: Integer
+        # @param Limit: 容量
+        # @type Limit: Integer
+
+        attr_accessor :PageId, :Filters, :Offset, :Limit
+
+        def initialize(pageid=nil, filters=nil, offset=nil, limit=nil)
+          @PageId = pageid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @PageId = params['PageId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filtersitemnew_tmp = FiltersItemNew.new
+              filtersitemnew_tmp.deserialize(i)
+              @Filters << filtersitemnew_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeCustomPageRule返回参数结构体
+      class DescribeCustomPageRuleResponse < TencentCloud::Common::AbstractModel
+        # @param RuleList: 页面引用的规则列表
+        # @type RuleList: Array
+        # @param TotalCount: 规则条数
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RuleList, :TotalCount, :RequestId
+
+        def initialize(rulelist=nil, totalcount=nil, requestid=nil)
+          @RuleList = rulelist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['RuleList'].nil?
+            @RuleList = []
+            params['RuleList'].each do |i|
+              custompageruleitem_tmp = CustomPageRuleItem.new
+              custompageruleitem_tmp.deserialize(i)
+              @RuleList << custompageruleitem_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end

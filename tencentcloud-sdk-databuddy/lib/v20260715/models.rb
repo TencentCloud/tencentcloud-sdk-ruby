@@ -1403,6 +1403,174 @@ module TencentCloud
         end
       end
 
+      # 计算资源接入方式信息
+      class ComputeAccessInfo < TencentCloud::Common::AbstractModel
+        # @param AccessConnectionDetail: 接入连接详情
+        # @type AccessConnectionDetail: String
+        # @param AccessType: 接入方式类型。枚举值：0（未指定）、1（引擎 JDBC 连接）、2（引擎 ODBC 连接）
+        # @type AccessType: Integer
+
+        attr_accessor :AccessConnectionDetail, :AccessType
+
+        def initialize(accessconnectiondetail=nil, accesstype=nil)
+          @AccessConnectionDetail = accessconnectiondetail
+          @AccessType = accesstype
+        end
+
+        def deserialize(params)
+          @AccessConnectionDetail = params['AccessConnectionDetail']
+          @AccessType = params['AccessType']
+        end
+      end
+
+      # 计算资源基本信息
+      class ComputeBasicInfo < TencentCloud::Common::AbstractModel
+        # @param ClusterType: 集群类型（引擎内核类型）。枚举值：SPARK（Spark 集群）、RAY（Ray 集群）、Flink（实时集群）、DORIS（TCHouse-D 集群）
+        # @type ClusterType: String
+        # @param EngineId: <p>引擎 ID</p>
+        # @type EngineId: String
+        # @param ExecAvailableStatus: 根据计算资源状态映射的执行可用状态。枚举值：0 不可用、1 可用
+        # @type ExecAvailableStatus: Integer
+        # @param ResourceId: <p>[已废弃，请使用 ComputeResourceId]（原描述：资源 ID）</p>
+        # @type ResourceId: String
+        # @param ResourceName: <p>资源名称</p>
+        # @type ResourceName: String
+        # @param ResourceStatus: 资源状态。枚举值：1 待创建、2 创建中、3 运行中、4 已停止、5 停止中、6 启动中、7 更新中、8 删除中、9 已删除、10 隔离中、11 已隔离、13 失败、14 续费中、15 待支付（12 未使用）
+        # @type ResourceStatus: Integer
+        # @param ResourceType: 资源类型。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）
+        # @type ResourceType: Integer
+        # @param FlinkSQLStatus: <p>Flink SQL 任务开关状态（仅实时集群 ClusterType=Flink 有意义；值域与 Oceanus ClusterSession.Status 对齐）。0-未指定；1-未开启；2-开启中；3-已开启（可承接 Flink SQL 查询）；4-开启失败；5-关闭中。上游筛选口径：ResourceType=4 且 ClusterType=Flink 且 FlinkSQLStatus=3</p>
+        # @type FlinkSQLStatus: Integer
+        # @param ComputeResourceId: 计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+        # @type ComputeResourceId: String
+        # @param BillType: 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+        # @type BillType: String
+
+        attr_accessor :ClusterType, :EngineId, :ExecAvailableStatus, :ResourceId, :ResourceName, :ResourceStatus, :ResourceType, :FlinkSQLStatus, :ComputeResourceId, :BillType
+
+        def initialize(clustertype=nil, engineid=nil, execavailablestatus=nil, resourceid=nil, resourcename=nil, resourcestatus=nil, resourcetype=nil, flinksqlstatus=nil, computeresourceid=nil, billtype=nil)
+          @ClusterType = clustertype
+          @EngineId = engineid
+          @ExecAvailableStatus = execavailablestatus
+          @ResourceId = resourceid
+          @ResourceName = resourcename
+          @ResourceStatus = resourcestatus
+          @ResourceType = resourcetype
+          @FlinkSQLStatus = flinksqlstatus
+          @ComputeResourceId = computeresourceid
+          @BillType = billtype
+        end
+
+        def deserialize(params)
+          @ClusterType = params['ClusterType']
+          @EngineId = params['EngineId']
+          @ExecAvailableStatus = params['ExecAvailableStatus']
+          @ResourceId = params['ResourceId']
+          @ResourceName = params['ResourceName']
+          @ResourceStatus = params['ResourceStatus']
+          @ResourceType = params['ResourceType']
+          @FlinkSQLStatus = params['FlinkSQLStatus']
+          @ComputeResourceId = params['ComputeResourceId']
+          @BillType = params['BillType']
+        end
+      end
+
+      # 计算资源配置信息
+      class ComputeConfig < TencentCloud::Common::AbstractModel
+        # @param AutoStartStop: <p>是否开启自动启停（默认 true）</p>
+        # @type AutoStartStop: Boolean
+        # @param AutoStopSeconds: <p>自动停止时间（秒），开启 AutoStartStop 后生效，集群空闲超过该时长自动挂起，传引擎时按分钟换算</p>
+        # @type AutoStopSeconds: Integer
+        # @param ClusterType: <p>集群类型（引擎内核类型），仅 ResourceType=3（交互式集群）等支持集群类型的场景生效。枚举值：SPARK（Spark 集群，默认）、RAY（Ray 集群，DLC Serverless Ray）、Flink（Flink 实时集群）、DORIS（Doris 集群，TCHouse-D）。不传默认 SPARK；平台集群（ResourceType=1）不支持此参数，列表集群类型显示为空</p>
+        # @type ClusterType: String
+        # @param ComputeType: <p>计算类型：枚举值 1-CPU（默认）、2-GPU；取值 2 时需同时传 InstanceType 和 InstanceCount</p>
+        # @type ComputeType: Integer
+        # @param Ext: <p>扩展信息（JSON 字符串）</p>
+        # @type Ext: String
+        # @param InstanceCount: <p>GPU 机器数量，范围 [1, 50]</p>
+        # @type InstanceCount: Integer
+        # @param InstanceType: <p>GPU 机器规格，如 GN10X.2XLARGE40</p>
+        # @type InstanceType: String
+        # @param MLEnabled: <p>是否支持机器学习：true-支持，false-不支持（默认 false）</p>
+        # @type MLEnabled: Boolean
+        # @param MaxCU: <p>最大 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1，且 max_cu &gt;= min_cu）</p>
+        # @type MaxCU: Integer
+        # @param MaxConcurrency: <p>数据分析型：单实例最大并发数（可选，最小 1，最大 512，步长 1，默认 32）</p>
+        # @type MaxConcurrency: Integer
+        # @param MaxInstances: <p>数据分析型: 实例个数，可选，最小 1，最大 200，步长 1</p>
+        # @type MaxInstances: Integer
+        # @param MinCU: <p>最小 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1）</p>
+        # @type MinCU: Integer
+        # @param MinInstances: <p>交互式集群：最小实例数</p>
+        # @type MinInstances: Integer
+        # @param SingleInstanceQuota: <p>数据分析型：单实例配额（CU，可选，最小 1，最大 256，步长 1）</p>
+        # @type SingleInstanceQuota: Integer
+        # @param Spec: <p>规格标识</p>
+        # @type Spec: String
+        # @param SpecSnapshot: <p>规格快照（JSON 字符串）</p>
+        # @type SpecSnapshot: String
+        # @param SubnetId: <p>子网 ID</p>
+        # @type SubnetId: String
+        # @param VpcId: <p>VPC ID</p>
+        # @type VpcId: String
+        # @param BoundResourceId: <p>计算资源id</p>
+        # @type BoundResourceId: String
+        # @param BoundComputeResourceId: <p>已绑定的计算资源 ID（规范命名，替代已废弃的 BoundResourceId）；空表示未绑定；与 BoundResourceId 双写同值</p>
+        # @type BoundComputeResourceId: String
+        # @param Zone: <p>可用区</p>
+        # @type Zone: String
+
+        attr_accessor :AutoStartStop, :AutoStopSeconds, :ClusterType, :ComputeType, :Ext, :InstanceCount, :InstanceType, :MLEnabled, :MaxCU, :MaxConcurrency, :MaxInstances, :MinCU, :MinInstances, :SingleInstanceQuota, :Spec, :SpecSnapshot, :SubnetId, :VpcId, :BoundResourceId, :BoundComputeResourceId, :Zone
+
+        def initialize(autostartstop=nil, autostopseconds=nil, clustertype=nil, computetype=nil, ext=nil, instancecount=nil, instancetype=nil, mlenabled=nil, maxcu=nil, maxconcurrency=nil, maxinstances=nil, mincu=nil, mininstances=nil, singleinstancequota=nil, spec=nil, specsnapshot=nil, subnetid=nil, vpcid=nil, boundresourceid=nil, boundcomputeresourceid=nil, zone=nil)
+          @AutoStartStop = autostartstop
+          @AutoStopSeconds = autostopseconds
+          @ClusterType = clustertype
+          @ComputeType = computetype
+          @Ext = ext
+          @InstanceCount = instancecount
+          @InstanceType = instancetype
+          @MLEnabled = mlenabled
+          @MaxCU = maxcu
+          @MaxConcurrency = maxconcurrency
+          @MaxInstances = maxinstances
+          @MinCU = mincu
+          @MinInstances = mininstances
+          @SingleInstanceQuota = singleinstancequota
+          @Spec = spec
+          @SpecSnapshot = specsnapshot
+          @SubnetId = subnetid
+          @VpcId = vpcid
+          @BoundResourceId = boundresourceid
+          @BoundComputeResourceId = boundcomputeresourceid
+          @Zone = zone
+        end
+
+        def deserialize(params)
+          @AutoStartStop = params['AutoStartStop']
+          @AutoStopSeconds = params['AutoStopSeconds']
+          @ClusterType = params['ClusterType']
+          @ComputeType = params['ComputeType']
+          @Ext = params['Ext']
+          @InstanceCount = params['InstanceCount']
+          @InstanceType = params['InstanceType']
+          @MLEnabled = params['MLEnabled']
+          @MaxCU = params['MaxCU']
+          @MaxConcurrency = params['MaxConcurrency']
+          @MaxInstances = params['MaxInstances']
+          @MinCU = params['MinCU']
+          @MinInstances = params['MinInstances']
+          @SingleInstanceQuota = params['SingleInstanceQuota']
+          @Spec = params['Spec']
+          @SpecSnapshot = params['SpecSnapshot']
+          @SubnetId = params['SubnetId']
+          @VpcId = params['VpcId']
+          @BoundResourceId = params['BoundResourceId']
+          @BoundComputeResourceId = params['BoundComputeResourceId']
+          @Zone = params['Zone']
+        end
+      end
+
       # 控制台用户组信息（对外标准版，与内部 UserGroupRoleInfo 解耦）
       class ConsoleGroupInfo < TencentCloud::Common::AbstractModel
         # @param GroupId: 用户组 ID
@@ -1814,6 +1982,107 @@ module TencentCloud
         def deserialize(params)
           @CatalogId = params['CatalogId']
           @MetaCollectTaskConfigured = params['MetaCollectTaskConfigured']
+        end
+      end
+
+      # CreateCompute请求参数结构体
+      class CreateComputeRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID</p>
+        # @type WorkspaceId: String
+        # @param ResourceName: <p>计算资源名称，字母、数字、下划线，最大 128 字符</p>
+        # @type ResourceName: String
+        # @param ResourceType: 计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段
+        # @type ResourceType: Integer
+        # @param BillType: 计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid
+        # @type BillType: String
+        # @param Config: <p>资源配置信息</p>
+        # @type Config: :class:`Tencentcloud::Databuddy.v20260715.models.ComputeConfig`
+        # @param CreateType: 资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效
+        # @type CreateType: Integer
+        # @param Description: <p>描述信息，最大 300 字符，可选</p>
+        # @type Description: String
+        # @param EngineId: 引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎
+        # @type EngineId: String
+        # @param EngineVersion: 引擎镜像版本，可选。对应引擎镜像 ID，如 "Standard-S 1.1"、"Ai-Universal"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错
+        # @type EngineVersion: String
+        # @param PayInfo: 付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费
+        # @type PayInfo: :class:`Tencentcloud::Databuddy.v20260715.models.PayInfoOpenAPI`
+
+        attr_accessor :WorkspaceId, :ResourceName, :ResourceType, :BillType, :Config, :CreateType, :Description, :EngineId, :EngineVersion, :PayInfo
+
+        def initialize(workspaceid=nil, resourcename=nil, resourcetype=nil, billtype=nil, config=nil, createtype=nil, description=nil, engineid=nil, engineversion=nil, payinfo=nil)
+          @WorkspaceId = workspaceid
+          @ResourceName = resourcename
+          @ResourceType = resourcetype
+          @BillType = billtype
+          @Config = config
+          @CreateType = createtype
+          @Description = description
+          @EngineId = engineid
+          @EngineVersion = engineversion
+          @PayInfo = payinfo
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @ResourceName = params['ResourceName']
+          @ResourceType = params['ResourceType']
+          @BillType = params['BillType']
+          unless params['Config'].nil?
+            @Config = ComputeConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          @CreateType = params['CreateType']
+          @Description = params['Description']
+          @EngineId = params['EngineId']
+          @EngineVersion = params['EngineVersion']
+          unless params['PayInfo'].nil?
+            @PayInfo = PayInfoOpenAPI.new
+            @PayInfo.deserialize(params['PayInfo'])
+          end
+        end
+      end
+
+      # CreateCompute返回参数结构体
+      class CreateComputeResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>创建计算资源返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.CreateComputeRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CreateComputeRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 创建计算资源返回结果
+      class CreateComputeRsp < TencentCloud::Common::AbstractModel
+        # @param ResourceId: [已废弃，请使用 ComputeResourceId] 创建成功返回的计算资源 ID；与 ComputeResourceId 双写同值
+        # @type ResourceId: String
+        # @param ComputeResourceId: 创建成功返回的计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+        # @type ComputeResourceId: String
+
+        attr_accessor :ResourceId, :ComputeResourceId
+
+        def initialize(resourceid=nil, computeresourceid=nil)
+          @ResourceId = resourceid
+          @ComputeResourceId = computeresourceid
+        end
+
+        def deserialize(params)
+          @ResourceId = params['ResourceId']
+          @ComputeResourceId = params['ComputeResourceId']
         end
       end
 
@@ -2582,6 +2851,53 @@ module TencentCloud
             @Schema = Schema.new
             @Schema.deserialize(params['Schema'])
           end
+        end
+      end
+
+      # CreateSemanticModel请求参数结构体
+      class CreateSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param YamlContent: <p>YAML</p>
+        # @type YamlContent: String
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param Async: <p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>
+        # @type Async: Boolean
+
+        attr_accessor :YamlContent, :WorkspaceId, :Async
+
+        def initialize(yamlcontent=nil, workspaceid=nil, async=nil)
+          @YamlContent = yamlcontent
+          @WorkspaceId = workspaceid
+          @Async = async
+        end
+
+        def deserialize(params)
+          @YamlContent = params['YamlContent']
+          @WorkspaceId = params['WorkspaceId']
+          @Async = params['Async']
+        end
+      end
+
+      # CreateSemanticModel返回参数结构体
+      class CreateSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.YamlOpRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = YamlOpRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
         end
       end
 
@@ -6224,6 +6540,132 @@ module TencentCloud
             @Catalog = Catalog.new
             @Catalog.deserialize(params['Catalog'])
           end
+        end
+      end
+
+      # GetCompute请求参数结构体
+      class GetComputeRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: 工作空间 ID
+        # @type WorkspaceId: String
+        # @param ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        # @type ComputeResourceId: String
+
+        attr_accessor :WorkspaceId, :ComputeResourceId
+
+        def initialize(workspaceid=nil, computeresourceid=nil)
+          @WorkspaceId = workspaceid
+          @ComputeResourceId = computeresourceid
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @ComputeResourceId = params['ComputeResourceId']
+        end
+      end
+
+      # GetCompute返回参数结构体
+      class GetComputeResponse < TencentCloud::Common::AbstractModel
+        # @param Data: 查询计算资源详情返回结果
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.GetComputeRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = GetComputeRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 查询计算资源详情返回结果
+      class GetComputeRsp < TencentCloud::Common::AbstractModel
+        # @param AccessInfos: 接入信息列表
+        # @type AccessInfos: Array
+        # @param BasicInfo: 基本信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BasicInfo: :class:`Tencentcloud::Databuddy.v20260715.models.ComputeBasicInfo`
+        # @param BillType: 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+        # @type BillType: String
+        # @param Capabilities: 资源能力列表：当前调用者对该计算资源拥有的操作能力，由平台 ACL 权限按最高档位收敛后返回。取值：read（查看资源）、read1（备用查看标识，历史兼容字段，始终与 read 成对返回、语义相同且无独立业务含义，调用方按 read 判断即可）、edit（编辑资源配置）、delete（删除资源）、manage（管理资源，含授权、变配与绑定）、run（启动资源）、stop（停止资源）、use（使用资源提交任务）。返回规则：MANAGE 档返回 read/read1/delete/edit/manage/run/stop/use 共 8 项；EDIT 档返回 read/read1/edit/run/stop/use；USE 档返回 read/read1/use；VIEW 档返回 read/read1；无查看权限时 GetCompute 直接返回权限错误，不返回空列表
+        # @type Capabilities: Array
+        # @param CreateTime: 创建时间，Unix 时间戳（毫秒）
+        # @type CreateTime: String
+        # @param Creator: 创建者
+        # @type Creator: String
+        # @param Description: 描述信息
+        # @type Description: String
+        # @param EngineId: 引擎 ID
+        # @type EngineId: String
+        # @param EngineRegion: 引擎地域
+        # @type EngineRegion: String
+        # @param ExpirationTime: 到期时间，Unix 时间戳（毫秒）
+        # @type ExpirationTime: String
+        # @param PayInfo: 付费信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PayInfo: :class:`Tencentcloud::Databuddy.v20260715.models.PayInfoOpenAPI`
+        # @param ResourceConfig: 资源配置信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceConfig: :class:`Tencentcloud::Databuddy.v20260715.models.ComputeConfig`
+        # @param UpdateTime: 更新时间，Unix 时间戳（毫秒）
+        # @type UpdateTime: String
+
+        attr_accessor :AccessInfos, :BasicInfo, :BillType, :Capabilities, :CreateTime, :Creator, :Description, :EngineId, :EngineRegion, :ExpirationTime, :PayInfo, :ResourceConfig, :UpdateTime
+
+        def initialize(accessinfos=nil, basicinfo=nil, billtype=nil, capabilities=nil, createtime=nil, creator=nil, description=nil, engineid=nil, engineregion=nil, expirationtime=nil, payinfo=nil, resourceconfig=nil, updatetime=nil)
+          @AccessInfos = accessinfos
+          @BasicInfo = basicinfo
+          @BillType = billtype
+          @Capabilities = capabilities
+          @CreateTime = createtime
+          @Creator = creator
+          @Description = description
+          @EngineId = engineid
+          @EngineRegion = engineregion
+          @ExpirationTime = expirationtime
+          @PayInfo = payinfo
+          @ResourceConfig = resourceconfig
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          unless params['AccessInfos'].nil?
+            @AccessInfos = []
+            params['AccessInfos'].each do |i|
+              computeaccessinfo_tmp = ComputeAccessInfo.new
+              computeaccessinfo_tmp.deserialize(i)
+              @AccessInfos << computeaccessinfo_tmp
+            end
+          end
+          unless params['BasicInfo'].nil?
+            @BasicInfo = ComputeBasicInfo.new
+            @BasicInfo.deserialize(params['BasicInfo'])
+          end
+          @BillType = params['BillType']
+          @Capabilities = params['Capabilities']
+          @CreateTime = params['CreateTime']
+          @Creator = params['Creator']
+          @Description = params['Description']
+          @EngineId = params['EngineId']
+          @EngineRegion = params['EngineRegion']
+          @ExpirationTime = params['ExpirationTime']
+          unless params['PayInfo'].nil?
+            @PayInfo = PayInfoOpenAPI.new
+            @PayInfo.deserialize(params['PayInfo'])
+          end
+          unless params['ResourceConfig'].nil?
+            @ResourceConfig = ComputeConfig.new
+            @ResourceConfig.deserialize(params['ResourceConfig'])
+          end
+          @UpdateTime = params['UpdateTime']
         end
       end
 
@@ -12822,22 +13264,25 @@ module TencentCloud
         # @type CatalogSource: String
         # @param Status: <p>TCLAKE Catalog取值：（注册中0，待测试1，连接成功2，连接失败3，删除中4，已删除5）<br>SETATS Catalog取值：（Creating=30, Available=31, Deleted=32, Scaling=33, Isolated=34, Failed=35，未知=0）</p>
         # @type Status: String
-        # @param ConnectionId: 数据源连接ID（仅 CONNECTION 来源时返回）
+        # @param ConnectionId: <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ConnectionId: String
-        # @param ConnectionName: 数据源连接名称（仅CatalogSource=CONNECTION）
+        # @param ConnectionName: <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ConnectionName: String
+        # @param ConnectionType: <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+        # @type ConnectionType: String
 
-        attr_accessor :Name, :Namespace, :CatalogSource, :Status, :ConnectionId, :ConnectionName
+        attr_accessor :Name, :Namespace, :CatalogSource, :Status, :ConnectionId, :ConnectionName, :ConnectionType
 
-        def initialize(name=nil, namespace=nil, catalogsource=nil, status=nil, connectionid=nil, connectionname=nil)
+        def initialize(name=nil, namespace=nil, catalogsource=nil, status=nil, connectionid=nil, connectionname=nil, connectiontype=nil)
           @Name = name
           @Namespace = namespace
           @CatalogSource = catalogsource
           @Status = status
           @ConnectionId = connectionid
           @ConnectionName = connectionname
+          @ConnectionType = connectiontype
         end
 
         def deserialize(params)
@@ -12847,6 +13292,7 @@ module TencentCloud
           @Status = params['Status']
           @ConnectionId = params['ConnectionId']
           @ConnectionName = params['ConnectionName']
+          @ConnectionType = params['ConnectionType']
         end
       end
 
@@ -13214,6 +13660,30 @@ module TencentCloud
             @TruncatePartitioning = TruncatePartitioning.new
             @TruncatePartitioning.deserialize(params['TruncatePartitioning'])
           end
+        end
+      end
+
+      # 付费信息（OpenAPI）
+      class PayInfoOpenAPI < TencentCloud::Common::AbstractModel
+        # @param AutoRenew: 自动续费。枚举值：0-手动续费（默认）、1-自动续费、2-明确不续费；后付费无需续费，固定 0
+        # @type AutoRenew: Integer
+        # @param TimeSpan: 购买/续费时长，包年包月必填，最少 1，最长 120
+        # @type TimeSpan: Integer
+        # @param TimeUnit: 时长单位。枚举值：m（月，默认）、y（年）；实时集群包年包月仅接受 m 或 y
+        # @type TimeUnit: String
+
+        attr_accessor :AutoRenew, :TimeSpan, :TimeUnit
+
+        def initialize(autorenew=nil, timespan=nil, timeunit=nil)
+          @AutoRenew = autorenew
+          @TimeSpan = timespan
+          @TimeUnit = timeunit
+        end
+
+        def deserialize(params)
+          @AutoRenew = params['AutoRenew']
+          @TimeSpan = params['TimeSpan']
+          @TimeUnit = params['TimeUnit']
         end
       end
 
@@ -17133,6 +17603,84 @@ module TencentCloud
         end
       end
 
+      # UpdateCompute请求参数结构体
+      class UpdateComputeRequest < TencentCloud::Common::AbstractModel
+        # @param WorkspaceId: <p>工作空间 ID</p>
+        # @type WorkspaceId: String
+        # @param ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        # @type ComputeResourceId: String
+        # @param Config: <p>资源配置信息</p>
+        # @type Config: :class:`Tencentcloud::Databuddy.v20260715.models.ComputeConfig`
+        # @param Description: <p>描述信息</p>
+        # @type Description: String
+        # @param ResourceName: <p>计算资源名称</p>
+        # @type ResourceName: String
+        # @param UpdateFields: <p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>
+        # @type UpdateFields: Array
+
+        attr_accessor :WorkspaceId, :ComputeResourceId, :Config, :Description, :ResourceName, :UpdateFields
+
+        def initialize(workspaceid=nil, computeresourceid=nil, config=nil, description=nil, resourcename=nil, updatefields=nil)
+          @WorkspaceId = workspaceid
+          @ComputeResourceId = computeresourceid
+          @Config = config
+          @Description = description
+          @ResourceName = resourcename
+          @UpdateFields = updatefields
+        end
+
+        def deserialize(params)
+          @WorkspaceId = params['WorkspaceId']
+          @ComputeResourceId = params['ComputeResourceId']
+          unless params['Config'].nil?
+            @Config = ComputeConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          @Description = params['Description']
+          @ResourceName = params['ResourceName']
+          @UpdateFields = params['UpdateFields']
+        end
+      end
+
+      # UpdateCompute返回参数结构体
+      class UpdateComputeResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>更新计算资源返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.UpdateComputeRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = UpdateComputeRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 更新计算资源返回结果
+      class UpdateComputeRsp < TencentCloud::Common::AbstractModel
+        # @param Status: 操作是否成功
+        # @type Status: Boolean
+
+        attr_accessor :Status
+
+        def initialize(status=nil)
+          @Status = status
+        end
+
+        def deserialize(params)
+          @Status = params['Status']
+        end
+      end
+
       # UpdateConsoleGroup请求参数结构体
       class UpdateConsoleGroupRequest < TencentCloud::Common::AbstractModel
         # @param GroupId: <p>用户组 ID，可通过 ListConsoleGroups 接口获取</p>
@@ -18075,6 +18623,57 @@ module TencentCloud
 
         def deserialize(params)
           @SecurityTypes = params['SecurityTypes']
+        end
+      end
+
+      # UpdateSemanticModel请求参数结构体
+      class UpdateSemanticModelRequest < TencentCloud::Common::AbstractModel
+        # @param YamlContent: <p>YAML</p>
+        # @type YamlContent: String
+        # @param WorkspaceId: <p>工作空间ID</p>
+        # @type WorkspaceId: String
+        # @param Async: <p>异步开关,缺省false保持同步</p>
+        # @type Async: Boolean
+        # @param Force: <p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>
+        # @type Force: Boolean
+
+        attr_accessor :YamlContent, :WorkspaceId, :Async, :Force
+
+        def initialize(yamlcontent=nil, workspaceid=nil, async=nil, force=nil)
+          @YamlContent = yamlcontent
+          @WorkspaceId = workspaceid
+          @Async = async
+          @Force = force
+        end
+
+        def deserialize(params)
+          @YamlContent = params['YamlContent']
+          @WorkspaceId = params['WorkspaceId']
+          @Async = params['Async']
+          @Force = params['Force']
+        end
+      end
+
+      # UpdateSemanticModel返回参数结构体
+      class UpdateSemanticModelResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回结果</p>
+        # @type Data: :class:`Tencentcloud::Databuddy.v20260715.models.YamlOpRsp`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = YamlOpRsp.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
         end
       end
 

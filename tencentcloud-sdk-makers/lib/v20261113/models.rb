@@ -255,6 +255,50 @@ module TencentCloud
         end
       end
 
+      # BindKVNamespaceToProject请求参数结构体
+      class BindKVNamespaceToProjectRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param ProjectId: <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+        # @type ProjectId: String
+        # @param VarName: <p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>
+        # @type VarName: String
+
+        attr_accessor :ZoneId, :NamespaceId, :ProjectId, :VarName
+
+        def initialize(zoneid=nil, namespaceid=nil, projectid=nil, varname=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @ProjectId = projectid
+          @VarName = varname
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @ProjectId = params['ProjectId']
+          @VarName = params['VarName']
+        end
+      end
+
+      # BindKVNamespaceToProject返回参数结构体
+      class BindKVNamespaceToProjectResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # Blob 存储容量快照点
       class BlobStoragePoint < TencentCloud::Common::AbstractModel
         # @param SnapshotTime: <p>快照时间</p>
@@ -1211,6 +1255,47 @@ module TencentCloud
         end
       end
 
+      # CreateKVNamespace请求参数结构体
+      class CreateKVNamespaceRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param Name: <p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>
+        # @type Name: String
+
+        attr_accessor :ZoneId, :Name
+
+        def initialize(zoneid=nil, name=nil)
+          @ZoneId = zoneid
+          @Name = name
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @Name = params['Name']
+        end
+      end
+
+      # CreateKVNamespace返回参数结构体
+      class CreateKVNamespaceResponse < TencentCloud::Common::AbstractModel
+        # @param NamespaceId: <p>新创建命名空间的 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NamespaceId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :NamespaceId, :RequestId
+
+        def initialize(namespaceid=nil, requestid=nil)
+          @NamespaceId = namespaceid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @NamespaceId = params['NamespaceId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateProject请求参数结构体
       class CreateProjectRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -1773,6 +1858,82 @@ module TencentCloud
 
       # DeleteEventSubscriptions返回参数结构体
       class DeleteEventSubscriptionsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteKVNamespace请求参数结构体
+      class DeleteKVNamespaceRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+
+        attr_accessor :ZoneId, :NamespaceId
+
+        def initialize(zoneid=nil, namespaceid=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+        end
+      end
+
+      # DeleteKVNamespace返回参数结构体
+      class DeleteKVNamespaceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteKVRecord请求参数结构体
+      class DeleteKVRecordRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param Key: <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        # @type Key: String
+
+        attr_accessor :ZoneId, :NamespaceId, :Key
+
+        def initialize(zoneid=nil, namespaceid=nil, key=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @Key = key
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @Key = params['Key']
+        end
+      end
+
+      # DeleteKVRecord返回参数结构体
+      class DeleteKVRecordResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -3047,6 +3208,244 @@ module TencentCloud
         end
       end
 
+      # DescribeKVBindings请求参数结构体
+      class DescribeKVBindingsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param ProjectId: <p>精确筛选本站项目 ID，至少包含一个非空白字符</p>
+        # @type ProjectId: String
+        # @param Offset: <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+        # @type Limit: Integer
+
+        attr_accessor :ZoneId, :NamespaceId, :ProjectId, :Offset, :Limit
+
+        def initialize(zoneid=nil, namespaceid=nil, projectid=nil, offset=nil, limit=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @ProjectId = projectid
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @ProjectId = params['ProjectId']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeKVBindings返回参数结构体
+      class DescribeKVBindingsResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param Bindings: <p>本页的绑定列表；本页无结果时为空数组</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Bindings: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Bindings, :RequestId
+
+        def initialize(totalcount=nil, bindings=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Bindings = bindings
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Bindings'].nil?
+            @Bindings = []
+            params['Bindings'].each do |i|
+              kvbindingitem_tmp = KVBindingItem.new
+              kvbindingitem_tmp.deserialize(i)
+              @Bindings << kvbindingitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeKVKeys请求参数结构体
+      class DescribeKVKeysRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param Prefix: <p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        # @type Prefix: String
+        # @param Cursor: <p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>
+        # @type Cursor: String
+        # @param Limit: <p>每页最多返回的键数；省略时为 20；范围 1–1000</p>
+        # @type Limit: Integer
+
+        attr_accessor :ZoneId, :NamespaceId, :Prefix, :Cursor, :Limit
+
+        def initialize(zoneid=nil, namespaceid=nil, prefix=nil, cursor=nil, limit=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @Prefix = prefix
+          @Cursor = cursor
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @Prefix = params['Prefix']
+          @Cursor = params['Cursor']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeKVKeys返回参数结构体
+      class DescribeKVKeysResponse < TencentCloud::Common::AbstractModel
+        # @param Keys: <p>匹配的键名列表，不含值；没有匹配项时为空数组</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Keys: Array
+        # @param NextCursor: <p>还有下一页时，作为下次请求的 Cursor 原样传入；末页为空字符串</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NextCursor: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Keys, :NextCursor, :RequestId
+
+        def initialize(keys=nil, nextcursor=nil, requestid=nil)
+          @Keys = keys
+          @NextCursor = nextcursor
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Keys = params['Keys']
+          @NextCursor = params['NextCursor']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeKVNamespaces请求参数结构体
+      class DescribeKVNamespacesRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param Name: <p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>
+        # @type Name: String
+        # @param Offset: <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+        # @type Limit: Integer
+
+        attr_accessor :ZoneId, :NamespaceId, :Name, :Offset, :Limit
+
+        def initialize(zoneid=nil, namespaceid=nil, name=nil, offset=nil, limit=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @Name = name
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @Name = params['Name']
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # DescribeKVNamespaces返回参数结构体
+      class DescribeKVNamespacesResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TotalCount: Integer
+        # @param Namespaces: <p>本页的命名空间列表；本页无结果时为空数组</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Namespaces: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Namespaces, :RequestId
+
+        def initialize(totalcount=nil, namespaces=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Namespaces = namespaces
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Namespaces'].nil?
+            @Namespaces = []
+            params['Namespaces'].each do |i|
+              kvnamespaceitem_tmp = KVNamespaceItem.new
+              kvnamespaceitem_tmp.deserialize(i)
+              @Namespaces << kvnamespaceitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeKVRecord请求参数结构体
+      class DescribeKVRecordRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param Key: <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        # @type Key: String
+
+        attr_accessor :ZoneId, :NamespaceId, :Key
+
+        def initialize(zoneid=nil, namespaceid=nil, key=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @Key = key
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @Key = params['Key']
+        end
+      end
+
+      # DescribeKVRecord返回参数结构体
+      class DescribeKVRecordResponse < TencentCloud::Common::AbstractModel
+        # @param Found: <p>键存在时为 true；仅在已确认该键不存在时为 false</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Found: Boolean
+        # @param Value: <p>键存在时为文本，空文本也算命中；仅在已确认缺键时为 null</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Value: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Found, :Value, :RequestId
+
+        def initialize(found=nil, value=nil, requestid=nil)
+          @Found = found
+          @Value = value
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Found = params['Found']
+          @Value = params['Value']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeProjectDatabases请求参数结构体
       class DescribeProjectDatabasesRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
@@ -4042,6 +4441,55 @@ module TencentCloud
         end
       end
 
+      # KV 命名空间与项目的绑定关系
+      class KVBindingItem < TencentCloud::Common::AbstractModel
+        # @param NamespaceId: <p>命名空间 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NamespaceId: String
+        # @param ProjectId: <p>项目 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProjectId: String
+        # @param VarName: <p>项目中绑定此命名空间的变量名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VarName: String
+
+        attr_accessor :NamespaceId, :ProjectId, :VarName
+
+        def initialize(namespaceid=nil, projectid=nil, varname=nil)
+          @NamespaceId = namespaceid
+          @ProjectId = projectid
+          @VarName = varname
+        end
+
+        def deserialize(params)
+          @NamespaceId = params['NamespaceId']
+          @ProjectId = params['ProjectId']
+          @VarName = params['VarName']
+        end
+      end
+
+      # KV 命名空间元数据
+      class KVNamespaceItem < TencentCloud::Common::AbstractModel
+        # @param NamespaceId: <p>命名空间 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NamespaceId: String
+        # @param Name: <p>命名空间名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+
+        attr_accessor :NamespaceId, :Name
+
+        def initialize(namespaceid=nil, name=nil)
+          @NamespaceId = namespaceid
+          @Name = name
+        end
+
+        def deserialize(params)
+          @NamespaceId = params['NamespaceId']
+          @Name = params['Name']
+        end
+      end
+
       # L7 或边缘函数时序数据块
       class L7AnalysisDataItem < TencentCloud::Common::AbstractModel
         # @param TypeValue: <p>各指标时序数据列表</p>
@@ -4881,6 +5329,50 @@ module TencentCloud
         end
       end
 
+      # PutKVRecord请求参数结构体
+      class PutKVRecordRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param Key: <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        # @type Key: String
+        # @param Value: <p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>
+        # @type Value: String
+
+        attr_accessor :ZoneId, :NamespaceId, :Key, :Value
+
+        def initialize(zoneid=nil, namespaceid=nil, key=nil, value=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @Key = key
+          @Value = value
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @Key = params['Key']
+          @Value = params['Value']
+        end
+      end
+
+      # PutKVRecord返回参数结构体
+      class PutKVRecordResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 项目部署地域
       class Regions < TencentCloud::Common::AbstractModel
         # @param Mainland: <p>中国大陆地域</p>
@@ -5203,6 +5695,46 @@ module TencentCloud
           @BindingId = params['BindingId']
           @DatabaseId = params['DatabaseId']
           @ProjectId = params['ProjectId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # UnbindKVNamespaceFromProject请求参数结构体
+      class UnbindKVNamespaceFromProjectRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        # @type NamespaceId: String
+        # @param ProjectId: <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+        # @type ProjectId: String
+
+        attr_accessor :ZoneId, :NamespaceId, :ProjectId
+
+        def initialize(zoneid=nil, namespaceid=nil, projectid=nil)
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @ProjectId = projectid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @ProjectId = params['ProjectId']
+        end
+      end
+
+      # UnbindKVNamespaceFromProject返回参数结构体
+      class UnbindKVNamespaceFromProjectResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end

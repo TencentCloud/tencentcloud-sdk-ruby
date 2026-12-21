@@ -277,7 +277,7 @@ module TencentCloud
         # @type GlobalAcceleratorId: String
         # @param ListenerId: <p>监听器ID。</p>
         # @type ListenerId: String
-        # @param Host: <p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>
+        # @param Host: <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>
         # @type Host: String
 
         attr_accessor :GlobalAcceleratorId, :ListenerId, :Host
@@ -333,9 +333,9 @@ module TencentCloud
         # @type RuleActions: Array
         # @param OriginHeaders: <p>回源Header信息。</p><p>数组长度最大不能超过5。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
         # @type OriginHeaders: Array
-        # @param EnableOriginSni: <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+        # @param EnableOriginSni: <p>是否开启回源sni。</p><p>默认值：True</p>
         # @type EnableOriginSni: Boolean
-        # @param OriginSni: <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+        # @param OriginSni: <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
         # @type OriginSni: String
         # @param OriginHost: <p>回源host。</p><p>入参限制：长度不超过80。</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
         # @type OriginHost: String
@@ -601,7 +601,7 @@ module TencentCloud
       class CreateGlobalAcceleratorRequest < TencentCloud::Common::AbstractModel
         # @param Name: <p>名称。</p><p>参数格式：以字母或中文开头，长度 2–128 个字符，支持字母、数字、中文、. - _</p>
         # @type Name: String
-        # @param InstanceChargeType: <p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>
+        # @param InstanceChargeType: <p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>
         # @type InstanceChargeType: String
         # @param Description: <p>描述信息。</p><p>参数格式：最大长度不超过100 个字符。</p>
         # @type Description: String
@@ -718,15 +718,15 @@ module TencentCloud
         # @type PortRanges: :class:`Tencentcloud::Ga2.v20250115.models.PortRanges`
         # @param Description: <p>描述信息，最大长度不能超过100个字符。</p>
         # @type Description: String
-        # @param ListenerType: <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>
+        # @param ListenerType: <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>
         # @type ListenerType: String
-        # @param Protocol: <p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>
+        # @param Protocol: <p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>
         # @type Protocol: String
         # @param IdleTimeout: <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，默认值为15，支持范围为1-60；<br>2、TCP监听器，默认值为900，支持范围为10-900；<br>3、UDP监听器，默认值为20，支持范围为10-20；</p>
         # @type IdleTimeout: Integer
         # @param GetRealIpType: <p>四层获取源IP方式。</p><p>枚举值：</p><ul><li>TOA： TOA</li><li>ProxyProtocol： ProxyProtocol</li><li>ProxyProtocolV2： ProxyProtocolV2</li></ul><p>需要开启四层获取源IP方式，才填写此参数。</p>
         # @type GetRealIpType: String
-        # @param ClientAffinity: <p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>
+        # @param ClientAffinity: <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>
         # @type ClientAffinity: String
         # @param RequestTimeout: <p>请求超时时间。</p><p>取值范围：[1, 180]</p><p>默认值：60</p><p>当HTTPS监听器时才可配置此参数。</p>
         # @type RequestTimeout: Integer
@@ -1423,9 +1423,9 @@ module TencentCloud
       class DescribeEndpointGroupsRequest < TencentCloud::Common::AbstractModel
         # @param GlobalAcceleratorId: <p>全球加速实例ID。</p>
         # @type GlobalAcceleratorId: String
-        # @param Offset: <p>偏移量，默认为0。</p>
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
         # @type Offset: Integer
-        # @param Limit: <p>返回数量，默认为10，最大值为10。</p>
+        # @param Limit: <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
         # @type Limit: Integer
         # @param Filters: <p>过滤条件。  endpoint-group-id- String -（过滤条件）终端节点组实例ID。endpoint-group-type- String -（过滤条件）终端节点组实例类型。listener-id- String -（过滤条件）监听器实例ID。endpoint-group-name- String -（过滤条件）终端节点组名称。</p>
         # @type Filters: Array
@@ -1491,9 +1491,9 @@ module TencentCloud
         # @type GlobalAcceleratorId: String
         # @param ListenerId: <p>监听器ID。</p>
         # @type ListenerId: String
-        # @param Offset: <p>偏移量，默认为0。</p>
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
         # @type Offset: Integer
-        # @param Limit: <p>返回数量，默认为20，最大值为200。</p>
+        # @param Limit: <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
         # @type Limit: Integer
         # @param Filters: <p>过滤条件。<li>forwarding-policy-id - String -（过滤条件）策略ID。</li></p>
         # @type Filters: Array
@@ -1563,9 +1563,9 @@ module TencentCloud
         # @type ListenerId: String
         # @param ForwardingPolicyId: <p>七层转发规则ID。</p>
         # @type ForwardingPolicyId: String
-        # @param Offset: <p>偏移量，默认为0。</p>
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
         # @type Offset: Integer
-        # @param Limit: <p>返回数量，默认为20，最大值为200。</p>
+        # @param Limit: <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
         # @type Limit: Integer
         # @param Filters: <p>过滤条件。<li>forwarding-rule-id - String -（过滤条件）规则ID。</li></p>
         # @type Filters: Array
@@ -1699,9 +1699,9 @@ module TencentCloud
       class DescribeGlobalAcceleratorAclPoliciesRequest < TencentCloud::Common::AbstractModel
         # @param GlobalAcceleratorId: <p>全球加速实例ID。</p>
         # @type GlobalAcceleratorId: String
-        # @param Offset: <p>偏移量。默认值为0。</p>
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
         # @type Offset: Integer
-        # @param Limit: <p>返回数量，默认值为20，最大值为200。</p>
+        # @param Limit: <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
         # @type Limit: String
 
         attr_accessor :GlobalAcceleratorId, :Offset, :Limit
@@ -1754,9 +1754,9 @@ module TencentCloud
       class DescribeGlobalAcceleratorAclRulesRequest < TencentCloud::Common::AbstractModel
         # @param GlobalAcceleratorAclPolicyId: <p>访问控制策略ID。</p>
         # @type GlobalAcceleratorAclPolicyId: String
-        # @param Offset: <p>偏移量，默认为0。</p>
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
         # @type Offset: Integer
-        # @param Limit: <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
+        # @param Limit: <p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         # @type Limit: Integer
         # @param Filters: <p>过滤条件。<li>global-accelerator-acl-rule-id - String -（过滤条件）ACL规则ID。</li></p>
         # @type Filters: Array
@@ -1818,7 +1818,7 @@ module TencentCloud
 
       # DescribeGlobalAccelerators请求参数结构体
       class DescribeGlobalAcceleratorsRequest < TencentCloud::Common::AbstractModel
-        # @param Offset: <p>偏移量，默认为0。</p>
+        # @param Offset: <p>偏移量。</p><p>默认值：0</p>
         # @type Offset: Integer
         # @param Limit: <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         # @type Limit: Integer
@@ -1882,7 +1882,7 @@ module TencentCloud
       class DescribeListenersRequest < TencentCloud::Common::AbstractModel
         # @param GlobalAcceleratorId: <p>全球加速实例ID。</p>
         # @type GlobalAcceleratorId: String
-        # @param Offset: <p>偏移量，默认为0。</p>
+        # @param Offset: <p>偏移量</p><p>默认值：0</p>
         # @type Offset: Integer
         # @param Limit: <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         # @type Limit: Integer
@@ -1981,8 +1981,44 @@ module TencentCloud
       end
 
       # 终端节点配置
+      class EndpointConfigurationInfo < TencentCloud::Common::AbstractModel
+        # @param EndpointType: <p>终端节点服务类型。</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名。</li><li>CustomPublicIp： 自定义公网IP。</li><li>VpcPrivateIp： 自定义私网IP。</li><li>CVM： 云服务器。</li><li>ENI： 弹性网卡。</li><li>CLB： 负载均衡。</li><li>COS： 对象存储。</li></ul>
+        # @type EndpointType: String
+        # @param EndpointService: <p>域名。</p>
+        # @type EndpointService: String
+        # @param Weight: <p>权重。</p>
+        # @type Weight: Integer
+        # @param EndpointPrivateAddress: <p>内网IP地址/域名</p>
+        # @type EndpointPrivateAddress: String
+        # @param VpcId: <p>VPC实例ID</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>VPC子网ID</p>
+        # @type SubnetId: String
+
+        attr_accessor :EndpointType, :EndpointService, :Weight, :EndpointPrivateAddress, :VpcId, :SubnetId
+
+        def initialize(endpointtype=nil, endpointservice=nil, weight=nil, endpointprivateaddress=nil, vpcid=nil, subnetid=nil)
+          @EndpointType = endpointtype
+          @EndpointService = endpointservice
+          @Weight = weight
+          @EndpointPrivateAddress = endpointprivateaddress
+          @VpcId = vpcid
+          @SubnetId = subnetid
+        end
+
+        def deserialize(params)
+          @EndpointType = params['EndpointType']
+          @EndpointService = params['EndpointService']
+          @Weight = params['Weight']
+          @EndpointPrivateAddress = params['EndpointPrivateAddress']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+        end
+      end
+
+      # 终端节点配置
       class EndpointConfigurations < TencentCloud::Common::AbstractModel
-        # @param EndpointType: <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+        # @param EndpointType: <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
         # @type EndpointType: String
         # @param EndpointService: <p>域名。</p>
         # @type EndpointService: String
@@ -2091,9 +2127,9 @@ module TencentCloud
           unless params['EndpointConfigurations'].nil?
             @EndpointConfigurations = []
             params['EndpointConfigurations'].each do |i|
-              endpointconfigurations_tmp = EndpointConfigurations.new
-              endpointconfigurations_tmp.deserialize(i)
-              @EndpointConfigurations << endpointconfigurations_tmp
+              endpointconfigurationinfo_tmp = EndpointConfigurationInfo.new
+              endpointconfigurationinfo_tmp.deserialize(i)
+              @EndpointConfigurations << endpointconfigurationinfo_tmp
             end
           end
           @CheckType = params['CheckType']
@@ -2338,7 +2374,7 @@ module TencentCloud
         # @type EnableOriginSni: Boolean
         # @param OriginSni: <p>回源Sni。</p>
         # @type OriginSni: String
-        # @param OriginHeaders: <p>回源Herder信息。</p>
+        # @param OriginHeaders: <p>回源Header信息。</p>
         # @type OriginHeaders: Array
         # @param OriginHost: <p>回源Host。</p>
         # @type OriginHost: String
@@ -2350,9 +2386,9 @@ module TencentCloud
         # @type ForwardingPolicyId: String
         # @param ForwardingRuleId: <p>七层转发规则ID。</p>
         # @type ForwardingRuleId: String
-        # @param HideResponseHeaders: <p>源站响应头</p>
+        # @param HideResponseHeaders: <p>删除源站响应头</p>
         # @type HideResponseHeaders: Array
-        # @param ResponseHeaders: <p>删除源站响应头</p>
+        # @param ResponseHeaders: <p>源站响应头</p>
         # @type ResponseHeaders: Array
 
         attr_accessor :RuleCondition, :RuleAction, :EnableOriginSni, :OriginSni, :OriginHeaders, :OriginHost, :GlobalAcceleratorId, :ListenerId, :ForwardingPolicyId, :ForwardingRuleId, :HideResponseHeaders, :ResponseHeaders
@@ -2568,10 +2604,12 @@ module TencentCloud
         # @type CrossBorderType: String
         # @param TagSet: <p>标签信息。</p>
         # @type TagSet: Array
+        # @param WafProtectRegionType: <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+        # @type WafProtectRegionType: Array
 
-        attr_accessor :GlobalAcceleratorId, :Name, :Description, :CreateTime, :State, :InstanceChargeType, :DdosId, :ListenerCounts, :AcceleratorAreaCounts, :Status, :Cname, :CrossBorderType, :TagSet
+        attr_accessor :GlobalAcceleratorId, :Name, :Description, :CreateTime, :State, :InstanceChargeType, :DdosId, :ListenerCounts, :AcceleratorAreaCounts, :Status, :Cname, :CrossBorderType, :TagSet, :WafProtectRegionType
 
-        def initialize(globalacceleratorid=nil, name=nil, description=nil, createtime=nil, state=nil, instancechargetype=nil, ddosid=nil, listenercounts=nil, acceleratorareacounts=nil, status=nil, cname=nil, crossbordertype=nil, tagset=nil)
+        def initialize(globalacceleratorid=nil, name=nil, description=nil, createtime=nil, state=nil, instancechargetype=nil, ddosid=nil, listenercounts=nil, acceleratorareacounts=nil, status=nil, cname=nil, crossbordertype=nil, tagset=nil, wafprotectregiontype=nil)
           @GlobalAcceleratorId = globalacceleratorid
           @Name = name
           @Description = description
@@ -2585,6 +2623,7 @@ module TencentCloud
           @Cname = cname
           @CrossBorderType = crossbordertype
           @TagSet = tagset
+          @WafProtectRegionType = wafprotectregiontype
         end
 
         def deserialize(params)
@@ -2608,6 +2647,7 @@ module TencentCloud
               @TagSet << tag_tmp
             end
           end
+          @WafProtectRegionType = params['WafProtectRegionType']
         end
       end
 
@@ -3019,7 +3059,7 @@ module TencentCloud
         # @type ListenerId: String
         # @param ForwardingPolicyId: <p>策略ID。</p>
         # @type ForwardingPolicyId: String
-        # @param Host: <p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p>
+        # @param Host: <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>
         # @type Host: String
 
         attr_accessor :GlobalAcceleratorId, :ListenerId, :ForwardingPolicyId, :Host
@@ -3398,7 +3438,7 @@ module TencentCloud
         # @type Description: String
         # @param IdleTimeout: <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，支持范围为1-60；2、TCP监听器，支持范围为10-900；3、UDP监听器，支持范围为10-20；</p>
         # @type IdleTimeout: Integer
-        # @param ClientAffinity: <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>
+        # @param ClientAffinity: <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>
         # @type ClientAffinity: String
         # @param ClientAffinityTime: <p>会话保持时间。</p><p>取值范围：[60, 3600]</p>
         # @type ClientAffinityTime: Integer
@@ -3637,22 +3677,24 @@ module TencentCloud
       # 七层转发规则条件信息
       class RuleCondition < TencentCloud::Common::AbstractModel
         # @param RuleConditionType: <p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>
-        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RuleConditionType: String
-        # @param RuleConditionValue: <p>七层转发规则条件值</p><p>参数格式：格式必须满足正则表达：^[a-zA-Z0-9_.-/]{1,80}$</p><p>数组长度不能超过1。</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param RuleConditionValue: <p>七层转发规则条件值</p><p>参数格式：当 PathMatchType 为 LEGACY 时，只允许大小写字母、数字及 $ - _ . + / &amp; ~ @ : 单引号；当 PathMatchType 为 REGEX 或 REGEX_IGNORE_CASE 时，为 PCRE 兼容的正则表达式（不带 ~ 前缀），只允许大小写字母、数字及 . - _ / = ? ~ ^ * $ : ( ) [ ] + | ! &amp; 单引号 @ 反斜杠；</p><p>入参限制：数组长度不能超过1</p>
         # @type RuleConditionValue: Array
+        # @param PathMatchType: <p>七层转发规则路径匹配类型</p><p>枚举值：</p><ul><li>LEGACY： 精确匹配</li><li>REGEX： 正则匹配（区分大小写）</li><li>REGEX_IGNORE_CASE： 正则匹配（不区分大小写）</li></ul><p>默认值：LEGACY</p>
+        # @type PathMatchType: String
 
-        attr_accessor :RuleConditionType, :RuleConditionValue
+        attr_accessor :RuleConditionType, :RuleConditionValue, :PathMatchType
 
-        def initialize(ruleconditiontype=nil, ruleconditionvalue=nil)
+        def initialize(ruleconditiontype=nil, ruleconditionvalue=nil, pathmatchtype=nil)
           @RuleConditionType = ruleconditiontype
           @RuleConditionValue = ruleconditionvalue
+          @PathMatchType = pathmatchtype
         end
 
         def deserialize(params)
           @RuleConditionType = params['RuleConditionType']
           @RuleConditionValue = params['RuleConditionValue']
+          @PathMatchType = params['PathMatchType']
         end
       end
 

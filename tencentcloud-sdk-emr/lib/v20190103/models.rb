@@ -15962,6 +15962,8 @@ module TencentCloud
         # @type SubnetId: String
         # @param ScaleOutServiceConfGroupsInfo: <p>扩容指定配置组</p>
         # @type ScaleOutServiceConfGroupsInfo: Array
+        # @param FromSharedResourceId: <p>从指定共享资源池扩容</p>
+        # @type FromSharedResourceId: String
         # @param NodeMarks: <p>节点标记信息，当前只提供给tf平台使用</p>
         # @type NodeMarks: :class:`Tencentcloud::Emr.v20190103.models.NodeMark`
         # @param WarehouseName: <p>扩容指定计算组名称</p>
@@ -15969,9 +15971,9 @@ module TencentCloud
         # @param PartitionNumber: <p>分区置放群组分区</p>
         # @type PartitionNumber: Integer
 
-        attr_accessor :InstanceChargeType, :InstanceId, :ScaleOutNodeConfig, :ClientToken, :InstanceChargePrepaid, :ScriptBootstrapActionConfig, :SoftDeployInfo, :ServiceNodeInfo, :DisasterRecoverGroupIds, :Tags, :HardwareSourceType, :PodSpecInfo, :ClickHouseClusterName, :ClickHouseClusterType, :YarnNodeLabel, :EnableStartServiceFlag, :ResourceSpec, :Zone, :SubnetId, :ScaleOutServiceConfGroupsInfo, :NodeMarks, :WarehouseName, :PartitionNumber
+        attr_accessor :InstanceChargeType, :InstanceId, :ScaleOutNodeConfig, :ClientToken, :InstanceChargePrepaid, :ScriptBootstrapActionConfig, :SoftDeployInfo, :ServiceNodeInfo, :DisasterRecoverGroupIds, :Tags, :HardwareSourceType, :PodSpecInfo, :ClickHouseClusterName, :ClickHouseClusterType, :YarnNodeLabel, :EnableStartServiceFlag, :ResourceSpec, :Zone, :SubnetId, :ScaleOutServiceConfGroupsInfo, :FromSharedResourceId, :NodeMarks, :WarehouseName, :PartitionNumber
 
-        def initialize(instancechargetype=nil, instanceid=nil, scaleoutnodeconfig=nil, clienttoken=nil, instancechargeprepaid=nil, scriptbootstrapactionconfig=nil, softdeployinfo=nil, servicenodeinfo=nil, disasterrecovergroupids=nil, tags=nil, hardwaresourcetype=nil, podspecinfo=nil, clickhouseclustername=nil, clickhouseclustertype=nil, yarnnodelabel=nil, enablestartserviceflag=nil, resourcespec=nil, zone=nil, subnetid=nil, scaleoutserviceconfgroupsinfo=nil, nodemarks=nil, warehousename=nil, partitionnumber=nil)
+        def initialize(instancechargetype=nil, instanceid=nil, scaleoutnodeconfig=nil, clienttoken=nil, instancechargeprepaid=nil, scriptbootstrapactionconfig=nil, softdeployinfo=nil, servicenodeinfo=nil, disasterrecovergroupids=nil, tags=nil, hardwaresourcetype=nil, podspecinfo=nil, clickhouseclustername=nil, clickhouseclustertype=nil, yarnnodelabel=nil, enablestartserviceflag=nil, resourcespec=nil, zone=nil, subnetid=nil, scaleoutserviceconfgroupsinfo=nil, fromsharedresourceid=nil, nodemarks=nil, warehousename=nil, partitionnumber=nil)
           @InstanceChargeType = instancechargetype
           @InstanceId = instanceid
           @ScaleOutNodeConfig = scaleoutnodeconfig
@@ -15992,6 +15994,7 @@ module TencentCloud
           @Zone = zone
           @SubnetId = subnetid
           @ScaleOutServiceConfGroupsInfo = scaleoutserviceconfgroupsinfo
+          @FromSharedResourceId = fromsharedresourceid
           @NodeMarks = nodemarks
           @WarehouseName = warehousename
           @PartitionNumber = partitionnumber
@@ -16051,6 +16054,7 @@ module TencentCloud
               @ScaleOutServiceConfGroupsInfo << scaleoutserviceconfgroupsinfo_tmp
             end
           end
+          @FromSharedResourceId = params['FromSharedResourceId']
           unless params['NodeMarks'].nil?
             @NodeMarks = NodeMark.new
             @NodeMarks.deserialize(params['NodeMarks'])

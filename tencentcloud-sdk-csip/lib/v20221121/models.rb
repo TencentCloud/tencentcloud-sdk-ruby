@@ -56612,7 +56612,7 @@ module TencentCloud
         end
       end
 
-      # 镜像关联主机资产
+      # 镜像关联容器资产
       class ImageAssociatedContainer < TencentCloud::Common::AbstractModel
         # @param ContainerId: <p>容器id</p>
         # @type ContainerId: String
@@ -56640,10 +56640,12 @@ module TencentCloud
         # @type PodId: String
         # @param ClusterCaMd5: <p>集群唯一Id</p>
         # @type ClusterCaMd5: String
+        # @param ContainerStatus: <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+        # @type ContainerStatus: String
 
-        attr_accessor :ContainerId, :ContainerName, :PodName, :PodIp, :OwnerAccountName, :OwnerAppId, :OwnerUin, :ClusterId, :ClusterName, :ClusterStatus, :Cmd, :PodId, :ClusterCaMd5
+        attr_accessor :ContainerId, :ContainerName, :PodName, :PodIp, :OwnerAccountName, :OwnerAppId, :OwnerUin, :ClusterId, :ClusterName, :ClusterStatus, :Cmd, :PodId, :ClusterCaMd5, :ContainerStatus
 
-        def initialize(containerid=nil, containername=nil, podname=nil, podip=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, clusterid=nil, clustername=nil, clusterstatus=nil, cmd=nil, podid=nil, clustercamd5=nil)
+        def initialize(containerid=nil, containername=nil, podname=nil, podip=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, clusterid=nil, clustername=nil, clusterstatus=nil, cmd=nil, podid=nil, clustercamd5=nil, containerstatus=nil)
           @ContainerId = containerid
           @ContainerName = containername
           @PodName = podname
@@ -56657,6 +56659,7 @@ module TencentCloud
           @Cmd = cmd
           @PodId = podid
           @ClusterCaMd5 = clustercamd5
+          @ContainerStatus = containerstatus
         end
 
         def deserialize(params)
@@ -56673,6 +56676,7 @@ module TencentCloud
           @Cmd = params['Cmd']
           @PodId = params['PodId']
           @ClusterCaMd5 = params['ClusterCaMd5']
+          @ContainerStatus = params['ContainerStatus']
         end
       end
 

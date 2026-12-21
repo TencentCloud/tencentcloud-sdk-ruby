@@ -2979,19 +2979,23 @@ module TencentCloud
         # @type CertText: String
         # @param VerifyCertText: <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
         # @type VerifyCertText: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :CertName, :CertText, :VerifyCertText
+        attr_accessor :CertName, :CertText, :VerifyCertText, :InstanceId
 
-        def initialize(certname=nil, certtext=nil, verifycerttext=nil)
+        def initialize(certname=nil, certtext=nil, verifycerttext=nil, instanceid=nil)
           @CertName = certname
           @CertText = certtext
           @VerifyCertText = verifycerttext
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @CertName = params['CertName']
           @CertText = params['CertText']
           @VerifyCertText = params['VerifyCertText']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -4545,15 +4549,19 @@ module TencentCloud
       class DeletePrivateCARequest < TencentCloud::Common::AbstractModel
         # @param CertName: <p>证书名称。</p>
         # @type CertName: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :CertName
+        attr_accessor :CertName, :InstanceId
 
-        def initialize(certname=nil)
+        def initialize(certname=nil, instanceid=nil)
           @CertName = certname
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @CertName = params['CertName']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -4577,15 +4585,19 @@ module TencentCloud
       class DeleteProductPrivateCARequest < TencentCloud::Common::AbstractModel
         # @param ProductId: <p>产品ID</p>
         # @type ProductId: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :ProductId
+        attr_accessor :ProductId, :InstanceId
 
-        def initialize(productid=nil)
+        def initialize(productid=nil, instanceid=nil)
           @ProductId = productid
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @ProductId = params['ProductId']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -8009,19 +8021,23 @@ module TencentCloud
         # @type Offset: Integer
         # @param Limit: <p>单次返回的数量。</p><p>取值范围：[1, 200]</p>
         # @type Limit: Integer
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :CertName, :Offset, :Limit
+        attr_accessor :CertName, :Offset, :Limit, :InstanceId
 
-        def initialize(certname=nil, offset=nil, limit=nil)
+        def initialize(certname=nil, offset=nil, limit=nil, instanceid=nil)
           @CertName = certname
           @Offset = offset
           @Limit = limit
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @CertName = params['CertName']
           @Offset = params['Offset']
           @Limit = params['Limit']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -8056,15 +8072,19 @@ module TencentCloud
       class DescribePrivateCARequest < TencentCloud::Common::AbstractModel
         # @param CertName: <p>证书名称。</p>
         # @type CertName: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :CertName
+        attr_accessor :CertName, :InstanceId
 
-        def initialize(certname=nil)
+        def initialize(certname=nil, instanceid=nil)
           @CertName = certname
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @CertName = params['CertName']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -8093,12 +8113,17 @@ module TencentCloud
 
       # DescribePrivateCAs请求参数结构体
       class DescribePrivateCAsRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
+        attr_accessor :InstanceId
 
-        def initialize()
+        def initialize(instanceid=nil)
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -8133,15 +8158,19 @@ module TencentCloud
       class DescribeProductCARequest < TencentCloud::Common::AbstractModel
         # @param ProductId: <p>产品ID。</p>
         # @type ProductId: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :ProductId
+        attr_accessor :ProductId, :InstanceId
 
-        def initialize(productid=nil)
+        def initialize(productid=nil, instanceid=nil)
           @ProductId = productid
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @ProductId = params['ProductId']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -12128,69 +12157,69 @@ module TencentCloud
         # @type ProductId: String
         # @param DeviceName: <p>设备名称</p>
         # @type DeviceName: String
-        # @param Query: <p>自然语言查询</p>
+        # @param Query: <p>用户输入的自然语言检索文本</p>
         # @type Query: String
-        # @param SummaryLang: <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
-        # @type SummaryLang: String
-        # @param ChannelId: <p>通道ID</p>
-        # @type ChannelId: Integer
-        # @param EnableSummary: <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
+        # @param EnableSummary: <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
         # @type EnableSummary: Boolean
-        # @param StartTimeMs: <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-        # @type StartTimeMs: Integer
-        # @param EndTimeMs: <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-        # @type EndTimeMs: Integer
-        # @param TimeZone: <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-        # @type TimeZone: String
-        # @param SearchMode: <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
+        # @param SummaryLang: <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
+        # @type SummaryLang: String
+        # @param SearchMode: <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
         # @type SearchMode: Integer
-        # @param Limit: <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-        # @type Limit: Integer
-        # @param VectorSearchRadius: <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
-        # @type VectorSearchRadius: Float
-        # @param VectorSearchTopK: <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
-        # @type VectorSearchTopK: Integer
-        # @param Order: <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
+        # @param TimeZone: <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+        # @type TimeZone: String
+        # @param StartTimeMs: <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+        # @type StartTimeMs: Integer
+        # @param EndTimeMs: <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+        # @type EndTimeMs: Integer
+        # @param Order: <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
         # @type Order: String
+        # @param Limit: <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+        # @type Limit: Integer
         # @param WithTaskInfo: <p>是否输出原始任务信息</p>
         # @type WithTaskInfo: Boolean
+        # @param ChannelId: <p>通道ID</p>
+        # @type ChannelId: Integer
+        # @param VectorSearchRadius: <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
+        # @type VectorSearchRadius: Float
+        # @param VectorSearchTopK: <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
+        # @type VectorSearchTopK: Integer
 
-        attr_accessor :ProductId, :DeviceName, :Query, :SummaryLang, :ChannelId, :EnableSummary, :StartTimeMs, :EndTimeMs, :TimeZone, :SearchMode, :Limit, :VectorSearchRadius, :VectorSearchTopK, :Order, :WithTaskInfo
+        attr_accessor :ProductId, :DeviceName, :Query, :EnableSummary, :SummaryLang, :SearchMode, :TimeZone, :StartTimeMs, :EndTimeMs, :Order, :Limit, :WithTaskInfo, :ChannelId, :VectorSearchRadius, :VectorSearchTopK
 
-        def initialize(productid=nil, devicename=nil, query=nil, summarylang=nil, channelid=nil, enablesummary=nil, starttimems=nil, endtimems=nil, timezone=nil, searchmode=nil, limit=nil, vectorsearchradius=nil, vectorsearchtopk=nil, order=nil, withtaskinfo=nil)
+        def initialize(productid=nil, devicename=nil, query=nil, enablesummary=nil, summarylang=nil, searchmode=nil, timezone=nil, starttimems=nil, endtimems=nil, order=nil, limit=nil, withtaskinfo=nil, channelid=nil, vectorsearchradius=nil, vectorsearchtopk=nil)
           @ProductId = productid
           @DeviceName = devicename
           @Query = query
-          @SummaryLang = summarylang
-          @ChannelId = channelid
           @EnableSummary = enablesummary
+          @SummaryLang = summarylang
+          @SearchMode = searchmode
+          @TimeZone = timezone
           @StartTimeMs = starttimems
           @EndTimeMs = endtimems
-          @TimeZone = timezone
-          @SearchMode = searchmode
+          @Order = order
           @Limit = limit
+          @WithTaskInfo = withtaskinfo
+          @ChannelId = channelid
           @VectorSearchRadius = vectorsearchradius
           @VectorSearchTopK = vectorsearchtopk
-          @Order = order
-          @WithTaskInfo = withtaskinfo
         end
 
         def deserialize(params)
           @ProductId = params['ProductId']
           @DeviceName = params['DeviceName']
           @Query = params['Query']
-          @SummaryLang = params['SummaryLang']
-          @ChannelId = params['ChannelId']
           @EnableSummary = params['EnableSummary']
+          @SummaryLang = params['SummaryLang']
+          @SearchMode = params['SearchMode']
+          @TimeZone = params['TimeZone']
           @StartTimeMs = params['StartTimeMs']
           @EndTimeMs = params['EndTimeMs']
-          @TimeZone = params['TimeZone']
-          @SearchMode = params['SearchMode']
+          @Order = params['Order']
           @Limit = params['Limit']
+          @WithTaskInfo = params['WithTaskInfo']
+          @ChannelId = params['ChannelId']
           @VectorSearchRadius = params['VectorSearchRadius']
           @VectorSearchTopK = params['VectorSearchTopK']
-          @Order = params['Order']
-          @WithTaskInfo = params['WithTaskInfo']
         end
       end
 
@@ -19514,19 +19543,23 @@ module TencentCloud
         # @type CertText: String
         # @param VerifyCertText: <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
         # @type VerifyCertText: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :CertName, :CertText, :VerifyCertText
+        attr_accessor :CertName, :CertText, :VerifyCertText, :InstanceId
 
-        def initialize(certname=nil, certtext=nil, verifycerttext=nil)
+        def initialize(certname=nil, certtext=nil, verifycerttext=nil, instanceid=nil)
           @CertName = certname
           @CertText = certtext
           @VerifyCertText = verifycerttext
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @CertName = params['CertName']
           @CertText = params['CertText']
           @VerifyCertText = params['VerifyCertText']
+          @InstanceId = params['InstanceId']
         end
       end
 
@@ -19552,17 +19585,21 @@ module TencentCloud
         # @type ProductId: String
         # @param CertName: <p>证书名称，长度 1~32 个字符。</p>
         # @type CertName: String
+        # @param InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        # @type InstanceId: String
 
-        attr_accessor :ProductId, :CertName
+        attr_accessor :ProductId, :CertName, :InstanceId
 
-        def initialize(productid=nil, certname=nil)
+        def initialize(productid=nil, certname=nil, instanceid=nil)
           @ProductId = productid
           @CertName = certname
+          @InstanceId = instanceid
         end
 
         def deserialize(params)
           @ProductId = params['ProductId']
           @CertName = params['CertName']
+          @InstanceId = params['InstanceId']
         end
       end
 

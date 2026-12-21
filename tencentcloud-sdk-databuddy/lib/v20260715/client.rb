@@ -173,6 +173,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建计算资源
+
+        # @param request: Request instance for CreateCompute.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::CreateComputeRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::CreateComputeResponse`
+        def CreateCompute(request)
+          body = send_request('CreateCompute', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateComputeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 
         # @param request: Request instance for CreateConsoleGroup.
@@ -407,6 +431,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateSchemaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建语义实体（YAML格式）
+
+        # @param request: Request instance for CreateSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::CreateSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::CreateSemanticModelResponse`
+        def CreateSemanticModel(request)
+          body = send_request('CreateSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateSemanticModelResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1147,6 +1195,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = GetCatalogResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询计算资源详情
+
+        # @param request: Request instance for GetCompute.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::GetComputeRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::GetComputeResponse`
+        def GetCompute(request)
+          body = send_request('GetCompute', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetComputeResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2913,6 +2985,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 更新计算资源
+
+        # @param request: Request instance for UpdateCompute.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateComputeRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateComputeResponse`
+        def UpdateCompute(request)
+          body = send_request('UpdateCompute', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateComputeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 
         # @param request: Request instance for UpdateConsoleGroup.
@@ -3217,6 +3313,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = UpdateSchemaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新语义实体（YAML格式）
+
+        # @param request: Request instance for UpdateSemanticModel.
+        # @type request: :class:`Tencentcloud::databuddy::V20260715::UpdateSemanticModelRequest`
+        # @rtype: :class:`Tencentcloud::databuddy::V20260715::UpdateSemanticModelResponse`
+        def UpdateSemanticModel(request)
+          body = send_request('UpdateSemanticModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = UpdateSemanticModelResponse.new
             model.deserialize(response['Response'])
             model
           else

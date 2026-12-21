@@ -6141,8 +6141,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :Memory, :Volume, :OplogSize, :NodeNum, :ReplicateSetNum, :InMaintenance, :MongosMemory, :AddNodeList, :RemoveNodeList, :Cpu, :MachineCode, :ModifyShardList
         extend Gem::Deprecate
-        deprecate :OplogSize, :none, 2026, 10
-        deprecate :OplogSize=, :none, 2026, 10
+        deprecate :OplogSize, :none, 2026, 12
+        deprecate :OplogSize=, :none, 2026, 12
 
         def initialize(instanceid=nil, memory=nil, volume=nil, oplogsize=nil, nodenum=nil, replicatesetnum=nil, inmaintenance=nil, mongosmemory=nil, addnodelist=nil, removenodelist=nil, cpu=nil, machinecode=nil, modifyshardlist=nil)
           @InstanceId = instanceid

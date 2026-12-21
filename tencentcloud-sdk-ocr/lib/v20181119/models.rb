@@ -11957,10 +11957,12 @@ module TencentCloud
         # @type TaskType: Integer
         # @param EnableTableCellCoord: <p>是否输出单元格坐标。开启后，耗时会稍有增加。<br>默认值：false</p>
         # @type EnableTableCellCoord: Boolean
+        # @param MarkdownImageResponseType: <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+        # @type MarkdownImageResponseType: Integer
 
-        attr_accessor :FileType, :FileUrl, :FileBase64, :ResultType, :EnableSubImg, :FileStartPageNumber, :FileEndPageNumber, :TaskType, :EnableTableCellCoord
+        attr_accessor :FileType, :FileUrl, :FileBase64, :ResultType, :EnableSubImg, :FileStartPageNumber, :FileEndPageNumber, :TaskType, :EnableTableCellCoord, :MarkdownImageResponseType
 
-        def initialize(filetype=nil, fileurl=nil, filebase64=nil, resulttype=nil, enablesubimg=nil, filestartpagenumber=nil, fileendpagenumber=nil, tasktype=nil, enabletablecellcoord=nil)
+        def initialize(filetype=nil, fileurl=nil, filebase64=nil, resulttype=nil, enablesubimg=nil, filestartpagenumber=nil, fileendpagenumber=nil, tasktype=nil, enabletablecellcoord=nil, markdownimageresponsetype=nil)
           @FileType = filetype
           @FileUrl = fileurl
           @FileBase64 = filebase64
@@ -11970,6 +11972,7 @@ module TencentCloud
           @FileEndPageNumber = fileendpagenumber
           @TaskType = tasktype
           @EnableTableCellCoord = enabletablecellcoord
+          @MarkdownImageResponseType = markdownimageresponsetype
         end
 
         def deserialize(params)
@@ -11982,6 +11985,7 @@ module TencentCloud
           @FileEndPageNumber = params['FileEndPageNumber']
           @TaskType = params['TaskType']
           @EnableTableCellCoord = params['EnableTableCellCoord']
+          @MarkdownImageResponseType = params['MarkdownImageResponseType']
         end
       end
 

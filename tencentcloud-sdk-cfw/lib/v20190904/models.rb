@@ -129,89 +129,89 @@ module TencentCloud
 
       # 接入防火墙实例信息
       class AccessInstanceInfo < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
-        # @type InstanceId: String
-        # @param InstanceType: 实例类型VPC or DIRECTCONNECT等类型
-        # @type InstanceType: String
-        # @param InstanceRegion: 实例所在地域
-        # @type InstanceRegion: String
-        # @param AccessCidrMode: 接入防火墙的网段模式：0-不接入，1-接入实例关联的所有网段，2-接入用户自定义的网段
-        # @type AccessCidrMode: Integer
         # @param AccessCidrList: 接入防火墙的网段列表
         # @type AccessCidrList: Array
+        # @param AccessCidrMode: 接入防火墙的网段模式：0-不接入，1-接入实例关联的所有网段，2-接入用户自定义的网段
+        # @type AccessCidrMode: Integer
+        # @param InstanceId: 实例ID
+        # @type InstanceId: String
+        # @param InstanceRegion: 实例所在地域
+        # @type InstanceRegion: String
+        # @param InstanceType: 实例类型VPC or DIRECTCONNECT等类型
+        # @type InstanceType: String
 
-        attr_accessor :InstanceId, :InstanceType, :InstanceRegion, :AccessCidrMode, :AccessCidrList
+        attr_accessor :AccessCidrList, :AccessCidrMode, :InstanceId, :InstanceRegion, :InstanceType
 
-        def initialize(instanceid=nil, instancetype=nil, instanceregion=nil, accesscidrmode=nil, accesscidrlist=nil)
-          @InstanceId = instanceid
-          @InstanceType = instancetype
-          @InstanceRegion = instanceregion
-          @AccessCidrMode = accesscidrmode
+        def initialize(accesscidrlist=nil, accesscidrmode=nil, instanceid=nil, instanceregion=nil, instancetype=nil)
           @AccessCidrList = accesscidrlist
+          @AccessCidrMode = accesscidrmode
+          @InstanceId = instanceid
+          @InstanceRegion = instanceregion
+          @InstanceType = instancetype
         end
 
         def deserialize(params)
-          @InstanceId = params['InstanceId']
-          @InstanceType = params['InstanceType']
-          @InstanceRegion = params['InstanceRegion']
-          @AccessCidrMode = params['AccessCidrMode']
           @AccessCidrList = params['AccessCidrList']
+          @AccessCidrMode = params['AccessCidrMode']
+          @InstanceId = params['InstanceId']
+          @InstanceRegion = params['InstanceRegion']
+          @InstanceType = params['InstanceType']
         end
       end
 
       # ACL 地理位置支持地域数据
       class AclRegInfo < TencentCloud::Common::AbstractModel
-        # @param RegionCode: 地域KEY
-        # @type RegionCode: String
-        # @param RegionName: 地域名称
-        # @type RegionName: String
-        # @param Parent: 上级地域信息
-        # @type Parent: String
-        # @param ZhKey: 中文拼音首字母
-        # @type ZhKey: String
-        # @param EnKey: 英文首字母
-        # @type EnKey: String
         # @param Area: 是否为地区
         # @type Area: Integer
+        # @param EnKey: 英文首字母
+        # @type EnKey: String
+        # @param ForBypass: 是否支持旁路
+        # @type ForBypass: Integer
+        # @param ForNat: 是否支持NAT
+        # @type ForNat: Integer
+        # @param ForSerial: 是否支持串行
+        # @type ForSerial: Integer
         # @param IsCity: 是否为省份、城市
         # @type IsCity: Integer
         # @param Num: 序号
         # @type Num: Integer
-        # @param ForBypass: 是否支持旁路
-        # @type ForBypass: Integer
-        # @param ForSerial: 是否支持串行
-        # @type ForSerial: Integer
-        # @param ForNat: 是否支持NAT
-        # @type ForNat: Integer
+        # @param Parent: 上级地域信息
+        # @type Parent: String
+        # @param RegionCode: 地域KEY
+        # @type RegionCode: String
+        # @param RegionName: 地域名称
+        # @type RegionName: String
+        # @param ZhKey: 中文拼音首字母
+        # @type ZhKey: String
 
-        attr_accessor :RegionCode, :RegionName, :Parent, :ZhKey, :EnKey, :Area, :IsCity, :Num, :ForBypass, :ForSerial, :ForNat
+        attr_accessor :Area, :EnKey, :ForBypass, :ForNat, :ForSerial, :IsCity, :Num, :Parent, :RegionCode, :RegionName, :ZhKey
 
-        def initialize(regioncode=nil, regionname=nil, parent=nil, zhkey=nil, enkey=nil, area=nil, iscity=nil, num=nil, forbypass=nil, forserial=nil, fornat=nil)
-          @RegionCode = regioncode
-          @RegionName = regionname
-          @Parent = parent
-          @ZhKey = zhkey
-          @EnKey = enkey
+        def initialize(area=nil, enkey=nil, forbypass=nil, fornat=nil, forserial=nil, iscity=nil, num=nil, parent=nil, regioncode=nil, regionname=nil, zhkey=nil)
           @Area = area
+          @EnKey = enkey
+          @ForBypass = forbypass
+          @ForNat = fornat
+          @ForSerial = forserial
           @IsCity = iscity
           @Num = num
-          @ForBypass = forbypass
-          @ForSerial = forserial
-          @ForNat = fornat
+          @Parent = parent
+          @RegionCode = regioncode
+          @RegionName = regionname
+          @ZhKey = zhkey
         end
 
         def deserialize(params)
-          @RegionCode = params['RegionCode']
-          @RegionName = params['RegionName']
-          @Parent = params['Parent']
-          @ZhKey = params['ZhKey']
-          @EnKey = params['EnKey']
           @Area = params['Area']
+          @EnKey = params['EnKey']
+          @ForBypass = params['ForBypass']
+          @ForNat = params['ForNat']
+          @ForSerial = params['ForSerial']
           @IsCity = params['IsCity']
           @Num = params['Num']
-          @ForBypass = params['ForBypass']
-          @ForSerial = params['ForSerial']
-          @ForNat = params['ForNat']
+          @Parent = params['Parent']
+          @RegionCode = params['RegionCode']
+          @RegionName = params['RegionName']
+          @ZhKey = params['ZhKey']
         end
       end
 
@@ -635,169 +635,150 @@ module TencentCloud
 
       # 入侵防御放通封禁规则
       class BlockIgnoreRule < TencentCloud::Common::AbstractModel
-        # @param RuleType: 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
-        # @type RuleType: Integer
-        # @param Ioc: 规则ip或白名单内容
-        # @type Ioc: String
-        # @param IocName: 资产实例名称、自定义策略名称等
-        # @type IocName: String
-        # @param IocInfo: 白名单信息
-        # @type IocInfo: String
-        # @param Domain: 域名
-        # @type Domain: String
-        # @param IP: IP
-        # @type IP: String
-        # @param Level: 危险等级
-        # @type Level: String
-        # @param EventName: 来源事件名称
-        # @type EventName: String
+        # @param Action: 规则类型：1封禁，2放通
+        # @type Action: Integer
+        # @param Address: 地理位置
+        # @type Address: String
+        # @param Comment: 备注
+        # @type Comment: String
+        # @param Country: 国家
+        # @type Country: String
+        # @param CustomRule: 自定义规则细节
+        # @type CustomRule: :class:`Tencentcloud::Cfw.v20190904.models.CustomWhiteRule`
         # @param Direction: 方向：1入站，0出站
         # @type Direction: Integer
         # @param DirectionList: 所有方向聚合成字符串
         # @type DirectionList: String
-        # @param Protocol: 协议
-        # @type Protocol: String
-        # @param Address: 地理位置
-        # @type Address: String
-        # @param Action: 规则类型：1封禁，2放通
-        # @type Action: Integer
-        # @param StartTime: 规则生效开始时间
-        # @type StartTime: String
+        # @param Domain: 域名
+        # @type Domain: String
         # @param EndTime: 规则生效结束时间
         # @type EndTime: String
-        # @param IgnoreReason: 忽略原因
-        # @type IgnoreReason: String
-        # @param Source: 安全事件来源
-        # @type Source: String
-        # @param UniqueId: 规则id
-        # @type UniqueId: String
-        # @param MatchTimes: 规则命中次数
-        # @type MatchTimes: Integer
-        # @param Country: 国家
-        # @type Country: String
-        # @param Comment: 备注
-        # @type Comment: String
-        # @param LastHitTime: 上次命中时间
-        # @type LastHitTime: String
-        # @param CustomRule: 自定义规则细节
-        # @type CustomRule: :class:`Tencentcloud::Cfw.v20190904.models.CustomWhiteRule`
+        # @param EventName: 来源事件名称
+        # @type EventName: String
         # @param FwType: 1 border 2 nat 4 vpc 8 border-serial
         # @type FwType: Integer
+        # @param IP: IP
+        # @type IP: String
+        # @param IgnoreReason: 忽略原因
+        # @type IgnoreReason: String
+        # @param Ioc: 规则ip或白名单内容
+        # @type Ioc: String
+        # @param IocInfo: 白名单信息
+        # @type IocInfo: String
+        # @param IocName: 资产实例名称、自定义策略名称等
+        # @type IocName: String
+        # @param LastHitTime: 上次命中时间
+        # @type LastHitTime: String
+        # @param Level: 危险等级
+        # @type Level: String
+        # @param MatchTimes: 规则命中次数
+        # @type MatchTimes: Integer
+        # @param Protocol: 协议
+        # @type Protocol: String
+        # @param RuleType: 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+        # @type RuleType: Integer
+        # @param Source: 安全事件来源
+        # @type Source: String
+        # @param StartTime: 规则生效开始时间
+        # @type StartTime: String
+        # @param UniqueId: 规则id
+        # @type UniqueId: String
 
-        attr_accessor :RuleType, :Ioc, :IocName, :IocInfo, :Domain, :IP, :Level, :EventName, :Direction, :DirectionList, :Protocol, :Address, :Action, :StartTime, :EndTime, :IgnoreReason, :Source, :UniqueId, :MatchTimes, :Country, :Comment, :LastHitTime, :CustomRule, :FwType
+        attr_accessor :Action, :Address, :Comment, :Country, :CustomRule, :Direction, :DirectionList, :Domain, :EndTime, :EventName, :FwType, :IP, :IgnoreReason, :Ioc, :IocInfo, :IocName, :LastHitTime, :Level, :MatchTimes, :Protocol, :RuleType, :Source, :StartTime, :UniqueId
 
-        def initialize(ruletype=nil, ioc=nil, iocname=nil, iocinfo=nil, domain=nil, ip=nil, level=nil, eventname=nil, direction=nil, directionlist=nil, protocol=nil, address=nil, action=nil, starttime=nil, endtime=nil, ignorereason=nil, source=nil, uniqueid=nil, matchtimes=nil, country=nil, comment=nil, lasthittime=nil, customrule=nil, fwtype=nil)
-          @RuleType = ruletype
-          @Ioc = ioc
-          @IocName = iocname
-          @IocInfo = iocinfo
-          @Domain = domain
-          @IP = ip
-          @Level = level
-          @EventName = eventname
+        def initialize(action=nil, address=nil, comment=nil, country=nil, customrule=nil, direction=nil, directionlist=nil, domain=nil, endtime=nil, eventname=nil, fwtype=nil, ip=nil, ignorereason=nil, ioc=nil, iocinfo=nil, iocname=nil, lasthittime=nil, level=nil, matchtimes=nil, protocol=nil, ruletype=nil, source=nil, starttime=nil, uniqueid=nil)
+          @Action = action
+          @Address = address
+          @Comment = comment
+          @Country = country
+          @CustomRule = customrule
           @Direction = direction
           @DirectionList = directionlist
-          @Protocol = protocol
-          @Address = address
-          @Action = action
-          @StartTime = starttime
+          @Domain = domain
           @EndTime = endtime
-          @IgnoreReason = ignorereason
-          @Source = source
-          @UniqueId = uniqueid
-          @MatchTimes = matchtimes
-          @Country = country
-          @Comment = comment
-          @LastHitTime = lasthittime
-          @CustomRule = customrule
+          @EventName = eventname
           @FwType = fwtype
+          @IP = ip
+          @IgnoreReason = ignorereason
+          @Ioc = ioc
+          @IocInfo = iocinfo
+          @IocName = iocname
+          @LastHitTime = lasthittime
+          @Level = level
+          @MatchTimes = matchtimes
+          @Protocol = protocol
+          @RuleType = ruletype
+          @Source = source
+          @StartTime = starttime
+          @UniqueId = uniqueid
         end
 
         def deserialize(params)
-          @RuleType = params['RuleType']
-          @Ioc = params['Ioc']
-          @IocName = params['IocName']
-          @IocInfo = params['IocInfo']
-          @Domain = params['Domain']
-          @IP = params['IP']
-          @Level = params['Level']
-          @EventName = params['EventName']
-          @Direction = params['Direction']
-          @DirectionList = params['DirectionList']
-          @Protocol = params['Protocol']
-          @Address = params['Address']
           @Action = params['Action']
-          @StartTime = params['StartTime']
-          @EndTime = params['EndTime']
-          @IgnoreReason = params['IgnoreReason']
-          @Source = params['Source']
-          @UniqueId = params['UniqueId']
-          @MatchTimes = params['MatchTimes']
-          @Country = params['Country']
+          @Address = params['Address']
           @Comment = params['Comment']
-          @LastHitTime = params['LastHitTime']
+          @Country = params['Country']
           unless params['CustomRule'].nil?
             @CustomRule = CustomWhiteRule.new
             @CustomRule.deserialize(params['CustomRule'])
           end
+          @Direction = params['Direction']
+          @DirectionList = params['DirectionList']
+          @Domain = params['Domain']
+          @EndTime = params['EndTime']
+          @EventName = params['EventName']
           @FwType = params['FwType']
+          @IP = params['IP']
+          @IgnoreReason = params['IgnoreReason']
+          @Ioc = params['Ioc']
+          @IocInfo = params['IocInfo']
+          @IocName = params['IocName']
+          @LastHitTime = params['LastHitTime']
+          @Level = params['Level']
+          @MatchTimes = params['MatchTimes']
+          @Protocol = params['Protocol']
+          @RuleType = params['RuleType']
+          @Source = params['Source']
+          @StartTime = params['StartTime']
+          @UniqueId = params['UniqueId']
         end
       end
 
       # 告警中心-阻断事件结构体
       class BlockInfo < TencentCloud::Common::AbstractModel
-        # @param SrcIP: 源IP
-        # @type SrcIP: String
-        # @param DstIP: 目的ip
-        # @type DstIP: String
-        # @param DstPort: 端口
-        # @type DstPort: String
         # @param AppID: appid信息
         # @type AppID: String
         # @param AssetId: 资产id
         # @type AssetId: String
         # @param AssetName: 资产名称
         # @type AssetName: String
-        # @param Zone: 地域
-        # @type Zone: String
-        # @param MaxDate: 最晚时间
-        # @type MaxDate: String
-        # @param MinDate: 最近时间
-        # @type MinDate: String
-        # @param Direction: 方向  1入站 0出战
-        # @type Direction: Integer
-        # @param BlockSource: 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-        # @type BlockSource: Integer
-        # @param Country: 国加
-        # @type Country: String
-        # @param Count: 次数
-        # @type Count: Integer
         # @param AvgCount: 拦截频率
         # @type AvgCount: Float
-        # @param IsTop: 置顶位
-        # @type IsTop: Integer
-        # @param UniqueId: 记录唯一标识
-        # @type UniqueId: String
-        # @param ByPass: 1是 0不是
-        # @type ByPass: Integer
         # @param Block: 1是 0不是
         # @type Block: Integer
-        # @param Ignore: 1是 0不是
-        # @type Ignore: Integer
-        # @param WhiteTag: WhiteTag信息
-        # @type WhiteTag: String
+        # @param BlockSource: 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
+        # @type BlockSource: Integer
+        # @param ByPass: 1是 0不是
+        # @type ByPass: Integer
+        # @param Count: 次数
+        # @type Count: Integer
+        # @param Country: 国家
+        # @type Country: String
+        # @param Direction: 方向 1入站 0出站
+        # @type Direction: Integer
+        # @param Domain: 域名
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Domain: String
         # @param DstAssetId: vpc间防火墙日志，目的资产id
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DstAssetId: String
         # @param DstAssetName: vpc间防火墙日志，目的资产名称
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DstAssetName: String
-        # @param SrcVpc: vpc间防火墙日志，源VPC id
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type SrcVpc: String
-        # @param SrcVpcName: vpc间防火墙日志，源VPC名称
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type SrcVpcName: String
+        # @param DstIP: 目的ip
+        # @type DstIP: String
+        # @param DstPort: 端口
+        # @type DstPort: String
         # @param DstVpc: vpc间防火墙日志，目的VPC id
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type DstVpc: String
@@ -810,88 +791,107 @@ module TencentCloud
         # @param EdgeName: vpc间防火墙开关边名称
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EdgeName: String
-        # @param LogSource: 日志来源 move：vpc间防火墙
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type LogSource: String
+        # @param Hide: 是否加入隔离列表，1是 0不是
+        # @type Hide: Integer
+        # @param Ignore: 1是 0不是
+        # @type Ignore: Integer
+        # @param IsTop: 置顶位
+        # @type IsTop: Integer
         # @param Isolate: 是否加入隔离列表，1是 0不是
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Isolate: Integer
-        # @param Hide: 是否加入隔离列表，1是 0不是
-        # @type Hide: Integer
-        # @param Domain: 域名
+        # @param LogSource: 日志来源 move：vpc间防火墙
         # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type Domain: String
+        # @type LogSource: String
+        # @param MaxDate: 最晚时间
+        # @type MaxDate: String
+        # @param MinDate: 最近时间
+        # @type MinDate: String
+        # @param SrcIP: 源IP
+        # @type SrcIP: String
+        # @param SrcVpc: vpc间防火墙日志，源VPC id
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcVpc: String
+        # @param SrcVpcName: vpc间防火墙日志，源VPC名称
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SrcVpcName: String
+        # @param UniqueId: 记录唯一标识
+        # @type UniqueId: String
+        # @param WhiteTag: WhiteTag信息
+        # @type WhiteTag: String
+        # @param Zone: 地域
+        # @type Zone: String
 
-        attr_accessor :SrcIP, :DstIP, :DstPort, :AppID, :AssetId, :AssetName, :Zone, :MaxDate, :MinDate, :Direction, :BlockSource, :Country, :Count, :AvgCount, :IsTop, :UniqueId, :ByPass, :Block, :Ignore, :WhiteTag, :DstAssetId, :DstAssetName, :SrcVpc, :SrcVpcName, :DstVpc, :DstVpcName, :EdgeId, :EdgeName, :LogSource, :Isolate, :Hide, :Domain
+        attr_accessor :AppID, :AssetId, :AssetName, :AvgCount, :Block, :BlockSource, :ByPass, :Count, :Country, :Direction, :Domain, :DstAssetId, :DstAssetName, :DstIP, :DstPort, :DstVpc, :DstVpcName, :EdgeId, :EdgeName, :Hide, :Ignore, :IsTop, :Isolate, :LogSource, :MaxDate, :MinDate, :SrcIP, :SrcVpc, :SrcVpcName, :UniqueId, :WhiteTag, :Zone
 
-        def initialize(srcip=nil, dstip=nil, dstport=nil, appid=nil, assetid=nil, assetname=nil, zone=nil, maxdate=nil, mindate=nil, direction=nil, blocksource=nil, country=nil, count=nil, avgcount=nil, istop=nil, uniqueid=nil, bypass=nil, block=nil, ignore=nil, whitetag=nil, dstassetid=nil, dstassetname=nil, srcvpc=nil, srcvpcname=nil, dstvpc=nil, dstvpcname=nil, edgeid=nil, edgename=nil, logsource=nil, isolate=nil, hide=nil, domain=nil)
-          @SrcIP = srcip
-          @DstIP = dstip
-          @DstPort = dstport
+        def initialize(appid=nil, assetid=nil, assetname=nil, avgcount=nil, block=nil, blocksource=nil, bypass=nil, count=nil, country=nil, direction=nil, domain=nil, dstassetid=nil, dstassetname=nil, dstip=nil, dstport=nil, dstvpc=nil, dstvpcname=nil, edgeid=nil, edgename=nil, hide=nil, ignore=nil, istop=nil, isolate=nil, logsource=nil, maxdate=nil, mindate=nil, srcip=nil, srcvpc=nil, srcvpcname=nil, uniqueid=nil, whitetag=nil, zone=nil)
           @AppID = appid
           @AssetId = assetid
           @AssetName = assetname
-          @Zone = zone
-          @MaxDate = maxdate
-          @MinDate = mindate
-          @Direction = direction
-          @BlockSource = blocksource
-          @Country = country
-          @Count = count
           @AvgCount = avgcount
-          @IsTop = istop
-          @UniqueId = uniqueid
-          @ByPass = bypass
           @Block = block
-          @Ignore = ignore
-          @WhiteTag = whitetag
+          @BlockSource = blocksource
+          @ByPass = bypass
+          @Count = count
+          @Country = country
+          @Direction = direction
+          @Domain = domain
           @DstAssetId = dstassetid
           @DstAssetName = dstassetname
-          @SrcVpc = srcvpc
-          @SrcVpcName = srcvpcname
+          @DstIP = dstip
+          @DstPort = dstport
           @DstVpc = dstvpc
           @DstVpcName = dstvpcname
           @EdgeId = edgeid
           @EdgeName = edgename
-          @LogSource = logsource
-          @Isolate = isolate
           @Hide = hide
-          @Domain = domain
+          @Ignore = ignore
+          @IsTop = istop
+          @Isolate = isolate
+          @LogSource = logsource
+          @MaxDate = maxdate
+          @MinDate = mindate
+          @SrcIP = srcip
+          @SrcVpc = srcvpc
+          @SrcVpcName = srcvpcname
+          @UniqueId = uniqueid
+          @WhiteTag = whitetag
+          @Zone = zone
         end
 
         def deserialize(params)
-          @SrcIP = params['SrcIP']
-          @DstIP = params['DstIP']
-          @DstPort = params['DstPort']
           @AppID = params['AppID']
           @AssetId = params['AssetId']
           @AssetName = params['AssetName']
-          @Zone = params['Zone']
-          @MaxDate = params['MaxDate']
-          @MinDate = params['MinDate']
-          @Direction = params['Direction']
-          @BlockSource = params['BlockSource']
-          @Country = params['Country']
-          @Count = params['Count']
           @AvgCount = params['AvgCount']
-          @IsTop = params['IsTop']
-          @UniqueId = params['UniqueId']
-          @ByPass = params['ByPass']
           @Block = params['Block']
-          @Ignore = params['Ignore']
-          @WhiteTag = params['WhiteTag']
+          @BlockSource = params['BlockSource']
+          @ByPass = params['ByPass']
+          @Count = params['Count']
+          @Country = params['Country']
+          @Direction = params['Direction']
+          @Domain = params['Domain']
           @DstAssetId = params['DstAssetId']
           @DstAssetName = params['DstAssetName']
-          @SrcVpc = params['SrcVpc']
-          @SrcVpcName = params['SrcVpcName']
+          @DstIP = params['DstIP']
+          @DstPort = params['DstPort']
           @DstVpc = params['DstVpc']
           @DstVpcName = params['DstVpcName']
           @EdgeId = params['EdgeId']
           @EdgeName = params['EdgeName']
-          @LogSource = params['LogSource']
-          @Isolate = params['Isolate']
           @Hide = params['Hide']
-          @Domain = params['Domain']
+          @Ignore = params['Ignore']
+          @IsTop = params['IsTop']
+          @Isolate = params['Isolate']
+          @LogSource = params['LogSource']
+          @MaxDate = params['MaxDate']
+          @MinDate = params['MinDate']
+          @SrcIP = params['SrcIP']
+          @SrcVpc = params['SrcVpc']
+          @SrcVpcName = params['SrcVpcName']
+          @UniqueId = params['UniqueId']
+          @WhiteTag = params['WhiteTag']
+          @Zone = params['Zone']
         end
       end
 
@@ -989,42 +989,42 @@ module TencentCloud
       class CfwInsStatus < TencentCloud::Common::AbstractModel
         # @param CfwInsId: <p>防火墙实例id</p>
         # @type CfwInsId: String
+        # @param CfwInsName: <p>实例名称</p>
+        # @type CfwInsName: String
+        # @param EventTime: <p>事件时间</p>
+        # @type EventTime: String
         # @param FwType: <p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p>
         # @type FwType: String
+        # @param RecoverTime: <p>恢复时间</p>
+        # @type RecoverTime: String
         # @param Region: <p>实例所属地域</p>
         # @type Region: String
         # @param Status: <p>实例运行状态，Running：正常运行；BypassAutoFix：bypass修复；Updating：升级中；Expand：扩容中；BypassManual：手动触发bypass中；BypassAuto：自动触发bypass中；BypassTcDrop：丢包触发bypass中</p><p>枚举值：</p><ul><li>Running： 正常运行</li><li>BypassAutoFix： 自动bypass已修复</li><li>Updating： 实例升级中</li><li>Expand： 实例扩容中</li><li>BypassManual： 手动触发bypass中</li><li>BypassAuto： 自动触发bypass中</li><li>BypassTcDrop： 丢包触发bypass中</li></ul>
         # @type Status: String
-        # @param EventTime: <p>事件时间</p>
-        # @type EventTime: String
-        # @param RecoverTime: <p>恢复时间</p>
-        # @type RecoverTime: String
-        # @param CfwInsName: <p>实例名称</p>
-        # @type CfwInsName: String
         # @param TrafficMode: <p>Normal: 正常模式<br>OnlyRoute: 透明模式</p>
         # @type TrafficMode: String
 
-        attr_accessor :CfwInsId, :FwType, :Region, :Status, :EventTime, :RecoverTime, :CfwInsName, :TrafficMode
+        attr_accessor :CfwInsId, :CfwInsName, :EventTime, :FwType, :RecoverTime, :Region, :Status, :TrafficMode
 
-        def initialize(cfwinsid=nil, fwtype=nil, region=nil, status=nil, eventtime=nil, recovertime=nil, cfwinsname=nil, trafficmode=nil)
+        def initialize(cfwinsid=nil, cfwinsname=nil, eventtime=nil, fwtype=nil, recovertime=nil, region=nil, status=nil, trafficmode=nil)
           @CfwInsId = cfwinsid
+          @CfwInsName = cfwinsname
+          @EventTime = eventtime
           @FwType = fwtype
+          @RecoverTime = recovertime
           @Region = region
           @Status = status
-          @EventTime = eventtime
-          @RecoverTime = recovertime
-          @CfwInsName = cfwinsname
           @TrafficMode = trafficmode
         end
 
         def deserialize(params)
           @CfwInsId = params['CfwInsId']
+          @CfwInsName = params['CfwInsName']
+          @EventTime = params['EventTime']
           @FwType = params['FwType']
+          @RecoverTime = params['RecoverTime']
           @Region = params['Region']
           @Status = params['Status']
-          @EventTime = params['EventTime']
-          @RecoverTime = params['RecoverTime']
-          @CfwInsName = params['CfwInsName']
           @TrafficMode = params['TrafficMode']
         end
       end
@@ -1198,21 +1198,21 @@ module TencentCloud
 
       # CloseClusterNatFwSwitch请求参数结构体
       class CloseClusterNatFwSwitchRequest < TencentCloud::Common::AbstractModel
+        # @param CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        # @type CcnId: String
         # @param NatInsId: <p>NAT防火墙实例ID</p>
         # @type NatInsId: String
-        # @param CcnId: <p>云联网实例ID</p>
-        # @type CcnId: String
 
-        attr_accessor :NatInsId, :CcnId
+        attr_accessor :CcnId, :NatInsId
 
-        def initialize(natinsid=nil, ccnid=nil)
-          @NatInsId = natinsid
+        def initialize(ccnid=nil, natinsid=nil)
           @CcnId = ccnid
+          @NatInsId = natinsid
         end
 
         def deserialize(params)
-          @NatInsId = params['NatInsId']
           @CcnId = params['CcnId']
+          @NatInsId = params['NatInsId']
         end
       end
 
@@ -2255,55 +2255,55 @@ module TencentCloud
 
       # CreateNatFwInstance请求参数结构体
       class CreateNatFwInstanceRequest < TencentCloud::Common::AbstractModel
-        # @param Name: <p>防火墙实例名称</p>
-        # @type Name: String
-        # @param Width: <p>带宽</p>
-        # @type Width: Integer
         # @param Mode: <p>模式 1：接入模式；0：新增模式</p>
         # @type Mode: Integer
-        # @param NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-        # @type NewModeItems: :class:`Tencentcloud::Cfw.v20190904.models.NewModeItems`
-        # @param NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-        # @type NatGwList: Array
-        # @param Zone: <p>主可用区，为空则选择默认可用区</p>
-        # @type Zone: String
-        # @param ZoneBak: <p>备可用区，为空则选择默认可用区</p>
-        # @type ZoneBak: String
+        # @param Name: <p>防火墙实例名称</p>
+        # @type Name: String
+        # @param Width: <p>带宽，单位：Mbps</p>
+        # @type Width: Integer
         # @param CrossAZone: <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
         # @type CrossAZone: Integer
         # @param FwCidrInfo: <p>指定防火墙使用网段信息</p>
         # @type FwCidrInfo: :class:`Tencentcloud::Cfw.v20190904.models.FwCidrInfo`
+        # @param NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+        # @type NatGwList: Array
+        # @param NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+        # @type NewModeItems: :class:`Tencentcloud::Cfw.v20190904.models.NewModeItems`
+        # @param Zone: <p>主可用区，为空则选择默认可用区</p>
+        # @type Zone: String
+        # @param ZoneBak: <p>备可用区，为空则选择默认可用区</p>
+        # @type ZoneBak: String
 
-        attr_accessor :Name, :Width, :Mode, :NewModeItems, :NatGwList, :Zone, :ZoneBak, :CrossAZone, :FwCidrInfo
+        attr_accessor :Mode, :Name, :Width, :CrossAZone, :FwCidrInfo, :NatGwList, :NewModeItems, :Zone, :ZoneBak
 
-        def initialize(name=nil, width=nil, mode=nil, newmodeitems=nil, natgwlist=nil, zone=nil, zonebak=nil, crossazone=nil, fwcidrinfo=nil)
+        def initialize(mode=nil, name=nil, width=nil, crossazone=nil, fwcidrinfo=nil, natgwlist=nil, newmodeitems=nil, zone=nil, zonebak=nil)
+          @Mode = mode
           @Name = name
           @Width = width
-          @Mode = mode
-          @NewModeItems = newmodeitems
-          @NatGwList = natgwlist
-          @Zone = zone
-          @ZoneBak = zonebak
           @CrossAZone = crossazone
           @FwCidrInfo = fwcidrinfo
+          @NatGwList = natgwlist
+          @NewModeItems = newmodeitems
+          @Zone = zone
+          @ZoneBak = zonebak
         end
 
         def deserialize(params)
+          @Mode = params['Mode']
           @Name = params['Name']
           @Width = params['Width']
-          @Mode = params['Mode']
-          unless params['NewModeItems'].nil?
-            @NewModeItems = NewModeItems.new
-            @NewModeItems.deserialize(params['NewModeItems'])
-          end
-          @NatGwList = params['NatGwList']
-          @Zone = params['Zone']
-          @ZoneBak = params['ZoneBak']
           @CrossAZone = params['CrossAZone']
           unless params['FwCidrInfo'].nil?
             @FwCidrInfo = FwCidrInfo.new
             @FwCidrInfo.deserialize(params['FwCidrInfo'])
           end
+          @NatGwList = params['NatGwList']
+          unless params['NewModeItems'].nil?
+            @NewModeItems = NewModeItems.new
+            @NewModeItems.deserialize(params['NewModeItems'])
+          end
+          @Zone = params['Zone']
+          @ZoneBak = params['ZoneBak']
         end
       end
 
@@ -2329,63 +2329,63 @@ module TencentCloud
 
       # CreateNatFwInstanceWithDomain请求参数结构体
       class CreateNatFwInstanceWithDomainRequest < TencentCloud::Common::AbstractModel
-        # @param Name: <p>防火墙实例名称</p>
-        # @type Name: String
-        # @param Width: <p>带宽</p>
-        # @type Width: Integer
         # @param Mode: <p>模式 1：接入模式；0：新增模式</p>
         # @type Mode: Integer
-        # @param NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-        # @type NewModeItems: :class:`Tencentcloud::Cfw.v20190904.models.NewModeItems`
-        # @param NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-        # @type NatGwList: Array
-        # @param Zone: <p>主可用区，为空则选择默认可用区</p>
-        # @type Zone: String
-        # @param ZoneBak: <p>备可用区，为空则选择默认可用区</p>
-        # @type ZoneBak: String
+        # @param Name: <p>防火墙实例名称</p>
+        # @type Name: String
+        # @param Width: <p>带宽，单位：Mbps</p>
+        # @type Width: Integer
         # @param CrossAZone: <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
         # @type CrossAZone: Integer
-        # @param IsCreateDomain: <p>0不创建域名,1创建域名</p>
-        # @type IsCreateDomain: Integer
         # @param Domain: <p>如果要创建域名则必填</p>
         # @type Domain: String
         # @param FwCidrInfo: <p>指定防火墙使用网段信息</p>
         # @type FwCidrInfo: :class:`Tencentcloud::Cfw.v20190904.models.FwCidrInfo`
+        # @param IsCreateDomain: <p>0不创建域名,1创建域名</p>
+        # @type IsCreateDomain: Integer
+        # @param NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+        # @type NatGwList: Array
+        # @param NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+        # @type NewModeItems: :class:`Tencentcloud::Cfw.v20190904.models.NewModeItems`
+        # @param Zone: <p>主可用区，为空则选择默认可用区</p>
+        # @type Zone: String
+        # @param ZoneBak: <p>备可用区，为空则选择默认可用区</p>
+        # @type ZoneBak: String
 
-        attr_accessor :Name, :Width, :Mode, :NewModeItems, :NatGwList, :Zone, :ZoneBak, :CrossAZone, :IsCreateDomain, :Domain, :FwCidrInfo
+        attr_accessor :Mode, :Name, :Width, :CrossAZone, :Domain, :FwCidrInfo, :IsCreateDomain, :NatGwList, :NewModeItems, :Zone, :ZoneBak
 
-        def initialize(name=nil, width=nil, mode=nil, newmodeitems=nil, natgwlist=nil, zone=nil, zonebak=nil, crossazone=nil, iscreatedomain=nil, domain=nil, fwcidrinfo=nil)
+        def initialize(mode=nil, name=nil, width=nil, crossazone=nil, domain=nil, fwcidrinfo=nil, iscreatedomain=nil, natgwlist=nil, newmodeitems=nil, zone=nil, zonebak=nil)
+          @Mode = mode
           @Name = name
           @Width = width
-          @Mode = mode
-          @NewModeItems = newmodeitems
-          @NatGwList = natgwlist
-          @Zone = zone
-          @ZoneBak = zonebak
           @CrossAZone = crossazone
-          @IsCreateDomain = iscreatedomain
           @Domain = domain
           @FwCidrInfo = fwcidrinfo
+          @IsCreateDomain = iscreatedomain
+          @NatGwList = natgwlist
+          @NewModeItems = newmodeitems
+          @Zone = zone
+          @ZoneBak = zonebak
         end
 
         def deserialize(params)
+          @Mode = params['Mode']
           @Name = params['Name']
           @Width = params['Width']
-          @Mode = params['Mode']
-          unless params['NewModeItems'].nil?
-            @NewModeItems = NewModeItems.new
-            @NewModeItems.deserialize(params['NewModeItems'])
-          end
-          @NatGwList = params['NatGwList']
-          @Zone = params['Zone']
-          @ZoneBak = params['ZoneBak']
           @CrossAZone = params['CrossAZone']
-          @IsCreateDomain = params['IsCreateDomain']
           @Domain = params['Domain']
           unless params['FwCidrInfo'].nil?
             @FwCidrInfo = FwCidrInfo.new
             @FwCidrInfo.deserialize(params['FwCidrInfo'])
           end
+          @IsCreateDomain = params['IsCreateDomain']
+          @NatGwList = params['NatGwList']
+          unless params['NewModeItems'].nil?
+            @NewModeItems = NewModeItems.new
+            @NewModeItems.deserialize(params['NewModeItems'])
+          end
+          @Zone = params['Zone']
+          @ZoneBak = params['ZoneBak']
         end
       end
 
@@ -2435,7 +2435,7 @@ module TencentCloud
         # @type Enable: String
         # @param InternalUuid: <p>覆盖导入规则标识。仅 From=batch_import_cover 接受正整数值；其它新增方式和修改请求忽略该字段。</p>
         # @type InternalUuid: Integer
-        # @param ParamTemplateId: <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+        # @param ParamTemplateId: <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
         # @type ParamTemplateId: String
         # @param Scope: <p>规则生效范围，值中不能含空白字符。ALL 表示全部 NAT 实例；地域 ID（如 ap-guangzhou）表示地域范围；cfwnat- 或 nat- 开头的实例 ID 表示实例范围。非空值必须是已知地域或当前账号已有的 NAT 实例。省略或传空字符串时，有请求 Region 则使用 Region，否则归一化为 ALL。</p>
         # @type Scope: String
@@ -2882,6 +2882,14 @@ module TencentCloud
 
       # 数据库白名单规则数据
       class DatabaseWhiteListRuleData < TencentCloud::Common::AbstractModel
+        # @param Detail: 规则描述
+        # @type Detail: String
+        # @param Enable: 是否启用，0 不启用，1启用
+        # @type Enable: Integer
+        # @param IsCloudRule: 是否云厂商规则，0不是 1是
+        # @type IsCloudRule: Integer
+        # @param IsRegionRule: 是否地域规则，0不是 1是
+        # @type IsRegionRule: Integer
         # @param SourceIp: 访问源
         # @type SourceIp: String
         # @param SourceType: 访问源类型，1 ip；6 实例；100 资源分组
@@ -2890,57 +2898,49 @@ module TencentCloud
         # @type TargetIp: String
         # @param TargetType: 访问目的类型，1 ip；6 实例；100 资源分组
         # @type TargetType: Integer
-        # @param Detail: 规则描述
-        # @type Detail: String
-        # @param IsRegionRule: 是否地域规则，0不是 1是
-        # @type IsRegionRule: Integer
-        # @param IsCloudRule: 是否云厂商规则，0不是 1 时
-        # @type IsCloudRule: Integer
-        # @param Enable: 是否启用，0 不启用，1启用
-        # @type Enable: Integer
-        # @param FirstLevelRegionCode: 地域码1
-        # @type FirstLevelRegionCode: Integer
-        # @param SecondLevelRegionCode: 地域码2
-        # @type SecondLevelRegionCode: Integer
-        # @param FirstLevelRegionName: 地域名称1
-        # @type FirstLevelRegionName: String
-        # @param SecondLevelRegionName: 地域名称2
-        # @type SecondLevelRegionName: String
         # @param CloudCode: 云厂商码
         # @type CloudCode: String
+        # @param FirstLevelRegionCode: 地域码1
+        # @type FirstLevelRegionCode: Integer
+        # @param FirstLevelRegionName: 地域名称1
+        # @type FirstLevelRegionName: String
+        # @param SecondLevelRegionCode: 地域码2
+        # @type SecondLevelRegionCode: Integer
+        # @param SecondLevelRegionName: 地域名称2
+        # @type SecondLevelRegionName: String
 
-        attr_accessor :SourceIp, :SourceType, :TargetIp, :TargetType, :Detail, :IsRegionRule, :IsCloudRule, :Enable, :FirstLevelRegionCode, :SecondLevelRegionCode, :FirstLevelRegionName, :SecondLevelRegionName, :CloudCode
+        attr_accessor :Detail, :Enable, :IsCloudRule, :IsRegionRule, :SourceIp, :SourceType, :TargetIp, :TargetType, :CloudCode, :FirstLevelRegionCode, :FirstLevelRegionName, :SecondLevelRegionCode, :SecondLevelRegionName
 
-        def initialize(sourceip=nil, sourcetype=nil, targetip=nil, targettype=nil, detail=nil, isregionrule=nil, iscloudrule=nil, enable=nil, firstlevelregioncode=nil, secondlevelregioncode=nil, firstlevelregionname=nil, secondlevelregionname=nil, cloudcode=nil)
+        def initialize(detail=nil, enable=nil, iscloudrule=nil, isregionrule=nil, sourceip=nil, sourcetype=nil, targetip=nil, targettype=nil, cloudcode=nil, firstlevelregioncode=nil, firstlevelregionname=nil, secondlevelregioncode=nil, secondlevelregionname=nil)
+          @Detail = detail
+          @Enable = enable
+          @IsCloudRule = iscloudrule
+          @IsRegionRule = isregionrule
           @SourceIp = sourceip
           @SourceType = sourcetype
           @TargetIp = targetip
           @TargetType = targettype
-          @Detail = detail
-          @IsRegionRule = isregionrule
-          @IsCloudRule = iscloudrule
-          @Enable = enable
-          @FirstLevelRegionCode = firstlevelregioncode
-          @SecondLevelRegionCode = secondlevelregioncode
-          @FirstLevelRegionName = firstlevelregionname
-          @SecondLevelRegionName = secondlevelregionname
           @CloudCode = cloudcode
+          @FirstLevelRegionCode = firstlevelregioncode
+          @FirstLevelRegionName = firstlevelregionname
+          @SecondLevelRegionCode = secondlevelregioncode
+          @SecondLevelRegionName = secondlevelregionname
         end
 
         def deserialize(params)
+          @Detail = params['Detail']
+          @Enable = params['Enable']
+          @IsCloudRule = params['IsCloudRule']
+          @IsRegionRule = params['IsRegionRule']
           @SourceIp = params['SourceIp']
           @SourceType = params['SourceType']
           @TargetIp = params['TargetIp']
           @TargetType = params['TargetType']
-          @Detail = params['Detail']
-          @IsRegionRule = params['IsRegionRule']
-          @IsCloudRule = params['IsCloudRule']
-          @Enable = params['Enable']
-          @FirstLevelRegionCode = params['FirstLevelRegionCode']
-          @SecondLevelRegionCode = params['SecondLevelRegionCode']
-          @FirstLevelRegionName = params['FirstLevelRegionName']
-          @SecondLevelRegionName = params['SecondLevelRegionName']
           @CloudCode = params['CloudCode']
+          @FirstLevelRegionCode = params['FirstLevelRegionCode']
+          @FirstLevelRegionName = params['FirstLevelRegionName']
+          @SecondLevelRegionCode = params['SecondLevelRegionCode']
+          @SecondLevelRegionName = params['SecondLevelRegionName']
         end
       end
 
@@ -3034,19 +3034,20 @@ module TencentCloud
 
       # DeleteBlockIgnoreRuleList请求参数结构体
       class DeleteBlockIgnoreRuleListRequest < TencentCloud::Common::AbstractModel
-        # @param Rules: 规则列表
-        # @type Rules: Array
         # @param RuleType: 规则类型，1封禁，2放通，不支持域名封禁
         # @type RuleType: Integer
+        # @param Rules: 规则列表
+        # @type Rules: Array
 
-        attr_accessor :Rules, :RuleType
+        attr_accessor :RuleType, :Rules
 
-        def initialize(rules=nil, ruletype=nil)
-          @Rules = rules
+        def initialize(ruletype=nil, rules=nil)
           @RuleType = ruletype
+          @Rules = rules
         end
 
         def deserialize(params)
+          @RuleType = params['RuleType']
           unless params['Rules'].nil?
             @Rules = []
             params['Rules'].each do |i|
@@ -3055,7 +3056,6 @@ module TencentCloud
               @Rules << ioclistdata_tmp
             end
           end
-          @RuleType = params['RuleType']
         end
       end
 
@@ -3331,24 +3331,24 @@ module TencentCloud
 
       # DeleteVpcFwGroup请求参数结构体
       class DeleteVpcFwGroupRequest < TencentCloud::Common::AbstractModel
-        # @param FwGroupId: <p>防火墙(组)Id</p>
-        # @type FwGroupId: String
         # @param DeleteFwGroup: <p>是否删除整个防火墙(组)<br>0：不删除防火墙(组)，只删除单独实例<br>1：删除整个防火墙(组)</p>
         # @type DeleteFwGroup: Integer
+        # @param FwGroupId: <p>防火墙(组)Id</p>
+        # @type FwGroupId: String
         # @param VpcFwInsList: <p>待删除的防火墙实例数组</p>
         # @type VpcFwInsList: Array
 
-        attr_accessor :FwGroupId, :DeleteFwGroup, :VpcFwInsList
+        attr_accessor :DeleteFwGroup, :FwGroupId, :VpcFwInsList
 
-        def initialize(fwgroupid=nil, deletefwgroup=nil, vpcfwinslist=nil)
-          @FwGroupId = fwgroupid
+        def initialize(deletefwgroup=nil, fwgroupid=nil, vpcfwinslist=nil)
           @DeleteFwGroup = deletefwgroup
+          @FwGroupId = fwgroupid
           @VpcFwInsList = vpcfwinslist
         end
 
         def deserialize(params)
-          @FwGroupId = params['FwGroupId']
           @DeleteFwGroup = params['DeleteFwGroup']
+          @FwGroupId = params['FwGroupId']
           @VpcFwInsList = params['VpcFwInsList']
         end
       end
@@ -3411,155 +3411,131 @@ module TencentCloud
 
       # 访问控制列表对象
       class DescAcItem < TencentCloud::Common::AbstractModel
-        # @param SourceContent: 访问源
-        # @type SourceContent: String
-        # @param TargetContent: 访问目的
-        # @type TargetContent: String
-        # @param Protocol: 协议
-        # @type Protocol: String
-        # @param Port: 端口
-        # @type Port: String
-        # @param RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-        # @type RuleAction: String
-        # @param Description: 描述
-        # @type Description: String
-        # @param Count: 命中次数
-        # @type Count: Integer
-        # @param OrderIndex: 执行顺序
-        # @type OrderIndex: Integer
-        # @param SourceType: 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-        # @type SourceType: String
-        # @param TargetType: 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-        # @type TargetType: String
-        # @param Uuid: 规则对应的唯一id
-        # @type Uuid: Integer
-        # @param Invalid: 规则有效性
-        # @type Invalid: Integer
-        # @param IsRegion: 0为正常规则,1为地域规则
-        # @type IsRegion: Integer
-        # @param CountryCode: 国家id
-        # @type CountryCode: Integer
+        # @param BetaList: 关联任务详情
+        # @type BetaList: Array
         # @param CityCode: 城市id
         # @type CityCode: Integer
-        # @param CountryName: 国家名称
-        # @type CountryName: String
+        # @param CityKey: 省份、城市简称
+        # @type CityKey: String
         # @param CityName: 省名称
         # @type CityName: String
         # @param CloudCode: 云厂商code
         # @type CloudCode: String
-        # @param IsCloud: 0为正常规则,1为云厂商规则
-        # @type IsCloud: Integer
-        # @param Enable: 规则状态，true表示启用，false表示禁用
-        # @type Enable: String
+        # @param Count: 命中次数
+        # @type Count: Integer
+        # @param CountryCode: 国家id
+        # @type CountryCode: Integer
+        # @param CountryKey: 地区简称
+        # @type CountryKey: String
+        # @param CountryName: 国家名称
+        # @type CountryName: String
+        # @param CreateTime: 规则创建时间
+        # @type CreateTime: String
+        # @param Description: 描述
+        # @type Description: String
+        # @param DestValueType: 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+        # @type DestValueType: String
         # @param Direction: 规则方向：1，入向；0，出向
         # @type Direction: Integer
+        # @param Enable: 规则状态，true表示启用，false表示禁用
+        # @type Enable: String
         # @param InstanceName: 实例名称
         # @type InstanceName: String
         # @param InternalUuid: 内部使用的uuid，一般情况下不会使用到该字段
         # @type InternalUuid: Integer
-        # @param Status: 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
-        # @type Status: Integer
-        # @param BetaList: 关联任务详情
-        # @type BetaList: Array
+        # @param InternetBorderUuid: 互联网边界防火墙使用的内部规则id
+        # @type InternetBorderUuid: String
+        # @param Invalid: 规则有效性
+        # @type Invalid: Integer
+        # @param IsCloud: 0为正常规则,1为云厂商规则
+        # @type IsCloud: Integer
+        # @param IsRegion: 0为正常规则,1为地域规则
+        # @type IsRegion: Integer
+        # @param LastHitTime: 规则最近命中时间
+        # @type LastHitTime: String
+        # @param OrderIndex: 执行顺序
+        # @type OrderIndex: Integer
+        # @param ParamTemplateId: 协议端口组ID
+        # @type ParamTemplateId: String
+        # @param ParamTemplateName: 协议端口组名称
+        # @type ParamTemplateName: String
+        # @param Port: 端口
+        # @type Port: String
+        # @param Protocol: 协议
+        # @type Protocol: String
+        # @param RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+        # @type RuleAction: String
+        # @param RulePartition: 规则分区，1最前分区，2中间分区，3最后分区
+        # @type RulePartition: Integer
         # @param Scope: （1）互联网边界防火墙，生效范围：serial，串行；side，旁路；all，全局；
         # （2）NAT边界防火墙：ALL，全局生效；ap-guangzhou，生效的地域；cfwnat-xxx，生效基于实例维度
         # @type Scope: String
         # @param ScopeDesc: 生效范围描述
         # @type ScopeDesc: String
-        # @param InternetBorderUuid: 互联网边界防火墙使用的内部规则id
-        # @type InternetBorderUuid: String
-        # @param ParamTemplateName: 协议端口组名称
-        # @type ParamTemplateName: String
-        # @param ParamTemplateId: 协议端口组ID
-        # @type ParamTemplateId: String
+        # @param SourceContent: 访问源
+        # @type SourceContent: String
         # @param SourceName: 访问源名称
         # @type SourceName: String
+        # @param SourceType: 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+        # @type SourceType: String
+        # @param Status: 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+        # @type Status: Integer
+        # @param TargetContent: 访问目的
+        # @type TargetContent: String
         # @param TargetName: 访问目的名称
         # @type TargetName: String
-        # @param LastHitTime: 规则最近命中时间
-        # @type LastHitTime: String
-        # @param CountryKey: 地区简称
-        # @type CountryKey: String
-        # @param CityKey: 省份、城市简称
-        # @type CityKey: String
-        # @param CreateTime: 规则创建时间
-        # @type CreateTime: String
+        # @param TargetType: 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
+        # @type TargetType: String
         # @param UpdateTime: 规则最近更新时间
         # @type UpdateTime: String
-        # @param DestValueType: 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
-        # @type DestValueType: String
-        # @param RulePartition: 规则分区，1最前分区，2中间分区，3最后分区
-        # @type RulePartition: Integer
+        # @param Uuid: 规则对应的唯一id
+        # @type Uuid: Integer
 
-        attr_accessor :SourceContent, :TargetContent, :Protocol, :Port, :RuleAction, :Description, :Count, :OrderIndex, :SourceType, :TargetType, :Uuid, :Invalid, :IsRegion, :CountryCode, :CityCode, :CountryName, :CityName, :CloudCode, :IsCloud, :Enable, :Direction, :InstanceName, :InternalUuid, :Status, :BetaList, :Scope, :ScopeDesc, :InternetBorderUuid, :ParamTemplateName, :ParamTemplateId, :SourceName, :TargetName, :LastHitTime, :CountryKey, :CityKey, :CreateTime, :UpdateTime, :DestValueType, :RulePartition
+        attr_accessor :BetaList, :CityCode, :CityKey, :CityName, :CloudCode, :Count, :CountryCode, :CountryKey, :CountryName, :CreateTime, :Description, :DestValueType, :Direction, :Enable, :InstanceName, :InternalUuid, :InternetBorderUuid, :Invalid, :IsCloud, :IsRegion, :LastHitTime, :OrderIndex, :ParamTemplateId, :ParamTemplateName, :Port, :Protocol, :RuleAction, :RulePartition, :Scope, :ScopeDesc, :SourceContent, :SourceName, :SourceType, :Status, :TargetContent, :TargetName, :TargetType, :UpdateTime, :Uuid
 
-        def initialize(sourcecontent=nil, targetcontent=nil, protocol=nil, port=nil, ruleaction=nil, description=nil, count=nil, orderindex=nil, sourcetype=nil, targettype=nil, uuid=nil, invalid=nil, isregion=nil, countrycode=nil, citycode=nil, countryname=nil, cityname=nil, cloudcode=nil, iscloud=nil, enable=nil, direction=nil, instancename=nil, internaluuid=nil, status=nil, betalist=nil, scope=nil, scopedesc=nil, internetborderuuid=nil, paramtemplatename=nil, paramtemplateid=nil, sourcename=nil, targetname=nil, lasthittime=nil, countrykey=nil, citykey=nil, createtime=nil, updatetime=nil, destvaluetype=nil, rulepartition=nil)
-          @SourceContent = sourcecontent
-          @TargetContent = targetcontent
-          @Protocol = protocol
-          @Port = port
-          @RuleAction = ruleaction
-          @Description = description
-          @Count = count
-          @OrderIndex = orderindex
-          @SourceType = sourcetype
-          @TargetType = targettype
-          @Uuid = uuid
-          @Invalid = invalid
-          @IsRegion = isregion
-          @CountryCode = countrycode
+        def initialize(betalist=nil, citycode=nil, citykey=nil, cityname=nil, cloudcode=nil, count=nil, countrycode=nil, countrykey=nil, countryname=nil, createtime=nil, description=nil, destvaluetype=nil, direction=nil, enable=nil, instancename=nil, internaluuid=nil, internetborderuuid=nil, invalid=nil, iscloud=nil, isregion=nil, lasthittime=nil, orderindex=nil, paramtemplateid=nil, paramtemplatename=nil, port=nil, protocol=nil, ruleaction=nil, rulepartition=nil, scope=nil, scopedesc=nil, sourcecontent=nil, sourcename=nil, sourcetype=nil, status=nil, targetcontent=nil, targetname=nil, targettype=nil, updatetime=nil, uuid=nil)
+          @BetaList = betalist
           @CityCode = citycode
-          @CountryName = countryname
+          @CityKey = citykey
           @CityName = cityname
           @CloudCode = cloudcode
-          @IsCloud = iscloud
-          @Enable = enable
+          @Count = count
+          @CountryCode = countrycode
+          @CountryKey = countrykey
+          @CountryName = countryname
+          @CreateTime = createtime
+          @Description = description
+          @DestValueType = destvaluetype
           @Direction = direction
+          @Enable = enable
           @InstanceName = instancename
           @InternalUuid = internaluuid
-          @Status = status
-          @BetaList = betalist
+          @InternetBorderUuid = internetborderuuid
+          @Invalid = invalid
+          @IsCloud = iscloud
+          @IsRegion = isregion
+          @LastHitTime = lasthittime
+          @OrderIndex = orderindex
+          @ParamTemplateId = paramtemplateid
+          @ParamTemplateName = paramtemplatename
+          @Port = port
+          @Protocol = protocol
+          @RuleAction = ruleaction
+          @RulePartition = rulepartition
           @Scope = scope
           @ScopeDesc = scopedesc
-          @InternetBorderUuid = internetborderuuid
-          @ParamTemplateName = paramtemplatename
-          @ParamTemplateId = paramtemplateid
+          @SourceContent = sourcecontent
           @SourceName = sourcename
+          @SourceType = sourcetype
+          @Status = status
+          @TargetContent = targetcontent
           @TargetName = targetname
-          @LastHitTime = lasthittime
-          @CountryKey = countrykey
-          @CityKey = citykey
-          @CreateTime = createtime
+          @TargetType = targettype
           @UpdateTime = updatetime
-          @DestValueType = destvaluetype
-          @RulePartition = rulepartition
+          @Uuid = uuid
         end
 
         def deserialize(params)
-          @SourceContent = params['SourceContent']
-          @TargetContent = params['TargetContent']
-          @Protocol = params['Protocol']
-          @Port = params['Port']
-          @RuleAction = params['RuleAction']
-          @Description = params['Description']
-          @Count = params['Count']
-          @OrderIndex = params['OrderIndex']
-          @SourceType = params['SourceType']
-          @TargetType = params['TargetType']
-          @Uuid = params['Uuid']
-          @Invalid = params['Invalid']
-          @IsRegion = params['IsRegion']
-          @CountryCode = params['CountryCode']
-          @CityCode = params['CityCode']
-          @CountryName = params['CountryName']
-          @CityName = params['CityName']
-          @CloudCode = params['CloudCode']
-          @IsCloud = params['IsCloud']
-          @Enable = params['Enable']
-          @Direction = params['Direction']
-          @InstanceName = params['InstanceName']
-          @InternalUuid = params['InternalUuid']
-          @Status = params['Status']
           unless params['BetaList'].nil?
             @BetaList = []
             params['BetaList'].each do |i|
@@ -3568,72 +3544,96 @@ module TencentCloud
               @BetaList << betainfobyacl_tmp
             end
           end
+          @CityCode = params['CityCode']
+          @CityKey = params['CityKey']
+          @CityName = params['CityName']
+          @CloudCode = params['CloudCode']
+          @Count = params['Count']
+          @CountryCode = params['CountryCode']
+          @CountryKey = params['CountryKey']
+          @CountryName = params['CountryName']
+          @CreateTime = params['CreateTime']
+          @Description = params['Description']
+          @DestValueType = params['DestValueType']
+          @Direction = params['Direction']
+          @Enable = params['Enable']
+          @InstanceName = params['InstanceName']
+          @InternalUuid = params['InternalUuid']
+          @InternetBorderUuid = params['InternetBorderUuid']
+          @Invalid = params['Invalid']
+          @IsCloud = params['IsCloud']
+          @IsRegion = params['IsRegion']
+          @LastHitTime = params['LastHitTime']
+          @OrderIndex = params['OrderIndex']
+          @ParamTemplateId = params['ParamTemplateId']
+          @ParamTemplateName = params['ParamTemplateName']
+          @Port = params['Port']
+          @Protocol = params['Protocol']
+          @RuleAction = params['RuleAction']
+          @RulePartition = params['RulePartition']
           @Scope = params['Scope']
           @ScopeDesc = params['ScopeDesc']
-          @InternetBorderUuid = params['InternetBorderUuid']
-          @ParamTemplateName = params['ParamTemplateName']
-          @ParamTemplateId = params['ParamTemplateId']
+          @SourceContent = params['SourceContent']
           @SourceName = params['SourceName']
+          @SourceType = params['SourceType']
+          @Status = params['Status']
+          @TargetContent = params['TargetContent']
           @TargetName = params['TargetName']
-          @LastHitTime = params['LastHitTime']
-          @CountryKey = params['CountryKey']
-          @CityKey = params['CityKey']
-          @CreateTime = params['CreateTime']
+          @TargetType = params['TargetType']
           @UpdateTime = params['UpdateTime']
-          @DestValueType = params['DestValueType']
-          @RulePartition = params['RulePartition']
+          @Uuid = params['Uuid']
         end
       end
 
       # NAT防火墙Dnat规则列表
       class DescNatDnatRule < TencentCloud::Common::AbstractModel
-        # @param Id: id
+        # @param Description: NAT防火墙转发规则描述。
+        # @type Description: String
+        # @param FwInsId: 所属防火墙实例id
+        # @type FwInsId: String
+        # @param Id: DNAT 规则 ID
         # @type Id: Integer
         # @param IpProtocol: 网络协议，可选值：TCP、UDP。
         # @type IpProtocol: String
-        # @param PublicIpAddress: 弹性IP。
-        # @type PublicIpAddress: String
-        # @param PublicPort: 公网端口。
-        # @type PublicPort: Integer
+        # @param IsReferenced: 是否被关联引用，如被远程运维使用
+        # @type IsReferenced: Integer
+        # @param NatGwId: 关联的nat网关Id
+        # @type NatGwId: String
         # @param PrivateIpAddress: 内网地址。
         # @type PrivateIpAddress: String
         # @param PrivatePort: 内网端口。
         # @type PrivatePort: Integer
-        # @param Description: NAT防火墙转发规则描述。
-        # @type Description: String
-        # @param IsReferenced: 是否被关联引用，如被远程运维使用
-        # @type IsReferenced: Integer
-        # @param FwInsId: 所属防火墙实例id
-        # @type FwInsId: String
-        # @param NatGwId: 关联的nat网关Id
-        # @type NatGwId: String
+        # @param PublicIpAddress: 弹性IP。
+        # @type PublicIpAddress: String
+        # @param PublicPort: 公网端口。
+        # @type PublicPort: Integer
 
-        attr_accessor :Id, :IpProtocol, :PublicIpAddress, :PublicPort, :PrivateIpAddress, :PrivatePort, :Description, :IsReferenced, :FwInsId, :NatGwId
+        attr_accessor :Description, :FwInsId, :Id, :IpProtocol, :IsReferenced, :NatGwId, :PrivateIpAddress, :PrivatePort, :PublicIpAddress, :PublicPort
 
-        def initialize(id=nil, ipprotocol=nil, publicipaddress=nil, publicport=nil, privateipaddress=nil, privateport=nil, description=nil, isreferenced=nil, fwinsid=nil, natgwid=nil)
+        def initialize(description=nil, fwinsid=nil, id=nil, ipprotocol=nil, isreferenced=nil, natgwid=nil, privateipaddress=nil, privateport=nil, publicipaddress=nil, publicport=nil)
+          @Description = description
+          @FwInsId = fwinsid
           @Id = id
           @IpProtocol = ipprotocol
-          @PublicIpAddress = publicipaddress
-          @PublicPort = publicport
+          @IsReferenced = isreferenced
+          @NatGwId = natgwid
           @PrivateIpAddress = privateipaddress
           @PrivatePort = privateport
-          @Description = description
-          @IsReferenced = isreferenced
-          @FwInsId = fwinsid
-          @NatGwId = natgwid
+          @PublicIpAddress = publicipaddress
+          @PublicPort = publicport
         end
 
         def deserialize(params)
+          @Description = params['Description']
+          @FwInsId = params['FwInsId']
           @Id = params['Id']
           @IpProtocol = params['IpProtocol']
-          @PublicIpAddress = params['PublicIpAddress']
-          @PublicPort = params['PublicPort']
+          @IsReferenced = params['IsReferenced']
+          @NatGwId = params['NatGwId']
           @PrivateIpAddress = params['PrivateIpAddress']
           @PrivatePort = params['PrivatePort']
-          @Description = params['Description']
-          @IsReferenced = params['IsReferenced']
-          @FwInsId = params['FwInsId']
-          @NatGwId = params['NatGwId']
+          @PublicIpAddress = params['PublicIpAddress']
+          @PublicPort = params['PublicPort']
         end
       end
 
@@ -4155,46 +4155,46 @@ module TencentCloud
 
       # DescribeBlockIgnoreList请求参数结构体
       class DescribeBlockIgnoreListRequest < TencentCloud::Common::AbstractModel
+        # @param By: 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+        # @type By: String
+        # @param Direction: 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+        # @type Direction: String
         # @param Limit: 单页数量
         # @type Limit: Integer
         # @param Offset: 页偏移量
         # @type Offset: Integer
-        # @param Direction: 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-        # @type Direction: String
         # @param Order: 排序类型：desc降序，asc正序
         # @type Order: String
-        # @param By: 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
-        # @type By: String
+        # @param RuleType: 规则类型：1封禁，2放通
+        # @type RuleType: Integer
+        # @param SearchValue: 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
+        # @type SearchValue: String
         # @param ShowType: blocklist 封禁列表
         # whitelist 白名单列表
         # @type ShowType: String
-        # @param SearchValue: 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
-        # @type SearchValue: String
-        # @param RuleType: 规则类型：1封禁，2放通
-        # @type RuleType: Integer
 
-        attr_accessor :Limit, :Offset, :Direction, :Order, :By, :ShowType, :SearchValue, :RuleType
+        attr_accessor :By, :Direction, :Limit, :Offset, :Order, :RuleType, :SearchValue, :ShowType
 
-        def initialize(limit=nil, offset=nil, direction=nil, order=nil, by=nil, showtype=nil, searchvalue=nil, ruletype=nil)
+        def initialize(by=nil, direction=nil, limit=nil, offset=nil, order=nil, ruletype=nil, searchvalue=nil, showtype=nil)
+          @By = by
+          @Direction = direction
           @Limit = limit
           @Offset = offset
-          @Direction = direction
           @Order = order
-          @By = by
-          @ShowType = showtype
-          @SearchValue = searchvalue
           @RuleType = ruletype
+          @SearchValue = searchvalue
+          @ShowType = showtype
         end
 
         def deserialize(params)
+          @By = params['By']
+          @Direction = params['Direction']
           @Limit = params['Limit']
           @Offset = params['Offset']
-          @Direction = params['Direction']
           @Order = params['Order']
-          @By = params['By']
-          @ShowType = params['ShowType']
-          @SearchValue = params['SearchValue']
           @RuleType = params['RuleType']
+          @SearchValue = params['SearchValue']
+          @ShowType = params['ShowType']
         end
       end
 
@@ -4202,28 +4202,28 @@ module TencentCloud
       class DescribeBlockIgnoreListResponse < TencentCloud::Common::AbstractModel
         # @param Data: 列表数据
         # @type Data: Array
-        # @param Total: 查询结果总数，用于分页
-        # @type Total: Integer
         # @param ReturnCode: 状态值，0：查询成功，非0：查询失败
         # @type ReturnCode: Integer
         # @param ReturnMsg: 状态信息，success：查询成功，fail：查询失败
         # @type ReturnMsg: String
-        # @param SourceList: 安全事件来源下拉框
-        # @type SourceList: Array
         # @param RuleTypeDataList: 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
         # @type RuleTypeDataList: Array
+        # @param SourceList: 安全事件来源下拉框
+        # @type SourceList: Array
+        # @param Total: 查询结果总数，用于分页
+        # @type Total: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Data, :Total, :ReturnCode, :ReturnMsg, :SourceList, :RuleTypeDataList, :RequestId
+        attr_accessor :Data, :ReturnCode, :ReturnMsg, :RuleTypeDataList, :SourceList, :Total, :RequestId
 
-        def initialize(data=nil, total=nil, returncode=nil, returnmsg=nil, sourcelist=nil, ruletypedatalist=nil, requestid=nil)
+        def initialize(data=nil, returncode=nil, returnmsg=nil, ruletypedatalist=nil, sourcelist=nil, total=nil, requestid=nil)
           @Data = data
-          @Total = total
           @ReturnCode = returncode
           @ReturnMsg = returnmsg
-          @SourceList = sourcelist
           @RuleTypeDataList = ruletypedatalist
+          @SourceList = sourcelist
+          @Total = total
           @RequestId = requestid
         end
 
@@ -4236,11 +4236,11 @@ module TencentCloud
               @Data << blockignorerule_tmp
             end
           end
-          @Total = params['Total']
           @ReturnCode = params['ReturnCode']
           @ReturnMsg = params['ReturnMsg']
-          @SourceList = params['SourceList']
           @RuleTypeDataList = params['RuleTypeDataList']
+          @SourceList = params['SourceList']
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
@@ -4771,43 +4771,43 @@ module TencentCloud
       class DescribeCfwAssetsRequest < TencentCloud::Common::AbstractModel
         # @param AssetType: <p>资产类型。可选，默认 host；枚举 host 主机资产、vpc VPC 网络、subnet 子网。</p>
         # @type AssetType: String
-        # @param Ip: <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-        # @type Ip: String
-        # @param InstanceId: <p>实例 ID 过滤。可选，适用于 host。</p>
+        # @param InstanceId: <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
         # @type InstanceId: String
-        # @param VpcId: <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-        # @type VpcId: String
-        # @param SubnetId: <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-        # @type SubnetId: String
         # @param InstanceType: <p>实例类型过滤。可选，适用于 host；常见值包括 CVM、CLB、ENI、POD、MYSQL、REDIS、MARIADB、NAT、VPN、HAVIP、NATFW、GAAP、DC。</p>
         # @type InstanceType: String
+        # @param Ip: <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+        # @type Ip: String
         # @param Limit: <p>最大返回资产数。可选，默认 100，最大 1000。</p>
         # @type Limit: Integer
         # @param NextToken: <p>上一页 Response.Data 返回的不透明资产或指纹续查 token。首次查询不传；续查时只传 NextToken，不能同时传 AssetType、过滤条件或 Limit。调用方无需区分 token 类型；无效、篡改或租户不匹配会被拒绝。</p>
         # @type NextToken: String
+        # @param SubnetId: <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+        # @type SubnetId: String
+        # @param VpcId: <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+        # @type VpcId: String
 
-        attr_accessor :AssetType, :Ip, :InstanceId, :VpcId, :SubnetId, :InstanceType, :Limit, :NextToken
+        attr_accessor :AssetType, :InstanceId, :InstanceType, :Ip, :Limit, :NextToken, :SubnetId, :VpcId
 
-        def initialize(assettype=nil, ip=nil, instanceid=nil, vpcid=nil, subnetid=nil, instancetype=nil, limit=nil, nexttoken=nil)
+        def initialize(assettype=nil, instanceid=nil, instancetype=nil, ip=nil, limit=nil, nexttoken=nil, subnetid=nil, vpcid=nil)
           @AssetType = assettype
-          @Ip = ip
           @InstanceId = instanceid
-          @VpcId = vpcid
-          @SubnetId = subnetid
           @InstanceType = instancetype
+          @Ip = ip
           @Limit = limit
           @NextToken = nexttoken
+          @SubnetId = subnetid
+          @VpcId = vpcid
         end
 
         def deserialize(params)
           @AssetType = params['AssetType']
-          @Ip = params['Ip']
           @InstanceId = params['InstanceId']
-          @VpcId = params['VpcId']
-          @SubnetId = params['SubnetId']
           @InstanceType = params['InstanceType']
+          @Ip = params['Ip']
           @Limit = params['Limit']
           @NextToken = params['NextToken']
+          @SubnetId = params['SubnetId']
+          @VpcId = params['VpcId']
         end
       end
 
@@ -4835,7 +4835,7 @@ module TencentCloud
       class DescribeCfwEipsRequest < TencentCloud::Common::AbstractModel
         # @param Mode: <p>1：cfw接入模式，目前仅支持接入模式实例</p>
         # @type Mode: Integer
-        # @param NatGatewayId: <p>ALL：查询所有弹性公网ip; nat-xxxxx：接入模式场景指定网关的弹性公网ip</p>
+        # @param NatGatewayId: <p>ALL：查询所有弹性公网ip；nat-xxxxx：接入模式场景指定 NAT 网关的弹性公网ip，NAT 网关 ID 可通过私有网络 DescribeNatGateways 接口查询获取，或在私有网络控制台 NAT 网关页查看</p>
         # @type NatGatewayId: String
         # @param CfwInstance: <p>防火墙实例id，当前仅支持接入模式的实例，该字段必填</p>
         # @type CfwInstance: String
@@ -4898,7 +4898,7 @@ module TencentCloud
         # @param CfwInsStatus: <p>防火墙实例运行状态</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CfwInsStatus: Array
-        # @param TotalCount: <p>0</p>
+        # @param TotalCount: <p>符合条件的防火墙实例运行状态总条数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5746,15 +5746,8 @@ module TencentCloud
 
         # 可设置值最大为50。
         # @type PageSize: String
-        # @param SourceContent: 访问源示例：
-        # net：IP/CIDR(192.168.0.2)
-        # template：参数模板(ipm-dyodhpby)
-        # instance：资产实例(ins-123456)
-        # resourcegroup：资产分组(/全部分组/分组1/子分组1)
-        # tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-        # region：地域(ap-gaungzhou)
-        # 支持通配
-        # @type SourceContent: String
+        # @param Description: 规则描述，支持通配
+        # @type Description: String
         # @param DestContent: 访问目的示例：
         # net：IP/CIDR(192.168.0.2)
         # template：参数模板(ipm-dyodhpby)
@@ -5764,12 +5757,6 @@ module TencentCloud
         # region：地域(ap-gaungzhou)
         # 支持通配
         # @type DestContent: String
-        # @param Description: 规则描述，支持通配
-        # @type Description: String
-        # @param RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值：
-        # accept：放行
-        # drop：拒绝
-        # @type RuleAction: String
         # @param Enable: 是否启用规则，默认为启用，取值：
         # true为启用，false为不启用
         # @type Enable: String
@@ -5779,39 +5766,52 @@ module TencentCloud
         # @type Port: String
         # @param Protocol: 协议；TCP/UDP/ICMP/ANY
         # @type Protocol: String
-        # @param ServiceTemplateId: 端口协议类型参数模板id；协议端口模板id
-        # @type ServiceTemplateId: String
+        # @param RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值：
+        # accept：放行
+        # drop：拒绝
+        # @type RuleAction: String
         # @param RuleUuid: 规则的uuid
         # @type RuleUuid: Integer
+        # @param ServiceTemplateId: 端口协议类型参数模板id；协议端口模板id
+        # @type ServiceTemplateId: String
+        # @param SourceContent: 访问源示例：
+        # net：IP/CIDR(192.168.0.2)
+        # template：参数模板(ipm-dyodhpby)
+        # instance：资产实例(ins-123456)
+        # resourcegroup：资产分组(/全部分组/分组1/子分组1)
+        # tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+        # region：地域(ap-guangzhou)
+        # 支持通配
+        # @type SourceContent: String
 
-        attr_accessor :PageNo, :PageSize, :SourceContent, :DestContent, :Description, :RuleAction, :Enable, :Port, :Protocol, :ServiceTemplateId, :RuleUuid
+        attr_accessor :PageNo, :PageSize, :Description, :DestContent, :Enable, :Port, :Protocol, :RuleAction, :RuleUuid, :ServiceTemplateId, :SourceContent
 
-        def initialize(pageno=nil, pagesize=nil, sourcecontent=nil, destcontent=nil, description=nil, ruleaction=nil, enable=nil, port=nil, protocol=nil, servicetemplateid=nil, ruleuuid=nil)
+        def initialize(pageno=nil, pagesize=nil, description=nil, destcontent=nil, enable=nil, port=nil, protocol=nil, ruleaction=nil, ruleuuid=nil, servicetemplateid=nil, sourcecontent=nil)
           @PageNo = pageno
           @PageSize = pagesize
-          @SourceContent = sourcecontent
-          @DestContent = destcontent
           @Description = description
-          @RuleAction = ruleaction
+          @DestContent = destcontent
           @Enable = enable
           @Port = port
           @Protocol = protocol
-          @ServiceTemplateId = servicetemplateid
+          @RuleAction = ruleaction
           @RuleUuid = ruleuuid
+          @ServiceTemplateId = servicetemplateid
+          @SourceContent = sourcecontent
         end
 
         def deserialize(params)
           @PageNo = params['PageNo']
           @PageSize = params['PageSize']
-          @SourceContent = params['SourceContent']
-          @DestContent = params['DestContent']
           @Description = params['Description']
-          @RuleAction = params['RuleAction']
+          @DestContent = params['DestContent']
           @Enable = params['Enable']
           @Port = params['Port']
           @Protocol = params['Protocol']
-          @ServiceTemplateId = params['ServiceTemplateId']
+          @RuleAction = params['RuleAction']
           @RuleUuid = params['RuleUuid']
+          @ServiceTemplateId = params['ServiceTemplateId']
+          @SourceContent = params['SourceContent']
         end
       end
 
@@ -5856,34 +5856,36 @@ module TencentCloud
 
       # DescribeFwEdgeIps请求参数结构体
       class DescribeFwEdgeIpsRequest < TencentCloud::Common::AbstractModel
+        # @param By: <p>排序所用到的字段</p>
+        # @type By: String
+        # @param EndTime: <p>检索的截止时间，可不传</p>
+        # @type EndTime: String
         # @param Filters: <p>过滤条件组合</p>
         # @type Filters: Array
         # @param Limit: <p>每页条数</p>
         # @type Limit: Integer
         # @param Offset: <p>偏移值</p>
         # @type Offset: Integer
-        # @param StartTime: <p>检索的起始时间，可不传</p>
-        # @type StartTime: String
-        # @param EndTime: <p>检索的截止时间，可不传</p>
-        # @type EndTime: String
         # @param Order: <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
         # @type Order: String
-        # @param By: <p>排序所用到的字段</p>
-        # @type By: String
+        # @param StartTime: <p>检索的起始时间，可不传</p>
+        # @type StartTime: String
 
-        attr_accessor :Filters, :Limit, :Offset, :StartTime, :EndTime, :Order, :By
+        attr_accessor :By, :EndTime, :Filters, :Limit, :Offset, :Order, :StartTime
 
-        def initialize(filters=nil, limit=nil, offset=nil, starttime=nil, endtime=nil, order=nil, by=nil)
+        def initialize(by=nil, endtime=nil, filters=nil, limit=nil, offset=nil, order=nil, starttime=nil)
+          @By = by
+          @EndTime = endtime
           @Filters = filters
           @Limit = limit
           @Offset = offset
-          @StartTime = starttime
-          @EndTime = endtime
           @Order = order
-          @By = by
+          @StartTime = starttime
         end
 
         def deserialize(params)
+          @By = params['By']
+          @EndTime = params['EndTime']
           unless params['Filters'].nil?
             @Filters = []
             params['Filters'].each do |i|
@@ -5894,10 +5896,8 @@ module TencentCloud
           end
           @Limit = params['Limit']
           @Offset = params['Offset']
-          @StartTime = params['StartTime']
-          @EndTime = params['EndTime']
           @Order = params['Order']
-          @By = params['By']
+          @StartTime = params['StartTime']
         end
       end
 
@@ -5905,25 +5905,25 @@ module TencentCloud
       class DescribeFwEdgeIpsResponse < TencentCloud::Common::AbstractModel
         # @param Data: <p>ip 开关列表</p>
         # @type Data: Array
-        # @param Total: <p>ip 开关列表个数</p>
-        # @type Total: Integer
-        # @param RegionLst: <p>地域列表</p>
-        # @type RegionLst: Array
         # @param InstanceTypeLst: <p>实例类型列表</p>
         # @type InstanceTypeLst: Array
+        # @param RegionLst: <p>地域列表</p>
+        # @type RegionLst: Array
         # @param SerilCount: <p>串行模式开关个数</p>
         # @type SerilCount: Integer
+        # @param Total: <p>ip 开关列表个数</p>
+        # @type Total: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Data, :Total, :RegionLst, :InstanceTypeLst, :SerilCount, :RequestId
+        attr_accessor :Data, :InstanceTypeLst, :RegionLst, :SerilCount, :Total, :RequestId
 
-        def initialize(data=nil, total=nil, regionlst=nil, instancetypelst=nil, serilcount=nil, requestid=nil)
+        def initialize(data=nil, instancetypelst=nil, regionlst=nil, serilcount=nil, total=nil, requestid=nil)
           @Data = data
-          @Total = total
-          @RegionLst = regionlst
           @InstanceTypeLst = instancetypelst
+          @RegionLst = regionlst
           @SerilCount = serilcount
+          @Total = total
           @RequestId = requestid
         end
 
@@ -5936,10 +5936,10 @@ module TencentCloud
               @Data << edgeipinfo_tmp
             end
           end
-          @Total = params['Total']
-          @RegionLst = params['RegionLst']
           @InstanceTypeLst = params['InstanceTypeLst']
+          @RegionLst = params['RegionLst']
           @SerilCount = params['SerilCount']
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
@@ -6138,7 +6138,7 @@ module TencentCloud
 
       # DescribeIPStatusList请求参数结构体
       class DescribeIPStatusListRequest < TencentCloud::Common::AbstractModel
-        # @param IPList: 资产Id
+        # @param IPList: 待查询防护状态的公网 IP 地址列表
         # @type IPList: Array
 
         attr_accessor :IPList
@@ -6154,25 +6154,27 @@ module TencentCloud
 
       # DescribeIPStatusList返回参数结构体
       class DescribeIPStatusListResponse < TencentCloud::Common::AbstractModel
-        # @param StatusList: IP状态信息
-        # @type StatusList: Array
         # @param ReturnCode: 状态码
         # @type ReturnCode: Integer
         # @param ReturnMsg: 状态信息
         # @type ReturnMsg: String
+        # @param StatusList: IP状态信息
+        # @type StatusList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :StatusList, :ReturnCode, :ReturnMsg, :RequestId
+        attr_accessor :ReturnCode, :ReturnMsg, :StatusList, :RequestId
 
-        def initialize(statuslist=nil, returncode=nil, returnmsg=nil, requestid=nil)
-          @StatusList = statuslist
+        def initialize(returncode=nil, returnmsg=nil, statuslist=nil, requestid=nil)
           @ReturnCode = returncode
           @ReturnMsg = returnmsg
+          @StatusList = statuslist
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @ReturnCode = params['ReturnCode']
+          @ReturnMsg = params['ReturnMsg']
           unless params['StatusList'].nil?
             @StatusList = []
             params['StatusList'].each do |i|
@@ -6181,8 +6183,6 @@ module TencentCloud
               @StatusList << ipdefendstatus_tmp
             end
           end
-          @ReturnCode = params['ReturnCode']
-          @ReturnMsg = params['ReturnMsg']
           @RequestId = params['RequestId']
         end
       end
@@ -6200,7 +6200,7 @@ module TencentCloud
 
       # DescribeIpsModeSwitch返回参数结构体
       class DescribeIpsModeSwitchResponse < TencentCloud::Common::AbstractModel
-        # @param Data: // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+        # @param Data: 入侵防御防护模式信息
         # @type Data: :class:`Tencentcloud::Cfw.v20190904.models.ModeInfo`
         # @param ReturnCode: 0 成功 非0失败
         # @type ReturnCode: Integer
@@ -6432,6 +6432,8 @@ module TencentCloud
 
       # DescribeLogs请求参数结构体
       class DescribeLogsRequest < TencentCloud::Common::AbstractModel
+        # @param EndTime: 筛选结束时间
+        # @type EndTime: String
         # @param Index: 日志类型标识
         # 流量日志：互联网边界防火墙netflow_border，NAT边界防火墙netflow_nat，VPC间防火墙vpcnetflow，内网流量日志netflow_fl，流量分析日志netflow_nta
         # 入侵防御日志rule_threatinfo
@@ -6444,28 +6446,26 @@ module TencentCloud
         # @type Offset: Integer
         # @param StartTime: 筛选开始时间
         # @type StartTime: String
-        # @param EndTime: 筛选结束时间
-        # @type EndTime: String
         # @param Filters: 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
         # @type Filters: Array
 
-        attr_accessor :Index, :Limit, :Offset, :StartTime, :EndTime, :Filters
+        attr_accessor :EndTime, :Index, :Limit, :Offset, :StartTime, :Filters
 
-        def initialize(index=nil, limit=nil, offset=nil, starttime=nil, endtime=nil, filters=nil)
+        def initialize(endtime=nil, index=nil, limit=nil, offset=nil, starttime=nil, filters=nil)
+          @EndTime = endtime
           @Index = index
           @Limit = limit
           @Offset = offset
           @StartTime = starttime
-          @EndTime = endtime
           @Filters = filters
         end
 
         def deserialize(params)
+          @EndTime = params['EndTime']
           @Index = params['Index']
           @Limit = params['Limit']
           @Offset = params['Offset']
           @StartTime = params['StartTime']
-          @EndTime = params['EndTime']
           unless params['Filters'].nil?
             @Filters = []
             params['Filters'].each do |i|
@@ -6479,36 +6479,36 @@ module TencentCloud
 
       # DescribeLogs返回参数结构体
       class DescribeLogsResponse < TencentCloud::Common::AbstractModel
+        # @param AppProtocolList: 七层协议，NTA日志有效
+        # @type AppProtocolList: Array
         # @param Data: 日志列表
         # @type Data: String
-        # @param Total: 总条数
-        # @type Total: Integer
         # @param ReturnCode: 返回状态码 0 成功 非0不成功
         # @type ReturnCode: Integer
         # @param ReturnMsg: 返回信息  success 成功 其他 不成功
         # @type ReturnMsg: String
-        # @param AppProtocolList: 七层协议，NTA日志有效
-        # @type AppProtocolList: Array
+        # @param Total: 总条数
+        # @type Total: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Data, :Total, :ReturnCode, :ReturnMsg, :AppProtocolList, :RequestId
+        attr_accessor :AppProtocolList, :Data, :ReturnCode, :ReturnMsg, :Total, :RequestId
 
-        def initialize(data=nil, total=nil, returncode=nil, returnmsg=nil, appprotocollist=nil, requestid=nil)
+        def initialize(appprotocollist=nil, data=nil, returncode=nil, returnmsg=nil, total=nil, requestid=nil)
+          @AppProtocolList = appprotocollist
           @Data = data
-          @Total = total
           @ReturnCode = returncode
           @ReturnMsg = returnmsg
-          @AppProtocolList = appprotocollist
+          @Total = total
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @AppProtocolList = params['AppProtocolList']
           @Data = params['Data']
-          @Total = params['Total']
           @ReturnCode = params['ReturnCode']
           @ReturnMsg = params['ReturnMsg']
-          @AppProtocolList = params['AppProtocolList']
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
@@ -7067,36 +7067,37 @@ module TencentCloud
         # @type Limit: Integer
         # @param Offset: <p>偏移值</p>
         # @type Offset: Integer
-        # @param Index: <p>需要查询的索引，特定场景使用，可不填</p>
-        # @type Index: String
-        # @param Filters: <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-        # @type Filters: Array
-        # @param StartTime: <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-        # @type StartTime: String
-        # @param EndTime: <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-        # @type EndTime: String
-        # @param Order: <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
-        # @type Order: String
         # @param By: <p>排序所用到的字段，默认为sequence</p>
         # @type By: String
+        # @param EndTime: <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+        # @type EndTime: String
+        # @param Filters: <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+        # @type Filters: Array
+        # @param Index: <p>需要查询的索引，特定场景使用，可不填</p>
+        # @type Index: String
+        # @param Order: <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
+        # @type Order: String
+        # @param StartTime: <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+        # @type StartTime: String
 
-        attr_accessor :Limit, :Offset, :Index, :Filters, :StartTime, :EndTime, :Order, :By
+        attr_accessor :Limit, :Offset, :By, :EndTime, :Filters, :Index, :Order, :StartTime
 
-        def initialize(limit=nil, offset=nil, index=nil, filters=nil, starttime=nil, endtime=nil, order=nil, by=nil)
+        def initialize(limit=nil, offset=nil, by=nil, endtime=nil, filters=nil, index=nil, order=nil, starttime=nil)
           @Limit = limit
           @Offset = offset
-          @Index = index
-          @Filters = filters
-          @StartTime = starttime
-          @EndTime = endtime
-          @Order = order
           @By = by
+          @EndTime = endtime
+          @Filters = filters
+          @Index = index
+          @Order = order
+          @StartTime = starttime
         end
 
         def deserialize(params)
           @Limit = params['Limit']
           @Offset = params['Offset']
-          @Index = params['Index']
+          @By = params['By']
+          @EndTime = params['EndTime']
           unless params['Filters'].nil?
             @Filters = []
             params['Filters'].each do |i|
@@ -7105,35 +7106,34 @@ module TencentCloud
               @Filters << commonfilter_tmp
             end
           end
-          @StartTime = params['StartTime']
-          @EndTime = params['EndTime']
+          @Index = params['Index']
           @Order = params['Order']
-          @By = params['By']
+          @StartTime = params['StartTime']
         end
       end
 
       # DescribeNatAcRule返回参数结构体
       class DescribeNatAcRuleResponse < TencentCloud::Common::AbstractModel
-        # @param Total: <p>总条数</p>
-        # @type Total: Integer
-        # @param Data: <p>nat访问控制列表数据</p>
-        # @type Data: Array
         # @param AllTotal: <p>未过滤的总条数</p>
         # @type AllTotal: Integer
+        # @param Data: <p>nat访问控制列表数据</p>
+        # @type Data: Array
+        # @param Total: <p>总条数</p>
+        # @type Total: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Total, :Data, :AllTotal, :RequestId
+        attr_accessor :AllTotal, :Data, :Total, :RequestId
 
-        def initialize(total=nil, data=nil, alltotal=nil, requestid=nil)
-          @Total = total
-          @Data = data
+        def initialize(alltotal=nil, data=nil, total=nil, requestid=nil)
           @AllTotal = alltotal
+          @Data = data
+          @Total = total
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @Total = params['Total']
+          @AllTotal = params['AllTotal']
           unless params['Data'].nil?
             @Data = []
             params['Data'].each do |i|
@@ -7142,62 +7142,58 @@ module TencentCloud
               @Data << descacitem_tmp
             end
           end
-          @AllTotal = params['AllTotal']
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
 
       # DescribeNatCcnFwSwitch请求参数结构体
       class DescribeNatCcnFwSwitchRequest < TencentCloud::Common::AbstractModel
+        # @param CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        # @type CcnId: String
         # @param NatInsId: <p>NAT防火墙实例ID</p>
         # @type NatInsId: String
-        # @param CcnId: <p>云联网实例ID</p>
-        # @type CcnId: String
 
-        attr_accessor :NatInsId, :CcnId
+        attr_accessor :CcnId, :NatInsId
 
-        def initialize(natinsid=nil, ccnid=nil)
-          @NatInsId = natinsid
+        def initialize(ccnid=nil, natinsid=nil)
           @CcnId = ccnid
+          @NatInsId = natinsid
         end
 
         def deserialize(params)
-          @NatInsId = params['NatInsId']
           @CcnId = params['CcnId']
+          @NatInsId = params['NatInsId']
         end
       end
 
       # DescribeNatCcnFwSwitch返回参数结构体
       class DescribeNatCcnFwSwitchResponse < TencentCloud::Common::AbstractModel
-        # @param SwitchMode: <p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
-        # @type SwitchMode: Integer
-        # @param RoutingMode: <p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
-        # @type RoutingMode: Integer
+        # @param AccessInstanceList: <p>接入的实例列表</p>
+        # @type AccessInstanceList: Array
         # @param Bypass: <p>Bypass状态，0-关闭，1-开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
         # @type Bypass: Integer
         # @param CcnId: <p>云联网实例ID</p>
         # @type CcnId: String
-        # @param AccessInstanceList: <p>接入的实例列表</p>
-        # @type AccessInstanceList: Array
+        # @param RoutingMode: <p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
+        # @type RoutingMode: Integer
+        # @param SwitchMode: <p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
+        # @type SwitchMode: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :SwitchMode, :RoutingMode, :Bypass, :CcnId, :AccessInstanceList, :RequestId
+        attr_accessor :AccessInstanceList, :Bypass, :CcnId, :RoutingMode, :SwitchMode, :RequestId
 
-        def initialize(switchmode=nil, routingmode=nil, bypass=nil, ccnid=nil, accessinstancelist=nil, requestid=nil)
-          @SwitchMode = switchmode
-          @RoutingMode = routingmode
+        def initialize(accessinstancelist=nil, bypass=nil, ccnid=nil, routingmode=nil, switchmode=nil, requestid=nil)
+          @AccessInstanceList = accessinstancelist
           @Bypass = bypass
           @CcnId = ccnid
-          @AccessInstanceList = accessinstancelist
+          @RoutingMode = routingmode
+          @SwitchMode = switchmode
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @SwitchMode = params['SwitchMode']
-          @RoutingMode = params['RoutingMode']
-          @Bypass = params['Bypass']
-          @CcnId = params['CcnId']
           unless params['AccessInstanceList'].nil?
             @AccessInstanceList = []
             params['AccessInstanceList'].each do |i|
@@ -7206,6 +7202,10 @@ module TencentCloud
               @AccessInstanceList << accessinstanceinfo_tmp
             end
           end
+          @Bypass = params['Bypass']
+          @CcnId = params['CcnId']
+          @RoutingMode = params['RoutingMode']
+          @SwitchMode = params['SwitchMode']
           @RequestId = params['RequestId']
         end
       end
@@ -7801,39 +7801,37 @@ module TencentCloud
 
       # DescribeOfflineExportTask返回参数结构体
       class DescribeOfflineExportTaskResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>离线导出任务列表</p>
+        # @type Data: Array
+        # @param ExportLimit: <p>单次离线导出日志条数上限，单位：条（-1 表示不限制）</p>
+        # @type ExportLimit: Integer
+        # @param ExportQuota: <p>导出文件配额，单位B</p>
+        # @type ExportQuota: Integer
+        # @param ExportRemainQuota: <p>剩余导出文件配额，单位B</p>
+        # @type ExportRemainQuota: Integer
         # @param ReturnCode: <p>返回状态码 0 成功 非0不成功</p>
         # @type ReturnCode: Integer
         # @param ReturnMsg: <p>返回信息  success 成功 其他 不成功</p>
         # @type ReturnMsg: String
-        # @param Data: <p>离线导出任务列表</p>
-        # @type Data: Array
         # @param Total: <p>任务数量</p>
         # @type Total: Integer
-        # @param ExportRemainQuota: <p>剩余导出文件配额，单位B</p>
-        # @type ExportRemainQuota: Integer
-        # @param ExportQuota: <p>导出文件配额，单位B</p>
-        # @type ExportQuota: Integer
-        # @param ExportLimit: <p>导出数据限制</p>
-        # @type ExportLimit: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ReturnCode, :ReturnMsg, :Data, :Total, :ExportRemainQuota, :ExportQuota, :ExportLimit, :RequestId
+        attr_accessor :Data, :ExportLimit, :ExportQuota, :ExportRemainQuota, :ReturnCode, :ReturnMsg, :Total, :RequestId
 
-        def initialize(returncode=nil, returnmsg=nil, data=nil, total=nil, exportremainquota=nil, exportquota=nil, exportlimit=nil, requestid=nil)
+        def initialize(data=nil, exportlimit=nil, exportquota=nil, exportremainquota=nil, returncode=nil, returnmsg=nil, total=nil, requestid=nil)
+          @Data = data
+          @ExportLimit = exportlimit
+          @ExportQuota = exportquota
+          @ExportRemainQuota = exportremainquota
           @ReturnCode = returncode
           @ReturnMsg = returnmsg
-          @Data = data
           @Total = total
-          @ExportRemainQuota = exportremainquota
-          @ExportQuota = exportquota
-          @ExportLimit = exportlimit
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @ReturnCode = params['ReturnCode']
-          @ReturnMsg = params['ReturnMsg']
           unless params['Data'].nil?
             @Data = []
             params['Data'].each do |i|
@@ -7842,10 +7840,12 @@ module TencentCloud
               @Data << offlineexporttask_tmp
             end
           end
-          @Total = params['Total']
-          @ExportRemainQuota = params['ExportRemainQuota']
-          @ExportQuota = params['ExportQuota']
           @ExportLimit = params['ExportLimit']
+          @ExportQuota = params['ExportQuota']
+          @ExportRemainQuota = params['ExportRemainQuota']
+          @ReturnCode = params['ReturnCode']
+          @ReturnMsg = params['ReturnMsg']
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
@@ -8227,51 +8227,58 @@ module TencentCloud
 
       # DescribeSerialRegion返回参数结构体
       class DescribeSerialRegionResponse < TencentCloud::Common::AbstractModel
+        # @param BypassWidth: <p>旁路带宽数据，单位：Mbps</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BypassWidth: Integer
+        # @param EdgeElasticBandwidth: <p>互联网边界弹性带宽值，单位：Mbps</p>
+        # @type EdgeElasticBandwidth: Integer
+        # @param EdgeElasticBandwidthLimit: <p>互联网边界弹性带宽上限，单位：Mbps</p>
+        # @type EdgeElasticBandwidthLimit: Integer
+        # @param EdgeElasticSwitch: <p>互联网边界弹性开关</p>
+        # @type EdgeElasticSwitch: Integer
+        # @param EdgeElasticTrafficSwitch: <p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
+        # @type EdgeElasticTrafficSwitch: Integer
+        # @param EdgeWidth: <p>互联网边界防火墙总带宽，单位：Mbps</p>
+        # @type EdgeWidth: Integer
+        # @param SendBypassWidth: <p>赠送的旁路带宽数据，单位：Mbps</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SendBypassWidth: Integer
         # @param SerialRegionLst: <p>串行地域带宽分配</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SerialRegionLst: Array
-        # @param UnUsedWidth: <p>剩余可分配通用带宽 单位M</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type UnUsedWidth: Integer
         # @param UnUsedQuota: <p>可配置实例个数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UnUsedQuota: Integer
-        # @param BypassWidth: <p>旁路带宽数据</p>
+        # @param UnUsedWidth: <p>剩余可分配通用带宽 单位M</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type BypassWidth: Integer
-        # @param SendBypassWidth: <p>赠送的旁路带宽数据</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type SendBypassWidth: Integer
-        # @param EdgeWidth: <p>互联网边界防火墙总带宽</p>
-        # @type EdgeWidth: Integer
-        # @param EdgeElasticSwitch: <p>互联网边界弹性开关</p>
-        # @type EdgeElasticSwitch: Integer
-        # @param EdgeElasticBandwidth: <p>互联网边界弹性带宽值</p>
-        # @type EdgeElasticBandwidth: Integer
-        # @param EdgeElasticBandwidthLimit: <p>互联网边界弹性带宽上限</p>
-        # @type EdgeElasticBandwidthLimit: Integer
-        # @param EdgeElasticTrafficSwitch: <p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
-        # @type EdgeElasticTrafficSwitch: Integer
+        # @type UnUsedWidth: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :SerialRegionLst, :UnUsedWidth, :UnUsedQuota, :BypassWidth, :SendBypassWidth, :EdgeWidth, :EdgeElasticSwitch, :EdgeElasticBandwidth, :EdgeElasticBandwidthLimit, :EdgeElasticTrafficSwitch, :RequestId
+        attr_accessor :BypassWidth, :EdgeElasticBandwidth, :EdgeElasticBandwidthLimit, :EdgeElasticSwitch, :EdgeElasticTrafficSwitch, :EdgeWidth, :SendBypassWidth, :SerialRegionLst, :UnUsedQuota, :UnUsedWidth, :RequestId
 
-        def initialize(serialregionlst=nil, unusedwidth=nil, unusedquota=nil, bypasswidth=nil, sendbypasswidth=nil, edgewidth=nil, edgeelasticswitch=nil, edgeelasticbandwidth=nil, edgeelasticbandwidthlimit=nil, edgeelastictrafficswitch=nil, requestid=nil)
-          @SerialRegionLst = serialregionlst
-          @UnUsedWidth = unusedwidth
-          @UnUsedQuota = unusedquota
+        def initialize(bypasswidth=nil, edgeelasticbandwidth=nil, edgeelasticbandwidthlimit=nil, edgeelasticswitch=nil, edgeelastictrafficswitch=nil, edgewidth=nil, sendbypasswidth=nil, serialregionlst=nil, unusedquota=nil, unusedwidth=nil, requestid=nil)
           @BypassWidth = bypasswidth
-          @SendBypassWidth = sendbypasswidth
-          @EdgeWidth = edgewidth
-          @EdgeElasticSwitch = edgeelasticswitch
           @EdgeElasticBandwidth = edgeelasticbandwidth
           @EdgeElasticBandwidthLimit = edgeelasticbandwidthlimit
+          @EdgeElasticSwitch = edgeelasticswitch
           @EdgeElasticTrafficSwitch = edgeelastictrafficswitch
+          @EdgeWidth = edgewidth
+          @SendBypassWidth = sendbypasswidth
+          @SerialRegionLst = serialregionlst
+          @UnUsedQuota = unusedquota
+          @UnUsedWidth = unusedwidth
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @BypassWidth = params['BypassWidth']
+          @EdgeElasticBandwidth = params['EdgeElasticBandwidth']
+          @EdgeElasticBandwidthLimit = params['EdgeElasticBandwidthLimit']
+          @EdgeElasticSwitch = params['EdgeElasticSwitch']
+          @EdgeElasticTrafficSwitch = params['EdgeElasticTrafficSwitch']
+          @EdgeWidth = params['EdgeWidth']
+          @SendBypassWidth = params['SendBypassWidth']
           unless params['SerialRegionLst'].nil?
             @SerialRegionLst = []
             params['SerialRegionLst'].each do |i|
@@ -8280,15 +8287,8 @@ module TencentCloud
               @SerialRegionLst << serialregioninfo_tmp
             end
           end
-          @UnUsedWidth = params['UnUsedWidth']
           @UnUsedQuota = params['UnUsedQuota']
-          @BypassWidth = params['BypassWidth']
-          @SendBypassWidth = params['SendBypassWidth']
-          @EdgeWidth = params['EdgeWidth']
-          @EdgeElasticSwitch = params['EdgeElasticSwitch']
-          @EdgeElasticBandwidth = params['EdgeElasticBandwidth']
-          @EdgeElasticBandwidthLimit = params['EdgeElasticBandwidthLimit']
-          @EdgeElasticTrafficSwitch = params['EdgeElasticTrafficSwitch']
+          @UnUsedWidth = params['UnUsedWidth']
           @RequestId = params['RequestId']
         end
       end
@@ -8417,76 +8417,76 @@ module TencentCloud
 
       # DescribeSwitchLists请求参数结构体
       class DescribeSwitchListsRequest < TencentCloud::Common::AbstractModel
-        # @param Status: 防火墙状态  0: 关闭，1：开启
-        # @type Status: Integer
-        # @param Type: 资产类型 CVM/NAT/VPN/CLB/其它
-        # @type Type: String
         # @param Area: 地域 上海/重庆/广州，等等
         # @type Area: String
-        # @param SearchValue: 搜索值  例子："{"common":"106.54.189.45"}"
-        # @type SearchValue: String
+        # @param By: 排序字段 PortTimes(风险端口数)
+        # @type By: String
         # @param Limit: 条数  默认值:10
         # @type Limit: Integer
         # @param Offset: 偏移值 默认值: 0
         # @type Offset: Integer
         # @param Order: 排序，desc：降序，asc：升序
         # @type Order: String
-        # @param By: 排序字段 PortTimes(风险端口数)
-        # @type By: String
+        # @param SearchValue: 搜索值  例子："{"common":"106.54.189.45"}"
+        # @type SearchValue: String
+        # @param Status: 防火墙状态，-1：全部，0：关闭，1：开启
+        # @type Status: Integer
+        # @param Type: 资产类型 CVM/NAT/VPN/CLB/其它
+        # @type Type: String
 
-        attr_accessor :Status, :Type, :Area, :SearchValue, :Limit, :Offset, :Order, :By
+        attr_accessor :Area, :By, :Limit, :Offset, :Order, :SearchValue, :Status, :Type
 
-        def initialize(status=nil, type=nil, area=nil, searchvalue=nil, limit=nil, offset=nil, order=nil, by=nil)
-          @Status = status
-          @Type = type
+        def initialize(area=nil, by=nil, limit=nil, offset=nil, order=nil, searchvalue=nil, status=nil, type=nil)
           @Area = area
-          @SearchValue = searchvalue
+          @By = by
           @Limit = limit
           @Offset = offset
           @Order = order
-          @By = by
+          @SearchValue = searchvalue
+          @Status = status
+          @Type = type
         end
 
         def deserialize(params)
-          @Status = params['Status']
-          @Type = params['Type']
           @Area = params['Area']
-          @SearchValue = params['SearchValue']
+          @By = params['By']
           @Limit = params['Limit']
           @Offset = params['Offset']
           @Order = params['Order']
-          @By = params['By']
+          @SearchValue = params['SearchValue']
+          @Status = params['Status']
+          @Type = params['Type']
         end
       end
 
       # DescribeSwitchLists返回参数结构体
       class DescribeSwitchListsResponse < TencentCloud::Common::AbstractModel
-        # @param Total: 总条数
-        # @type Total: Integer
-        # @param Data: 列表数据
-        # @type Data: Array
         # @param AreaLists: 区域列表
         # @type AreaLists: Array
-        # @param OnNum: 打开个数
-        # @type OnNum: Integer
+        # @param Data: 列表数据
+        # @type Data: Array
         # @param OffNum: 关闭个数
         # @type OffNum: Integer
+        # @param OnNum: 打开个数
+        # @type OnNum: Integer
+        # @param Total: 总条数
+        # @type Total: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Total, :Data, :AreaLists, :OnNum, :OffNum, :RequestId
+        attr_accessor :AreaLists, :Data, :OffNum, :OnNum, :Total, :RequestId
 
-        def initialize(total=nil, data=nil, arealists=nil, onnum=nil, offnum=nil, requestid=nil)
-          @Total = total
-          @Data = data
+        def initialize(arealists=nil, data=nil, offnum=nil, onnum=nil, total=nil, requestid=nil)
           @AreaLists = arealists
-          @OnNum = onnum
+          @Data = data
           @OffNum = offnum
+          @OnNum = onnum
+          @Total = total
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @Total = params['Total']
+          @AreaLists = params['AreaLists']
           unless params['Data'].nil?
             @Data = []
             params['Data'].each do |i|
@@ -8495,9 +8495,9 @@ module TencentCloud
               @Data << switchlistsdata_tmp
             end
           end
-          @AreaLists = params['AreaLists']
-          @OnNum = params['OnNum']
           @OffNum = params['OffNum']
+          @OnNum = params['OnNum']
+          @Total = params['Total']
           @RequestId = params['RequestId']
         end
       end
@@ -8667,24 +8667,24 @@ module TencentCloud
 
       # DescribeUnHandleEventTabList请求参数结构体
       class DescribeUnHandleEventTabListRequest < TencentCloud::Common::AbstractModel
-        # @param StartTime: 开始时间
-        # @type StartTime: String
         # @param EndTime: 结束时间
         # @type EndTime: String
+        # @param StartTime: 开始时间
+        # @type StartTime: String
         # @param AssetID: 查询示例ID
         # @type AssetID: String
 
-        attr_accessor :StartTime, :EndTime, :AssetID
+        attr_accessor :EndTime, :StartTime, :AssetID
 
-        def initialize(starttime=nil, endtime=nil, assetid=nil)
-          @StartTime = starttime
+        def initialize(endtime=nil, starttime=nil, assetid=nil)
           @EndTime = endtime
+          @StartTime = starttime
           @AssetID = assetid
         end
 
         def deserialize(params)
-          @StartTime = params['StartTime']
           @EndTime = params['EndTime']
+          @StartTime = params['StartTime']
           @AssetID = params['AssetID']
         end
       end
@@ -9149,113 +9149,113 @@ module TencentCloud
 
       # 边界防火墙公网IP开关列表
       class EdgeIpInfo < TencentCloud::Common::AbstractModel
-        # @param PublicIp: <p>公网IP</p>
-        # @type PublicIp: String
-        # @param PublicIpType: <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
-        # @type PublicIpType: Integer
+        # @param AssetType: <p>资产类型</p>
+        # @type AssetType: String
+        # @param Domain: <p>域名化CLB的域名</p>
+        # @type Domain: String
+        # @param EipChecked: <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+        # @type EipChecked: Integer
+        # @param EndpointBindEipNum: <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
+        # @type EndpointBindEipNum: Integer
+        # @param EndpointId: <p>私有连接ID</p>
+        # @type EndpointId: String
+        # @param EndpointIp: <p>私有连接IP</p>
+        # @type EndpointIp: String
         # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
         # @param InstanceName: <p>实例名</p>
         # @type InstanceName: String
         # @param IntranetIp: <p>内网IP</p>
         # @type IntranetIp: String
-        # @param AssetType: <p>资产类型</p>
-        # @type AssetType: String
-        # @param Region: <p>地域</p>
-        # @type Region: String
-        # @param PortRiskCount: <p>风险端口数</p>
-        # @type PortRiskCount: Integer
-        # @param LastScanTime: <p>最近扫描时间</p>
-        # @type LastScanTime: String
-        # @param IsRegionEip: <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
-        # @type IsRegionEip: Integer
-        # @param VpcId: <p>EIP 所关联的VPC</p>
-        # @type VpcId: String
-        # @param IsSerialRegion: <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
-        # @type IsSerialRegion: Integer
         # @param IsPublicClb: <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
         # @type IsPublicClb: Integer
-        # @param EndpointBindEipNum: <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
-        # @type EndpointBindEipNum: Integer
+        # @param IsRegionEip: <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
+        # @type IsRegionEip: Integer
+        # @param IsSerialRegion: <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
+        # @type IsSerialRegion: Integer
+        # @param LastScanTime: <p>最近扫描时间</p>
+        # @type LastScanTime: String
+        # @param OverUsedStatus: <p>IP超量状态</p>
+        # @type OverUsedStatus: Integer
+        # @param PortRiskCount: <p>风险端口数</p>
+        # @type PortRiskCount: Integer
+        # @param PublicIp: <p>公网IP</p>
+        # @type PublicIp: String
+        # @param PublicIpType: <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
+        # @type PublicIpType: Integer
+        # @param Region: <p>地域</p>
+        # @type Region: String
         # @param ScanMode: <p>扫描深度</p>
         # @type ScanMode: String
         # @param ScanStatus: <p>扫描状态</p>
         # @type ScanStatus: Integer
         # @param Status: <p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
         # @type Status: Integer
-        # @param EndpointId: <p>私有连接ID</p>
-        # @type EndpointId: String
-        # @param EndpointIp: <p>私有连接IP</p>
-        # @type EndpointIp: String
         # @param SwitchMode: <p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
         # @type SwitchMode: Integer
-        # @param SwitchWeight: <p>开关权重</p>
-        # @type SwitchWeight: Integer
-        # @param Domain: <p>域名化CLB的域名</p>
-        # @type Domain: String
-        # @param OverUsedStatus: <p>IP超量状态</p>
-        # @type OverUsedStatus: Integer
         # @param SwitchSupportType: <p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
         # @type SwitchSupportType: Integer
-        # @param EipChecked: <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
-        # @type EipChecked: Integer
+        # @param SwitchWeight: <p>开关权重</p>
+        # @type SwitchWeight: Integer
+        # @param VpcId: <p>EIP 所关联的VPC</p>
+        # @type VpcId: String
 
-        attr_accessor :PublicIp, :PublicIpType, :InstanceId, :InstanceName, :IntranetIp, :AssetType, :Region, :PortRiskCount, :LastScanTime, :IsRegionEip, :VpcId, :IsSerialRegion, :IsPublicClb, :EndpointBindEipNum, :ScanMode, :ScanStatus, :Status, :EndpointId, :EndpointIp, :SwitchMode, :SwitchWeight, :Domain, :OverUsedStatus, :SwitchSupportType, :EipChecked
+        attr_accessor :AssetType, :Domain, :EipChecked, :EndpointBindEipNum, :EndpointId, :EndpointIp, :InstanceId, :InstanceName, :IntranetIp, :IsPublicClb, :IsRegionEip, :IsSerialRegion, :LastScanTime, :OverUsedStatus, :PortRiskCount, :PublicIp, :PublicIpType, :Region, :ScanMode, :ScanStatus, :Status, :SwitchMode, :SwitchSupportType, :SwitchWeight, :VpcId
 
-        def initialize(publicip=nil, publiciptype=nil, instanceid=nil, instancename=nil, intranetip=nil, assettype=nil, region=nil, portriskcount=nil, lastscantime=nil, isregioneip=nil, vpcid=nil, isserialregion=nil, ispublicclb=nil, endpointbindeipnum=nil, scanmode=nil, scanstatus=nil, status=nil, endpointid=nil, endpointip=nil, switchmode=nil, switchweight=nil, domain=nil, overusedstatus=nil, switchsupporttype=nil, eipchecked=nil)
-          @PublicIp = publicip
-          @PublicIpType = publiciptype
+        def initialize(assettype=nil, domain=nil, eipchecked=nil, endpointbindeipnum=nil, endpointid=nil, endpointip=nil, instanceid=nil, instancename=nil, intranetip=nil, ispublicclb=nil, isregioneip=nil, isserialregion=nil, lastscantime=nil, overusedstatus=nil, portriskcount=nil, publicip=nil, publiciptype=nil, region=nil, scanmode=nil, scanstatus=nil, status=nil, switchmode=nil, switchsupporttype=nil, switchweight=nil, vpcid=nil)
+          @AssetType = assettype
+          @Domain = domain
+          @EipChecked = eipchecked
+          @EndpointBindEipNum = endpointbindeipnum
+          @EndpointId = endpointid
+          @EndpointIp = endpointip
           @InstanceId = instanceid
           @InstanceName = instancename
           @IntranetIp = intranetip
-          @AssetType = assettype
-          @Region = region
-          @PortRiskCount = portriskcount
-          @LastScanTime = lastscantime
-          @IsRegionEip = isregioneip
-          @VpcId = vpcid
-          @IsSerialRegion = isserialregion
           @IsPublicClb = ispublicclb
-          @EndpointBindEipNum = endpointbindeipnum
+          @IsRegionEip = isregioneip
+          @IsSerialRegion = isserialregion
+          @LastScanTime = lastscantime
+          @OverUsedStatus = overusedstatus
+          @PortRiskCount = portriskcount
+          @PublicIp = publicip
+          @PublicIpType = publiciptype
+          @Region = region
           @ScanMode = scanmode
           @ScanStatus = scanstatus
           @Status = status
-          @EndpointId = endpointid
-          @EndpointIp = endpointip
           @SwitchMode = switchmode
-          @SwitchWeight = switchweight
-          @Domain = domain
-          @OverUsedStatus = overusedstatus
           @SwitchSupportType = switchsupporttype
-          @EipChecked = eipchecked
+          @SwitchWeight = switchweight
+          @VpcId = vpcid
         end
 
         def deserialize(params)
-          @PublicIp = params['PublicIp']
-          @PublicIpType = params['PublicIpType']
+          @AssetType = params['AssetType']
+          @Domain = params['Domain']
+          @EipChecked = params['EipChecked']
+          @EndpointBindEipNum = params['EndpointBindEipNum']
+          @EndpointId = params['EndpointId']
+          @EndpointIp = params['EndpointIp']
           @InstanceId = params['InstanceId']
           @InstanceName = params['InstanceName']
           @IntranetIp = params['IntranetIp']
-          @AssetType = params['AssetType']
-          @Region = params['Region']
-          @PortRiskCount = params['PortRiskCount']
-          @LastScanTime = params['LastScanTime']
-          @IsRegionEip = params['IsRegionEip']
-          @VpcId = params['VpcId']
-          @IsSerialRegion = params['IsSerialRegion']
           @IsPublicClb = params['IsPublicClb']
-          @EndpointBindEipNum = params['EndpointBindEipNum']
+          @IsRegionEip = params['IsRegionEip']
+          @IsSerialRegion = params['IsSerialRegion']
+          @LastScanTime = params['LastScanTime']
+          @OverUsedStatus = params['OverUsedStatus']
+          @PortRiskCount = params['PortRiskCount']
+          @PublicIp = params['PublicIp']
+          @PublicIpType = params['PublicIpType']
+          @Region = params['Region']
           @ScanMode = params['ScanMode']
           @ScanStatus = params['ScanStatus']
           @Status = params['Status']
-          @EndpointId = params['EndpointId']
-          @EndpointIp = params['EndpointIp']
           @SwitchMode = params['SwitchMode']
-          @SwitchWeight = params['SwitchWeight']
-          @Domain = params['Domain']
-          @OverUsedStatus = params['OverUsedStatus']
           @SwitchSupportType = params['SwitchSupportType']
-          @EipChecked = params['EipChecked']
+          @SwitchWeight = params['SwitchWeight']
+          @VpcId = params['VpcId']
         end
       end
 
@@ -9643,37 +9643,38 @@ module TencentCloud
       class ExpandCfwVerticalRequest < TencentCloud::Common::AbstractModel
         # @param FwType: <p>nat：nat防火墙，ew：东西向防火墙</p>
         # @type FwType: String
-        # @param Width: <p>带宽值</p>
+        # @param Width: <p>带宽值，单位：Mbps</p>
         # @type Width: Integer
         # @param CfwInstance: <p>防火墙实例id</p>
         # @type CfwInstance: String
-        # @param ElasticSwitch: <p>弹性开关 1打开 0 关闭</p>
-        # @type ElasticSwitch: Integer
         # @param ElasticBandwidth: <p>弹性带宽上限，单位Mbps</p>
         # @type ElasticBandwidth: Integer
-        # @param Tags: <p>按量计费标签</p>
-        # @type Tags: Array
+        # @param ElasticSwitch: <p>弹性开关 1打开 0 关闭</p>
+        # @type ElasticSwitch: Integer
         # @param ElasticTrafficSwitch: <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
         # @type ElasticTrafficSwitch: Integer
+        # @param Tags: <p>按量计费标签</p>
+        # @type Tags: Array
 
-        attr_accessor :FwType, :Width, :CfwInstance, :ElasticSwitch, :ElasticBandwidth, :Tags, :ElasticTrafficSwitch
+        attr_accessor :FwType, :Width, :CfwInstance, :ElasticBandwidth, :ElasticSwitch, :ElasticTrafficSwitch, :Tags
 
-        def initialize(fwtype=nil, width=nil, cfwinstance=nil, elasticswitch=nil, elasticbandwidth=nil, tags=nil, elastictrafficswitch=nil)
+        def initialize(fwtype=nil, width=nil, cfwinstance=nil, elasticbandwidth=nil, elasticswitch=nil, elastictrafficswitch=nil, tags=nil)
           @FwType = fwtype
           @Width = width
           @CfwInstance = cfwinstance
-          @ElasticSwitch = elasticswitch
           @ElasticBandwidth = elasticbandwidth
-          @Tags = tags
+          @ElasticSwitch = elasticswitch
           @ElasticTrafficSwitch = elastictrafficswitch
+          @Tags = tags
         end
 
         def deserialize(params)
           @FwType = params['FwType']
           @Width = params['Width']
           @CfwInstance = params['CfwInstance']
-          @ElasticSwitch = params['ElasticSwitch']
           @ElasticBandwidth = params['ElasticBandwidth']
+          @ElasticSwitch = params['ElasticSwitch']
+          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
           unless params['Tags'].nil?
             @Tags = []
             params['Tags'].each do |i|
@@ -9682,7 +9683,6 @@ module TencentCloud
               @Tags << taginfo_tmp
             end
           end
-          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
         end
       end
 
@@ -9847,21 +9847,22 @@ module TencentCloud
       class FwCidrInfo < TencentCloud::Common::AbstractModel
         # @param FwCidrType: 防火墙使用的网段类型，值VpcSelf/Assis/Custom分别代表自有网段优先/扩展网段优先/自定义
         # @type FwCidrType: String
-        # @param FwCidrLst: 为每个vpc指定防火墙的网段
-        # @type FwCidrLst: Array
         # @param ComFwCidr: 其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段
         # @type ComFwCidr: String
+        # @param FwCidrLst: 为每个vpc指定防火墙的网段
+        # @type FwCidrLst: Array
 
-        attr_accessor :FwCidrType, :FwCidrLst, :ComFwCidr
+        attr_accessor :FwCidrType, :ComFwCidr, :FwCidrLst
 
-        def initialize(fwcidrtype=nil, fwcidrlst=nil, comfwcidr=nil)
+        def initialize(fwcidrtype=nil, comfwcidr=nil, fwcidrlst=nil)
           @FwCidrType = fwcidrtype
-          @FwCidrLst = fwcidrlst
           @ComFwCidr = comfwcidr
+          @FwCidrLst = fwcidrlst
         end
 
         def deserialize(params)
           @FwCidrType = params['FwCidrType']
+          @ComFwCidr = params['ComFwCidr']
           unless params['FwCidrLst'].nil?
             @FwCidrLst = []
             params['FwCidrLst'].each do |i|
@@ -9870,7 +9871,6 @@ module TencentCloud
               @FwCidrLst << fwvpccidr_tmp
             end
           end
-          @ComFwCidr = params['ComFwCidr']
         end
       end
 
@@ -9880,33 +9880,33 @@ module TencentCloud
         # @type DeployRegion: String
         # @param Width: 带宽，单位：Mbps
         # @type Width: Integer
+        # @param CdcId: 若为cdc防火墙时填充该id
+        # @type CdcId: String
         # @param CrossAZone: 异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备
         # @type CrossAZone: Integer
         # @param Zone: 主可用区，为空则选择默认可用区
         # @type Zone: String
         # @param ZoneBak: 备可用区，为空则选择默认可用区
         # @type ZoneBak: String
-        # @param CdcId: 若为cdc防火墙时填充该id
-        # @type CdcId: String
 
-        attr_accessor :DeployRegion, :Width, :CrossAZone, :Zone, :ZoneBak, :CdcId
+        attr_accessor :DeployRegion, :Width, :CdcId, :CrossAZone, :Zone, :ZoneBak
 
-        def initialize(deployregion=nil, width=nil, crossazone=nil, zone=nil, zonebak=nil, cdcid=nil)
+        def initialize(deployregion=nil, width=nil, cdcid=nil, crossazone=nil, zone=nil, zonebak=nil)
           @DeployRegion = deployregion
           @Width = width
+          @CdcId = cdcid
           @CrossAZone = crossazone
           @Zone = zone
           @ZoneBak = zonebak
-          @CdcId = cdcid
         end
 
         def deserialize(params)
           @DeployRegion = params['DeployRegion']
           @Width = params['Width']
+          @CdcId = params['CdcId']
           @CrossAZone = params['CrossAZone']
           @Zone = params['Zone']
           @ZoneBak = params['ZoneBak']
-          @CdcId = params['CdcId']
         end
       end
 
@@ -9914,23 +9914,23 @@ module TencentCloud
       class FwGateway < TencentCloud::Common::AbstractModel
         # @param GatewayId: 防火墙网关id
         # @type GatewayId: String
-        # @param VpcId: 网关所属vpc id
-        # @type VpcId: String
         # @param IpAddress: 网关ip地址
         # @type IpAddress: String
+        # @param VpcId: 网关所属vpc id
+        # @type VpcId: String
 
-        attr_accessor :GatewayId, :VpcId, :IpAddress
+        attr_accessor :GatewayId, :IpAddress, :VpcId
 
-        def initialize(gatewayid=nil, vpcid=nil, ipaddress=nil)
+        def initialize(gatewayid=nil, ipaddress=nil, vpcid=nil)
           @GatewayId = gatewayid
-          @VpcId = vpcid
           @IpAddress = ipaddress
+          @VpcId = vpcid
         end
 
         def deserialize(params)
           @GatewayId = params['GatewayId']
-          @VpcId = params['VpcId']
           @IpAddress = params['IpAddress']
+          @VpcId = params['VpcId']
         end
       end
 
@@ -9958,63 +9958,63 @@ module TencentCloud
 
       # VPC防火墙状态监控图
       class FwGroupIpFlowStat < TencentCloud::Common::AbstractModel
-        # @param Ip: IP
+        # @param FlowAvg: 均值带宽，单位：bps
         # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type Ip: String
+        # @type FlowAvg: Float
+        # @param FlowMax: 峰值流量，单位：bps
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FlowMax: Integer
+        # @param FwInsId: 防火墙ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FwInsId: String
         # @param InstanceId: 实例ID
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceId: String
         # @param InstanceName: 实例名称
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceName: String
+        # @param Ip: IP
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ip: String
+        # @param IpVersion: 0 IPV4 , 1 IPV6
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IpVersion: Integer
+        # @param TcRuleStatus: 限速状态
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TcRuleStatus: Integer
         # @param VpcId: VPCID
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VpcId: String
         # @param VpcName: VPC 名称
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VpcName: String
-        # @param FlowMax: 峰值流量
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type FlowMax: Integer
-        # @param FlowAvg: 均值带宽
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type FlowAvg: Float
-        # @param TcRuleStatus: 限速状态
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type TcRuleStatus: Integer
-        # @param FwInsId: 防火墙ID
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type FwInsId: String
-        # @param IpVersion: 0 IPV4 , 1 IPV6
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type IpVersion: Integer
 
-        attr_accessor :Ip, :InstanceId, :InstanceName, :VpcId, :VpcName, :FlowMax, :FlowAvg, :TcRuleStatus, :FwInsId, :IpVersion
+        attr_accessor :FlowAvg, :FlowMax, :FwInsId, :InstanceId, :InstanceName, :Ip, :IpVersion, :TcRuleStatus, :VpcId, :VpcName
 
-        def initialize(ip=nil, instanceid=nil, instancename=nil, vpcid=nil, vpcname=nil, flowmax=nil, flowavg=nil, tcrulestatus=nil, fwinsid=nil, ipversion=nil)
-          @Ip = ip
+        def initialize(flowavg=nil, flowmax=nil, fwinsid=nil, instanceid=nil, instancename=nil, ip=nil, ipversion=nil, tcrulestatus=nil, vpcid=nil, vpcname=nil)
+          @FlowAvg = flowavg
+          @FlowMax = flowmax
+          @FwInsId = fwinsid
           @InstanceId = instanceid
           @InstanceName = instancename
+          @Ip = ip
+          @IpVersion = ipversion
+          @TcRuleStatus = tcrulestatus
           @VpcId = vpcid
           @VpcName = vpcname
-          @FlowMax = flowmax
-          @FlowAvg = flowavg
-          @TcRuleStatus = tcrulestatus
-          @FwInsId = fwinsid
-          @IpVersion = ipversion
         end
 
         def deserialize(params)
-          @Ip = params['Ip']
+          @FlowAvg = params['FlowAvg']
+          @FlowMax = params['FlowMax']
+          @FwInsId = params['FwInsId']
           @InstanceId = params['InstanceId']
           @InstanceName = params['InstanceName']
+          @Ip = params['Ip']
+          @IpVersion = params['IpVersion']
+          @TcRuleStatus = params['TcRuleStatus']
           @VpcId = params['VpcId']
           @VpcName = params['VpcName']
-          @FlowMax = params['FlowMax']
-          @FlowAvg = params['FlowAvg']
-          @TcRuleStatus = params['TcRuleStatus']
-          @FwInsId = params['FwInsId']
-          @IpVersion = params['IpVersion']
         end
       end
 
@@ -10044,86 +10044,78 @@ module TencentCloud
 
       # VPC防火墙(组)四种开关展示
       class FwGroupSwitchShow < TencentCloud::Common::AbstractModel
-        # @param SwitchId: 防火墙开关ID
-        # @type SwitchId: String
-        # @param SwitchName: 防火墙开关NAME
-        # @type SwitchName: String
-        # @param SwitchMode: 互通模式
-        # @type SwitchMode: Integer
-        # @param ConnectType: 开关边连接类型 0：对等连接， 1：云连网
-        # @type ConnectType: Integer
-        # @param ConnectId: 连接ID
-        # @type ConnectId: String
-        # @param ConnectName: 连接名称
-        # @type ConnectName: String
-        # @param SrcInstancesInfo: 源实例信息
-        # @type SrcInstancesInfo: Array
-        # @param DstInstancesInfo: 目的实例信息
-        # @type DstInstancesInfo: Array
-        # @param FwGroupId: 防火墙(组)数据
-        # @type FwGroupId: String
-        # @param FwGroupName: 防火墙(组)名称
-        # @type FwGroupName: String
-        # @param Enable: 开关状态 0：关 ， 1：开
-        # @type Enable: Integer
-        # @param Status: 开关的状态 0：正常， 1：转换中
-        # @type Status: Integer
         # @param AttachWithEdge: 0-非sase实例，忽略，1-未绑定状态，2-已绑定
         # @type AttachWithEdge: Integer
-        # @param CrossEdgeStatus: 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-        # @type CrossEdgeStatus: Integer
-        # @param FwInsRegion: 网络经过VPC防火墙CVM所在地域
-        # @type FwInsRegion: Array
-        # @param IpsAction: 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
-        # @type IpsAction: Integer
-        # @param FwInsLst: 开关关联的防火墙实例列表
-        # @type FwInsLst: Array
         # @param BypassStatus: 开关是否处于bypass状态
         # 0：正常状态
         # 1：bypass状态
         # @type BypassStatus: Integer
+        # @param ConnectId: 连接ID
+        # @type ConnectId: String
+        # @param ConnectName: 连接名称
+        # @type ConnectName: String
+        # @param ConnectType: 开关边连接类型 0：对等连接， 1：云连网
+        # @type ConnectType: Integer
+        # @param CrossEdgeStatus: 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+        # @type CrossEdgeStatus: Integer
+        # @param DstInstancesInfo: 目的实例信息
+        # @type DstInstancesInfo: Array
+        # @param Enable: 开关状态 0：关 ， 1：开
+        # @type Enable: Integer
+        # @param FwGroupId: 防火墙(组)数据
+        # @type FwGroupId: String
+        # @param FwGroupName: 防火墙(组)名称
+        # @type FwGroupName: String
+        # @param FwInsLst: 开关关联的防火墙实例列表
+        # @type FwInsLst: Array
+        # @param FwInsRegion: 网络经过VPC防火墙CVM所在地域
+        # @type FwInsRegion: Array
         # @param IpVersion: 0: ipv4 , 1:ipv6
         # @type IpVersion: Integer
+        # @param IpsAction: 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
+        # @type IpsAction: Integer
+        # @param SrcInstancesInfo: 源实例信息
+        # @type SrcInstancesInfo: Array
+        # @param Status: 开关的状态 0：正常， 1：转换中
+        # @type Status: Integer
+        # @param SwitchId: 防火墙开关ID
+        # @type SwitchId: String
+        # @param SwitchMode: 互通模式
+        # @type SwitchMode: Integer
+        # @param SwitchName: 防火墙开关NAME
+        # @type SwitchName: String
 
-        attr_accessor :SwitchId, :SwitchName, :SwitchMode, :ConnectType, :ConnectId, :ConnectName, :SrcInstancesInfo, :DstInstancesInfo, :FwGroupId, :FwGroupName, :Enable, :Status, :AttachWithEdge, :CrossEdgeStatus, :FwInsRegion, :IpsAction, :FwInsLst, :BypassStatus, :IpVersion
+        attr_accessor :AttachWithEdge, :BypassStatus, :ConnectId, :ConnectName, :ConnectType, :CrossEdgeStatus, :DstInstancesInfo, :Enable, :FwGroupId, :FwGroupName, :FwInsLst, :FwInsRegion, :IpVersion, :IpsAction, :SrcInstancesInfo, :Status, :SwitchId, :SwitchMode, :SwitchName
 
-        def initialize(switchid=nil, switchname=nil, switchmode=nil, connecttype=nil, connectid=nil, connectname=nil, srcinstancesinfo=nil, dstinstancesinfo=nil, fwgroupid=nil, fwgroupname=nil, enable=nil, status=nil, attachwithedge=nil, crossedgestatus=nil, fwinsregion=nil, ipsaction=nil, fwinslst=nil, bypassstatus=nil, ipversion=nil)
-          @SwitchId = switchid
-          @SwitchName = switchname
-          @SwitchMode = switchmode
-          @ConnectType = connecttype
+        def initialize(attachwithedge=nil, bypassstatus=nil, connectid=nil, connectname=nil, connecttype=nil, crossedgestatus=nil, dstinstancesinfo=nil, enable=nil, fwgroupid=nil, fwgroupname=nil, fwinslst=nil, fwinsregion=nil, ipversion=nil, ipsaction=nil, srcinstancesinfo=nil, status=nil, switchid=nil, switchmode=nil, switchname=nil)
+          @AttachWithEdge = attachwithedge
+          @BypassStatus = bypassstatus
           @ConnectId = connectid
           @ConnectName = connectname
-          @SrcInstancesInfo = srcinstancesinfo
+          @ConnectType = connecttype
+          @CrossEdgeStatus = crossedgestatus
           @DstInstancesInfo = dstinstancesinfo
+          @Enable = enable
           @FwGroupId = fwgroupid
           @FwGroupName = fwgroupname
-          @Enable = enable
-          @Status = status
-          @AttachWithEdge = attachwithedge
-          @CrossEdgeStatus = crossedgestatus
-          @FwInsRegion = fwinsregion
-          @IpsAction = ipsaction
           @FwInsLst = fwinslst
-          @BypassStatus = bypassstatus
+          @FwInsRegion = fwinsregion
           @IpVersion = ipversion
+          @IpsAction = ipsaction
+          @SrcInstancesInfo = srcinstancesinfo
+          @Status = status
+          @SwitchId = switchid
+          @SwitchMode = switchmode
+          @SwitchName = switchname
         end
 
         def deserialize(params)
-          @SwitchId = params['SwitchId']
-          @SwitchName = params['SwitchName']
-          @SwitchMode = params['SwitchMode']
-          @ConnectType = params['ConnectType']
+          @AttachWithEdge = params['AttachWithEdge']
+          @BypassStatus = params['BypassStatus']
           @ConnectId = params['ConnectId']
           @ConnectName = params['ConnectName']
-          unless params['SrcInstancesInfo'].nil?
-            @SrcInstancesInfo = []
-            params['SrcInstancesInfo'].each do |i|
-              netinstancesinfo_tmp = NetInstancesInfo.new
-              netinstancesinfo_tmp.deserialize(i)
-              @SrcInstancesInfo << netinstancesinfo_tmp
-            end
-          end
+          @ConnectType = params['ConnectType']
+          @CrossEdgeStatus = params['CrossEdgeStatus']
           unless params['DstInstancesInfo'].nil?
             @DstInstancesInfo = []
             params['DstInstancesInfo'].each do |i|
@@ -10132,14 +10124,9 @@ module TencentCloud
               @DstInstancesInfo << netinstancesinfo_tmp
             end
           end
+          @Enable = params['Enable']
           @FwGroupId = params['FwGroupId']
           @FwGroupName = params['FwGroupName']
-          @Enable = params['Enable']
-          @Status = params['Status']
-          @AttachWithEdge = params['AttachWithEdge']
-          @CrossEdgeStatus = params['CrossEdgeStatus']
-          @FwInsRegion = params['FwInsRegion']
-          @IpsAction = params['IpsAction']
           unless params['FwInsLst'].nil?
             @FwInsLst = []
             params['FwInsLst'].each do |i|
@@ -10148,28 +10135,41 @@ module TencentCloud
               @FwInsLst << vpcfwinstanceshow_tmp
             end
           end
-          @BypassStatus = params['BypassStatus']
+          @FwInsRegion = params['FwInsRegion']
           @IpVersion = params['IpVersion']
+          @IpsAction = params['IpsAction']
+          unless params['SrcInstancesInfo'].nil?
+            @SrcInstancesInfo = []
+            params['SrcInstancesInfo'].each do |i|
+              netinstancesinfo_tmp = NetInstancesInfo.new
+              netinstancesinfo_tmp.deserialize(i)
+              @SrcInstancesInfo << netinstancesinfo_tmp
+            end
+          end
+          @Status = params['Status']
+          @SwitchId = params['SwitchId']
+          @SwitchMode = params['SwitchMode']
+          @SwitchName = params['SwitchName']
         end
       end
 
       # vpc的防火墙网段
       class FwVpcCidr < TencentCloud::Common::AbstractModel
-        # @param VpcId: vpc的id
-        # @type VpcId: String
         # @param FwCidr: 防火墙网段，最少/24的网段
         # @type FwCidr: String
+        # @param VpcId: vpc的id
+        # @type VpcId: String
 
-        attr_accessor :VpcId, :FwCidr
+        attr_accessor :FwCidr, :VpcId
 
-        def initialize(vpcid=nil, fwcidr=nil)
-          @VpcId = vpcid
+        def initialize(fwcidr=nil, vpcid=nil)
           @FwCidr = fwcidr
+          @VpcId = vpcid
         end
 
         def deserialize(params)
-          @VpcId = params['VpcId']
           @FwCidr = params['FwCidr']
+          @VpcId = params['VpcId']
         end
       end
 
@@ -10373,56 +10373,56 @@ module TencentCloud
         # @type Direction: Integer
         # @param EndTime: 规则结束时间，格式：2006-01-02 15:04:05，必须大于当前时间
         # @type EndTime: String
-        # @param IP: 规则IP地址，IP与Domain必填其中之一
-        # @type IP: String
-        # @param Domain: 规则域名，IP与Domain必填其中之一
-        # @type Domain: String
-        # @param StartTime: 规则开始时间
-        # @type StartTime: String
         # @param Comment: 备注信息，长度不能超过50
         # @type Comment: String
+        # @param Domain: 规则域名，IP与Domain必填其中之一
+        # @type Domain: String
+        # @param IP: 规则IP地址，IP与Domain必填其中之一
+        # @type IP: String
+        # @param StartTime: 规则开始时间
+        # @type StartTime: String
 
-        attr_accessor :Direction, :EndTime, :IP, :Domain, :StartTime, :Comment
+        attr_accessor :Direction, :EndTime, :Comment, :Domain, :IP, :StartTime
 
-        def initialize(direction=nil, endtime=nil, ip=nil, domain=nil, starttime=nil, comment=nil)
+        def initialize(direction=nil, endtime=nil, comment=nil, domain=nil, ip=nil, starttime=nil)
           @Direction = direction
           @EndTime = endtime
-          @IP = ip
-          @Domain = domain
-          @StartTime = starttime
           @Comment = comment
+          @Domain = domain
+          @IP = ip
+          @StartTime = starttime
         end
 
         def deserialize(params)
           @Direction = params['Direction']
           @EndTime = params['EndTime']
-          @IP = params['IP']
-          @Domain = params['Domain']
-          @StartTime = params['StartTime']
           @Comment = params['Comment']
+          @Domain = params['Domain']
+          @IP = params['IP']
+          @StartTime = params['StartTime']
         end
       end
 
       # 封禁放通IOC列表
       class IocListData < TencentCloud::Common::AbstractModel
-        # @param IP: 待处置IP地址，IP/Domain字段二选一
-        # @type IP: String
         # @param Direction: 只能为0或者1   0代表出站 1代表入站
         # @type Direction: Integer
+        # @param IP: 待处置IP地址，IP/Domain字段二选一
+        # @type IP: String
         # @param Domain: 待处置域名，IP/Domain字段二选一
         # @type Domain: String
 
-        attr_accessor :IP, :Direction, :Domain
+        attr_accessor :Direction, :IP, :Domain
 
-        def initialize(ip=nil, direction=nil, domain=nil)
-          @IP = ip
+        def initialize(direction=nil, ip=nil, domain=nil)
           @Direction = direction
+          @IP = ip
           @Domain = domain
         end
 
         def deserialize(params)
-          @IP = params['IP']
           @Direction = params['Direction']
+          @IP = params['IP']
           @Domain = params['Domain']
         end
       end
@@ -10639,20 +10639,20 @@ module TencentCloud
       class ModifyAcRuleRequest < TencentCloud::Common::AbstractModel
         # @param Data: 规则数组
         # @type Data: Array
-        # @param EdgeId: EdgeId值
+        # @param Area: NAT地域
+        # @type Area: String
+        # @param EdgeId: VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
         # @type EdgeId: String
         # @param Enable: 访问规则状态
         # @type Enable: Integer
-        # @param Area: NAT地域
-        # @type Area: String
 
-        attr_accessor :Data, :EdgeId, :Enable, :Area
+        attr_accessor :Data, :Area, :EdgeId, :Enable
 
-        def initialize(data=nil, edgeid=nil, enable=nil, area=nil)
+        def initialize(data=nil, area=nil, edgeid=nil, enable=nil)
           @Data = data
+          @Area = area
           @EdgeId = edgeid
           @Enable = enable
-          @Area = area
         end
 
         def deserialize(params)
@@ -10664,32 +10664,32 @@ module TencentCloud
               @Data << ruleinfodata_tmp
             end
           end
+          @Area = params['Area']
           @EdgeId = params['EdgeId']
           @Enable = params['Enable']
-          @Area = params['Area']
         end
       end
 
       # ModifyAcRule返回参数结构体
       class ModifyAcRuleResponse < TencentCloud::Common::AbstractModel
-        # @param Status: 状态值，0:操作成功，非0：操作失败
-        # @type Status: Integer
         # @param Info: 返回多余的信息
         # @type Info: String
+        # @param Status: 状态值，0:操作成功，非0：操作失败
+        # @type Status: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Status, :Info, :RequestId
+        attr_accessor :Info, :Status, :RequestId
 
-        def initialize(status=nil, info=nil, requestid=nil)
-          @Status = status
+        def initialize(info=nil, status=nil, requestid=nil)
           @Info = info
+          @Status = status
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @Status = params['Status']
           @Info = params['Info']
+          @Status = params['Status']
           @RequestId = params['RequestId']
         end
       end
@@ -10743,65 +10743,65 @@ module TencentCloud
 
       # ModifyAddressTemplate请求参数结构体
       class ModifyAddressTemplateRequest < TencentCloud::Common::AbstractModel
-        # @param Uuid: 地址模板唯一Id
-        # @type Uuid: String
-        # @param Name: 模板名称
-        # @type Name: String
         # @param Detail: 模板描述
         # @type Detail: String
         # @param IpString: Type为1，ip模板eg：1.1.1.1,2.2.2.2；
         # Type为5，域名模板eg：www.qq.com,www.tencent.com
         # @type IpString: String
+        # @param Name: 模板名称
+        # @type Name: String
         # @param Type: 1 ip模板  5 域名模板
         # @type Type: Integer
+        # @param Uuid: 地址模板唯一Id
+        # @type Uuid: String
         # @param ProtocolType: 协议端口模板，协议类型，4:4层协议，7:7层协议。Type=6时必填。
         # @type ProtocolType: String
 
-        attr_accessor :Uuid, :Name, :Detail, :IpString, :Type, :ProtocolType
+        attr_accessor :Detail, :IpString, :Name, :Type, :Uuid, :ProtocolType
 
-        def initialize(uuid=nil, name=nil, detail=nil, ipstring=nil, type=nil, protocoltype=nil)
-          @Uuid = uuid
-          @Name = name
+        def initialize(detail=nil, ipstring=nil, name=nil, type=nil, uuid=nil, protocoltype=nil)
           @Detail = detail
           @IpString = ipstring
+          @Name = name
           @Type = type
+          @Uuid = uuid
           @ProtocolType = protocoltype
         end
 
         def deserialize(params)
-          @Uuid = params['Uuid']
-          @Name = params['Name']
           @Detail = params['Detail']
           @IpString = params['IpString']
+          @Name = params['Name']
           @Type = params['Type']
+          @Uuid = params['Uuid']
           @ProtocolType = params['ProtocolType']
         end
       end
 
       # ModifyAddressTemplate返回参数结构体
       class ModifyAddressTemplateResponse < TencentCloud::Common::AbstractModel
-        # @param Status: 创建结果,0成功
+        # @param RuleLimitNum: 规则数上限配置
+        # @type RuleLimitNum: Integer
+        # @param Status: 修改结果，0成功
         # @type Status: Integer
         # @param Uuid: 唯一Id
         # @type Uuid: String
-        # @param RuleLimitNum: 规则数上限配置
-        # @type RuleLimitNum: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Status, :Uuid, :RuleLimitNum, :RequestId
+        attr_accessor :RuleLimitNum, :Status, :Uuid, :RequestId
 
-        def initialize(status=nil, uuid=nil, rulelimitnum=nil, requestid=nil)
+        def initialize(rulelimitnum=nil, status=nil, uuid=nil, requestid=nil)
+          @RuleLimitNum = rulelimitnum
           @Status = status
           @Uuid = uuid
-          @RuleLimitNum = rulelimitnum
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @RuleLimitNum = params['RuleLimitNum']
           @Status = params['Status']
           @Uuid = params['Uuid']
-          @RuleLimitNum = params['RuleLimitNum']
           @RequestId = params['RequestId']
         end
       end
@@ -10810,7 +10810,7 @@ module TencentCloud
       class ModifyAllPublicIPSwitchStatusRequest < TencentCloud::Common::AbstractModel
         # @param Status: 状态，0：关闭，1：开启
         # @type Status: Integer
-        # @param FireWallPublicIPs: 选中的防火墙开关Id
+        # @param FireWallPublicIPs: 选中的防火墙公网 IP 列表
         # @type FireWallPublicIPs: Array
 
         attr_accessor :Status, :FireWallPublicIPs
@@ -10828,24 +10828,24 @@ module TencentCloud
 
       # ModifyAllPublicIPSwitchStatus返回参数结构体
       class ModifyAllPublicIPSwitchStatusResponse < TencentCloud::Common::AbstractModel
-        # @param ReturnMsg: 接口返回信息
-        # @type ReturnMsg: String
         # @param ReturnCode: 接口返回错误码，0请求成功  非0失败
         # @type ReturnCode: Integer
+        # @param ReturnMsg: 接口返回信息
+        # @type ReturnMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ReturnMsg, :ReturnCode, :RequestId
+        attr_accessor :ReturnCode, :ReturnMsg, :RequestId
 
-        def initialize(returnmsg=nil, returncode=nil, requestid=nil)
-          @ReturnMsg = returnmsg
+        def initialize(returncode=nil, returnmsg=nil, requestid=nil)
           @ReturnCode = returncode
+          @ReturnMsg = returnmsg
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @ReturnMsg = params['ReturnMsg']
           @ReturnCode = params['ReturnCode']
+          @ReturnMsg = params['ReturnMsg']
           @RequestId = params['RequestId']
         end
       end
@@ -10904,63 +10904,63 @@ module TencentCloud
 
       # ModifyAssetScan请求参数结构体
       class ModifyAssetScanRequest < TencentCloud::Common::AbstractModel
-        # @param ScanRange: 扫描范围：1端口, 2端口+漏扫
-        # @type ScanRange: Integer
-        # @param ScanDeep: 扫描深度：'heavy', 'medium', 'light'
-        # @type ScanDeep: String
         # @param RangeType: 扫描类型：1立即扫描 2 周期任务
         # @type RangeType: Integer
-        # @param ScanPeriod: RangeType为2 是必须添加，定时任务时间
-        # @type ScanPeriod: String
+        # @param ScanDeep: 扫描深度：'heavy', 'medium', 'light'
+        # @type ScanDeep: String
+        # @param ScanRange: 扫描范围：1端口, 2端口+漏扫
+        # @type ScanRange: Integer
         # @param ScanFilterIp: 立即扫描这个字段传过滤的扫描集合
         # @type ScanFilterIp: Array
+        # @param ScanPeriod: RangeType为2 时必须添加，定时任务时间
+        # @type ScanPeriod: String
         # @param ScanType: 1全量2单个
         # @type ScanType: Integer
 
-        attr_accessor :ScanRange, :ScanDeep, :RangeType, :ScanPeriod, :ScanFilterIp, :ScanType
+        attr_accessor :RangeType, :ScanDeep, :ScanRange, :ScanFilterIp, :ScanPeriod, :ScanType
 
-        def initialize(scanrange=nil, scandeep=nil, rangetype=nil, scanperiod=nil, scanfilterip=nil, scantype=nil)
-          @ScanRange = scanrange
-          @ScanDeep = scandeep
+        def initialize(rangetype=nil, scandeep=nil, scanrange=nil, scanfilterip=nil, scanperiod=nil, scantype=nil)
           @RangeType = rangetype
-          @ScanPeriod = scanperiod
+          @ScanDeep = scandeep
+          @ScanRange = scanrange
           @ScanFilterIp = scanfilterip
+          @ScanPeriod = scanperiod
           @ScanType = scantype
         end
 
         def deserialize(params)
-          @ScanRange = params['ScanRange']
-          @ScanDeep = params['ScanDeep']
           @RangeType = params['RangeType']
-          @ScanPeriod = params['ScanPeriod']
+          @ScanDeep = params['ScanDeep']
+          @ScanRange = params['ScanRange']
           @ScanFilterIp = params['ScanFilterIp']
+          @ScanPeriod = params['ScanPeriod']
           @ScanType = params['ScanType']
         end
       end
 
       # ModifyAssetScan返回参数结构体
       class ModifyAssetScanResponse < TencentCloud::Common::AbstractModel
-        # @param ReturnMsg: 接口返回信息
-        # @type ReturnMsg: String
         # @param ReturnCode: 接口返回错误码，0请求成功  非0失败
         # @type ReturnCode: Integer
+        # @param ReturnMsg: 接口返回信息
+        # @type ReturnMsg: String
         # @param Status: 状态值 0：成功，1 执行扫描中,其他：失败
         # @type Status: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ReturnMsg, :ReturnCode, :Status, :RequestId
+        attr_accessor :ReturnCode, :ReturnMsg, :Status, :RequestId
 
-        def initialize(returnmsg=nil, returncode=nil, status=nil, requestid=nil)
-          @ReturnMsg = returnmsg
+        def initialize(returncode=nil, returnmsg=nil, status=nil, requestid=nil)
           @ReturnCode = returncode
+          @ReturnMsg = returnmsg
           @Status = status
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @ReturnMsg = params['ReturnMsg']
           @ReturnCode = params['ReturnCode']
+          @ReturnMsg = params['ReturnMsg']
           @Status = params['Status']
           @RequestId = params['RequestId']
         end
@@ -11007,32 +11007,31 @@ module TencentCloud
 
       # ModifyBlockIgnoreList请求参数结构体
       class ModifyBlockIgnoreListRequest < TencentCloud::Common::AbstractModel
-        # @param RuleType: <p>1封禁列表 2 放通列表</p>
-        # @type RuleType: Integer
         # @param IOC: <p>IP、Domain二选一（注：封禁列表，只能填写IP），不能同时为空</p>
         # @type IOC: Array
         # @param IocAction: <p>可选值：delete（删除）、edit（编辑）、add（添加）  其他值无效</p>
         # @type IocAction: String
-        # @param StartTime: <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
-        # @type StartTime: String
+        # @param RuleType: <p>1封禁列表 2 放通列表</p>
+        # @type RuleType: Integer
         # @param EndTime: <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填，必须大于当前时间且大于StartTime</p>
         # @type EndTime: String
         # @param IsFromWeChat: <p>是否来自微信</p><p>取值范围：[0, 1]</p>
         # @type IsFromWeChat: Integer
+        # @param StartTime: <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
+        # @type StartTime: String
 
-        attr_accessor :RuleType, :IOC, :IocAction, :StartTime, :EndTime, :IsFromWeChat
+        attr_accessor :IOC, :IocAction, :RuleType, :EndTime, :IsFromWeChat, :StartTime
 
-        def initialize(ruletype=nil, ioc=nil, iocaction=nil, starttime=nil, endtime=nil, isfromwechat=nil)
-          @RuleType = ruletype
+        def initialize(ioc=nil, iocaction=nil, ruletype=nil, endtime=nil, isfromwechat=nil, starttime=nil)
           @IOC = ioc
           @IocAction = iocaction
-          @StartTime = starttime
+          @RuleType = ruletype
           @EndTime = endtime
           @IsFromWeChat = isfromwechat
+          @StartTime = starttime
         end
 
         def deserialize(params)
-          @RuleType = params['RuleType']
           unless params['IOC'].nil?
             @IOC = []
             params['IOC'].each do |i|
@@ -11042,32 +11041,33 @@ module TencentCloud
             end
           end
           @IocAction = params['IocAction']
-          @StartTime = params['StartTime']
+          @RuleType = params['RuleType']
           @EndTime = params['EndTime']
           @IsFromWeChat = params['IsFromWeChat']
+          @StartTime = params['StartTime']
         end
       end
 
       # ModifyBlockIgnoreList返回参数结构体
       class ModifyBlockIgnoreListResponse < TencentCloud::Common::AbstractModel
-        # @param ReturnMsg: <p>接口返回信息</p>
-        # @type ReturnMsg: String
         # @param ReturnCode: <p>接口返回错误码，0请求成功  非0失败</p>
         # @type ReturnCode: Integer
+        # @param ReturnMsg: <p>接口返回信息</p>
+        # @type ReturnMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ReturnMsg, :ReturnCode, :RequestId
+        attr_accessor :ReturnCode, :ReturnMsg, :RequestId
 
-        def initialize(returnmsg=nil, returncode=nil, requestid=nil)
-          @ReturnMsg = returnmsg
+        def initialize(returncode=nil, returnmsg=nil, requestid=nil)
           @ReturnCode = returncode
+          @ReturnMsg = returnmsg
           @RequestId = requestid
         end
 
         def deserialize(params)
-          @ReturnMsg = params['ReturnMsg']
           @ReturnCode = params['ReturnCode']
+          @ReturnMsg = params['ReturnMsg']
           @RequestId = params['RequestId']
         end
       end
@@ -11192,28 +11192,28 @@ module TencentCloud
 
       # ModifyClusterFwBypass请求参数结构体
       class ModifyClusterFwBypassRequest < TencentCloud::Common::AbstractModel
-        # @param FwType: <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-        # @type FwType: String
-        # @param CcnId: <p>云联网实例ID</p>
+        # @param CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         # @type CcnId: String
         # @param Enable: <p>Bypass开关，true-开启Bypass（禁用正常下一跳，流量绕过防火墙），false-关闭Bypass（启用正常下一跳，流量经过防火墙）</p>
         # @type Enable: Boolean
+        # @param FwType: <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+        # @type FwType: String
         # @param NatInsId: <p>NAT防火墙实例ID，FwType为nat时必填</p>
         # @type NatInsId: String
 
-        attr_accessor :FwType, :CcnId, :Enable, :NatInsId
+        attr_accessor :CcnId, :Enable, :FwType, :NatInsId
 
-        def initialize(fwtype=nil, ccnid=nil, enable=nil, natinsid=nil)
-          @FwType = fwtype
+        def initialize(ccnid=nil, enable=nil, fwtype=nil, natinsid=nil)
           @CcnId = ccnid
           @Enable = enable
+          @FwType = fwtype
           @NatInsId = natinsid
         end
 
         def deserialize(params)
-          @FwType = params['FwType']
           @CcnId = params['CcnId']
           @Enable = params['Enable']
+          @FwType = params['FwType']
           @NatInsId = params['NatInsId']
         end
       end
@@ -11702,36 +11702,36 @@ module TencentCloud
 
       # ModifyNatFwReSelect请求参数结构体
       class ModifyNatFwReSelectRequest < TencentCloud::Common::AbstractModel
-        # @param Mode: <p>模式 1：接入模式；0：新增模式</p>
-        # @type Mode: Integer
         # @param CfwInstance: <p>防火墙实例id</p>
         # @type CfwInstance: String
-        # @param NatGwList: <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
-        # @type NatGwList: Array
-        # @param VpcList: <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
-        # @type VpcList: Array
+        # @param Mode: <p>模式 1：接入模式；0：新增模式</p>
+        # @type Mode: Integer
         # @param FwCidrInfo: <p>指定防火墙使用网段信息</p>
         # @type FwCidrInfo: :class:`Tencentcloud::Cfw.v20190904.models.FwCidrInfo`
+        # @param NatGwList: <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
+        # @type NatGwList: Array
+        # @param VpcList: <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
+        # @type VpcList: Array
 
-        attr_accessor :Mode, :CfwInstance, :NatGwList, :VpcList, :FwCidrInfo
+        attr_accessor :CfwInstance, :Mode, :FwCidrInfo, :NatGwList, :VpcList
 
-        def initialize(mode=nil, cfwinstance=nil, natgwlist=nil, vpclist=nil, fwcidrinfo=nil)
-          @Mode = mode
+        def initialize(cfwinstance=nil, mode=nil, fwcidrinfo=nil, natgwlist=nil, vpclist=nil)
           @CfwInstance = cfwinstance
+          @Mode = mode
+          @FwCidrInfo = fwcidrinfo
           @NatGwList = natgwlist
           @VpcList = vpclist
-          @FwCidrInfo = fwcidrinfo
         end
 
         def deserialize(params)
-          @Mode = params['Mode']
           @CfwInstance = params['CfwInstance']
-          @NatGwList = params['NatGwList']
-          @VpcList = params['VpcList']
+          @Mode = params['Mode']
           unless params['FwCidrInfo'].nil?
             @FwCidrInfo = FwCidrInfo.new
             @FwCidrInfo.deserialize(params['FwCidrInfo'])
           end
+          @NatGwList = params['NatGwList']
+          @VpcList = params['VpcList']
         end
       end
 
@@ -12686,35 +12686,35 @@ module TencentCloud
 
       # NAT CCN防火墙开关配置
       class NatCcnSwitchConfig < TencentCloud::Common::AbstractModel
+        # @param CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        # @type CcnId: String
         # @param NatInsId: <p>NAT防火墙实例ID</p>
         # @type NatInsId: String
-        # @param CcnId: <p>云联网实例ID</p>
-        # @type CcnId: String
-        # @param SwitchMode: <p>开关接入模式，1:自动接入，2:手动接入</p>
-        # @type SwitchMode: Integer
         # @param RoutingMode: <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
         # @type RoutingMode: Integer
+        # @param SwitchMode: <p>开关接入模式，1:自动接入，2:手动接入</p>
+        # @type SwitchMode: Integer
         # @param AccessInstanceList: <p>接入的实例列表</p>
         # @type AccessInstanceList: Array
         # @param LeadVpcCidr: <p>引流VPC的CIDR网段</p>
         # @type LeadVpcCidr: String
 
-        attr_accessor :NatInsId, :CcnId, :SwitchMode, :RoutingMode, :AccessInstanceList, :LeadVpcCidr
+        attr_accessor :CcnId, :NatInsId, :RoutingMode, :SwitchMode, :AccessInstanceList, :LeadVpcCidr
 
-        def initialize(natinsid=nil, ccnid=nil, switchmode=nil, routingmode=nil, accessinstancelist=nil, leadvpccidr=nil)
-          @NatInsId = natinsid
+        def initialize(ccnid=nil, natinsid=nil, routingmode=nil, switchmode=nil, accessinstancelist=nil, leadvpccidr=nil)
           @CcnId = ccnid
-          @SwitchMode = switchmode
+          @NatInsId = natinsid
           @RoutingMode = routingmode
+          @SwitchMode = switchmode
           @AccessInstanceList = accessinstancelist
           @LeadVpcCidr = leadvpccidr
         end
 
         def deserialize(params)
-          @NatInsId = params['NatInsId']
           @CcnId = params['CcnId']
-          @SwitchMode = params['SwitchMode']
+          @NatInsId = params['NatInsId']
           @RoutingMode = params['RoutingMode']
+          @SwitchMode = params['SwitchMode']
           unless params['AccessInstanceList'].nil?
             @AccessInstanceList = []
             params['AccessInstanceList'].each do |i|
@@ -13016,133 +13016,133 @@ module TencentCloud
 
       # Nat实例卡片详细信息
       class NatInstanceInfo < TencentCloud::Common::AbstractModel
+        # @param BandWidth: <p>实例带宽大小 Mbps</p>
+        # @type BandWidth: Integer
+        # @param EipAddress: <p>公网ip数组</p>
+        # @type EipAddress: Array
+        # @param ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
+        # @type ElasticBandwidth: Integer
+        # @param ElasticSwitch: <p>弹性开关<br>1 打开<br>0 关闭</p>
+        # @type ElasticSwitch: Integer
+        # @param ElasticTrafficSwitch: <p>按流量弹性开关</p><p>默认值：0</p>
+        # @type ElasticTrafficSwitch: Integer
+        # @param EngineVersion: <p>实例引擎版本</p>
+        # @type EngineVersion: String
+        # @param FwMode: <p>0: 新增模式，1:接入模式</p>
+        # @type FwMode: Integer
+        # @param InFlowMax: <p>入向带宽峰值 bps</p>
+        # @type InFlowMax: Integer
+        # @param IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+        # @type IsFirstAfterPay: Integer
         # @param NatinsId: <p>nat实例id</p>
         # @type NatinsId: String
         # @param NatinsName: <p>nat实例名称</p>
         # @type NatinsName: String
-        # @param Region: <p>实例所在地域</p>
-        # @type Region: String
-        # @param FwMode: <p>0: 新增模式，1:接入模式</p>
-        # @type FwMode: Integer
-        # @param BandWidth: <p>实例带宽大小 Mbps</p>
-        # @type BandWidth: Integer
-        # @param InFlowMax: <p>入向带宽峰值 bps</p>
-        # @type InFlowMax: Integer
+        # @param NeedProbeEngineUpdate: <p>是否需要升级引擎 支持 nat拨测 1需要 0不需要</p>
+        # @type NeedProbeEngineUpdate: Integer
         # @param OutFlowMax: <p>出向带宽峰值 bps</p>
         # @type OutFlowMax: Integer
-        # @param RegionZh: <p>地域中文信息</p>
-        # @type RegionZh: String
-        # @param EipAddress: <p>公网ip数组</p>
-        # @type EipAddress: Array
-        # @param VpcIp: <p>内外使用ip数组</p>
-        # @type VpcIp: Array
-        # @param Subnets: <p>实例关联子网数组</p>
-        # @type Subnets: Array
-        # @param Status: <p>0 :正常 1：正在初始化</p>
-        # @type Status: Integer
+        # @param Region: <p>实例所在地域</p>
+        # @type Region: String
         # @param RegionDetail: <p>地域区域信息</p>
         # @type RegionDetail: String
-        # @param ZoneZh: <p>实例所在可用区</p>
-        # @type ZoneZh: String
-        # @param ZoneZhBak: <p>实例所在可用区</p>
-        # @type ZoneZhBak: String
-        # @param RuleUsed: <p>已使用规则数</p>
-        # @type RuleUsed: Integer
-        # @param RuleMax: <p>实例的规则限制最大规格数</p>
-        # @type RuleMax: Integer
-        # @param EngineVersion: <p>实例引擎版本</p>
-        # @type EngineVersion: String
-        # @param UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
-        # @type UpdateEnable: Integer
-        # @param NeedProbeEngineUpdate: <p>是的需要升级引擎 支持 nat拨测 1需要 0不需要</p>
-        # @type NeedProbeEngineUpdate: Integer
-        # @param TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-        # @type TrafficMode: String
-        # @param Zone: <p>实例主所在可用区</p>
-        # @type Zone: String
-        # @param ZoneBak: <p>实例备所在可用区</p>
-        # @type ZoneBak: String
+        # @param RegionZh: <p>地域中文信息</p>
+        # @type RegionZh: String
         # @param ReserveTime: <p>引擎预约升级时间</p>
         # @type ReserveTime: String
         # @param ReserveVersion: <p>引擎预约升级版本</p>
         # @type ReserveVersion: String
         # @param ReserveVersionState: <p>引擎预约升级版本状态 stable:稳定版；previewed:预览版</p>
         # @type ReserveVersionState: String
-        # @param ElasticSwitch: <p>弹性开关<br>1 打开<br>0 关闭</p>
-        # @type ElasticSwitch: Integer
-        # @param ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
-        # @type ElasticBandwidth: Integer
-        # @param IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-        # @type IsFirstAfterPay: Integer
-        # @param ElasticTrafficSwitch: <p>按流量弹性开关</p><p>默认值：0</p>
-        # @type ElasticTrafficSwitch: Integer
+        # @param RuleMax: <p>实例的规则限制最大规格数</p>
+        # @type RuleMax: Integer
+        # @param RuleUsed: <p>已使用规则数</p>
+        # @type RuleUsed: Integer
+        # @param Status: <p>0 :正常 1：正在初始化</p>
+        # @type Status: Integer
+        # @param Subnets: <p>实例关联子网数组</p>
+        # @type Subnets: Array
+        # @param TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+        # @type TrafficMode: String
+        # @param UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
+        # @type UpdateEnable: Integer
+        # @param VpcIp: <p>内外使用ip数组</p>
+        # @type VpcIp: Array
+        # @param Zone: <p>实例主所在可用区</p>
+        # @type Zone: String
+        # @param ZoneBak: <p>实例备所在可用区</p>
+        # @type ZoneBak: String
+        # @param ZoneZh: <p>实例所在可用区</p>
+        # @type ZoneZh: String
+        # @param ZoneZhBak: <p>实例所在可用区</p>
+        # @type ZoneZhBak: String
 
-        attr_accessor :NatinsId, :NatinsName, :Region, :FwMode, :BandWidth, :InFlowMax, :OutFlowMax, :RegionZh, :EipAddress, :VpcIp, :Subnets, :Status, :RegionDetail, :ZoneZh, :ZoneZhBak, :RuleUsed, :RuleMax, :EngineVersion, :UpdateEnable, :NeedProbeEngineUpdate, :TrafficMode, :Zone, :ZoneBak, :ReserveTime, :ReserveVersion, :ReserveVersionState, :ElasticSwitch, :ElasticBandwidth, :IsFirstAfterPay, :ElasticTrafficSwitch
+        attr_accessor :BandWidth, :EipAddress, :ElasticBandwidth, :ElasticSwitch, :ElasticTrafficSwitch, :EngineVersion, :FwMode, :InFlowMax, :IsFirstAfterPay, :NatinsId, :NatinsName, :NeedProbeEngineUpdate, :OutFlowMax, :Region, :RegionDetail, :RegionZh, :ReserveTime, :ReserveVersion, :ReserveVersionState, :RuleMax, :RuleUsed, :Status, :Subnets, :TrafficMode, :UpdateEnable, :VpcIp, :Zone, :ZoneBak, :ZoneZh, :ZoneZhBak
 
-        def initialize(natinsid=nil, natinsname=nil, region=nil, fwmode=nil, bandwidth=nil, inflowmax=nil, outflowmax=nil, regionzh=nil, eipaddress=nil, vpcip=nil, subnets=nil, status=nil, regiondetail=nil, zonezh=nil, zonezhbak=nil, ruleused=nil, rulemax=nil, engineversion=nil, updateenable=nil, needprobeengineupdate=nil, trafficmode=nil, zone=nil, zonebak=nil, reservetime=nil, reserveversion=nil, reserveversionstate=nil, elasticswitch=nil, elasticbandwidth=nil, isfirstafterpay=nil, elastictrafficswitch=nil)
+        def initialize(bandwidth=nil, eipaddress=nil, elasticbandwidth=nil, elasticswitch=nil, elastictrafficswitch=nil, engineversion=nil, fwmode=nil, inflowmax=nil, isfirstafterpay=nil, natinsid=nil, natinsname=nil, needprobeengineupdate=nil, outflowmax=nil, region=nil, regiondetail=nil, regionzh=nil, reservetime=nil, reserveversion=nil, reserveversionstate=nil, rulemax=nil, ruleused=nil, status=nil, subnets=nil, trafficmode=nil, updateenable=nil, vpcip=nil, zone=nil, zonebak=nil, zonezh=nil, zonezhbak=nil)
+          @BandWidth = bandwidth
+          @EipAddress = eipaddress
+          @ElasticBandwidth = elasticbandwidth
+          @ElasticSwitch = elasticswitch
+          @ElasticTrafficSwitch = elastictrafficswitch
+          @EngineVersion = engineversion
+          @FwMode = fwmode
+          @InFlowMax = inflowmax
+          @IsFirstAfterPay = isfirstafterpay
           @NatinsId = natinsid
           @NatinsName = natinsname
-          @Region = region
-          @FwMode = fwmode
-          @BandWidth = bandwidth
-          @InFlowMax = inflowmax
-          @OutFlowMax = outflowmax
-          @RegionZh = regionzh
-          @EipAddress = eipaddress
-          @VpcIp = vpcip
-          @Subnets = subnets
-          @Status = status
-          @RegionDetail = regiondetail
-          @ZoneZh = zonezh
-          @ZoneZhBak = zonezhbak
-          @RuleUsed = ruleused
-          @RuleMax = rulemax
-          @EngineVersion = engineversion
-          @UpdateEnable = updateenable
           @NeedProbeEngineUpdate = needprobeengineupdate
-          @TrafficMode = trafficmode
-          @Zone = zone
-          @ZoneBak = zonebak
+          @OutFlowMax = outflowmax
+          @Region = region
+          @RegionDetail = regiondetail
+          @RegionZh = regionzh
           @ReserveTime = reservetime
           @ReserveVersion = reserveversion
           @ReserveVersionState = reserveversionstate
-          @ElasticSwitch = elasticswitch
-          @ElasticBandwidth = elasticbandwidth
-          @IsFirstAfterPay = isfirstafterpay
-          @ElasticTrafficSwitch = elastictrafficswitch
+          @RuleMax = rulemax
+          @RuleUsed = ruleused
+          @Status = status
+          @Subnets = subnets
+          @TrafficMode = trafficmode
+          @UpdateEnable = updateenable
+          @VpcIp = vpcip
+          @Zone = zone
+          @ZoneBak = zonebak
+          @ZoneZh = zonezh
+          @ZoneZhBak = zonezhbak
         end
 
         def deserialize(params)
+          @BandWidth = params['BandWidth']
+          @EipAddress = params['EipAddress']
+          @ElasticBandwidth = params['ElasticBandwidth']
+          @ElasticSwitch = params['ElasticSwitch']
+          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
+          @EngineVersion = params['EngineVersion']
+          @FwMode = params['FwMode']
+          @InFlowMax = params['InFlowMax']
+          @IsFirstAfterPay = params['IsFirstAfterPay']
           @NatinsId = params['NatinsId']
           @NatinsName = params['NatinsName']
-          @Region = params['Region']
-          @FwMode = params['FwMode']
-          @BandWidth = params['BandWidth']
-          @InFlowMax = params['InFlowMax']
-          @OutFlowMax = params['OutFlowMax']
-          @RegionZh = params['RegionZh']
-          @EipAddress = params['EipAddress']
-          @VpcIp = params['VpcIp']
-          @Subnets = params['Subnets']
-          @Status = params['Status']
-          @RegionDetail = params['RegionDetail']
-          @ZoneZh = params['ZoneZh']
-          @ZoneZhBak = params['ZoneZhBak']
-          @RuleUsed = params['RuleUsed']
-          @RuleMax = params['RuleMax']
-          @EngineVersion = params['EngineVersion']
-          @UpdateEnable = params['UpdateEnable']
           @NeedProbeEngineUpdate = params['NeedProbeEngineUpdate']
-          @TrafficMode = params['TrafficMode']
-          @Zone = params['Zone']
-          @ZoneBak = params['ZoneBak']
+          @OutFlowMax = params['OutFlowMax']
+          @Region = params['Region']
+          @RegionDetail = params['RegionDetail']
+          @RegionZh = params['RegionZh']
           @ReserveTime = params['ReserveTime']
           @ReserveVersion = params['ReserveVersion']
           @ReserveVersionState = params['ReserveVersionState']
-          @ElasticSwitch = params['ElasticSwitch']
-          @ElasticBandwidth = params['ElasticBandwidth']
-          @IsFirstAfterPay = params['IsFirstAfterPay']
-          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
+          @RuleMax = params['RuleMax']
+          @RuleUsed = params['RuleUsed']
+          @Status = params['Status']
+          @Subnets = params['Subnets']
+          @TrafficMode = params['TrafficMode']
+          @UpdateEnable = params['UpdateEnable']
+          @VpcIp = params['VpcIp']
+          @Zone = params['Zone']
+          @ZoneBak = params['ZoneBak']
+          @ZoneZh = params['ZoneZh']
+          @ZoneZhBak = params['ZoneZhBak']
         end
       end
 
@@ -13259,28 +13259,28 @@ module TencentCloud
 
       # 网络实例信息
       class NetInstancesInfo < TencentCloud::Common::AbstractModel
+        # @param InstanceCidr: 网络cidr (多段以逗号分隔)
+        # @type InstanceCidr: String
         # @param InstanceId: 网络实例ID
         # @type InstanceId: String
         # @param InstanceName: 网络实例名称
         # @type InstanceName: String
-        # @param InstanceCidr: 网络cidr (多段以逗号分隔)
-        # @type InstanceCidr: String
         # @param Region: 网络实例所在地域
         # @type Region: String
 
-        attr_accessor :InstanceId, :InstanceName, :InstanceCidr, :Region
+        attr_accessor :InstanceCidr, :InstanceId, :InstanceName, :Region
 
-        def initialize(instanceid=nil, instancename=nil, instancecidr=nil, region=nil)
+        def initialize(instancecidr=nil, instanceid=nil, instancename=nil, region=nil)
+          @InstanceCidr = instancecidr
           @InstanceId = instanceid
           @InstanceName = instancename
-          @InstanceCidr = instancecidr
           @Region = region
         end
 
         def deserialize(params)
+          @InstanceCidr = params['InstanceCidr']
           @InstanceId = params['InstanceId']
           @InstanceName = params['InstanceName']
-          @InstanceCidr = params['InstanceCidr']
           @Region = params['Region']
         end
       end
@@ -13289,72 +13289,72 @@ module TencentCloud
       class NewModeItems < TencentCloud::Common::AbstractModel
         # @param VpcList: 新增模式下接入的vpc列表
         # @type VpcList: Array
-        # @param Eips: 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-        # @type Eips: Array
         # @param AddCount: 新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。
         # @type AddCount: Integer
+        # @param Eips: 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+        # @type Eips: Array
 
-        attr_accessor :VpcList, :Eips, :AddCount
+        attr_accessor :VpcList, :AddCount, :Eips
 
-        def initialize(vpclist=nil, eips=nil, addcount=nil)
+        def initialize(vpclist=nil, addcount=nil, eips=nil)
           @VpcList = vpclist
-          @Eips = eips
           @AddCount = addcount
+          @Eips = eips
         end
 
         def deserialize(params)
           @VpcList = params['VpcList']
-          @Eips = params['Eips']
           @AddCount = params['AddCount']
+          @Eips = params['Eips']
         end
       end
 
       # 离线导出任务
       class OfflineExportTask < TencentCloud::Common::AbstractModel
-        # @param TaskId: 任务ID
-        # @type TaskId: String
-        # @param TaskName: 任务名称
-        # @type TaskName: String
         # @param CreateTime: 创建时间
         # @type CreateTime: String
         # @param DataLength: 日志总数
         # @type DataLength: Integer
-        # @param Status: 任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
-        # @type Status: Integer
+        # @param ErrorInfo: 导出失败信息
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ErrorInfo: String
         # @param ExpireTime: 文件过期时间
         # @type ExpireTime: String
         # @param Progress: 下载进度
         # @type Progress: Float
-        # @param ErrorInfo: 导出失败信息
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type ErrorInfo: String
+        # @param Status: 任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
+        # @type Status: Integer
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+        # @param TaskName: 任务名称
+        # @type TaskName: String
         # @param UseUserCos: 是否使用Cos
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UseUserCos: Integer
 
-        attr_accessor :TaskId, :TaskName, :CreateTime, :DataLength, :Status, :ExpireTime, :Progress, :ErrorInfo, :UseUserCos
+        attr_accessor :CreateTime, :DataLength, :ErrorInfo, :ExpireTime, :Progress, :Status, :TaskId, :TaskName, :UseUserCos
 
-        def initialize(taskid=nil, taskname=nil, createtime=nil, datalength=nil, status=nil, expiretime=nil, progress=nil, errorinfo=nil, useusercos=nil)
-          @TaskId = taskid
-          @TaskName = taskname
+        def initialize(createtime=nil, datalength=nil, errorinfo=nil, expiretime=nil, progress=nil, status=nil, taskid=nil, taskname=nil, useusercos=nil)
           @CreateTime = createtime
           @DataLength = datalength
-          @Status = status
+          @ErrorInfo = errorinfo
           @ExpireTime = expiretime
           @Progress = progress
-          @ErrorInfo = errorinfo
+          @Status = status
+          @TaskId = taskid
+          @TaskName = taskname
           @UseUserCos = useusercos
         end
 
         def deserialize(params)
-          @TaskId = params['TaskId']
-          @TaskName = params['TaskName']
           @CreateTime = params['CreateTime']
           @DataLength = params['DataLength']
-          @Status = params['Status']
+          @ErrorInfo = params['ErrorInfo']
           @ExpireTime = params['ExpireTime']
           @Progress = params['Progress']
-          @ErrorInfo = params['ErrorInfo']
+          @Status = params['Status']
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
           @UseUserCos = params['UseUserCos']
         end
       end
@@ -14447,88 +14447,88 @@ module TencentCloud
 
       # 规则输入对象
       class RuleInfoData < TencentCloud::Common::AbstractModel
-        # @param OrderIndex: 执行顺序
-        # @type OrderIndex: Integer
-        # @param SourceIp: 访问源
-        # @type SourceIp: String
-        # @param TargetIp: 访问目的
-        # @type TargetIp: String
-        # @param Protocol: 协议
-        # @type Protocol: String
-        # @param Strategy: 策略, 0：观察，1：阻断，2：放行
-        # @type Strategy: String
-        # @param SourceType: 访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
-        # @type SourceType: Integer
-        # @param Direction: 方向，0：出站，1：入站
-        # @type Direction: Integer
         # @param Detail: 描述
         # @type Detail: String
+        # @param Direction: 方向，0：出站，1：入站
+        # @type Direction: Integer
+        # @param OrderIndex: 执行顺序
+        # @type OrderIndex: Integer
+        # @param Protocol: 协议
+        # @type Protocol: String
+        # @param SourceIp: 访问源
+        # @type SourceIp: String
+        # @param SourceType: 访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
+        # @type SourceType: Integer
+        # @param Strategy: 策略, 0：观察，1：阻断，2：放行
+        # @type Strategy: String
+        # @param TargetIp: 访问目的
+        # @type TargetIp: String
         # @param TargetType: 访问目的类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
         # @type TargetType: Integer
-        # @param Port: 端口
-        # @type Port: String
-        # @param Id: id值
-        # @type Id: Integer
-        # @param LogId: 日志id，从告警处创建必传，其它为空
-        # @type LogId: String
         # @param City: 城市Code
         # @type City: Integer
-        # @param Country: 国家Code
-        # @type Country: Integer
-        # @param CloudCode: 云厂商，支持多个，以逗号分隔， 1:腾讯云（仅中国香港及海外）,2:阿里云,3:亚马逊云,4:华为云,5:微软云
-        # @type CloudCode: String
-        # @param IsRegion: 是否为地域
-        # @type IsRegion: Integer
         # @param CityName: 城市名
         # @type CityName: String
+        # @param CloudCode: 云厂商，支持多个，以逗号分隔， 1:腾讯云（仅中国香港及海外）,2:阿里云,3:亚马逊云,4:华为云,5:微软云
+        # @type CloudCode: String
+        # @param Country: 国家Code
+        # @type Country: Integer
         # @param CountryName: 国家名
         # @type CountryName: String
+        # @param Id: id值
+        # @type Id: Integer
+        # @param IsRegion: 是否为地域
+        # @type IsRegion: Integer
+        # @param LogId: 日志id，从告警处创建必传，其它为空
+        # @type LogId: String
+        # @param Port: 端口
+        # @type Port: String
         # @param RegionIso: 国家二位iso代码或者省份缩写代码
         # @type RegionIso: String
 
-        attr_accessor :OrderIndex, :SourceIp, :TargetIp, :Protocol, :Strategy, :SourceType, :Direction, :Detail, :TargetType, :Port, :Id, :LogId, :City, :Country, :CloudCode, :IsRegion, :CityName, :CountryName, :RegionIso
+        attr_accessor :Detail, :Direction, :OrderIndex, :Protocol, :SourceIp, :SourceType, :Strategy, :TargetIp, :TargetType, :City, :CityName, :CloudCode, :Country, :CountryName, :Id, :IsRegion, :LogId, :Port, :RegionIso
 
-        def initialize(orderindex=nil, sourceip=nil, targetip=nil, protocol=nil, strategy=nil, sourcetype=nil, direction=nil, detail=nil, targettype=nil, port=nil, id=nil, logid=nil, city=nil, country=nil, cloudcode=nil, isregion=nil, cityname=nil, countryname=nil, regioniso=nil)
-          @OrderIndex = orderindex
-          @SourceIp = sourceip
-          @TargetIp = targetip
-          @Protocol = protocol
-          @Strategy = strategy
-          @SourceType = sourcetype
-          @Direction = direction
+        def initialize(detail=nil, direction=nil, orderindex=nil, protocol=nil, sourceip=nil, sourcetype=nil, strategy=nil, targetip=nil, targettype=nil, city=nil, cityname=nil, cloudcode=nil, country=nil, countryname=nil, id=nil, isregion=nil, logid=nil, port=nil, regioniso=nil)
           @Detail = detail
+          @Direction = direction
+          @OrderIndex = orderindex
+          @Protocol = protocol
+          @SourceIp = sourceip
+          @SourceType = sourcetype
+          @Strategy = strategy
+          @TargetIp = targetip
           @TargetType = targettype
-          @Port = port
-          @Id = id
-          @LogId = logid
           @City = city
-          @Country = country
-          @CloudCode = cloudcode
-          @IsRegion = isregion
           @CityName = cityname
+          @CloudCode = cloudcode
+          @Country = country
           @CountryName = countryname
+          @Id = id
+          @IsRegion = isregion
+          @LogId = logid
+          @Port = port
           @RegionIso = regioniso
         end
 
         def deserialize(params)
-          @OrderIndex = params['OrderIndex']
-          @SourceIp = params['SourceIp']
-          @TargetIp = params['TargetIp']
-          @Protocol = params['Protocol']
-          @Strategy = params['Strategy']
-          @SourceType = params['SourceType']
-          @Direction = params['Direction']
           @Detail = params['Detail']
+          @Direction = params['Direction']
+          @OrderIndex = params['OrderIndex']
+          @Protocol = params['Protocol']
+          @SourceIp = params['SourceIp']
+          @SourceType = params['SourceType']
+          @Strategy = params['Strategy']
+          @TargetIp = params['TargetIp']
           @TargetType = params['TargetType']
-          @Port = params['Port']
-          @Id = params['Id']
-          @LogId = params['LogId']
           @City = params['City']
-          @Country = params['Country']
-          @CloudCode = params['CloudCode']
-          @IsRegion = params['IsRegion']
           @CityName = params['CityName']
+          @CloudCode = params['CloudCode']
+          @Country = params['Country']
           @CountryName = params['CountryName']
+          @Id = params['Id']
+          @IsRegion = params['IsRegion']
+          @LogId = params['LogId']
+          @Port = params['Port']
           @RegionIso = params['RegionIso']
         end
       end
@@ -14651,26 +14651,26 @@ module TencentCloud
 
       # 多日志主题检索topic信息
       class SearchLogInfos < TencentCloud::Common::AbstractModel
-        # @param TopicId: 日志主题ID
-        # @type TopicId: String
-        # @param Period: 日志存储生命周期
-        # @type Period: Integer
         # @param Context: 透传本次接口返回的Context值，可获取后续更多日志，过期时间1小时
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Context: String
+        # @param Period: 日志存储生命周期，单位：天
+        # @type Period: Integer
+        # @param TopicId: 日志主题ID
+        # @type TopicId: String
 
-        attr_accessor :TopicId, :Period, :Context
+        attr_accessor :Context, :Period, :TopicId
 
-        def initialize(topicid=nil, period=nil, context=nil)
-          @TopicId = topicid
-          @Period = period
+        def initialize(context=nil, period=nil, topicid=nil)
           @Context = context
+          @Period = period
+          @TopicId = topicid
         end
 
         def deserialize(params)
-          @TopicId = params['TopicId']
-          @Period = params['Period']
           @Context = params['Context']
+          @Period = params['Period']
+          @TopicId = params['TopicId']
         end
       end
 
@@ -14866,220 +14866,212 @@ module TencentCloud
 
       # 双向下发的企业安全组规则
       class SecurityGroupBothWayInfo < TencentCloud::Common::AbstractModel
+        # @param Direction: 方向，0：出站，1：入站，默认1
+        # @type Direction: Integer
         # @param OrderIndex: 执行顺序
         # @type OrderIndex: Integer
+        # @param Port: 目的端口
+        # @type Port: String
+        # @param Protocol: 协议
+        # @type Protocol: String
+        # @param Region: 地域
+        # @type Region: String
         # @param SourceId: 访问源
         # @type SourceId: String
         # @param SourceType: 访问源类型，默认为0，0: IP, 1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资产分组
         # @type SourceType: Integer
+        # @param Strategy: 策略, 1：阻断，2：放行
+        # @type Strategy: Integer
         # @param TargetId: 访问目的
         # @type TargetId: String
         # @param TargetType: 访问目的类型，默认为0，0: IP, 1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资产分组
         # @type TargetType: Integer
-        # @param Protocol: 协议
-        # @type Protocol: String
-        # @param Port: 目的端口
-        # @type Port: String
-        # @param Strategy: 策略, 1：阻断，2：放行
-        # @type Strategy: Integer
-        # @param Direction: 方向，0：出站，1：入站，默认1
-        # @type Direction: Integer
-        # @param Region: 地域
-        # @type Region: String
-        # @param Detail: 描述
-        # @type Detail: String
-        # @param Status: 是否开关开启，0：未开启，1：开启
-        # @type Status: Integer
-        # @param IsNew: 是否是正常规则，0：正常，1：异常
-        # @type IsNew: Integer
         # @param BothWay: 单/双向下发，0:单向下发，1：双向下发
         # @type BothWay: Integer
-        # @param VpcId: 私有网络ID
-        # @type VpcId: String
-        # @param SubnetId: 子网ID
-        # @type SubnetId: String
-        # @param InstanceName: 实例名称
-        # @type InstanceName: String
-        # @param PublicIp: 公网IP，多个以英文逗号分隔
-        # @type PublicIp: String
-        # @param PrivateIp: 内网IP，多个以英文逗号分隔
-        # @type PrivateIp: String
         # @param Cidr: 掩码地址，多个以英文逗号分隔
         # @type Cidr: String
-        # @param ServiceTemplateId: 端口协议类型参数模板id
-        # @type ServiceTemplateId: String
+        # @param Detail: 描述
+        # @type Detail: String
+        # @param InstanceName: 实例名称
+        # @type InstanceName: String
+        # @param IsNew: 是否是正常规则，0：正常，1：异常
+        # @type IsNew: Integer
+        # @param PrivateIp: 内网IP，多个以英文逗号分隔
+        # @type PrivateIp: String
         # @param ProtocolPortType: 是否使用端口协议模板，0：否，1：是
         # @type ProtocolPortType: Integer
+        # @param PublicIp: 公网IP，多个以英文逗号分隔
+        # @type PublicIp: String
+        # @param ServiceTemplateId: 端口协议类型参数模板id
+        # @type ServiceTemplateId: String
+        # @param Status: 是否开关开启，0：未开启，1：开启
+        # @type Status: Integer
+        # @param SubnetId: 子网ID
+        # @type SubnetId: String
+        # @param VpcId: 私有网络ID
+        # @type VpcId: String
 
-        attr_accessor :OrderIndex, :SourceId, :SourceType, :TargetId, :TargetType, :Protocol, :Port, :Strategy, :Direction, :Region, :Detail, :Status, :IsNew, :BothWay, :VpcId, :SubnetId, :InstanceName, :PublicIp, :PrivateIp, :Cidr, :ServiceTemplateId, :ProtocolPortType
+        attr_accessor :Direction, :OrderIndex, :Port, :Protocol, :Region, :SourceId, :SourceType, :Strategy, :TargetId, :TargetType, :BothWay, :Cidr, :Detail, :InstanceName, :IsNew, :PrivateIp, :ProtocolPortType, :PublicIp, :ServiceTemplateId, :Status, :SubnetId, :VpcId
 
-        def initialize(orderindex=nil, sourceid=nil, sourcetype=nil, targetid=nil, targettype=nil, protocol=nil, port=nil, strategy=nil, direction=nil, region=nil, detail=nil, status=nil, isnew=nil, bothway=nil, vpcid=nil, subnetid=nil, instancename=nil, publicip=nil, privateip=nil, cidr=nil, servicetemplateid=nil, protocolporttype=nil)
+        def initialize(direction=nil, orderindex=nil, port=nil, protocol=nil, region=nil, sourceid=nil, sourcetype=nil, strategy=nil, targetid=nil, targettype=nil, bothway=nil, cidr=nil, detail=nil, instancename=nil, isnew=nil, privateip=nil, protocolporttype=nil, publicip=nil, servicetemplateid=nil, status=nil, subnetid=nil, vpcid=nil)
+          @Direction = direction
           @OrderIndex = orderindex
+          @Port = port
+          @Protocol = protocol
+          @Region = region
           @SourceId = sourceid
           @SourceType = sourcetype
+          @Strategy = strategy
           @TargetId = targetid
           @TargetType = targettype
-          @Protocol = protocol
-          @Port = port
-          @Strategy = strategy
-          @Direction = direction
-          @Region = region
-          @Detail = detail
-          @Status = status
-          @IsNew = isnew
           @BothWay = bothway
-          @VpcId = vpcid
-          @SubnetId = subnetid
-          @InstanceName = instancename
-          @PublicIp = publicip
-          @PrivateIp = privateip
           @Cidr = cidr
-          @ServiceTemplateId = servicetemplateid
+          @Detail = detail
+          @InstanceName = instancename
+          @IsNew = isnew
+          @PrivateIp = privateip
           @ProtocolPortType = protocolporttype
+          @PublicIp = publicip
+          @ServiceTemplateId = servicetemplateid
+          @Status = status
+          @SubnetId = subnetid
+          @VpcId = vpcid
         end
 
         def deserialize(params)
+          @Direction = params['Direction']
           @OrderIndex = params['OrderIndex']
+          @Port = params['Port']
+          @Protocol = params['Protocol']
+          @Region = params['Region']
           @SourceId = params['SourceId']
           @SourceType = params['SourceType']
+          @Strategy = params['Strategy']
           @TargetId = params['TargetId']
           @TargetType = params['TargetType']
-          @Protocol = params['Protocol']
-          @Port = params['Port']
-          @Strategy = params['Strategy']
-          @Direction = params['Direction']
-          @Region = params['Region']
-          @Detail = params['Detail']
-          @Status = params['Status']
-          @IsNew = params['IsNew']
           @BothWay = params['BothWay']
-          @VpcId = params['VpcId']
-          @SubnetId = params['SubnetId']
-          @InstanceName = params['InstanceName']
-          @PublicIp = params['PublicIp']
-          @PrivateIp = params['PrivateIp']
           @Cidr = params['Cidr']
-          @ServiceTemplateId = params['ServiceTemplateId']
+          @Detail = params['Detail']
+          @InstanceName = params['InstanceName']
+          @IsNew = params['IsNew']
+          @PrivateIp = params['PrivateIp']
           @ProtocolPortType = params['ProtocolPortType']
+          @PublicIp = params['PublicIp']
+          @ServiceTemplateId = params['ServiceTemplateId']
+          @Status = params['Status']
+          @SubnetId = params['SubnetId']
+          @VpcId = params['VpcId']
         end
       end
 
       # 安全组列表数据
       class SecurityGroupListData < TencentCloud::Common::AbstractModel
+        # @param BothWay: 单/双向下发，0:单向下发，1：双向下发
+        # @type BothWay: Integer
+        # @param Detail: 描述
+        # @type Detail: String
         # @param OrderIndex: 执行顺序
         # @type OrderIndex: Integer
+        # @param Port: 目的端口
+        # @type Port: String
+        # @param Protocol: 协议
+        # @type Protocol: String
         # @param SourceId: 访问源
         # @type SourceId: String
         # @param SourceType: 访问源类型，默认为0，1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资源组
         # @type SourceType: Integer
+        # @param Strategy: 策略, 1：阻断，2：放行
+        # @type Strategy: Integer
         # @param TargetId: 访问目的
         # @type TargetId: String
         # @param TargetType: 访问目的类型，默认为0，1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100:资源组
         # @type TargetType: Integer
-        # @param Protocol: 协议
-        # @type Protocol: String
-        # @param Port: 目的端口
-        # @type Port: String
-        # @param Strategy: 策略, 1：阻断，2：放行
-        # @type Strategy: Integer
-        # @param Detail: 描述
-        # @type Detail: String
-        # @param BothWay: 单/双向下发，0:单向下发，1：双向下发
-        # @type BothWay: Integer
-        # @param Id: 规则ID
-        # @type Id: Integer
-        # @param Status: 是否开关开启，0：未开启，1：开启
-        # @type Status: Integer
-        # @param IsNew: 是否是正常规则，0：正常，1：异常
-        # @type IsNew: Integer
-        # @param VpcId: 私有网络ID
-        # @type VpcId: String
-        # @param SubnetId: 子网ID
-        # @type SubnetId: String
-        # @param InstanceName: 实例名称
-        # @type InstanceName: String
-        # @param PublicIp: 公网IP，多个以英文逗号分隔
-        # @type PublicIp: String
-        # @param PrivateIp: 内网IP，多个以英文逗号分隔
-        # @type PrivateIp: String
-        # @param Cidr: 掩码地址，多个以英文逗号分隔
-        # @type Cidr: String
-        # @param ServiceTemplateId: 端口协议类型参数模板id
-        # @type ServiceTemplateId: String
-        # @param BothWayInfo: 生成双向下发规则
-        # @type BothWayInfo: Array
-        # @param Direction: 方向，0：出站，1：入站，默认1
-        # @type Direction: Integer
-        # @param ProtocolPortType: 是否使用端口协议模板，0：否，1：是
-        # @type ProtocolPortType: Integer
-        # @param Uuid: Uuid
-        # @type Uuid: String
-        # @param Region: 地域
-        # @type Region: String
         # @param AssetGroupNameIn: 资产分组名称
         # @type AssetGroupNameIn: String
         # @param AssetGroupNameOut: 资产分组名称
         # @type AssetGroupNameOut: String
+        # @param BothWayInfo: 生成双向下发规则
+        # @type BothWayInfo: Array
+        # @param Cidr: 掩码地址，多个以英文逗号分隔
+        # @type Cidr: String
+        # @param Direction: 方向，0：出站，1：入站，默认1
+        # @type Direction: Integer
+        # @param Id: 规则ID
+        # @type Id: Integer
+        # @param InstanceName: 实例名称
+        # @type InstanceName: String
+        # @param IsNew: 是否是正常规则，0：正常，1：异常
+        # @type IsNew: Integer
         # @param ParameterName: 模板名称
         # @type ParameterName: String
+        # @param PrivateIp: 内网IP，多个以英文逗号分隔
+        # @type PrivateIp: String
         # @param ProtocolPortName: 端口协议类型参数模板名称
         # @type ProtocolPortName: String
+        # @param ProtocolPortType: 是否使用端口协议模板，0：否，1：是
+        # @type ProtocolPortType: Integer
+        # @param PublicIp: 公网IP，多个以英文逗号分隔
+        # @type PublicIp: String
+        # @param Region: 地域
+        # @type Region: String
+        # @param ServiceTemplateId: 端口协议类型参数模板id
+        # @type ServiceTemplateId: String
+        # @param Status: 是否开关开启，0：未开启，1：开启
+        # @type Status: Integer
+        # @param SubnetId: 子网ID
+        # @type SubnetId: String
+        # @param Uuid: 安全组规则唯一标识 ID
+        # @type Uuid: String
+        # @param VpcId: 私有网络ID
+        # @type VpcId: String
 
-        attr_accessor :OrderIndex, :SourceId, :SourceType, :TargetId, :TargetType, :Protocol, :Port, :Strategy, :Detail, :BothWay, :Id, :Status, :IsNew, :VpcId, :SubnetId, :InstanceName, :PublicIp, :PrivateIp, :Cidr, :ServiceTemplateId, :BothWayInfo, :Direction, :ProtocolPortType, :Uuid, :Region, :AssetGroupNameIn, :AssetGroupNameOut, :ParameterName, :ProtocolPortName
+        attr_accessor :BothWay, :Detail, :OrderIndex, :Port, :Protocol, :SourceId, :SourceType, :Strategy, :TargetId, :TargetType, :AssetGroupNameIn, :AssetGroupNameOut, :BothWayInfo, :Cidr, :Direction, :Id, :InstanceName, :IsNew, :ParameterName, :PrivateIp, :ProtocolPortName, :ProtocolPortType, :PublicIp, :Region, :ServiceTemplateId, :Status, :SubnetId, :Uuid, :VpcId
 
-        def initialize(orderindex=nil, sourceid=nil, sourcetype=nil, targetid=nil, targettype=nil, protocol=nil, port=nil, strategy=nil, detail=nil, bothway=nil, id=nil, status=nil, isnew=nil, vpcid=nil, subnetid=nil, instancename=nil, publicip=nil, privateip=nil, cidr=nil, servicetemplateid=nil, bothwayinfo=nil, direction=nil, protocolporttype=nil, uuid=nil, region=nil, assetgroupnamein=nil, assetgroupnameout=nil, parametername=nil, protocolportname=nil)
+        def initialize(bothway=nil, detail=nil, orderindex=nil, port=nil, protocol=nil, sourceid=nil, sourcetype=nil, strategy=nil, targetid=nil, targettype=nil, assetgroupnamein=nil, assetgroupnameout=nil, bothwayinfo=nil, cidr=nil, direction=nil, id=nil, instancename=nil, isnew=nil, parametername=nil, privateip=nil, protocolportname=nil, protocolporttype=nil, publicip=nil, region=nil, servicetemplateid=nil, status=nil, subnetid=nil, uuid=nil, vpcid=nil)
+          @BothWay = bothway
+          @Detail = detail
           @OrderIndex = orderindex
+          @Port = port
+          @Protocol = protocol
           @SourceId = sourceid
           @SourceType = sourcetype
+          @Strategy = strategy
           @TargetId = targetid
           @TargetType = targettype
-          @Protocol = protocol
-          @Port = port
-          @Strategy = strategy
-          @Detail = detail
-          @BothWay = bothway
-          @Id = id
-          @Status = status
-          @IsNew = isnew
-          @VpcId = vpcid
-          @SubnetId = subnetid
-          @InstanceName = instancename
-          @PublicIp = publicip
-          @PrivateIp = privateip
-          @Cidr = cidr
-          @ServiceTemplateId = servicetemplateid
-          @BothWayInfo = bothwayinfo
-          @Direction = direction
-          @ProtocolPortType = protocolporttype
-          @Uuid = uuid
-          @Region = region
           @AssetGroupNameIn = assetgroupnamein
           @AssetGroupNameOut = assetgroupnameout
+          @BothWayInfo = bothwayinfo
+          @Cidr = cidr
+          @Direction = direction
+          @Id = id
+          @InstanceName = instancename
+          @IsNew = isnew
           @ParameterName = parametername
+          @PrivateIp = privateip
           @ProtocolPortName = protocolportname
+          @ProtocolPortType = protocolporttype
+          @PublicIp = publicip
+          @Region = region
+          @ServiceTemplateId = servicetemplateid
+          @Status = status
+          @SubnetId = subnetid
+          @Uuid = uuid
+          @VpcId = vpcid
         end
 
         def deserialize(params)
+          @BothWay = params['BothWay']
+          @Detail = params['Detail']
           @OrderIndex = params['OrderIndex']
+          @Port = params['Port']
+          @Protocol = params['Protocol']
           @SourceId = params['SourceId']
           @SourceType = params['SourceType']
+          @Strategy = params['Strategy']
           @TargetId = params['TargetId']
           @TargetType = params['TargetType']
-          @Protocol = params['Protocol']
-          @Port = params['Port']
-          @Strategy = params['Strategy']
-          @Detail = params['Detail']
-          @BothWay = params['BothWay']
-          @Id = params['Id']
-          @Status = params['Status']
-          @IsNew = params['IsNew']
-          @VpcId = params['VpcId']
-          @SubnetId = params['SubnetId']
-          @InstanceName = params['InstanceName']
-          @PublicIp = params['PublicIp']
-          @PrivateIp = params['PrivateIp']
-          @Cidr = params['Cidr']
-          @ServiceTemplateId = params['ServiceTemplateId']
+          @AssetGroupNameIn = params['AssetGroupNameIn']
+          @AssetGroupNameOut = params['AssetGroupNameOut']
           unless params['BothWayInfo'].nil?
             @BothWayInfo = []
             params['BothWayInfo'].each do |i|
@@ -15088,14 +15080,22 @@ module TencentCloud
               @BothWayInfo << securitygroupbothwayinfo_tmp
             end
           end
+          @Cidr = params['Cidr']
           @Direction = params['Direction']
-          @ProtocolPortType = params['ProtocolPortType']
-          @Uuid = params['Uuid']
-          @Region = params['Region']
-          @AssetGroupNameIn = params['AssetGroupNameIn']
-          @AssetGroupNameOut = params['AssetGroupNameOut']
+          @Id = params['Id']
+          @InstanceName = params['InstanceName']
+          @IsNew = params['IsNew']
           @ParameterName = params['ParameterName']
+          @PrivateIp = params['PrivateIp']
           @ProtocolPortName = params['ProtocolPortName']
+          @ProtocolPortType = params['ProtocolPortType']
+          @PublicIp = params['PublicIp']
+          @Region = params['Region']
+          @ServiceTemplateId = params['ServiceTemplateId']
+          @Status = params['Status']
+          @SubnetId = params['SubnetId']
+          @Uuid = params['Uuid']
+          @VpcId = params['VpcId']
         end
       end
 
@@ -15221,7 +15221,7 @@ module TencentCloud
         # instance：资产实例(ins-123456)
         # resourcegroup：资产分组(/全部分组/分组1/子分组1)
         # tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-        # region：地域(ap-gaungzhou)
+        # region：地域(ap-guangzhou)
         # @type DestContent: String
         # @param Protocol: 写入规则的协议。普通 IPv4 规则返回 ANY、TCP、UDP 或 ICMP；使用服务模板时，Protocol 可省略或留空，此时返回空字符串；若仍显式填写 Protocol，则只接受 ANY 并返回 ANY。
         # @type Protocol: String
@@ -15237,7 +15237,7 @@ module TencentCloud
         # instance：资产实例(ins-123456)
         # resourcegroup：资产分组(/全部分组/分组1/子分组1)
         # tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-        # region：地域(ap-gaungzhou)
+        # region：地域(ap-guangzhou)
         # @type SourceContent: String
 
         attr_accessor :Description, :DestContent, :Protocol, :RuleUuid, :Scope, :Sequence, :SourceContent
@@ -15292,42 +15292,42 @@ module TencentCloud
         # @param Region: <p>地域</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Region: String
-        # @param Width: <p>分配带宽值 单位Mbps</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type Width: Integer
-        # @param ElasticSwitch: <p>弹性开关</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
-        # @type ElasticSwitch: Integer
         # @param ElasticBandwidth: <p>弹性带宽上限，单位Mbps</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ElasticBandwidth: Integer
+        # @param ElasticSwitch: <p>弹性开关</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ElasticSwitch: Integer
+        # @param ElasticTrafficSwitch: <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+        # @type ElasticTrafficSwitch: Integer
         # @param InFlowMax: <p>七天入向峰值带宽，单位bps</p>
         # @type InFlowMax: Integer
         # @param OutFlowMax: <p>七天出向峰值带宽，单位bps</p>
         # @type OutFlowMax: Integer
-        # @param ElasticTrafficSwitch: <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-        # @type ElasticTrafficSwitch: Integer
+        # @param Width: <p>分配带宽值 单位Mbps</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Width: Integer
 
-        attr_accessor :Region, :Width, :ElasticSwitch, :ElasticBandwidth, :InFlowMax, :OutFlowMax, :ElasticTrafficSwitch
+        attr_accessor :Region, :ElasticBandwidth, :ElasticSwitch, :ElasticTrafficSwitch, :InFlowMax, :OutFlowMax, :Width
 
-        def initialize(region=nil, width=nil, elasticswitch=nil, elasticbandwidth=nil, inflowmax=nil, outflowmax=nil, elastictrafficswitch=nil)
+        def initialize(region=nil, elasticbandwidth=nil, elasticswitch=nil, elastictrafficswitch=nil, inflowmax=nil, outflowmax=nil, width=nil)
           @Region = region
-          @Width = width
-          @ElasticSwitch = elasticswitch
           @ElasticBandwidth = elasticbandwidth
+          @ElasticSwitch = elasticswitch
+          @ElasticTrafficSwitch = elastictrafficswitch
           @InFlowMax = inflowmax
           @OutFlowMax = outflowmax
-          @ElasticTrafficSwitch = elastictrafficswitch
+          @Width = width
         end
 
         def deserialize(params)
           @Region = params['Region']
-          @Width = params['Width']
-          @ElasticSwitch = params['ElasticSwitch']
           @ElasticBandwidth = params['ElasticBandwidth']
+          @ElasticSwitch = params['ElasticSwitch']
+          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
           @InFlowMax = params['InFlowMax']
           @OutFlowMax = params['OutFlowMax']
-          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
+          @Width = params['Width']
         end
       end
 
@@ -15665,65 +15665,65 @@ module TencentCloud
 
       # 防火墙开关列表对象
       class SwitchListsData < TencentCloud::Common::AbstractModel
-        # @param PublicIp: 公网IP
-        # @type PublicIp: String
-        # @param IntranetIp: 内网IP
-        # @type IntranetIp: String
-        # @param InstanceName: 实例名
-        # @type InstanceName: String
-        # @param InstanceId: 实例ID
-        # @type InstanceId: String
-        # @param AssetType: 资产类型
-        # @type AssetType: String
         # @param Area: 地域
         # @type Area: String
-        # @param Switch: 防火墙开关
-        # @type Switch: Integer
+        # @param AssetType: 资产类型
+        # @type AssetType: String
         # @param Id: id值
         # @type Id: Integer
-        # @param PublicIpType: 公网 IP 类型
-        # @type PublicIpType: Integer
-        # @param PortTimes: 风险端口数
-        # @type PortTimes: Integer
+        # @param InstanceId: 实例ID
+        # @type InstanceId: String
+        # @param InstanceName: 实例名
+        # @type InstanceName: String
+        # @param IntranetIp: 内网IP
+        # @type IntranetIp: String
         # @param LastTime: 最近扫描时间
         # @type LastTime: String
+        # @param PortTimes: 风险端口数
+        # @type PortTimes: Integer
+        # @param PublicIp: 公网IP
+        # @type PublicIp: String
+        # @param PublicIpType: 公网 IP 类型
+        # @type PublicIpType: Integer
         # @param ScanMode: 扫描深度
         # @type ScanMode: String
         # @param ScanStatus: 扫描状态
         # @type ScanStatus: Integer
+        # @param Switch: 防火墙开关
+        # @type Switch: Integer
 
-        attr_accessor :PublicIp, :IntranetIp, :InstanceName, :InstanceId, :AssetType, :Area, :Switch, :Id, :PublicIpType, :PortTimes, :LastTime, :ScanMode, :ScanStatus
+        attr_accessor :Area, :AssetType, :Id, :InstanceId, :InstanceName, :IntranetIp, :LastTime, :PortTimes, :PublicIp, :PublicIpType, :ScanMode, :ScanStatus, :Switch
 
-        def initialize(publicip=nil, intranetip=nil, instancename=nil, instanceid=nil, assettype=nil, area=nil, switch=nil, id=nil, publiciptype=nil, porttimes=nil, lasttime=nil, scanmode=nil, scanstatus=nil)
-          @PublicIp = publicip
-          @IntranetIp = intranetip
-          @InstanceName = instancename
-          @InstanceId = instanceid
-          @AssetType = assettype
+        def initialize(area=nil, assettype=nil, id=nil, instanceid=nil, instancename=nil, intranetip=nil, lasttime=nil, porttimes=nil, publicip=nil, publiciptype=nil, scanmode=nil, scanstatus=nil, switch=nil)
           @Area = area
-          @Switch = switch
+          @AssetType = assettype
           @Id = id
-          @PublicIpType = publiciptype
-          @PortTimes = porttimes
+          @InstanceId = instanceid
+          @InstanceName = instancename
+          @IntranetIp = intranetip
           @LastTime = lasttime
+          @PortTimes = porttimes
+          @PublicIp = publicip
+          @PublicIpType = publiciptype
           @ScanMode = scanmode
           @ScanStatus = scanstatus
+          @Switch = switch
         end
 
         def deserialize(params)
-          @PublicIp = params['PublicIp']
-          @IntranetIp = params['IntranetIp']
-          @InstanceName = params['InstanceName']
-          @InstanceId = params['InstanceId']
-          @AssetType = params['AssetType']
           @Area = params['Area']
-          @Switch = params['Switch']
+          @AssetType = params['AssetType']
           @Id = params['Id']
-          @PublicIpType = params['PublicIpType']
-          @PortTimes = params['PortTimes']
+          @InstanceId = params['InstanceId']
+          @InstanceName = params['InstanceName']
+          @IntranetIp = params['IntranetIp']
           @LastTime = params['LastTime']
+          @PortTimes = params['PortTimes']
+          @PublicIp = params['PublicIp']
+          @PublicIpType = params['PublicIpType']
           @ScanMode = params['ScanMode']
           @ScanStatus = params['ScanStatus']
+          @Switch = params['Switch']
         end
       end
 
@@ -15881,28 +15881,31 @@ module TencentCloud
 
       # 未处置事件详情
       class UnHandleEvent < TencentCloud::Common::AbstractModel
-        # @param EventTableListStruct: 伪攻击链类型
-        # @type EventTableListStruct: Array
-        # @param BaseLineUser: 1 是  0否
-        # @type BaseLineUser: Integer
         # @param BaseLineInSwitch: 1 打开 0 关闭
         # @type BaseLineInSwitch: Integer
         # @param BaseLineOutSwitch: 1 打开 0 关闭
         # @type BaseLineOutSwitch: Integer
+        # @param BaseLineUser: 1 是  0否
+        # @type BaseLineUser: Integer
+        # @param EventTableListStruct: 伪攻击链类型
+        # @type EventTableListStruct: Array
         # @param VpcFwCount: vpc间防火墙实例数量
         # @type VpcFwCount: Integer
 
-        attr_accessor :EventTableListStruct, :BaseLineUser, :BaseLineInSwitch, :BaseLineOutSwitch, :VpcFwCount
+        attr_accessor :BaseLineInSwitch, :BaseLineOutSwitch, :BaseLineUser, :EventTableListStruct, :VpcFwCount
 
-        def initialize(eventtableliststruct=nil, baselineuser=nil, baselineinswitch=nil, baselineoutswitch=nil, vpcfwcount=nil)
-          @EventTableListStruct = eventtableliststruct
-          @BaseLineUser = baselineuser
+        def initialize(baselineinswitch=nil, baselineoutswitch=nil, baselineuser=nil, eventtableliststruct=nil, vpcfwcount=nil)
           @BaseLineInSwitch = baselineinswitch
           @BaseLineOutSwitch = baselineoutswitch
+          @BaseLineUser = baselineuser
+          @EventTableListStruct = eventtableliststruct
           @VpcFwCount = vpcfwcount
         end
 
         def deserialize(params)
+          @BaseLineInSwitch = params['BaseLineInSwitch']
+          @BaseLineOutSwitch = params['BaseLineOutSwitch']
+          @BaseLineUser = params['BaseLineUser']
           unless params['EventTableListStruct'].nil?
             @EventTableListStruct = []
             params['EventTableListStruct'].each do |i|
@@ -15911,9 +15914,6 @@ module TencentCloud
               @EventTableListStruct << unhandleeventdetail_tmp
             end
           end
-          @BaseLineUser = params['BaseLineUser']
-          @BaseLineInSwitch = params['BaseLineInSwitch']
-          @BaseLineOutSwitch = params['BaseLineOutSwitch']
           @VpcFwCount = params['VpcFwCount']
         end
       end
@@ -15940,7 +15940,7 @@ module TencentCloud
 
       # UpdateCheckCcnNonDirectFlag请求参数结构体
       class UpdateCheckCcnNonDirectFlagRequest < TencentCloud::Common::AbstractModel
-        # @param CcnId: <p>云联网ID</p>
+        # @param CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         # @type CcnId: String
 
         attr_accessor :CcnId
@@ -16097,108 +16097,108 @@ module TencentCloud
       class VpcFwCvmInsInfo < TencentCloud::Common::AbstractModel
         # @param FwInsId: VPC防火墙实例ID
         # @type FwInsId: String
+        # @param BandWidth: 防火墙CVM带宽值，单位：Mbps
+        # @type BandWidth: Integer
         # @param Region: CVM所在地域
         # @type Region: String
-        # @param RegionZh: CVM所在地域中文
-        # @type RegionZh: String
         # @param RegionDetail: CVM所在地域详情
         # @type RegionDetail: String
-        # @param ZoneZh: 主机所在可用区
-        # @type ZoneZh: String
-        # @param ZoneZhBack: 备机所在可用区
-        # @type ZoneZhBack: String
-        # @param BandWidth: 防火墙CVM带宽值
-        # @type BandWidth: Integer
+        # @param RegionZh: CVM所在地域中文
+        # @type RegionZh: String
         # @param Zone: 实例主机所在可用区
         # @type Zone: String
         # @param ZoneBak: 实例备机所在可用区
         # @type ZoneBak: String
+        # @param ZoneZh: 主机所在可用区
+        # @type ZoneZh: String
+        # @param ZoneZhBack: 备机所在可用区
+        # @type ZoneZhBack: String
 
-        attr_accessor :FwInsId, :Region, :RegionZh, :RegionDetail, :ZoneZh, :ZoneZhBack, :BandWidth, :Zone, :ZoneBak
+        attr_accessor :FwInsId, :BandWidth, :Region, :RegionDetail, :RegionZh, :Zone, :ZoneBak, :ZoneZh, :ZoneZhBack
 
-        def initialize(fwinsid=nil, region=nil, regionzh=nil, regiondetail=nil, zonezh=nil, zonezhback=nil, bandwidth=nil, zone=nil, zonebak=nil)
+        def initialize(fwinsid=nil, bandwidth=nil, region=nil, regiondetail=nil, regionzh=nil, zone=nil, zonebak=nil, zonezh=nil, zonezhback=nil)
           @FwInsId = fwinsid
-          @Region = region
-          @RegionZh = regionzh
-          @RegionDetail = regiondetail
-          @ZoneZh = zonezh
-          @ZoneZhBack = zonezhback
           @BandWidth = bandwidth
+          @Region = region
+          @RegionDetail = regiondetail
+          @RegionZh = regionzh
           @Zone = zone
           @ZoneBak = zonebak
+          @ZoneZh = zonezh
+          @ZoneZhBack = zonezhback
         end
 
         def deserialize(params)
           @FwInsId = params['FwInsId']
-          @Region = params['Region']
-          @RegionZh = params['RegionZh']
-          @RegionDetail = params['RegionDetail']
-          @ZoneZh = params['ZoneZh']
-          @ZoneZhBack = params['ZoneZhBack']
           @BandWidth = params['BandWidth']
+          @Region = params['Region']
+          @RegionDetail = params['RegionDetail']
+          @RegionZh = params['RegionZh']
           @Zone = params['Zone']
           @ZoneBak = params['ZoneBak']
+          @ZoneZh = params['ZoneZh']
+          @ZoneZhBack = params['ZoneZhBack']
         end
       end
 
       # VPC防火墙(组)及防火墙实例详情信息
       class VpcFwGroupInfo < TencentCloud::Common::AbstractModel
-        # @param FwGroupId: 防火墙(组)ID
-        # @type FwGroupId: String
-        # @param FwGroupName: 防火墙(组)名称
-        # @type FwGroupName: String
-        # @param FwSwitchNum: 防火墙组涉及到的开关个数
-        # @type FwSwitchNum: Integer
-        # @param RegionLst: 防火墙(组)部署的地域
-        # @type RegionLst: Array
-        # @param Mode: 模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
-        # @type Mode: Integer
-        # @param SwitchMode: 防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
-        # @type SwitchMode: Integer
-        # @param FwInstanceLst: VPC防火墙实例卡片信息数组
-        # @type FwInstanceLst: Array
-        # @param Status: 防火墙(状态) 0：正常 1: 初始化或操作中
-        # @type Status: Integer
-        # @param FwVpcCidr: auto :自动选择
-        # 如果为网段，则为用户自定义 192.168.0.0/20
-        # @type FwVpcCidr: String
+        # @param CcnId: 云联网模式下，实例关联的云联网id
+        # @type CcnId: String
         # @param CdcId: cdc专用集群场景时表示部署所属的cdc
         # @type CdcId: String
         # @param CdcName: cdc专用集群场景时表示cdc名称
         # @type CdcName: String
         # @param CrossUserMode: 跨租户模式 1管理员 2单边 0 非跨租户
         # @type CrossUserMode: String
+        # @param FwGroupId: 防火墙(组)ID
+        # @type FwGroupId: String
+        # @param FwGroupName: 防火墙(组)名称
+        # @type FwGroupName: String
+        # @param FwInstanceLst: VPC防火墙实例卡片信息数组
+        # @type FwInstanceLst: Array
+        # @param FwSwitchNum: 防火墙组涉及到的开关个数
+        # @type FwSwitchNum: Integer
+        # @param FwVpcCidr: auto :自动选择
+        # 如果为网段，则为用户自定义 192.168.0.0/20
+        # @type FwVpcCidr: String
+        # @param Mode: 模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
+        # @type Mode: Integer
         # @param NeedSwitchCcnOverlap: 云联网模式下，当前实例是否需要开启重叠路由开关，1：需要开启，0：不需要开启
         # @type NeedSwitchCcnOverlap: Integer
-        # @param CcnId: 云联网模式下，实例关联的云联网id
-        # @type CcnId: String
+        # @param RegionLst: 防火墙(组)部署的地域
+        # @type RegionLst: Array
+        # @param Status: 防火墙(状态) 0：正常 1: 初始化或操作中
+        # @type Status: Integer
+        # @param SwitchMode: 防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
+        # @type SwitchMode: Integer
 
-        attr_accessor :FwGroupId, :FwGroupName, :FwSwitchNum, :RegionLst, :Mode, :SwitchMode, :FwInstanceLst, :Status, :FwVpcCidr, :CdcId, :CdcName, :CrossUserMode, :NeedSwitchCcnOverlap, :CcnId
+        attr_accessor :CcnId, :CdcId, :CdcName, :CrossUserMode, :FwGroupId, :FwGroupName, :FwInstanceLst, :FwSwitchNum, :FwVpcCidr, :Mode, :NeedSwitchCcnOverlap, :RegionLst, :Status, :SwitchMode
 
-        def initialize(fwgroupid=nil, fwgroupname=nil, fwswitchnum=nil, regionlst=nil, mode=nil, switchmode=nil, fwinstancelst=nil, status=nil, fwvpccidr=nil, cdcid=nil, cdcname=nil, crossusermode=nil, needswitchccnoverlap=nil, ccnid=nil)
-          @FwGroupId = fwgroupid
-          @FwGroupName = fwgroupname
-          @FwSwitchNum = fwswitchnum
-          @RegionLst = regionlst
-          @Mode = mode
-          @SwitchMode = switchmode
-          @FwInstanceLst = fwinstancelst
-          @Status = status
-          @FwVpcCidr = fwvpccidr
+        def initialize(ccnid=nil, cdcid=nil, cdcname=nil, crossusermode=nil, fwgroupid=nil, fwgroupname=nil, fwinstancelst=nil, fwswitchnum=nil, fwvpccidr=nil, mode=nil, needswitchccnoverlap=nil, regionlst=nil, status=nil, switchmode=nil)
+          @CcnId = ccnid
           @CdcId = cdcid
           @CdcName = cdcname
           @CrossUserMode = crossusermode
+          @FwGroupId = fwgroupid
+          @FwGroupName = fwgroupname
+          @FwInstanceLst = fwinstancelst
+          @FwSwitchNum = fwswitchnum
+          @FwVpcCidr = fwvpccidr
+          @Mode = mode
           @NeedSwitchCcnOverlap = needswitchccnoverlap
-          @CcnId = ccnid
+          @RegionLst = regionlst
+          @Status = status
+          @SwitchMode = switchmode
         end
 
         def deserialize(params)
+          @CcnId = params['CcnId']
+          @CdcId = params['CdcId']
+          @CdcName = params['CdcName']
+          @CrossUserMode = params['CrossUserMode']
           @FwGroupId = params['FwGroupId']
           @FwGroupName = params['FwGroupName']
-          @FwSwitchNum = params['FwSwitchNum']
-          @RegionLst = params['RegionLst']
-          @Mode = params['Mode']
-          @SwitchMode = params['SwitchMode']
           unless params['FwInstanceLst'].nil?
             @FwInstanceLst = []
             params['FwInstanceLst'].each do |i|
@@ -16207,174 +16207,169 @@ module TencentCloud
               @FwInstanceLst << vpcfwinstanceinfo_tmp
             end
           end
-          @Status = params['Status']
+          @FwSwitchNum = params['FwSwitchNum']
           @FwVpcCidr = params['FwVpcCidr']
-          @CdcId = params['CdcId']
-          @CdcName = params['CdcName']
-          @CrossUserMode = params['CrossUserMode']
+          @Mode = params['Mode']
           @NeedSwitchCcnOverlap = params['NeedSwitchCcnOverlap']
-          @CcnId = params['CcnId']
+          @RegionLst = params['RegionLst']
+          @Status = params['Status']
+          @SwitchMode = params['SwitchMode']
         end
       end
 
       # vpc 防火墙下单防火墙实例结构体
       class VpcFwInstance < TencentCloud::Common::AbstractModel
-        # @param Name: 防火墙实例名称
-        # @type Name: String
-        # @param VpcIds: 私有网络模式下接入的VpcId列表；仅私有网络模式使用
-        # @type VpcIds: Array
         # @param FwDeploy: 部署地域信息
         # @type FwDeploy: :class:`Tencentcloud::Cfw.v20190904.models.FwDeploy`
+        # @param Name: 防火墙实例名称
+        # @type Name: String
+        # @param VpcIds: 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
+        # @type VpcIds: Array
         # @param FwInsId: 防火墙实例ID (编辑场景传)
         # @type FwInsId: String
 
-        attr_accessor :Name, :VpcIds, :FwDeploy, :FwInsId
+        attr_accessor :FwDeploy, :Name, :VpcIds, :FwInsId
 
-        def initialize(name=nil, vpcids=nil, fwdeploy=nil, fwinsid=nil)
+        def initialize(fwdeploy=nil, name=nil, vpcids=nil, fwinsid=nil)
+          @FwDeploy = fwdeploy
           @Name = name
           @VpcIds = vpcids
-          @FwDeploy = fwdeploy
           @FwInsId = fwinsid
         end
 
         def deserialize(params)
-          @Name = params['Name']
-          @VpcIds = params['VpcIds']
           unless params['FwDeploy'].nil?
             @FwDeploy = FwDeploy.new
             @FwDeploy.deserialize(params['FwDeploy'])
           end
+          @Name = params['Name']
+          @VpcIds = params['VpcIds']
           @FwInsId = params['FwInsId']
         end
       end
 
       # VPC防火墙实例卡片信息
       class VpcFwInstanceInfo < TencentCloud::Common::AbstractModel
-        # @param FwInsName: <p>VPC防火墙实例名称</p>
-        # @type FwInsName: String
         # @param FwInsId: <p>VPC防火墙实例ID</p>
         # @type FwInsId: String
+        # @param FwInsName: <p>VPC防火墙实例名称</p>
+        # @type FwInsName: String
         # @param FwMode: <p>VPC防火墙实例模式 0: 旧VPC模式防火墙 1: CCN模式防火墙</p>
         # @type FwMode: Integer
-        # @param JoinInsNum: <p>VPC防火墙接入网络实例个数</p>
-        # @type JoinInsNum: Integer
         # @param FwSwitchNum: <p>VPC防火墙开关个数</p>
         # @type FwSwitchNum: Integer
+        # @param JoinInsNum: <p>VPC防火墙接入网络实例个数</p>
+        # @type JoinInsNum: Integer
         # @param Status: <p>VPC防火墙状态 0:正常 ， 1：创建中 2: 变更中</p>
         # @type Status: Integer
         # @param Time: <p>VPC防火墙创建时间</p>
         # @type Time: String
-        # @param CcnId: <p>VPC 相关云联网ID列表</p>
+        # @param CcnId: <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         # @type CcnId: Array
         # @param CcnName: <p>VPC 相关云联网名称列表</p>
         # @type CcnName: Array
-        # @param PeerConnectionId: <p>VPC 相关对等连接ID列表</p>
-        # @type PeerConnectionId: Array
-        # @param PeerConnectionName: <p>VPC 相关对等连接名称列表</p>
-        # @type PeerConnectionName: Array
+        # @param ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
+        # @type ElasticBandwidth: Integer
+        # @param ElasticSwitch: <p>弹性开关 1打开 0关闭</p>
+        # @type ElasticSwitch: Integer
+        # @param ElasticTrafficSwitch: <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+        # @type ElasticTrafficSwitch: Integer
+        # @param EngineVersion: <p>实例引擎版本</p>
+        # @type EngineVersion: String
+        # @param FlowMax: <p>内网间峰值带宽 (单位 bps )</p>
+        # @type FlowMax: Integer
         # @param FwCvmLst: <p>VPC防火墙CVM的列表</p>
         # @type FwCvmLst: Array
-        # @param JoinInsLst: <p>VPC防火墙接入网络实例类型列表</p>
-        # @type JoinInsLst: Array
         # @param FwGateway: <p>防火墙网关信息</p>
         # @type FwGateway: Array
         # @param FwGroupId: <p>防火墙(组)ID</p>
         # @type FwGroupId: String
-        # @param RuleUsed: <p>已使用规则数</p>
-        # @type RuleUsed: Integer
-        # @param RuleMax: <p>最大规则数</p>
-        # @type RuleMax: Integer
-        # @param Width: <p>防火墙实例带宽</p>
-        # @type Width: Integer
-        # @param UserVpcWidth: <p>用户VPC墙总带宽</p>
-        # @type UserVpcWidth: Integer
+        # @param IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+        # @type IsFirstAfterPay: Integer
         # @param JoinInsIdLst: <p>接入的vpc列表</p>
         # @type JoinInsIdLst: Array
-        # @param FlowMax: <p>内网间峰值带宽 (单位 bps )</p>
-        # @type FlowMax: Integer
-        # @param EngineVersion: <p>实例引擎版本</p>
-        # @type EngineVersion: String
-        # @param UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
-        # @type UpdateEnable: Integer
-        # @param TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-        # @type TrafficMode: String
+        # @param JoinInsLst: <p>VPC防火墙接入网络实例类型列表</p>
+        # @type JoinInsLst: Array
+        # @param PeerConnectionId: <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
+        # @type PeerConnectionId: Array
+        # @param PeerConnectionName: <p>VPC 相关对等连接名称列表</p>
+        # @type PeerConnectionName: Array
         # @param ReserveTime: <p>引擎预约升级时间</p>
         # @type ReserveTime: String
         # @param ReserveVersion: <p>预约引擎升级版本</p>
         # @type ReserveVersion: String
         # @param ReserveVersionState: <p>引擎预约升级版本状态</p>
         # @type ReserveVersionState: String
-        # @param ElasticSwitch: <p>弹性开关 1打开 0关闭</p>
-        # @type ElasticSwitch: Integer
-        # @param ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
-        # @type ElasticBandwidth: Integer
-        # @param IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-        # @type IsFirstAfterPay: Integer
-        # @param ElasticTrafficSwitch: <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-        # @type ElasticTrafficSwitch: Integer
+        # @param RuleMax: <p>最大规则数</p>
+        # @type RuleMax: Integer
+        # @param RuleUsed: <p>已使用规则数</p>
+        # @type RuleUsed: Integer
+        # @param TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+        # @type TrafficMode: String
+        # @param UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
+        # @type UpdateEnable: Integer
+        # @param UserVpcWidth: <p>用户VPC墙总带宽，单位：Mbps</p>
+        # @type UserVpcWidth: Integer
+        # @param Width: <p>防火墙实例带宽，单位：Mbps</p>
+        # @type Width: Integer
 
-        attr_accessor :FwInsName, :FwInsId, :FwMode, :JoinInsNum, :FwSwitchNum, :Status, :Time, :CcnId, :CcnName, :PeerConnectionId, :PeerConnectionName, :FwCvmLst, :JoinInsLst, :FwGateway, :FwGroupId, :RuleUsed, :RuleMax, :Width, :UserVpcWidth, :JoinInsIdLst, :FlowMax, :EngineVersion, :UpdateEnable, :TrafficMode, :ReserveTime, :ReserveVersion, :ReserveVersionState, :ElasticSwitch, :ElasticBandwidth, :IsFirstAfterPay, :ElasticTrafficSwitch
+        attr_accessor :FwInsId, :FwInsName, :FwMode, :FwSwitchNum, :JoinInsNum, :Status, :Time, :CcnId, :CcnName, :ElasticBandwidth, :ElasticSwitch, :ElasticTrafficSwitch, :EngineVersion, :FlowMax, :FwCvmLst, :FwGateway, :FwGroupId, :IsFirstAfterPay, :JoinInsIdLst, :JoinInsLst, :PeerConnectionId, :PeerConnectionName, :ReserveTime, :ReserveVersion, :ReserveVersionState, :RuleMax, :RuleUsed, :TrafficMode, :UpdateEnable, :UserVpcWidth, :Width
 
-        def initialize(fwinsname=nil, fwinsid=nil, fwmode=nil, joininsnum=nil, fwswitchnum=nil, status=nil, time=nil, ccnid=nil, ccnname=nil, peerconnectionid=nil, peerconnectionname=nil, fwcvmlst=nil, joininslst=nil, fwgateway=nil, fwgroupid=nil, ruleused=nil, rulemax=nil, width=nil, uservpcwidth=nil, joininsidlst=nil, flowmax=nil, engineversion=nil, updateenable=nil, trafficmode=nil, reservetime=nil, reserveversion=nil, reserveversionstate=nil, elasticswitch=nil, elasticbandwidth=nil, isfirstafterpay=nil, elastictrafficswitch=nil)
-          @FwInsName = fwinsname
+        def initialize(fwinsid=nil, fwinsname=nil, fwmode=nil, fwswitchnum=nil, joininsnum=nil, status=nil, time=nil, ccnid=nil, ccnname=nil, elasticbandwidth=nil, elasticswitch=nil, elastictrafficswitch=nil, engineversion=nil, flowmax=nil, fwcvmlst=nil, fwgateway=nil, fwgroupid=nil, isfirstafterpay=nil, joininsidlst=nil, joininslst=nil, peerconnectionid=nil, peerconnectionname=nil, reservetime=nil, reserveversion=nil, reserveversionstate=nil, rulemax=nil, ruleused=nil, trafficmode=nil, updateenable=nil, uservpcwidth=nil, width=nil)
           @FwInsId = fwinsid
+          @FwInsName = fwinsname
           @FwMode = fwmode
-          @JoinInsNum = joininsnum
           @FwSwitchNum = fwswitchnum
+          @JoinInsNum = joininsnum
           @Status = status
           @Time = time
           @CcnId = ccnid
           @CcnName = ccnname
-          @PeerConnectionId = peerconnectionid
-          @PeerConnectionName = peerconnectionname
+          @ElasticBandwidth = elasticbandwidth
+          @ElasticSwitch = elasticswitch
+          @ElasticTrafficSwitch = elastictrafficswitch
+          @EngineVersion = engineversion
+          @FlowMax = flowmax
           @FwCvmLst = fwcvmlst
-          @JoinInsLst = joininslst
           @FwGateway = fwgateway
           @FwGroupId = fwgroupid
-          @RuleUsed = ruleused
-          @RuleMax = rulemax
-          @Width = width
-          @UserVpcWidth = uservpcwidth
+          @IsFirstAfterPay = isfirstafterpay
           @JoinInsIdLst = joininsidlst
-          @FlowMax = flowmax
-          @EngineVersion = engineversion
-          @UpdateEnable = updateenable
-          @TrafficMode = trafficmode
+          @JoinInsLst = joininslst
+          @PeerConnectionId = peerconnectionid
+          @PeerConnectionName = peerconnectionname
           @ReserveTime = reservetime
           @ReserveVersion = reserveversion
           @ReserveVersionState = reserveversionstate
-          @ElasticSwitch = elasticswitch
-          @ElasticBandwidth = elasticbandwidth
-          @IsFirstAfterPay = isfirstafterpay
-          @ElasticTrafficSwitch = elastictrafficswitch
+          @RuleMax = rulemax
+          @RuleUsed = ruleused
+          @TrafficMode = trafficmode
+          @UpdateEnable = updateenable
+          @UserVpcWidth = uservpcwidth
+          @Width = width
         end
 
         def deserialize(params)
-          @FwInsName = params['FwInsName']
           @FwInsId = params['FwInsId']
+          @FwInsName = params['FwInsName']
           @FwMode = params['FwMode']
-          @JoinInsNum = params['JoinInsNum']
           @FwSwitchNum = params['FwSwitchNum']
+          @JoinInsNum = params['JoinInsNum']
           @Status = params['Status']
           @Time = params['Time']
           @CcnId = params['CcnId']
           @CcnName = params['CcnName']
-          @PeerConnectionId = params['PeerConnectionId']
-          @PeerConnectionName = params['PeerConnectionName']
+          @ElasticBandwidth = params['ElasticBandwidth']
+          @ElasticSwitch = params['ElasticSwitch']
+          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
+          @EngineVersion = params['EngineVersion']
+          @FlowMax = params['FlowMax']
           unless params['FwCvmLst'].nil?
             @FwCvmLst = []
             params['FwCvmLst'].each do |i|
               vpcfwcvminsinfo_tmp = VpcFwCvmInsInfo.new
               vpcfwcvminsinfo_tmp.deserialize(i)
               @FwCvmLst << vpcfwcvminsinfo_tmp
-            end
-          end
-          unless params['JoinInsLst'].nil?
-            @JoinInsLst = []
-            params['JoinInsLst'].each do |i|
-              vpcfwjoininstancetype_tmp = VpcFwJoinInstanceType.new
-              vpcfwjoininstancetype_tmp.deserialize(i)
-              @JoinInsLst << vpcfwjoininstancetype_tmp
             end
           end
           unless params['FwGateway'].nil?
@@ -16386,22 +16381,27 @@ module TencentCloud
             end
           end
           @FwGroupId = params['FwGroupId']
-          @RuleUsed = params['RuleUsed']
-          @RuleMax = params['RuleMax']
-          @Width = params['Width']
-          @UserVpcWidth = params['UserVpcWidth']
+          @IsFirstAfterPay = params['IsFirstAfterPay']
           @JoinInsIdLst = params['JoinInsIdLst']
-          @FlowMax = params['FlowMax']
-          @EngineVersion = params['EngineVersion']
-          @UpdateEnable = params['UpdateEnable']
-          @TrafficMode = params['TrafficMode']
+          unless params['JoinInsLst'].nil?
+            @JoinInsLst = []
+            params['JoinInsLst'].each do |i|
+              vpcfwjoininstancetype_tmp = VpcFwJoinInstanceType.new
+              vpcfwjoininstancetype_tmp.deserialize(i)
+              @JoinInsLst << vpcfwjoininstancetype_tmp
+            end
+          end
+          @PeerConnectionId = params['PeerConnectionId']
+          @PeerConnectionName = params['PeerConnectionName']
           @ReserveTime = params['ReserveTime']
           @ReserveVersion = params['ReserveVersion']
           @ReserveVersionState = params['ReserveVersionState']
-          @ElasticSwitch = params['ElasticSwitch']
-          @ElasticBandwidth = params['ElasticBandwidth']
-          @IsFirstAfterPay = params['IsFirstAfterPay']
-          @ElasticTrafficSwitch = params['ElasticTrafficSwitch']
+          @RuleMax = params['RuleMax']
+          @RuleUsed = params['RuleUsed']
+          @TrafficMode = params['TrafficMode']
+          @UpdateEnable = params['UpdateEnable']
+          @UserVpcWidth = params['UserVpcWidth']
+          @Width = params['Width']
         end
       end
 

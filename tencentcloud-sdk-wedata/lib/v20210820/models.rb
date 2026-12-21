@@ -32881,6 +32881,54 @@ module TencentCloud
         end
       end
 
+      # 回收站文件通用请求
+      class RecycleFileReq < TencentCloud::Common::AbstractModel
+        # @param ItemId: 文件id
+        # @type ItemId: String
+        # @param ItemName: 文件名
+        # @type ItemName: String
+        # @param ItemType: 文件类型
+        # @type ItemType: String
+        # @param SourceType: 业务来源类型
+        # @type SourceType: String
+        # @param CodeStudioWorkspaceId: 工作空间id
+        # @type CodeStudioWorkspaceId: String
+        # @param AccessScope: 权限范围
+        # @type AccessScope: String
+        # @param ParentFolderId: 父目录ID
+        # @type ParentFolderId: String
+        # @param TrashPath: 回收站中的路径
+        # @type TrashPath: String
+        # @param TargetSourceType: 恢复：目标文件夹来源类型
+        # @type TargetSourceType: String
+
+        attr_accessor :ItemId, :ItemName, :ItemType, :SourceType, :CodeStudioWorkspaceId, :AccessScope, :ParentFolderId, :TrashPath, :TargetSourceType
+
+        def initialize(itemid=nil, itemname=nil, itemtype=nil, sourcetype=nil, codestudioworkspaceid=nil, accessscope=nil, parentfolderid=nil, trashpath=nil, targetsourcetype=nil)
+          @ItemId = itemid
+          @ItemName = itemname
+          @ItemType = itemtype
+          @SourceType = sourcetype
+          @CodeStudioWorkspaceId = codestudioworkspaceid
+          @AccessScope = accessscope
+          @ParentFolderId = parentfolderid
+          @TrashPath = trashpath
+          @TargetSourceType = targetsourcetype
+        end
+
+        def deserialize(params)
+          @ItemId = params['ItemId']
+          @ItemName = params['ItemName']
+          @ItemType = params['ItemType']
+          @SourceType = params['SourceType']
+          @CodeStudioWorkspaceId = params['CodeStudioWorkspaceId']
+          @AccessScope = params['AccessScope']
+          @ParentFolderId = params['ParentFolderId']
+          @TrashPath = params['TrashPath']
+          @TargetSourceType = params['TargetSourceType']
+        end
+      end
+
       # RegisterDsEventListener请求参数结构体
       class RegisterDsEventListenerRequest < TencentCloud::Common::AbstractModel
         # @param ProjectId: 项目Id
@@ -34192,6 +34240,95 @@ module TencentCloud
           @StorageFileNum = params['StorageFileNum']
           @ClusterId = params['ClusterId']
           @StorageType = params['StorageType']
+        end
+      end
+
+      # 恢复文件结果
+      class RestoreFileDto < TencentCloud::Common::AbstractModel
+        # @param ItemId: 文件/文件夹ID
+        # @type ItemId: String
+        # @param Success: 是否恢复成功
+        # @type Success: Boolean
+        # @param ParentExist: 父文件夹是否存在
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ParentExist: Boolean
+        # @param HasPermission: 是否有权限修改父目录
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type HasPermission: Boolean
+        # @param NameUnique: 文件名是否唯一
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NameUnique: Boolean
+
+        attr_accessor :ItemId, :Success, :ParentExist, :HasPermission, :NameUnique
+
+        def initialize(itemid=nil, success=nil, parentexist=nil, haspermission=nil, nameunique=nil)
+          @ItemId = itemid
+          @Success = success
+          @ParentExist = parentexist
+          @HasPermission = haspermission
+          @NameUnique = nameunique
+        end
+
+        def deserialize(params)
+          @ItemId = params['ItemId']
+          @Success = params['Success']
+          @ParentExist = params['ParentExist']
+          @HasPermission = params['HasPermission']
+          @NameUnique = params['NameUnique']
+        end
+      end
+
+      # RestoreRecycleBinFiles请求参数结构体
+      class RestoreRecycleBinFilesRequest < TencentCloud::Common::AbstractModel
+        # @param ProjectId: 项目id
+        # @type ProjectId: String
+        # @param RecycleFiles: 文件列表
+        # @type RecycleFiles: Array
+
+        attr_accessor :ProjectId, :RecycleFiles
+
+        def initialize(projectid=nil, recyclefiles=nil)
+          @ProjectId = projectid
+          @RecycleFiles = recyclefiles
+        end
+
+        def deserialize(params)
+          @ProjectId = params['ProjectId']
+          unless params['RecycleFiles'].nil?
+            @RecycleFiles = []
+            params['RecycleFiles'].each do |i|
+              recyclefilereq_tmp = RecycleFileReq.new
+              recyclefilereq_tmp.deserialize(i)
+              @RecycleFiles << recyclefilereq_tmp
+            end
+          end
+        end
+      end
+
+      # RestoreRecycleBinFiles返回参数结构体
+      class RestoreRecycleBinFilesResponse < TencentCloud::Common::AbstractModel
+        # @param Data: 恢复状态
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              restorefiledto_tmp = RestoreFileDto.new
+              restorefiledto_tmp.deserialize(i)
+              @Data << restorefiledto_tmp
+            end
+          end
+          @RequestId = params['RequestId']
         end
       end
 

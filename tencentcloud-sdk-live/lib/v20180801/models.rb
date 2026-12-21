@@ -3049,14 +3049,26 @@ module TencentCloud
         # @type EditingType: String
         # @param PublishCdnUrl: <p>转推给cdn的url地址</p>
         # @type PublishCdnUrl: String
+        # @param Model: <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+        # @type Model: String
+        # @param ImageUrls: <p>编辑所需要的源图片</p>
+        # @type ImageUrls: Array
+        # @param Prompt: <p>想编辑的内容提示词</p>
+        # @type Prompt: String
+        # @param Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+        # @type Enhance: String
 
-        attr_accessor :ChannelId, :ImageUrl, :EditingType, :PublishCdnUrl
+        attr_accessor :ChannelId, :ImageUrl, :EditingType, :PublishCdnUrl, :Model, :ImageUrls, :Prompt, :Enhance
 
-        def initialize(channelid=nil, imageurl=nil, editingtype=nil, publishcdnurl=nil)
+        def initialize(channelid=nil, imageurl=nil, editingtype=nil, publishcdnurl=nil, model=nil, imageurls=nil, prompt=nil, enhance=nil)
           @ChannelId = channelid
           @ImageUrl = imageurl
           @EditingType = editingtype
           @PublishCdnUrl = publishcdnurl
+          @Model = model
+          @ImageUrls = imageurls
+          @Prompt = prompt
+          @Enhance = enhance
         end
 
         def deserialize(params)
@@ -3064,6 +3076,10 @@ module TencentCloud
           @ImageUrl = params['ImageUrl']
           @EditingType = params['EditingType']
           @PublishCdnUrl = params['PublishCdnUrl']
+          @Model = params['Model']
+          @ImageUrls = params['ImageUrls']
+          @Prompt = params['Prompt']
+          @Enhance = params['Enhance']
         end
       end
 
@@ -3105,37 +3121,45 @@ module TencentCloud
         # @type ChannelId: String
         # @param ImageUrl: <p>各种编辑场景的参考图</p>
         # @type ImageUrl: String
-        # @param ActionEnabled: <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+        # @param Model: <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+        # @type Model: String
+        # @param ActionEnabled: <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
         # @type ActionEnabled: Boolean
-        # @param ActionLibraryId: <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+        # @param ActionLibraryId: <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
         # @type ActionLibraryId: String
-        # @param Moderation: <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+        # @param Moderation: <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
         # @type Moderation: String
         # @param IdleMotionEnabled: <p>待机动作</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul>
         # @type IdleMotionEnabled: String
         # @param PublishCdnUrl: <p>转推目标地址：把数字人画面推到客户自己直播账号的推流地址，只支持 rtmp</p>
         # @type PublishCdnUrl: String
+        # @param Persona: <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+        # @type Persona: String
 
-        attr_accessor :ChannelId, :ImageUrl, :ActionEnabled, :ActionLibraryId, :Moderation, :IdleMotionEnabled, :PublishCdnUrl
+        attr_accessor :ChannelId, :ImageUrl, :Model, :ActionEnabled, :ActionLibraryId, :Moderation, :IdleMotionEnabled, :PublishCdnUrl, :Persona
 
-        def initialize(channelid=nil, imageurl=nil, actionenabled=nil, actionlibraryid=nil, moderation=nil, idlemotionenabled=nil, publishcdnurl=nil)
+        def initialize(channelid=nil, imageurl=nil, model=nil, actionenabled=nil, actionlibraryid=nil, moderation=nil, idlemotionenabled=nil, publishcdnurl=nil, persona=nil)
           @ChannelId = channelid
           @ImageUrl = imageurl
+          @Model = model
           @ActionEnabled = actionenabled
           @ActionLibraryId = actionlibraryid
           @Moderation = moderation
           @IdleMotionEnabled = idlemotionenabled
           @PublishCdnUrl = publishcdnurl
+          @Persona = persona
         end
 
         def deserialize(params)
           @ChannelId = params['ChannelId']
           @ImageUrl = params['ImageUrl']
+          @Model = params['Model']
           @ActionEnabled = params['ActionEnabled']
           @ActionLibraryId = params['ActionLibraryId']
           @Moderation = params['Moderation']
           @IdleMotionEnabled = params['IdleMotionEnabled']
           @PublishCdnUrl = params['PublishCdnUrl']
+          @Persona = params['Persona']
         end
       end
 
@@ -20586,19 +20610,35 @@ module TencentCloud
         # @type EditingType: String
         # @param ImageUrl: <p>各种编辑场景的参考图</p>
         # @type ImageUrl: String
+        # @param Model: <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+        # @type Model: String
+        # @param Prompt: <p>想编辑的内容提示词</p>
+        # @type Prompt: String
+        # @param ImageUrls: <p>编辑所需要的源图片</p>
+        # @type ImageUrls: Array
+        # @param Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+        # @type Enhance: String
 
-        attr_accessor :ChannelId, :EditingType, :ImageUrl
+        attr_accessor :ChannelId, :EditingType, :ImageUrl, :Model, :Prompt, :ImageUrls, :Enhance
 
-        def initialize(channelid=nil, editingtype=nil, imageurl=nil)
+        def initialize(channelid=nil, editingtype=nil, imageurl=nil, model=nil, prompt=nil, imageurls=nil, enhance=nil)
           @ChannelId = channelid
           @EditingType = editingtype
           @ImageUrl = imageurl
+          @Model = model
+          @Prompt = prompt
+          @ImageUrls = imageurls
+          @Enhance = enhance
         end
 
         def deserialize(params)
           @ChannelId = params['ChannelId']
           @EditingType = params['EditingType']
           @ImageUrl = params['ImageUrl']
+          @Model = params['Model']
+          @Prompt = params['Prompt']
+          @ImageUrls = params['ImageUrls']
+          @Enhance = params['Enhance']
         end
       end
 
@@ -20608,20 +20648,28 @@ module TencentCloud
         # @type ChannelId: String
         # @param LiveId: <p>实时编辑会话ID</p>
         # @type LiveId: String
+        # @param SwitchId: <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+        # @type SwitchId: String
+        # @param Status: <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+        # @type Status: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ChannelId, :LiveId, :RequestId
+        attr_accessor :ChannelId, :LiveId, :SwitchId, :Status, :RequestId
 
-        def initialize(channelid=nil, liveid=nil, requestid=nil)
+        def initialize(channelid=nil, liveid=nil, switchid=nil, status=nil, requestid=nil)
           @ChannelId = channelid
           @LiveId = liveid
+          @SwitchId = switchid
+          @Status = status
           @RequestId = requestid
         end
 
         def deserialize(params)
           @ChannelId = params['ChannelId']
           @LiveId = params['LiveId']
+          @SwitchId = params['SwitchId']
+          @Status = params['Status']
           @RequestId = params['RequestId']
         end
       end

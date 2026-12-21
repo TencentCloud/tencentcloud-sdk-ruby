@@ -968,29 +968,28 @@ module TencentCloud
 
       # CreateCfsRule请求参数结构体
       class CreateCfsRuleRequest < TencentCloud::Common::AbstractModel
-        # @param PGroupId: 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+        # @param PGroupId: <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
         # @type PGroupId: String
-        # @param AuthClientIp: 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+        # @param AuthClientIp: <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
         # @type AuthClientIp: String
-        # @param Priority: 规则优先级，参数范围1-100。 其中 1 为最高，100为最低
+        # @param Priority: <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低</p>
         # @type Priority: Integer
-        # @param RWPermission: 读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+        # @param RWPermission: <p>读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
         # @type RWPermission: String
-        # @param UserPermission: 用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash
-        # all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-        # no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-        # root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-        # no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+        # @param UserPermission: <p>用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         # @type UserPermission: String
+        # @param RuleDescription: <p>权限组规则备注说明。</p><p>入参限制：1-255个字符</p>
+        # @type RuleDescription: String
 
-        attr_accessor :PGroupId, :AuthClientIp, :Priority, :RWPermission, :UserPermission
+        attr_accessor :PGroupId, :AuthClientIp, :Priority, :RWPermission, :UserPermission, :RuleDescription
 
-        def initialize(pgroupid=nil, authclientip=nil, priority=nil, rwpermission=nil, userpermission=nil)
+        def initialize(pgroupid=nil, authclientip=nil, priority=nil, rwpermission=nil, userpermission=nil, ruledescription=nil)
           @PGroupId = pgroupid
           @AuthClientIp = authclientip
           @Priority = priority
           @RWPermission = rwpermission
           @UserPermission = userpermission
+          @RuleDescription = ruledescription
         end
 
         def deserialize(params)
@@ -999,35 +998,39 @@ module TencentCloud
           @Priority = params['Priority']
           @RWPermission = params['RWPermission']
           @UserPermission = params['UserPermission']
+          @RuleDescription = params['RuleDescription']
         end
       end
 
       # CreateCfsRule返回参数结构体
       class CreateCfsRuleResponse < TencentCloud::Common::AbstractModel
-        # @param RuleId: 规则 ID
+        # @param RuleId: <p>规则 ID</p>
         # @type RuleId: String
-        # @param PGroupId: 权限组 ID
+        # @param PGroupId: <p>权限组 ID</p>
         # @type PGroupId: String
-        # @param AuthClientIp: 客户端 IP
+        # @param AuthClientIp: <p>客户端 IP</p>
         # @type AuthClientIp: String
-        # @param RWPermission: 读写权限
+        # @param RWPermission: <p>读写权限</p>
         # @type RWPermission: String
-        # @param UserPermission: 用户权限
+        # @param UserPermission: <p>用户权限</p>
         # @type UserPermission: String
-        # @param Priority: 优先级
+        # @param Priority: <p>优先级</p>
         # @type Priority: Integer
+        # @param RuleDescription: <p>权限组规则备注描述</p>
+        # @type RuleDescription: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RuleId, :PGroupId, :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RequestId
+        attr_accessor :RuleId, :PGroupId, :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RuleDescription, :RequestId
 
-        def initialize(ruleid=nil, pgroupid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, requestid=nil)
+        def initialize(ruleid=nil, pgroupid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, ruledescription=nil, requestid=nil)
           @RuleId = ruleid
           @PGroupId = pgroupid
           @AuthClientIp = authclientip
           @RWPermission = rwpermission
           @UserPermission = userpermission
           @Priority = priority
+          @RuleDescription = ruledescription
           @RequestId = requestid
         end
 
@@ -1038,6 +1041,7 @@ module TencentCloud
           @RWPermission = params['RWPermission']
           @UserPermission = params['UserPermission']
           @Priority = params['Priority']
+          @RuleDescription = params['RuleDescription']
           @RequestId = params['RequestId']
         end
       end
@@ -3727,22 +3731,25 @@ module TencentCloud
 
       # 入参权限组规则列表
       class InputPermissionGroupRules < TencentCloud::Common::AbstractModel
-        # @param AuthClientIp: 允许访问的客户端IP
+        # @param AuthClientIp: <p>允许访问的客户端IP</p>
         # @type AuthClientIp: String
-        # @param RWPermission: 读写权限, ro为只读，rw为读写
+        # @param RWPermission: <p>读写权限, ro为只读，rw为读写</p>
         # @type RWPermission: String
-        # @param UserPermission: 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+        # @param UserPermission: <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
         # @type UserPermission: String
-        # @param Priority: 规则优先级，1-100。 其中 1 为最高，100为最低
+        # @param Priority: <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
         # @type Priority: Integer
+        # @param RuleDescription: <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+        # @type RuleDescription: String
 
-        attr_accessor :AuthClientIp, :RWPermission, :UserPermission, :Priority
+        attr_accessor :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RuleDescription
 
-        def initialize(authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil)
+        def initialize(authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, ruledescription=nil)
           @AuthClientIp = authclientip
           @RWPermission = rwpermission
           @UserPermission = userpermission
           @Priority = priority
+          @RuleDescription = ruledescription
         end
 
         def deserialize(params)
@@ -3750,6 +3757,7 @@ module TencentCloud
           @RWPermission = params['RWPermission']
           @UserPermission = params['UserPermission']
           @Priority = params['Priority']
+          @RuleDescription = params['RuleDescription']
         end
       end
 
@@ -4544,28 +4552,28 @@ module TencentCloud
 
       # 权限组规则列表
       class PGroupRuleInfo < TencentCloud::Common::AbstractModel
-        # @param RuleId: 规则ID
+        # @param RuleId: <p>规则ID</p>
         # @type RuleId: String
-        # @param AuthClientIp: 允许访问的客户端IP
+        # @param AuthClientIp: <p>允许访问的客户端IP</p>
         # @type AuthClientIp: String
-        # @param RWPermission: 读写权限, ro为只读，rw为读写
+        # @param RWPermission: <p>读写权限, ro为只读，rw为读写</p>
         # @type RWPermission: String
-        # @param UserPermission: all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-        # no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-        # root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-        # no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+        # @param UserPermission: <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         # @type UserPermission: String
-        # @param Priority: 规则优先级，1-100。 其中 1 为最高，100为最低
+        # @param Priority: <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
         # @type Priority: Integer
+        # @param RuleDescription: <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+        # @type RuleDescription: String
 
-        attr_accessor :RuleId, :AuthClientIp, :RWPermission, :UserPermission, :Priority
+        attr_accessor :RuleId, :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RuleDescription
 
-        def initialize(ruleid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil)
+        def initialize(ruleid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, ruledescription=nil)
           @RuleId = ruleid
           @AuthClientIp = authclientip
           @RWPermission = rwpermission
           @UserPermission = userpermission
           @Priority = priority
+          @RuleDescription = ruledescription
         end
 
         def deserialize(params)
@@ -4574,6 +4582,7 @@ module TencentCloud
           @RWPermission = params['RWPermission']
           @UserPermission = params['UserPermission']
           @Priority = params['Priority']
+          @RuleDescription = params['RuleDescription']
         end
       end
 
@@ -5387,32 +5396,31 @@ module TencentCloud
 
       # UpdateCfsRule请求参数结构体
       class UpdateCfsRuleRequest < TencentCloud::Common::AbstractModel
-        # @param PGroupId: 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+        # @param PGroupId: <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
         # @type PGroupId: String
-        # @param RuleId: 规则 ID，可通过[DescribeCfsRules](https://cloud.tencent.com/document/api/582/38156)接口获取
+        # @param RuleId: <p>规则 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38156">DescribeCfsRules</a>接口获取</p>
         # @type RuleId: String
-        # @param AuthClientIp: 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+        # @param AuthClientIp: <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
         # @type AuthClientIp: String
-        # @param RWPermission: 读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+        # @param RWPermission: <p>读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
         # @type RWPermission: String
-        # @param UserPermission: 用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash
-        # all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-        # no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-        # root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-        # no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
+        # @param UserPermission: <p>用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         # @type UserPermission: String
-        # @param Priority: 规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100
+        # @param Priority: <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100</p>
         # @type Priority: Integer
+        # @param RuleDescription: <p>权限组规则备注说明</p><p>入参限制：1-255个字符</p>
+        # @type RuleDescription: String
 
-        attr_accessor :PGroupId, :RuleId, :AuthClientIp, :RWPermission, :UserPermission, :Priority
+        attr_accessor :PGroupId, :RuleId, :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RuleDescription
 
-        def initialize(pgroupid=nil, ruleid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil)
+        def initialize(pgroupid=nil, ruleid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, ruledescription=nil)
           @PGroupId = pgroupid
           @RuleId = ruleid
           @AuthClientIp = authclientip
           @RWPermission = rwpermission
           @UserPermission = userpermission
           @Priority = priority
+          @RuleDescription = ruledescription
         end
 
         def deserialize(params)
@@ -5422,35 +5430,39 @@ module TencentCloud
           @RWPermission = params['RWPermission']
           @UserPermission = params['UserPermission']
           @Priority = params['Priority']
+          @RuleDescription = params['RuleDescription']
         end
       end
 
       # UpdateCfsRule返回参数结构体
       class UpdateCfsRuleResponse < TencentCloud::Common::AbstractModel
-        # @param PGroupId: 权限组 ID
+        # @param PGroupId: <p>权限组 ID</p>
         # @type PGroupId: String
-        # @param RuleId: 规则 ID
+        # @param RuleId: <p>规则 ID</p>
         # @type RuleId: String
-        # @param AuthClientIp: 允许访问的客户端 IP 或者 IP 段
+        # @param AuthClientIp: <p>允许访问的客户端 IP 或者 IP 段</p>
         # @type AuthClientIp: String
-        # @param RWPermission: 读写权限
+        # @param RWPermission: <p>读写权限</p>
         # @type RWPermission: String
-        # @param UserPermission: 用户权限
+        # @param UserPermission: <p>用户权限</p>
         # @type UserPermission: String
-        # @param Priority: 优先级
+        # @param Priority: <p>优先级</p>
         # @type Priority: Integer
+        # @param RuleDescription: <p>权限组规则备注描述</p>
+        # @type RuleDescription: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :PGroupId, :RuleId, :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RequestId
+        attr_accessor :PGroupId, :RuleId, :AuthClientIp, :RWPermission, :UserPermission, :Priority, :RuleDescription, :RequestId
 
-        def initialize(pgroupid=nil, ruleid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, requestid=nil)
+        def initialize(pgroupid=nil, ruleid=nil, authclientip=nil, rwpermission=nil, userpermission=nil, priority=nil, ruledescription=nil, requestid=nil)
           @PGroupId = pgroupid
           @RuleId = ruleid
           @AuthClientIp = authclientip
           @RWPermission = rwpermission
           @UserPermission = userpermission
           @Priority = priority
+          @RuleDescription = ruledescription
           @RequestId = requestid
         end
 
@@ -5461,6 +5473,7 @@ module TencentCloud
           @RWPermission = params['RWPermission']
           @UserPermission = params['UserPermission']
           @Priority = params['Priority']
+          @RuleDescription = params['RuleDescription']
           @RequestId = params['RequestId']
         end
       end

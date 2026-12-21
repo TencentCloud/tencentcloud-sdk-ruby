@@ -173,6 +173,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 添加自定义拦截页面，每个用户最多允许添加5个自定义拦截页面，添加完后需要审核通过才可以应用到域名。
+
+        # @param request: Request instance for AddBlockPage.
+        # @type request: :class:`Tencentcloud::waf::V20180125::AddBlockPageRequest`
+        # @rtype: :class:`Tencentcloud::waf::V20180125::AddBlockPageResponse`
+        def AddBlockPage(request)
+          body = send_request('AddBlockPage', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = AddBlockPageResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 添加一键bypass能力支持,直接添加APPID
 
         # @param request: Request instance for AddBypassAllRule.
@@ -279,6 +303,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = AddLLMSdkAccessResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 添加自定义响应页面，每个用户最多允许添加5个自定义响应页面，添加完后需要审核通过才可以应用到域名。
+
+        # @param request: Request instance for AddResponsePage.
+        # @type request: :class:`Tencentcloud::waf::V20180125::AddResponsePageRequest`
+        # @rtype: :class:`Tencentcloud::waf::V20180125::AddResponsePageResponse`
+        def AddResponsePage(request)
+          body = send_request('AddResponsePage', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = AddResponsePageResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -845,6 +893,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除自定义拦截页面，所有应用了该拦截页面的域名都会自动删除该拦截页面。
+
+        # @param request: Request instance for DeleteBlockPage.
+        # @type request: :class:`Tencentcloud::waf::V20180125::DeleteBlockPageRequest`
+        # @rtype: :class:`Tencentcloud::waf::V20180125::DeleteBlockPageResponse`
+        def DeleteBlockPage(request)
+          body = send_request('DeleteBlockPage', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteBlockPageResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 场景化后删除Bot的UCB自定义规则
 
         # @param request: Request instance for DeleteBotSceneUCBRule.
@@ -1239,6 +1311,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteRateLimitsV2Response.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除自定义响应页面，所有应用了该响应页面的域名都会自动删除该响应页面。
+
+        # @param request: Request instance for DeleteResponsePage.
+        # @type request: :class:`Tencentcloud::waf::V20180125::DeleteResponsePageRequest`
+        # @rtype: :class:`Tencentcloud::waf::V20180125::DeleteResponsePageResponse`
+        def DeleteResponsePage(request)
+          body = send_request('DeleteResponsePage', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteResponsePageResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2065,6 +2161,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeCiphersDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 展示自定义页面
+
+        # @param request: Request instance for DescribeCustomPage.
+        # @type request: :class:`Tencentcloud::waf::V20180125::DescribeCustomPageRequest`
+        # @rtype: :class:`Tencentcloud::waf::V20180125::DescribeCustomPageResponse`
+        def DescribeCustomPage(request)
+          body = send_request('DescribeCustomPage', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCustomPageResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 展示自定义页面的引用规则
+
+        # @param request: Request instance for DescribeCustomPageRule.
+        # @type request: :class:`Tencentcloud::waf::V20180125::DescribeCustomPageRuleRequest`
+        # @rtype: :class:`Tencentcloud::waf::V20180125::DescribeCustomPageRuleResponse`
+        def DescribeCustomPageRule(request)
+          body = send_request('DescribeCustomPageRule', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCustomPageRuleResponse.new
             model.deserialize(response['Response'])
             model
           else

@@ -442,6 +442,106 @@ module TencentCloud
         end
       end
 
+      # CreateLogUsageDetailExport请求参数结构体
+      class CreateLogUsageDetailExportRequest < TencentCloud::Common::AbstractModel
+        # @param From: <p>起始时间，RFC3339 格式（例如：2026-10-01T00:00:00+08:00）。最大 32 字符。必填。</p>
+        # @type From: String
+        # @param To: <p>结束时间，RFC3339 格式（例如：2026-10-02T00:00:00+08:00）。最大 32 字符。必填，且必须晚于 From。</p>
+        # @type To: String
+        # @param ServiceType: <p>服务类型。必填。取值：</p><ul><li>tokenhub：TokenHub 按量付费</li><li>token_plan_personal_common：TokenPlan 个人版</li><li>token_plan_personal_hy：TokenPlan 个人版（混元）</li><li>token_plan_enterprise：TokenPlan 企业版</li></ul>
+        # @type ServiceType: String
+        # @param Sort: <p>排序方向。取值：</p><ul><li>asc：按时间升序</li><li>desc：按时间降序（默认）</li></ul>
+        # @type Sort: String
+        # @param ServiceId: <p>在线推理服务 ID（endpoint id）。选填，仅 tokenhub 场景生效。可通过 DescribeEndpointList 接口获取。</p>
+        # @type ServiceId: String
+        # @param TeamId: <p>套餐 ID。选填，仅 token_plan_enterprise 场景生效。可通过 DescribeTokenPlanList 接口获取。</p>
+        # @type TeamId: String
+        # @param ApiKeyId: <p>APIKey ID 精确过滤。选填。可通过 DescribeApiKeyList 或 DescribeTokenPlanApiKeyList 接口获取。</p>
+        # @type ApiKeyId: String
+        # @param Status: <p>HTTP 状态码过滤（如 200、429）。选填，仅 tokenhub 场景生效。取值为三位数字字符串。</p>
+        # @type Status: String
+        # @param Keyword: <p>模糊搜索关键字（匹配 request_id / api_key_id 等）。选填。支持字母、数字、点、下划线和中划线，最大 128 字符。</p>
+        # @type Keyword: String
+        # @param ModelType: <p>模型分类过滤。选填。取值：llm / embedding / multimodal / vision / speech。</p>
+        # @type ModelType: String
+        # @param ModelId: <p>模型 ID 精确过滤（如 glm-4.5-turbo）。选填。可通过 DescribeModelList 接口获取。</p>
+        # @type ModelId: String
+
+        attr_accessor :From, :To, :ServiceType, :Sort, :ServiceId, :TeamId, :ApiKeyId, :Status, :Keyword, :ModelType, :ModelId
+
+        def initialize(from=nil, to=nil, servicetype=nil, sort=nil, serviceid=nil, teamid=nil, apikeyid=nil, status=nil, keyword=nil, modeltype=nil, modelid=nil)
+          @From = from
+          @To = to
+          @ServiceType = servicetype
+          @Sort = sort
+          @ServiceId = serviceid
+          @TeamId = teamid
+          @ApiKeyId = apikeyid
+          @Status = status
+          @Keyword = keyword
+          @ModelType = modeltype
+          @ModelId = modelid
+        end
+
+        def deserialize(params)
+          @From = params['From']
+          @To = params['To']
+          @ServiceType = params['ServiceType']
+          @Sort = params['Sort']
+          @ServiceId = params['ServiceId']
+          @TeamId = params['TeamId']
+          @ApiKeyId = params['ApiKeyId']
+          @Status = params['Status']
+          @Keyword = params['Keyword']
+          @ModelType = params['ModelType']
+          @ModelId = params['ModelId']
+        end
+      end
+
+      # CreateLogUsageDetailExport返回参数结构体
+      class CreateLogUsageDetailExportResponse < TencentCloud::Common::AbstractModel
+        # @param ExportId: <p>导出任务 ID。</p>
+        # @type ExportId: String
+        # @param Status: <p>任务状态。取值：</p><ul><li>pending：排队中，等待后台推进</li><li>exporting：CLS 导出中</li><li>merging：CLS 已完成，正在回填结算状态并生成文件</li><li>completed：已完成，DownloadUrl 可用</li><li>failed：失败</li><li>expired：已过期</li></ul>
+        # @type Status: String
+        # @param EffectiveFrom: <p>实际生效的起始时间，RFC3339 格式。若请求的 From 早于日志保留期，会被裁剪到此值，此时 Truncated 为 true。</p>
+        # @type EffectiveFrom: String
+        # @param RetentionDays: <p>日志主题当前保留天数。由 CLS 主题配置动态读取，非固定值。</p>
+        # @type RetentionDays: Integer
+        # @param Truncated: <p>是否因超出日志保留期被裁剪。为 true 表示请求的起始时间早于保留期，仅导出了保留期内的数据。</p>
+        # @type Truncated: Boolean
+        # @param EstimatedRows: <p>预估导出条数。预检为强制步骤，创建前必定执行；本字段为预检得到的精确行数。</p>
+        # @type EstimatedRows: Integer
+        # @param ShardCount: <p>实际创建的分片数。CLS 单任务有 5000 万条上限，数据量较大时会自动分片。</p>
+        # @type ShardCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ExportId, :Status, :EffectiveFrom, :RetentionDays, :Truncated, :EstimatedRows, :ShardCount, :RequestId
+
+        def initialize(exportid=nil, status=nil, effectivefrom=nil, retentiondays=nil, truncated=nil, estimatedrows=nil, shardcount=nil, requestid=nil)
+          @ExportId = exportid
+          @Status = status
+          @EffectiveFrom = effectivefrom
+          @RetentionDays = retentiondays
+          @Truncated = truncated
+          @EstimatedRows = estimatedrows
+          @ShardCount = shardcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ExportId = params['ExportId']
+          @Status = params['Status']
+          @EffectiveFrom = params['EffectiveFrom']
+          @RetentionDays = params['RetentionDays']
+          @Truncated = params['Truncated']
+          @EstimatedRows = params['EstimatedRows']
+          @ShardCount = params['ShardCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateTokenPlanApiKeys请求参数结构体
       class CreateTokenPlanApiKeysRequest < TencentCloud::Common::AbstractModel
         # @param TeamId: <p>套餐 ID。可通过DescribeTokenPlanList接口获取。</p>
@@ -1866,7 +1966,7 @@ module TencentCloud
 
       # DescribeTokenPlan请求参数结构体
       class DescribeTokenPlanRequest < TencentCloud::Common::AbstractModel
-        # @param TeamId: 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+        # @param TeamId: <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
         # @type TeamId: String
 
         attr_accessor :TeamId
@@ -1882,44 +1982,52 @@ module TencentCloud
 
       # DescribeTokenPlan返回参数结构体
       class DescribeTokenPlanResponse < TencentCloud::Common::AbstractModel
-        # @param TeamId: 套餐 ID。
+        # @param TeamId: <p>套餐 ID。</p>
         # @type TeamId: String
-        # @param Name: 套餐名称。
+        # @param Name: <p>套餐名称。</p>
         # @type Name: String
-        # @param AppId: 主账号 APP ID。
+        # @param AppId: <p>主账号 APP ID。</p>
         # @type AppId: String
-        # @param Uin: 主账号 UIN。
+        # @param Uin: <p>主账号 UIN。</p>
         # @type Uin: String
-        # @param Status: 状态。取值：enable（启用）、disable（停用）。
+        # @param Status: <p>状态。取值：enable（启用）、disable（停用）。</p>
         # @type Status: String
-        # @param StopReason: 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+        # @param StopReason: <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
         # @type StopReason: String
-        # @param ApiKeyMax: 可创建APIKey 上限。
+        # @param ApiKeyMax: <p>可创建APIKey 上限。</p>
         # @type ApiKeyMax: Integer
-        # @param PrepayResourceID: 云计费预付费资源包 ID。
+        # @param PrepayResourceID: <p>云计费预付费资源包 ID。</p>
         # @type PrepayResourceID: String
-        # @param Creator: 创建人，子账号创建的套餐将展示子账号UIN。
+        # @param Creator: <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
         # @type Creator: String
-        # @param CreatedAt: 创建时间。
+        # @param CreatedAt: <p>创建时间。</p>
         # @type CreatedAt: String
-        # @param UpdatedAt: 更新时间。
+        # @param UpdatedAt: <p>更新时间。</p>
         # @type UpdatedAt: String
-        # @param PackageInfo: 套餐包基本信息
+        # @param PackageInfo: <p>套餐包基本信息</p>
         # @type PackageInfo: :class:`Tencentcloud::Tokenhub.v20260322.models.TokenPlanPackageInfo`
-        # @param AutoRenewFlag: 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+        # @param AutoRenewFlag: <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
         # @type AutoRenewFlag: Integer
-        # @param ApiKeyCount: 当前已创建的 API Key 数量
+        # @param DowngradeSpec: <p>降配预检信息</p>
+        # @type DowngradeSpec: :class:`Tencentcloud::Tokenhub.v20260322.models.TokenPlanDowngradeSpec`
+        # @param ApiKeyCount: <p>当前已创建的 API Key 数量</p>
         # @type ApiKeyCount: Integer
-        # @param TokenSummary: 当前周期 Token 用量明细
+        # @param TokenSummary: <p>当前周期 Token 用量明细</p>
         # @type TokenSummary: :class:`Tencentcloud::Tokenhub.v20260322.models.TokenSummary`
-        # @param ProductType: 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+        # @param ProductType: <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
         # @type ProductType: String
+        # @param SpecRuleStatus: <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+        # @type SpecRuleStatus: String
+        # @param SpecChargeMin: <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+        # @type SpecChargeMin: Integer
+        # @param SpecChargeStep: <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+        # @type SpecChargeStep: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TeamId, :Name, :AppId, :Uin, :Status, :StopReason, :ApiKeyMax, :PrepayResourceID, :Creator, :CreatedAt, :UpdatedAt, :PackageInfo, :AutoRenewFlag, :ApiKeyCount, :TokenSummary, :ProductType, :RequestId
+        attr_accessor :TeamId, :Name, :AppId, :Uin, :Status, :StopReason, :ApiKeyMax, :PrepayResourceID, :Creator, :CreatedAt, :UpdatedAt, :PackageInfo, :AutoRenewFlag, :DowngradeSpec, :ApiKeyCount, :TokenSummary, :ProductType, :SpecRuleStatus, :SpecChargeMin, :SpecChargeStep, :RequestId
 
-        def initialize(teamid=nil, name=nil, appid=nil, uin=nil, status=nil, stopreason=nil, apikeymax=nil, prepayresourceid=nil, creator=nil, createdat=nil, updatedat=nil, packageinfo=nil, autorenewflag=nil, apikeycount=nil, tokensummary=nil, producttype=nil, requestid=nil)
+        def initialize(teamid=nil, name=nil, appid=nil, uin=nil, status=nil, stopreason=nil, apikeymax=nil, prepayresourceid=nil, creator=nil, createdat=nil, updatedat=nil, packageinfo=nil, autorenewflag=nil, downgradespec=nil, apikeycount=nil, tokensummary=nil, producttype=nil, specrulestatus=nil, specchargemin=nil, specchargestep=nil, requestid=nil)
           @TeamId = teamid
           @Name = name
           @AppId = appid
@@ -1933,9 +2041,13 @@ module TencentCloud
           @UpdatedAt = updatedat
           @PackageInfo = packageinfo
           @AutoRenewFlag = autorenewflag
+          @DowngradeSpec = downgradespec
           @ApiKeyCount = apikeycount
           @TokenSummary = tokensummary
           @ProductType = producttype
+          @SpecRuleStatus = specrulestatus
+          @SpecChargeMin = specchargemin
+          @SpecChargeStep = specchargestep
           @RequestId = requestid
         end
 
@@ -1956,12 +2068,19 @@ module TencentCloud
             @PackageInfo.deserialize(params['PackageInfo'])
           end
           @AutoRenewFlag = params['AutoRenewFlag']
+          unless params['DowngradeSpec'].nil?
+            @DowngradeSpec = TokenPlanDowngradeSpec.new
+            @DowngradeSpec.deserialize(params['DowngradeSpec'])
+          end
           @ApiKeyCount = params['ApiKeyCount']
           unless params['TokenSummary'].nil?
             @TokenSummary = TokenSummary.new
             @TokenSummary.deserialize(params['TokenSummary'])
           end
           @ProductType = params['ProductType']
+          @SpecRuleStatus = params['SpecRuleStatus']
+          @SpecChargeMin = params['SpecChargeMin']
+          @SpecChargeStep = params['SpecChargeStep']
           @RequestId = params['RequestId']
         end
       end
@@ -3223,13 +3342,13 @@ module TencentCloud
         end
       end
 
-      # 过滤条件
+      # <p>过滤条件</p>
       class RequestFilter < TencentCloud::Common::AbstractModel
-        # @param Name: 过滤字段名称。
+        # @param Name: <p>过滤字段名称。</p>
         # @type Name: String
-        # @param Op: 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+        # @param Op: <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
         # @type Op: String
-        # @param Values: 过滤值列表。最多支持 10 个。
+        # @param Values: <p>过滤值列表。最多支持 10 个。</p>
         # @type Values: Array
 
         attr_accessor :Name, :Op, :Values
@@ -3247,11 +3366,11 @@ module TencentCloud
         end
       end
 
-      # 排序条件
+      # <p>排序条件</p>
       class RequestSort < TencentCloud::Common::AbstractModel
-        # @param Name: 排序字段名称。
+        # @param Name: <p>排序字段名称。</p>
         # @type Name: String
-        # @param Order: 排序方向。取值：ASC（升序）、DESC（降序）。
+        # @param Order: <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
         # @type Order: String
 
         attr_accessor :Name, :Order
@@ -3479,6 +3598,34 @@ module TencentCloud
           @ProductType = params['ProductType']
           @IpWhitelist = params['IpWhitelist']
           @OverageEnabled = params['OverageEnabled']
+        end
+      end
+
+      # Token Plan企业版降配预检信息
+      class TokenPlanDowngradeSpec < TencentCloud::Common::AbstractModel
+        # @param Enabled: <p>是否可降配</p>
+        # @type Enabled: Boolean
+        # @param MinDowngradeSpec: <p>最低可降配（步长归整后）的套餐规格，不可降配时为 0。套餐类型为专业套餐（enterprise），单位取值为积分；轻享套餐（enterprise-auto），单位取值为 tokens。</p>
+        # @type MinDowngradeSpec: Integer
+        # @param Message: <p>降配预检结果原因说明</p>
+        # @type Message: String
+        # @param ReasonCodes: <p>不可降配原因码列表</p>
+        # @type ReasonCodes: Array
+
+        attr_accessor :Enabled, :MinDowngradeSpec, :Message, :ReasonCodes
+
+        def initialize(enabled=nil, mindowngradespec=nil, message=nil, reasoncodes=nil)
+          @Enabled = enabled
+          @MinDowngradeSpec = mindowngradespec
+          @Message = message
+          @ReasonCodes = reasoncodes
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          @MinDowngradeSpec = params['MinDowngradeSpec']
+          @Message = params['Message']
+          @ReasonCodes = params['ReasonCodes']
         end
       end
 

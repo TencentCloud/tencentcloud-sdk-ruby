@@ -474,8 +474,18 @@ module TencentCloud
         # @type ExternalEmailEnabled: Boolean
         # @param ExternalEmailMagicLinkEnabled: <p>启用邮箱MagicLink</p>
         # @type ExternalEmailMagicLinkEnabled: Boolean
+        # @param ExternalGithubClientId: <p>github OAuth client id</p>
+        # @type ExternalGithubClientId: String
+        # @param ExternalGithubEnabled: <p>github 启用开关</p>
+        # @type ExternalGithubEnabled: Boolean
+        # @param ExternalGithubSecret: <p>github OAuth client secret(敏感)</p>
+        # @type ExternalGithubSecret: String
         # @param ExternalPhoneEnabled: <p>启用手机号登录</p>
         # @type ExternalPhoneEnabled: Boolean
+        # @param ExternalRedirectUrl: <p>OAuth默认回调URL</p>
+        # @type ExternalRedirectUrl: String
+        # @param JwtExp: <p>JWT过期时间(秒)</p>
+        # @type JwtExp: Integer
         # @param MailerAllowUnverifiedEmailSignIns: <p>允许未验证邮箱登录</p>
         # @type MailerAllowUnverifiedEmailSignIns: Boolean
         # @param MailerAUTOCONFIRM: <p>免邮箱验证</p>
@@ -486,6 +496,84 @@ module TencentCloud
         # @type MailerOtpLength: Integer
         # @param MailerSecureEmailChangeEnabled: <p>安全邮箱变更</p>
         # @type MailerSecureEmailChangeEnabled: Boolean
+        # @param MailerSubjectsConfirmation: <p>确认邮件主题</p>
+        # @type MailerSubjectsConfirmation: String
+        # @param MailerSubjectsEmailChange: <p>邮箱变更邮件主题</p>
+        # @type MailerSubjectsEmailChange: String
+        # @param MailerSubjectsInvite: <p>邀请邮件主题</p>
+        # @type MailerSubjectsInvite: String
+        # @param MailerSubjectsMagicLink: <p>魔法链接邮件主题</p>
+        # @type MailerSubjectsMagicLink: String
+        # @param MailerSubjectsREAUTHENTICATION: <p>重认证邮件主题</p>
+        # @type MailerSubjectsREAUTHENTICATION: String
+        # @param MailerSubjectsRecovery: <p>密码恢复邮件主题</p>
+        # @type MailerSubjectsRecovery: String
+        # @param MailerSubjectsPasswordChangedNotification: <p>密码已变更通知邮件主题</p>
+        # @type MailerSubjectsPasswordChangedNotification: String
+        # @param MailerSubjectsEmailChangedNotification: <p>邮箱已变更通知邮件主题</p>
+        # @type MailerSubjectsEmailChangedNotification: String
+        # @param MailerSubjectsPhoneChangedNotification: <p>手机号已变更通知邮件主题</p>
+        # @type MailerSubjectsPhoneChangedNotification: String
+        # @param MailerSubjectsIdentityLinkedNotification: <p>身份已绑定通知邮件主题</p>
+        # @type MailerSubjectsIdentityLinkedNotification: String
+        # @param MailerSubjectsIdentityUnLinkedNotification: <p>身份已解绑通知邮件主题</p>
+        # @type MailerSubjectsIdentityUnLinkedNotification: String
+        # @param MailerSubjectsMfaFactorEnrolledNotification: <p>MFA因子已绑定通知邮件主题</p>
+        # @type MailerSubjectsMfaFactorEnrolledNotification: String
+        # @param MailerSubjectsMfaFactorUnEnrolledNotification: <p>MFA因子已解绑通知邮件主题</p>
+        # @type MailerSubjectsMfaFactorUnEnrolledNotification: String
+        # @param MailerTemplatesConfirmationContent: <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesConfirmationContent: String
+        # @param MailerTemplatesEmailChangeContent: <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesEmailChangeContent: String
+        # @param MailerTemplatesInviteContent: <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesInviteContent: String
+        # @param MailerTemplatesMagicLinkContent: <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesMagicLinkContent: String
+        # @param MailerTemplatesREAUTHENTICATIONContent: <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesREAUTHENTICATIONContent: String
+        # @param MailerTemplatesRecoveryContent: <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesRecoveryContent: String
+        # @param MailerTemplatesPasswordChangedNotificationContent: <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesPasswordChangedNotificationContent: String
+        # @param MailerTemplatesEmailChangedNotificationContent: <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesEmailChangedNotificationContent: String
+        # @param MailerTemplatesPhoneChangedNotificationContent: <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesPhoneChangedNotificationContent: String
+        # @param MailerTemplatesIdentityLinkedNotificationContent: <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesIdentityLinkedNotificationContent: String
+        # @param MailerTemplatesIdentityUnLinkedNotificationContent: <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesIdentityUnLinkedNotificationContent: String
+        # @param MailerTemplatesMfaFactorEnrolledNotificationContent: <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesMfaFactorEnrolledNotificationContent: String
+        # @param MailerTemplatesMfaFactorUnEnrolledNotificationContent: <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        # @type MailerTemplatesMfaFactorUnEnrolledNotificationContent: String
+        # @param MailerNotificationsPasswordChangedEnabled: <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+        # @type MailerNotificationsPasswordChangedEnabled: Boolean
+        # @param MailerNotificationsEmailChangedEnabled: <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+        # @type MailerNotificationsEmailChangedEnabled: Boolean
+        # @param MailerNotificationsPhoneChangedEnabled: <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+        # @type MailerNotificationsPhoneChangedEnabled: Boolean
+        # @param MailerNotificationsIdentityLinkedEnabled: <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+        # @type MailerNotificationsIdentityLinkedEnabled: Boolean
+        # @param MailerNotificationsIdentityUnLinkedEnabled: <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+        # @type MailerNotificationsIdentityUnLinkedEnabled: Boolean
+        # @param MailerNotificationsMfaFactorEnrolledEnabled: <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+        # @type MailerNotificationsMfaFactorEnrolledEnabled: Boolean
+        # @param MailerNotificationsMfaFactorUnEnrolledEnabled: <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+        # @type MailerNotificationsMfaFactorUnEnrolledEnabled: Boolean
+        # @param MailerUrlPathsConfirmation: <p>确认邮件回跳URL相对路径</p>
+        # @type MailerUrlPathsConfirmation: String
+        # @param MailerUrlPathsEmailChange: <p>邮箱变更邮件回跳URL相对路径</p>
+        # @type MailerUrlPathsEmailChange: String
+        # @param MailerUrlPathsInvite: <p>邀请邮件回跳URL相对路径</p>
+        # @type MailerUrlPathsInvite: String
+        # @param MailerUrlPathsRecovery: <p>密码恢复邮件回跳URL相对路径</p>
+        # @type MailerUrlPathsRecovery: String
+        # @param PasswordMinLength: <p>密码最短长度</p>
+        # @type PasswordMinLength: Integer
+        # @param PasswordRequiredCharacters: <p>密码必需字符类别</p>
+        # @type PasswordRequiredCharacters: String
         # @param RateLimitAnonymousUsers: <p>匿名用户请求上限</p>
         # @type RateLimitAnonymousUsers: Integer
         # @param RateLimitEmailSent: <p>每小时发信上限</p>
@@ -498,8 +586,30 @@ module TencentCloud
         # @type RateLimitTokenRefresh: Integer
         # @param RateLimitVerify: <p>5分钟verify上限</p>
         # @type RateLimitVerify: Integer
+        # @param SamlAllowEncryptedAssertions: <p>允许加密断言</p>
+        # @type SamlAllowEncryptedAssertions: Boolean
+        # @param SamlEnabled: <p>启用SAML</p>
+        # @type SamlEnabled: Boolean
+        # @param SamlExternalUrl: <p>SAML对外URL</p>
+        # @type SamlExternalUrl: String
+        # @param SecurityCaptchaEnabled: <p>启用CAPTCHA</p>
+        # @type SecurityCaptchaEnabled: Boolean
+        # @param SecurityCaptchaProvider: <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+        # @type SecurityCaptchaProvider: String
+        # @param SecurityCaptchaSecret: <p>CAPTCHA密钥(敏感)</p>
+        # @type SecurityCaptchaSecret: String
+        # @param SecurityManualLinkingEnabled: <p>允许手动绑定identity</p>
+        # @type SecurityManualLinkingEnabled: Boolean
+        # @param SecurityRefreshTokenReuseInterval: <p>refresh token复用窗口(秒)</p>
+        # @type SecurityRefreshTokenReuseInterval: Integer
+        # @param SecurityUpdatePwdReAuth: <p>SecurityUpdatePwdReAuth</p>
+        # @type SecurityUpdatePwdReAuth: Boolean
+        # @param SiteUrl: <p>主站URL</p>
+        # @type SiteUrl: String
         # @param SmsAUTOCONFIRM: <p>是否免短信验证直接确认手机号</p>
         # @type SmsAUTOCONFIRM: Boolean
+        # @param SmsMaxFrequency: <p>同一手机号最短发信间隔(秒)</p>
+        # @type SmsMaxFrequency: Integer
         # @param SmsOtpExp: <p>短信OTP过期时间(秒)</p>
         # @type SmsOtpExp: Integer
         # @param SmsOtpLength: <p>短信OTP长度</p>
@@ -567,9 +677,9 @@ module TencentCloud
         # @param ExternalGoogleSkipNonceCheck: <p>Google跳过 OIDC id_token 的 nonce 校验。默认 false。仅当第三方端自身不回传 nonce 时才开，开启会削弱重放防护，生产不建议</p>
         # @type ExternalGoogleSkipNonceCheck: Boolean
 
-        attr_accessor :CustomOauthEnabled, :DisableSignup, :ExternalAnonymousUsersEnabled, :ExternalAppleAdditionalClientIds, :ExternalAppleClientId, :ExternalAppleEnabled, :ExternalAppleSecret, :ExternalEmailEnabled, :ExternalEmailMagicLinkEnabled, :ExternalPhoneEnabled, :MailerAllowUnverifiedEmailSignIns, :MailerAUTOCONFIRM, :MailerOtpExp, :MailerOtpLength, :MailerSecureEmailChangeEnabled, :RateLimitAnonymousUsers, :RateLimitEmailSent, :RateLimitOtp, :RateLimitSmsSent, :RateLimitTokenRefresh, :RateLimitVerify, :SmsAUTOCONFIRM, :SmsOtpExp, :SmsOtpLength, :SmsProvider, :SmsTestOtp, :SmtpAdminEmail, :SmtpHeaders, :SmtpHost, :SmtpLoggingEnabled, :SmtpMaxFrequency, :SmtpPass, :SmtpPort, :SmtpSenderName, :SmtpUser, :UriAllowList, :SecurityUpdatePwdCurrentPwd, :ExternalAppleEmailOptional, :SmsTestOtpValidUntil, :SmsBYOAuthType, :SmsBYOSecretId, :SmsBYOSecretKey, :SmsBYOCredentialKeyId, :SmsBYOSdkAppId, :SmsBYOSignName, :SmsBYOTemplateId, :SmsBYOSenderId, :SmsBYOTemplateExtendParam, :SmsBYOType, :SmsBYOFunctionName, :ExternalGoogleEnabled, :ExternalGoogleClientId, :ExternalGoogleSecret, :ExternalGoogleAdditionalClientIds, :ExternalGoogleSkipNonceCheck
+        attr_accessor :CustomOauthEnabled, :DisableSignup, :ExternalAnonymousUsersEnabled, :ExternalAppleAdditionalClientIds, :ExternalAppleClientId, :ExternalAppleEnabled, :ExternalAppleSecret, :ExternalEmailEnabled, :ExternalEmailMagicLinkEnabled, :ExternalGithubClientId, :ExternalGithubEnabled, :ExternalGithubSecret, :ExternalPhoneEnabled, :ExternalRedirectUrl, :JwtExp, :MailerAllowUnverifiedEmailSignIns, :MailerAUTOCONFIRM, :MailerOtpExp, :MailerOtpLength, :MailerSecureEmailChangeEnabled, :MailerSubjectsConfirmation, :MailerSubjectsEmailChange, :MailerSubjectsInvite, :MailerSubjectsMagicLink, :MailerSubjectsREAUTHENTICATION, :MailerSubjectsRecovery, :MailerSubjectsPasswordChangedNotification, :MailerSubjectsEmailChangedNotification, :MailerSubjectsPhoneChangedNotification, :MailerSubjectsIdentityLinkedNotification, :MailerSubjectsIdentityUnLinkedNotification, :MailerSubjectsMfaFactorEnrolledNotification, :MailerSubjectsMfaFactorUnEnrolledNotification, :MailerTemplatesConfirmationContent, :MailerTemplatesEmailChangeContent, :MailerTemplatesInviteContent, :MailerTemplatesMagicLinkContent, :MailerTemplatesREAUTHENTICATIONContent, :MailerTemplatesRecoveryContent, :MailerTemplatesPasswordChangedNotificationContent, :MailerTemplatesEmailChangedNotificationContent, :MailerTemplatesPhoneChangedNotificationContent, :MailerTemplatesIdentityLinkedNotificationContent, :MailerTemplatesIdentityUnLinkedNotificationContent, :MailerTemplatesMfaFactorEnrolledNotificationContent, :MailerTemplatesMfaFactorUnEnrolledNotificationContent, :MailerNotificationsPasswordChangedEnabled, :MailerNotificationsEmailChangedEnabled, :MailerNotificationsPhoneChangedEnabled, :MailerNotificationsIdentityLinkedEnabled, :MailerNotificationsIdentityUnLinkedEnabled, :MailerNotificationsMfaFactorEnrolledEnabled, :MailerNotificationsMfaFactorUnEnrolledEnabled, :MailerUrlPathsConfirmation, :MailerUrlPathsEmailChange, :MailerUrlPathsInvite, :MailerUrlPathsRecovery, :PasswordMinLength, :PasswordRequiredCharacters, :RateLimitAnonymousUsers, :RateLimitEmailSent, :RateLimitOtp, :RateLimitSmsSent, :RateLimitTokenRefresh, :RateLimitVerify, :SamlAllowEncryptedAssertions, :SamlEnabled, :SamlExternalUrl, :SecurityCaptchaEnabled, :SecurityCaptchaProvider, :SecurityCaptchaSecret, :SecurityManualLinkingEnabled, :SecurityRefreshTokenReuseInterval, :SecurityUpdatePwdReAuth, :SiteUrl, :SmsAUTOCONFIRM, :SmsMaxFrequency, :SmsOtpExp, :SmsOtpLength, :SmsProvider, :SmsTestOtp, :SmtpAdminEmail, :SmtpHeaders, :SmtpHost, :SmtpLoggingEnabled, :SmtpMaxFrequency, :SmtpPass, :SmtpPort, :SmtpSenderName, :SmtpUser, :UriAllowList, :SecurityUpdatePwdCurrentPwd, :ExternalAppleEmailOptional, :SmsTestOtpValidUntil, :SmsBYOAuthType, :SmsBYOSecretId, :SmsBYOSecretKey, :SmsBYOCredentialKeyId, :SmsBYOSdkAppId, :SmsBYOSignName, :SmsBYOTemplateId, :SmsBYOSenderId, :SmsBYOTemplateExtendParam, :SmsBYOType, :SmsBYOFunctionName, :ExternalGoogleEnabled, :ExternalGoogleClientId, :ExternalGoogleSecret, :ExternalGoogleAdditionalClientIds, :ExternalGoogleSkipNonceCheck
 
-        def initialize(customoauthenabled=nil, disablesignup=nil, externalanonymoususersenabled=nil, externalappleadditionalclientids=nil, externalappleclientid=nil, externalappleenabled=nil, externalapplesecret=nil, externalemailenabled=nil, externalemailmagiclinkenabled=nil, externalphoneenabled=nil, mailerallowunverifiedemailsignins=nil, mailerautoconfirm=nil, mailerotpexp=nil, mailerotplength=nil, mailersecureemailchangeenabled=nil, ratelimitanonymoususers=nil, ratelimitemailsent=nil, ratelimitotp=nil, ratelimitsmssent=nil, ratelimittokenrefresh=nil, ratelimitverify=nil, smsautoconfirm=nil, smsotpexp=nil, smsotplength=nil, smsprovider=nil, smstestotp=nil, smtpadminemail=nil, smtpheaders=nil, smtphost=nil, smtploggingenabled=nil, smtpmaxfrequency=nil, smtppass=nil, smtpport=nil, smtpsendername=nil, smtpuser=nil, uriallowlist=nil, securityupdatepwdcurrentpwd=nil, externalappleemailoptional=nil, smstestotpvaliduntil=nil, smsbyoauthtype=nil, smsbyosecretid=nil, smsbyosecretkey=nil, smsbyocredentialkeyid=nil, smsbyosdkappid=nil, smsbyosignname=nil, smsbyotemplateid=nil, smsbyosenderid=nil, smsbyotemplateextendparam=nil, smsbyotype=nil, smsbyofunctionname=nil, externalgoogleenabled=nil, externalgoogleclientid=nil, externalgooglesecret=nil, externalgoogleadditionalclientids=nil, externalgoogleskipnoncecheck=nil)
+        def initialize(customoauthenabled=nil, disablesignup=nil, externalanonymoususersenabled=nil, externalappleadditionalclientids=nil, externalappleclientid=nil, externalappleenabled=nil, externalapplesecret=nil, externalemailenabled=nil, externalemailmagiclinkenabled=nil, externalgithubclientid=nil, externalgithubenabled=nil, externalgithubsecret=nil, externalphoneenabled=nil, externalredirecturl=nil, jwtexp=nil, mailerallowunverifiedemailsignins=nil, mailerautoconfirm=nil, mailerotpexp=nil, mailerotplength=nil, mailersecureemailchangeenabled=nil, mailersubjectsconfirmation=nil, mailersubjectsemailchange=nil, mailersubjectsinvite=nil, mailersubjectsmagiclink=nil, mailersubjectsreauthentication=nil, mailersubjectsrecovery=nil, mailersubjectspasswordchangednotification=nil, mailersubjectsemailchangednotification=nil, mailersubjectsphonechangednotification=nil, mailersubjectsidentitylinkednotification=nil, mailersubjectsidentityunlinkednotification=nil, mailersubjectsmfafactorenrollednotification=nil, mailersubjectsmfafactorunenrollednotification=nil, mailertemplatesconfirmationcontent=nil, mailertemplatesemailchangecontent=nil, mailertemplatesinvitecontent=nil, mailertemplatesmagiclinkcontent=nil, mailertemplatesreauthenticationcontent=nil, mailertemplatesrecoverycontent=nil, mailertemplatespasswordchangednotificationcontent=nil, mailertemplatesemailchangednotificationcontent=nil, mailertemplatesphonechangednotificationcontent=nil, mailertemplatesidentitylinkednotificationcontent=nil, mailertemplatesidentityunlinkednotificationcontent=nil, mailertemplatesmfafactorenrollednotificationcontent=nil, mailertemplatesmfafactorunenrollednotificationcontent=nil, mailernotificationspasswordchangedenabled=nil, mailernotificationsemailchangedenabled=nil, mailernotificationsphonechangedenabled=nil, mailernotificationsidentitylinkedenabled=nil, mailernotificationsidentityunlinkedenabled=nil, mailernotificationsmfafactorenrolledenabled=nil, mailernotificationsmfafactorunenrolledenabled=nil, mailerurlpathsconfirmation=nil, mailerurlpathsemailchange=nil, mailerurlpathsinvite=nil, mailerurlpathsrecovery=nil, passwordminlength=nil, passwordrequiredcharacters=nil, ratelimitanonymoususers=nil, ratelimitemailsent=nil, ratelimitotp=nil, ratelimitsmssent=nil, ratelimittokenrefresh=nil, ratelimitverify=nil, samlallowencryptedassertions=nil, samlenabled=nil, samlexternalurl=nil, securitycaptchaenabled=nil, securitycaptchaprovider=nil, securitycaptchasecret=nil, securitymanuallinkingenabled=nil, securityrefreshtokenreuseinterval=nil, securityupdatepwdreauth=nil, siteurl=nil, smsautoconfirm=nil, smsmaxfrequency=nil, smsotpexp=nil, smsotplength=nil, smsprovider=nil, smstestotp=nil, smtpadminemail=nil, smtpheaders=nil, smtphost=nil, smtploggingenabled=nil, smtpmaxfrequency=nil, smtppass=nil, smtpport=nil, smtpsendername=nil, smtpuser=nil, uriallowlist=nil, securityupdatepwdcurrentpwd=nil, externalappleemailoptional=nil, smstestotpvaliduntil=nil, smsbyoauthtype=nil, smsbyosecretid=nil, smsbyosecretkey=nil, smsbyocredentialkeyid=nil, smsbyosdkappid=nil, smsbyosignname=nil, smsbyotemplateid=nil, smsbyosenderid=nil, smsbyotemplateextendparam=nil, smsbyotype=nil, smsbyofunctionname=nil, externalgoogleenabled=nil, externalgoogleclientid=nil, externalgooglesecret=nil, externalgoogleadditionalclientids=nil, externalgoogleskipnoncecheck=nil)
           @CustomOauthEnabled = customoauthenabled
           @DisableSignup = disablesignup
           @ExternalAnonymousUsersEnabled = externalanonymoususersenabled
@@ -579,19 +689,74 @@ module TencentCloud
           @ExternalAppleSecret = externalapplesecret
           @ExternalEmailEnabled = externalemailenabled
           @ExternalEmailMagicLinkEnabled = externalemailmagiclinkenabled
+          @ExternalGithubClientId = externalgithubclientid
+          @ExternalGithubEnabled = externalgithubenabled
+          @ExternalGithubSecret = externalgithubsecret
           @ExternalPhoneEnabled = externalphoneenabled
+          @ExternalRedirectUrl = externalredirecturl
+          @JwtExp = jwtexp
           @MailerAllowUnverifiedEmailSignIns = mailerallowunverifiedemailsignins
           @MailerAUTOCONFIRM = mailerautoconfirm
           @MailerOtpExp = mailerotpexp
           @MailerOtpLength = mailerotplength
           @MailerSecureEmailChangeEnabled = mailersecureemailchangeenabled
+          @MailerSubjectsConfirmation = mailersubjectsconfirmation
+          @MailerSubjectsEmailChange = mailersubjectsemailchange
+          @MailerSubjectsInvite = mailersubjectsinvite
+          @MailerSubjectsMagicLink = mailersubjectsmagiclink
+          @MailerSubjectsREAUTHENTICATION = mailersubjectsreauthentication
+          @MailerSubjectsRecovery = mailersubjectsrecovery
+          @MailerSubjectsPasswordChangedNotification = mailersubjectspasswordchangednotification
+          @MailerSubjectsEmailChangedNotification = mailersubjectsemailchangednotification
+          @MailerSubjectsPhoneChangedNotification = mailersubjectsphonechangednotification
+          @MailerSubjectsIdentityLinkedNotification = mailersubjectsidentitylinkednotification
+          @MailerSubjectsIdentityUnLinkedNotification = mailersubjectsidentityunlinkednotification
+          @MailerSubjectsMfaFactorEnrolledNotification = mailersubjectsmfafactorenrollednotification
+          @MailerSubjectsMfaFactorUnEnrolledNotification = mailersubjectsmfafactorunenrollednotification
+          @MailerTemplatesConfirmationContent = mailertemplatesconfirmationcontent
+          @MailerTemplatesEmailChangeContent = mailertemplatesemailchangecontent
+          @MailerTemplatesInviteContent = mailertemplatesinvitecontent
+          @MailerTemplatesMagicLinkContent = mailertemplatesmagiclinkcontent
+          @MailerTemplatesREAUTHENTICATIONContent = mailertemplatesreauthenticationcontent
+          @MailerTemplatesRecoveryContent = mailertemplatesrecoverycontent
+          @MailerTemplatesPasswordChangedNotificationContent = mailertemplatespasswordchangednotificationcontent
+          @MailerTemplatesEmailChangedNotificationContent = mailertemplatesemailchangednotificationcontent
+          @MailerTemplatesPhoneChangedNotificationContent = mailertemplatesphonechangednotificationcontent
+          @MailerTemplatesIdentityLinkedNotificationContent = mailertemplatesidentitylinkednotificationcontent
+          @MailerTemplatesIdentityUnLinkedNotificationContent = mailertemplatesidentityunlinkednotificationcontent
+          @MailerTemplatesMfaFactorEnrolledNotificationContent = mailertemplatesmfafactorenrollednotificationcontent
+          @MailerTemplatesMfaFactorUnEnrolledNotificationContent = mailertemplatesmfafactorunenrollednotificationcontent
+          @MailerNotificationsPasswordChangedEnabled = mailernotificationspasswordchangedenabled
+          @MailerNotificationsEmailChangedEnabled = mailernotificationsemailchangedenabled
+          @MailerNotificationsPhoneChangedEnabled = mailernotificationsphonechangedenabled
+          @MailerNotificationsIdentityLinkedEnabled = mailernotificationsidentitylinkedenabled
+          @MailerNotificationsIdentityUnLinkedEnabled = mailernotificationsidentityunlinkedenabled
+          @MailerNotificationsMfaFactorEnrolledEnabled = mailernotificationsmfafactorenrolledenabled
+          @MailerNotificationsMfaFactorUnEnrolledEnabled = mailernotificationsmfafactorunenrolledenabled
+          @MailerUrlPathsConfirmation = mailerurlpathsconfirmation
+          @MailerUrlPathsEmailChange = mailerurlpathsemailchange
+          @MailerUrlPathsInvite = mailerurlpathsinvite
+          @MailerUrlPathsRecovery = mailerurlpathsrecovery
+          @PasswordMinLength = passwordminlength
+          @PasswordRequiredCharacters = passwordrequiredcharacters
           @RateLimitAnonymousUsers = ratelimitanonymoususers
           @RateLimitEmailSent = ratelimitemailsent
           @RateLimitOtp = ratelimitotp
           @RateLimitSmsSent = ratelimitsmssent
           @RateLimitTokenRefresh = ratelimittokenrefresh
           @RateLimitVerify = ratelimitverify
+          @SamlAllowEncryptedAssertions = samlallowencryptedassertions
+          @SamlEnabled = samlenabled
+          @SamlExternalUrl = samlexternalurl
+          @SecurityCaptchaEnabled = securitycaptchaenabled
+          @SecurityCaptchaProvider = securitycaptchaprovider
+          @SecurityCaptchaSecret = securitycaptchasecret
+          @SecurityManualLinkingEnabled = securitymanuallinkingenabled
+          @SecurityRefreshTokenReuseInterval = securityrefreshtokenreuseinterval
+          @SecurityUpdatePwdReAuth = securityupdatepwdreauth
+          @SiteUrl = siteurl
           @SmsAUTOCONFIRM = smsautoconfirm
+          @SmsMaxFrequency = smsmaxfrequency
           @SmsOtpExp = smsotpexp
           @SmsOtpLength = smsotplength
           @SmsProvider = smsprovider
@@ -637,19 +802,74 @@ module TencentCloud
           @ExternalAppleSecret = params['ExternalAppleSecret']
           @ExternalEmailEnabled = params['ExternalEmailEnabled']
           @ExternalEmailMagicLinkEnabled = params['ExternalEmailMagicLinkEnabled']
+          @ExternalGithubClientId = params['ExternalGithubClientId']
+          @ExternalGithubEnabled = params['ExternalGithubEnabled']
+          @ExternalGithubSecret = params['ExternalGithubSecret']
           @ExternalPhoneEnabled = params['ExternalPhoneEnabled']
+          @ExternalRedirectUrl = params['ExternalRedirectUrl']
+          @JwtExp = params['JwtExp']
           @MailerAllowUnverifiedEmailSignIns = params['MailerAllowUnverifiedEmailSignIns']
           @MailerAUTOCONFIRM = params['MailerAUTOCONFIRM']
           @MailerOtpExp = params['MailerOtpExp']
           @MailerOtpLength = params['MailerOtpLength']
           @MailerSecureEmailChangeEnabled = params['MailerSecureEmailChangeEnabled']
+          @MailerSubjectsConfirmation = params['MailerSubjectsConfirmation']
+          @MailerSubjectsEmailChange = params['MailerSubjectsEmailChange']
+          @MailerSubjectsInvite = params['MailerSubjectsInvite']
+          @MailerSubjectsMagicLink = params['MailerSubjectsMagicLink']
+          @MailerSubjectsREAUTHENTICATION = params['MailerSubjectsREAUTHENTICATION']
+          @MailerSubjectsRecovery = params['MailerSubjectsRecovery']
+          @MailerSubjectsPasswordChangedNotification = params['MailerSubjectsPasswordChangedNotification']
+          @MailerSubjectsEmailChangedNotification = params['MailerSubjectsEmailChangedNotification']
+          @MailerSubjectsPhoneChangedNotification = params['MailerSubjectsPhoneChangedNotification']
+          @MailerSubjectsIdentityLinkedNotification = params['MailerSubjectsIdentityLinkedNotification']
+          @MailerSubjectsIdentityUnLinkedNotification = params['MailerSubjectsIdentityUnLinkedNotification']
+          @MailerSubjectsMfaFactorEnrolledNotification = params['MailerSubjectsMfaFactorEnrolledNotification']
+          @MailerSubjectsMfaFactorUnEnrolledNotification = params['MailerSubjectsMfaFactorUnEnrolledNotification']
+          @MailerTemplatesConfirmationContent = params['MailerTemplatesConfirmationContent']
+          @MailerTemplatesEmailChangeContent = params['MailerTemplatesEmailChangeContent']
+          @MailerTemplatesInviteContent = params['MailerTemplatesInviteContent']
+          @MailerTemplatesMagicLinkContent = params['MailerTemplatesMagicLinkContent']
+          @MailerTemplatesREAUTHENTICATIONContent = params['MailerTemplatesREAUTHENTICATIONContent']
+          @MailerTemplatesRecoveryContent = params['MailerTemplatesRecoveryContent']
+          @MailerTemplatesPasswordChangedNotificationContent = params['MailerTemplatesPasswordChangedNotificationContent']
+          @MailerTemplatesEmailChangedNotificationContent = params['MailerTemplatesEmailChangedNotificationContent']
+          @MailerTemplatesPhoneChangedNotificationContent = params['MailerTemplatesPhoneChangedNotificationContent']
+          @MailerTemplatesIdentityLinkedNotificationContent = params['MailerTemplatesIdentityLinkedNotificationContent']
+          @MailerTemplatesIdentityUnLinkedNotificationContent = params['MailerTemplatesIdentityUnLinkedNotificationContent']
+          @MailerTemplatesMfaFactorEnrolledNotificationContent = params['MailerTemplatesMfaFactorEnrolledNotificationContent']
+          @MailerTemplatesMfaFactorUnEnrolledNotificationContent = params['MailerTemplatesMfaFactorUnEnrolledNotificationContent']
+          @MailerNotificationsPasswordChangedEnabled = params['MailerNotificationsPasswordChangedEnabled']
+          @MailerNotificationsEmailChangedEnabled = params['MailerNotificationsEmailChangedEnabled']
+          @MailerNotificationsPhoneChangedEnabled = params['MailerNotificationsPhoneChangedEnabled']
+          @MailerNotificationsIdentityLinkedEnabled = params['MailerNotificationsIdentityLinkedEnabled']
+          @MailerNotificationsIdentityUnLinkedEnabled = params['MailerNotificationsIdentityUnLinkedEnabled']
+          @MailerNotificationsMfaFactorEnrolledEnabled = params['MailerNotificationsMfaFactorEnrolledEnabled']
+          @MailerNotificationsMfaFactorUnEnrolledEnabled = params['MailerNotificationsMfaFactorUnEnrolledEnabled']
+          @MailerUrlPathsConfirmation = params['MailerUrlPathsConfirmation']
+          @MailerUrlPathsEmailChange = params['MailerUrlPathsEmailChange']
+          @MailerUrlPathsInvite = params['MailerUrlPathsInvite']
+          @MailerUrlPathsRecovery = params['MailerUrlPathsRecovery']
+          @PasswordMinLength = params['PasswordMinLength']
+          @PasswordRequiredCharacters = params['PasswordRequiredCharacters']
           @RateLimitAnonymousUsers = params['RateLimitAnonymousUsers']
           @RateLimitEmailSent = params['RateLimitEmailSent']
           @RateLimitOtp = params['RateLimitOtp']
           @RateLimitSmsSent = params['RateLimitSmsSent']
           @RateLimitTokenRefresh = params['RateLimitTokenRefresh']
           @RateLimitVerify = params['RateLimitVerify']
+          @SamlAllowEncryptedAssertions = params['SamlAllowEncryptedAssertions']
+          @SamlEnabled = params['SamlEnabled']
+          @SamlExternalUrl = params['SamlExternalUrl']
+          @SecurityCaptchaEnabled = params['SecurityCaptchaEnabled']
+          @SecurityCaptchaProvider = params['SecurityCaptchaProvider']
+          @SecurityCaptchaSecret = params['SecurityCaptchaSecret']
+          @SecurityManualLinkingEnabled = params['SecurityManualLinkingEnabled']
+          @SecurityRefreshTokenReuseInterval = params['SecurityRefreshTokenReuseInterval']
+          @SecurityUpdatePwdReAuth = params['SecurityUpdatePwdReAuth']
+          @SiteUrl = params['SiteUrl']
           @SmsAUTOCONFIRM = params['SmsAUTOCONFIRM']
+          @SmsMaxFrequency = params['SmsMaxFrequency']
           @SmsOtpExp = params['SmsOtpExp']
           @SmsOtpLength = params['SmsOtpLength']
           @SmsProvider = params['SmsProvider']
@@ -792,20 +1012,36 @@ module TencentCloud
         # @type PhoneConfirmedAt: String
         # @param ConfirmedAt: <p>用户首次确认时间</p>
         # @type ConfirmedAt: String
+        # @param ConfirmationSentAt: <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        # @type ConfirmationSentAt: String
+        # @param RecoverySentAt: <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        # @type RecoverySentAt: String
+        # @param EmailChangeSentAt: <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        # @type EmailChangeSentAt: String
         # @param AppMetadata: <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
         # @type AppMetadata: String
         # @param UserMetadata: <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
         # @type UserMetadata: String
+        # @param BannedUntil: <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        # @type BannedUntil: String
+        # @param IsAnonymous: <p>是否匿名用户</p>
+        # @type IsAnonymous: Boolean
+        # @param IsSsoUser: <p>是否SSO用户</p>
+        # @type IsSsoUser: Boolean
         # @param CreatedAt: <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
         # @type CreatedAt: String
         # @param UpdatedAt: <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
         # @type UpdatedAt: String
+        # @param LastSignInAt: <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        # @type LastSignInAt: String
+        # @param DeletedAt: <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        # @type DeletedAt: String
         # @param Identities: <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
         # @type Identities: Array
 
-        attr_accessor :Id, :AUD, :Role, :Email, :EmailConfirmedAt, :Phone, :PhoneConfirmedAt, :ConfirmedAt, :AppMetadata, :UserMetadata, :CreatedAt, :UpdatedAt, :Identities
+        attr_accessor :Id, :AUD, :Role, :Email, :EmailConfirmedAt, :Phone, :PhoneConfirmedAt, :ConfirmedAt, :ConfirmationSentAt, :RecoverySentAt, :EmailChangeSentAt, :AppMetadata, :UserMetadata, :BannedUntil, :IsAnonymous, :IsSsoUser, :CreatedAt, :UpdatedAt, :LastSignInAt, :DeletedAt, :Identities
 
-        def initialize(id=nil, aud=nil, role=nil, email=nil, emailconfirmedat=nil, phone=nil, phoneconfirmedat=nil, confirmedat=nil, appmetadata=nil, usermetadata=nil, createdat=nil, updatedat=nil, identities=nil)
+        def initialize(id=nil, aud=nil, role=nil, email=nil, emailconfirmedat=nil, phone=nil, phoneconfirmedat=nil, confirmedat=nil, confirmationsentat=nil, recoverysentat=nil, emailchangesentat=nil, appmetadata=nil, usermetadata=nil, banneduntil=nil, isanonymous=nil, isssouser=nil, createdat=nil, updatedat=nil, lastsigninat=nil, deletedat=nil, identities=nil)
           @Id = id
           @AUD = aud
           @Role = role
@@ -814,10 +1050,18 @@ module TencentCloud
           @Phone = phone
           @PhoneConfirmedAt = phoneconfirmedat
           @ConfirmedAt = confirmedat
+          @ConfirmationSentAt = confirmationsentat
+          @RecoverySentAt = recoverysentat
+          @EmailChangeSentAt = emailchangesentat
           @AppMetadata = appmetadata
           @UserMetadata = usermetadata
+          @BannedUntil = banneduntil
+          @IsAnonymous = isanonymous
+          @IsSsoUser = isssouser
           @CreatedAt = createdat
           @UpdatedAt = updatedat
+          @LastSignInAt = lastsigninat
+          @DeletedAt = deletedat
           @Identities = identities
         end
 
@@ -830,10 +1074,18 @@ module TencentCloud
           @Phone = params['Phone']
           @PhoneConfirmedAt = params['PhoneConfirmedAt']
           @ConfirmedAt = params['ConfirmedAt']
+          @ConfirmationSentAt = params['ConfirmationSentAt']
+          @RecoverySentAt = params['RecoverySentAt']
+          @EmailChangeSentAt = params['EmailChangeSentAt']
           @AppMetadata = params['AppMetadata']
           @UserMetadata = params['UserMetadata']
+          @BannedUntil = params['BannedUntil']
+          @IsAnonymous = params['IsAnonymous']
+          @IsSsoUser = params['IsSsoUser']
           @CreatedAt = params['CreatedAt']
           @UpdatedAt = params['UpdatedAt']
+          @LastSignInAt = params['LastSignInAt']
+          @DeletedAt = params['DeletedAt']
           unless params['Identities'].nil?
             @Identities = []
             params['Identities'].each do |i|

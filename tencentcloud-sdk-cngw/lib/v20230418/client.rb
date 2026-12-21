@@ -249,6 +249,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建AI网关模型访问组。
+
+        # @param request: Request instance for CreateAIGWMAG.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::CreateAIGWMAGRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::CreateAIGWMAGResponse`
+        def CreateAIGWMAG(request)
+          body = send_request('CreateAIGWMAG', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateAIGWMAGResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建AI网关配额
 
         # 支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。
@@ -358,6 +382,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateCloudNativeAPIGatewayLLMModelAPIResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建AI网关模型单价配置
+
+        # @param request: Request instance for CreateCloudNativeAPIGatewayLLMModelPrice.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::CreateCloudNativeAPIGatewayLLMModelPriceRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::CreateCloudNativeAPIGatewayLLMModelPriceResponse`
+        def CreateCloudNativeAPIGatewayLLMModelPrice(request)
+          body = send_request('CreateCloudNativeAPIGatewayLLMModelPrice', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateCloudNativeAPIGatewayLLMModelPriceResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -544,6 +592,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除AI网关模型访问组。
+
+        # @param request: Request instance for DeleteAIGWMAG.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DeleteAIGWMAGRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DeleteAIGWMAGResponse`
+        def DeleteAIGWMAG(request)
+          body = send_request('DeleteAIGWMAG', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteAIGWMAGResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除AI网关配额
 
         # 按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。
@@ -702,6 +774,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteCloudNativeAPIGatewayLLMModelAPIResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除AI网关LLM模型单价配置
+
+        # @param request: Request instance for DeleteCloudNativeAPIGatewayLLMModelPrice.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DeleteCloudNativeAPIGatewayLLMModelPriceRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DeleteCloudNativeAPIGatewayLLMModelPriceResponse`
+        def DeleteCloudNativeAPIGatewayLLMModelPrice(request)
+          body = send_request('DeleteCloudNativeAPIGatewayLLMModelPrice', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteCloudNativeAPIGatewayLLMModelPriceResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1066,6 +1162,78 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询已启用且当前引擎兼容的多模态模型计费目录，用于选择模型、计价单位及固定计费项。
+
+        # @param request: Request instance for DescribeAIGWLLMModelBillingCatalogs.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DescribeAIGWLLMModelBillingCatalogsRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DescribeAIGWLLMModelBillingCatalogsResponse`
+        def DescribeAIGWLLMModelBillingCatalogs(request)
+          body = send_request('DescribeAIGWLLMModelBillingCatalogs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAIGWLLMModelBillingCatalogsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询模型访问组详情。
+
+        # @param request: Request instance for DescribeAIGWMAG.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DescribeAIGWMAGRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DescribeAIGWMAGResponse`
+        def DescribeAIGWMAG(request)
+          body = send_request('DescribeAIGWMAG', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAIGWMAGResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询模型访问组列表。
+
+        # @param request: Request instance for DescribeAIGWMAGList.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DescribeAIGWMAGListRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DescribeAIGWMAGListResponse`
+        def DescribeAIGWMAGList(request)
+          body = send_request('DescribeAIGWMAGList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAIGWMAGListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询云原生网关服务和路由列表
 
         # @param request: Request instance for DescribeCNGWServicesWithRoutes.
@@ -1348,6 +1516,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeCloudNativeAPIGatewayLLMModelAPIsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询 AI 网关LLM模型单价列表
+
+        # @param request: Request instance for DescribeCloudNativeAPIGatewayLLMModelPriceList.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DescribeCloudNativeAPIGatewayLLMModelPriceListRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DescribeCloudNativeAPIGatewayLLMModelPriceListResponse`
+        def DescribeCloudNativeAPIGatewayLLMModelPriceList(request)
+          body = send_request('DescribeCloudNativeAPIGatewayLLMModelPriceList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCloudNativeAPIGatewayLLMModelPriceListResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1899,6 +2091,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 修改AI网关模型访问组。
+
+        # @param request: Request instance for ModifyAIGWMAG.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::ModifyAIGWMAGRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::ModifyAIGWMAGResponse`
+        def ModifyAIGWMAG(request)
+          body = send_request('ModifyAIGWMAG', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyAIGWMAGResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改AI网关配额
 
         # 根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
@@ -2007,6 +2223,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyCloudNativeAPIGatewayLLMModelAPIResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改 LLM 模型单价配置
+
+        # @param request: Request instance for ModifyCloudNativeAPIGatewayLLMModelPrice.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::ModifyCloudNativeAPIGatewayLLMModelPriceRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::ModifyCloudNativeAPIGatewayLLMModelPriceResponse`
+        def ModifyCloudNativeAPIGatewayLLMModelPrice(request)
+          body = send_request('ModifyCloudNativeAPIGatewayLLMModelPrice', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyCloudNativeAPIGatewayLLMModelPriceResponse.new
             model.deserialize(response['Response'])
             model
           else

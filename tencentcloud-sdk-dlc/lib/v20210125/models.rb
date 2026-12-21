@@ -42366,32 +42366,36 @@ module TencentCloud
 
       # 授权用户信息
       class UserInfo < TencentCloud::Common::AbstractModel
-        # @param UserId: 用户Id，和子用户uin相同
+        # @param UserId: <p>用户Id，和子用户uin相同</p>
         # @type UserId: String
-        # @param UserDescription: 用户描述信息，方便区分不同用户
+        # @param UserDescription: <p>用户描述信息，方便区分不同用户</p>
         # @type UserDescription: String
-        # @param PolicySet: 单独给用户绑定的权限集合
+        # @param PolicySet: <p>单独给用户绑定的权限集合</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PolicySet: Array
-        # @param Creator: 当前用户的创建者
+        # @param Creator: <p>当前用户的创建者</p>
         # @type Creator: String
-        # @param CreateTime: 创建时间，格式如2021-07-28 16:19:32
+        # @param CreateTime: <p>创建时间，格式如2021-07-28 16:19:32</p>
         # @type CreateTime: String
-        # @param WorkGroupSet: 关联的工作组集合
+        # @param WorkGroupSet: <p>关联的工作组集合</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WorkGroupSet: Array
-        # @param IsOwner: 是否是主账号
+        # @param IsOwner: <p>是否是主账号</p>
         # @type IsOwner: Boolean
-        # @param UserType: 用户类型。ADMIN：管理员 COMMON：普通用户。
+        # @param UserType: <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
         # @type UserType: String
-        # @param UserAlias: 用户别名
+        # @param UserAlias: <p>用户别名</p>
         # @type UserAlias: String
-        # @param AccountType: 账号类型
+        # @param AccountType: <p>账号类型</p>
         # @type AccountType: String
+        # @param PolicySetLength: <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+        # @type PolicySetLength: Integer
+        # @param WorkGroupSetLength: <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+        # @type WorkGroupSetLength: Integer
 
-        attr_accessor :UserId, :UserDescription, :PolicySet, :Creator, :CreateTime, :WorkGroupSet, :IsOwner, :UserType, :UserAlias, :AccountType
+        attr_accessor :UserId, :UserDescription, :PolicySet, :Creator, :CreateTime, :WorkGroupSet, :IsOwner, :UserType, :UserAlias, :AccountType, :PolicySetLength, :WorkGroupSetLength
 
-        def initialize(userid=nil, userdescription=nil, policyset=nil, creator=nil, createtime=nil, workgroupset=nil, isowner=nil, usertype=nil, useralias=nil, accounttype=nil)
+        def initialize(userid=nil, userdescription=nil, policyset=nil, creator=nil, createtime=nil, workgroupset=nil, isowner=nil, usertype=nil, useralias=nil, accounttype=nil, policysetlength=nil, workgroupsetlength=nil)
           @UserId = userid
           @UserDescription = userdescription
           @PolicySet = policyset
@@ -42402,6 +42406,8 @@ module TencentCloud
           @UserType = usertype
           @UserAlias = useralias
           @AccountType = accounttype
+          @PolicySetLength = policysetlength
+          @WorkGroupSetLength = workgroupsetlength
         end
 
         def deserialize(params)
@@ -42429,6 +42435,8 @@ module TencentCloud
           @UserType = params['UserType']
           @UserAlias = params['UserAlias']
           @AccountType = params['AccountType']
+          @PolicySetLength = params['PolicySetLength']
+          @WorkGroupSetLength = params['WorkGroupSetLength']
         end
       end
 

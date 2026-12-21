@@ -22119,16 +22119,19 @@ module TencentCloud
         # @param PodSSHInfo: <p>POD访问信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PodSSHInfo: :class:`Tencentcloud::Tione.v20211111.models.PodSSHInfo`
+        # @param DisableSharedPublicAccess: <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+        # @type DisableSharedPublicAccess: Boolean
 
-        attr_accessor :Enable, :PublicKey, :Port, :LoginCommand, :IsAddressChanged, :PodSSHInfo
+        attr_accessor :Enable, :PublicKey, :Port, :LoginCommand, :IsAddressChanged, :PodSSHInfo, :DisableSharedPublicAccess
 
-        def initialize(enable=nil, publickey=nil, port=nil, logincommand=nil, isaddresschanged=nil, podsshinfo=nil)
+        def initialize(enable=nil, publickey=nil, port=nil, logincommand=nil, isaddresschanged=nil, podsshinfo=nil, disablesharedpublicaccess=nil)
           @Enable = enable
           @PublicKey = publickey
           @Port = port
           @LoginCommand = logincommand
           @IsAddressChanged = isaddresschanged
           @PodSSHInfo = podsshinfo
+          @DisableSharedPublicAccess = disablesharedpublicaccess
         end
 
         def deserialize(params)
@@ -22141,6 +22144,7 @@ module TencentCloud
             @PodSSHInfo = PodSSHInfo.new
             @PodSSHInfo.deserialize(params['PodSSHInfo'])
           end
+          @DisableSharedPublicAccess = params['DisableSharedPublicAccess']
         end
       end
 

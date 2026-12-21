@@ -91,22 +91,25 @@ module TencentCloud
 
       # AddOrganizationMemberEmail请求参数结构体
       class AddOrganizationMemberEmailRequest < TencentCloud::Common::AbstractModel
-        # @param MemberUin: 成员Uin。
+        # @param MemberUin: <p>成员Uin。</p>
         # @type MemberUin: Integer
-        # @param Email: 邮箱地址。
+        # @param Email: <p>邮箱地址。</p>
         # @type Email: String
-        # @param CountryCode: 国际区号。
+        # @param CountryCode: <p>国际区号。</p>
         # @type CountryCode: String
-        # @param Phone: 手机号。
+        # @param Phone: <p>手机号。</p>
         # @type Phone: String
+        # @param IsSyncReceiver: <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+        # @type IsSyncReceiver: Boolean
 
-        attr_accessor :MemberUin, :Email, :CountryCode, :Phone
+        attr_accessor :MemberUin, :Email, :CountryCode, :Phone, :IsSyncReceiver
 
-        def initialize(memberuin=nil, email=nil, countrycode=nil, phone=nil)
+        def initialize(memberuin=nil, email=nil, countrycode=nil, phone=nil, issyncreceiver=nil)
           @MemberUin = memberuin
           @Email = email
           @CountryCode = countrycode
           @Phone = phone
+          @IsSyncReceiver = issyncreceiver
         end
 
         def deserialize(params)
@@ -114,12 +117,13 @@ module TencentCloud
           @Email = params['Email']
           @CountryCode = params['CountryCode']
           @Phone = params['Phone']
+          @IsSyncReceiver = params['IsSyncReceiver']
         end
       end
 
       # AddOrganizationMemberEmail返回参数结构体
       class AddOrganizationMemberEmailResponse < TencentCloud::Common::AbstractModel
-        # @param BindId: 绑定Id
+        # @param BindId: <p>绑定Id</p>
         # @type BindId: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -7385,8 +7389,8 @@ module TencentCloud
 
         attr_accessor :ProductResourceId, :ResourceGrantLast
         extend Gem::Deprecate
-        deprecate :ResourceGrantLast, :none, 2026, 11
-        deprecate :ResourceGrantLast=, :none, 2026, 11
+        deprecate :ResourceGrantLast, :none, 2026, 12
+        deprecate :ResourceGrantLast=, :none, 2026, 12
 
         def initialize(productresourceid=nil, resourcegrantlast=nil)
           @ProductResourceId = productresourceid
@@ -8242,8 +8246,8 @@ module TencentCloud
 
         attr_accessor :ResourceId, :ProductResourceId
         extend Gem::Deprecate
-        deprecate :ResourceId, :none, 2026, 11
-        deprecate :ResourceId=, :none, 2026, 11
+        deprecate :ResourceId, :none, 2026, 12
+        deprecate :ResourceId=, :none, 2026, 12
 
         def initialize(resourceid=nil, productresourceid=nil)
           @ResourceId = resourceid
@@ -8710,25 +8714,28 @@ module TencentCloud
 
       # UpdateOrganizationMemberEmailBind请求参数结构体
       class UpdateOrganizationMemberEmailBindRequest < TencentCloud::Common::AbstractModel
-        # @param MemberUin: 成员Uin。
+        # @param MemberUin: <p>成员Uin。</p>
         # @type MemberUin: Integer
-        # @param BindId: 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+        # @param BindId: <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
         # @type BindId: Integer
-        # @param Email: 邮箱地址。
+        # @param Email: <p>邮箱地址。</p>
         # @type Email: String
-        # @param CountryCode: 国际区号。
+        # @param CountryCode: <p>国际区号。</p>
         # @type CountryCode: String
-        # @param Phone: 手机号。
+        # @param Phone: <p>手机号。</p>
         # @type Phone: String
+        # @param IsSyncReceiver: <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+        # @type IsSyncReceiver: Boolean
 
-        attr_accessor :MemberUin, :BindId, :Email, :CountryCode, :Phone
+        attr_accessor :MemberUin, :BindId, :Email, :CountryCode, :Phone, :IsSyncReceiver
 
-        def initialize(memberuin=nil, bindid=nil, email=nil, countrycode=nil, phone=nil)
+        def initialize(memberuin=nil, bindid=nil, email=nil, countrycode=nil, phone=nil, issyncreceiver=nil)
           @MemberUin = memberuin
           @BindId = bindid
           @Email = email
           @CountryCode = countrycode
           @Phone = phone
+          @IsSyncReceiver = issyncreceiver
         end
 
         def deserialize(params)
@@ -8737,6 +8744,7 @@ module TencentCloud
           @Email = params['Email']
           @CountryCode = params['CountryCode']
           @Phone = params['Phone']
+          @IsSyncReceiver = params['IsSyncReceiver']
         end
       end
 
