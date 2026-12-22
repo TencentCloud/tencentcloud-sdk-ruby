@@ -65,7 +65,7 @@ module TencentCloud
         # @type GroupId: String
         # @param Available: <p>PROXY_OFF: 未开启Casb代理;PROXY_ERROR:Casb代理接口返回异常;PROXY_BOUND:已绑定;PROXY_UNBOUND:未绑定;UNPAID:未购买;UNSUPPORTED:类型不支持;METADATA_NOT_FOUND:元数据不存在;QUOTA_EXCEEDED:Casb额度不足</p>
         # @type Available: String
-        # @param CdbOn: <p>cdbOn</p>
+        # @param CdbOn: <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
         # @type CdbOn: Integer
         # @param DbPlatform: <p>平台位数 32位 64位</p>
         # @type DbPlatform: String
@@ -91,6 +91,8 @@ module TencentCloud
         # @type CdbErrorMsg: String
         # @param DsgcBindingInfo: <p>资产 DSGC 绑定信息</p>
         # @type DsgcBindingInfo: :class:`Tencentcloud::Cds.v20180420.models.DsgcBindingInfo`
+        # @param CdbOnMsg: <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+        # @type CdbOnMsg: String
         # @param BindingRules: <p>绑定的规则Ids</p>
         # @type BindingRules: Array
         # @param BindingModels: <p>绑定的模型Ids</p>
@@ -110,9 +112,9 @@ module TencentCloud
         # @param AssetGroups: <p>该资产所在的资产组</p>
         # @type AssetGroups: Array
 
-        attr_accessor :AddTime, :Aid, :AssetsIp, :AssetsName, :AssetsPort, :AssetsType, :AssetsVersion, :AssetsAddType, :Status, :UpdateTime, :VpcId, :RegionId, :Permission, :InstanceId, :InstanceName, :AddType, :AssetSubnetId, :UploadPem, :AliveStatus, :AgentOn, :CasbOn, :GroupId, :Available, :CdbOn, :DbPlatform, :DbCharset, :OsPolicy, :BidirectionOn, :BidirectionMaxLine, :BidirectionMaxStorage, :BidirectionAllow, :BidirectionDelivery, :RoStatus, :AgentBound, :CdbErrorMsg, :DsgcBindingInfo, :BindingRules, :BindingModels, :GroupName, :AssetGroupId, :IsNewCloudAudit, :TrafficMirrorOn, :AuditScope, :InstanceGroupId, :AssetGroups
+        attr_accessor :AddTime, :Aid, :AssetsIp, :AssetsName, :AssetsPort, :AssetsType, :AssetsVersion, :AssetsAddType, :Status, :UpdateTime, :VpcId, :RegionId, :Permission, :InstanceId, :InstanceName, :AddType, :AssetSubnetId, :UploadPem, :AliveStatus, :AgentOn, :CasbOn, :GroupId, :Available, :CdbOn, :DbPlatform, :DbCharset, :OsPolicy, :BidirectionOn, :BidirectionMaxLine, :BidirectionMaxStorage, :BidirectionAllow, :BidirectionDelivery, :RoStatus, :AgentBound, :CdbErrorMsg, :DsgcBindingInfo, :CdbOnMsg, :BindingRules, :BindingModels, :GroupName, :AssetGroupId, :IsNewCloudAudit, :TrafficMirrorOn, :AuditScope, :InstanceGroupId, :AssetGroups
 
-        def initialize(addtime=nil, aid=nil, assetsip=nil, assetsname=nil, assetsport=nil, assetstype=nil, assetsversion=nil, assetsaddtype=nil, status=nil, updatetime=nil, vpcid=nil, regionid=nil, permission=nil, instanceid=nil, instancename=nil, addtype=nil, assetsubnetid=nil, uploadpem=nil, alivestatus=nil, agenton=nil, casbon=nil, groupid=nil, available=nil, cdbon=nil, dbplatform=nil, dbcharset=nil, ospolicy=nil, bidirectionon=nil, bidirectionmaxline=nil, bidirectionmaxstorage=nil, bidirectionallow=nil, bidirectiondelivery=nil, rostatus=nil, agentbound=nil, cdberrormsg=nil, dsgcbindinginfo=nil, bindingrules=nil, bindingmodels=nil, groupname=nil, assetgroupid=nil, isnewcloudaudit=nil, trafficmirroron=nil, auditscope=nil, instancegroupid=nil, assetgroups=nil)
+        def initialize(addtime=nil, aid=nil, assetsip=nil, assetsname=nil, assetsport=nil, assetstype=nil, assetsversion=nil, assetsaddtype=nil, status=nil, updatetime=nil, vpcid=nil, regionid=nil, permission=nil, instanceid=nil, instancename=nil, addtype=nil, assetsubnetid=nil, uploadpem=nil, alivestatus=nil, agenton=nil, casbon=nil, groupid=nil, available=nil, cdbon=nil, dbplatform=nil, dbcharset=nil, ospolicy=nil, bidirectionon=nil, bidirectionmaxline=nil, bidirectionmaxstorage=nil, bidirectionallow=nil, bidirectiondelivery=nil, rostatus=nil, agentbound=nil, cdberrormsg=nil, dsgcbindinginfo=nil, cdbonmsg=nil, bindingrules=nil, bindingmodels=nil, groupname=nil, assetgroupid=nil, isnewcloudaudit=nil, trafficmirroron=nil, auditscope=nil, instancegroupid=nil, assetgroups=nil)
           @AddTime = addtime
           @Aid = aid
           @AssetsIp = assetsip
@@ -149,6 +151,7 @@ module TencentCloud
           @AgentBound = agentbound
           @CdbErrorMsg = cdberrormsg
           @DsgcBindingInfo = dsgcbindinginfo
+          @CdbOnMsg = cdbonmsg
           @BindingRules = bindingrules
           @BindingModels = bindingmodels
           @GroupName = groupname
@@ -200,6 +203,7 @@ module TencentCloud
             @DsgcBindingInfo = DsgcBindingInfo.new
             @DsgcBindingInfo.deserialize(params['DsgcBindingInfo'])
           end
+          @CdbOnMsg = params['CdbOnMsg']
           unless params['BindingRules'].nil?
             @BindingRules = []
             params['BindingRules'].each do |i|

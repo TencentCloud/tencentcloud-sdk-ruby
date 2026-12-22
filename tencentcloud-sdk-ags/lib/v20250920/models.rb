@@ -1398,16 +1398,19 @@ module TencentCloud
         # @type Image: String
         # @param ImageRegistryType: <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>、<code>custom</code></p><p>枚举值：</p><ul><li>enterprise： tcr 企业容器镜像服务</li><li>personal： ccr 个人容器镜像服务</li></ul>
         # @type ImageRegistryType: String
+        # @param ImageRegistryConfig: <p>镜像仓库配置</p>
+        # @type ImageRegistryConfig: :class:`Tencentcloud::Ags.v20250920.models.ImageRegistryConfig`
         # @param PreCacheType: <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
         # @type PreCacheType: String
         # @param IdleTTL: <p>镜像或镜像卷的闲置清理设置。</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p><p>新建资源时，未传此参数则继承账号策略。重复预热并复用已有资源时，未传此参数则保留原设置。</p>
         # @type IdleTTL: String
 
-        attr_accessor :Image, :ImageRegistryType, :PreCacheType, :IdleTTL
+        attr_accessor :Image, :ImageRegistryType, :ImageRegistryConfig, :PreCacheType, :IdleTTL
 
-        def initialize(image=nil, imageregistrytype=nil, precachetype=nil, idlettl=nil)
+        def initialize(image=nil, imageregistrytype=nil, imageregistryconfig=nil, precachetype=nil, idlettl=nil)
           @Image = image
           @ImageRegistryType = imageregistrytype
+          @ImageRegistryConfig = imageregistryconfig
           @PreCacheType = precachetype
           @IdleTTL = idlettl
         end
@@ -1415,6 +1418,10 @@ module TencentCloud
         def deserialize(params)
           @Image = params['Image']
           @ImageRegistryType = params['ImageRegistryType']
+          unless params['ImageRegistryConfig'].nil?
+            @ImageRegistryConfig = ImageRegistryConfig.new
+            @ImageRegistryConfig.deserialize(params['ImageRegistryConfig'])
+          end
           @PreCacheType = params['PreCacheType']
           @IdleTTL = params['IdleTTL']
         end
@@ -5360,6 +5367,53 @@ module TencentCloud
           @Path = params['Path']
           @Port = params['Port']
           @Scheme = params['Scheme']
+        end
+      end
+
+      # 镜像仓库配置
+      class ImageRegistryConfig < TencentCloud::Common::AbstractModel
+        # @param CredentialId: <p>registry 凭证资源 ID，作为唯一 credential 字段</p>
+        # @type CredentialId: String
+        # @param NetworkConfig: <p>registry 只能通过用户 VPC 访问时传入</p>
+        # @type NetworkConfig: :class:`Tencentcloud::Ags.v20250920.models.ImageRegistryNetworkConfig`
+
+        attr_accessor :CredentialId, :NetworkConfig
+
+        def initialize(credentialid=nil, networkconfig=nil)
+          @CredentialId = credentialid
+          @NetworkConfig = networkconfig
+        end
+
+        def deserialize(params)
+          @CredentialId = params['CredentialId']
+          unless params['NetworkConfig'].nil?
+            @NetworkConfig = ImageRegistryNetworkConfig.new
+            @NetworkConfig.deserialize(params['NetworkConfig'])
+          end
+        end
+      end
+
+      # 镜像仓库网络配置
+      class ImageRegistryNetworkConfig < TencentCloud::Common::AbstractModel
+        # @param VpcId: <p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>
+        # @type SubnetId: String
+        # @param SecurityGroupId: <p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>
+        # @type SecurityGroupId: String
+
+        attr_accessor :VpcId, :SubnetId, :SecurityGroupId
+
+        def initialize(vpcid=nil, subnetid=nil, securitygroupid=nil)
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @SecurityGroupId = securitygroupid
+        end
+
+        def deserialize(params)
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @SecurityGroupId = params['SecurityGroupId']
         end
       end
 

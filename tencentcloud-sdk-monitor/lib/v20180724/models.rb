@@ -16456,15 +16456,20 @@ module TencentCloud
         # @param StaffIDs: 值班人员id组
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StaffIDs: Array
+        # @param ShiftDays: 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ShiftDays: Integer
 
-        attr_accessor :StaffIDs
+        attr_accessor :StaffIDs, :ShiftDays
 
-        def initialize(staffids=nil)
+        def initialize(staffids=nil, shiftdays=nil)
           @StaffIDs = staffids
+          @ShiftDays = shiftdays
         end
 
         def deserialize(params)
           @StaffIDs = params['StaffIDs']
+          @ShiftDays = params['ShiftDays']
         end
       end
 

@@ -6467,10 +6467,12 @@ module TencentCloud
         # @type AssignApprovalList: Array
         # @param MissingInstanceStrategy: <p>MAKEUP:补录缺失的实例;FORCE_SUCCESS:将缺失的实例置成功;SKIP:不处理，忽略缺失的实例</p>
         # @type MissingInstanceStrategy: String
+        # @param SelectedSonTaskIds: foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+        # @type SelectedSonTaskIds: Array
 
-        attr_accessor :Task, :NeedCheckParentSubmitted, :AutoRun, :ProjectId, :RequestFromSource, :AlarmWays, :AlarmRecipientTypes, :EnableCheckTaskCycleLink, :EnableMakeUp, :AssignApprovalList, :MissingInstanceStrategy
+        attr_accessor :Task, :NeedCheckParentSubmitted, :AutoRun, :ProjectId, :RequestFromSource, :AlarmWays, :AlarmRecipientTypes, :EnableCheckTaskCycleLink, :EnableMakeUp, :AssignApprovalList, :MissingInstanceStrategy, :SelectedSonTaskIds
 
-        def initialize(task=nil, needcheckparentsubmitted=nil, autorun=nil, projectid=nil, requestfromsource=nil, alarmways=nil, alarmrecipienttypes=nil, enablechecktaskcyclelink=nil, enablemakeup=nil, assignapprovallist=nil, missinginstancestrategy=nil)
+        def initialize(task=nil, needcheckparentsubmitted=nil, autorun=nil, projectid=nil, requestfromsource=nil, alarmways=nil, alarmrecipienttypes=nil, enablechecktaskcyclelink=nil, enablemakeup=nil, assignapprovallist=nil, missinginstancestrategy=nil, selectedsontaskids=nil)
           @Task = task
           @NeedCheckParentSubmitted = needcheckparentsubmitted
           @AutoRun = autorun
@@ -6482,6 +6484,7 @@ module TencentCloud
           @EnableMakeUp = enablemakeup
           @AssignApprovalList = assignapprovallist
           @MissingInstanceStrategy = missinginstancestrategy
+          @SelectedSonTaskIds = selectedsontaskids
         end
 
         def deserialize(params)
@@ -6499,6 +6502,7 @@ module TencentCloud
           @EnableMakeUp = params['EnableMakeUp']
           @AssignApprovalList = params['AssignApprovalList']
           @MissingInstanceStrategy = params['MissingInstanceStrategy']
+          @SelectedSonTaskIds = params['SelectedSonTaskIds']
         end
       end
 
@@ -45748,10 +45752,13 @@ module TencentCloud
         # @param WorkflowLabels: <p>工作流标签列表，仅工作流调度模式返回</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WorkflowLabels: Array
+        # @param TriggerMode: <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TriggerMode: String
 
-        attr_accessor :WorkflowId, :Owner, :OwnerId, :ProjectId, :ProjectIdent, :ProjectName, :WorkflowDesc, :WorkflowName, :FolderId, :SparkParams, :Tasks, :Links, :Params, :WorkflowType, :UpdateUser, :UpdateUserId, :BundleId, :BundleInfo, :ExecuteUserUin, :ExecuteUserName, :Privilege, :WorkflowLabels
+        attr_accessor :WorkflowId, :Owner, :OwnerId, :ProjectId, :ProjectIdent, :ProjectName, :WorkflowDesc, :WorkflowName, :FolderId, :SparkParams, :Tasks, :Links, :Params, :WorkflowType, :UpdateUser, :UpdateUserId, :BundleId, :BundleInfo, :ExecuteUserUin, :ExecuteUserName, :Privilege, :WorkflowLabels, :TriggerMode
 
-        def initialize(workflowid=nil, owner=nil, ownerid=nil, projectid=nil, projectident=nil, projectname=nil, workflowdesc=nil, workflowname=nil, folderid=nil, sparkparams=nil, tasks=nil, links=nil, params=nil, workflowtype=nil, updateuser=nil, updateuserid=nil, bundleid=nil, bundleinfo=nil, executeuseruin=nil, executeusername=nil, privilege=nil, workflowlabels=nil)
+        def initialize(workflowid=nil, owner=nil, ownerid=nil, projectid=nil, projectident=nil, projectname=nil, workflowdesc=nil, workflowname=nil, folderid=nil, sparkparams=nil, tasks=nil, links=nil, params=nil, workflowtype=nil, updateuser=nil, updateuserid=nil, bundleid=nil, bundleinfo=nil, executeuseruin=nil, executeusername=nil, privilege=nil, workflowlabels=nil, triggermode=nil)
           @WorkflowId = workflowid
           @Owner = owner
           @OwnerId = ownerid
@@ -45774,6 +45781,7 @@ module TencentCloud
           @ExecuteUserName = executeusername
           @Privilege = privilege
           @WorkflowLabels = workflowlabels
+          @TriggerMode = triggermode
         end
 
         def deserialize(params)
@@ -45827,6 +45835,7 @@ module TencentCloud
               @WorkflowLabels << workflowlabel_tmp
             end
           end
+          @TriggerMode = params['TriggerMode']
         end
       end
 

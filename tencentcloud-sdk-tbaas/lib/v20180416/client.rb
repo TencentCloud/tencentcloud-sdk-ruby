@@ -29,6 +29,30 @@ module TencentCloud
         end
 
 
+        # 为联盟成员分配组织
+
+        # @param request: Request instance for AllocateGrouptoMember.
+        # @type request: :class:`Tencentcloud::tbaas::V20180416::AllocateGrouptoMemberRequest`
+        # @rtype: :class:`Tencentcloud::tbaas::V20180416::AllocateGrouptoMemberResponse`
+        def AllocateGrouptoMember(request)
+          body = send_request('AllocateGrouptoMember', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = AllocateGrouptoMemberResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 批量申请长安链用户签名证书
 
         # @param request: Request instance for ApplyChainMakerBatchUserCert.
@@ -135,6 +159,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DownloadUserCertResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 导出跨域互联本地配置文件
+
+        # @param request: Request instance for ExportCrossRegionLocalConfigFile.
+        # @type request: :class:`Tencentcloud::tbaas::V20180416::ExportCrossRegionLocalConfigFileRequest`
+        # @rtype: :class:`Tencentcloud::tbaas::V20180416::ExportCrossRegionLocalConfigFileResponse`
+        def ExportCrossRegionLocalConfigFile(request)
+          body = send_request('ExportCrossRegionLocalConfigFile', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ExportCrossRegionLocalConfigFileResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -279,6 +327,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = GetTransactionDetailForUserResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 邀请联盟成员加入Fabric通道
+
+        # @param request: Request instance for InviteConsortiumMemberJoinFabricChannel.
+        # @type request: :class:`Tencentcloud::tbaas::V20180416::InviteConsortiumMemberJoinFabricChannelRequest`
+        # @rtype: :class:`Tencentcloud::tbaas::V20180416::InviteConsortiumMemberJoinFabricChannelResponse`
+        def InviteConsortiumMemberJoinFabricChannel(request)
+          body = send_request('InviteConsortiumMemberJoinFabricChannel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = InviteConsortiumMemberJoinFabricChannelResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 邀请外部成员加入Fabric通道
+
+        # @param request: Request instance for InviteExternalMemberJoinFabricChannel.
+        # @type request: :class:`Tencentcloud::tbaas::V20180416::InviteExternalMemberJoinFabricChannelRequest`
+        # @rtype: :class:`Tencentcloud::tbaas::V20180416::InviteExternalMemberJoinFabricChannelResponse`
+        def InviteExternalMemberJoinFabricChannel(request)
+          body = send_request('InviteExternalMemberJoinFabricChannel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = InviteExternalMemberJoinFabricChannelResponse.new
             model.deserialize(response['Response'])
             model
           else

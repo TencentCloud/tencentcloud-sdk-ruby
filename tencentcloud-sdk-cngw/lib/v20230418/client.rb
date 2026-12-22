@@ -249,6 +249,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建指定网关实例的 AUTO 路由推荐。
+
+        # @param request: Request instance for CreateAIGWLLMAutoRouteRecommendation.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::CreateAIGWLLMAutoRouteRecommendationRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::CreateAIGWLLMAutoRouteRecommendationResponse`
+        def CreateAIGWLLMAutoRouteRecommendation(request)
+          body = send_request('CreateAIGWLLMAutoRouteRecommendation', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateAIGWLLMAutoRouteRecommendationResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建AI网关模型访问组。
 
         # @param request: Request instance for CreateAIGWMAG.
@@ -578,6 +602,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteAIGWCustomGuardrailPolicyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除指定网关实例下的自定义模型。
+
+        # @param request: Request instance for DeleteAIGWLLMCustomModel.
+        # @type request: :class:`Tencentcloud::cngw::V20230418::DeleteAIGWLLMCustomModelRequest`
+        # @rtype: :class:`Tencentcloud::cngw::V20230418::DeleteAIGWLLMCustomModelResponse`
+        def DeleteAIGWLLMCustomModel(request)
+          body = send_request('DeleteAIGWLLMCustomModel', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteAIGWLLMCustomModelResponse.new
             model.deserialize(response['Response'])
             model
           else

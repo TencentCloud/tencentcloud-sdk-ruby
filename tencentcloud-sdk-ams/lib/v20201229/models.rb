@@ -488,31 +488,31 @@ module TencentCloud
 
       # CreateAudioModerationSyncTask请求参数结构体
       class CreateAudioModerationSyncTaskRequest < TencentCloud::Common::AbstractModel
-        # @param BizType: Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+        # @param BizType: <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
         # @type BizType: String
-        # @param DataId: 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+        # @param DataId: <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         # @type DataId: String
-        # @param FileFormat: 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+        # @param FileFormat: <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
         # @type FileFormat: String
-        # @param Name: 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+        # @param Name: <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         # @type Name: String
-        # @param FileContent: 数据Base64编码，短音频同步接口仅传入可音频内容；
-        # 支持范围：文件大小不能超过5M，时长不可超过60s；
-        # 支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+        # @param FileContent: <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
         # @type FileContent: String
-        # @param FileUrl: 音频资源访问链接，与FileContent参数必须二选一输入；
-        # 支持范围及格式：同FileContent；
+        # @param FileUrl: <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
         # @type FileUrl: String
+        # @param BizTag: <p>业务自定的业务Tag</p>
+        # @type BizTag: String
 
-        attr_accessor :BizType, :DataId, :FileFormat, :Name, :FileContent, :FileUrl
+        attr_accessor :BizType, :DataId, :FileFormat, :Name, :FileContent, :FileUrl, :BizTag
 
-        def initialize(biztype=nil, dataid=nil, fileformat=nil, name=nil, filecontent=nil, fileurl=nil)
+        def initialize(biztype=nil, dataid=nil, fileformat=nil, name=nil, filecontent=nil, fileurl=nil, biztag=nil)
           @BizType = biztype
           @DataId = dataid
           @FileFormat = fileformat
           @Name = name
           @FileContent = filecontent
           @FileUrl = fileurl
+          @BizTag = biztag
         end
 
         def deserialize(params)
@@ -522,63 +522,50 @@ module TencentCloud
           @Name = params['Name']
           @FileContent = params['FileContent']
           @FileUrl = params['FileUrl']
+          @BizTag = params['BizTag']
         end
       end
 
       # CreateAudioModerationSyncTask返回参数结构体
       class CreateAudioModerationSyncTaskResponse < TencentCloud::Common::AbstractModel
-        # @param DataId: 请求接口时传入的数据标识
+        # @param DataId: <p>请求接口时传入的数据标识</p>
         # @type DataId: String
-        # @param Name: 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param Name: <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         # @type Name: String
-        # @param BizType: Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+        # @param BizType: <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
         # @type BizType: String
-        # @param Suggestion: 智能审核服务对于内容违规类型的等级，可选值：
-        # Pass 建议通过；
-        # Reveiw 建议复审；
-        # Block 建议屏蔽；
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param Suggestion: <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
         # @type Suggestion: String
-        # @param Label: 智能审核服务对于内容违规类型的判断，详见返回值列表
-        # 如：Label：Porn（色情）；
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param Label: <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
         # @type Label: String
-        # @param AsrText: 音频文本，备注：这里的文本最大只返回前1000个字符
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param AsrText: <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
         # @type AsrText: String
-        # @param TextResults: 音频中对话内容审核结果；
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param TextResults: <p>音频中对话内容审核结果；</p>
         # @type TextResults: Array
-        # @param MoanResults: 音频中低俗内容审核结果；
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param MoanResults: <p>音频中低俗内容审核结果；</p>
         # @type MoanResults: Array
-        # @param SubLabel: 该字段用于返回当前标签（Lable）下的二级标签。
-        # 注意：此字段可能返回null，表示取不到有效值。
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param SubLabel: <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
         # @type SubLabel: String
-        # @param LanguageResults: 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param LanguageResults: <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
         # @type LanguageResults: Array
-        # @param SpeakerResults: 音频中说话人识别返回结果；
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param SpeakerResults: <p>音频中说话人识别返回结果；</p>
         # @type SpeakerResults: Array
-        # @param RecognitionResults: 识别类标签结果信息列表
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param RecognitionResults: <p>识别类标签结果信息列表</p>
         # @type RecognitionResults: Array
-        # @param Duration: 识别音频时长，单位为毫秒；
-        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @param Duration: <p>识别音频时长，单位为毫秒；</p>
         # @type Duration: String
-        # @param HitFlag: 是否命中(0:否, 1: 是)
+        # @param HitFlag: <p>是否命中(0:否, 1: 是)</p>
         # @type HitFlag: Integer
-        # @param Score: 得分
+        # @param Score: <p>得分</p>
         # @type Score: Integer
+        # @param SubTag: <p>三级标签</p>
+        # @type SubTag: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :DataId, :Name, :BizType, :Suggestion, :Label, :AsrText, :TextResults, :MoanResults, :SubLabel, :LanguageResults, :SpeakerResults, :RecognitionResults, :Duration, :HitFlag, :Score, :RequestId
+        attr_accessor :DataId, :Name, :BizType, :Suggestion, :Label, :AsrText, :TextResults, :MoanResults, :SubLabel, :LanguageResults, :SpeakerResults, :RecognitionResults, :Duration, :HitFlag, :Score, :SubTag, :RequestId
 
-        def initialize(dataid=nil, name=nil, biztype=nil, suggestion=nil, label=nil, asrtext=nil, textresults=nil, moanresults=nil, sublabel=nil, languageresults=nil, speakerresults=nil, recognitionresults=nil, duration=nil, hitflag=nil, score=nil, requestid=nil)
+        def initialize(dataid=nil, name=nil, biztype=nil, suggestion=nil, label=nil, asrtext=nil, textresults=nil, moanresults=nil, sublabel=nil, languageresults=nil, speakerresults=nil, recognitionresults=nil, duration=nil, hitflag=nil, score=nil, subtag=nil, requestid=nil)
           @DataId = dataid
           @Name = name
           @BizType = biztype
@@ -594,6 +581,7 @@ module TencentCloud
           @Duration = duration
           @HitFlag = hitflag
           @Score = score
+          @SubTag = subtag
           @RequestId = requestid
         end
 
@@ -648,35 +636,38 @@ module TencentCloud
           @Duration = params['Duration']
           @HitFlag = params['HitFlag']
           @Score = params['Score']
+          @SubTag = params['SubTag']
           @RequestId = params['RequestId']
         end
       end
 
       # CreateAudioModerationTask请求参数结构体
       class CreateAudioModerationTaskRequest < TencentCloud::Common::AbstractModel
-        # @param Tasks: 该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建**10个任务**。
+        # @param Tasks: <p>该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建<strong>10个任务</strong>。</p>
         # @type Tasks: Array
-        # @param BizType: 该字段表示使用的策略的具体编号，该字段需要先在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中配置。
-        # 备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+        # @param BizType: <p>该字段表示使用的策略的具体编号，该字段需要先在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中配置。<br>备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
         # @type BizType: String
-        # @param Type: 该字段表示输入的音频审核类型，取值含：**AUDIO**（点播音频）、**LIVE_AUDIO**（直播音频）、**AUDIO_AIGC**（AI生成识别）三种，默认值为AUDIO。
+        # @param Type: <p>该字段表示输入的音频审核类型，取值含：<strong>AUDIO</strong>（点播音频）、<strong>LIVE_AUDIO</strong>（直播音频）、<strong>AUDIO_AIGC</strong>（AI生成识别）三种，默认值为AUDIO。</p>
         # @type Type: String
-        # @param Seed: 可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda)。
+        # @param Seed: <p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
         # @type Seed: String
-        # @param CallbackUrl: 接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1219/104000)。
+        # @param CallbackUrl: <p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1219/104000">回调配置说明</a>。</p>
         # @type CallbackUrl: String
-        # @param User: 该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+        # @param User: <p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
         # @type User: :class:`Tencentcloud::Ams.v20201229.models.User`
+        # @param BizTag: <p>业务自定义Tag</p>
+        # @type BizTag: String
 
-        attr_accessor :Tasks, :BizType, :Type, :Seed, :CallbackUrl, :User
+        attr_accessor :Tasks, :BizType, :Type, :Seed, :CallbackUrl, :User, :BizTag
 
-        def initialize(tasks=nil, biztype=nil, type=nil, seed=nil, callbackurl=nil, user=nil)
+        def initialize(tasks=nil, biztype=nil, type=nil, seed=nil, callbackurl=nil, user=nil, biztag=nil)
           @Tasks = tasks
           @BizType = biztype
           @Type = type
           @Seed = seed
           @CallbackUrl = callbackurl
           @User = user
+          @BizTag = biztag
         end
 
         def deserialize(params)
@@ -696,12 +687,13 @@ module TencentCloud
             @User = User.new
             @User.deserialize(params['User'])
           end
+          @BizTag = params['BizTag']
         end
       end
 
       # CreateAudioModerationTask返回参数结构体
       class CreateAudioModerationTaskResponse < TencentCloud::Common::AbstractModel
-        # @param Results: 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+        # @param Results: <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
         # @type Results: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -784,12 +776,14 @@ module TencentCloud
         # @type MediaInfo: :class:`Tencentcloud::Ams.v20201229.models.MediaInfo`
         # @param HitSnippetInfos: <p>命中信息</p>
         # @type HitSnippetInfos: Array
+        # @param BizTag: <p>业务自定义Tag</p>
+        # @type BizTag: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TaskId, :DataId, :BizType, :Name, :Status, :Type, :Suggestion, :Labels, :InputInfo, :AudioText, :AudioSegments, :ErrorType, :ErrorDescription, :CreatedAt, :UpdatedAt, :Label, :MediaInfo, :HitSnippetInfos, :RequestId
+        attr_accessor :TaskId, :DataId, :BizType, :Name, :Status, :Type, :Suggestion, :Labels, :InputInfo, :AudioText, :AudioSegments, :ErrorType, :ErrorDescription, :CreatedAt, :UpdatedAt, :Label, :MediaInfo, :HitSnippetInfos, :BizTag, :RequestId
 
-        def initialize(taskid=nil, dataid=nil, biztype=nil, name=nil, status=nil, type=nil, suggestion=nil, labels=nil, inputinfo=nil, audiotext=nil, audiosegments=nil, errortype=nil, errordescription=nil, createdat=nil, updatedat=nil, label=nil, mediainfo=nil, hitsnippetinfos=nil, requestid=nil)
+        def initialize(taskid=nil, dataid=nil, biztype=nil, name=nil, status=nil, type=nil, suggestion=nil, labels=nil, inputinfo=nil, audiotext=nil, audiosegments=nil, errortype=nil, errordescription=nil, createdat=nil, updatedat=nil, label=nil, mediainfo=nil, hitsnippetinfos=nil, biztag=nil, requestid=nil)
           @TaskId = taskid
           @DataId = dataid
           @BizType = biztype
@@ -808,6 +802,7 @@ module TencentCloud
           @Label = label
           @MediaInfo = mediainfo
           @HitSnippetInfos = hitsnippetinfos
+          @BizTag = biztag
           @RequestId = requestid
         end
 
@@ -857,6 +852,7 @@ module TencentCloud
               @HitSnippetInfos << hitsnippetinfos_tmp
             end
           end
+          @BizTag = params['BizTag']
           @RequestId = params['RequestId']
         end
       end
@@ -1685,6 +1681,31 @@ module TencentCloud
         # @type SendTime: String
 
         attr_accessor :Level, :Gender, :Age, :UserId, :Phone, :AccountType, :Nickname, :HeadUrl, :Desc, :RoomId, :GroupId, :GroupSize, :ReceiverId, :SendTime
+        extend Gem::Deprecate
+        deprecate :Level, :none, 2026, 12
+        deprecate :Level=, :none, 2026, 12
+        deprecate :Gender, :none, 2026, 12
+        deprecate :Gender=, :none, 2026, 12
+        deprecate :Age, :none, 2026, 12
+        deprecate :Age=, :none, 2026, 12
+        deprecate :Phone, :none, 2026, 12
+        deprecate :Phone=, :none, 2026, 12
+        deprecate :AccountType, :none, 2026, 12
+        deprecate :AccountType=, :none, 2026, 12
+        deprecate :Nickname, :none, 2026, 12
+        deprecate :Nickname=, :none, 2026, 12
+        deprecate :HeadUrl, :none, 2026, 12
+        deprecate :HeadUrl=, :none, 2026, 12
+        deprecate :Desc, :none, 2026, 12
+        deprecate :Desc=, :none, 2026, 12
+        deprecate :GroupId, :none, 2026, 12
+        deprecate :GroupId=, :none, 2026, 12
+        deprecate :GroupSize, :none, 2026, 12
+        deprecate :GroupSize=, :none, 2026, 12
+        deprecate :ReceiverId, :none, 2026, 12
+        deprecate :ReceiverId=, :none, 2026, 12
+        deprecate :SendTime, :none, 2026, 12
+        deprecate :SendTime=, :none, 2026, 12
 
         def initialize(level=nil, gender=nil, age=nil, userid=nil, phone=nil, accounttype=nil, nickname=nil, headurl=nil, desc=nil, roomid=nil, groupid=nil, groupsize=nil, receiverid=nil, sendtime=nil)
           @Level = level

@@ -3503,6 +3503,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 批量删除安全组
+
+        # @param request: Request instance for DeleteSecurityGroups.
+        # @type request: :class:`Tencentcloud::vpc::V20170312::DeleteSecurityGroupsRequest`
+        # @rtype: :class:`Tencentcloud::vpc::V20170312::DeleteSecurityGroupsResponse`
+        def DeleteSecurityGroups(request)
+          body = send_request('DeleteSecurityGroups', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteSecurityGroupsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口（DeleteServiceTemplate）用于删除协议端口模板。
         # >?本接口为异步接口，可调用 [DescribeVpcTaskResult](https://cloud.tencent.com/document/api/215/59037) 接口查询任务执行结果，待任务执行成功后再进行其他操作。
         # >

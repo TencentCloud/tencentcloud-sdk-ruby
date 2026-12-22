@@ -5656,10 +5656,14 @@ module TencentCloud
         # @type OrderBy: String
         # @param OrderByType: <p>排序方式，包括升序：asc，降序：desc，默认为desc。</p>
         # @type OrderByType: String
+        # @param TaskType: <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+        # @type TaskType: Array
+        # @param Status: <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+        # @type Status: Array
 
-        attr_accessor :TaskId, :DBInstanceId, :MinStartTime, :MaxStartTime, :Limit, :Offset, :OrderBy, :OrderByType
+        attr_accessor :TaskId, :DBInstanceId, :MinStartTime, :MaxStartTime, :Limit, :Offset, :OrderBy, :OrderByType, :TaskType, :Status
 
-        def initialize(taskid=nil, dbinstanceid=nil, minstarttime=nil, maxstarttime=nil, limit=nil, offset=nil, orderby=nil, orderbytype=nil)
+        def initialize(taskid=nil, dbinstanceid=nil, minstarttime=nil, maxstarttime=nil, limit=nil, offset=nil, orderby=nil, orderbytype=nil, tasktype=nil, status=nil)
           @TaskId = taskid
           @DBInstanceId = dbinstanceid
           @MinStartTime = minstarttime
@@ -5668,6 +5672,8 @@ module TencentCloud
           @Offset = offset
           @OrderBy = orderby
           @OrderByType = orderbytype
+          @TaskType = tasktype
+          @Status = status
         end
 
         def deserialize(params)
@@ -5679,6 +5685,8 @@ module TencentCloud
           @Offset = params['Offset']
           @OrderBy = params['OrderBy']
           @OrderByType = params['OrderByType']
+          @TaskType = params['TaskType']
+          @Status = params['Status']
         end
       end
 

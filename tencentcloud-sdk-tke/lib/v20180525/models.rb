@@ -995,10 +995,14 @@ module TencentCloud
         # @type ClusterCategory: String
         # @param SecurityModeConfig: <p>开启后会下发Gatekeeper和网络策略</p>
         # @type SecurityModeConfig: :class:`Tencentcloud::Tke.v20180525.models.SecurityModeConfig`
+        # @param MasterUSG: <p>集群核心安全组</p>
+        # @type MasterUSG: String
+        # @param ClbId: <p>负载均衡Id</p>
+        # @type ClbId: String
 
-        attr_accessor :ClusterId, :ClusterName, :ClusterDescription, :ClusterVersion, :ClusterOs, :ClusterType, :ClusterNetworkSettings, :ClusterNodeNum, :ProjectId, :TagSpecification, :ClusterStatus, :Property, :ClusterMaterNodeNum, :ImageId, :OsCustomizeType, :ContainerRuntime, :CreatedTime, :DeletionProtection, :EnableExternalNode, :ClusterLevel, :AutoUpgradeClusterLevel, :QGPUShareEnable, :RuntimeVersion, :ClusterEtcdNodeNum, :CdcId, :IsHighAvailability, :ClusterCategory, :SecurityModeConfig
+        attr_accessor :ClusterId, :ClusterName, :ClusterDescription, :ClusterVersion, :ClusterOs, :ClusterType, :ClusterNetworkSettings, :ClusterNodeNum, :ProjectId, :TagSpecification, :ClusterStatus, :Property, :ClusterMaterNodeNum, :ImageId, :OsCustomizeType, :ContainerRuntime, :CreatedTime, :DeletionProtection, :EnableExternalNode, :ClusterLevel, :AutoUpgradeClusterLevel, :QGPUShareEnable, :RuntimeVersion, :ClusterEtcdNodeNum, :CdcId, :IsHighAvailability, :ClusterCategory, :SecurityModeConfig, :MasterUSG, :ClbId
 
-        def initialize(clusterid=nil, clustername=nil, clusterdescription=nil, clusterversion=nil, clusteros=nil, clustertype=nil, clusternetworksettings=nil, clusternodenum=nil, projectid=nil, tagspecification=nil, clusterstatus=nil, property=nil, clustermaternodenum=nil, imageid=nil, oscustomizetype=nil, containerruntime=nil, createdtime=nil, deletionprotection=nil, enableexternalnode=nil, clusterlevel=nil, autoupgradeclusterlevel=nil, qgpushareenable=nil, runtimeversion=nil, clusteretcdnodenum=nil, cdcid=nil, ishighavailability=nil, clustercategory=nil, securitymodeconfig=nil)
+        def initialize(clusterid=nil, clustername=nil, clusterdescription=nil, clusterversion=nil, clusteros=nil, clustertype=nil, clusternetworksettings=nil, clusternodenum=nil, projectid=nil, tagspecification=nil, clusterstatus=nil, property=nil, clustermaternodenum=nil, imageid=nil, oscustomizetype=nil, containerruntime=nil, createdtime=nil, deletionprotection=nil, enableexternalnode=nil, clusterlevel=nil, autoupgradeclusterlevel=nil, qgpushareenable=nil, runtimeversion=nil, clusteretcdnodenum=nil, cdcid=nil, ishighavailability=nil, clustercategory=nil, securitymodeconfig=nil, masterusg=nil, clbid=nil)
           @ClusterId = clusterid
           @ClusterName = clustername
           @ClusterDescription = clusterdescription
@@ -1027,6 +1031,8 @@ module TencentCloud
           @IsHighAvailability = ishighavailability
           @ClusterCategory = clustercategory
           @SecurityModeConfig = securitymodeconfig
+          @MasterUSG = masterusg
+          @ClbId = clbid
         end
 
         def deserialize(params)
@@ -1071,6 +1077,8 @@ module TencentCloud
             @SecurityModeConfig = SecurityModeConfig.new
             @SecurityModeConfig.deserialize(params['SecurityModeConfig'])
           end
+          @MasterUSG = params['MasterUSG']
+          @ClbId = params['ClbId']
         end
       end
 

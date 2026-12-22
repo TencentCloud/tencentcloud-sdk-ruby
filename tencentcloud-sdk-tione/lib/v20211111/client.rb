@@ -104,6 +104,128 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建纳管预检查任务
+
+        # @param request: Request instance for CreateBillingInstanceSemiCheckTask.
+        # @type request: :class:`Tencentcloud::tione::V20211111::CreateBillingInstanceSemiCheckTaskRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::CreateBillingInstanceSemiCheckTaskResponse`
+        def CreateBillingInstanceSemiCheckTask(request)
+          body = send_request('CreateBillingInstanceSemiCheckTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateBillingInstanceSemiCheckTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建按量计费的资源组纳管节点
+
+        # @param request: Request instance for CreateBillingPostpaidSWInstances.
+        # @type request: :class:`Tencentcloud::tione::V20211111::CreateBillingPostpaidSWInstancesRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::CreateBillingPostpaidSWInstancesResponse`
+        def CreateBillingPostpaidSWInstances(request)
+          body = send_request('CreateBillingPostpaidSWInstances', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateBillingPostpaidSWInstancesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建资源组
+
+        # @param request: Request instance for CreateBillingResourceGroup.
+        # @type request: :class:`Tencentcloud::tione::V20211111::CreateBillingResourceGroupRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::CreateBillingResourceGroupResponse`
+        def CreateBillingResourceGroup(request)
+          body = send_request('CreateBillingResourceGroup', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateBillingResourceGroupResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 真实下单购买节点请至控制台！
+        # 此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+        # 支持场景(资源组添加节点);
+
+        # @param request: Request instance for CreateBillingResourceInstance.
+        # @type request: :class:`Tencentcloud::tione::V20211111::CreateBillingResourceInstanceRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::CreateBillingResourceInstanceResponse`
+        def CreateBillingResourceInstance(request)
+          body = send_request('CreateBillingResourceInstance', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateBillingResourceInstanceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建资源组节点健康检测任务
+
+        # @param request: Request instance for CreateBillingResourceInstanceHealthCheckTask.
+        # @type request: :class:`Tencentcloud::tione::V20211111::CreateBillingResourceInstanceHealthCheckTaskRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::CreateBillingResourceInstanceHealthCheckTaskResponse`
+        def CreateBillingResourceInstanceHealthCheckTask(request)
+          body = send_request('CreateBillingResourceInstanceHealthCheckTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateBillingResourceInstanceHealthCheckTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建数据源
 
         # @param request: Request instance for CreateDataSource.
@@ -1330,6 +1452,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取可纳管实例
+
+        # @param request: Request instance for DescribeAvailableSWInstances.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DescribeAvailableSWInstancesRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DescribeAvailableSWInstancesResponse`
+        def DescribeAvailableSWInstances(request)
+          body = send_request('DescribeAvailableSWInstances', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAvailableSWInstancesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
 
         # @param request: Request instance for DescribeBaselineComparisonData.
@@ -1402,6 +1548,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取有权限的资源组
+
+        # @param request: Request instance for DescribeBillingPermissionResourceGroups.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DescribeBillingPermissionResourceGroupsRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DescribeBillingPermissionResourceGroupsResponse`
+        def DescribeBillingPermissionResourceGroups(request)
+          body = send_request('DescribeBillingPermissionResourceGroups', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeBillingPermissionResourceGroupsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询资源组节点列表
 
         # @param request: Request instance for DescribeBillingResourceGroup.
@@ -1450,6 +1620,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询资源组运行中的任务
+
+        # @param request: Request instance for DescribeBillingResourceGroupRunningJobs.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DescribeBillingResourceGroupRunningJobsRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DescribeBillingResourceGroupRunningJobsResponse`
+        def DescribeBillingResourceGroupRunningJobs(request)
+          body = send_request('DescribeBillingResourceGroupRunningJobs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeBillingResourceGroupRunningJobsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询资源组列表
 
         # @param request: Request instance for DescribeBillingResourceGroups.
@@ -1484,6 +1678,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeBillingResourceInstanceRunningJobsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询资源组节点状态统计
+
+        # @param request: Request instance for DescribeBillingResourceInstanceStatusStatistic.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DescribeBillingResourceInstanceStatusStatisticRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DescribeBillingResourceInstanceStatusStatisticResponse`
+        def DescribeBillingResourceInstanceStatusStatistic(request)
+          body = send_request('DescribeBillingResourceInstanceStatusStatistic', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeBillingResourceInstanceStatusStatisticResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1556,6 +1774,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeBuildInImagesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+
+        # @param request: Request instance for DescribeCVMSemiPrecheck.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DescribeCVMSemiPrecheckRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DescribeCVMSemiPrecheckResponse`
+        def DescribeCVMSemiPrecheck(request)
+          body = send_request('DescribeCVMSemiPrecheck', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCVMSemiPrecheckResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -3983,6 +4225,222 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 更新资源组名称以及标签绑定
+
+        # @param request: Request instance for ModifyBillingResourceGroup.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupResponse`
+        def ModifyBillingResourceGroup(request)
+          body = send_request('ModifyBillingResourceGroup', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改资源组关联的工作空间列表
+
+        # @param request: Request instance for ModifyBillingResourceGroupAttachedWorkspaces.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupAttachedWorkspacesRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupAttachedWorkspacesResponse`
+        def ModifyBillingResourceGroupAttachedWorkspaces(request)
+          body = send_request('ModifyBillingResourceGroupAttachedWorkspaces', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupAttachedWorkspacesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新第三方资源组独立容器网络配置
+
+        # @param request: Request instance for ModifyBillingResourceGroupContainerNetwork.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupContainerNetworkRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupContainerNetworkResponse`
+        def ModifyBillingResourceGroupContainerNetwork(request)
+          body = send_request('ModifyBillingResourceGroupContainerNetwork', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupContainerNetworkResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新资源组可用模块
+
+        # @param request: Request instance for ModifyBillingResourceGroupEnableModels.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupEnableModelsRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupEnableModelsResponse`
+        def ModifyBillingResourceGroupEnableModels(request)
+          body = send_request('ModifyBillingResourceGroupEnableModels', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupEnableModelsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新是否热备资源组
+
+        # @param request: Request instance for ModifyBillingResourceGroupHotBackup.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupHotBackupRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupHotBackupResponse`
+        def ModifyBillingResourceGroupHotBackup(request)
+          body = send_request('ModifyBillingResourceGroupHotBackup', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupHotBackupResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新资源组预设资源
+
+        # @param request: Request instance for ModifyBillingResourceGroupPresetResource.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupPresetResourceRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupPresetResourceResponse`
+        def ModifyBillingResourceGroupPresetResource(request)
+          body = send_request('ModifyBillingResourceGroupPresetResource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupPresetResourceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改资源组配额
+
+        # @param request: Request instance for ModifyBillingResourceGroupQuota.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupQuotaRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupQuotaResponse`
+        def ModifyBillingResourceGroupQuota(request)
+          body = send_request('ModifyBillingResourceGroupQuota', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupQuotaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 更新资源组资源出借范围、调度策略、回收策略
+
+        # @param request: Request instance for ModifyBillingResourceGroupScheduleStrategy.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupScheduleStrategyRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupScheduleStrategyResponse`
+        def ModifyBillingResourceGroupScheduleStrategy(request)
+          body = send_request('ModifyBillingResourceGroupScheduleStrategy', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupScheduleStrategyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改资源组空间内编辑开关
+
+        # @param request: Request instance for ModifyBillingResourceGroupSpaceEditEnabled.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupSpaceEditEnabledRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ModifyBillingResourceGroupSpaceEditEnabledResponse`
+        def ModifyBillingResourceGroupSpaceEditEnabled(request)
+          body = send_request('ModifyBillingResourceGroupSpaceEditEnabled', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyBillingResourceGroupSpaceEditEnabledResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
 
         # @param request: Request instance for ModifyEvaluationModelInfo.
@@ -4569,6 +5027,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = PushTrainingMetricsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 释放按量计费的纳管节点
+
+        # @param request: Request instance for ReleaseBillingPostpaidSWInstances.
+        # @type request: :class:`Tencentcloud::tione::V20211111::ReleaseBillingPostpaidSWInstancesRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::ReleaseBillingPostpaidSWInstancesResponse`
+        def ReleaseBillingPostpaidSWInstances(request)
+          body = send_request('ReleaseBillingPostpaidSWInstances', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ReleaseBillingPostpaidSWInstancesResponse.new
             model.deserialize(response['Response'])
             model
           else

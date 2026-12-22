@@ -2814,6 +2814,57 @@ module TencentCloud
         end
       end
 
+      # CreateSystemMaintenanceTime请求参数结构体
+      class CreateSystemMaintenanceTimeRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>ckafka集群实例Id</p>
+        # @type InstanceId: String
+        # @param Duration: <p>持续维护时长，1-24小时</p>
+        # @type Duration: Integer
+        # @param Week: <p>维护时长，第一位表示周一，0表示不维护，1表示维护</p>
+        # @type Week: Array
+        # @param StartTime: <p>每天维护窗口打开时间</p>
+        # @type StartTime: String
+
+        attr_accessor :InstanceId, :Duration, :Week, :StartTime
+
+        def initialize(instanceid=nil, duration=nil, week=nil, starttime=nil)
+          @InstanceId = instanceid
+          @Duration = duration
+          @Week = week
+          @StartTime = starttime
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @Duration = params['Duration']
+          @Week = params['Week']
+          @StartTime = params['StartTime']
+        end
+      end
+
+      # CreateSystemMaintenanceTime返回参数结构体
+      class CreateSystemMaintenanceTimeResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>返回结果集</p>
+        # @type Result: :class:`Tencentcloud::Ckafka.v20190819.models.JgwOperateResponse`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = JgwOperateResponse.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateThrottleRule请求参数结构体
       class CreateThrottleRuleRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>实例Id</p>

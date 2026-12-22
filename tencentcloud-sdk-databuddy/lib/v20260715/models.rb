@@ -2667,15 +2667,15 @@ module TencentCloud
         # @type WorkspaceId: String
         # @param Name: <p>任务名称，最大 256 字符</p>
         # @type Name: String
-        # @param Prompt: <p>任务提示词</p>
-        # @type Prompt: String
         # @param Schedule: <p>六段 cron 表达式</p>
         # @type Schedule: String
         # @param SessionType: <p>会话类型：1=数据分析，2=数据工程</p>
         # @type SessionType: Integer
         # @param ScheduleType: <p>调度类型：1=每天，2=间隔，3=单次</p>
         # @type ScheduleType: Integer
-        # @param AnalysisSpaceId: <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+        # @param Prompt: <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+        # @type Prompt: String
+        # @param AnalysisSpaceId: <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
         # @type AnalysisSpaceId: String
         # @param SkillIds: <p>技能 ID 列表（通过listCustomSkills接口获取）</p>
         # @type SkillIds: String
@@ -2689,16 +2689,26 @@ module TencentCloud
         # @type MCPIds: String
         # @param Files: <p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
         # @type Files: Array
+        # @param Timezone: <p>标准时区，如 <code>Asia/Shanghai</code></p>
+        # @type Timezone: String
+        # @param AlarmEnabled: <p>是否开启失败告警</p>
+        # @type AlarmEnabled: Boolean
+        # @param AlarmChannels: <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+        # @type AlarmChannels: String
+        # @param Prompts: <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+        # @type Prompts: Array
+        # @param Tags: <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+        # @type Tags: String
 
-        attr_accessor :WorkspaceId, :Name, :Prompt, :Schedule, :SessionType, :ScheduleType, :AnalysisSpaceId, :SkillIds, :ModelId, :StartTime, :EndTime, :MCPIds, :Files
+        attr_accessor :WorkspaceId, :Name, :Schedule, :SessionType, :ScheduleType, :Prompt, :AnalysisSpaceId, :SkillIds, :ModelId, :StartTime, :EndTime, :MCPIds, :Files, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :Tags
 
-        def initialize(workspaceid=nil, name=nil, prompt=nil, schedule=nil, sessiontype=nil, scheduletype=nil, analysisspaceid=nil, skillids=nil, modelid=nil, starttime=nil, endtime=nil, mcpids=nil, files=nil)
+        def initialize(workspaceid=nil, name=nil, schedule=nil, sessiontype=nil, scheduletype=nil, prompt=nil, analysisspaceid=nil, skillids=nil, modelid=nil, starttime=nil, endtime=nil, mcpids=nil, files=nil, timezone=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, tags=nil)
           @WorkspaceId = workspaceid
           @Name = name
-          @Prompt = prompt
           @Schedule = schedule
           @SessionType = sessiontype
           @ScheduleType = scheduletype
+          @Prompt = prompt
           @AnalysisSpaceId = analysisspaceid
           @SkillIds = skillids
           @ModelId = modelid
@@ -2706,15 +2716,20 @@ module TencentCloud
           @EndTime = endtime
           @MCPIds = mcpids
           @Files = files
+          @Timezone = timezone
+          @AlarmEnabled = alarmenabled
+          @AlarmChannels = alarmchannels
+          @Prompts = prompts
+          @Tags = tags
         end
 
         def deserialize(params)
           @WorkspaceId = params['WorkspaceId']
           @Name = params['Name']
-          @Prompt = params['Prompt']
           @Schedule = params['Schedule']
           @SessionType = params['SessionType']
           @ScheduleType = params['ScheduleType']
+          @Prompt = params['Prompt']
           @AnalysisSpaceId = params['AnalysisSpaceId']
           @SkillIds = params['SkillIds']
           @ModelId = params['ModelId']
@@ -2729,6 +2744,18 @@ module TencentCloud
               @Files << scheduledtaskfile_tmp
             end
           end
+          @Timezone = params['Timezone']
+          @AlarmEnabled = params['AlarmEnabled']
+          @AlarmChannels = params['AlarmChannels']
+          unless params['Prompts'].nil?
+            @Prompts = []
+            params['Prompts'].each do |i|
+              scheduledtaskpromptblock_tmp = ScheduledTaskPromptBlock.new
+              scheduledtaskpromptblock_tmp.deserialize(i)
+              @Prompts << scheduledtaskpromptblock_tmp
+            end
+          end
+          @Tags = params['Tags']
         end
       end
 
@@ -10331,14 +10358,20 @@ module TencentCloud
         # @type SnapshotId: String
         # @param Items: 存储位置 + 订阅平铺列表（与 Locations 同序同长，前端优先使用本字段）；订阅状态判断：FileEventSubscription 非空即已开启
         # @type Items: Array
+        # @param PageNumber: 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1
+        # @type PageNumber: Integer
+        # @param PageSize: 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10
+        # @type PageSize: Integer
 
-        attr_accessor :Locations, :TotalCount, :SnapshotId, :Items
+        attr_accessor :Locations, :TotalCount, :SnapshotId, :Items, :PageNumber, :PageSize
 
-        def initialize(locations=nil, totalcount=nil, snapshotid=nil, items=nil)
+        def initialize(locations=nil, totalcount=nil, snapshotid=nil, items=nil, pagenumber=nil, pagesize=nil)
           @Locations = locations
           @TotalCount = totalcount
           @SnapshotId = snapshotid
           @Items = items
+          @PageNumber = pagenumber
+          @PageSize = pagesize
         end
 
         def deserialize(params)
@@ -10360,6 +10393,8 @@ module TencentCloud
               @Items << listlocationitem_tmp
             end
           end
+          @PageNumber = params['PageNumber']
+          @PageSize = params['PageSize']
         end
       end
 
@@ -13120,27 +13155,27 @@ module TencentCloud
 
       # 模型版本信息
       class ModelVersionInfo < TencentCloud::Common::AbstractModel
-        # @param Version: 版本号
+        # @param Version: <p>版本号</p>
         # @type Version: String
-        # @param Uri: 模型版本uri
+        # @param Uri: <p>模型版本uri</p>
         # @type Uri: String
-        # @param Comment: 描述信息
+        # @param Comment: <p>描述信息</p>
         # @type Comment: String
-        # @param Properties: 扩展参数
+        # @param Properties: <p>扩展参数</p>
         # @type Properties: Array
-        # @param Aliases: 别名
+        # @param Aliases: <p>别名</p>
         # @type Aliases: Array
-        # @param Audit: 审计信息
+        # @param Audit: <p>审计信息</p>
         # @type Audit: :class:`Tencentcloud::Databuddy.v20260715.models.Audit`
-        # @param CatalogName: Catalog Name
+        # @param CatalogName: <p>数据目录名</p>
         # @type CatalogName: String
-        # @param SchemaName: Schema Name
+        # @param SchemaName: <p>Schema名</p>
         # @type SchemaName: String
-        # @param ModelName: Model Name
+        # @param ModelName: <p>模型名字</p>
         # @type ModelName: String
-        # @param Tags: 标签列表
+        # @param Tags: <p>标签列表</p>
         # @type Tags: Array
-        # @param AssetGuid: 资产全局唯一ID
+        # @param AssetGuid: <p>资产全局唯一ID</p>
         # @type AssetGuid: String
 
         attr_accessor :Version, :Uri, :Comment, :Properties, :Aliases, :Audit, :CatalogName, :SchemaName, :ModelName, :Tags, :AssetGuid
@@ -15062,10 +15097,20 @@ module TencentCloud
         # @type UpdateUserUin: String
         # @param MCPIds: <p>mcpId列表（逗号分隔）</p>
         # @type MCPIds: String
+        # @param Timezone: <p>标准时区</p>
+        # @type Timezone: String
+        # @param AlarmEnabled: <p>失败告警开关</p>
+        # @type AlarmEnabled: Boolean
+        # @param AlarmChannels: <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+        # @type AlarmChannels: String
+        # @param Prompts: 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）
+        # @type Prompts: Array
+        # @param Tags: <p>任务标签，英文逗号分隔；无标签时为空。</p>
+        # @type Tags: String
 
-        attr_accessor :ScheduledTaskId, :Name, :Prompt, :Schedule, :Status, :SessionType, :AnalysisSpaceId, :WorkspaceId, :CreateUserUin, :CreateTime, :ModifyTime, :StartTime, :EndTime, :SkillIds, :ModelId, :ScheduleType, :UpdateUserUin, :MCPIds
+        attr_accessor :ScheduledTaskId, :Name, :Prompt, :Schedule, :Status, :SessionType, :AnalysisSpaceId, :WorkspaceId, :CreateUserUin, :CreateTime, :ModifyTime, :StartTime, :EndTime, :SkillIds, :ModelId, :ScheduleType, :UpdateUserUin, :MCPIds, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :Tags
 
-        def initialize(scheduledtaskid=nil, name=nil, prompt=nil, schedule=nil, status=nil, sessiontype=nil, analysisspaceid=nil, workspaceid=nil, createuseruin=nil, createtime=nil, modifytime=nil, starttime=nil, endtime=nil, skillids=nil, modelid=nil, scheduletype=nil, updateuseruin=nil, mcpids=nil)
+        def initialize(scheduledtaskid=nil, name=nil, prompt=nil, schedule=nil, status=nil, sessiontype=nil, analysisspaceid=nil, workspaceid=nil, createuseruin=nil, createtime=nil, modifytime=nil, starttime=nil, endtime=nil, skillids=nil, modelid=nil, scheduletype=nil, updateuseruin=nil, mcpids=nil, timezone=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, tags=nil)
           @ScheduledTaskId = scheduledtaskid
           @Name = name
           @Prompt = prompt
@@ -15084,6 +15129,11 @@ module TencentCloud
           @ScheduleType = scheduletype
           @UpdateUserUin = updateuseruin
           @MCPIds = mcpids
+          @Timezone = timezone
+          @AlarmEnabled = alarmenabled
+          @AlarmChannels = alarmchannels
+          @Prompts = prompts
+          @Tags = tags
         end
 
         def deserialize(params)
@@ -15105,6 +15155,18 @@ module TencentCloud
           @ScheduleType = params['ScheduleType']
           @UpdateUserUin = params['UpdateUserUin']
           @MCPIds = params['MCPIds']
+          @Timezone = params['Timezone']
+          @AlarmEnabled = params['AlarmEnabled']
+          @AlarmChannels = params['AlarmChannels']
+          unless params['Prompts'].nil?
+            @Prompts = []
+            params['Prompts'].each do |i|
+              scheduledtaskpromptblock_tmp = ScheduledTaskPromptBlock.new
+              scheduledtaskpromptblock_tmp.deserialize(i)
+              @Prompts << scheduledtaskpromptblock_tmp
+            end
+          end
+          @Tags = params['Tags']
         end
       end
 
@@ -15129,6 +15191,58 @@ module TencentCloud
           @FileId = params['FileId']
           @Name = params['Name']
           @CosUrl = params['CosUrl']
+        end
+      end
+
+      # 定时任务结构化提示词块（与 ChatDataClaw prompt[] 对齐）：文件类块的临时签名 URL 不可持久化，后端按 Name 与 Files 匹配存稳定引用、执行时现签
+      class ScheduledTaskPromptBlock < TencentCloud::Common::AbstractModel
+        # @param Type: 块类型：text / resource_link / image / resource（与对话 ChatDataClaw 一致；选表/选指标块暂不支持）
+        # @type Type: String
+        # @param Text: 文本内容（type=text 时必填非空）
+        # @type Text: String
+        # @param Uri: 资源 URI（resource_link 块必填；为临时签名 URL，后端按 Name 与 Files 匹配转存稳定引用、执行时现签；纯外链原样存储，失效风险由调用方自担）
+        # @type Uri: String
+        # @param Name: 资源名（原始文件名；resource_link/image 块与 Files.Name 匹配的关键键）
+        # @type Name: String
+        # @param Title: 展示标题（可空）
+        # @type Title: String
+        # @param MimeType: MIME 类型
+        # @type MimeType: String
+        # @param MetaJson: 前端 _meta 扁平结构的 JSON 字符串透传（含 base64 内嵌图片等；后端不解析、原样存储与回放）
+        # @type MetaJson: String
+        # @param CatalogSource: <p>选表块服务端字段：Catalog 来源（仅 uri=databuddy://table/... 有意义；仅供后端绑定分析空间，不透传 ACP）</p>
+        # @type CatalogSource: String
+        # @param ConnectionId: <p>选表块服务端字段：直连数据源连接 ID（与 CatalogSource 配套；仅供后端绑定分析空间，不透传 ACP）</p>
+        # @type ConnectionId: String
+        # @param ResourceId: <p>选指标块服务端字段：指标模型 ID（非表 uri 的 resource_link 块；仅供后端写入分析空间，不透传 ACP）</p>
+        # @type ResourceId: String
+
+        attr_accessor :Type, :Text, :Uri, :Name, :Title, :MimeType, :MetaJson, :CatalogSource, :ConnectionId, :ResourceId
+
+        def initialize(type=nil, text=nil, uri=nil, name=nil, title=nil, mimetype=nil, metajson=nil, catalogsource=nil, connectionid=nil, resourceid=nil)
+          @Type = type
+          @Text = text
+          @Uri = uri
+          @Name = name
+          @Title = title
+          @MimeType = mimetype
+          @MetaJson = metajson
+          @CatalogSource = catalogsource
+          @ConnectionId = connectionid
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Text = params['Text']
+          @Uri = params['Uri']
+          @Name = params['Name']
+          @Title = params['Title']
+          @MimeType = params['MimeType']
+          @MetaJson = params['MetaJson']
+          @CatalogSource = params['CatalogSource']
+          @ConnectionId = params['ConnectionId']
+          @ResourceId = params['ResourceId']
         end
       end
 
@@ -18466,13 +18580,28 @@ module TencentCloud
         # @type ScheduledTaskId: String
         # @param Files: <p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
         # @type Files: Array
+        # @param Timezone: <p>标准时区</p>
+        # @type Timezone: String
+        # @param AlarmEnabled: <p>失败告警开关</p>
+        # @type AlarmEnabled: Boolean
+        # @param AlarmChannels: <p>告警渠道</p>
+        # @type AlarmChannels: String
+        # @param Prompts: <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+        # @type Prompts: Array
+        # @param AnalysisSpaceId: <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+        # @type AnalysisSpaceId: String
 
-        attr_accessor :WorkspaceId, :ScheduledTaskId, :Files
+        attr_accessor :WorkspaceId, :ScheduledTaskId, :Files, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :AnalysisSpaceId
 
-        def initialize(workspaceid=nil, scheduledtaskid=nil, files=nil)
+        def initialize(workspaceid=nil, scheduledtaskid=nil, files=nil, timezone=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, analysisspaceid=nil)
           @WorkspaceId = workspaceid
           @ScheduledTaskId = scheduledtaskid
           @Files = files
+          @Timezone = timezone
+          @AlarmEnabled = alarmenabled
+          @AlarmChannels = alarmchannels
+          @Prompts = prompts
+          @AnalysisSpaceId = analysisspaceid
         end
 
         def deserialize(params)
@@ -18486,6 +18615,18 @@ module TencentCloud
               @Files << scheduledtaskfile_tmp
             end
           end
+          @Timezone = params['Timezone']
+          @AlarmEnabled = params['AlarmEnabled']
+          @AlarmChannels = params['AlarmChannels']
+          unless params['Prompts'].nil?
+            @Prompts = []
+            params['Prompts'].each do |i|
+              scheduledtaskpromptblock_tmp = ScheduledTaskPromptBlock.new
+              scheduledtaskpromptblock_tmp.deserialize(i)
+              @Prompts << scheduledtaskpromptblock_tmp
+            end
+          end
+          @AnalysisSpaceId = params['AnalysisSpaceId']
         end
       end
 

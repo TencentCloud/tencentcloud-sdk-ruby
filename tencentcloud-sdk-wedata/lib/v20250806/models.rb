@@ -3341,16 +3341,18 @@ module TencentCloud
         # @type TriggerWorkflowRunConfiguration: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRunConfig`
         # @param SchedulerStatus: <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
         # @type SchedulerStatus: String
-        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER 、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li></ul>
+        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER 、持续运行：CONTINUE_RUN、 文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         # @type TriggerMode: String
         # @param ExecuteUserUin: <p>运行账号ID</p>
         # @type ExecuteUserUin: String
         # @param WorkflowLabels: <p>工作流标签列表。可按ID或名称传，标签需在数据资产中已存在；同一标签Key只能选一个Value。标签写入失败时工作流创建会回滚</p>
         # @type WorkflowLabels: Array
+        # @param RetryConfig: <p>工作流级统一重试模式</p>
+        # @type RetryConfig: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRetryConfig`
 
-        attr_accessor :ProjectId, :WorkflowName, :ParentFolderPath, :WorkflowDesc, :OwnerUin, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :BundleId, :BundleInfo, :GeneralTaskParams, :TriggerWorkflowRunConfiguration, :SchedulerStatus, :TriggerMode, :ExecuteUserUin, :WorkflowLabels
+        attr_accessor :ProjectId, :WorkflowName, :ParentFolderPath, :WorkflowDesc, :OwnerUin, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :BundleId, :BundleInfo, :GeneralTaskParams, :TriggerWorkflowRunConfiguration, :SchedulerStatus, :TriggerMode, :ExecuteUserUin, :WorkflowLabels, :RetryConfig
 
-        def initialize(projectid=nil, workflowname=nil, parentfolderpath=nil, workflowdesc=nil, owneruin=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, triggerworkflowrunconfiguration=nil, schedulerstatus=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil)
+        def initialize(projectid=nil, workflowname=nil, parentfolderpath=nil, workflowdesc=nil, owneruin=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, triggerworkflowrunconfiguration=nil, schedulerstatus=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil, retryconfig=nil)
           @ProjectId = projectid
           @WorkflowName = workflowname
           @ParentFolderPath = parentfolderpath
@@ -3366,6 +3368,7 @@ module TencentCloud
           @TriggerMode = triggermode
           @ExecuteUserUin = executeuseruin
           @WorkflowLabels = workflowlabels
+          @RetryConfig = retryconfig
         end
 
         def deserialize(params)
@@ -3415,6 +3418,10 @@ module TencentCloud
               @WorkflowLabels << workflowlabel_tmp
             end
           end
+          unless params['RetryConfig'].nil?
+            @RetryConfig = WorkflowRetryConfig.new
+            @RetryConfig.deserialize(params['RetryConfig'])
+          end
         end
       end
 
@@ -3461,28 +3468,31 @@ module TencentCloud
 
       # CreateTriggerWorkflowRun请求参数结构体
       class CreateTriggerWorkflowRunRequest < TencentCloud::Common::AbstractModel
-        # @param ProjectId: 项目ID
+        # @param ProjectId: <p>项目ID</p>
         # @type ProjectId: String
-        # @param WorkflowId: 工作流ID
+        # @param WorkflowId: <p>工作流ID</p>
         # @type WorkflowId: String
-        # @param AdvancedParams: 自定义运行参数，如果为空或者null则使用工作流最新配置
+        # @param AdvancedParams: <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
         # @type AdvancedParams: Array
-        # @param TaskIds: 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+        # @param TaskIds: <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
         # @type TaskIds: Array
-        # @param SchedulingResourceGroupId: 指定的调度资源组id，为空默认原资源组
+        # @param SchedulingResourceGroupId: <p>指定的调度资源组id，为空默认原资源组</p>
         # @type SchedulingResourceGroupId: String
-        # @param IntegrationResourceGroupId: 指定的集成资源组id，为空默认原资源组
+        # @param IntegrationResourceGroupId: <p>指定的集成资源组id，为空默认原资源组</p>
         # @type IntegrationResourceGroupId: String
+        # @param ExecuteType: <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+        # @type ExecuteType: Integer
 
-        attr_accessor :ProjectId, :WorkflowId, :AdvancedParams, :TaskIds, :SchedulingResourceGroupId, :IntegrationResourceGroupId
+        attr_accessor :ProjectId, :WorkflowId, :AdvancedParams, :TaskIds, :SchedulingResourceGroupId, :IntegrationResourceGroupId, :ExecuteType
 
-        def initialize(projectid=nil, workflowid=nil, advancedparams=nil, taskids=nil, schedulingresourcegroupid=nil, integrationresourcegroupid=nil)
+        def initialize(projectid=nil, workflowid=nil, advancedparams=nil, taskids=nil, schedulingresourcegroupid=nil, integrationresourcegroupid=nil, executetype=nil)
           @ProjectId = projectid
           @WorkflowId = workflowid
           @AdvancedParams = advancedparams
           @TaskIds = taskids
           @SchedulingResourceGroupId = schedulingresourcegroupid
           @IntegrationResourceGroupId = integrationresourcegroupid
+          @ExecuteType = executetype
         end
 
         def deserialize(params)
@@ -3499,12 +3509,13 @@ module TencentCloud
           @TaskIds = params['TaskIds']
           @SchedulingResourceGroupId = params['SchedulingResourceGroupId']
           @IntegrationResourceGroupId = params['IntegrationResourceGroupId']
+          @ExecuteType = params['ExecuteType']
         end
       end
 
       # CreateTriggerWorkflowRun返回参数结构体
       class CreateTriggerWorkflowRunResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 操作结果信息
+        # @param Data: <p>操作结果信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Data: :class:`Tencentcloud::Wedata.v20250806.models.CreateTriggerWorkflowRunResult`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13326,10 +13337,14 @@ module TencentCloud
         # @type ModifyTime: Array
         # @param CreateTime: <p>创建时间区间 yyyy-MM-dd HH:mm:ss，需要在数组填入两个时间</p>
         # @type CreateTime: Array
+        # @param LabelKeyIds: <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+        # @type LabelKeyIds: Array
+        # @param LabelValueIds: <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+        # @type LabelValueIds: Array
 
-        attr_accessor :ProjectId, :PageNumber, :PageSize, :Keyword, :ParentFolderPath, :BundleId, :OwnerUin, :CreateUserUin, :ExecuteUserUin, :ModifyTime, :CreateTime
+        attr_accessor :ProjectId, :PageNumber, :PageSize, :Keyword, :ParentFolderPath, :BundleId, :OwnerUin, :CreateUserUin, :ExecuteUserUin, :ModifyTime, :CreateTime, :LabelKeyIds, :LabelValueIds
 
-        def initialize(projectid=nil, pagenumber=nil, pagesize=nil, keyword=nil, parentfolderpath=nil, bundleid=nil, owneruin=nil, createuseruin=nil, executeuseruin=nil, modifytime=nil, createtime=nil)
+        def initialize(projectid=nil, pagenumber=nil, pagesize=nil, keyword=nil, parentfolderpath=nil, bundleid=nil, owneruin=nil, createuseruin=nil, executeuseruin=nil, modifytime=nil, createtime=nil, labelkeyids=nil, labelvalueids=nil)
           @ProjectId = projectid
           @PageNumber = pagenumber
           @PageSize = pagesize
@@ -13341,6 +13356,8 @@ module TencentCloud
           @ExecuteUserUin = executeuseruin
           @ModifyTime = modifytime
           @CreateTime = createtime
+          @LabelKeyIds = labelkeyids
+          @LabelValueIds = labelvalueids
         end
 
         def deserialize(params)
@@ -13355,6 +13372,8 @@ module TencentCloud
           @ExecuteUserUin = params['ExecuteUserUin']
           @ModifyTime = params['ModifyTime']
           @CreateTime = params['CreateTime']
+          @LabelKeyIds = params['LabelKeyIds']
+          @LabelValueIds = params['LabelValueIds']
         end
       end
 
@@ -21868,7 +21887,7 @@ module TencentCloud
         # @param TriggerType: <p>触发类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TriggerType: String
-        # @param WaitTime: <p>等待时长，单位秒</p>
+        # @param WaitTime: <p>等待时长，单位毫秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WaitTime: String
         # @param ResourceGroup: <p>所属资源组</p>
@@ -22018,16 +22037,25 @@ module TencentCloud
         # @param ScheduleRunType: <p>调度执行类型</p><p>枚举值：</p><ul><li>0： 正常调度</li><li>1： 空跑调度</li><li>2： 用户驱动，手动触发</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ScheduleRunType: String
-        # @param Privilege: <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+        # @param Privilege: <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Privilege: String
         # @param TriggerTableUpdateRecords: <p>所属工作流运行中本次触发涉及的表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TriggerTableUpdateRecords: Array
+        # @param ServerlessResourceSpec: <p>Serverless 资源规格（CU）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServerlessResourceSpec: String
+        # @param ServerlessImageId: <p>Serverless 镜像 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServerlessImageId: String
+        # @param ServerlessImageName: <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ServerlessImageName: String
 
-        attr_accessor :ExecutionId, :ExecutionState, :ProjectId, :WorkflowId, :WorkflowExecutionId, :TaskId, :TaskType, :TaskVersionId, :TriggerType, :WaitTime, :ResourceGroup, :ErrorCode, :ExecuteUserUin, :CreaterUin, :JobId, :CreateTime, :ScheduleTime, :UpdateTime, :DependenceFinishedTime, :QueueStartTime, :PendingStartTime, :ExecutionStartTime, :ExecutionEndTime, :QueueCostTime, :ExecutionTime, :AllCostTime, :TimeZone, :DependOnList, :RunParams, :TaskTypeExtensions, :RetryTimes, :LeftCoordinate, :TopCoordinate, :ResourceGroupId, :ErrorCodeStr, :CreateUin, :IssueTime, :TaskName, :WorkflowName, :ExecuteUserName, :RerunTimes, :IsLatestExecution, :TaskExecutionState, :CycleType, :UserNameInCharge, :UserUinInCharge, :ResourceGroupName, :Timezone, :FolderId, :FolderName, :ProjectName, :TaskTypeId, :WorkflowParams, :SupportRerun, :WorkflowExecutionState, :ExecutionResult, :DependencyTriggerPolicy, :AssociatedEntityExist, :ScheduleRunType, :Privilege, :TriggerTableUpdateRecords
+        attr_accessor :ExecutionId, :ExecutionState, :ProjectId, :WorkflowId, :WorkflowExecutionId, :TaskId, :TaskType, :TaskVersionId, :TriggerType, :WaitTime, :ResourceGroup, :ErrorCode, :ExecuteUserUin, :CreaterUin, :JobId, :CreateTime, :ScheduleTime, :UpdateTime, :DependenceFinishedTime, :QueueStartTime, :PendingStartTime, :ExecutionStartTime, :ExecutionEndTime, :QueueCostTime, :ExecutionTime, :AllCostTime, :TimeZone, :DependOnList, :RunParams, :TaskTypeExtensions, :RetryTimes, :LeftCoordinate, :TopCoordinate, :ResourceGroupId, :ErrorCodeStr, :CreateUin, :IssueTime, :TaskName, :WorkflowName, :ExecuteUserName, :RerunTimes, :IsLatestExecution, :TaskExecutionState, :CycleType, :UserNameInCharge, :UserUinInCharge, :ResourceGroupName, :Timezone, :FolderId, :FolderName, :ProjectName, :TaskTypeId, :WorkflowParams, :SupportRerun, :WorkflowExecutionState, :ExecutionResult, :DependencyTriggerPolicy, :AssociatedEntityExist, :ScheduleRunType, :Privilege, :TriggerTableUpdateRecords, :ServerlessResourceSpec, :ServerlessImageId, :ServerlessImageName
 
-        def initialize(executionid=nil, executionstate=nil, projectid=nil, workflowid=nil, workflowexecutionid=nil, taskid=nil, tasktype=nil, taskversionid=nil, triggertype=nil, waittime=nil, resourcegroup=nil, errorcode=nil, executeuseruin=nil, createruin=nil, jobid=nil, createtime=nil, scheduletime=nil, updatetime=nil, dependencefinishedtime=nil, queuestarttime=nil, pendingstarttime=nil, executionstarttime=nil, executionendtime=nil, queuecosttime=nil, executiontime=nil, allcosttime=nil, timezone=nil, dependonlist=nil, runparams=nil, tasktypeextensions=nil, retrytimes=nil, leftcoordinate=nil, topcoordinate=nil, resourcegroupid=nil, errorcodestr=nil, createuin=nil, issuetime=nil, taskname=nil, workflowname=nil, executeusername=nil, reruntimes=nil, islatestexecution=nil, taskexecutionstate=nil, cycletype=nil, usernameincharge=nil, useruinincharge=nil, resourcegroupname=nil, timezone=nil, folderid=nil, foldername=nil, projectname=nil, tasktypeid=nil, workflowparams=nil, supportrerun=nil, workflowexecutionstate=nil, executionresult=nil, dependencytriggerpolicy=nil, associatedentityexist=nil, scheduleruntype=nil, privilege=nil, triggertableupdaterecords=nil)
+        def initialize(executionid=nil, executionstate=nil, projectid=nil, workflowid=nil, workflowexecutionid=nil, taskid=nil, tasktype=nil, taskversionid=nil, triggertype=nil, waittime=nil, resourcegroup=nil, errorcode=nil, executeuseruin=nil, createruin=nil, jobid=nil, createtime=nil, scheduletime=nil, updatetime=nil, dependencefinishedtime=nil, queuestarttime=nil, pendingstarttime=nil, executionstarttime=nil, executionendtime=nil, queuecosttime=nil, executiontime=nil, allcosttime=nil, timezone=nil, dependonlist=nil, runparams=nil, tasktypeextensions=nil, retrytimes=nil, leftcoordinate=nil, topcoordinate=nil, resourcegroupid=nil, errorcodestr=nil, createuin=nil, issuetime=nil, taskname=nil, workflowname=nil, executeusername=nil, reruntimes=nil, islatestexecution=nil, taskexecutionstate=nil, cycletype=nil, usernameincharge=nil, useruinincharge=nil, resourcegroupname=nil, timezone=nil, folderid=nil, foldername=nil, projectname=nil, tasktypeid=nil, workflowparams=nil, supportrerun=nil, workflowexecutionstate=nil, executionresult=nil, dependencytriggerpolicy=nil, associatedentityexist=nil, scheduleruntype=nil, privilege=nil, triggertableupdaterecords=nil, serverlessresourcespec=nil, serverlessimageid=nil, serverlessimagename=nil)
           @ExecutionId = executionid
           @ExecutionState = executionstate
           @ProjectId = projectid
@@ -22089,6 +22117,9 @@ module TencentCloud
           @ScheduleRunType = scheduleruntype
           @Privilege = privilege
           @TriggerTableUpdateRecords = triggertableupdaterecords
+          @ServerlessResourceSpec = serverlessresourcespec
+          @ServerlessImageId = serverlessimageid
+          @ServerlessImageName = serverlessimagename
         end
 
         def deserialize(params)
@@ -22160,6 +22191,9 @@ module TencentCloud
               @TriggerTableUpdateRecords << triggertableupdaterecord_tmp
             end
           end
+          @ServerlessResourceSpec = params['ServerlessResourceSpec']
+          @ServerlessImageId = params['ServerlessImageId']
+          @ServerlessImageName = params['ServerlessImageName']
         end
       end
 
@@ -22492,7 +22526,7 @@ module TencentCloud
         # @param TriggerWorkflowRunConfiguration: <p>工作流运行参数配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TriggerWorkflowRunConfiguration: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRunConfig`
-        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TriggerMode: String
         # @param ExecuteUserUin: <p>运行账号ID</p>
@@ -22501,10 +22535,13 @@ module TencentCloud
         # @param WorkflowLabels: <p>工作流标签列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WorkflowLabels: Array
+        # @param RetryConfig: <p>工作流级统一重试模式</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RetryConfig: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRetryConfig`
 
-        attr_accessor :WorkflowName, :OwnerUin, :CreateUserUin, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :WorkflowDesc, :Path, :BundleId, :BundleInfo, :GeneralTaskParams, :SchedulerStatus, :TriggerWorkflowRunConfiguration, :TriggerMode, :ExecuteUserUin, :WorkflowLabels
+        attr_accessor :WorkflowName, :OwnerUin, :CreateUserUin, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :WorkflowDesc, :Path, :BundleId, :BundleInfo, :GeneralTaskParams, :SchedulerStatus, :TriggerWorkflowRunConfiguration, :TriggerMode, :ExecuteUserUin, :WorkflowLabels, :RetryConfig
 
-        def initialize(workflowname=nil, owneruin=nil, createuseruin=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, workflowdesc=nil, path=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, schedulerstatus=nil, triggerworkflowrunconfiguration=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil)
+        def initialize(workflowname=nil, owneruin=nil, createuseruin=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, workflowdesc=nil, path=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, schedulerstatus=nil, triggerworkflowrunconfiguration=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil, retryconfig=nil)
           @WorkflowName = workflowname
           @OwnerUin = owneruin
           @CreateUserUin = createuseruin
@@ -22520,6 +22557,7 @@ module TencentCloud
           @TriggerMode = triggermode
           @ExecuteUserUin = executeuseruin
           @WorkflowLabels = workflowlabels
+          @RetryConfig = retryconfig
         end
 
         def deserialize(params)
@@ -22569,6 +22607,10 @@ module TencentCloud
               @WorkflowLabels << workflowlabel_tmp
             end
           end
+          unless params['RetryConfig'].nil?
+            @RetryConfig = WorkflowRetryConfig.new
+            @RetryConfig.deserialize(params['RetryConfig'])
+          end
         end
       end
 
@@ -22601,10 +22643,12 @@ module TencentCloud
         # @param ExecuteUserUin: <p>运行账号ID</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ExecuteUserUin: String
+        # @param WorkflowLabels: <p>工作流标签列表</p>
+        # @type WorkflowLabels: Array
 
-        attr_accessor :WorkflowId, :WorkflowName, :OwnerUin, :CreateTime, :ModifyTime, :UpdateUserUin, :WorkflowDesc, :CreateUserUin, :ExecuteUserUin
+        attr_accessor :WorkflowId, :WorkflowName, :OwnerUin, :CreateTime, :ModifyTime, :UpdateUserUin, :WorkflowDesc, :CreateUserUin, :ExecuteUserUin, :WorkflowLabels
 
-        def initialize(workflowid=nil, workflowname=nil, owneruin=nil, createtime=nil, modifytime=nil, updateuseruin=nil, workflowdesc=nil, createuseruin=nil, executeuseruin=nil)
+        def initialize(workflowid=nil, workflowname=nil, owneruin=nil, createtime=nil, modifytime=nil, updateuseruin=nil, workflowdesc=nil, createuseruin=nil, executeuseruin=nil, workflowlabels=nil)
           @WorkflowId = workflowid
           @WorkflowName = workflowname
           @OwnerUin = owneruin
@@ -22614,6 +22658,7 @@ module TencentCloud
           @WorkflowDesc = workflowdesc
           @CreateUserUin = createuseruin
           @ExecuteUserUin = executeuseruin
+          @WorkflowLabels = workflowlabels
         end
 
         def deserialize(params)
@@ -22626,6 +22671,14 @@ module TencentCloud
           @WorkflowDesc = params['WorkflowDesc']
           @CreateUserUin = params['CreateUserUin']
           @ExecuteUserUin = params['ExecuteUserUin']
+          unless params['WorkflowLabels'].nil?
+            @WorkflowLabels = []
+            params['WorkflowLabels'].each do |i|
+              workflowlabel_tmp = WorkflowLabel.new
+              workflowlabel_tmp.deserialize(i)
+              @WorkflowLabels << workflowlabel_tmp
+            end
+          end
         end
       end
 
@@ -24289,16 +24342,18 @@ module TencentCloud
         # @type TriggerWorkflowRunConfiguration: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRunConfig`
         # @param SchedulerStatus: <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
         # @type SchedulerStatus: String
-        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
         # @type TriggerMode: String
         # @param ExecuteUserUin: <p>运行账号ID</p>
         # @type ExecuteUserUin: String
         # @param WorkflowLabels: <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
         # @type WorkflowLabels: Array
+        # @param RetryConfig: <p>工作流级统一重试模式</p>
+        # @type RetryConfig: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRetryConfig`
 
-        attr_accessor :WorkflowName, :OwnerUin, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :WorkflowDesc, :BundleId, :BundleInfo, :GeneralTaskParams, :TriggerWorkflowRunConfiguration, :SchedulerStatus, :TriggerMode, :ExecuteUserUin, :WorkflowLabels
+        attr_accessor :WorkflowName, :OwnerUin, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :WorkflowDesc, :BundleId, :BundleInfo, :GeneralTaskParams, :TriggerWorkflowRunConfiguration, :SchedulerStatus, :TriggerMode, :ExecuteUserUin, :WorkflowLabels, :RetryConfig
 
-        def initialize(workflowname=nil, owneruin=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, workflowdesc=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, triggerworkflowrunconfiguration=nil, schedulerstatus=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil)
+        def initialize(workflowname=nil, owneruin=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, workflowdesc=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, triggerworkflowrunconfiguration=nil, schedulerstatus=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil, retryconfig=nil)
           @WorkflowName = workflowname
           @OwnerUin = owneruin
           @WorkflowParams = workflowparams
@@ -24312,6 +24367,7 @@ module TencentCloud
           @TriggerMode = triggermode
           @ExecuteUserUin = executeuseruin
           @WorkflowLabels = workflowlabels
+          @RetryConfig = retryconfig
         end
 
         def deserialize(params)
@@ -24358,6 +24414,10 @@ module TencentCloud
               workflowlabel_tmp.deserialize(i)
               @WorkflowLabels << workflowlabel_tmp
             end
+          end
+          unless params['RetryConfig'].nil?
+            @RetryConfig = WorkflowRetryConfig.new
+            @RetryConfig.deserialize(params['RetryConfig'])
           end
         end
       end
@@ -24442,16 +24502,18 @@ module TencentCloud
         # @type TriggerWorkflowRunConfiguration: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRunConfig`
         # @param SchedulerStatus: <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的SchedulerStatus可不配置，如果配置，内容会被改值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
         # @type SchedulerStatus: String
-        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+        # @param TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE、持续运行：CONTINUE_RUN 。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         # @type TriggerMode: String
         # @param ExecuteUserUin: <p>运行账号ID</p>
         # @type ExecuteUserUin: String
         # @param WorkflowLabels: <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
         # @type WorkflowLabels: Array
+        # @param RetryConfig: <p>工作流级统一重试模式</p><p>调整重试模式时，统一调度参数TriggerWorkflowSchedulerConfigurations[0]不能为空且TriggerMode应当为CONTINUE_RUN</p>
+        # @type RetryConfig: :class:`Tencentcloud::Wedata.v20250806.models.WorkflowRetryConfig`
 
-        attr_accessor :ProjectId, :WorkflowId, :WorkflowName, :OwnerUin, :WorkflowDesc, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :BundleId, :BundleInfo, :GeneralTaskParams, :TriggerWorkflowRunConfiguration, :SchedulerStatus, :TriggerMode, :ExecuteUserUin, :WorkflowLabels
+        attr_accessor :ProjectId, :WorkflowId, :WorkflowName, :OwnerUin, :WorkflowDesc, :WorkflowParams, :TriggerWorkflowSchedulerConfigurations, :BundleId, :BundleInfo, :GeneralTaskParams, :TriggerWorkflowRunConfiguration, :SchedulerStatus, :TriggerMode, :ExecuteUserUin, :WorkflowLabels, :RetryConfig
 
-        def initialize(projectid=nil, workflowid=nil, workflowname=nil, owneruin=nil, workflowdesc=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, triggerworkflowrunconfiguration=nil, schedulerstatus=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil)
+        def initialize(projectid=nil, workflowid=nil, workflowname=nil, owneruin=nil, workflowdesc=nil, workflowparams=nil, triggerworkflowschedulerconfigurations=nil, bundleid=nil, bundleinfo=nil, generaltaskparams=nil, triggerworkflowrunconfiguration=nil, schedulerstatus=nil, triggermode=nil, executeuseruin=nil, workflowlabels=nil, retryconfig=nil)
           @ProjectId = projectid
           @WorkflowId = workflowid
           @WorkflowName = workflowname
@@ -24467,6 +24529,7 @@ module TencentCloud
           @TriggerMode = triggermode
           @ExecuteUserUin = executeuseruin
           @WorkflowLabels = workflowlabels
+          @RetryConfig = retryconfig
         end
 
         def deserialize(params)
@@ -24515,6 +24578,10 @@ module TencentCloud
               workflowlabel_tmp.deserialize(i)
               @WorkflowLabels << workflowlabel_tmp
             end
+          end
+          unless params['RetryConfig'].nil?
+            @RetryConfig = WorkflowRetryConfig.new
+            @RetryConfig.deserialize(params['RetryConfig'])
           end
         end
       end
@@ -25077,6 +25144,23 @@ module TencentCloud
         end
       end
 
+      # 工作流级统一重试模式
+      class WorkflowRetryConfig < TencentCloud::Common::AbstractModel
+        # @param Mode: <p>任务重试模式</p><p>枚举值：</p><ul><li>FAILURE： 失败自动重试</li><li>NONE： 从不重试</li></ul><p>默认值：FAILURE</p><p>大小写不敏感</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Mode: String
+
+        attr_accessor :Mode
+
+        def initialize(mode=nil)
+          @Mode = mode
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+        end
+      end
+
       # 工作流运行配置
       class WorkflowRunConfig < TencentCloud::Common::AbstractModel
         # @param MaxConcurrentNum: <p>工作流运行最大并发数，取值范围：[1, 1000]</p>
@@ -25383,7 +25467,7 @@ module TencentCloud
 
       # 工作流调度配置
       class WorkflowTriggerConfig < TencentCloud::Common::AbstractModel
-        # @param TriggerMode: <p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL</li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN（暂不支持）</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+        # @param TriggerMode: <p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL </li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN </li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TriggerMode: String
         # @param ExtraInfo: <p>WorkflowTriggerConfig转换成Json格式，对账使用</p>

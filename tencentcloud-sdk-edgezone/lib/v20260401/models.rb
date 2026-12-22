@@ -61,6 +61,28 @@ module TencentCloud
         end
       end
 
+      # BgpNeighborAddress 是一个固定含 Ipv4/Ipv6 两个字段的对象，表示该实例BGP邻居地址（仅BGP模式有值，否则为null）。
+      class BgpNeighborAddress < TencentCloud::Common::AbstractModel
+        # @param Ipv4: <p>公网IPv4</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ipv4: String
+        # @param Ipv6: <p>公网IPv6</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ipv6: String
+
+        attr_accessor :Ipv4, :Ipv6
+
+        def initialize(ipv4=nil, ipv6=nil)
+          @Ipv4 = ipv4
+          @Ipv6 = ipv6
+        end
+
+        def deserialize(params)
+          @Ipv4 = params['Ipv4']
+          @Ipv6 = params['Ipv6']
+        end
+      end
+
       # CreateEdgeNodeService请求参数结构体
       class CreateEdgeNodeServiceRequest < TencentCloud::Common::AbstractModel
         # @param Zone: 可用区代码，如 ap-guangzhou-1。
@@ -120,10 +142,10 @@ module TencentCloud
 
         attr_accessor :Zone, :InstanceType, :PrivateNetworkId, :PublicNetworkId, :InstanceName, :ImageId, :InstanceCount, :Password, :SSHKey, :VersionNumber, :EnableIpv6
         extend Gem::Deprecate
-        deprecate :VersionNumber, :none, 2026, 9
-        deprecate :VersionNumber=, :none, 2026, 9
-        deprecate :EnableIpv6, :none, 2026, 9
-        deprecate :EnableIpv6=, :none, 2026, 9
+        deprecate :VersionNumber, :none, 2026, 12
+        deprecate :VersionNumber=, :none, 2026, 12
+        deprecate :EnableIpv6, :none, 2026, 12
+        deprecate :EnableIpv6=, :none, 2026, 12
 
         def initialize(zone=nil, instancetype=nil, privatenetworkid=nil, publicnetworkid=nil, instancename=nil, imageid=nil, instancecount=nil, password=nil, sshkey=nil, versionnumber=nil, enableipv6=nil)
           @Zone = zone
@@ -244,10 +266,16 @@ module TencentCloud
         # @type BgpPassword: String
         # @param InstanceType: <p>公网实例类型</p><p>枚举值：</p><ul><li>standard： 标准型(默认)</li><li>custom： 自定义型(暂不支持创建)</li></ul>
         # @type InstanceType: String
+        # @param OspfAreaId: <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+        # @type OspfAreaId: Integer
+        # @param OspfHelloInterval: <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+        # @type OspfHelloInterval: Integer
+        # @param OspfMd5Password: <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+        # @type OspfMd5Password: String
 
-        attr_accessor :ZoneId, :NetworkInstanceName, :Line, :RouteMode, :Bandwidth, :BgpAsNumber, :BgpPassword, :InstanceType
+        attr_accessor :ZoneId, :NetworkInstanceName, :Line, :RouteMode, :Bandwidth, :BgpAsNumber, :BgpPassword, :InstanceType, :OspfAreaId, :OspfHelloInterval, :OspfMd5Password
 
-        def initialize(zoneid=nil, networkinstancename=nil, line=nil, routemode=nil, bandwidth=nil, bgpasnumber=nil, bgppassword=nil, instancetype=nil)
+        def initialize(zoneid=nil, networkinstancename=nil, line=nil, routemode=nil, bandwidth=nil, bgpasnumber=nil, bgppassword=nil, instancetype=nil, ospfareaid=nil, ospfhellointerval=nil, ospfmd5password=nil)
           @ZoneId = zoneid
           @NetworkInstanceName = networkinstancename
           @Line = line
@@ -256,6 +284,9 @@ module TencentCloud
           @BgpAsNumber = bgpasnumber
           @BgpPassword = bgppassword
           @InstanceType = instancetype
+          @OspfAreaId = ospfareaid
+          @OspfHelloInterval = ospfhellointerval
+          @OspfMd5Password = ospfmd5password
         end
 
         def deserialize(params)
@@ -267,6 +298,9 @@ module TencentCloud
           @BgpAsNumber = params['BgpAsNumber']
           @BgpPassword = params['BgpPassword']
           @InstanceType = params['InstanceType']
+          @OspfAreaId = params['OspfAreaId']
+          @OspfHelloInterval = params['OspfHelloInterval']
+          @OspfMd5Password = params['OspfMd5Password']
         end
       end
 
@@ -632,15 +666,15 @@ module TencentCloud
 
       # DescribePublicNetworkInstances请求参数结构体
       class DescribePublicNetworkInstancesRequest < TencentCloud::Common::AbstractModel
-        # @param NetworkInstanceId: 公网实例ID
+        # @param NetworkInstanceId: <p>公网实例ID</p>
         # @type NetworkInstanceId: String
-        # @param NetworkInstanceName: 公网实例名称
+        # @param NetworkInstanceName: <p>公网实例名称</p>
         # @type NetworkInstanceName: String
-        # @param ZoneId: 可用区Id
+        # @param ZoneId: <p>可用区ID</p>
         # @type ZoneId: String
-        # @param Offset: 分页偏移量，默认 0
+        # @param Offset: <p>分页偏移量，默认 0</p>
         # @type Offset: Integer
-        # @param Limit: 每页数量，默认 20，最大 100
+        # @param Limit: <p>每页数量，默认 20，最大 100</p>
         # @type Limit: Integer
 
         attr_accessor :NetworkInstanceId, :NetworkInstanceName, :ZoneId, :Offset, :Limit
@@ -664,9 +698,9 @@ module TencentCloud
 
       # DescribePublicNetworkInstances返回参数结构体
       class DescribePublicNetworkInstancesResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 公网实例总数
+        # @param TotalCount: <p>公网实例总数</p>
         # @type TotalCount: Integer
-        # @param PublicNetworkInstanceSet: 公网实例集合
+        # @param PublicNetworkInstanceSet: <p>公网实例集合</p>
         # @type PublicNetworkInstanceSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -863,8 +897,8 @@ module TencentCloud
 
         attr_accessor :InstanceId, :InstanceName, :MachineId, :InstanceType, :Zone, :ImageId, :VersionNumber, :InstanceStatus, :OperateStatus, :PrivateNetworkId, :PrivateIp, :PrivateIpV6, :PublicNetworkId, :PublicIp, :PublicIpV6, :FileSystemType, :CreatedTime, :InstanceFamily, :InstanceFamilyName, :CpuType, :Cpu, :Memory
         extend Gem::Deprecate
-        deprecate :VersionNumber, :none, 2026, 9
-        deprecate :VersionNumber=, :none, 2026, 9
+        deprecate :VersionNumber, :none, 2026, 12
+        deprecate :VersionNumber=, :none, 2026, 12
 
         def initialize(instanceid=nil, instancename=nil, machineid=nil, instancetype=nil, zone=nil, imageid=nil, versionnumber=nil, instancestatus=nil, operatestatus=nil, privatenetworkid=nil, privateip=nil, privateipv6=nil, publicnetworkid=nil, publicip=nil, publicipv6=nil, filesystemtype=nil, createdtime=nil, instancefamily=nil, instancefamilyname=nil, cputype=nil, cpu=nil, memory=nil)
           @InstanceId = instanceid
@@ -1062,10 +1096,10 @@ module TencentCloud
 
         attr_accessor :InstanceId, :InstanceName, :NewPublicIp, :IpType
         extend Gem::Deprecate
-        deprecate :NewPublicIp, :none, 2026, 9
-        deprecate :NewPublicIp=, :none, 2026, 9
-        deprecate :IpType, :none, 2026, 9
-        deprecate :IpType=, :none, 2026, 9
+        deprecate :NewPublicIp, :none, 2026, 12
+        deprecate :NewPublicIp=, :none, 2026, 12
+        deprecate :IpType, :none, 2026, 12
+        deprecate :IpType=, :none, 2026, 12
 
         def initialize(instanceid=nil, instancename=nil, newpublicip=nil, iptype=nil)
           @InstanceId = instanceid
@@ -1136,21 +1170,41 @@ module TencentCloud
 
       # ModifyPublicNetworkInstance请求参数结构体
       class ModifyPublicNetworkInstanceRequest < TencentCloud::Common::AbstractModel
-        # @param NetworkInstanceId: 公网实例 ID
+        # @param NetworkInstanceId: <p>公网实例 ID</p>
         # @type NetworkInstanceId: String
-        # @param NetworkInstanceName: 新实例名称
+        # @param NetworkInstanceName: <p>新实例名称</p>
         # @type NetworkInstanceName: String
+        # @param Bandwidth: <p>新带宽</p>
+        # @type Bandwidth: Integer
+        # @param BgpAsNumber: <p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+        # @type BgpAsNumber: Integer
+        # @param BgpPassword: <p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+        # @type BgpPassword: String
+        # @param OspfAreaId: <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+        # @type OspfAreaId: Integer
+        # @param OspfHelloInterval: <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>
+        # @type OspfHelloInterval: Integer
 
-        attr_accessor :NetworkInstanceId, :NetworkInstanceName
+        attr_accessor :NetworkInstanceId, :NetworkInstanceName, :Bandwidth, :BgpAsNumber, :BgpPassword, :OspfAreaId, :OspfHelloInterval
 
-        def initialize(networkinstanceid=nil, networkinstancename=nil)
+        def initialize(networkinstanceid=nil, networkinstancename=nil, bandwidth=nil, bgpasnumber=nil, bgppassword=nil, ospfareaid=nil, ospfhellointerval=nil)
           @NetworkInstanceId = networkinstanceid
           @NetworkInstanceName = networkinstancename
+          @Bandwidth = bandwidth
+          @BgpAsNumber = bgpasnumber
+          @BgpPassword = bgppassword
+          @OspfAreaId = ospfareaid
+          @OspfHelloInterval = ospfhellointerval
         end
 
         def deserialize(params)
           @NetworkInstanceId = params['NetworkInstanceId']
           @NetworkInstanceName = params['NetworkInstanceName']
+          @Bandwidth = params['Bandwidth']
+          @BgpAsNumber = params['BgpAsNumber']
+          @BgpPassword = params['BgpPassword']
+          @OspfAreaId = params['OspfAreaId']
+          @OspfHelloInterval = params['OspfHelloInterval']
         end
       end
 
@@ -1220,46 +1274,84 @@ module TencentCloud
 
       # 公网实例信息，包含实例ID、可用区ID、实例名称、线路、路由模式等信息
       class PublicNetworkInstanceInfo < TencentCloud::Common::AbstractModel
-        # @param NetworkInstanceId: 公网实例ID
+        # @param NetworkInstanceId: <p>公网实例ID</p>
         # @type NetworkInstanceId: String
-        # @param ZoneId: 可用区ID
+        # @param ZoneId: <p>可用区ID</p>
         # @type ZoneId: String
-        # @param NetworkInstanceName: 公网实例名称
+        # @param NetworkInstanceName: <p>公网实例名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NetworkInstanceName: String
-        # @param Bandwidth: 带宽，单位Mbps
+        # @param Bandwidth: <p>带宽，单位Mbps</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Bandwidth: Integer
-        # @param Line: 线路信息
+        # @param Line: <p>线路信息</p>
         # @type Line: String
-        # @param RouteMode: 路由模式，枚举值：STATIC、BGP、OSPF
+        # @param RouteMode: <p>路由模式，枚举值：STATIC、BGP、OSPF</p>
         # @type RouteMode: String
-        # @param ServerCount: 关联的物理服务器数量
+        # @param BgpAsNumber: <p>BGP AS号</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BgpAsNumber: Integer
+        # @param BgpPassword: <p>BGP密码</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BgpPassword: String
+        # @param ServerCount: <p>关联的物理服务器数量</p>
         # @type ServerCount: Integer
-        # @param Ipv4Count: 已申请的Ipv4数量
+        # @param Ipv4Count: <p>已申请的Ipv4数量</p>
         # @type Ipv4Count: Integer
-        # @param Ipv6Count: 已申请的Ipv6数量
+        # @param Ipv6Count: <p>已申请的Ipv6数量</p>
         # @type Ipv6Count: Integer
-        # @param Ipv4CidrSet: 关联的Ipv4网段
+        # @param Ipv4CidrSet: <p>关联的Ipv4网段</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Ipv4CidrSet: Array
-        # @param Ipv6CidrSet: 关联的Ipv6网段
+        # @param Ipv6CidrSet: <p>关联的Ipv6网段</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Ipv6CidrSet: Array
-        # @param CreatedAt: 公网实例创建时间
+        # @param CreatedAt: <p>公网实例创建时间</p>
         # @type CreatedAt: String
-        # @param UpdatedAt: 公网实例修改时间
+        # @param UpdatedAt: <p>公网实例修改时间</p>
         # @type UpdatedAt: String
+        # @param InstanceType: <p>公网实例类型</p><p>枚举值：</p><ul><li>STANDARD： 标准型公网实例</li><li>CUSTOM： 自定义型公网实例</li></ul>
+        # @type InstanceType: String
+        # @param TencentSideAs: <p>腾讯侧AS号，仅BGP模式有值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TencentSideAs: Integer
+        # @param TenantSideAs: <p>租户侧AS号</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type TenantSideAs: Integer
+        # @param NeighborRemoteAs: <p>BGP邻居remote-as，仅BGP模式有值</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NeighborRemoteAs: Integer
+        # @param BgpNeighborAddress: <p>BGP模式邻居地址</p>
+        # @type BgpNeighborAddress: :class:`Tencentcloud::Edgezone.v20260401.models.BgpNeighborAddress`
+        # @param AppId: <p>用户 ID</p>
+        # @type AppId: String
+        # @param OspfAreaId: <p>OSPF Area ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OspfAreaId: Integer
+        # @param OspfHelloInterval: <p>OSPF hello 间隔（秒）</p><p>默认值：1</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OspfHelloInterval: Integer
+        # @param OspfDeadInterval: <p>OSPF dead 间隔（秒）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OspfDeadInterval: Integer
+        # @param OspfMd5Password: <p>OSPF MD5 认证密码，创建时一次确定，不支持修改和删除</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OspfMd5Password: String
+        # @param OspfRouterId: <p>腾讯侧 OSPF router-id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type OspfRouterId: String
 
-        attr_accessor :NetworkInstanceId, :ZoneId, :NetworkInstanceName, :Bandwidth, :Line, :RouteMode, :ServerCount, :Ipv4Count, :Ipv6Count, :Ipv4CidrSet, :Ipv6CidrSet, :CreatedAt, :UpdatedAt
+        attr_accessor :NetworkInstanceId, :ZoneId, :NetworkInstanceName, :Bandwidth, :Line, :RouteMode, :BgpAsNumber, :BgpPassword, :ServerCount, :Ipv4Count, :Ipv6Count, :Ipv4CidrSet, :Ipv6CidrSet, :CreatedAt, :UpdatedAt, :InstanceType, :TencentSideAs, :TenantSideAs, :NeighborRemoteAs, :BgpNeighborAddress, :AppId, :OspfAreaId, :OspfHelloInterval, :OspfDeadInterval, :OspfMd5Password, :OspfRouterId
 
-        def initialize(networkinstanceid=nil, zoneid=nil, networkinstancename=nil, bandwidth=nil, line=nil, routemode=nil, servercount=nil, ipv4count=nil, ipv6count=nil, ipv4cidrset=nil, ipv6cidrset=nil, createdat=nil, updatedat=nil)
+        def initialize(networkinstanceid=nil, zoneid=nil, networkinstancename=nil, bandwidth=nil, line=nil, routemode=nil, bgpasnumber=nil, bgppassword=nil, servercount=nil, ipv4count=nil, ipv6count=nil, ipv4cidrset=nil, ipv6cidrset=nil, createdat=nil, updatedat=nil, instancetype=nil, tencentsideas=nil, tenantsideas=nil, neighborremoteas=nil, bgpneighboraddress=nil, appid=nil, ospfareaid=nil, ospfhellointerval=nil, ospfdeadinterval=nil, ospfmd5password=nil, ospfrouterid=nil)
           @NetworkInstanceId = networkinstanceid
           @ZoneId = zoneid
           @NetworkInstanceName = networkinstancename
           @Bandwidth = bandwidth
           @Line = line
           @RouteMode = routemode
+          @BgpAsNumber = bgpasnumber
+          @BgpPassword = bgppassword
           @ServerCount = servercount
           @Ipv4Count = ipv4count
           @Ipv6Count = ipv6count
@@ -1267,6 +1359,17 @@ module TencentCloud
           @Ipv6CidrSet = ipv6cidrset
           @CreatedAt = createdat
           @UpdatedAt = updatedat
+          @InstanceType = instancetype
+          @TencentSideAs = tencentsideas
+          @TenantSideAs = tenantsideas
+          @NeighborRemoteAs = neighborremoteas
+          @BgpNeighborAddress = bgpneighboraddress
+          @AppId = appid
+          @OspfAreaId = ospfareaid
+          @OspfHelloInterval = ospfhellointerval
+          @OspfDeadInterval = ospfdeadinterval
+          @OspfMd5Password = ospfmd5password
+          @OspfRouterId = ospfrouterid
         end
 
         def deserialize(params)
@@ -1276,6 +1379,8 @@ module TencentCloud
           @Bandwidth = params['Bandwidth']
           @Line = params['Line']
           @RouteMode = params['RouteMode']
+          @BgpAsNumber = params['BgpAsNumber']
+          @BgpPassword = params['BgpPassword']
           @ServerCount = params['ServerCount']
           @Ipv4Count = params['Ipv4Count']
           @Ipv6Count = params['Ipv6Count']
@@ -1297,26 +1402,45 @@ module TencentCloud
           end
           @CreatedAt = params['CreatedAt']
           @UpdatedAt = params['UpdatedAt']
+          @InstanceType = params['InstanceType']
+          @TencentSideAs = params['TencentSideAs']
+          @TenantSideAs = params['TenantSideAs']
+          @NeighborRemoteAs = params['NeighborRemoteAs']
+          unless params['BgpNeighborAddress'].nil?
+            @BgpNeighborAddress = BgpNeighborAddress.new
+            @BgpNeighborAddress.deserialize(params['BgpNeighborAddress'])
+          end
+          @AppId = params['AppId']
+          @OspfAreaId = params['OspfAreaId']
+          @OspfHelloInterval = params['OspfHelloInterval']
+          @OspfDeadInterval = params['OspfDeadInterval']
+          @OspfMd5Password = params['OspfMd5Password']
+          @OspfRouterId = params['OspfRouterId']
         end
       end
 
       # 公网网段信息，包含网段cidr和网关ip
       class PublicNetworkSegment < TencentCloud::Common::AbstractModel
-        # @param Cidr: 网段Cidr
+        # @param Cidr: <p>网段Cidr</p>
         # @type Cidr: String
-        # @param Gateway: 网关Ip
+        # @param Gateway: <p>网关Ip</p>
         # @type Gateway: String
+        # @param VlanId: <p>VlanId</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VlanId: Integer
 
-        attr_accessor :Cidr, :Gateway
+        attr_accessor :Cidr, :Gateway, :VlanId
 
-        def initialize(cidr=nil, gateway=nil)
+        def initialize(cidr=nil, gateway=nil, vlanid=nil)
           @Cidr = cidr
           @Gateway = gateway
+          @VlanId = vlanid
         end
 
         def deserialize(params)
           @Cidr = params['Cidr']
           @Gateway = params['Gateway']
+          @VlanId = params['VlanId']
         end
       end
 

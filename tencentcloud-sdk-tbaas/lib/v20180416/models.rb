@@ -17,6 +17,66 @@
 module TencentCloud
   module Tbaas
     module V20180416
+      # AllocateGrouptoMember请求参数结构体
+      class AllocateGrouptoMemberRequest < TencentCloud::Common::AbstractModel
+        # @param Module: <p>模块名</p>
+        # @type Module: String
+        # @param Operation: <p>操作名</p>
+        # @type Operation: String
+        # @param ClusterId: <p>网络ID</p>
+        # @type ClusterId: String
+        # @param GroupId: <p>当前组织ID</p>
+        # @type GroupId: Integer
+        # @param MemberName: <p>成员名称</p>
+        # @type MemberName: String
+        # @param MemberUin: <p>成员账号ID</p>
+        # @type MemberUin: String
+        # @param MemberAppid: <p>成员appid</p>
+        # @type MemberAppid: String
+        # @param AllocateGroupId: <p>待分配组织ID</p>
+        # @type AllocateGroupId: Integer
+
+        attr_accessor :Module, :Operation, :ClusterId, :GroupId, :MemberName, :MemberUin, :MemberAppid, :AllocateGroupId
+
+        def initialize(_module=nil, operation=nil, clusterid=nil, groupid=nil, membername=nil, memberuin=nil, memberappid=nil, allocategroupid=nil)
+          @Module = _module
+          @Operation = operation
+          @ClusterId = clusterid
+          @GroupId = groupid
+          @MemberName = membername
+          @MemberUin = memberuin
+          @MemberAppid = memberappid
+          @AllocateGroupId = allocategroupid
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @Operation = params['Operation']
+          @ClusterId = params['ClusterId']
+          @GroupId = params['GroupId']
+          @MemberName = params['MemberName']
+          @MemberUin = params['MemberUin']
+          @MemberAppid = params['MemberAppid']
+          @AllocateGroupId = params['AllocateGroupId']
+        end
+      end
+
+      # AllocateGrouptoMember返回参数结构体
+      class AllocateGrouptoMemberResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ApplyChainMakerBatchUserCert请求参数结构体
       class ApplyChainMakerBatchUserCertRequest < TencentCloud::Common::AbstractModel
         # @param ClusterId: 网络ID，可在区块链网络详情或列表中获取
@@ -448,8 +508,8 @@ module TencentCloud
 
         attr_accessor :CertName, :CertCtx, :Cert, :RequestId
         extend Gem::Deprecate
-        deprecate :CertCtx, :none, 2026, 1
-        deprecate :CertCtx=, :none, 2026, 1
+        deprecate :CertCtx, :none, 2026, 12
+        deprecate :CertCtx=, :none, 2026, 12
 
         def initialize(certname=nil, certctx=nil, cert=nil, requestid=nil)
           @CertName = certname
@@ -483,6 +543,46 @@ module TencentCloud
         def deserialize(params)
           @EndorserGroupName = params['EndorserGroupName']
           @EndorserPeerList = params['EndorserPeerList']
+        end
+      end
+
+      # ExportCrossRegionLocalConfigFile请求参数结构体
+      class ExportCrossRegionLocalConfigFileRequest < TencentCloud::Common::AbstractModel
+        # @param AppIdList: <p>用户AppId列表</p>
+        # @type AppIdList: Array
+
+        attr_accessor :AppIdList
+
+        def initialize(appidlist=nil)
+          @AppIdList = appidlist
+        end
+
+        def deserialize(params)
+          @AppIdList = params['AppIdList']
+        end
+      end
+
+      # ExportCrossRegionLocalConfigFile返回参数结构体
+      class ExportCrossRegionLocalConfigFileResponse < TencentCloud::Common::AbstractModel
+        # @param CrossRegionConfigFileName: <p>互联配置文件名称</p>
+        # @type CrossRegionConfigFileName: String
+        # @param CrossRegionConfigFile: <p>互联配置文件内容</p>
+        # @type CrossRegionConfigFile: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CrossRegionConfigFileName, :CrossRegionConfigFile, :RequestId
+
+        def initialize(crossregionconfigfilename=nil, crossregionconfigfile=nil, requestid=nil)
+          @CrossRegionConfigFileName = crossregionconfigfilename
+          @CrossRegionConfigFile = crossregionconfigfile
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @CrossRegionConfigFileName = params['CrossRegionConfigFileName']
+          @CrossRegionConfigFile = params['CrossRegionConfigFile']
+          @RequestId = params['RequestId']
         end
       end
 
@@ -1018,6 +1118,106 @@ module TencentCloud
         end
       end
 
+      # InviteConsortiumMemberJoinFabricChannel请求参数结构体
+      class InviteConsortiumMemberJoinFabricChannelRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>网络ID</p>
+        # @type ClusterId: String
+        # @param ChannelId: <p>通道ID</p>
+        # @type ChannelId: Integer
+        # @param ConsortiumMemberAppId: <p>联盟成员AppId</p>
+        # @type ConsortiumMemberAppId: String
+        # @param LimitOrdererCount: <p>限制共识节点（Orderer）数量</p>
+        # @type LimitOrdererCount: Integer
+
+        attr_accessor :ClusterId, :ChannelId, :ConsortiumMemberAppId, :LimitOrdererCount
+
+        def initialize(clusterid=nil, channelid=nil, consortiummemberappid=nil, limitorderercount=nil)
+          @ClusterId = clusterid
+          @ChannelId = channelid
+          @ConsortiumMemberAppId = consortiummemberappid
+          @LimitOrdererCount = limitorderercount
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @ChannelId = params['ChannelId']
+          @ConsortiumMemberAppId = params['ConsortiumMemberAppId']
+          @LimitOrdererCount = params['LimitOrdererCount']
+        end
+      end
+
+      # InviteConsortiumMemberJoinFabricChannel返回参数结构体
+      class InviteConsortiumMemberJoinFabricChannelResponse < TencentCloud::Common::AbstractModel
+        # @param EventId: <p>事件ID</p>
+        # @type EventId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EventId, :RequestId
+
+        def initialize(eventid=nil, requestid=nil)
+          @EventId = eventid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EventId = params['EventId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # InviteExternalMemberJoinFabricChannel请求参数结构体
+      class InviteExternalMemberJoinFabricChannelRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>网络ID</p>
+        # @type ClusterId: String
+        # @param ChannelId: <p>通道ID</p>
+        # @type ChannelId: Integer
+        # @param ExternalBaaSId: <p>外部BaaS Id</p>
+        # @type ExternalBaaSId: Integer
+        # @param ExternalMemberAppId: <p>外部成员AppId</p>
+        # @type ExternalMemberAppId: String
+        # @param LimitOrdererCount: <p>限制共识节点（Orderer）数量</p>
+        # @type LimitOrdererCount: Integer
+
+        attr_accessor :ClusterId, :ChannelId, :ExternalBaaSId, :ExternalMemberAppId, :LimitOrdererCount
+
+        def initialize(clusterid=nil, channelid=nil, externalbaasid=nil, externalmemberappid=nil, limitorderercount=nil)
+          @ClusterId = clusterid
+          @ChannelId = channelid
+          @ExternalBaaSId = externalbaasid
+          @ExternalMemberAppId = externalmemberappid
+          @LimitOrdererCount = limitorderercount
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @ChannelId = params['ChannelId']
+          @ExternalBaaSId = params['ExternalBaaSId']
+          @ExternalMemberAppId = params['ExternalMemberAppId']
+          @LimitOrdererCount = params['LimitOrdererCount']
+        end
+      end
+
+      # InviteExternalMemberJoinFabricChannel返回参数结构体
+      class InviteExternalMemberJoinFabricChannelResponse < TencentCloud::Common::AbstractModel
+        # @param EventId: <p>事件ID</p>
+        # @type EventId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :EventId, :RequestId
+
+        def initialize(eventid=nil, requestid=nil)
+          @EventId = eventid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @EventId = params['EventId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # InvokeChainMakerContract请求参数结构体
       class InvokeChainMakerContractRequest < TencentCloud::Common::AbstractModel
         # @param ClusterId: 网络ID，可在区块链网络详情或列表中获取
@@ -1272,8 +1472,8 @@ module TencentCloud
 
         attr_accessor :Txid, :Events, :TxId, :RequestId
         extend Gem::Deprecate
-        deprecate :Txid, :none, 2026, 1
-        deprecate :Txid=, :none, 2026, 1
+        deprecate :Txid, :none, 2026, 12
+        deprecate :Txid=, :none, 2026, 12
 
         def initialize(events=nil, txid=nil, requestid=nil)
           @Events = events

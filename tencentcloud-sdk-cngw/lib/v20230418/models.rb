@@ -6724,6 +6724,49 @@ module TencentCloud
         end
       end
 
+      # CreateAIGWLLMAutoRouteRecommendation请求参数结构体
+      class CreateAIGWLLMAutoRouteRecommendationRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关 id。</p>
+        # @type GatewayId: String
+        # @param ModelServiceIds: <p>候选模型服务 ID 列表，2 到 200 项，不能重复。每个服务属于本实例，指定模型，且至少有一个能力特性</p>
+        # @type ModelServiceIds: Array
+
+        attr_accessor :GatewayId, :ModelServiceIds
+
+        def initialize(gatewayid=nil, modelserviceids=nil)
+          @GatewayId = gatewayid
+          @ModelServiceIds = modelserviceids
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ModelServiceIds = params['ModelServiceIds']
+        end
+      end
+
+      # CreateAIGWLLMAutoRouteRecommendation返回参数结构体
+      class CreateAIGWLLMAutoRouteRecommendationResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>创建结果。ID 为推荐任务 ID</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CNAPIGwCreateCommonResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateAIGWMAG请求参数结构体
       class CreateAIGWMAGRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例id</p>
@@ -9332,6 +9375,42 @@ module TencentCloud
               @FailedResources << customguardrailsyncfailure_tmp
             end
           end
+        end
+      end
+
+      # DeleteAIGWLLMCustomModel请求参数结构体
+      class DeleteAIGWLLMCustomModelRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例 ID</p>
+        # @type GatewayId: String
+        # @param CustomModelId: <p>自定义模型 ID。以 cm- 开头，其余仅允许字母、数字、-、_、.，且属于本实例。创建接口返回的 ID 为 cm- 加 8 位十六进制。</p>
+        # @type CustomModelId: String
+
+        attr_accessor :GatewayId, :CustomModelId
+
+        def initialize(gatewayid=nil, custommodelid=nil)
+          @GatewayId = gatewayid
+          @CustomModelId = custommodelid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @CustomModelId = params['CustomModelId']
+        end
+      end
+
+      # DeleteAIGWLLMCustomModel返回参数结构体
+      class DeleteAIGWLLMCustomModelResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
         end
       end
 

@@ -9522,6 +9522,38 @@ module TencentCloud
         end
       end
 
+      # DeleteSecurityGroups请求参数结构体
+      class DeleteSecurityGroupsRequest < TencentCloud::Common::AbstractModel
+        # @param SecurityGroupIds: 需要删除安全组的列表
+        # @type SecurityGroupIds: Array
+
+        attr_accessor :SecurityGroupIds
+
+        def initialize(securitygroupids=nil)
+          @SecurityGroupIds = securitygroupids
+        end
+
+        def deserialize(params)
+          @SecurityGroupIds = params['SecurityGroupIds']
+        end
+      end
+
+      # DeleteSecurityGroups返回参数结构体
+      class DeleteSecurityGroupsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteServiceTemplateGroup请求参数结构体
       class DeleteServiceTemplateGroupRequest < TencentCloud::Common::AbstractModel
         # @param ServiceTemplateGroupId: 协议端口模板集合实例ID，例如：ppmg-n17uxvve。

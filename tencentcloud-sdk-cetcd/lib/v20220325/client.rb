@@ -101,6 +101,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除etcd实例
+
+        # @param request: Request instance for DeleteEtcdInstance.
+        # @type request: :class:`Tencentcloud::cetcd::V20220325::DeleteEtcdInstanceRequest`
+        # @rtype: :class:`Tencentcloud::cetcd::V20220325::DeleteEtcdInstanceResponse`
+        def DeleteEtcdInstance(request)
+          body = send_request('DeleteEtcdInstance', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteEtcdInstanceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查看etcd可用版本
 
         # @param request: Request instance for DescribeEtcdAvailableVersions.

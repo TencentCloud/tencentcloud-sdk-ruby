@@ -557,6 +557,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建，变更系统维护时间
+
+        # @param request: Request instance for CreateSystemMaintenanceTime.
+        # @type request: :class:`Tencentcloud::ckafka::V20190819::CreateSystemMaintenanceTimeRequest`
+        # @rtype: :class:`Tencentcloud::ckafka::V20190819::CreateSystemMaintenanceTimeResponse`
+        def CreateSystemMaintenanceTime(request)
+          body = send_request('CreateSystemMaintenanceTime', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateSystemMaintenanceTimeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 实例限流规则相关接口
 
         # @param request: Request instance for CreateThrottleRule.
