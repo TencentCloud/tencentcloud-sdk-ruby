@@ -4513,10 +4513,12 @@ module TencentCloud
         # @type Title: String
         # @param AgentId: <p>会话使用的用户端 AgentId</p>
         # @type AgentId: String
+        # @param LastMessageTime: <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LastMessageTime: String
 
-        attr_accessor :AppId, :ConversationId, :CreateTime, :Type, :UpdateTime, :Title, :AgentId
+        attr_accessor :AppId, :ConversationId, :CreateTime, :Type, :UpdateTime, :Title, :AgentId, :LastMessageTime
 
-        def initialize(appid=nil, conversationid=nil, createtime=nil, type=nil, updatetime=nil, title=nil, agentid=nil)
+        def initialize(appid=nil, conversationid=nil, createtime=nil, type=nil, updatetime=nil, title=nil, agentid=nil, lastmessagetime=nil)
           @AppId = appid
           @ConversationId = conversationid
           @CreateTime = createtime
@@ -4524,6 +4526,7 @@ module TencentCloud
           @UpdateTime = updatetime
           @Title = title
           @AgentId = agentid
+          @LastMessageTime = lastmessagetime
         end
 
         def deserialize(params)
@@ -4534,6 +4537,7 @@ module TencentCloud
           @UpdateTime = params['UpdateTime']
           @Title = params['Title']
           @AgentId = params['AgentId']
+          @LastMessageTime = params['LastMessageTime']
         end
       end
 
@@ -9173,12 +9177,14 @@ module TencentCloud
         # @type ShareCode: String
         # @param UserId: <p>Type=CONVERSATION_TYPE_API 时必填，访客ID</p>
         # @type UserId: String
-        # @param AgentId: <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+        # @param AgentId: <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
         # @type AgentId: String
+        # @param IgnoreAgentId: <p>是否使用AgentId筛选会话</p>
+        # @type IgnoreAgentId: Boolean
 
-        attr_accessor :Type, :AppId, :AppKey, :Keyword, :Limit, :LoginSubAccountUin, :LoginUin, :Offset, :ShareCode, :UserId, :AgentId
+        attr_accessor :Type, :AppId, :AppKey, :Keyword, :Limit, :LoginSubAccountUin, :LoginUin, :Offset, :ShareCode, :UserId, :AgentId, :IgnoreAgentId
 
-        def initialize(type=nil, appid=nil, appkey=nil, keyword=nil, limit=nil, loginsubaccountuin=nil, loginuin=nil, offset=nil, sharecode=nil, userid=nil, agentid=nil)
+        def initialize(type=nil, appid=nil, appkey=nil, keyword=nil, limit=nil, loginsubaccountuin=nil, loginuin=nil, offset=nil, sharecode=nil, userid=nil, agentid=nil, ignoreagentid=nil)
           @Type = type
           @AppId = appid
           @AppKey = appkey
@@ -9190,6 +9196,7 @@ module TencentCloud
           @ShareCode = sharecode
           @UserId = userid
           @AgentId = agentid
+          @IgnoreAgentId = ignoreagentid
         end
 
         def deserialize(params)
@@ -9204,6 +9211,7 @@ module TencentCloud
           @ShareCode = params['ShareCode']
           @UserId = params['UserId']
           @AgentId = params['AgentId']
+          @IgnoreAgentId = params['IgnoreAgentId']
         end
       end
 

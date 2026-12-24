@@ -930,16 +930,20 @@ module TencentCloud
 
       # CreateRemoteDisks返回参数结构体
       class CreateRemoteDisksResponse < TencentCloud::Common::AbstractModel
+        # @param RemoteDiskIdSet: <p>创建的单副本SSD硬盘ID列表</p>
+        # @type RemoteDiskIdSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :RemoteDiskIdSet, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(remotediskidset=nil, requestid=nil)
+          @RemoteDiskIdSet = remotediskidset
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @RemoteDiskIdSet = params['RemoteDiskIdSet']
           @RequestId = params['RequestId']
         end
       end
@@ -1820,11 +1824,14 @@ module TencentCloud
       class DescribeRemoteDisksRequest < TencentCloud::Common::AbstractModel
         # @param Filters: <p>过滤条件。此参数不支持与 RemoteDiskIds 同时指定。</p>
         # @type Filters: Array
+        # @param RemoteDiskIds: <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+        # @type RemoteDiskIds: Array
 
-        attr_accessor :Filters
+        attr_accessor :Filters, :RemoteDiskIds
 
-        def initialize(filters=nil)
+        def initialize(filters=nil, remotediskids=nil)
           @Filters = filters
+          @RemoteDiskIds = remotediskids
         end
 
         def deserialize(params)
@@ -1836,6 +1843,7 @@ module TencentCloud
               @Filters << filter_tmp
             end
           end
+          @RemoteDiskIds = params['RemoteDiskIds']
         end
       end
 

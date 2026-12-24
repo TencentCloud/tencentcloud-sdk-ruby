@@ -4642,10 +4642,12 @@ module TencentCloud
         # @type LatestOperationState: String
         # @param PrivateIpAddresses: <p>实例的内网IP</p>
         # @type PrivateIpAddresses: Array
+        # @param SpotTerminationTime: <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+        # @type SpotTerminationTime: String
 
-        attr_accessor :SpaceId, :SpaceClass, :SpaceFamily, :SpaceType, :SpaceName, :SpaceState, :SpaceChargeType, :ResourceId, :RenewFlag, :Tags, :CreatedTime, :ExpiredTime, :Placement, :LatestOperation, :LatestOperationState, :PrivateIpAddresses
+        attr_accessor :SpaceId, :SpaceClass, :SpaceFamily, :SpaceType, :SpaceName, :SpaceState, :SpaceChargeType, :ResourceId, :RenewFlag, :Tags, :CreatedTime, :ExpiredTime, :Placement, :LatestOperation, :LatestOperationState, :PrivateIpAddresses, :SpotTerminationTime
 
-        def initialize(spaceid=nil, spaceclass=nil, spacefamily=nil, spacetype=nil, spacename=nil, spacestate=nil, spacechargetype=nil, resourceid=nil, renewflag=nil, tags=nil, createdtime=nil, expiredtime=nil, placement=nil, latestoperation=nil, latestoperationstate=nil, privateipaddresses=nil)
+        def initialize(spaceid=nil, spaceclass=nil, spacefamily=nil, spacetype=nil, spacename=nil, spacestate=nil, spacechargetype=nil, resourceid=nil, renewflag=nil, tags=nil, createdtime=nil, expiredtime=nil, placement=nil, latestoperation=nil, latestoperationstate=nil, privateipaddresses=nil, spotterminationtime=nil)
           @SpaceId = spaceid
           @SpaceClass = spaceclass
           @SpaceFamily = spacefamily
@@ -4662,6 +4664,7 @@ module TencentCloud
           @LatestOperation = latestoperation
           @LatestOperationState = latestoperationstate
           @PrivateIpAddresses = privateipaddresses
+          @SpotTerminationTime = spotterminationtime
         end
 
         def deserialize(params)
@@ -4691,6 +4694,7 @@ module TencentCloud
           @LatestOperation = params['LatestOperation']
           @LatestOperationState = params['LatestOperationState']
           @PrivateIpAddresses = params['PrivateIpAddresses']
+          @SpotTerminationTime = params['SpotTerminationTime']
         end
       end
 

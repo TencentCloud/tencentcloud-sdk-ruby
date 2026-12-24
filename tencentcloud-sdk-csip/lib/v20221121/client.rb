@@ -6045,6 +6045,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取cls地域信息
+
+        # @param request: Request instance for DescribeCLSRegions.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeCLSRegionsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeCLSRegionsResponse`
+        def DescribeCLSRegions(request)
+          body = send_request('DescribeCLSRegions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeCLSRegionsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询当前账号的合并版计费信息，包括订单状态、付费模式以及配额等详细信息。
 
         # 补充说明：
@@ -11907,6 +11931,270 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询管理员管辖的集团成员日志接入配置。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+
+        # @param request: Request instance for DescribeLogAnalysisAccessOrganization.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisAccessOrganizationRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisAccessOrganizationResponse`
+        def DescribeLogAnalysisAccessOrganization(request)
+          body = send_request('DescribeLogAnalysisAccessOrganization', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisAccessOrganizationResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询可同步日志接入配置的管辖账号，不包含公共参数 MemberAppIDs 的第一个账号。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+
+        # @param request: Request instance for DescribeLogAnalysisAccessSyncList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisAccessSyncListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisAccessSyncListResponse`
+        def DescribeLogAnalysisAccessSyncList(request)
+          body = send_request('DescribeLogAnalysisAccessSyncList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisAccessSyncListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询当前运行中的日志接入配置同步任务。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。没有运行中任务时返回空结果。
+
+        # @param request: Request instance for DescribeLogAnalysisAccessSyncTask.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisAccessSyncTaskRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisAccessSyncTaskResponse`
+        def DescribeLogAnalysisAccessSyncTask(request)
+          body = send_request('DescribeLogAnalysisAccessSyncTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisAccessSyncTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询 CLS 日志投递配置，按日志分类聚合，规则组嵌在分类下。
+
+        # @param request: Request instance for DescribeLogAnalysisCLSDelivery.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisCLSDeliveryRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisCLSDeliveryResponse`
+        def DescribeLogAnalysisCLSDelivery(request)
+          body = send_request('DescribeLogAnalysisCLSDelivery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisCLSDeliveryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询日志类型
+
+        # @param request: Request instance for DescribeLogAnalysisCategoryTree.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisCategoryTreeRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisCategoryTreeResponse`
+        def DescribeLogAnalysisCategoryTree(request)
+          body = send_request('DescribeLogAnalysisCategoryTree', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisCategoryTreeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询 Kafka 日志投递配置
+
+        # @param request: Request instance for DescribeLogAnalysisKafkaDelivery.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaDeliveryRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaDeliveryResponse`
+        def DescribeLogAnalysisKafkaDelivery(request)
+          body = send_request('DescribeLogAnalysisKafkaDelivery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisKafkaDeliveryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询当前账号下运行中的 CKafka 实例列表，结果覆盖 CKafka 支持的多个地域。
+
+        # @param request: Request instance for DescribeLogAnalysisKafkaInstances.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaInstancesRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaInstancesResponse`
+        def DescribeLogAnalysisKafkaInstances(request)
+          body = send_request('DescribeLogAnalysisKafkaInstances', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisKafkaInstancesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询指定地域 CKafka 实例的路由配置，并按接入方式返回接入地址及认证信息。
+
+        # @param request: Request instance for DescribeLogAnalysisKafkaRouters.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaRoutersRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaRoutersResponse`
+        def DescribeLogAnalysisKafkaRouters(request)
+          body = send_request('DescribeLogAnalysisKafkaRouters', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisKafkaRoutersResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询指定地域 CKafka 实例中的 Topic 列表。
+
+        # @param request: Request instance for DescribeLogAnalysisKafkaTopics.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaTopicsRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisKafkaTopicsResponse`
+        def DescribeLogAnalysisKafkaTopics(request)
+          body = send_request('DescribeLogAnalysisKafkaTopics', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisKafkaTopicsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询日志分析的整体权益信息
+
+        # @param request: Request instance for DescribeLogAnalysisPayInfo.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisPayInfoRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisPayInfoResponse`
+        def DescribeLogAnalysisPayInfo(request)
+          body = send_request('DescribeLogAnalysisPayInfo', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisPayInfoResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
+
+        # @param request: Request instance for DescribeLogAnalysisSplunkDelivery.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisSplunkDeliveryRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisSplunkDeliveryResponse`
+        def DescribeLogAnalysisSplunkDelivery(request)
+          body = send_request('DescribeLogAnalysisSplunkDelivery', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisSplunkDeliveryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询日志中心存储语言配置列表
 
         # @param request: Request instance for DescribeLogAnalysisStorageLanguage.
@@ -12541,6 +12829,38 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeNotifySettingAlertResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗回显。
+
+        # 返回自动共享开关、作为共享来源的订单账号、共享账号范围，以及统一共享模块的开启状态与可选的订单账号列表。共享配额的配额数值与共享关系请调用 DescribeShareQuotaInfo 查询。
+
+        # 补充说明：
+        # 1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+        # 2. 配置归属集团由当前登录账号定位，无需传入成员；
+        # 3. 未保存过配置时不报错，返回关闭状态及以当前账号为订单账号的默认配置，查询不会创建配置记录；
+        # 4. 已保存的订单账号退出集团或不再是管理员时，OwnerInvalidReason 返回失效原因，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+
+        # @param request: Request instance for DescribeOrganizationAutoShareConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeOrganizationAutoShareConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeOrganizationAutoShareConfigResponse`
+        def DescribeOrganizationAutoShareConfig(request)
+          body = send_request('DescribeOrganizationAutoShareConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeOrganizationAutoShareConfigResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -14667,6 +14987,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取账号安全湖信息
+
+        # @param request: Request instance for DescribeUserSecurityLakeInfoList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeUserSecurityLakeInfoListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeUserSecurityLakeInfoListResponse`
+        def DescribeUserSecurityLakeInfoList(request)
+          body = send_request('DescribeUserSecurityLakeInfoList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeUserSecurityLakeInfoListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 新安全中心风险中心-漏洞列表
 
         # @param request: Request instance for DescribeVULList.
@@ -14845,6 +15189,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeVulFixRecommendListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 在提交漏洞修复任务前，检查所选LH主机的快照套餐能力、主账号共享快照配额及近期可复用快照。CVM不做快照数量配额检查。
+
+        # @param request: Request instance for DescribeVulFixSnapshotPreCheck.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeVulFixSnapshotPreCheckRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeVulFixSnapshotPreCheckResponse`
+        def DescribeVulFixSnapshotPreCheck(request)
+          body = send_request('DescribeVulFixSnapshotPreCheck', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeVulFixSnapshotPreCheckResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -16383,6 +16751,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 编辑sdl共享账号
+
+        # @param request: Request instance for ModifyDisableShareSecurityLake.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyDisableShareSecurityLakeRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyDisableShareSecurityLakeResponse`
+        def ModifyDisableShareSecurityLake(request)
+          body = send_request('ModifyDisableShareSecurityLake', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyDisableShareSecurityLakeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改Dspm访问管理信息
 
         # @param request: Request instance for ModifyDspmAccessRecord.
@@ -17295,6 +17687,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 编辑sdl共享账号
+
+        # @param request: Request instance for ModifyEnableShareSecurityLake.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyEnableShareSecurityLakeRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyEnableShareSecurityLakeResponse`
+        def ModifyEnableShareSecurityLake(request)
+          body = send_request('ModifyEnableShareSecurityLake', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyEnableShareSecurityLakeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 云边界自动打标-更新规则
 
         # @param request: Request instance for ModifyExposureAutoTagRule.
@@ -17593,6 +18009,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyLogAnalysisCLSDeliveryDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改日志分类的投递开关（kafka / cls / splunk），每个分类下全部投递规则组一起生效。
+
+        # @param request: Request instance for ModifyLogAnalysisDeliverySwitch.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLogAnalysisDeliverySwitchRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLogAnalysisDeliverySwitchResponse`
+        def ModifyLogAnalysisDeliverySwitch(request)
+          body = send_request('ModifyLogAnalysisDeliverySwitch', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLogAnalysisDeliverySwitchResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -18135,6 +18575,42 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 保存当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗提交。
+
+        # 开启或修改后，由后台按配置将指定订单账号的模块配额自动共享给范围内的集团成员账号；关闭仅停止后续自动共享，不撤销已产生的共享。
+
+        # 补充说明：
+        # 1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+        # 2. 配置归属集团由当前登录账号定位，无需传入成员；
+        # 3. 关闭时仅传入 Enabled=false，已保存的共享范围与模块配置会保留，重复关闭返回成功；
+        # 4. 开启或修改时，OwnerAppID 需为当前集团的管理员或委派管理员账号，且可管理全部集团成员，仅管理部分成员的委派管理员返回操作无权限；AccountScope 为 ALL 时共享给全部集团账号，为 ADMIN 时仅共享给管理员和委派管理员；
+        # 5. 提交的配置与已保存配置完全一致时不重复保存，直接返回成功；修改配置按提交内容整体生效，不追溯处理已产生的共享；
+        # 6. 同一集团的配置同时被多个管理员修改时，后提交的请求可能因配置已被其他管理员修改而失败，请重新查询后再提交；
+        # 7. 保存成功仅表示配置已保存，自动共享按配置逐步执行；再次调用 DescribeOrganizationAutoShareConfig 可确认最新配置；
+        # 8. 仅支持上述统一共享模块，不支持 COS_AUDIT；请求包含不支持的模块时整体返回参数错误，不保存任何配置。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+
+        # @param request: Request instance for ModifyOrganizationAutoShareConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyOrganizationAutoShareConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyOrganizationAutoShareConfigResponse`
+        def ModifyOrganizationAutoShareConfig(request)
+          body = send_request('ModifyOrganizationAutoShareConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyOrganizationAutoShareConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改自动扩容配置（多模块可扩展，本期仅主机安全模块）。
 
         # 「自动扩容」为面向用户的对外概念，等价于底层自动加购(auto_repurchase)：当账号有新增资产时，自动加购所需授权。
@@ -18442,6 +18918,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifySandboxAlertStatusResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+
+        # @param request: Request instance for ModifySandboxAutoHookSwitch.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifySandboxAutoHookSwitchRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifySandboxAutoHookSwitchResponse`
+        def ModifySandboxAutoHookSwitch(request)
+          body = send_request('ModifySandboxAutoHookSwitch', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifySandboxAutoHookSwitchResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -19498,6 +19998,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = SyncImageRegistryResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 同步日志接入配置
+
+        # @param request: Request instance for SyncLogAnalysisAccessConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::SyncLogAnalysisAccessConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::SyncLogAnalysisAccessConfigResponse`
+        def SyncLogAnalysisAccessConfig(request)
+          body = send_request('SyncLogAnalysisAccessConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = SyncLogAnalysisAccessConfigResponse.new
             model.deserialize(response['Response'])
             model
           else

@@ -77,7 +77,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 创建业务资源
+        # 创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
 
         # @param request: Request instance for CreateBusinessResource.
         # @type request: :class:`Tencentcloud::ioa::V20220601::CreateBusinessResourceRequest`
@@ -207,6 +207,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateDeviceVirtualGroupResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建网络设备
+
+        # @param request: Request instance for CreateINacNetDev.
+        # @type request: :class:`Tencentcloud::ioa::V20220601::CreateINacNetDevRequest`
+        # @rtype: :class:`Tencentcloud::ioa::V20220601::CreateINacNetDevResponse`
+        def CreateINacNetDev(request)
+          body = send_request('CreateINacNetDev', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateINacNetDevResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -389,7 +413,31 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+        # 删除网络设备
+
+        # @param request: Request instance for DeleteINacNetDev.
+        # @type request: :class:`Tencentcloud::ioa::V20220601::DeleteINacNetDevRequest`
+        # @rtype: :class:`Tencentcloud::ioa::V20220601::DeleteINacNetDevResponse`
+        def DeleteINacNetDev(request)
+          body = send_request('DeleteINacNetDev', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteINacNetDevResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 以分页的方式查询账号分组列表
 
         # @param request: Request instance for DescribeAccountGroups.
         # @type request: :class:`Tencentcloud::ioa::V20220601::DescribeAccountGroupsRequest`
@@ -895,6 +943,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取网络设备列表
+
+        # @param request: Request instance for DescribeINacNetDeviceList.
+        # @type request: :class:`Tencentcloud::ioa::V20220601::DescribeINacNetDeviceListRequest`
+        # @rtype: :class:`Tencentcloud::ioa::V20220601::DescribeINacNetDeviceListResponse`
+        def DescribeINacNetDeviceList(request)
+          body = send_request('DescribeINacNetDeviceList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeINacNetDeviceListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取账号列表，支持分页，模糊搜索，私有化调用path为：/capi/Assets/Account/DescribeLocalAccounts
 
         # @param request: Request instance for DescribeLocalAccounts.
@@ -1111,7 +1183,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+        # 列表虚拟组的账户
 
         # @param request: Request instance for DescribeVirtualAccounts.
         # @type request: :class:`Tencentcloud::ioa::V20220601::DescribeVirtualAccountsRequest`
@@ -1279,7 +1351,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 修改业务资源
+        # 修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
 
         # @param request: Request instance for ModifyBusinessResource.
         # @type request: :class:`Tencentcloud::ioa::V20220601::ModifyBusinessResourceRequest`
@@ -1385,6 +1457,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyDeviceTrustStatusResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改网络设备配置
+
+        # @param request: Request instance for ModifyINacNetDevConfig.
+        # @type request: :class:`Tencentcloud::ioa::V20220601::ModifyINacNetDevConfigRequest`
+        # @rtype: :class:`Tencentcloud::ioa::V20220601::ModifyINacNetDevConfigResponse`
+        def ModifyINacNetDevConfig(request)
+          body = send_request('ModifyINacNetDevConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyINacNetDevConfigResponse.new
             model.deserialize(response['Response'])
             model
           else

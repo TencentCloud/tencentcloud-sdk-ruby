@@ -1813,6 +1813,33 @@ module TencentCloud
         # @type SendTime: String
 
         attr_accessor :UserId, :AccountType, :Nickname, :Gender, :Age, :Level, :Phone, :Desc, :HeadUrl, :RoomId, :GroupId, :GroupSize, :ReceiverId, :SendTime
+        extend Gem::Deprecate
+        deprecate :AccountType, :none, 2026, 12
+        deprecate :AccountType=, :none, 2026, 12
+        deprecate :Nickname, :none, 2026, 12
+        deprecate :Nickname=, :none, 2026, 12
+        deprecate :Gender, :none, 2026, 12
+        deprecate :Gender=, :none, 2026, 12
+        deprecate :Age, :none, 2026, 12
+        deprecate :Age=, :none, 2026, 12
+        deprecate :Level, :none, 2026, 12
+        deprecate :Level=, :none, 2026, 12
+        deprecate :Phone, :none, 2026, 12
+        deprecate :Phone=, :none, 2026, 12
+        deprecate :Desc, :none, 2026, 12
+        deprecate :Desc=, :none, 2026, 12
+        deprecate :HeadUrl, :none, 2026, 12
+        deprecate :HeadUrl=, :none, 2026, 12
+        deprecate :RoomId, :none, 2026, 12
+        deprecate :RoomId=, :none, 2026, 12
+        deprecate :GroupId, :none, 2026, 12
+        deprecate :GroupId=, :none, 2026, 12
+        deprecate :GroupSize, :none, 2026, 12
+        deprecate :GroupSize=, :none, 2026, 12
+        deprecate :ReceiverId, :none, 2026, 12
+        deprecate :ReceiverId=, :none, 2026, 12
+        deprecate :SendTime, :none, 2026, 12
+        deprecate :SendTime=, :none, 2026, 12
 
         def initialize(userid=nil, accounttype=nil, nickname=nil, gender=nil, age=nil, level=nil, phone=nil, desc=nil, headurl=nil, roomid=nil, groupid=nil, groupsize=nil, receiverid=nil, sendtime=nil)
           @UserId = userid

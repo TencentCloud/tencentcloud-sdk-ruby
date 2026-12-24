@@ -3430,46 +3430,50 @@ module TencentCloud
         end
       end
 
-      # Token Plan API Key 详情
+      # Token Plan 企业版 API Key 详情
       class TokenPlanApiKeyInfo < TencentCloud::Common::AbstractModel
-        # @param ApiKeyId: API Key ID。
+        # @param ApiKeyId: <p>API Key ID。</p>
         # @type ApiKeyId: String
-        # @param ApiKey: API Key 密钥值（脱敏）。
+        # @param ApiKey: <p>API Key 密钥值（脱敏）。</p>
         # @type ApiKey: String
-        # @param Name: API Key 名称。
+        # @param Name: <p>API Key 名称。</p>
         # @type Name: String
-        # @param TeamId: 所属套餐 ID。
+        # @param TeamId: <p>所属套餐 ID。</p>
         # @type TeamId: String
-        # @param AppId: 账号APP ID。
+        # @param AppId: <p>账号APP ID。</p>
         # @type AppId: String
-        # @param Uin: 主账号 UIN。
+        # @param Uin: <p>主账号 UIN。</p>
         # @type Uin: String
-        # @param AllowedModels: API Key 可用模型列表（JSON 数组字符串）。
+        # @param AllowedModels: <p>API Key 可用模型列表（JSON 数组字符串）。</p>
         # @type AllowedModels: String
-        # @param Status: API Key 是否可用。取值：enable（启用）、disable（停用）。
+        # @param Status: <p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>
         # @type Status: String
-        # @param StopReason: API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）
+        # @param StopReason: <p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>
         # @type StopReason: String
-        # @param UseStatus: 用户侧开关。取值：enable（启用）、disable（停用）。
+        # @param UseStatus: <p>用户侧开关。取值：enable（启用）、disable（停用）。</p>
         # @type UseStatus: String
-        # @param KeyVersion: 密钥版本号。
+        # @param KeyVersion: <p>密钥版本号。</p>
         # @type KeyVersion: Integer
-        # @param LastRotatedAt: 最近一次重置时间。（ISO 8601）
+        # @param LastRotatedAt: <p>最近一次重置时间。（ISO 8601）</p>
         # @type LastRotatedAt: String
-        # @param Creator: 创建人，如果是子账号创建，则该值为子账号UIN。
+        # @param Creator: <p>创建人，如果是子账号创建，则该值为子账号UIN。</p>
         # @type Creator: String
-        # @param CreatedAt: 创建时间。
+        # @param CreatedAt: <p>创建时间。</p>
         # @type CreatedAt: String
-        # @param UpdatedAt: 更新时间。
+        # @param UpdatedAt: <p>更新时间。</p>
         # @type UpdatedAt: String
-        # @param TPM: TPM 限制（Tokens Per Minute）。
+        # @param TPM: <p>TPM 限制（Tokens Per Minute）。</p>
         # @type TPM: Integer
-        # @param ProductType: 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+        # @param ProductType: <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
         # @type ProductType: String
+        # @param IpWhitelist: <p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>
+        # @type IpWhitelist: Array
+        # @param OverageEnabled: <p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
+        # @type OverageEnabled: Boolean
 
-        attr_accessor :ApiKeyId, :ApiKey, :Name, :TeamId, :AppId, :Uin, :AllowedModels, :Status, :StopReason, :UseStatus, :KeyVersion, :LastRotatedAt, :Creator, :CreatedAt, :UpdatedAt, :TPM, :ProductType
+        attr_accessor :ApiKeyId, :ApiKey, :Name, :TeamId, :AppId, :Uin, :AllowedModels, :Status, :StopReason, :UseStatus, :KeyVersion, :LastRotatedAt, :Creator, :CreatedAt, :UpdatedAt, :TPM, :ProductType, :IpWhitelist, :OverageEnabled
 
-        def initialize(apikeyid=nil, apikey=nil, name=nil, teamid=nil, appid=nil, uin=nil, allowedmodels=nil, status=nil, stopreason=nil, usestatus=nil, keyversion=nil, lastrotatedat=nil, creator=nil, createdat=nil, updatedat=nil, tpm=nil, producttype=nil)
+        def initialize(apikeyid=nil, apikey=nil, name=nil, teamid=nil, appid=nil, uin=nil, allowedmodels=nil, status=nil, stopreason=nil, usestatus=nil, keyversion=nil, lastrotatedat=nil, creator=nil, createdat=nil, updatedat=nil, tpm=nil, producttype=nil, ipwhitelist=nil, overageenabled=nil)
           @ApiKeyId = apikeyid
           @ApiKey = apikey
           @Name = name
@@ -3487,6 +3491,8 @@ module TencentCloud
           @UpdatedAt = updatedat
           @TPM = tpm
           @ProductType = producttype
+          @IpWhitelist = ipwhitelist
+          @OverageEnabled = overageenabled
         end
 
         def deserialize(params)
@@ -3507,6 +3513,8 @@ module TencentCloud
           @UpdatedAt = params['UpdatedAt']
           @TPM = params['TPM']
           @ProductType = params['ProductType']
+          @IpWhitelist = params['IpWhitelist']
+          @OverageEnabled = params['OverageEnabled']
         end
       end
 

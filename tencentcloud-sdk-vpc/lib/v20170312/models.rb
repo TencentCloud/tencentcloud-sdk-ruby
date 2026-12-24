@@ -5049,43 +5049,45 @@ module TencentCloud
 
       # CreateNatGateway请求参数结构体
       class CreateNatGatewayRequest < TencentCloud::Common::AbstractModel
-        # @param NatGatewayName: NAT网关名称，限制60字符
+        # @param NatGatewayName: <p>NAT网关名称，限制60字符</p>
         # @type NatGatewayName: String
-        # @param VpcId: VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。
+        # @param VpcId: <p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>
         # @type VpcId: String
-        # @param InternetMaxBandwidthOut: NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。
+        # @param InternetMaxBandwidthOut: <p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>
         # @type InternetMaxBandwidthOut: Integer
-        # @param MaxConcurrentConnection: NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。
+        # @param MaxConcurrentConnection: <p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>
         # @type MaxConcurrentConnection: Integer
-        # @param AddressCount: 新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。
+        # @param AddressCount: <p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>
         # @type AddressCount: Integer
-        # @param PublicIpAddresses: 绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：["139.199.232.119"]
+        # @param PublicIpAddresses: <p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>
         # @type PublicIpAddresses: Array
-        # @param Zone: 可用区，形如：`ap-guangzhou-1`。
+        # @param Zone: <p>可用区，形如：<code>ap-guangzhou-1</code>。</p>
         # @type Zone: String
-        # @param Tags: 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]
+        # @param Tags: <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>
         # @type Tags: Array
-        # @param SubnetId: NAT网关所属子网，已废弃
+        # @param SubnetId: <p>NAT网关所属子网，已废弃</p>
         # @type SubnetId: String
-        # @param StockPublicIpAddressesBandwidthOut: 绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。
+        # @param StockPublicIpAddressesBandwidthOut: <p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>
         # @type StockPublicIpAddressesBandwidthOut: Integer
-        # @param PublicIpAddressesBandwidthOut: 需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。
+        # @param PublicIpAddressesBandwidthOut: <p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>
         # @type PublicIpAddressesBandwidthOut: Integer
-        # @param PublicIpFromSameZone: 公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。
+        # @param PublicIpFromSameZone: <p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>
         # @type PublicIpFromSameZone: Boolean
-        # @param NatProductVersion: NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。
+        # @param NatProductVersion: <p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>
         # @type NatProductVersion: Integer
-        # @param DeletionProtectionEnabled: NAT实例是否开启删除保护
+        # @param DeletionProtectionEnabled: <p>NAT实例是否开启删除保护</p>
         # @type DeletionProtectionEnabled: Boolean
-        # @param ExclusiveType: 独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1
+        # @param ExclusiveType: <p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>
         # @type ExclusiveType: String
+        # @param ClientToken: <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>
+        # @type ClientToken: String
 
-        attr_accessor :NatGatewayName, :VpcId, :InternetMaxBandwidthOut, :MaxConcurrentConnection, :AddressCount, :PublicIpAddresses, :Zone, :Tags, :SubnetId, :StockPublicIpAddressesBandwidthOut, :PublicIpAddressesBandwidthOut, :PublicIpFromSameZone, :NatProductVersion, :DeletionProtectionEnabled, :ExclusiveType
+        attr_accessor :NatGatewayName, :VpcId, :InternetMaxBandwidthOut, :MaxConcurrentConnection, :AddressCount, :PublicIpAddresses, :Zone, :Tags, :SubnetId, :StockPublicIpAddressesBandwidthOut, :PublicIpAddressesBandwidthOut, :PublicIpFromSameZone, :NatProductVersion, :DeletionProtectionEnabled, :ExclusiveType, :ClientToken
         extend Gem::Deprecate
         deprecate :SubnetId, :none, 2026, 12
         deprecate :SubnetId=, :none, 2026, 12
 
-        def initialize(natgatewayname=nil, vpcid=nil, internetmaxbandwidthout=nil, maxconcurrentconnection=nil, addresscount=nil, publicipaddresses=nil, zone=nil, tags=nil, subnetid=nil, stockpublicipaddressesbandwidthout=nil, publicipaddressesbandwidthout=nil, publicipfromsamezone=nil, natproductversion=nil, deletionprotectionenabled=nil, exclusivetype=nil)
+        def initialize(natgatewayname=nil, vpcid=nil, internetmaxbandwidthout=nil, maxconcurrentconnection=nil, addresscount=nil, publicipaddresses=nil, zone=nil, tags=nil, subnetid=nil, stockpublicipaddressesbandwidthout=nil, publicipaddressesbandwidthout=nil, publicipfromsamezone=nil, natproductversion=nil, deletionprotectionenabled=nil, exclusivetype=nil, clienttoken=nil)
           @NatGatewayName = natgatewayname
           @VpcId = vpcid
           @InternetMaxBandwidthOut = internetmaxbandwidthout
@@ -5101,6 +5103,7 @@ module TencentCloud
           @NatProductVersion = natproductversion
           @DeletionProtectionEnabled = deletionprotectionenabled
           @ExclusiveType = exclusivetype
+          @ClientToken = clienttoken
         end
 
         def deserialize(params)
@@ -5126,14 +5129,15 @@ module TencentCloud
           @NatProductVersion = params['NatProductVersion']
           @DeletionProtectionEnabled = params['DeletionProtectionEnabled']
           @ExclusiveType = params['ExclusiveType']
+          @ClientToken = params['ClientToken']
         end
       end
 
       # CreateNatGateway返回参数结构体
       class CreateNatGatewayResponse < TencentCloud::Common::AbstractModel
-        # @param NatGatewaySet: NAT网关对象数组。
+        # @param NatGatewaySet: <p>NAT网关对象数组。</p>
         # @type NatGatewaySet: Array
-        # @param TotalCount: 符合条件的 NAT网关对象数量。
+        # @param TotalCount: <p>符合条件的 NAT网关对象数量。</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5592,24 +5596,26 @@ module TencentCloud
 
       # CreatePrivateNatGateway请求参数结构体
       class CreatePrivateNatGatewayRequest < TencentCloud::Common::AbstractModel
-        # @param NatGatewayName: 私网网关名称，限制60个字符
+        # @param NatGatewayName: <p>私网网关名称，限制60个字符</p>
         # @type NatGatewayName: String
-        # @param VpcId: 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+        # @param VpcId: <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
         # @type VpcId: String
-        # @param CrossDomain: 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+        # @param CrossDomain: <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
         # @type CrossDomain: Boolean
-        # @param Tags: 实例标签
+        # @param Tags: <p>实例标签</p>
         # @type Tags: Array
-        # @param VpcType: VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+        # @param VpcType: <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
         # @type VpcType: Boolean
-        # @param CcnId: 云联网类型私网NAT网关需要绑定的云联网实例ID。
+        # @param CcnId: <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
         # @type CcnId: String
-        # @param DeletionProtectionEnabled: 私网NAT实例是否开启删除保护
+        # @param DeletionProtectionEnabled: <p>私网NAT实例是否开启删除保护</p>
         # @type DeletionProtectionEnabled: Boolean
+        # @param ClientToken: <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+        # @type ClientToken: String
 
-        attr_accessor :NatGatewayName, :VpcId, :CrossDomain, :Tags, :VpcType, :CcnId, :DeletionProtectionEnabled
+        attr_accessor :NatGatewayName, :VpcId, :CrossDomain, :Tags, :VpcType, :CcnId, :DeletionProtectionEnabled, :ClientToken
 
-        def initialize(natgatewayname=nil, vpcid=nil, crossdomain=nil, tags=nil, vpctype=nil, ccnid=nil, deletionprotectionenabled=nil)
+        def initialize(natgatewayname=nil, vpcid=nil, crossdomain=nil, tags=nil, vpctype=nil, ccnid=nil, deletionprotectionenabled=nil, clienttoken=nil)
           @NatGatewayName = natgatewayname
           @VpcId = vpcid
           @CrossDomain = crossdomain
@@ -5617,6 +5623,7 @@ module TencentCloud
           @VpcType = vpctype
           @CcnId = ccnid
           @DeletionProtectionEnabled = deletionprotectionenabled
+          @ClientToken = clienttoken
         end
 
         def deserialize(params)
@@ -5634,14 +5641,15 @@ module TencentCloud
           @VpcType = params['VpcType']
           @CcnId = params['CcnId']
           @DeletionProtectionEnabled = params['DeletionProtectionEnabled']
+          @ClientToken = params['ClientToken']
         end
       end
 
       # CreatePrivateNatGateway返回参数结构体
       class CreatePrivateNatGatewayResponse < TencentCloud::Common::AbstractModel
-        # @param PrivateNatGatewaySet: 私网网关对象。
+        # @param PrivateNatGatewaySet: <p>私网网关对象。</p>
         # @type PrivateNatGatewaySet: Array
-        # @param TotalCount: 创建实例个数
+        # @param TotalCount: <p>创建实例个数</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

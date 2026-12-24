@@ -499,12 +499,11 @@ module TencentCloud
 
       # 风险识别RCE入参
       class InputCryptoManageMarketingRisk < TencentCloud::Common::AbstractModel
-        # @param IsAuthorized: 是否授权：1已授权，否则未授权。
-        #  调用全栈式风控引擎接口服务时，客户需先明确授权。
+        # @param IsAuthorized: <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
         # @type IsAuthorized: String
-        # @param CryptoType: 加密类型：1AES加密
+        # @param CryptoType: <p>加密类型：1AES加密</p>
         # @type CryptoType: String
-        # @param CryptoContent: 加密内容，非空时接口采用加密模式。
+        # @param CryptoContent: <p>加密内容，非空时接口采用加密模式。</p>
         # @type CryptoContent: String
 
         attr_accessor :IsAuthorized, :CryptoType, :CryptoContent
@@ -689,7 +688,7 @@ module TencentCloud
         end
       end
 
-      # 全栈式风控引擎入参
+      # 风险识别RCE入参
       class InputManageMarketingRisk < TencentCloud::Common::AbstractModel
         # @param Account: <p>用户账号类型；默认开通QQOpenId、手机号MD5权限；如果需要使用微信OpenId入参，则需要&quot;提交工单&quot;或联系对接人进行资格审核，审核通过后方可正常使用微信开放账号。<br>1：QQ开放账号<br>2：微信开放账号<br>10004：手机号MD5，中国大陆11位手机号进行MD5加密，取32位小写值<br>10005：手机号SHA256，中国大陆11位手机号进行SHA256加密，取64位小写值</p>
         # @type Account: :class:`Tencentcloud::Rce.v20201103.models.AccountInfo`
@@ -1571,7 +1570,7 @@ module TencentCloud
         end
       end
 
-      # 全栈式风控引擎出参
+      # 风险识别RCE出参
       class OutputManageMarketingRisk < TencentCloud::Common::AbstractModel
         # @param Code: <p>错误码，0 表示成功，非0表示失败错误码。<br>0：成功<br>1002：参数错误<br>4300：未开通服务<br>4301：后端未创建对应产品<br>6000：系统内部错误</p>
         # @type Code: Integer
@@ -1603,7 +1602,7 @@ module TencentCloud
         end
       end
 
-      # 全栈式风控引擎出参值
+      # 风险识别RCE出参值
       class OutputManageMarketingRiskValue < TencentCloud::Common::AbstractModel
         # @param UserId: <p>账号ID：对应输入参数。<br>当AccountType为1时，对应QQ的OpenId；<br>当AccountType为2时，对应微信的OpenId/UnionId；<br>当AccountType为10004时，对应手机号的MD5值；<br>当AccountType为10005时，对应手机号的SHA256值。</p>
         # @type UserId: String

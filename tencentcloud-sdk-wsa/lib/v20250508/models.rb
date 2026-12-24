@@ -37,10 +37,14 @@ module TencentCloud
         # @type Deeplinks: Boolean
         # @param NeedContent: <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
         # @type NeedContent: Boolean
+        # @param VersionID: <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+        # @type VersionID: String
+        # @param SourceScope: <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+        # @type SourceScope: String
 
-        attr_accessor :Query, :Mode, :Site, :Cnt, :Industry, :Switch, :Freshness, :Deeplinks, :NeedContent
+        attr_accessor :Query, :Mode, :Site, :Cnt, :Industry, :Switch, :Freshness, :Deeplinks, :NeedContent, :VersionID, :SourceScope
 
-        def initialize(query=nil, mode=nil, site=nil, cnt=nil, industry=nil, switch=nil, freshness=nil, deeplinks=nil, needcontent=nil)
+        def initialize(query=nil, mode=nil, site=nil, cnt=nil, industry=nil, switch=nil, freshness=nil, deeplinks=nil, needcontent=nil, versionid=nil, sourcescope=nil)
           @Query = query
           @Mode = mode
           @Site = site
@@ -50,6 +54,8 @@ module TencentCloud
           @Freshness = freshness
           @Deeplinks = deeplinks
           @NeedContent = needcontent
+          @VersionID = versionid
+          @SourceScope = sourcescope
         end
 
         def deserialize(params)
@@ -62,6 +68,8 @@ module TencentCloud
           @Freshness = params['Freshness']
           @Deeplinks = params['Deeplinks']
           @NeedContent = params['NeedContent']
+          @VersionID = params['VersionID']
+          @SourceScope = params['SourceScope']
         end
       end
 

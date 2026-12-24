@@ -4690,6 +4690,75 @@ module TencentCloud
         end
       end
 
+      # 自动共享模块信息
+      class AutoShareModule < TencentCloud::Common::AbstractModel
+        # @param Module: 计费模块
+        # 枚举值：
+        # AKSK：云API异常监测
+        # DNS：DNS威胁监测
+        # SDL：日志分析
+        # DSPM：数据安全态势管理
+        # CSPM：云安全态势管理
+        # CWP：主机安全
+        # IMAGE_SCAN：容器镜像扫描
+        # CONTAINER：容器安全
+        # NET_SCAN：网络漏洞扫描
+        # @type Module: String
+        # @param Enabled: 该模块是否已在保存的配置中开启。true 表示已开启自动共享，false 表示未开启。
+        # @type Enabled: Boolean
+
+        attr_accessor :Module, :Enabled
+
+        def initialize(_module=nil, enabled=nil)
+          @Module = _module
+          @Enabled = enabled
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @Enabled = params['Enabled']
+        end
+      end
+
+      # 可选订单账号信息
+      class AutoShareOwnerAccount < TencentCloud::Common::AbstractModel
+        # @param AppID: 账号 AppID。
+        # @type AppID: Integer
+        # @param Uin: 账号 UIN。
+        # @type Uin: String
+        # @param NickName: 账号昵称。多云账号优先返回账号自填的标识名。
+        # @type NickName: String
+        # @param CloudType: 账号所属云类型
+        # 枚举值：
+        # 0：腾讯云
+        # 1：亚马逊云
+        # 2：微软云
+        # 3：谷歌云
+        # 4：阿里云
+        # 5：华为云
+        # @type CloudType: Integer
+        # @param ManageAllMembers: 该账号是否可管理全部集团成员。true 表示可管理全部成员；false 表示仅管理部分成员的委派管理员，不能作为订单账号保存。
+        # @type ManageAllMembers: Boolean
+
+        attr_accessor :AppID, :Uin, :NickName, :CloudType, :ManageAllMembers
+
+        def initialize(appid=nil, uin=nil, nickname=nil, cloudtype=nil, manageallmembers=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+          @CloudType = cloudtype
+          @ManageAllMembers = manageallmembers
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @CloudType = params['CloudType']
+          @ManageAllMembers = params['ManageAllMembers']
+        end
+      end
+
       # 云边界分析自动打标项
       class AutoTagRuleItem < TencentCloud::Common::AbstractModel
         # @param RuleID: <p>规则ID</p>
@@ -6668,6 +6737,53 @@ module TencentCloud
           @FileCnt = params['FileCnt']
           @LastScanStatus = params['LastScanStatus']
           @LastScanTime = params['LastScanTime']
+        end
+      end
+
+      # cls日志地域分组信息
+      class CLSRegionGroupInfo < TencentCloud::Common::AbstractModel
+        # @param Group: <p>地区组名</p>
+        # @type Group: String
+        # @param StoreRegions: <p>地域信息</p>
+        # @type StoreRegions: Array
+
+        attr_accessor :Group, :StoreRegions
+
+        def initialize(group=nil, storeregions=nil)
+          @Group = group
+          @StoreRegions = storeregions
+        end
+
+        def deserialize(params)
+          @Group = params['Group']
+          unless params['StoreRegions'].nil?
+            @StoreRegions = []
+            params['StoreRegions'].each do |i|
+              clsregioninfo_tmp = CLSRegionInfo.new
+              clsregioninfo_tmp.deserialize(i)
+              @StoreRegions << clsregioninfo_tmp
+            end
+          end
+        end
+      end
+
+      # cls地域信息
+      class CLSRegionInfo < TencentCloud::Common::AbstractModel
+        # @param Region: <p>地域</p>
+        # @type Region: String
+        # @param RegionName: <p>地域名称</p>
+        # @type RegionName: String
+
+        attr_accessor :Region, :RegionName
+
+        def initialize(region=nil, regionname=nil)
+          @Region = region
+          @RegionName = regionname
+        end
+
+        def deserialize(params)
+          @Region = params['Region']
+          @RegionName = params['RegionName']
         end
       end
 
@@ -24872,6 +24988,44 @@ module TencentCloud
         end
       end
 
+      # DescribeCLSRegions请求参数结构体
+      class DescribeCLSRegionsRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeCLSRegions返回参数结构体
+      class DescribeCLSRegionsResponse < TencentCloud::Common::AbstractModel
+        # @param RegionInfo: <p>地域信息</p>
+        # @type RegionInfo: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RegionInfo, :RequestId
+
+        def initialize(regioninfo=nil, requestid=nil)
+          @RegionInfo = regioninfo
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['RegionInfo'].nil?
+            @RegionInfo = []
+            params['RegionInfo'].each do |i|
+              clsregiongroupinfo_tmp = CLSRegionGroupInfo.new
+              clsregiongroupinfo_tmp.deserialize(i)
+              @RegionInfo << clsregiongroupinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCSCPayInfo请求参数结构体
       class DescribeCSCPayInfoRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -40532,6 +40686,213 @@ module TencentCloud
 
       # DescribeLogAnalysisAccessConfig返回参数结构体
       class DescribeLogAnalysisAccessConfigResponse < TencentCloud::Common::AbstractModel
+        # @param ActiveVersion: <p>LogAccessList 的日志格式版本。多成员时取第一个成员</p>枚举值：1：老版2：新版
+        # @type ActiveVersion: Integer
+        # @param ConfigLogAccessList: <p>存储页、投递页使用的当前可配置产品，结构同 LogAccessList。按成员合并：先取 LogAccessList，再补上 V1LogAccessList 里尚未出现的产品（V2 上即主机、容器等）。同一产品以 LogAccessList 整条为准，不并入老版历史分组。V1 账号与 LogAccessList 相同</p>
+        # @type ConfigLogAccessList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ActiveVersion, :ConfigLogAccessList, :RequestId
+
+        def initialize(activeversion=nil, configlogaccesslist=nil, requestid=nil)
+          @ActiveVersion = activeversion
+          @ConfigLogAccessList = configlogaccesslist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ActiveVersion = params['ActiveVersion']
+          unless params['ConfigLogAccessList'].nil?
+            @ConfigLogAccessList = []
+            params['ConfigLogAccessList'].each do |i|
+              logaccesssourceentry_tmp = LogAccessSourceEntry.new
+              logaccesssourceentry_tmp.deserialize(i)
+              @ConfigLogAccessList << logaccesssourceentry_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisAccessOrganization请求参数结构体
+      class DescribeLogAnalysisAccessOrganizationRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤与分页。不传时返回前 100 条</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.OrganizationLogAccessFilter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = OrganizationLogAccessFilter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLogAnalysisAccessOrganization返回参数结构体
+      class DescribeLogAnalysisAccessOrganizationResponse < TencentCloud::Common::AbstractModel
+        # @param LogAccessList: <p>当前页的集团成员日志接入配置。没有符合条件的成员时为空数组</p>
+        # @type LogAccessList: Array
+        # @param TotalCount: <p>符合条件的成员总数，不受分页影响</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :LogAccessList, :TotalCount, :RequestId
+
+        def initialize(logaccesslist=nil, totalcount=nil, requestid=nil)
+          @LogAccessList = logaccesslist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['LogAccessList'].nil?
+            @LogAccessList = []
+            params['LogAccessList'].each do |i|
+              organizationuserlogaccess_tmp = OrganizationUserLogAccess.new
+              organizationuserlogaccess_tmp.deserialize(i)
+              @LogAccessList << organizationuserlogaccess_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisAccessSyncList请求参数结构体
+      class DescribeLogAnalysisAccessSyncListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisAccessSyncList返回参数结构体
+      class DescribeLogAnalysisAccessSyncListResponse < TencentCloud::Common::AbstractModel
+        # @param SyncAccessConfigList: <p>可同步的管辖账号。没有其他账号时为空数组</p>
+        # @type SyncAccessConfigList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SyncAccessConfigList, :RequestId
+
+        def initialize(syncaccessconfiglist=nil, requestid=nil)
+          @SyncAccessConfigList = syncaccessconfiglist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['SyncAccessConfigList'].nil?
+            @SyncAccessConfigList = []
+            params['SyncAccessConfigList'].each do |i|
+              syncaccessconfig_tmp = SyncAccessConfig.new
+              syncaccessconfig_tmp.deserialize(i)
+              @SyncAccessConfigList << syncaccessconfig_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisAccessSyncTask请求参数结构体
+      class DescribeLogAnalysisAccessSyncTaskRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisAccessSyncTask返回参数结构体
+      class DescribeLogAnalysisAccessSyncTaskResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+        # @param Status: <p>任务状态</p>枚举值：0：执行中1：已完成2：失败3：超时
+        # @type Status: Integer
+        # @param SuccessCount: <p>成功数目</p>
+        # @type SuccessCount: Integer
+        # @param FailCount: <p>失败数目</p>
+        # @type FailCount: Integer
+        # @param AppIdResults: <p>各账号同步结果</p>
+        # @type AppIdResults: Array
+        # @param ErrMsg: <p>错误信息</p>
+        # @type ErrMsg: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :Status, :SuccessCount, :FailCount, :AppIdResults, :ErrMsg, :RequestId
+
+        def initialize(taskid=nil, status=nil, successcount=nil, failcount=nil, appidresults=nil, errmsg=nil, requestid=nil)
+          @TaskId = taskid
+          @Status = status
+          @SuccessCount = successcount
+          @FailCount = failcount
+          @AppIdResults = appidresults
+          @ErrMsg = errmsg
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @Status = params['Status']
+          @SuccessCount = params['SuccessCount']
+          @FailCount = params['FailCount']
+          unless params['AppIdResults'].nil?
+            @AppIdResults = []
+            params['AppIdResults'].each do |i|
+              logaccesssyncresult_tmp = LogAccessSyncResult.new
+              logaccesssyncresult_tmp.deserialize(i)
+              @AppIdResults << logaccesssyncresult_tmp
+            end
+          end
+          @ErrMsg = params['ErrMsg']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisCLSDelivery请求参数结构体
+      class DescribeLogAnalysisCLSDeliveryRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisCLSDelivery返回参数结构体
+      class DescribeLogAnalysisCLSDeliveryResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -40542,6 +40903,409 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisCategoryTree请求参数结构体
+      class DescribeLogAnalysisCategoryTreeRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisCategoryTree返回参数结构体
+      class DescribeLogAnalysisCategoryTreeResponse < TencentCloud::Common::AbstractModel
+        # @param CategoryList: 日志类型
+        # @type CategoryList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :CategoryList, :RequestId
+
+        def initialize(categorylist=nil, requestid=nil)
+          @CategoryList = categorylist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['CategoryList'].nil?
+            @CategoryList = []
+            params['CategoryList'].each do |i|
+              loganalysisproductcategory_tmp = LogAnalysisProductCategory.new
+              loganalysisproductcategory_tmp.deserialize(i)
+              @CategoryList << loganalysisproductcategory_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaDelivery请求参数结构体
+      class DescribeLogAnalysisKafkaDeliveryRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaDelivery返回参数结构体
+      class DescribeLogAnalysisKafkaDeliveryResponse < TencentCloud::Common::AbstractModel
+        # @param SourceAppIds: <p>多账号场景下数据来源成员AppId列表</p>
+        # @type SourceAppIds: Array
+        # @param KafkaConfig: <p>kafka接入配置</p>
+        # @type KafkaConfig: :class:`Tencentcloud::Csip.v20221121.models.KafkaConfigDetailV2`
+        # @param DeliveryCategories: <p>按日志分类聚合的投递配置</p>
+        # @type DeliveryCategories: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SourceAppIds, :KafkaConfig, :DeliveryCategories, :RequestId
+
+        def initialize(sourceappids=nil, kafkaconfig=nil, deliverycategories=nil, requestid=nil)
+          @SourceAppIds = sourceappids
+          @KafkaConfig = kafkaconfig
+          @DeliveryCategories = deliverycategories
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SourceAppIds = params['SourceAppIds']
+          unless params['KafkaConfig'].nil?
+            @KafkaConfig = KafkaConfigDetailV2.new
+            @KafkaConfig.deserialize(params['KafkaConfig'])
+          end
+          unless params['DeliveryCategories'].nil?
+            @DeliveryCategories = []
+            params['DeliveryCategories'].each do |i|
+              loganalysisdeliverycategory_tmp = LogAnalysisDeliveryCategory.new
+              loganalysisdeliverycategory_tmp.deserialize(i)
+              @DeliveryCategories << loganalysisdeliverycategory_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaInstances请求参数结构体
+      class DescribeLogAnalysisKafkaInstancesRequest < TencentCloud::Common::AbstractModel
+        # @param CkafkaUin: <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        # @type CkafkaUin: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :CkafkaUin, :MemberId
+
+        def initialize(ckafkauin=nil, memberid=nil)
+          @CkafkaUin = ckafkauin
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @CkafkaUin = params['CkafkaUin']
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaInstances返回参数结构体
+      class DescribeLogAnalysisKafkaInstancesResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>运行中的 CKafka 实例列表，按地域查询结果汇总返回。</p>
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              kafkainstanceitem_tmp = KafkaInstanceItem.new
+              kafkainstanceitem_tmp.deserialize(i)
+              @Data << kafkainstanceitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaRouters请求参数结构体
+      class DescribeLogAnalysisKafkaRoutersRequest < TencentCloud::Common::AbstractModel
+        # @param RegionId: <p>CKafka 实例所在地域 ID，例如 ap-guangzhou。</p>
+        # @type RegionId: String
+        # @param Instance: <p>待查询路由的 CKafka 实例 ID，例如 ckafka-7ghz3q2m。</p>
+        # @type Instance: String
+        # @param CkafkaUin: <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        # @type CkafkaUin: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :RegionId, :Instance, :CkafkaUin, :MemberId
+
+        def initialize(regionid=nil, instance=nil, ckafkauin=nil, memberid=nil)
+          @RegionId = regionid
+          @Instance = instance
+          @CkafkaUin = ckafkauin
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @RegionId = params['RegionId']
+          @Instance = params['Instance']
+          @CkafkaUin = params['CkafkaUin']
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaRouters返回参数结构体
+      class DescribeLogAnalysisKafkaRoutersResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>按公网域名、支撑环境和 VPC 内部路由三种接入方式返回的 CKafka 路由配置。</p>
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              routerconfigitem_tmp = RouterConfigItem.new
+              routerconfigitem_tmp.deserialize(i)
+              @Data << routerconfigitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaTopics请求参数结构体
+      class DescribeLogAnalysisKafkaTopicsRequest < TencentCloud::Common::AbstractModel
+        # @param RegionId: <p>CKafka 实例所在地域 ID，例如 ap-guangzhou。</p>
+        # @type RegionId: String
+        # @param Instance: <p>待查询 Topic 的 CKafka 实例 ID，例如 ckafka-7ghz3q2m。</p>
+        # @type Instance: String
+        # @param CkafkaUin: <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        # @type CkafkaUin: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :RegionId, :Instance, :CkafkaUin, :MemberId
+
+        def initialize(regionid=nil, instance=nil, ckafkauin=nil, memberid=nil)
+          @RegionId = regionid
+          @Instance = instance
+          @CkafkaUin = ckafkauin
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @RegionId = params['RegionId']
+          @Instance = params['Instance']
+          @CkafkaUin = params['CkafkaUin']
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisKafkaTopics返回参数结构体
+      class DescribeLogAnalysisKafkaTopicsResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>CKafka Topic 列表。接口会分页查询指定 CKafka 实例中的全部 Topic。</p>
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              kafkatopicitem_tmp = KafkaTopicItem.new
+              kafkatopicitem_tmp.deserialize(i)
+              @Data << kafkatopicitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisPayInfo请求参数结构体
+      class DescribeLogAnalysisPayInfoRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisPayInfo返回参数结构体
+      class DescribeLogAnalysisPayInfoResponse < TencentCloud::Common::AbstractModel
+        # @param AppID: <p>订单所属租户 AppID</p>
+        # @type AppID: Integer
+        # @param Uin: <p>账号ID</p>
+        # @type Uin: String
+        # @param NickName: <p>账号昵称</p>
+        # @type NickName: String
+        # @param LogIngestion: <p>可用日志采集量(GB)</p>
+        # @type LogIngestion: Integer
+        # @param LogStorage: <p>可用日志存储量(GB)，付费与赠送合并口径</p>
+        # @type LogStorage: Integer
+        # @param UsedLogStorage: <p>已使用量(GB)</p>
+        # @type UsedLogStorage: Float
+        # @param BeginTime: <p>服务生效时间</p>
+        # @type BeginTime: String
+        # @param EndTime: <p>服务可用至，付费与赠送取到期更晚的一侧</p>
+        # @type EndTime: String
+        # @param TimeNow: <p>服务器当前时间</p>
+        # @type TimeNow: String
+        # @param IsSelfBuy: <p>是否有付费订单，枚举值：1 自购、2 非自购、3 其他自购</p>
+        # @type IsSelfBuy: Integer
+        # @param IsShareToOther: <p>是否共享给其它账号，枚举值：1 共享、2 非共享、3 其他共享</p>
+        # @type IsShareToOther: Integer
+        # @param BetaEndTime: <p>公测结束时间</p>
+        # @type BetaEndTime: String
+        # @param Items: <p>权益明细，付费与赠送各一条</p>
+        # @type Items: Array
+        # @param OrderStatus: <p>订单状态</p><p>枚举值：</p><ul><li>2： 隔离</li><li>1： 正常</li><li>3： 销毁</li></ul>
+        # @type OrderStatus: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AppID, :Uin, :NickName, :LogIngestion, :LogStorage, :UsedLogStorage, :BeginTime, :EndTime, :TimeNow, :IsSelfBuy, :IsShareToOther, :BetaEndTime, :Items, :OrderStatus, :RequestId
+
+        def initialize(appid=nil, uin=nil, nickname=nil, logingestion=nil, logstorage=nil, usedlogstorage=nil, begintime=nil, endtime=nil, timenow=nil, isselfbuy=nil, issharetoother=nil, betaendtime=nil, items=nil, orderstatus=nil, requestid=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+          @LogIngestion = logingestion
+          @LogStorage = logstorage
+          @UsedLogStorage = usedlogstorage
+          @BeginTime = begintime
+          @EndTime = endtime
+          @TimeNow = timenow
+          @IsSelfBuy = isselfbuy
+          @IsShareToOther = issharetoother
+          @BetaEndTime = betaendtime
+          @Items = items
+          @OrderStatus = orderstatus
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @LogIngestion = params['LogIngestion']
+          @LogStorage = params['LogStorage']
+          @UsedLogStorage = params['UsedLogStorage']
+          @BeginTime = params['BeginTime']
+          @EndTime = params['EndTime']
+          @TimeNow = params['TimeNow']
+          @IsSelfBuy = params['IsSelfBuy']
+          @IsShareToOther = params['IsShareToOther']
+          @BetaEndTime = params['BetaEndTime']
+          unless params['Items'].nil?
+            @Items = []
+            params['Items'].each do |i|
+              loganalysispayitem_tmp = LogAnalysisPayItem.new
+              loganalysispayitem_tmp.deserialize(i)
+              @Items << loganalysispayitem_tmp
+            end
+          end
+          @OrderStatus = params['OrderStatus']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisSplunkDelivery请求参数结构体
+      class DescribeLogAnalysisSplunkDeliveryRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLogAnalysisSplunkDelivery返回参数结构体
+      class DescribeLogAnalysisSplunkDeliveryResponse < TencentCloud::Common::AbstractModel
+        # @param SPLUNKConfig: <p>SPLUNK 投递接入配置</p>
+        # @type SPLUNKConfig: :class:`Tencentcloud::Csip.v20221121.models.LogAnalysisSplunkConfig`
+        # @param DeliveryConfigs: <p>投递配置详情</p>
+        # @type DeliveryConfigs: Array
+        # @param SourceAppIds: <p>多账号场景下数据来源成员AppId列表</p>
+        # @type SourceAppIds: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SPLUNKConfig, :DeliveryConfigs, :SourceAppIds, :RequestId
+
+        def initialize(splunkconfig=nil, deliveryconfigs=nil, sourceappids=nil, requestid=nil)
+          @SPLUNKConfig = splunkconfig
+          @DeliveryConfigs = deliveryconfigs
+          @SourceAppIds = sourceappids
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['SPLUNKConfig'].nil?
+            @SPLUNKConfig = LogAnalysisSplunkConfig.new
+            @SPLUNKConfig.deserialize(params['SPLUNKConfig'])
+          end
+          unless params['DeliveryConfigs'].nil?
+            @DeliveryConfigs = []
+            params['DeliveryConfigs'].each do |i|
+              loganalysisdeliveryconfig_tmp = LogAnalysisDeliveryConfig.new
+              loganalysisdeliveryconfig_tmp.deserialize(i)
+              @DeliveryConfigs << loganalysisdeliveryconfig_tmp
+            end
+          end
+          @SourceAppIds = params['SourceAppIds']
           @RequestId = params['RequestId']
         end
       end
@@ -42311,6 +43075,84 @@ module TencentCloud
             end
           end
           @MemberId = params['MemberId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeOrganizationAutoShareConfig请求参数结构体
+      class DescribeOrganizationAutoShareConfigRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeOrganizationAutoShareConfig返回参数结构体
+      class DescribeOrganizationAutoShareConfigResponse < TencentCloud::Common::AbstractModel
+        # @param Enabled: 自动共享开关。true 表示已开启自动共享，false 表示未开启。未保存过配置时返回 false。
+        # @type Enabled: Boolean
+        # @param OwnerAppID: 作为共享来源的订单账号 AppID。未保存过配置时返回当前账号的 AppID。
+        # @type OwnerAppID: Integer
+        # @param OwnerInvalidReason: 已保存的订单账号失效原因，空字符串表示正常或未保存过配置。
+        # 枚举值：
+        # OWNER_LEFT_ORGANIZATION：订单账号已退出集团
+        # OWNER_NOT_ADMIN：订单账号仍在集团内但不再是管理员或委派管理员
+        # 补充说明：失效期间自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+        # @type OwnerInvalidReason: String
+        # @param OwnerManageAllMembers: 订单账号是否可管理全部集团成员。true 表示可管理全部成员，false 表示订单账号仅管理部分成员或已失效。
+        # 补充说明：OwnerInvalidReason 为空且本字段为 false 时，订单账号仅管理部分成员，自动共享仍按其管理范围执行，但再次保存前需重新选择可管理全部集团成员的订单账号。
+        # @type OwnerManageAllMembers: Boolean
+        # @param AccountScope: 自动共享的账号范围
+        # 枚举值：
+        # ALL：全部集团账号
+        # ADMIN：管理员和委派管理员
+        # 补充说明：未保存过配置时返回空字符串。
+        # @type AccountScope: String
+        # @param ModuleList: 统一共享计费模块的自动共享配置，按模块枚举值升序返回，共 8 个，不包含 COS 审计。Enabled 区分该模块是否已开启自动共享。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        # @type ModuleList: Array
+        # @param OwnerAccountList: 可作为共享来源订单账号的账号信息列表，取当前集团管理员和委派管理员中，当前账号自身或其管理范围内的账号。仅管理部分成员的委派管理员同样返回，通过 ManageAllMembers 区分，该类账号不能作为订单账号保存。已保存的订单账号不在列表中时，需从列表中重新选择订单账号后保存。
+        # @type OwnerAccountList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Enabled, :OwnerAppID, :OwnerInvalidReason, :OwnerManageAllMembers, :AccountScope, :ModuleList, :OwnerAccountList, :RequestId
+
+        def initialize(enabled=nil, ownerappid=nil, ownerinvalidreason=nil, ownermanageallmembers=nil, accountscope=nil, modulelist=nil, owneraccountlist=nil, requestid=nil)
+          @Enabled = enabled
+          @OwnerAppID = ownerappid
+          @OwnerInvalidReason = ownerinvalidreason
+          @OwnerManageAllMembers = ownermanageallmembers
+          @AccountScope = accountscope
+          @ModuleList = modulelist
+          @OwnerAccountList = owneraccountlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          @OwnerAppID = params['OwnerAppID']
+          @OwnerInvalidReason = params['OwnerInvalidReason']
+          @OwnerManageAllMembers = params['OwnerManageAllMembers']
+          @AccountScope = params['AccountScope']
+          unless params['ModuleList'].nil?
+            @ModuleList = []
+            params['ModuleList'].each do |i|
+              autosharemodule_tmp = AutoShareModule.new
+              autosharemodule_tmp.deserialize(i)
+              @ModuleList << autosharemodule_tmp
+            end
+          end
+          unless params['OwnerAccountList'].nil?
+            @OwnerAccountList = []
+            params['OwnerAccountList'].each do |i|
+              autoshareowneraccount_tmp = AutoShareOwnerAccount.new
+              autoshareowneraccount_tmp.deserialize(i)
+              @OwnerAccountList << autoshareowneraccount_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -48512,6 +49354,68 @@ module TencentCloud
         end
       end
 
+      # DescribeUserSecurityLakeInfoList请求参数结构体
+      class DescribeUserSecurityLakeInfoListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: 过滤条件
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeUserSecurityLakeInfoList返回参数结构体
+      class DescribeUserSecurityLakeInfoListResponse < TencentCloud::Common::AbstractModel
+        # @param List: 账号安全湖列表
+        # @type List: Array
+        # @param SelectedLogIngestion: 已勾选账号日志接入量
+        # @type SelectedLogIngestion: Integer
+        # @param SelectedLogStorage: 已勾选账号日志存储量
+        # @type SelectedLogStorage: Integer
+        # @param Count: 安全湖数量
+        # @type Count: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :List, :SelectedLogIngestion, :SelectedLogStorage, :Count, :RequestId
+
+        def initialize(list=nil, selectedlogingestion=nil, selectedlogstorage=nil, count=nil, requestid=nil)
+          @List = list
+          @SelectedLogIngestion = selectedlogingestion
+          @SelectedLogStorage = selectedlogstorage
+          @Count = count
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['List'].nil?
+            @List = []
+            params['List'].each do |i|
+              usersecuritylakeinfo_tmp = UserSecurityLakeInfo.new
+              usersecuritylakeinfo_tmp.deserialize(i)
+              @List << usersecuritylakeinfo_tmp
+            end
+          end
+          @SelectedLogIngestion = params['SelectedLogIngestion']
+          @SelectedLogStorage = params['SelectedLogStorage']
+          @Count = params['Count']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeVULList请求参数结构体
       class DescribeVULListRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: 集团账号的成员id
@@ -49122,6 +50026,76 @@ module TencentCloud
           @BaseComponents = params['BaseComponents']
           @AllVulIds = params['AllVulIds']
           @Truncated = params['Truncated']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeVulFixSnapshotPreCheck请求参数结构体
+      class DescribeVulFixSnapshotPreCheckRequest < TencentCloud::Common::AbstractModel
+        # @param FixItems: <p>修复项列表，用于确定本次实际选择的主机范围<br>入参限制：最多100项，总实例数不超过5000</p>
+        # @type FixItems: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :FixItems, :MemberId
+
+        def initialize(fixitems=nil, memberid=nil)
+          @FixItems = fixitems
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          unless params['FixItems'].nil?
+            @FixItems = []
+            params['FixItems'].each do |i|
+              vulfixitem_tmp = VulFixItem.new
+              vulfixitem_tmp.deserialize(i)
+              @FixItems << vulfixitem_tmp
+            end
+          end
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeVulFixSnapshotPreCheck返回参数结构体
+      class DescribeVulFixSnapshotPreCheckResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>所选主机总数，按实例ID去重</p>
+        # @type TotalCount: Integer
+        # @param LighthouseCount: <p>所选LH主机数量</p>
+        # @type LighthouseCount: Integer
+        # @param ReusableSnapshotCount: <p>命中近期可复用快照的LH主机数量</p>
+        # @type ReusableSnapshotCount: Integer
+        # @param SnapshotUnavailableCount: <p>无法新建或无法确认快照可用性的LH主机数量</p>
+        # @type SnapshotUnavailableCount: Integer
+        # @param Data: <p>快照异常主机明细，无异常时返回空数组</p>
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :LighthouseCount, :ReusableSnapshotCount, :SnapshotUnavailableCount, :Data, :RequestId
+
+        def initialize(totalcount=nil, lighthousecount=nil, reusablesnapshotcount=nil, snapshotunavailablecount=nil, data=nil, requestid=nil)
+          @TotalCount = totalcount
+          @LighthouseCount = lighthousecount
+          @ReusableSnapshotCount = reusablesnapshotcount
+          @SnapshotUnavailableCount = snapshotunavailablecount
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          @LighthouseCount = params['LighthouseCount']
+          @ReusableSnapshotCount = params['ReusableSnapshotCount']
+          @SnapshotUnavailableCount = params['SnapshotUnavailableCount']
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              vulfixsnapshotprecheckitem_tmp = VulFixSnapshotPreCheckItem.new
+              vulfixsnapshotprecheckitem_tmp.deserialize(i)
+              @Data << vulfixsnapshotprecheckitem_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -59837,6 +60811,50 @@ module TencentCloud
         end
       end
 
+      # CKafka 实例信息
+      class KafkaInstanceItem < TencentCloud::Common::AbstractModel
+        # @param Instance: CKafka 实例 ID
+        # @type Instance: String
+        # @param InstanceName: CKafka 实例名称
+        # @type InstanceName: String
+        # @param RegionId: CKafka 实例所在地域 ID，例如 ap-guangzhou
+        # @type RegionId: String
+
+        attr_accessor :Instance, :InstanceName, :RegionId
+
+        def initialize(instance=nil, instancename=nil, regionid=nil)
+          @Instance = instance
+          @InstanceName = instancename
+          @RegionId = regionid
+        end
+
+        def deserialize(params)
+          @Instance = params['Instance']
+          @InstanceName = params['InstanceName']
+          @RegionId = params['RegionId']
+        end
+      end
+
+      # CKafka Topic 信息
+      class KafkaTopicItem < TencentCloud::Common::AbstractModel
+        # @param TopicId: Topic ID。
+        # @type TopicId: String
+        # @param TopicName: Topic 名称。
+        # @type TopicName: String
+
+        attr_accessor :TopicId, :TopicName
+
+        def initialize(topicid=nil, topicname=nil)
+          @TopicId = topicid
+          @TopicName = topicname
+        end
+
+        def deserialize(params)
+          @TopicId = params['TopicId']
+          @TopicName = params['TopicName']
+        end
+      end
+
       # 凭证数据结构，用于列表查询和详情查询的响应
       class KeySandboxCredential < TencentCloud::Common::AbstractModel
         # @param CredentialId: 凭证ID
@@ -60215,6 +61233,30 @@ module TencentCloud
         end
       end
 
+      # 日志接入同步结果
+      class LogAccessSyncResult < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>用户appid</p>
+        # @type AppId: Integer
+        # @param Success: <p>是否成功</p>
+        # @type Success: Boolean
+        # @param ErrMsg: <p>错误信息</p>
+        # @type ErrMsg: String
+
+        attr_accessor :AppId, :Success, :ErrMsg
+
+        def initialize(appid=nil, success=nil, errmsg=nil)
+          @AppId = appid
+          @Success = success
+          @ErrMsg = errmsg
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @Success = params['Success']
+          @ErrMsg = params['ErrMsg']
+        end
+      end
+
       # 一个日志分类的投递配置
       class LogAnalysisDeliveryCategory < TencentCloud::Common::AbstractModel
         # @param Product: <p>产品名称</p>
@@ -60387,6 +61429,101 @@ module TencentCloud
           @DeliveryStatus = params['DeliveryStatus']
           @ErrorInfo = params['ErrorInfo']
           @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 单条日志分析权益明细
+      class LogAnalysisPayItem < TencentCloud::Common::AbstractModel
+        # @param ItemType: 权益类型，枚举值：paid 付费订单、granted 赠送权益
+        # @type ItemType: String
+        # @param LogStorage: 日志存储量(GB)
+        # @type LogStorage: Integer
+        # @param LogIngestion: 日志采集量(GB)
+        # @type LogIngestion: Integer
+        # @param BeginTime: 权益生效时间
+        # @type BeginTime: String
+        # @param EndTime: 权益到期时间
+        # @type EndTime: String
+        # @param OrderStatus: 订单状态，枚举值：0 未购买、1 正常、2 隔离、3 销毁
+        # @type OrderStatus: Integer
+        # @param PayMode: 支付模式，枚举值：0 后付费、1 预付费
+        # @type PayMode: Integer
+        # @param AutoRenew: 自动续费标志，枚举值：0 未设置、1 自动续费、2 不自动续费（赠送权益恒为 0）
+        # @type AutoRenew: Integer
+        # @param TimeSpan: 购买时长
+        # @type TimeSpan: Integer
+        # @param TimeUnit: 时长单位
+        # @type TimeUnit: String
+        # @param ResourceId: 资源ID
+        # @type ResourceId: String
+
+        attr_accessor :ItemType, :LogStorage, :LogIngestion, :BeginTime, :EndTime, :OrderStatus, :PayMode, :AutoRenew, :TimeSpan, :TimeUnit, :ResourceId
+
+        def initialize(itemtype=nil, logstorage=nil, logingestion=nil, begintime=nil, endtime=nil, orderstatus=nil, paymode=nil, autorenew=nil, timespan=nil, timeunit=nil, resourceid=nil)
+          @ItemType = itemtype
+          @LogStorage = logstorage
+          @LogIngestion = logingestion
+          @BeginTime = begintime
+          @EndTime = endtime
+          @OrderStatus = orderstatus
+          @PayMode = paymode
+          @AutoRenew = autorenew
+          @TimeSpan = timespan
+          @TimeUnit = timeunit
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @ItemType = params['ItemType']
+          @LogStorage = params['LogStorage']
+          @LogIngestion = params['LogIngestion']
+          @BeginTime = params['BeginTime']
+          @EndTime = params['EndTime']
+          @OrderStatus = params['OrderStatus']
+          @PayMode = params['PayMode']
+          @AutoRenew = params['AutoRenew']
+          @TimeSpan = params['TimeSpan']
+          @TimeUnit = params['TimeUnit']
+          @ResourceId = params['ResourceId']
+        end
+      end
+
+      # 日志分类
+      class LogAnalysisProductCategory < TencentCloud::Common::AbstractModel
+        # @param Product: 产品名
+        # @type Product: String
+        # @param ProductName: 产品名
+        # @type ProductName: String
+        # @param LogCategory: 产品分类
+        # @type LogCategory: String
+        # @param LogCategoryName: 产品分类名称
+        # @type LogCategoryName: String
+        # @param LogSubCategory: 产品子分类
+        # @type LogSubCategory: Array
+
+        attr_accessor :Product, :ProductName, :LogCategory, :LogCategoryName, :LogSubCategory
+
+        def initialize(product=nil, productname=nil, logcategory=nil, logcategoryname=nil, logsubcategory=nil)
+          @Product = product
+          @ProductName = productname
+          @LogCategory = logcategory
+          @LogCategoryName = logcategoryname
+          @LogSubCategory = logsubcategory
+        end
+
+        def deserialize(params)
+          @Product = params['Product']
+          @ProductName = params['ProductName']
+          @LogCategory = params['LogCategory']
+          @LogCategoryName = params['LogCategoryName']
+          unless params['LogSubCategory'].nil?
+            @LogSubCategory = []
+            params['LogSubCategory'].each do |i|
+              keyvalue_tmp = KeyValue.new
+              keyvalue_tmp.deserialize(i)
+              @LogSubCategory << keyvalue_tmp
+            end
+          end
         end
       end
 
@@ -64907,6 +66044,50 @@ module TencentCloud
         end
       end
 
+      # ModifyDisableShareSecurityLake请求参数结构体
+      class ModifyDisableShareSecurityLakeRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: 集团账号的成员id
+        # @type MemberId: Array
+        # @param SharedAppIDList: 关闭sdl共享账号
+        # @type SharedAppIDList: Array
+
+        attr_accessor :MemberId, :SharedAppIDList
+
+        def initialize(memberid=nil, sharedappidlist=nil)
+          @MemberId = memberid
+          @SharedAppIDList = sharedappidlist
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SharedAppIDList = params['SharedAppIDList']
+        end
+      end
+
+      # ModifyDisableShareSecurityLake返回参数结构体
+      class ModifyDisableShareSecurityLakeResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 0-成功，1-失败
+        # @type Result: Integer
+        # @param Msg: 成功或失败信息
+        # @type Msg: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :Msg, :RequestId
+
+        def initialize(result=nil, msg=nil, requestid=nil)
+          @Result = result
+          @Msg = msg
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @Msg = params['Msg']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyDspmAccessRecord请求参数结构体
       class ModifyDspmAccessRecordRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: 集团账号的成员id
@@ -66937,6 +68118,50 @@ module TencentCloud
         end
       end
 
+      # ModifyEnableShareSecurityLake请求参数结构体
+      class ModifyEnableShareSecurityLakeRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: 集团账号的成员id
+        # @type MemberId: Array
+        # @param SharedAppIDList: 增加sdl共享账号
+        # @type SharedAppIDList: Array
+
+        attr_accessor :MemberId, :SharedAppIDList
+
+        def initialize(memberid=nil, sharedappidlist=nil)
+          @MemberId = memberid
+          @SharedAppIDList = sharedappidlist
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SharedAppIDList = params['SharedAppIDList']
+        end
+      end
+
+      # ModifyEnableShareSecurityLake返回参数结构体
+      class ModifyEnableShareSecurityLakeResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 0-成功，1-失败
+        # @type Result: Integer
+        # @param Msg: 成功或失败信息
+        # @type Msg: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :Msg, :RequestId
+
+        def initialize(result=nil, msg=nil, requestid=nil)
+          @Result = result
+          @Msg = msg
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @Msg = params['Msg']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyExposureAutoTagRule请求参数结构体
       class ModifyExposureAutoTagRuleRequest < TencentCloud::Common::AbstractModel
         # @param RuleName: <p>规则名称</p>
@@ -67578,19 +68803,23 @@ module TencentCloud
 
       # ModifyLogAnalysisAccessConfig返回参数结构体
       class ModifyLogAnalysisAccessConfigResponse < TencentCloud::Common::AbstractModel
+        # @param ReturnCode: <p>修改结果码</p>
+        # @type ReturnCode: Integer
         # @param ReturnMessage: <p>修改结果信息</p>
         # @type ReturnMessage: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ReturnMessage, :RequestId
+        attr_accessor :ReturnCode, :ReturnMessage, :RequestId
 
-        def initialize(returnmessage=nil, requestid=nil)
+        def initialize(returncode=nil, returnmessage=nil, requestid=nil)
+          @ReturnCode = returncode
           @ReturnMessage = returnmessage
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @ReturnCode = params['ReturnCode']
           @ReturnMessage = params['ReturnMessage']
           @RequestId = params['RequestId']
         end
@@ -67671,6 +68900,46 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLogAnalysisDeliverySwitch请求参数结构体
+      class ModifyLogAnalysisDeliverySwitchRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # ModifyLogAnalysisDeliverySwitch返回参数结构体
+      class ModifyLogAnalysisDeliverySwitchResponse < TencentCloud::Common::AbstractModel
+        # @param SuccessCount: <p>成功数量</p>
+        # @type SuccessCount: Integer
+        # @param UnsetCount: <p>未设置数量</p>
+        # @type UnsetCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :SuccessCount, :UnsetCount, :RequestId
+
+        def initialize(successcount=nil, unsetcount=nil, requestid=nil)
+          @SuccessCount = successcount
+          @UnsetCount = unsetcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @SuccessCount = params['SuccessCount']
+          @UnsetCount = params['UnsetCount']
           @RequestId = params['RequestId']
         end
       end
@@ -69106,6 +70375,58 @@ module TencentCloud
         end
       end
 
+      # ModifyOrganizationAutoShareConfig请求参数结构体
+      class ModifyOrganizationAutoShareConfigRequest < TencentCloud::Common::AbstractModel
+        # @param Enabled: <p>自动共享开关。true 表示开启或修改自动共享配置，false 表示关闭自动共享。<br>补充说明：关闭时仅可传入 Enabled=false，传入其他字段返回参数错误；关闭仅停止后续自动共享，不撤销已产生的共享。</p>
+        # @type Enabled: Boolean
+        # @param OwnerAppID: <p>作为共享来源的订单账号 AppID。<br>补充说明：Enabled 为 true 时必填，且需为当前集团的管理员或委派管理员账号、可管理全部集团成员（仅管理部分成员的委派管理员不可选），可通过 DescribeOrganizationAutoShareConfig 接口获取。</p>
+        # @type OwnerAppID: Integer
+        # @param AccountScope: <p>自动共享的账号范围。取值：<br>ALL：全部集团账号<br>ADMIN：管理员和委派管理员<br>补充说明：Enabled 为 true 时必填。</p>
+        # @type AccountScope: String
+        # @param ModuleList: <p>开启自动共享的计费模块列表<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描<br>RASP: 应用防护<br>补充说明：Enabled 为 true 时必填，至少传入一项，最多 9 项，不支持重复；同一订单表的模块不可同时传入。COS 审计不支持集团自动共享，请通过 ModifyCosAuditMonitorAccount 接口维护共享。</p>
+        # @type ModuleList: Array
+
+        attr_accessor :Enabled, :OwnerAppID, :AccountScope, :ModuleList
+
+        def initialize(enabled=nil, ownerappid=nil, accountscope=nil, modulelist=nil)
+          @Enabled = enabled
+          @OwnerAppID = ownerappid
+          @AccountScope = accountscope
+          @ModuleList = modulelist
+        end
+
+        def deserialize(params)
+          @Enabled = params['Enabled']
+          @OwnerAppID = params['OwnerAppID']
+          @AccountScope = params['AccountScope']
+          @ModuleList = params['ModuleList']
+        end
+      end
+
+      # ModifyOrganizationAutoShareConfig返回参数结构体
+      class ModifyOrganizationAutoShareConfigResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>请求处理结果。取值：0（配置已保存）。</p>
+        # @type Result: Integer
+        # @param Msg: <p>保存结果说明。保存成功时为 success。</p>
+        # @type Msg: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :Msg, :RequestId
+
+        def initialize(result=nil, msg=nil, requestid=nil)
+          @Result = result
+          @Msg = msg
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @Msg = params['Msg']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyPayConfig请求参数结构体
       class ModifyPayConfigRequest < TencentCloud::Common::AbstractModel
         # @param HostConfig: <p>主机安全模块自动扩容配置<br>补充说明：不传则不修改主机配置；本期至少需传本模块。后续可扩展 ContainerConfig / AIAgentConfig 命名模块字段</p>
@@ -70031,6 +71352,46 @@ module TencentCloud
 
       # ModifySandboxAlertStatus返回参数结构体
       class ModifySandboxAlertStatusResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifySandboxAutoHookSwitch请求参数结构体
+      class ModifySandboxAutoHookSwitchRequest < TencentCloud::Common::AbstractModel
+        # @param Enable: <p>是否下发启用 hook 的配置<br>true：开启<br>false：关闭</p>
+        # @type Enable: Boolean
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param InstanceIDs: <p>目标主机实例 ID 列表，为空表示当前账号下全部 AI Agent 主机<br>入参限制：最多 1000 个，元素不可为空字符串</p>
+        # @type InstanceIDs: Array
+
+        attr_accessor :Enable, :MemberId, :InstanceIDs
+
+        def initialize(enable=nil, memberid=nil, instanceids=nil)
+          @Enable = enable
+          @MemberId = memberid
+          @InstanceIDs = instanceids
+        end
+
+        def deserialize(params)
+          @Enable = params['Enable']
+          @MemberId = params['MemberId']
+          @InstanceIDs = params['InstanceIDs']
+        end
+      end
+
+      # ModifySandboxAutoHookSwitch返回参数结构体
+      class ModifySandboxAutoHookSwitchResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -71886,6 +73247,75 @@ module TencentCloud
         end
       end
 
+      # 集团成员日志接入过滤与分页。不传时 Offset 为 0，Limit 为 100
+      class OrganizationLogAccessFilter < TencentCloud::Common::AbstractModel
+        # @param Filters: <p>过滤条件。不识别的字段会被忽略</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移量。不传为 0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>返回数量。不传或为 0 时按 100 返回</p>
+        # @type Limit: Integer
+
+        attr_accessor :Filters, :Offset, :Limit
+
+        def initialize(filters=nil, offset=nil, limit=nil)
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+        end
+
+        def deserialize(params)
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              organizationlogaccessfilteritem_tmp = OrganizationLogAccessFilterItem.new
+              organizationlogaccessfilteritem_tmp.deserialize(i)
+              @Filters << organizationlogaccessfilteritem_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+        end
+      end
+
+      # 集团成员日志接入的一条过滤条件
+      class OrganizationLogAccessFilterItem < TencentCloud::Common::AbstractModel
+        # @param Name: <p>过滤字段。多个过滤条件之间为 AND。Common 在 Uin、NickName、MemberId 之间为 OR</p>
+        # 枚举值：
+        # Common：同时搜索 Uin、NickName、MemberId
+        # Uin：主账号 UIN
+        # NickName：账号昵称
+        # MemberId：成员 ID
+        # AppId：AppId
+        # NodeName：部门名称
+        # @type Name: String
+        # @param Values: <p>过滤值</p>
+        # @type Values: Array
+        # @param OperatorType: <p>比较方式</p>
+        # 枚举值：
+        # 1：等于
+        # 6：不等于
+        # 7：在列表中
+        # 8：不在列表中
+        # 9：模糊匹配
+        # 13：非模糊匹配
+        # @type OperatorType: Integer
+
+        attr_accessor :Name, :Values, :OperatorType
+
+        def initialize(name=nil, values=nil, operatortype=nil)
+          @Name = name
+          @Values = values
+          @OperatorType = operatortype
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Values = params['Values']
+          @OperatorType = params['OperatorType']
+        end
+      end
+
       # 集团账号成员详情
       class OrganizationUserInfo < TencentCloud::Common::AbstractModel
         # @param Uin: <p>成员账号Uin</p>
@@ -71999,6 +73429,66 @@ module TencentCloud
           @JoinTypeInfo = params['JoinTypeInfo']
           @SharedModules = params['SharedModules']
           @SecurityScore = params['SecurityScore']
+        end
+      end
+
+      # 集团成员日志存储情况
+      class OrganizationUserLogAccess < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>账号AppId</p>
+        # @type AppId: Integer
+        # @param Uin: <p>账号Uin信息</p>
+        # @type Uin: String
+        # @param NickName: <p>昵称</p>
+        # @type NickName: String
+        # @param NodeName: <p>所属部门</p>
+        # @type NodeName: String
+        # @param JoinType: <p>加入方式</p>
+        # @type JoinType: String
+        # @param ProductList: <p>开启的产品列表</p>
+        # @type ProductList: Array
+        # @param CloudType: <p>云账号类型</p>
+        # @type CloudType: Integer
+        # @param MemberId: <p>成员Id</p>
+        # @type MemberId: String
+        # @param IsShared: <p>是否共享: 1共享，2非共享</p>
+        # @type IsShared: Integer
+        # @param IsSelfBuy: <p>是否自购: 1自购 2非自购</p>
+        # @type IsSelfBuy: Integer
+        # @param Version: <p>当前写入的日志格式版本。无版本记录为 V1</p>枚举值：V1：老版V2：新版
+        # @type Version: String
+        # @param MigrationPhase: <p>升级阶段。为空表示未在升级，升级中版本仍是当前写入版本</p>枚举值：空：未在升级PREPARING：创建新版资源HANDOVER：切换中
+        # @type MigrationPhase: String
+
+        attr_accessor :AppId, :Uin, :NickName, :NodeName, :JoinType, :ProductList, :CloudType, :MemberId, :IsShared, :IsSelfBuy, :Version, :MigrationPhase
+
+        def initialize(appid=nil, uin=nil, nickname=nil, nodename=nil, jointype=nil, productlist=nil, cloudtype=nil, memberid=nil, isshared=nil, isselfbuy=nil, version=nil, migrationphase=nil)
+          @AppId = appid
+          @Uin = uin
+          @NickName = nickname
+          @NodeName = nodename
+          @JoinType = jointype
+          @ProductList = productlist
+          @CloudType = cloudtype
+          @MemberId = memberid
+          @IsShared = isshared
+          @IsSelfBuy = isselfbuy
+          @Version = version
+          @MigrationPhase = migrationphase
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @NodeName = params['NodeName']
+          @JoinType = params['JoinType']
+          @ProductList = params['ProductList']
+          @CloudType = params['CloudType']
+          @MemberId = params['MemberId']
+          @IsShared = params['IsShared']
+          @IsSelfBuy = params['IsSelfBuy']
+          @Version = params['Version']
+          @MigrationPhase = params['MigrationPhase']
         end
       end
 
@@ -72183,6 +73673,29 @@ module TencentCloud
           @Nick = params['Nick']
           @Uin = params['Uin']
           @Service = params['Service']
+        end
+      end
+
+      # 某个产品的日志接入配置状态
+      class ProductAccessStatus < TencentCloud::Common::AbstractModel
+        # @param Product: <p>产品编码</p>
+        # @type Product: String
+        # @param IsConfig: <p>该产品是否已配置接入</p>
+        # 枚举值：
+        # 0：未配置
+        # 1：已配置
+        # @type IsConfig: Integer
+
+        attr_accessor :Product, :IsConfig
+
+        def initialize(product=nil, isconfig=nil)
+          @Product = product
+          @IsConfig = isconfig
+        end
+
+        def deserialize(params)
+          @Product = params['Product']
+          @IsConfig = params['IsConfig']
         end
       end
 
@@ -73719,6 +75232,37 @@ module TencentCloud
           @Vport = params['Vport']
           @Domain = params['Domain']
           @DomainPort = params['DomainPort']
+        end
+      end
+
+      # 按接入方式分组的 CKafka 路由配置
+      class RouterConfigItem < TencentCloud::Common::AbstractModel
+        # @param AccessMethod: CKafka 接入方式
+        # 枚举值：
+        # 1：公网域名接入
+        # 2：支撑环境接入
+        # 4：VPC 内部路由接入
+        # @type AccessMethod: Integer
+        # @param VipList: 该接入方式对应的 CKafka 接入地址列表
+        # @type VipList: Array
+
+        attr_accessor :AccessMethod, :VipList
+
+        def initialize(accessmethod=nil, viplist=nil)
+          @AccessMethod = accessmethod
+          @VipList = viplist
+        end
+
+        def deserialize(params)
+          @AccessMethod = params['AccessMethod']
+          unless params['VipList'].nil?
+            @VipList = []
+            params['VipList'].each do |i|
+              vipconfigitem_tmp = VipConfigItem.new
+              vipconfigitem_tmp.deserialize(i)
+              @VipList << vipconfigitem_tmp
+            end
+          end
         end
       end
 
@@ -76533,6 +78077,65 @@ module TencentCloud
         end
       end
 
+      # 可同步日志接入配置的一个管辖账号
+      class SyncAccessConfig < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>账号 AppId</p>
+        # @type AppId: Integer
+        # @param Uin: <p>账号 UIN</p>
+        # @type Uin: String
+        # @param NickName: <p>账号昵称</p>
+        # @type NickName: String
+        # @param MemberId: <p>账号所属集团成员 ID</p>
+        # @type MemberId: String
+        # @param IsConfig: <p>是否已配置日志接入。任一产品已配置即为已配置</p>枚举值：0：未配置1：已配置
+        # @type IsConfig: Integer
+        # @param ExistCreating: <p>是否存在创建中的主题。存储天数变更不算创建中</p>枚举值：0：不存在1：存在
+        # @type ExistCreating: Integer
+        # @param ProductAccessStatus: <p>按产品给出的接入配置状态。产品范围是本次结果中出现过的产品</p>
+        # @type ProductAccessStatus: Array
+        # @param IsSameRegion: <p>地域是否与当前账号一致。当前固定返回 true</p>
+        # @type IsSameRegion: Boolean
+        # @param Version: <p>当前写入的日志格式版本。无版本记录为 V1</p>枚举值：V1：老版V2：新版
+        # @type Version: String
+        # @param MigrationPhase: <p>升级阶段。为空表示未在升级，升级中版本仍是当前写入版本</p>枚举值：空：未在升级PREPARING：创建新版资源HANDOVER：切换中
+        # @type MigrationPhase: String
+
+        attr_accessor :AppId, :Uin, :NickName, :MemberId, :IsConfig, :ExistCreating, :ProductAccessStatus, :IsSameRegion, :Version, :MigrationPhase
+
+        def initialize(appid=nil, uin=nil, nickname=nil, memberid=nil, isconfig=nil, existcreating=nil, productaccessstatus=nil, issameregion=nil, version=nil, migrationphase=nil)
+          @AppId = appid
+          @Uin = uin
+          @NickName = nickname
+          @MemberId = memberid
+          @IsConfig = isconfig
+          @ExistCreating = existcreating
+          @ProductAccessStatus = productaccessstatus
+          @IsSameRegion = issameregion
+          @Version = version
+          @MigrationPhase = migrationphase
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @MemberId = params['MemberId']
+          @IsConfig = params['IsConfig']
+          @ExistCreating = params['ExistCreating']
+          unless params['ProductAccessStatus'].nil?
+            @ProductAccessStatus = []
+            params['ProductAccessStatus'].each do |i|
+              productaccessstatus_tmp = ProductAccessStatus.new
+              productaccessstatus_tmp.deserialize(i)
+              @ProductAccessStatus << productaccessstatus_tmp
+            end
+          end
+          @IsSameRegion = params['IsSameRegion']
+          @Version = params['Version']
+          @MigrationPhase = params['MigrationPhase']
+        end
+      end
+
       # SyncDspmAssets请求参数结构体
       class SyncDspmAssetsRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: 集团账号的成员id
@@ -76628,6 +78231,50 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # SyncLogAnalysisAccessConfig请求参数结构体
+      class SyncLogAnalysisAccessConfigRequest < TencentCloud::Common::AbstractModel
+        # @param SyncMode: <p>同步模式</p>
+        # @type SyncMode: Integer
+        # @param TargetAppIds: <p>目标appID</p>
+        # @type TargetAppIds: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :SyncMode, :TargetAppIds, :MemberId
+
+        def initialize(syncmode=nil, targetappids=nil, memberid=nil)
+          @SyncMode = syncmode
+          @TargetAppIds = targetappids
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @SyncMode = params['SyncMode']
+          @TargetAppIds = params['TargetAppIds']
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # SyncLogAnalysisAccessConfig返回参数结构体
+      class SyncLogAnalysisAccessConfigResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务id</p>
+        # @type TaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
           @RequestId = params['RequestId']
         end
       end
@@ -79180,6 +80827,66 @@ module TencentCloud
         end
       end
 
+      # 账号安全湖数量信息
+      class UserSecurityLakeInfo < TencentCloud::Common::AbstractModel
+        # @param AppID: APPID
+        # @type AppID: Integer
+        # @param Uin: UIN
+        # @type Uin: String
+        # @param NickName: 账号昵称
+        # @type NickName: String
+        # @param NodeName: 所属部分
+        # @type NodeName: String
+        # @param LogIngestion: 账号下日志接入量
+        # @type LogIngestion: Integer
+        # @param LogStorage: 账号下日志存储量
+        # @type LogStorage: Integer
+        # @param IsShared: 是否被共享，1-被共享，2-未被共享
+        # @type IsShared: Integer
+        # @param IsSelfBuy: 是否单独购买，1-单独购买，2-未单独购买
+        # @type IsSelfBuy: Integer
+        # @param ShareFromAppID: 配额来源账号
+        # @type ShareFromAppID: Integer
+        # @param IsIsolating: 是否隔离中
+        # @type IsIsolating: Boolean
+        # @param IsDataCleaning: 是否清理中
+        # @type IsDataCleaning: Boolean
+        # @param CloudType: 云类型
+        # @type CloudType: Integer
+
+        attr_accessor :AppID, :Uin, :NickName, :NodeName, :LogIngestion, :LogStorage, :IsShared, :IsSelfBuy, :ShareFromAppID, :IsIsolating, :IsDataCleaning, :CloudType
+
+        def initialize(appid=nil, uin=nil, nickname=nil, nodename=nil, logingestion=nil, logstorage=nil, isshared=nil, isselfbuy=nil, sharefromappid=nil, isisolating=nil, isdatacleaning=nil, cloudtype=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+          @NodeName = nodename
+          @LogIngestion = logingestion
+          @LogStorage = logstorage
+          @IsShared = isshared
+          @IsSelfBuy = isselfbuy
+          @ShareFromAppID = sharefromappid
+          @IsIsolating = isisolating
+          @IsDataCleaning = isdatacleaning
+          @CloudType = cloudtype
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @NodeName = params['NodeName']
+          @LogIngestion = params['LogIngestion']
+          @LogStorage = params['LogStorage']
+          @IsShared = params['IsShared']
+          @IsSelfBuy = params['IsSelfBuy']
+          @ShareFromAppID = params['ShareFromAppID']
+          @IsIsolating = params['IsIsolating']
+          @IsDataCleaning = params['IsDataCleaning']
+          @CloudType = params['CloudType']
+        end
+      end
+
       # VPR解释卡片中的单个维度
       class VPRExplainDimension < TencentCloud::Common::AbstractModel
         # @param Key: <p>标签key</p>
@@ -79942,6 +81649,36 @@ module TencentCloud
         end
       end
 
+      # CKafka 路由 VIP 配置
+      class VipConfigItem < TencentCloud::Common::AbstractModel
+        # @param Vip: CKafka 接入地址，格式为域名或 IP 加端口，例如 kafka.example.com:9092
+        # @type Vip: String
+        # @param HasPwd: 是否需要密码认证
+        # 枚举值：
+        # 0：不需要密码
+        # 1：需要密码
+        # @type HasPwd: Integer
+        # @param EnableSSL: 是否启用 SSL
+        # 枚举值：
+        # 0：未启用
+        # 1：已启用
+        # @type EnableSSL: Integer
+
+        attr_accessor :Vip, :HasPwd, :EnableSSL
+
+        def initialize(vip=nil, haspwd=nil, enablessl=nil)
+          @Vip = vip
+          @HasPwd = haspwd
+          @EnableSSL = enablessl
+        end
+
+        def deserialize(params)
+          @Vip = params['Vip']
+          @HasPwd = params['HasPwd']
+          @EnableSSL = params['EnableSSL']
+        end
+      end
+
       # vpc列表数据
       class Vpc < TencentCloud::Common::AbstractModel
         # @param Subnet: 子网(只支持32位)
@@ -80400,6 +82137,44 @@ module TencentCloud
           @InstanceIds = params['InstanceIds']
           @Components = params['Components']
           @NeedReboot = params['NeedReboot']
+        end
+      end
+
+      # 无法创建或无法确认快照可用性的LH主机明细
+      class VulFixSnapshotPreCheckItem < TencentCloud::Common::AbstractModel
+        # @param InstanceId: 主机实例ID
+        # 参数格式：形如lhins-xxxxxxxx
+        # @type InstanceId: String
+        # @param MachineName: 主机名称
+        # @type MachineName: String
+        # @param Region: 主机地域
+        # @type Region: String
+        # @param ReasonCode: 快照异常原因码
+        # 枚举值：
+        # SNAPSHOT_QUOTA_EXHAUSTED：快照配额已用满
+        # SNAPSHOT_QUOTA_INSUFFICIENT：剩余配额不足以覆盖本次任务
+        # SNAPSHOT_BUNDLE_NOT_SUPPORTED：当前实例套餐不支持创建快照
+        # SNAPSHOT_CHECK_FAILED：快照可用性检查失败
+        # @type ReasonCode: String
+        # @param ReasonMessage: 快照异常原因描述
+        # @type ReasonMessage: String
+
+        attr_accessor :InstanceId, :MachineName, :Region, :ReasonCode, :ReasonMessage
+
+        def initialize(instanceid=nil, machinename=nil, region=nil, reasoncode=nil, reasonmessage=nil)
+          @InstanceId = instanceid
+          @MachineName = machinename
+          @Region = region
+          @ReasonCode = reasoncode
+          @ReasonMessage = reasonmessage
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @MachineName = params['MachineName']
+          @Region = params['Region']
+          @ReasonCode = params['ReasonCode']
+          @ReasonMessage = params['ReasonMessage']
         end
       end
 

@@ -1960,6 +1960,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+
+        # @param request: Request instance for DescribePGRealtimeSettings.
+        # @type request: :class:`Tencentcloud::tcb::V20180608::DescribePGRealtimeSettingsRequest`
+        # @rtype: :class:`Tencentcloud::tcb::V20180608::DescribePGRealtimeSettingsResponse`
+        def DescribePGRealtimeSettings(request)
+          body = send_request('DescribePGRealtimeSettings', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePGRealtimeSettingsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口（DescribePGUserMigration）用于查询目标环境指定 migration 详情。
 
         # @param request: Request instance for DescribePGUserMigration.
@@ -3039,6 +3063,34 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyPGInstanceSpecResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+
+        # 使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+
+        # 资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+
+        # @param request: Request instance for ModifyPGRealtimeSettings.
+        # @type request: :class:`Tencentcloud::tcb::V20180608::ModifyPGRealtimeSettingsRequest`
+        # @rtype: :class:`Tencentcloud::tcb::V20180608::ModifyPGRealtimeSettingsResponse`
+        def ModifyPGRealtimeSettings(request)
+          body = send_request('ModifyPGRealtimeSettings', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyPGRealtimeSettingsResponse.new
             model.deserialize(response['Response'])
             model
           else

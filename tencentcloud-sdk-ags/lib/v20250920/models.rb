@@ -6870,10 +6870,12 @@ module TencentCloud
         # @type StartMode: String
         # @param ComputerConfiguration: <p>桌面电脑环境类沙箱配置</p>
         # @type ComputerConfiguration: :class:`Tencentcloud::Ags.v20250920.models.ComputerConfiguration`
+        # @param QuotaGroupId: <p>指定配额组</p>
+        # @type QuotaGroupId: String
 
-        attr_accessor :ToolId, :ToolName, :SourceInstanceId, :SnapshotId, :Timeout, :ClientToken, :MountOptions, :CustomConfiguration, :AuthMode, :Metadata, :StorageMounts, :StartMode, :ComputerConfiguration
+        attr_accessor :ToolId, :ToolName, :SourceInstanceId, :SnapshotId, :Timeout, :ClientToken, :MountOptions, :CustomConfiguration, :AuthMode, :Metadata, :StorageMounts, :StartMode, :ComputerConfiguration, :QuotaGroupId
 
-        def initialize(toolid=nil, toolname=nil, sourceinstanceid=nil, snapshotid=nil, timeout=nil, clienttoken=nil, mountoptions=nil, customconfiguration=nil, authmode=nil, metadata=nil, storagemounts=nil, startmode=nil, computerconfiguration=nil)
+        def initialize(toolid=nil, toolname=nil, sourceinstanceid=nil, snapshotid=nil, timeout=nil, clienttoken=nil, mountoptions=nil, customconfiguration=nil, authmode=nil, metadata=nil, storagemounts=nil, startmode=nil, computerconfiguration=nil, quotagroupid=nil)
           @ToolId = toolid
           @ToolName = toolname
           @SourceInstanceId = sourceinstanceid
@@ -6887,6 +6889,7 @@ module TencentCloud
           @StorageMounts = storagemounts
           @StartMode = startmode
           @ComputerConfiguration = computerconfiguration
+          @QuotaGroupId = quotagroupid
         end
 
         def deserialize(params)
@@ -6930,6 +6933,7 @@ module TencentCloud
             @ComputerConfiguration = ComputerConfiguration.new
             @ComputerConfiguration.deserialize(params['ComputerConfiguration'])
           end
+          @QuotaGroupId = params['QuotaGroupId']
         end
       end
 

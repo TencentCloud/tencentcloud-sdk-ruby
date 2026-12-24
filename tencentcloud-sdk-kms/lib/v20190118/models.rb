@@ -703,18 +703,24 @@ module TencentCloud
         # @type CiphertextBlob: String
         # @param EncryptionContext: <p>key/value对的json字符串，如果Encrypt指定了该参数，则在调用Decrypt API时需要提供同样的参数，最大支持1024字符</p>
         # @type EncryptionContext: String
-        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048，RSA3072，RSA4096 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，如果是ML-KEM算法的公钥则为原始 ML-KEM 公钥字节的 RFC 4648 标准 Base64，支持 RSA2048，RSA3072，RSA4096 ，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         # @type EncryptionPublicKey: String
-        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         # @type EncryptionAlgorithm: String
+        # @param KemKdf: <p>使用的密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        # @type KemKdf: String
+        # @param DekWrapAlgorithm: <p>保护解密结果的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        # @type DekWrapAlgorithm: String
 
-        attr_accessor :CiphertextBlob, :EncryptionContext, :EncryptionPublicKey, :EncryptionAlgorithm
+        attr_accessor :CiphertextBlob, :EncryptionContext, :EncryptionPublicKey, :EncryptionAlgorithm, :KemKdf, :DekWrapAlgorithm
 
-        def initialize(ciphertextblob=nil, encryptioncontext=nil, encryptionpublickey=nil, encryptionalgorithm=nil)
+        def initialize(ciphertextblob=nil, encryptioncontext=nil, encryptionpublickey=nil, encryptionalgorithm=nil, kemkdf=nil, dekwrapalgorithm=nil)
           @CiphertextBlob = ciphertextblob
           @EncryptionContext = encryptioncontext
           @EncryptionPublicKey = encryptionpublickey
           @EncryptionAlgorithm = encryptionalgorithm
+          @KemKdf = kemkdf
+          @DekWrapAlgorithm = dekwrapalgorithm
         end
 
         def deserialize(params)
@@ -722,6 +728,8 @@ module TencentCloud
           @EncryptionContext = params['EncryptionContext']
           @EncryptionPublicKey = params['EncryptionPublicKey']
           @EncryptionAlgorithm = params['EncryptionAlgorithm']
+          @KemKdf = params['KemKdf']
+          @DekWrapAlgorithm = params['DekWrapAlgorithm']
         end
       end
 
@@ -731,20 +739,32 @@ module TencentCloud
         # @type KeyId: String
         # @param Plaintext: <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         # @type Plaintext: String
+        # @param KemCiphertext: <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        # @type KemCiphertext: String
+        # @param KemAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        # @type KemAlgorithm: String
+        # @param DekWrapAlgorithm: <p>ML-KEM 交付时实际用于加密返回数据的算法（AES_256_GCM 或 SM4_GCM）。</p>
+        # @type DekWrapAlgorithm: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :KeyId, :Plaintext, :RequestId
+        attr_accessor :KeyId, :Plaintext, :KemCiphertext, :KemAlgorithm, :DekWrapAlgorithm, :RequestId
 
-        def initialize(keyid=nil, plaintext=nil, requestid=nil)
+        def initialize(keyid=nil, plaintext=nil, kemciphertext=nil, kemalgorithm=nil, dekwrapalgorithm=nil, requestid=nil)
           @KeyId = keyid
           @Plaintext = plaintext
+          @KemCiphertext = kemciphertext
+          @KemAlgorithm = kemalgorithm
+          @DekWrapAlgorithm = dekwrapalgorithm
           @RequestId = requestid
         end
 
         def deserialize(params)
           @KeyId = params['KeyId']
           @Plaintext = params['Plaintext']
+          @KemCiphertext = params['KemCiphertext']
+          @KemAlgorithm = params['KemAlgorithm']
+          @DekWrapAlgorithm = params['DekWrapAlgorithm']
           @RequestId = params['RequestId']
         end
       end
@@ -1916,9 +1936,9 @@ module TencentCloud
         # @type NumberOfBytes: Integer
         # @param EncryptionContext: <p>key/value对的json字符串，如果使用该字段，则返回的DataKey在解密时需要填入相同的字符串</p>
         # @type EncryptionContext: String
-        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048，RSA3072，RSA4096 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，ML-KEM 的公钥为 RFC 4648 标准 Base64格式，支持 RSA2048，RSA3072，RSA4096，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         # @type EncryptionPublicKey: String
-        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         # @type EncryptionAlgorithm: String
         # @param IsHostedByKms: <p>表示生成的数据密钥是否被KMS托管。1:表示被KMS托管保存,0:表示KMS不托管。</p>
         # @type IsHostedByKms: Integer
@@ -1930,10 +1950,14 @@ module TencentCloud
         # @type HsmClusterId: String
         # @param Tags: <p>标签列表,当参数IsHostedByKms=1，数据密钥托管到kms时有效.</p>
         # @type Tags: Array
+        # @param KemKdf: <p>密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        # @type KemKdf: String
+        # @param DekWrapAlgorithm: <p>保护数据密钥的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        # @type DekWrapAlgorithm: String
 
-        attr_accessor :KeyId, :KeySpec, :NumberOfBytes, :EncryptionContext, :EncryptionPublicKey, :EncryptionAlgorithm, :IsHostedByKms, :DataKeyName, :Description, :HsmClusterId, :Tags
+        attr_accessor :KeyId, :KeySpec, :NumberOfBytes, :EncryptionContext, :EncryptionPublicKey, :EncryptionAlgorithm, :IsHostedByKms, :DataKeyName, :Description, :HsmClusterId, :Tags, :KemKdf, :DekWrapAlgorithm
 
-        def initialize(keyid=nil, keyspec=nil, numberofbytes=nil, encryptioncontext=nil, encryptionpublickey=nil, encryptionalgorithm=nil, ishostedbykms=nil, datakeyname=nil, description=nil, hsmclusterid=nil, tags=nil)
+        def initialize(keyid=nil, keyspec=nil, numberofbytes=nil, encryptioncontext=nil, encryptionpublickey=nil, encryptionalgorithm=nil, ishostedbykms=nil, datakeyname=nil, description=nil, hsmclusterid=nil, tags=nil, kemkdf=nil, dekwrapalgorithm=nil)
           @KeyId = keyid
           @KeySpec = keyspec
           @NumberOfBytes = numberofbytes
@@ -1945,6 +1969,8 @@ module TencentCloud
           @Description = description
           @HsmClusterId = hsmclusterid
           @Tags = tags
+          @KemKdf = kemkdf
+          @DekWrapAlgorithm = dekwrapalgorithm
         end
 
         def deserialize(params)
@@ -1966,6 +1992,8 @@ module TencentCloud
               @Tags << tag_tmp
             end
           end
+          @KemKdf = params['KemKdf']
+          @DekWrapAlgorithm = params['DekWrapAlgorithm']
         end
       end
 
@@ -1983,18 +2011,27 @@ module TencentCloud
         # @type TagCode: Integer
         # @param TagMsg: <p>标签操作的返回信息</p>
         # @type TagMsg: String
+        # @param KemCiphertext: <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        # @type KemCiphertext: String
+        # @param KemAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        # @type KemAlgorithm: String
+        # @param DekWrapAlgorithm: <p>实际用于加密数据密钥的算法（AES_256_GCM 或 SM4_GCM）。</p>
+        # @type DekWrapAlgorithm: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :KeyId, :Plaintext, :CiphertextBlob, :DataKeyId, :TagCode, :TagMsg, :RequestId
+        attr_accessor :KeyId, :Plaintext, :CiphertextBlob, :DataKeyId, :TagCode, :TagMsg, :KemCiphertext, :KemAlgorithm, :DekWrapAlgorithm, :RequestId
 
-        def initialize(keyid=nil, plaintext=nil, ciphertextblob=nil, datakeyid=nil, tagcode=nil, tagmsg=nil, requestid=nil)
+        def initialize(keyid=nil, plaintext=nil, ciphertextblob=nil, datakeyid=nil, tagcode=nil, tagmsg=nil, kemciphertext=nil, kemalgorithm=nil, dekwrapalgorithm=nil, requestid=nil)
           @KeyId = keyid
           @Plaintext = plaintext
           @CiphertextBlob = ciphertextblob
           @DataKeyId = datakeyid
           @TagCode = tagcode
           @TagMsg = tagmsg
+          @KemCiphertext = kemciphertext
+          @KemAlgorithm = kemalgorithm
+          @DekWrapAlgorithm = dekwrapalgorithm
           @RequestId = requestid
         end
 
@@ -2005,6 +2042,9 @@ module TencentCloud
           @DataKeyId = params['DataKeyId']
           @TagCode = params['TagCode']
           @TagMsg = params['TagMsg']
+          @KemCiphertext = params['KemCiphertext']
+          @KemAlgorithm = params['KemAlgorithm']
+          @DekWrapAlgorithm = params['DekWrapAlgorithm']
           @RequestId = params['RequestId']
         end
       end
@@ -2092,23 +2132,31 @@ module TencentCloud
       class GetDataKeyPlaintextRequest < TencentCloud::Common::AbstractModel
         # @param DataKeyId: <p>数据密钥的唯一标志符</p>
         # @type DataKeyId: String
-        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        # @param EncryptionPublicKey: <p>PEM 格式公钥字符串，如果是ML-KEM算法的公钥则为原始 ML-KEM 公钥字节的 RFC 4648 标准 Base64，支持 RSA2048，RSA3072，RSA4096 ，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         # @type EncryptionPublicKey: String
-        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        # @param EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         # @type EncryptionAlgorithm: String
+        # @param KemKdf: <p>密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        # @type KemKdf: String
+        # @param DekWrapAlgorithm: <p>保护数据密钥的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        # @type DekWrapAlgorithm: String
 
-        attr_accessor :DataKeyId, :EncryptionPublicKey, :EncryptionAlgorithm
+        attr_accessor :DataKeyId, :EncryptionPublicKey, :EncryptionAlgorithm, :KemKdf, :DekWrapAlgorithm
 
-        def initialize(datakeyid=nil, encryptionpublickey=nil, encryptionalgorithm=nil)
+        def initialize(datakeyid=nil, encryptionpublickey=nil, encryptionalgorithm=nil, kemkdf=nil, dekwrapalgorithm=nil)
           @DataKeyId = datakeyid
           @EncryptionPublicKey = encryptionpublickey
           @EncryptionAlgorithm = encryptionalgorithm
+          @KemKdf = kemkdf
+          @DekWrapAlgorithm = dekwrapalgorithm
         end
 
         def deserialize(params)
           @DataKeyId = params['DataKeyId']
           @EncryptionPublicKey = params['EncryptionPublicKey']
           @EncryptionAlgorithm = params['EncryptionAlgorithm']
+          @KemKdf = params['KemKdf']
+          @DekWrapAlgorithm = params['DekWrapAlgorithm']
         end
       end
 
@@ -2116,18 +2164,30 @@ module TencentCloud
       class GetDataKeyPlaintextResponse < TencentCloud::Common::AbstractModel
         # @param Plaintext: <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         # @type Plaintext: String
+        # @param KemCiphertext: <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        # @type KemCiphertext: String
+        # @param KemAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        # @type KemAlgorithm: String
+        # @param DekWrapAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        # @type DekWrapAlgorithm: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Plaintext, :RequestId
+        attr_accessor :Plaintext, :KemCiphertext, :KemAlgorithm, :DekWrapAlgorithm, :RequestId
 
-        def initialize(plaintext=nil, requestid=nil)
+        def initialize(plaintext=nil, kemciphertext=nil, kemalgorithm=nil, dekwrapalgorithm=nil, requestid=nil)
           @Plaintext = plaintext
+          @KemCiphertext = kemciphertext
+          @KemAlgorithm = kemalgorithm
+          @DekWrapAlgorithm = dekwrapalgorithm
           @RequestId = requestid
         end
 
         def deserialize(params)
           @Plaintext = params['Plaintext']
+          @KemCiphertext = params['KemCiphertext']
+          @KemAlgorithm = params['KemAlgorithm']
+          @DekWrapAlgorithm = params['DekWrapAlgorithm']
           @RequestId = params['RequestId']
         end
       end

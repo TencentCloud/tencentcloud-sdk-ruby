@@ -25924,19 +25924,23 @@ module TencentCloud
         # @type HangMonitorNodes: Array
         # @param LogHangTimeoutInMinute: <p>Hang 超时时间</p><p>取值范围：[1, 14400]</p><p>单位：分</p>
         # @type LogHangTimeoutInMinute: Integer
+        # @param EnableProfiling: <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+        # @type EnableProfiling: Boolean
 
-        attr_accessor :EnableHangMonitor, :HangMonitorNodes, :LogHangTimeoutInMinute
+        attr_accessor :EnableHangMonitor, :HangMonitorNodes, :LogHangTimeoutInMinute, :EnableProfiling
 
-        def initialize(enablehangmonitor=nil, hangmonitornodes=nil, loghangtimeoutinminute=nil)
+        def initialize(enablehangmonitor=nil, hangmonitornodes=nil, loghangtimeoutinminute=nil, enableprofiling=nil)
           @EnableHangMonitor = enablehangmonitor
           @HangMonitorNodes = hangmonitornodes
           @LogHangTimeoutInMinute = loghangtimeoutinminute
+          @EnableProfiling = enableprofiling
         end
 
         def deserialize(params)
           @EnableHangMonitor = params['EnableHangMonitor']
           @HangMonitorNodes = params['HangMonitorNodes']
           @LogHangTimeoutInMinute = params['LogHangTimeoutInMinute']
+          @EnableProfiling = params['EnableProfiling']
         end
       end
 
@@ -26434,10 +26438,12 @@ module TencentCloud
         # @type Envs: Array
         # @param LatestOperatorInfo: <p>操作者信息</p>
         # @type LatestOperatorInfo: :class:`Tencentcloud::Tione.v20211111.models.OperatorInfo`
+        # @param LatestInstanceId: <p>训练任务最新实例ID</p>
+        # @type LatestInstanceId: String
 
-        attr_accessor :Id, :Name, :FrameworkName, :FrameworkVersion, :FrameworkEnvironment, :ChargeType, :ChargeStatus, :ResourceGroupId, :ResourceConfigInfos, :TrainingMode, :Status, :RuntimeInSeconds, :CreateTime, :StartTime, :EndTime, :Output, :FailureReason, :UpdateTime, :BillingInfo, :ResourceGroupName, :ImageInfo, :Message, :Tags, :CallbackUrl, :SubUin, :SubUinName, :AppId, :Envs, :LatestOperatorInfo
+        attr_accessor :Id, :Name, :FrameworkName, :FrameworkVersion, :FrameworkEnvironment, :ChargeType, :ChargeStatus, :ResourceGroupId, :ResourceConfigInfos, :TrainingMode, :Status, :RuntimeInSeconds, :CreateTime, :StartTime, :EndTime, :Output, :FailureReason, :UpdateTime, :BillingInfo, :ResourceGroupName, :ImageInfo, :Message, :Tags, :CallbackUrl, :SubUin, :SubUinName, :AppId, :Envs, :LatestOperatorInfo, :LatestInstanceId
 
-        def initialize(id=nil, name=nil, frameworkname=nil, frameworkversion=nil, frameworkenvironment=nil, chargetype=nil, chargestatus=nil, resourcegroupid=nil, resourceconfiginfos=nil, trainingmode=nil, status=nil, runtimeinseconds=nil, createtime=nil, starttime=nil, endtime=nil, output=nil, failurereason=nil, updatetime=nil, billinginfo=nil, resourcegroupname=nil, imageinfo=nil, message=nil, tags=nil, callbackurl=nil, subuin=nil, subuinname=nil, appid=nil, envs=nil, latestoperatorinfo=nil)
+        def initialize(id=nil, name=nil, frameworkname=nil, frameworkversion=nil, frameworkenvironment=nil, chargetype=nil, chargestatus=nil, resourcegroupid=nil, resourceconfiginfos=nil, trainingmode=nil, status=nil, runtimeinseconds=nil, createtime=nil, starttime=nil, endtime=nil, output=nil, failurereason=nil, updatetime=nil, billinginfo=nil, resourcegroupname=nil, imageinfo=nil, message=nil, tags=nil, callbackurl=nil, subuin=nil, subuinname=nil, appid=nil, envs=nil, latestoperatorinfo=nil, latestinstanceid=nil)
           @Id = id
           @Name = name
           @FrameworkName = frameworkname
@@ -26467,6 +26473,7 @@ module TencentCloud
           @AppId = appid
           @Envs = envs
           @LatestOperatorInfo = latestoperatorinfo
+          @LatestInstanceId = latestinstanceid
         end
 
         def deserialize(params)
@@ -26529,6 +26536,7 @@ module TencentCloud
             @LatestOperatorInfo = OperatorInfo.new
             @LatestOperatorInfo.deserialize(params['LatestOperatorInfo'])
           end
+          @LatestInstanceId = params['LatestInstanceId']
         end
       end
 

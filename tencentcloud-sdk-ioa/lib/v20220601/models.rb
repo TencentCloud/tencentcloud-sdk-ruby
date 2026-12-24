@@ -39,42 +39,42 @@ module TencentCloud
 
       # 按版本聚合后的软件列表
       class AggrCategorySoftDetailRow < TencentCloud::Common::AbstractModel
-        # @param ID: ID
+        # @param ID: <p>软件列表行序号（从 0 开始递增）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ID: Integer
-        # @param Name: 软件名称
+        # @param Name: <p>软件名称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Name: String
-        # @param PiracyRisk: 盗版风险
+        # @param PiracyRisk: <p>盗版风险</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PiracyRisk: Integer
-        # @param OsType: 系统平台
+        # @param OsType: <p>系统平台</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type OsType: Integer
-        # @param CorpName: 企业名
+        # @param CorpName: <p>企业名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CorpName: String
-        # @param InstalledDeviceNum: 安装设备数量(只支持32位)
+        # @param InstalledDeviceNum: <p>安装设备数量(只支持32位)</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstalledDeviceNum: Integer
-        # @param PiracyInstalledDeviceNum: 盗版安装设备数
+        # @param PiracyInstalledDeviceNum: <p>盗版安装设备数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PiracyInstalledDeviceNum: Integer
-        # @param InstalledUserNum: 已安装用户数
+        # @param InstalledUserNum: <p>已安装用户数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstalledUserNum: Integer
-        # @param PiracyInstalledUserNum: 盗版软件用户数
+        # @param PiracyInstalledUserNum: <p>盗版软件用户数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PiracyInstalledUserNum: Integer
-        # @param AuthNum: 授权总数
+        # @param AuthNum: <p>授权总数</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AuthNum: Integer
-        # @param GenuineRate: 正版率
+        # @param GenuineRate: <p>正版率</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GenuineRate: Float
-        # @param UpgradableDeviceNum: 有新版本可升级的设备数量
+        # @param UpgradableDeviceNum: <p>有新版本可升级的设备数量</p>
         # @type UpgradableDeviceNum: Integer
-        # @param UpgradeDeviceNum: 有新版本可升级的设备数量
+        # @param UpgradeDeviceNum: <p>有新版本可升级的设备数量（下线废弃）</p>
         # @type UpgradeDeviceNum: Integer
 
         attr_accessor :ID, :Name, :PiracyRisk, :OsType, :CorpName, :InstalledDeviceNum, :PiracyInstalledDeviceNum, :InstalledUserNum, :PiracyInstalledUserNum, :AuthNum, :GenuineRate, :UpgradableDeviceNum, :UpgradeDeviceNum
@@ -329,7 +329,7 @@ module TencentCloud
         # @type AccountIdList: Array
         # @param AccountUserList: <p>Comment: 要绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
         # @type AccountUserList: Array
-        # @param DomainInstanceId: Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        # @param DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         # @type DomainInstanceId: String
 
         attr_accessor :VirtualGroupId, :AccountIdList, :AccountUserList, :DomainInstanceId
@@ -471,7 +471,6 @@ module TencentCloud
       # 创建业务资源响应的数据
       class CreateBusinessResourceData < TencentCloud::Common::AbstractModel
         # @param ServiceId: 创建成功的业务资源数据id
-        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ServiceId: Integer
 
         attr_accessor :ServiceId
@@ -489,90 +488,89 @@ module TencentCloud
       class CreateBusinessResourceRequest < TencentCloud::Common::AbstractModel
         # @param AreaId: <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
         # @type AreaId: Integer
-        # @param Protocol: <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
-        # @type Protocol: Integer
-        # @param ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
-        # @type ServiceName: String
-        # @param ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-        # @type ServiceType: String
-        # @param ServicePort: <p>业务资源端口 all,1-65535</p>
-        # @type ServicePort: String
         # @param Levels: <p>业务资源优先级 1-65535(只支持32位)</p>
         # @type Levels: Integer
+        # @param Protocol: <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
+        # @type Protocol: Integer
         # @param ServiceAddress: <p>业务资源地址(ip、域名、ip段)</p>
         # @type ServiceAddress: String
-        # @param DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-        # @type DirectConn: Integer
-        # @param ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-        # @type ConnectivityCheckSwitch: Integer
+        # @param ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
+        # @type ServiceName: String
+        # @param ServicePort: <p>业务资源端口 all,1-65535</p>
+        # @type ServicePort: String
+        # @param ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+        # @type ServiceType: String
         # @param ConnectivityCheckInterval: <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
         # @type ConnectivityCheckInterval: Integer
         # @param ConnectivityCheckIntervalUnit: <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
         # @type ConnectivityCheckIntervalUnit: String
-        # @param ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-        # @type ServiceNetwork: Integer
-        # @param WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-        # @type WireGuardTunnel: Integer
+        # @param ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+        # @type ConnectivityCheckSwitch: Integer
         # @param Description: <p>资源描述</p>
         # @type Description: String
-        # @param URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
-        # @type URLAuditState: Integer
-        # @param URLAuditId: <p>URL审计证书ID列表，多个用分号分隔</p>
-        # @type URLAuditId: String
-        # @param URLPath: <p>URL审计路径，多个用分号分隔</p>
-        # @type URLPath: String
+        # @param DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+        # @type DirectConn: Integer
         # @param SSLCertId: <p>证书Id</p>
         # @type SSLCertId: String
+        # @param ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+        # @type ServiceNetwork: Integer
+        # @param URLAuditId: <p>URL审计证书ID列表，多个用分号分隔</p>
+        # @type URLAuditId: String
+        # @param URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type URLAuditState: Integer
+        # @param URLPath: <p>URL审计路径，多个用分号分隔</p>
+        # @type URLPath: String
+        # @param WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+        # @type WireGuardTunnel: Integer
 
-        attr_accessor :AreaId, :Protocol, :ServiceName, :ServiceType, :ServicePort, :Levels, :ServiceAddress, :DirectConn, :ConnectivityCheckSwitch, :ConnectivityCheckInterval, :ConnectivityCheckIntervalUnit, :ServiceNetwork, :WireGuardTunnel, :Description, :URLAuditState, :URLAuditId, :URLPath, :SSLCertId
+        attr_accessor :AreaId, :Levels, :Protocol, :ServiceAddress, :ServiceName, :ServicePort, :ServiceType, :ConnectivityCheckInterval, :ConnectivityCheckIntervalUnit, :ConnectivityCheckSwitch, :Description, :DirectConn, :SSLCertId, :ServiceNetwork, :URLAuditId, :URLAuditState, :URLPath, :WireGuardTunnel
 
-        def initialize(areaid=nil, protocol=nil, servicename=nil, servicetype=nil, serviceport=nil, levels=nil, serviceaddress=nil, directconn=nil, connectivitycheckswitch=nil, connectivitycheckinterval=nil, connectivitycheckintervalunit=nil, servicenetwork=nil, wireguardtunnel=nil, description=nil, urlauditstate=nil, urlauditid=nil, urlpath=nil, sslcertid=nil)
+        def initialize(areaid=nil, levels=nil, protocol=nil, serviceaddress=nil, servicename=nil, serviceport=nil, servicetype=nil, connectivitycheckinterval=nil, connectivitycheckintervalunit=nil, connectivitycheckswitch=nil, description=nil, directconn=nil, sslcertid=nil, servicenetwork=nil, urlauditid=nil, urlauditstate=nil, urlpath=nil, wireguardtunnel=nil)
           @AreaId = areaid
-          @Protocol = protocol
-          @ServiceName = servicename
-          @ServiceType = servicetype
-          @ServicePort = serviceport
           @Levels = levels
+          @Protocol = protocol
           @ServiceAddress = serviceaddress
-          @DirectConn = directconn
-          @ConnectivityCheckSwitch = connectivitycheckswitch
+          @ServiceName = servicename
+          @ServicePort = serviceport
+          @ServiceType = servicetype
           @ConnectivityCheckInterval = connectivitycheckinterval
           @ConnectivityCheckIntervalUnit = connectivitycheckintervalunit
-          @ServiceNetwork = servicenetwork
-          @WireGuardTunnel = wireguardtunnel
+          @ConnectivityCheckSwitch = connectivitycheckswitch
           @Description = description
-          @URLAuditState = urlauditstate
-          @URLAuditId = urlauditid
-          @URLPath = urlpath
+          @DirectConn = directconn
           @SSLCertId = sslcertid
+          @ServiceNetwork = servicenetwork
+          @URLAuditId = urlauditid
+          @URLAuditState = urlauditstate
+          @URLPath = urlpath
+          @WireGuardTunnel = wireguardtunnel
         end
 
         def deserialize(params)
           @AreaId = params['AreaId']
-          @Protocol = params['Protocol']
-          @ServiceName = params['ServiceName']
-          @ServiceType = params['ServiceType']
-          @ServicePort = params['ServicePort']
           @Levels = params['Levels']
+          @Protocol = params['Protocol']
           @ServiceAddress = params['ServiceAddress']
-          @DirectConn = params['DirectConn']
-          @ConnectivityCheckSwitch = params['ConnectivityCheckSwitch']
+          @ServiceName = params['ServiceName']
+          @ServicePort = params['ServicePort']
+          @ServiceType = params['ServiceType']
           @ConnectivityCheckInterval = params['ConnectivityCheckInterval']
           @ConnectivityCheckIntervalUnit = params['ConnectivityCheckIntervalUnit']
-          @ServiceNetwork = params['ServiceNetwork']
-          @WireGuardTunnel = params['WireGuardTunnel']
+          @ConnectivityCheckSwitch = params['ConnectivityCheckSwitch']
           @Description = params['Description']
-          @URLAuditState = params['URLAuditState']
-          @URLAuditId = params['URLAuditId']
-          @URLPath = params['URLPath']
+          @DirectConn = params['DirectConn']
           @SSLCertId = params['SSLCertId']
+          @ServiceNetwork = params['ServiceNetwork']
+          @URLAuditId = params['URLAuditId']
+          @URLAuditState = params['URLAuditState']
+          @URLPath = params['URLPath']
+          @WireGuardTunnel = params['WireGuardTunnel']
         end
       end
 
       # CreateBusinessResource返回参数结构体
       class CreateBusinessResourceResponse < TencentCloud::Common::AbstractModel
         # @param Data: <p>创建业务资源响应的数据</p>
-        # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Data: :class:`Tencentcloud::Ioa.v20220601.models.CreateBusinessResourceData`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -949,6 +947,97 @@ module TencentCloud
         end
       end
 
+      # 创建网络设备响应返回数据
+      class CreateINacNetDevData < TencentCloud::Common::AbstractModel
+        # @param Id: <p>新建设备ID</p>
+        # @type Id: Integer
+
+        attr_accessor :Id
+
+        def initialize(id=nil)
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+        end
+      end
+
+      # CreateINacNetDev请求参数结构体
+      class CreateINacNetDevRequest < TencentCloud::Common::AbstractModel
+        # @param Name: <p>设备名称</p>
+        # @type Name: String
+        # @param Brand: <p>品牌</p>
+        # @type Brand: String
+        # @param Ip: <p>IP地址</p>
+        # @type Ip: String
+        # @param Mac: <p>MAC地址</p>
+        # @type Mac: String
+        # @param CoAPort: <p>CoA端口</p>
+        # @type CoAPort: Integer
+        # @param UseType: <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        # @type UseType: Array
+        # @param AuthAddress: <p>认证地址</p>
+        # @type AuthAddress: String
+        # @param UsernameField: <p>用户名字段</p>
+        # @type UsernameField: String
+        # @param PasswordField: <p>密码字段</p>
+        # @type PasswordField: String
+        # @param CustomField: <p>自定义字段</p>
+        # @type CustomField: String
+
+        attr_accessor :Name, :Brand, :Ip, :Mac, :CoAPort, :UseType, :AuthAddress, :UsernameField, :PasswordField, :CustomField
+
+        def initialize(name=nil, brand=nil, ip=nil, mac=nil, coaport=nil, usetype=nil, authaddress=nil, usernamefield=nil, passwordfield=nil, customfield=nil)
+          @Name = name
+          @Brand = brand
+          @Ip = ip
+          @Mac = mac
+          @CoAPort = coaport
+          @UseType = usetype
+          @AuthAddress = authaddress
+          @UsernameField = usernamefield
+          @PasswordField = passwordfield
+          @CustomField = customfield
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Brand = params['Brand']
+          @Ip = params['Ip']
+          @Mac = params['Mac']
+          @CoAPort = params['CoAPort']
+          @UseType = params['UseType']
+          @AuthAddress = params['AuthAddress']
+          @UsernameField = params['UsernameField']
+          @PasswordField = params['PasswordField']
+          @CustomField = params['CustomField']
+        end
+      end
+
+      # CreateINacNetDev返回参数结构体
+      class CreateINacNetDevResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回数据</p>
+        # @type Data: :class:`Tencentcloud::Ioa.v20220601.models.CreateINacNetDevData`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = CreateINacNetDevData.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreatePrivilegeCode请求参数结构体
       class CreatePrivilegeCodeRequest < TencentCloud::Common::AbstractModel
         # @param Mid: 必填；设备唯一标识符;
@@ -1214,6 +1303,38 @@ module TencentCloud
 
       # DeleteDeviceVirtualGroup返回参数结构体
       class DeleteDeviceVirtualGroupResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteINacNetDev请求参数结构体
+      class DeleteINacNetDevRequest < TencentCloud::Common::AbstractModel
+        # @param Id: <p>设备ID</p>
+        # @type Id: Integer
+
+        attr_accessor :Id
+
+        def initialize(id=nil)
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+        end
+      end
+
+      # DeleteINacNetDev返回参数结构体
+      class DeleteINacNetDevResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -1587,7 +1708,7 @@ module TencentCloud
 
       # DescribeAccountGroups请求参数结构体
       class DescribeAccountGroupsRequest < TencentCloud::Common::AbstractModel
-        # @param DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        # @param DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         # @type DomainInstanceId: String
         # @param Deepin: （仅SaaS版本适用）搜索范围：0-仅当前分组的直接子组，1-当前分组的所有子组。默认为0。
         # @type Deepin: Integer
@@ -1842,9 +1963,9 @@ module TencentCloud
 
       # DescribeAccountVirtualGroups请求参数结构体
       class DescribeAccountVirtualGroupsRequest < TencentCloud::Common::AbstractModel
-        # @param DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        # @param DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         # @type DomainInstanceId: String
-        # @param Condition: <p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
+        # @param Condition: <p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
         # @type Condition: :class:`Tencentcloud::Ioa.v20220601.models.Condition`
         # @param AccountGroupId: <p>顶层目录分组ID，表示要查询哪个目录下的虚拟组</p>
         # @type AccountGroupId: Integer
@@ -4005,6 +4126,86 @@ module TencentCloud
         end
       end
 
+      # 获取网络设备列表响应返回数据
+      class DescribeINacNetDeviceListData < TencentCloud::Common::AbstractModel
+        # @param Count: <p>总数</p>
+        # @type Count: Integer
+        # @param NetDeviceList: <p>网络设备列表</p>
+        # @type NetDeviceList: Array
+        # @param RadiusList: <p>Radius列表</p>
+        # @type RadiusList: Array
+
+        attr_accessor :Count, :NetDeviceList, :RadiusList
+
+        def initialize(count=nil, netdevicelist=nil, radiuslist=nil)
+          @Count = count
+          @NetDeviceList = netdevicelist
+          @RadiusList = radiuslist
+        end
+
+        def deserialize(params)
+          @Count = params['Count']
+          unless params['NetDeviceList'].nil?
+            @NetDeviceList = []
+            params['NetDeviceList'].each do |i|
+              netdevicedetail_tmp = NetDeviceDetail.new
+              netdevicedetail_tmp.deserialize(i)
+              @NetDeviceList << netdevicedetail_tmp
+            end
+          end
+          unless params['RadiusList'].nil?
+            @RadiusList = []
+            params['RadiusList'].each do |i|
+              netdevradiusinfo_tmp = NetDevRadiusInfo.new
+              netdevradiusinfo_tmp.deserialize(i)
+              @RadiusList << netdevradiusinfo_tmp
+            end
+          end
+        end
+      end
+
+      # DescribeINacNetDeviceList请求参数结构体
+      class DescribeINacNetDeviceListRequest < TencentCloud::Common::AbstractModel
+        # @param Condition: <p>分页查询条件</p>
+        # @type Condition: :class:`Tencentcloud::Ioa.v20220601.models.Condition`
+
+        attr_accessor :Condition
+
+        def initialize(condition=nil)
+          @Condition = condition
+        end
+
+        def deserialize(params)
+          unless params['Condition'].nil?
+            @Condition = Condition.new
+            @Condition.deserialize(params['Condition'])
+          end
+        end
+      end
+
+      # DescribeINacNetDeviceList返回参数结构体
+      class DescribeINacNetDeviceListResponse < TencentCloud::Common::AbstractModel
+        # @param Data: <p>返回数据</p>
+        # @type Data: :class:`Tencentcloud::Ioa.v20220601.models.DescribeINacNetDeviceListData`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = DescribeINacNetDeviceListData.new
+            @Data.deserialize(params['Data'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 所属组
       class DescribeLocalAccountAccountGroupsData < TencentCloud::Common::AbstractModel
         # @param AccountGroupId: <p>组Id(只支持32位)</p>
@@ -4948,9 +5149,9 @@ module TencentCloud
       class DescribeVirtualAccountsRequest < TencentCloud::Common::AbstractModel
         # @param VirtualGroupId: <p>账户虚拟组Id(只支持32位)</p>
         # @type VirtualGroupId: Integer
-        # @param DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        # @param DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         # @type DomainInstanceId: String
-        # @param Condition: <p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
+        # @param Condition: <p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
         # @type Condition: :class:`Tencentcloud::Ioa.v20220601.models.Condition`
 
         attr_accessor :VirtualGroupId, :DomainInstanceId, :Condition
@@ -5183,6 +5384,10 @@ module TencentCloud
         # @type AccountName: String
         # @param AccountGroupId: <p>账号组id</p>
         # @type AccountGroupId: Integer
+        # @param ActiveStatus: <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+        # @type ActiveStatus: Integer
+        # @param LatestLoginTime: <p>最新登录时间</p>
+        # @type LatestLoginTime: String
         # @param ScreenRecordingPermission: <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
         # @type ScreenRecordingPermission: Integer
         # @param DiskAccessPermission: <p>是否开启磁盘访问权限，仅macOS， 0： 未开启、 1： 开启</p>
@@ -5194,9 +5399,9 @@ module TencentCloud
         # @param BiosUuid: <p>BiosUUID（启动盘标识符）</p>
         # @type BiosUuid: String
 
-        attr_accessor :Id, :Mid, :Name, :GroupId, :OsType, :Ip, :OnlineStatus, :Version, :StrVersion, :Itime, :ConnActiveTime, :Locked, :LocalIpList, :HostId, :GroupName, :GroupNamePath, :CriticalVulListCount, :Os, :OsBits, :OsVersion, :OsLanguage, :OsInstallDate, :ComputerName, :DomainName, :MacAddr, :VulCount, :RiskCount, :VirusVer, :VulVersion, :SysRepVersion, :VulCriticalList, :Tags, :UserName, :FirewallStatus, :SerialNum, :DeviceStrategyVer, :NGNStrategyVer, :IOAUserName, :DeviceNewStrategyVer, :NGNNewStrategyVer, :HostName, :Profiles, :BaseBoardSn, :AccountUsers, :IdentityStrategyVer, :IdentityNewStrategyVer, :AccountGroupName, :AccountName, :AccountGroupId, :ScreenRecordingPermission, :DiskAccessPermission, :InstallationStatus, :RemarkName, :BiosUuid
+        attr_accessor :Id, :Mid, :Name, :GroupId, :OsType, :Ip, :OnlineStatus, :Version, :StrVersion, :Itime, :ConnActiveTime, :Locked, :LocalIpList, :HostId, :GroupName, :GroupNamePath, :CriticalVulListCount, :Os, :OsBits, :OsVersion, :OsLanguage, :OsInstallDate, :ComputerName, :DomainName, :MacAddr, :VulCount, :RiskCount, :VirusVer, :VulVersion, :SysRepVersion, :VulCriticalList, :Tags, :UserName, :FirewallStatus, :SerialNum, :DeviceStrategyVer, :NGNStrategyVer, :IOAUserName, :DeviceNewStrategyVer, :NGNNewStrategyVer, :HostName, :Profiles, :BaseBoardSn, :AccountUsers, :IdentityStrategyVer, :IdentityNewStrategyVer, :AccountGroupName, :AccountName, :AccountGroupId, :ActiveStatus, :LatestLoginTime, :ScreenRecordingPermission, :DiskAccessPermission, :InstallationStatus, :RemarkName, :BiosUuid
 
-        def initialize(id=nil, mid=nil, name=nil, groupid=nil, ostype=nil, ip=nil, onlinestatus=nil, version=nil, strversion=nil, itime=nil, connactivetime=nil, locked=nil, localiplist=nil, hostid=nil, groupname=nil, groupnamepath=nil, criticalvullistcount=nil, os=nil, osbits=nil, osversion=nil, oslanguage=nil, osinstalldate=nil, computername=nil, domainname=nil, macaddr=nil, vulcount=nil, riskcount=nil, virusver=nil, vulversion=nil, sysrepversion=nil, vulcriticallist=nil, tags=nil, username=nil, firewallstatus=nil, serialnum=nil, devicestrategyver=nil, ngnstrategyver=nil, ioausername=nil, devicenewstrategyver=nil, ngnnewstrategyver=nil, hostname=nil, profiles=nil, baseboardsn=nil, accountusers=nil, identitystrategyver=nil, identitynewstrategyver=nil, accountgroupname=nil, accountname=nil, accountgroupid=nil, screenrecordingpermission=nil, diskaccesspermission=nil, installationstatus=nil, remarkname=nil, biosuuid=nil)
+        def initialize(id=nil, mid=nil, name=nil, groupid=nil, ostype=nil, ip=nil, onlinestatus=nil, version=nil, strversion=nil, itime=nil, connactivetime=nil, locked=nil, localiplist=nil, hostid=nil, groupname=nil, groupnamepath=nil, criticalvullistcount=nil, os=nil, osbits=nil, osversion=nil, oslanguage=nil, osinstalldate=nil, computername=nil, domainname=nil, macaddr=nil, vulcount=nil, riskcount=nil, virusver=nil, vulversion=nil, sysrepversion=nil, vulcriticallist=nil, tags=nil, username=nil, firewallstatus=nil, serialnum=nil, devicestrategyver=nil, ngnstrategyver=nil, ioausername=nil, devicenewstrategyver=nil, ngnnewstrategyver=nil, hostname=nil, profiles=nil, baseboardsn=nil, accountusers=nil, identitystrategyver=nil, identitynewstrategyver=nil, accountgroupname=nil, accountname=nil, accountgroupid=nil, activestatus=nil, latestlogintime=nil, screenrecordingpermission=nil, diskaccesspermission=nil, installationstatus=nil, remarkname=nil, biosuuid=nil)
           @Id = id
           @Mid = mid
           @Name = name
@@ -5246,6 +5451,8 @@ module TencentCloud
           @AccountGroupName = accountgroupname
           @AccountName = accountname
           @AccountGroupId = accountgroupid
+          @ActiveStatus = activestatus
+          @LatestLoginTime = latestlogintime
           @ScreenRecordingPermission = screenrecordingpermission
           @DiskAccessPermission = diskaccesspermission
           @InstallationStatus = installationstatus
@@ -5310,6 +5517,8 @@ module TencentCloud
           @AccountGroupName = params['AccountGroupName']
           @AccountName = params['AccountName']
           @AccountGroupId = params['AccountGroupId']
+          @ActiveStatus = params['ActiveStatus']
+          @LatestLoginTime = params['LatestLoginTime']
           @ScreenRecordingPermission = params['ScreenRecordingPermission']
           @DiskAccessPermission = params['DiskAccessPermission']
           @InstallationStatus = params['InstallationStatus']
@@ -6451,83 +6660,83 @@ module TencentCloud
       class ModifyBusinessResourceRequest < TencentCloud::Common::AbstractModel
         # @param AreaId: <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
         # @type AreaId: Integer
-        # @param Protocol: <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
-        # @type Protocol: Integer
-        # @param ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
-        # @type ServiceName: String
         # @param Levels: <p>业务资源优先级 1-65535(只支持32位)</p>
         # @type Levels: Integer
-        # @param ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-        # @type ServiceType: String
-        # @param ServicePort: <p>业务资源端口 all,1-65535</p>
-        # @type ServicePort: String
-        # @param ServiceId: <p>修改业务资源的id(只支持32位)</p>
-        # @type ServiceId: Integer
+        # @param Protocol: <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
+        # @type Protocol: Integer
         # @param ServiceAddress: <p>业务资源地址(ip、域名、ip段)</p>
         # @type ServiceAddress: String
-        # @param DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-        # @type DirectConn: Integer
-        # @param ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-        # @type ConnectivityCheckSwitch: Integer
+        # @param ServiceId: <p>修改业务资源的id(只支持32位)</p>
+        # @type ServiceId: Integer
+        # @param ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
+        # @type ServiceName: String
+        # @param ServicePort: <p>业务资源端口 all,1-65535</p>
+        # @type ServicePort: String
+        # @param ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+        # @type ServiceType: String
         # @param ConnectivityCheckInterval: <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
         # @type ConnectivityCheckInterval: Integer
         # @param ConnectivityCheckIntervalUnit: <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
         # @type ConnectivityCheckIntervalUnit: String
-        # @param ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-        # @type ServiceNetwork: Integer
-        # @param WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-        # @type WireGuardTunnel: Integer
+        # @param ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+        # @type ConnectivityCheckSwitch: Integer
         # @param Description: <p>资源描述</p>
         # @type Description: String
-        # @param URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p>
-        # @type URLAuditState: Integer
+        # @param DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+        # @type DirectConn: Integer
+        # @param ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+        # @type ServiceNetwork: Integer
         # @param URLAuditId: <p>URL审计证书ID列表，多个用分号分隔</p>
         # @type URLAuditId: String
+        # @param URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p>
+        # @type URLAuditState: Integer
         # @param URLPath: <p>URL审计路径，多个用分号分隔</p>
         # @type URLPath: String
+        # @param WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+        # @type WireGuardTunnel: Integer
 
-        attr_accessor :AreaId, :Protocol, :ServiceName, :Levels, :ServiceType, :ServicePort, :ServiceId, :ServiceAddress, :DirectConn, :ConnectivityCheckSwitch, :ConnectivityCheckInterval, :ConnectivityCheckIntervalUnit, :ServiceNetwork, :WireGuardTunnel, :Description, :URLAuditState, :URLAuditId, :URLPath
+        attr_accessor :AreaId, :Levels, :Protocol, :ServiceAddress, :ServiceId, :ServiceName, :ServicePort, :ServiceType, :ConnectivityCheckInterval, :ConnectivityCheckIntervalUnit, :ConnectivityCheckSwitch, :Description, :DirectConn, :ServiceNetwork, :URLAuditId, :URLAuditState, :URLPath, :WireGuardTunnel
 
-        def initialize(areaid=nil, protocol=nil, servicename=nil, levels=nil, servicetype=nil, serviceport=nil, serviceid=nil, serviceaddress=nil, directconn=nil, connectivitycheckswitch=nil, connectivitycheckinterval=nil, connectivitycheckintervalunit=nil, servicenetwork=nil, wireguardtunnel=nil, description=nil, urlauditstate=nil, urlauditid=nil, urlpath=nil)
+        def initialize(areaid=nil, levels=nil, protocol=nil, serviceaddress=nil, serviceid=nil, servicename=nil, serviceport=nil, servicetype=nil, connectivitycheckinterval=nil, connectivitycheckintervalunit=nil, connectivitycheckswitch=nil, description=nil, directconn=nil, servicenetwork=nil, urlauditid=nil, urlauditstate=nil, urlpath=nil, wireguardtunnel=nil)
           @AreaId = areaid
-          @Protocol = protocol
-          @ServiceName = servicename
           @Levels = levels
-          @ServiceType = servicetype
-          @ServicePort = serviceport
-          @ServiceId = serviceid
+          @Protocol = protocol
           @ServiceAddress = serviceaddress
-          @DirectConn = directconn
-          @ConnectivityCheckSwitch = connectivitycheckswitch
+          @ServiceId = serviceid
+          @ServiceName = servicename
+          @ServicePort = serviceport
+          @ServiceType = servicetype
           @ConnectivityCheckInterval = connectivitycheckinterval
           @ConnectivityCheckIntervalUnit = connectivitycheckintervalunit
-          @ServiceNetwork = servicenetwork
-          @WireGuardTunnel = wireguardtunnel
+          @ConnectivityCheckSwitch = connectivitycheckswitch
           @Description = description
-          @URLAuditState = urlauditstate
+          @DirectConn = directconn
+          @ServiceNetwork = servicenetwork
           @URLAuditId = urlauditid
+          @URLAuditState = urlauditstate
           @URLPath = urlpath
+          @WireGuardTunnel = wireguardtunnel
         end
 
         def deserialize(params)
           @AreaId = params['AreaId']
-          @Protocol = params['Protocol']
-          @ServiceName = params['ServiceName']
           @Levels = params['Levels']
-          @ServiceType = params['ServiceType']
-          @ServicePort = params['ServicePort']
-          @ServiceId = params['ServiceId']
+          @Protocol = params['Protocol']
           @ServiceAddress = params['ServiceAddress']
-          @DirectConn = params['DirectConn']
-          @ConnectivityCheckSwitch = params['ConnectivityCheckSwitch']
+          @ServiceId = params['ServiceId']
+          @ServiceName = params['ServiceName']
+          @ServicePort = params['ServicePort']
+          @ServiceType = params['ServiceType']
           @ConnectivityCheckInterval = params['ConnectivityCheckInterval']
           @ConnectivityCheckIntervalUnit = params['ConnectivityCheckIntervalUnit']
-          @ServiceNetwork = params['ServiceNetwork']
-          @WireGuardTunnel = params['WireGuardTunnel']
+          @ConnectivityCheckSwitch = params['ConnectivityCheckSwitch']
           @Description = params['Description']
-          @URLAuditState = params['URLAuditState']
+          @DirectConn = params['DirectConn']
+          @ServiceNetwork = params['ServiceNetwork']
           @URLAuditId = params['URLAuditId']
+          @URLAuditState = params['URLAuditState']
           @URLPath = params['URLPath']
+          @WireGuardTunnel = params['WireGuardTunnel']
         end
       end
 
@@ -6818,6 +7027,78 @@ module TencentCloud
         end
       end
 
+      # ModifyINacNetDevConfig请求参数结构体
+      class ModifyINacNetDevConfigRequest < TencentCloud::Common::AbstractModel
+        # @param Id: <p>设备ID</p>
+        # @type Id: Integer
+        # @param Name: <p>设备名称</p>
+        # @type Name: String
+        # @param Ip: <p>IP地址</p>
+        # @type Ip: String
+        # @param Mac: <p>MAC地址</p>
+        # @type Mac: String
+        # @param CoAPort: <p>CoA端口</p>
+        # @type CoAPort: Integer
+        # @param UseType: <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        # @type UseType: Array
+        # @param AuthAddress: <p>认证地址</p>
+        # @type AuthAddress: String
+        # @param UsernameField: <p>用户名字段</p>
+        # @type UsernameField: String
+        # @param PasswordField: <p>密码字段</p>
+        # @type PasswordField: String
+        # @param Brand: <p>品牌</p>
+        # @type Brand: String
+        # @param CustomField: <p>自定义字段</p>
+        # @type CustomField: String
+
+        attr_accessor :Id, :Name, :Ip, :Mac, :CoAPort, :UseType, :AuthAddress, :UsernameField, :PasswordField, :Brand, :CustomField
+
+        def initialize(id=nil, name=nil, ip=nil, mac=nil, coaport=nil, usetype=nil, authaddress=nil, usernamefield=nil, passwordfield=nil, brand=nil, customfield=nil)
+          @Id = id
+          @Name = name
+          @Ip = ip
+          @Mac = mac
+          @CoAPort = coaport
+          @UseType = usetype
+          @AuthAddress = authaddress
+          @UsernameField = usernamefield
+          @PasswordField = passwordfield
+          @Brand = brand
+          @CustomField = customfield
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Ip = params['Ip']
+          @Mac = params['Mac']
+          @CoAPort = params['CoAPort']
+          @UseType = params['UseType']
+          @AuthAddress = params['AuthAddress']
+          @UsernameField = params['UsernameField']
+          @PasswordField = params['PasswordField']
+          @Brand = params['Brand']
+          @CustomField = params['CustomField']
+        end
+      end
+
+      # ModifyINacNetDevConfig返回参数结构体
+      class ModifyINacNetDevConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 操作的设备列表
       class ModifyVirtualDeviceGroupsReqItem < TencentCloud::Common::AbstractModel
         # @param DeviceMid: 设备mid
@@ -6890,6 +7171,110 @@ module TencentCloud
 
         def deserialize(params)
           @RequestId = params['RequestId']
+        end
+      end
+
+      # Radius列表
+      class NetDevRadiusInfo < TencentCloud::Common::AbstractModel
+        # @param Name: <p>名称</p>
+        # @type Name: String
+        # @param Ip: <p>IP地址</p>
+        # @type Ip: String
+        # @param EmployeeAuthPort: <p>员工认证端口</p>
+        # @type EmployeeAuthPort: Integer
+        # @param EmployeeAccountingPort: <p>员工计费端口</p>
+        # @type EmployeeAccountingPort: Integer
+        # @param GuestAuthPort: <p>访客认证端口</p>
+        # @type GuestAuthPort: Integer
+        # @param GuestAccountingPort: <p>访客计费端口</p>
+        # @type GuestAccountingPort: Integer
+        # @param WiredAccountingPort: <p>有线计费端口</p>
+        # @type WiredAccountingPort: Integer
+        # @param WiredAuthPort: <p>有线认证端口</p>
+        # @type WiredAuthPort: Integer
+
+        attr_accessor :Name, :Ip, :EmployeeAuthPort, :EmployeeAccountingPort, :GuestAuthPort, :GuestAccountingPort, :WiredAccountingPort, :WiredAuthPort
+
+        def initialize(name=nil, ip=nil, employeeauthport=nil, employeeaccountingport=nil, guestauthport=nil, guestaccountingport=nil, wiredaccountingport=nil, wiredauthport=nil)
+          @Name = name
+          @Ip = ip
+          @EmployeeAuthPort = employeeauthport
+          @EmployeeAccountingPort = employeeaccountingport
+          @GuestAuthPort = guestauthport
+          @GuestAccountingPort = guestaccountingport
+          @WiredAccountingPort = wiredaccountingport
+          @WiredAuthPort = wiredauthport
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Ip = params['Ip']
+          @EmployeeAuthPort = params['EmployeeAuthPort']
+          @EmployeeAccountingPort = params['EmployeeAccountingPort']
+          @GuestAuthPort = params['GuestAuthPort']
+          @GuestAccountingPort = params['GuestAccountingPort']
+          @WiredAccountingPort = params['WiredAccountingPort']
+          @WiredAuthPort = params['WiredAuthPort']
+        end
+      end
+
+      # 网络设备列表
+      class NetDeviceDetail < TencentCloud::Common::AbstractModel
+        # @param Id: <p>设备ID</p>
+        # @type Id: Integer
+        # @param Name: <p>设备名称</p>
+        # @type Name: String
+        # @param Ip: <p>IP地址</p>
+        # @type Ip: String
+        # @param Mac: <p>MAC地址</p>
+        # @type Mac: String
+        # @param CoAPort: <p>CoA端口</p>
+        # @type CoAPort: Integer
+        # @param UseType: <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        # @type UseType: Array
+        # @param Secret: <p>共享密钥</p>
+        # @type Secret: String
+        # @param AuthAddress: <p>认证地址</p>
+        # @type AuthAddress: String
+        # @param UsernameField: <p>用户名字段</p>
+        # @type UsernameField: String
+        # @param PasswordField: <p>密码字段</p>
+        # @type PasswordField: String
+        # @param Brand: <p>品牌</p>
+        # @type Brand: String
+        # @param CustomField: <p>自定义字段</p>
+        # @type CustomField: String
+
+        attr_accessor :Id, :Name, :Ip, :Mac, :CoAPort, :UseType, :Secret, :AuthAddress, :UsernameField, :PasswordField, :Brand, :CustomField
+
+        def initialize(id=nil, name=nil, ip=nil, mac=nil, coaport=nil, usetype=nil, secret=nil, authaddress=nil, usernamefield=nil, passwordfield=nil, brand=nil, customfield=nil)
+          @Id = id
+          @Name = name
+          @Ip = ip
+          @Mac = mac
+          @CoAPort = coaport
+          @UseType = usetype
+          @Secret = secret
+          @AuthAddress = authaddress
+          @UsernameField = usernamefield
+          @PasswordField = passwordfield
+          @Brand = brand
+          @CustomField = customfield
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Ip = params['Ip']
+          @Mac = params['Mac']
+          @CoAPort = params['CoAPort']
+          @UseType = params['UseType']
+          @Secret = params['Secret']
+          @AuthAddress = params['AuthAddress']
+          @UsernameField = params['UsernameField']
+          @PasswordField = params['PasswordField']
+          @Brand = params['Brand']
+          @CustomField = params['CustomField']
         end
       end
 
@@ -7338,7 +7723,7 @@ module TencentCloud
         # @type AccountIdList: Array
         # @param AccountUserList: <p>Comment: 要取消绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
         # @type AccountUserList: Array
-        # @param DomainInstanceId: Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        # @param DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         # @type DomainInstanceId: String
 
         attr_accessor :VirtualGroupId, :AccountIdList, :AccountUserList, :DomainInstanceId
