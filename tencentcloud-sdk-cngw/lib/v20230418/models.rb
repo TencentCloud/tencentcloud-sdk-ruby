@@ -840,6 +840,50 @@ module TencentCloud
         end
       end
 
+      # MCP Tool分组的Tool信息
+      class AIGWGroupToolItem < TencentCloud::Common::AbstractModel
+        # @param ServerId: <p>MCP Tool所属的MCP Server的ID</p>
+        # @type ServerId: String
+        # @param ToolId: <p>MCP Tool的ID</p>
+        # @type ToolId: String
+        # @param AliasName: <p>MCP Tool在分组内的名称</p>
+        # @type AliasName: String
+        # @param CreateTime: <p>MCP Tool在分组里的添加时间</p><p>参数格式：YYYY-MM-DD HH:mm:ss</p>
+        # @type CreateTime: String
+        # @param Description: <p>MCP Tool的描述</p>
+        # @type Description: String
+        # @param ServerName: <p>MCP Tool所属的MCP Server的名称</p>
+        # @type ServerName: String
+        # @param Status: <p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+        # @type Status: String
+        # @param ToolName: <p>MCP Tool的名称</p>
+        # @type ToolName: String
+
+        attr_accessor :ServerId, :ToolId, :AliasName, :CreateTime, :Description, :ServerName, :Status, :ToolName
+
+        def initialize(serverid=nil, toolid=nil, aliasname=nil, createtime=nil, description=nil, servername=nil, status=nil, toolname=nil)
+          @ServerId = serverid
+          @ToolId = toolid
+          @AliasName = aliasname
+          @CreateTime = createtime
+          @Description = description
+          @ServerName = servername
+          @Status = status
+          @ToolName = toolname
+        end
+
+        def deserialize(params)
+          @ServerId = params['ServerId']
+          @ToolId = params['ToolId']
+          @AliasName = params['AliasName']
+          @CreateTime = params['CreateTime']
+          @Description = params['Description']
+          @ServerName = params['ServerName']
+          @Status = params['Status']
+          @ToolName = params['ToolName']
+        end
+      end
+
       # MCP路由 Header规则对象
       class AIGWHeaderRule < TencentCloud::Common::AbstractModel
         # @param Key: <p>Header的Key</p>
@@ -1740,6 +1784,175 @@ module TencentCloud
           unless params['ModelServiceConfig'].nil?
             @ModelServiceConfig = AIGWRouteModelServiceConfig.new
             @ModelServiceConfig.deserialize(params['ModelServiceConfig'])
+          end
+        end
+      end
+
+      # 有序参数改写动作
+      class AIGWLLMParamRewriteAction < TencentCloud::Common::AbstractModel
+        # @param Operate: <p>动作。取值：</p><ul><li>add：仅当目标不存在时写入</li><li>set：覆盖已有值，不存在则创建</li><li>remove：删除</li><li>rename：重命名<br>与旧接口相同。旧结构的 rename 仅响应 Body 支持，新路径写在 Value。有序规则的 rename 新路径写在 NewKey，不要传 Type 和 Value。</li></ul>
+        # @type Operate: String
+        # @param Key: <p>参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。</p>
+        # @type Key: String
+        # @param Type: <p>参数类型。取值：</p><ul><li>string：字符串</li><li>number：数字</li><li>boolean：布尔</li><li>json：对象或数组</li><li>unset：仅 Legacy 为 true 的兼容动作使用<br>add 和 set 必填。remove 和 rename 不要传。查询参数只允许 string。</li></ul>
+        # @type Type: String
+        # @param Value: <p>参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。</p>
+        # @type Value: String
+        # @param NewKey: <p>重命名后的参数路径。最大 128 字符。仅动作为 rename 时必填，不能与原路径相同，也不能互为父子路径。其他动作不要传。</p>
+        # @type NewKey: String
+        # @param Legacy: <p>是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。</p>
+        # @type Legacy: Boolean
+
+        attr_accessor :Operate, :Key, :Type, :Value, :NewKey, :Legacy
+
+        def initialize(operate=nil, key=nil, type=nil, value=nil, newkey=nil, legacy=nil)
+          @Operate = operate
+          @Key = key
+          @Type = type
+          @Value = value
+          @NewKey = newkey
+          @Legacy = legacy
+        end
+
+        def deserialize(params)
+          @Operate = params['Operate']
+          @Key = params['Key']
+          @Type = params['Type']
+          @Value = params['Value']
+          @NewKey = params['NewKey']
+          @Legacy = params['Legacy']
+        end
+      end
+
+      # 参数改写匹配条件
+      class AIGWLLMParamRewriteCondition < TencentCloud::Common::AbstractModel
+        # @param Location: 位置。规则取值：
+        # - req-body：请求 Body
+        # - req-query：请求 Query
+        # - resp-body：响应 Body
+        # 条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+        # @type Location: String
+        # @param Key: 参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。
+        # @type Key: String
+        # @param Operator: 比较方式。取值：
+        # - eq：等于
+        # - ne：不等于
+        # - exists：字段存在
+        # - absent：字段不存在
+        # 等于和不等于需要 Value。存在和不存在不要传 Value。
+        # @type Operator: String
+        # @param ValueType: 条件值类型。取值：string、number、boolean、json。等于和不等于未传时按 string 处理。
+        # @type ValueType: String
+        # @param Value: 参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。
+        # @type Value: String
+
+        attr_accessor :Location, :Key, :Operator, :ValueType, :Value
+
+        def initialize(location=nil, key=nil, operator=nil, valuetype=nil, value=nil)
+          @Location = location
+          @Key = key
+          @Operator = operator
+          @ValueType = valuetype
+          @Value = value
+        end
+
+        def deserialize(params)
+          @Location = params['Location']
+          @Key = params['Key']
+          @Operator = params['Operator']
+          @ValueType = params['ValueType']
+          @Value = params['Value']
+        end
+      end
+
+      # 有序参数改写配置
+      class AIGWLLMParamRewriteConfigV2 < TencentCloud::Common::AbstractModel
+        # @param Schema: 规则格式。取值：v2。
+        # @type Schema: String
+        # @param Enabled: 是否启用参数改写。true 表示启用，false 表示停用。停用后已保存的规则不生效。
+        # @type Enabled: Boolean
+        # @param Legacy: 是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。
+        # @type Legacy: Boolean
+        # @param RequestRules: 请求阶段规则列表。最多 32 条。规则位置只允许 req-body 或 req-query。
+        # @type RequestRules: Array
+        # @param ResponseRules: 响应阶段规则列表。最多 32 条。规则位置只允许 resp-body。非空数组按元素改写，空数组保持为空数组，空对象可以写入子字段。
+        # @type ResponseRules: Array
+
+        attr_accessor :Schema, :Enabled, :Legacy, :RequestRules, :ResponseRules
+
+        def initialize(schema=nil, enabled=nil, legacy=nil, requestrules=nil, responserules=nil)
+          @Schema = schema
+          @Enabled = enabled
+          @Legacy = legacy
+          @RequestRules = requestrules
+          @ResponseRules = responserules
+        end
+
+        def deserialize(params)
+          @Schema = params['Schema']
+          @Enabled = params['Enabled']
+          @Legacy = params['Legacy']
+          unless params['RequestRules'].nil?
+            @RequestRules = []
+            params['RequestRules'].each do |i|
+              aigwllmparamrewriterulev2_tmp = AIGWLLMParamRewriteRuleV2.new
+              aigwllmparamrewriterulev2_tmp.deserialize(i)
+              @RequestRules << aigwllmparamrewriterulev2_tmp
+            end
+          end
+          unless params['ResponseRules'].nil?
+            @ResponseRules = []
+            params['ResponseRules'].each do |i|
+              aigwllmparamrewriterulev2_tmp = AIGWLLMParamRewriteRuleV2.new
+              aigwllmparamrewriterulev2_tmp.deserialize(i)
+              @ResponseRules << aigwllmparamrewriterulev2_tmp
+            end
+          end
+        end
+      end
+
+      # 有序参数改写规则
+      class AIGWLLMParamRewriteRuleV2 < TencentCloud::Common::AbstractModel
+        # @param Id: 规则 ID。
+        # @type Id: String
+        # @param Location: 位置。规则取值：
+        # - req-body：请求 Body
+        # - req-query：请求 Query
+        # - resp-body：响应 Body
+        # 条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+        # @type Location: String
+        # @param Conditions: 匹配条件列表。最多 5 条，全部满足才执行。条件按改写前的原始内容判断。
+        # @type Conditions: Array
+        # @param Actions: 动作列表。按数组顺序执行，后一条可以看到前一条的写入结果。
+        # @type Actions: Array
+
+        attr_accessor :Id, :Location, :Conditions, :Actions
+
+        def initialize(id=nil, location=nil, conditions=nil, actions=nil)
+          @Id = id
+          @Location = location
+          @Conditions = conditions
+          @Actions = actions
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Location = params['Location']
+          unless params['Conditions'].nil?
+            @Conditions = []
+            params['Conditions'].each do |i|
+              aigwllmparamrewritecondition_tmp = AIGWLLMParamRewriteCondition.new
+              aigwllmparamrewritecondition_tmp.deserialize(i)
+              @Conditions << aigwllmparamrewritecondition_tmp
+            end
+          end
+          unless params['Actions'].nil?
+            @Actions = []
+            params['Actions'].each do |i|
+              aigwllmparamrewriteaction_tmp = AIGWLLMParamRewriteAction.new
+              aigwllmparamrewriteaction_tmp.deserialize(i)
+              @Actions << aigwllmparamrewriteaction_tmp
+            end
           end
         end
       end
@@ -4404,6 +4617,85 @@ module TencentCloud
         end
       end
 
+      # MCP Tool分组信息
+      class AIGWToolGroup < TencentCloud::Common::AbstractModel
+        # @param ConflictStrategy: <p>MCP Tool分组的冲突处理策略</p>
+        # @type ConflictStrategy: String
+        # @param CreateTime: <p>MCP Tool分组的创建时间</p>
+        # @type CreateTime: String
+        # @param Description: <p>MCP Tool分组的描述</p>
+        # @type Description: String
+        # @param DisplayName: <p>MCP Tool分组的展示名称</p>
+        # @type DisplayName: String
+        # @param GroupId: <p>MCP Tool分组ID</p>
+        # @type GroupId: String
+        # @param MCPEndpoint: <p>MCP Tool的访问端点</p>
+        # @type MCPEndpoint: String
+        # @param Name: <p>MCP Tool分组名称</p>
+        # @type Name: String
+        # @param Status: <p>MCP Tool分组的状态</p><p>枚举值：</p><ul><li>Online： 在线</li><li>Offline： 下线</li><li>Error： 健康检查失败</li></ul>
+        # @type Status: String
+        # @param ToolCountLimit: <p>MCP Tool分组的工具数量上限</p>
+        # @type ToolCountLimit: Integer
+        # @param UpdateTime: <p>MCP Tool分组的修改时间</p>
+        # @type UpdateTime: String
+
+        attr_accessor :ConflictStrategy, :CreateTime, :Description, :DisplayName, :GroupId, :MCPEndpoint, :Name, :Status, :ToolCountLimit, :UpdateTime
+
+        def initialize(conflictstrategy=nil, createtime=nil, description=nil, displayname=nil, groupid=nil, mcpendpoint=nil, name=nil, status=nil, toolcountlimit=nil, updatetime=nil)
+          @ConflictStrategy = conflictstrategy
+          @CreateTime = createtime
+          @Description = description
+          @DisplayName = displayname
+          @GroupId = groupid
+          @MCPEndpoint = mcpendpoint
+          @Name = name
+          @Status = status
+          @ToolCountLimit = toolcountlimit
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @ConflictStrategy = params['ConflictStrategy']
+          @CreateTime = params['CreateTime']
+          @Description = params['Description']
+          @DisplayName = params['DisplayName']
+          @GroupId = params['GroupId']
+          @MCPEndpoint = params['MCPEndpoint']
+          @Name = params['Name']
+          @Status = params['Status']
+          @ToolCountLimit = params['ToolCountLimit']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # MCP Tool分组的Tool列表结果
+      class AIGWToolGroupToolListResult < TencentCloud::Common::AbstractModel
+        # @param DataList: <p>MCP Tool分组内的Tool列表</p>
+        # @type DataList: Array
+        # @param TotalCount: <p>MCP Tool分组内的Tool数量</p>
+        # @type TotalCount: Integer
+
+        attr_accessor :DataList, :TotalCount
+
+        def initialize(datalist=nil, totalcount=nil)
+          @DataList = datalist
+          @TotalCount = totalcount
+        end
+
+        def deserialize(params)
+          unless params['DataList'].nil?
+            @DataList = []
+            params['DataList'].each do |i|
+              aigwgrouptoolitem_tmp = AIGWGroupToolItem.new
+              aigwgrouptoolitem_tmp.deserialize(i)
+              @DataList << aigwgrouptoolitem_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+        end
+      end
+
       # 最高Token用量消费者
       class AIGWTopConsumersItem < TencentCloud::Common::AbstractModel
         # @param ConsumerId: <p>消费者Id</p>
@@ -4533,6 +4825,171 @@ module TencentCloud
         end
       end
 
+      # AddAIGWAuthResourceToConsumer请求参数结构体
+      class AddAIGWAuthResourceToConsumerRequest < TencentCloud::Common::AbstractModel
+        # @param ConsumerId: <p>消费者ID</p>
+        # @type ConsumerId: String
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceIds: <p>资源ID列表</p>
+        # @type ResourceIds: Array
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>
+        # @type ResourceType: String
+        # @param ModelScopes: <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+        # @type ModelScopes: Array
+
+        attr_accessor :ConsumerId, :GatewayId, :ResourceIds, :ResourceType, :ModelScopes
+
+        def initialize(consumerid=nil, gatewayid=nil, resourceids=nil, resourcetype=nil, modelscopes=nil)
+          @ConsumerId = consumerid
+          @GatewayId = gatewayid
+          @ResourceIds = resourceids
+          @ResourceType = resourcetype
+          @ModelScopes = modelscopes
+        end
+
+        def deserialize(params)
+          @ConsumerId = params['ConsumerId']
+          @GatewayId = params['GatewayId']
+          @ResourceIds = params['ResourceIds']
+          @ResourceType = params['ResourceType']
+          unless params['ModelScopes'].nil?
+            @ModelScopes = []
+            params['ModelScopes'].each do |i|
+              aigwmodelscope_tmp = AIGWModelScope.new
+              aigwmodelscope_tmp.deserialize(i)
+              @ModelScopes << aigwmodelscope_tmp
+            end
+          end
+        end
+      end
+
+      # AddAIGWAuthResourceToConsumer返回参数结构体
+      class AddAIGWAuthResourceToConsumerResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # AddAIGWConsumerAuthToResource请求参数结构体
+      class AddAIGWConsumerAuthToResourceRequest < TencentCloud::Common::AbstractModel
+        # @param ConsumerIds: <p>消费者ID列表</p>
+        # @type ConsumerIds: Array
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        # @type ResourceType: String
+        # @param ModelScopes: <p>AI网关模型可用范围</p>
+        # @type ModelScopes: Array
+
+        attr_accessor :ConsumerIds, :GatewayId, :ResourceId, :ResourceType, :ModelScopes
+
+        def initialize(consumerids=nil, gatewayid=nil, resourceid=nil, resourcetype=nil, modelscopes=nil)
+          @ConsumerIds = consumerids
+          @GatewayId = gatewayid
+          @ResourceId = resourceid
+          @ResourceType = resourcetype
+          @ModelScopes = modelscopes
+        end
+
+        def deserialize(params)
+          @ConsumerIds = params['ConsumerIds']
+          @GatewayId = params['GatewayId']
+          @ResourceId = params['ResourceId']
+          @ResourceType = params['ResourceType']
+          unless params['ModelScopes'].nil?
+            @ModelScopes = []
+            params['ModelScopes'].each do |i|
+              aigwmodelscope_tmp = AIGWModelScope.new
+              aigwmodelscope_tmp.deserialize(i)
+              @ModelScopes << aigwmodelscope_tmp
+            end
+          end
+        end
+      end
+
+      # AddAIGWConsumerAuthToResource返回参数结构体
+      class AddAIGWConsumerAuthToResourceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # AddCloudNativeAPIGatewayAuthResourceToConsumerGroup请求参数结构体
+      class AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest < TencentCloud::Common::AbstractModel
+        # @param ConsumerGroupId: <p>资源类型</p>
+        # @type ConsumerGroupId: String
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param ResourceIds: <p>资源id, 最多10个</p>
+        # @type ResourceIds: Array
+        # @param ResourceType: <p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>
+        # @type ResourceType: String
+        # @param ModelScopes: <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+        # @type ModelScopes: Array
+
+        attr_accessor :ConsumerGroupId, :GatewayId, :ResourceIds, :ResourceType, :ModelScopes
+
+        def initialize(consumergroupid=nil, gatewayid=nil, resourceids=nil, resourcetype=nil, modelscopes=nil)
+          @ConsumerGroupId = consumergroupid
+          @GatewayId = gatewayid
+          @ResourceIds = resourceids
+          @ResourceType = resourcetype
+          @ModelScopes = modelscopes
+        end
+
+        def deserialize(params)
+          @ConsumerGroupId = params['ConsumerGroupId']
+          @GatewayId = params['GatewayId']
+          @ResourceIds = params['ResourceIds']
+          @ResourceType = params['ResourceType']
+          unless params['ModelScopes'].nil?
+            @ModelScopes = []
+            params['ModelScopes'].each do |i|
+              aigwmodelscope_tmp = AIGWModelScope.new
+              aigwmodelscope_tmp.deserialize(i)
+              @ModelScopes << aigwmodelscope_tmp
+            end
+          end
+        end
+      end
+
+      # AddCloudNativeAPIGatewayAuthResourceToConsumerGroup返回参数结构体
+      class AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体
       class AddCloudNativeAPIGatewayConsumerGroupAuthRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例id</p>
@@ -4615,6 +5072,50 @@ module TencentCloud
       # AddCloudNativeAPIGatewayConsumerInGroup返回参数结构体
       class AddCloudNativeAPIGatewayConsumerInGroupResponse < TencentCloud::Common::AbstractModel
         # @param Result: <p>是否成功。</p>
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # AddCloudNativeAPIGatewayToolsToMCPToolGroup请求参数结构体
+      class AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param GroupId: <p>MCP Tool分组ID</p>
+        # @type GroupId: String
+        # @param ToolIdList: <p>待导入的MCP Tool的ID</p>
+        # @type ToolIdList: Array
+
+        attr_accessor :GatewayId, :GroupId, :ToolIdList
+
+        def initialize(gatewayid=nil, groupid=nil, toolidlist=nil)
+          @GatewayId = gatewayid
+          @GroupId = groupid
+          @ToolIdList = toolidlist
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @GroupId = params['GroupId']
+          @ToolIdList = params['ToolIdList']
+        end
+      end
+
+      # AddCloudNativeAPIGatewayToolsToMCPToolGroup返回参数结构体
+      class AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>添加结果</p>
         # @type Result: Boolean
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5103,6 +5604,61 @@ module TencentCloud
               aigwallowedmodel_tmp = AIGWAllowedModel.new
               aigwallowedmodel_tmp.deserialize(i)
               @EffectiveAllowedModels << aigwallowedmodel_tmp
+            end
+          end
+        end
+      end
+
+      # 分组列表
+      class CNAPIGwConsumerGroupList < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 总数
+        # @type TotalCount: Integer
+        # @param ConsumerGroups: 消费者分组信息
+        # @type ConsumerGroups: Array
+
+        attr_accessor :TotalCount, :ConsumerGroups
+
+        def initialize(totalcount=nil, consumergroups=nil)
+          @TotalCount = totalcount
+          @ConsumerGroups = consumergroups
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ConsumerGroups'].nil?
+            @ConsumerGroups = []
+            params['ConsumerGroups'].each do |i|
+              cnapigwconsumergroup_tmp = CNAPIGwConsumerGroup.new
+              cnapigwconsumergroup_tmp.deserialize(i)
+              @ConsumerGroups << cnapigwconsumergroup_tmp
+            end
+          end
+        end
+      end
+
+      # 消费者列表
+      class CNAPIGwConsumerList < TencentCloud::Common::AbstractModel
+        # @param TotalCount: 总数
+        # @type TotalCount: Integer
+        # @param Consumers: 消费者列表
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Consumers: Array
+
+        attr_accessor :TotalCount, :Consumers
+
+        def initialize(totalcount=nil, consumers=nil)
+          @TotalCount = totalcount
+          @Consumers = consumers
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Consumers'].nil?
+            @Consumers = []
+            params['Consumers'].each do |i|
+              cnapigwconsumer_tmp = CNAPIGwConsumer.new
+              cnapigwconsumer_tmp.deserialize(i)
+              @Consumers << cnapigwconsumer_tmp
             end
           end
         end
@@ -5736,6 +6292,22 @@ module TencentCloud
           end
           @TotalCount = params['TotalCount']
           @ExpiringSoonCount = params['ExpiringSoonCount']
+        end
+      end
+
+      # 证书信息
+      class CertificateInfo < TencentCloud::Common::AbstractModel
+        # @param Id: 唯一id
+        # @type Id: String
+
+        attr_accessor :Id
+
+        def initialize(id=nil)
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
         end
       end
 
@@ -6530,6 +7102,46 @@ module TencentCloud
         end
       end
 
+      # 云原生API网关节点配置。
+      class CloudNativeAPIGatewayNodeConfig < TencentCloud::Common::AbstractModel
+        # @param Specification: <p>节点配置, 1c2g|2c4g|4c8g|8c16g。</p>
+        # @type Specification: String
+        # @param Number: <p>节点数量，2-9。</p>
+        # @type Number: Integer
+
+        attr_accessor :Specification, :Number
+
+        def initialize(specification=nil, number=nil)
+          @Specification = specification
+          @Number = number
+        end
+
+        def deserialize(params)
+          @Specification = params['Specification']
+          @Number = params['Number']
+        end
+      end
+
+      # 云原生API网关vpc配置。
+      class CloudNativeAPIGatewayVpcConfig < TencentCloud::Common::AbstractModel
+        # @param VpcId: 私有网络ID。
+        # @type VpcId: String
+        # @param SubnetId: 子网ID。
+        # @type SubnetId: String
+
+        attr_accessor :VpcId, :SubnetId
+
+        def initialize(vpcid=nil, subnetid=nil)
+          @VpcId = vpcid
+          @SubnetId = subnetid
+        end
+
+        def deserialize(params)
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+        end
+      end
+
       # CompareCloudNativeAPIGatewayMCPToolVersion请求参数结构体
       class CompareCloudNativeAPIGatewayMCPToolVersionRequest < TencentCloud::Common::AbstractModel
         # @param BaseVersion: <p>对比源版本号</p>
@@ -7005,6 +7617,78 @@ module TencentCloud
         end
       end
 
+      # CreateCloudNativeAPIGatewayCertificate请求参数结构体
+      class CreateCloudNativeAPIGatewayCertificateRequest < TencentCloud::Common::AbstractModel
+        # @param CertId: <p>ssl平台证书 Id</p>
+        # @type CertId: String
+        # @param GatewayId: <p>网关ID</p>
+        # @type GatewayId: String
+        # @param BindDomains: <p>绑定的域名</p>
+        # @type BindDomains: Array
+        # @param Name: <p>证书名称</p>
+        # @type Name: String
+        # @param CertType: <p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>
+        # @type CertType: String
+        # @param CertUsage: <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>
+        # @type CertUsage: String
+        # @param Key: <p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+        # @type Key: String
+        # @param Crt: <p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+        # @type Crt: String
+
+        attr_accessor :CertId, :GatewayId, :BindDomains, :Name, :CertType, :CertUsage, :Key, :Crt
+        extend Gem::Deprecate
+        deprecate :Key, :none, 2026, 12
+        deprecate :Key=, :none, 2026, 12
+        deprecate :Crt, :none, 2026, 12
+        deprecate :Crt=, :none, 2026, 12
+
+        def initialize(certid=nil, gatewayid=nil, binddomains=nil, name=nil, certtype=nil, certusage=nil, key=nil, crt=nil)
+          @CertId = certid
+          @GatewayId = gatewayid
+          @BindDomains = binddomains
+          @Name = name
+          @CertType = certtype
+          @CertUsage = certusage
+          @Key = key
+          @Crt = crt
+        end
+
+        def deserialize(params)
+          @CertId = params['CertId']
+          @GatewayId = params['GatewayId']
+          @BindDomains = params['BindDomains']
+          @Name = params['Name']
+          @CertType = params['CertType']
+          @CertUsage = params['CertUsage']
+          @Key = params['Key']
+          @Crt = params['Crt']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayCertificate返回参数结构体
+      class CreateCloudNativeAPIGatewayCertificateResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>创建证书结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CertificateInfo`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CertificateInfo.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateCloudNativeAPIGatewayConsumerGroup请求参数结构体
       class CreateCloudNativeAPIGatewayConsumerGroupRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例id</p>
@@ -7130,6 +7814,54 @@ module TencentCloud
             @Result = CNAPIGwCreateCommonResult.new
             @Result.deserialize(params['Result'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体
+      class CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关 id。</p>
+        # @type GatewayId: String
+        # @param ModelAPIId: <p>模型 API ID，全局唯一标识</p>
+        # @type ModelAPIId: String
+        # @param ModelServiceId: <p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>
+        # @type ModelServiceId: String
+        # @param StandardModelName: <p>标准模型名称</p>
+        # @type StandardModelName: String
+
+        attr_accessor :GatewayId, :ModelAPIId, :ModelServiceId, :StandardModelName
+
+        def initialize(gatewayid=nil, modelapiid=nil, modelserviceid=nil, standardmodelname=nil)
+          @GatewayId = gatewayid
+          @ModelAPIId = modelapiid
+          @ModelServiceId = modelserviceid
+          @StandardModelName = standardmodelname
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ModelAPIId = params['ModelAPIId']
+          @ModelServiceId = params['ModelServiceId']
+          @StandardModelName = params['StandardModelName']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体
+      class CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>是否成功</p>
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
           @RequestId = params['RequestId']
         end
       end
@@ -7842,6 +8574,65 @@ module TencentCloud
         end
       end
 
+      # CreateCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+      class CreateCloudNativeAPIGatewayMCPToolGroupRequest < TencentCloud::Common::AbstractModel
+        # @param DisplayName: <p>MCP分组的展示名称</p>
+        # @type DisplayName: String
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param Name: <p>MCP 分组名称</p>
+        # @type Name: String
+        # @param ConflictStrategy: <p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>
+        # @type ConflictStrategy: String
+        # @param Description: <p>MCP分组描述</p>
+        # @type Description: String
+        # @param ToolCountLimit: <p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>
+        # @type ToolCountLimit: Integer
+
+        attr_accessor :DisplayName, :GatewayId, :Name, :ConflictStrategy, :Description, :ToolCountLimit
+
+        def initialize(displayname=nil, gatewayid=nil, name=nil, conflictstrategy=nil, description=nil, toolcountlimit=nil)
+          @DisplayName = displayname
+          @GatewayId = gatewayid
+          @Name = name
+          @ConflictStrategy = conflictstrategy
+          @Description = description
+          @ToolCountLimit = toolcountlimit
+        end
+
+        def deserialize(params)
+          @DisplayName = params['DisplayName']
+          @GatewayId = params['GatewayId']
+          @Name = params['Name']
+          @ConflictStrategy = params['ConflictStrategy']
+          @Description = params['Description']
+          @ToolCountLimit = params['ToolCountLimit']
+        end
+      end
+
+      # CreateCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+      class CreateCloudNativeAPIGatewayMCPToolGroupResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>MCP Tool分组的创建结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CNAPIGwCreateCommonResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateCloudNativeAPIGatewayMCPTool请求参数结构体
       class CreateCloudNativeAPIGatewayMCPToolRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例 id</p>
@@ -7921,6 +8712,145 @@ module TencentCloud
             @Result.deserialize(params['Result'])
           end
           @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateCloudNativeAPIGateway请求参数结构体
+      class CreateCloudNativeAPIGatewayRequest < TencentCloud::Common::AbstractModel
+        # @param Name: <p>云原生API网关名字, 最多支持60个字符。</p>
+        # @type Name: String
+        # @param Type: <p>云原生API网关类型, 目前只支持kong。</p>
+        # @type Type: String
+        # @param GatewayVersion: <p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+        # @type GatewayVersion: String
+        # @param NodeConfig: <p>云原生API网关节点配置。</p>
+        # @type NodeConfig: :class:`Tencentcloud::Cngw.v20230418.models.CloudNativeAPIGatewayNodeConfig`
+        # @param VpcConfig: <p>云原生API网关vpc配置。</p>
+        # @type VpcConfig: :class:`Tencentcloud::Cngw.v20230418.models.CloudNativeAPIGatewayVpcConfig`
+        # @param Description: <p>云原生API网关描述信息, 最多支持120个字符。</p>
+        # @type Description: String
+        # @param Tags: <p>标签列表</p>
+        # @type Tags: Array
+        # @param EnableCls: <p>是否开启 CLS 日志。默认值：fasle</p>
+        # @type EnableCls: Boolean
+        # @param FeatureVersion: <p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>
+        # @type FeatureVersion: String
+        # @param InternetMaxBandwidthOut: <p>公网出流量带宽，[1,2048]Mbps</p>
+        # @type InternetMaxBandwidthOut: Integer
+        # @param EngineRegion: <p>实例实际的地域信息，默认值：ap-guangzhou</p>
+        # @type EngineRegion: String
+        # @param IngressClassName: <p>ingress Class名称</p>
+        # @type IngressClassName: String
+        # @param TradeType: <p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>
+        # @type TradeType: Integer
+        # @param InternetConfig: <p>公网相关配置</p>
+        # @type InternetConfig: :class:`Tencentcloud::Cngw.v20230418.models.InternetConfig`
+        # @param PromId: <p>关联的prometheus ID</p>
+        # @type PromId: String
+        # @param EnableHttpPort: <p>是否开启HTTP 80 端口访问</p>
+        # @type EnableHttpPort: Boolean
+
+        attr_accessor :Name, :Type, :GatewayVersion, :NodeConfig, :VpcConfig, :Description, :Tags, :EnableCls, :FeatureVersion, :InternetMaxBandwidthOut, :EngineRegion, :IngressClassName, :TradeType, :InternetConfig, :PromId, :EnableHttpPort
+
+        def initialize(name=nil, type=nil, gatewayversion=nil, nodeconfig=nil, vpcconfig=nil, description=nil, tags=nil, enablecls=nil, featureversion=nil, internetmaxbandwidthout=nil, engineregion=nil, ingressclassname=nil, tradetype=nil, internetconfig=nil, promid=nil, enablehttpport=nil)
+          @Name = name
+          @Type = type
+          @GatewayVersion = gatewayversion
+          @NodeConfig = nodeconfig
+          @VpcConfig = vpcconfig
+          @Description = description
+          @Tags = tags
+          @EnableCls = enablecls
+          @FeatureVersion = featureversion
+          @InternetMaxBandwidthOut = internetmaxbandwidthout
+          @EngineRegion = engineregion
+          @IngressClassName = ingressclassname
+          @TradeType = tradetype
+          @InternetConfig = internetconfig
+          @PromId = promid
+          @EnableHttpPort = enablehttpport
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Type = params['Type']
+          @GatewayVersion = params['GatewayVersion']
+          unless params['NodeConfig'].nil?
+            @NodeConfig = CloudNativeAPIGatewayNodeConfig.new
+            @NodeConfig.deserialize(params['NodeConfig'])
+          end
+          unless params['VpcConfig'].nil?
+            @VpcConfig = CloudNativeAPIGatewayVpcConfig.new
+            @VpcConfig.deserialize(params['VpcConfig'])
+          end
+          @Description = params['Description']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              instancetaginfo_tmp = InstanceTagInfo.new
+              instancetaginfo_tmp.deserialize(i)
+              @Tags << instancetaginfo_tmp
+            end
+          end
+          @EnableCls = params['EnableCls']
+          @FeatureVersion = params['FeatureVersion']
+          @InternetMaxBandwidthOut = params['InternetMaxBandwidthOut']
+          @EngineRegion = params['EngineRegion']
+          @IngressClassName = params['IngressClassName']
+          @TradeType = params['TradeType']
+          unless params['InternetConfig'].nil?
+            @InternetConfig = InternetConfig.new
+            @InternetConfig.deserialize(params['InternetConfig'])
+          end
+          @PromId = params['PromId']
+          @EnableHttpPort = params['EnableHttpPort']
+        end
+      end
+
+      # CreateCloudNativeAPIGateway返回参数结构体
+      class CreateCloudNativeAPIGatewayResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>创建云原生API网关实例响应结果。</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CreateCloudNativeAPIGatewayResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CreateCloudNativeAPIGatewayResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 创建云原生API网关响应结果。
+      class CreateCloudNativeAPIGatewayResult < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 云原生API网关ID。
+        # @type GatewayId: String
+        # @param Status: 云原生网关状态。
+        # @type Status: String
+        # @param TaskId: 任务ID
+        # @type TaskId: String
+
+        attr_accessor :GatewayId, :Status, :TaskId
+
+        def initialize(gatewayid=nil, status=nil, taskid=nil)
+          @GatewayId = gatewayid
+          @Status = status
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Status = params['Status']
+          @TaskId = params['TaskId']
         end
       end
 
@@ -9526,6 +10456,42 @@ module TencentCloud
         end
       end
 
+      # DeleteCloudNativeAPIGatewayCertificate请求参数结构体
+      class DeleteCloudNativeAPIGatewayCertificateRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 网关ID
+        # @type GatewayId: String
+        # @param Id: 证书Id
+        # @type Id: String
+
+        attr_accessor :GatewayId, :Id
+
+        def initialize(gatewayid=nil, id=nil)
+          @GatewayId = gatewayid
+          @Id = id
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayCertificate返回参数结构体
+      class DeleteCloudNativeAPIGatewayCertificateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteCloudNativeAPIGatewayConsumerGroup请求参数结构体
       class DeleteCloudNativeAPIGatewayConsumerGroupRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: 网关实例id
@@ -9682,6 +10648,50 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体
+      class DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 网关 id。
+        # @type GatewayId: String
+        # @param ModelAPIId: 模型 API ID，全局唯一标识
+        # @type ModelAPIId: String
+        # @param ModelServiceId: 关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。
+        # @type ModelServiceId: String
+
+        attr_accessor :GatewayId, :ModelAPIId, :ModelServiceId
+
+        def initialize(gatewayid=nil, modelapiid=nil, modelserviceid=nil)
+          @GatewayId = gatewayid
+          @ModelAPIId = modelapiid
+          @ModelServiceId = modelserviceid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ModelAPIId = params['ModelAPIId']
+          @ModelServiceId = params['ModelServiceId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体
+      class DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 是否成功
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
           @RequestId = params['RequestId']
         end
       end
@@ -9885,6 +10895,46 @@ module TencentCloud
         end
       end
 
+      # DeleteCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+      class DeleteCloudNativeAPIGatewayMCPToolGroupRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param GroupId: <p>MCP Tool分组ID</p>
+        # @type GroupId: String
+
+        attr_accessor :GatewayId, :GroupId
+
+        def initialize(gatewayid=nil, groupid=nil)
+          @GatewayId = gatewayid
+          @GroupId = groupid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @GroupId = params['GroupId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+      class DeleteCloudNativeAPIGatewayMCPToolGroupResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>删除结果</p>
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteCloudNativeAPIGatewayMCPTool请求参数结构体
       class DeleteCloudNativeAPIGatewayMCPToolRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例ID</p>
@@ -9970,6 +11020,73 @@ module TencentCloud
         def deserialize(params)
           @Result = params['Result']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteCloudNativeAPIGateway请求参数结构体
+      class DeleteCloudNativeAPIGatewayRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 云原生API网关实例ID。
+        # @type GatewayId: String
+        # @param DeleteClsTopic: 是否删除实例关联的 CLS 日志主题。
+        # @type DeleteClsTopic: Boolean
+
+        attr_accessor :GatewayId, :DeleteClsTopic
+
+        def initialize(gatewayid=nil, deleteclstopic=nil)
+          @GatewayId = gatewayid
+          @DeleteClsTopic = deleteclstopic
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @DeleteClsTopic = params['DeleteClsTopic']
+        end
+      end
+
+      # DeleteCloudNativeAPIGateway返回参数结构体
+      class DeleteCloudNativeAPIGatewayResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 删除云原生API网关实例响应结果。
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.DeleteCloudNativeAPIGatewayResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = DeleteCloudNativeAPIGatewayResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 删除云原生API网关响应结果。
+      class DeleteCloudNativeAPIGatewayResult < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>云原生网关ID。</p>
+        # @type GatewayId: String
+        # @param Status: <p>云原生网关状态。</p>
+        # @type Status: String
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+
+        attr_accessor :GatewayId, :Status, :TaskId
+
+        def initialize(gatewayid=nil, status=nil, taskid=nil)
+          @GatewayId = gatewayid
+          @Status = status
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Status = params['Status']
+          @TaskId = params['TaskId']
         end
       end
 
@@ -11069,6 +12186,162 @@ module TencentCloud
         end
       end
 
+      # DescribeCloudNativeAPIGatewayCertificateDetails请求参数结构体
+      class DescribeCloudNativeAPIGatewayCertificateDetailsRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 网关ID
+        # @type GatewayId: String
+        # @param Id: 证书Id
+        # @type Id: String
+
+        attr_accessor :GatewayId, :Id
+
+        def initialize(gatewayid=nil, id=nil)
+          @GatewayId = gatewayid
+          @Id = id
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayCertificateDetails返回参数结构体
+      class DescribeCloudNativeAPIGatewayCertificateDetailsResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 证书详情
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.KongCertificate`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = KongCertificate.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayCertificates请求参数结构体
+      class DescribeCloudNativeAPIGatewayCertificatesRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关ID</p>
+        # @type GatewayId: String
+        # @param Limit: <p>列表数量</p>
+        # @type Limit: Integer
+        # @param Offset: <p>列表offset</p>
+        # @type Offset: Integer
+        # @param Filters: <p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>
+        # @type Filters: Array
+        # @param CertType: <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+        # @type CertType: String
+        # @param CertUsage: <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>
+        # @type CertUsage: String
+
+        attr_accessor :GatewayId, :Limit, :Offset, :Filters, :CertType, :CertUsage
+
+        def initialize(gatewayid=nil, limit=nil, offset=nil, filters=nil, certtype=nil, certusage=nil)
+          @GatewayId = gatewayid
+          @Limit = limit
+          @Offset = offset
+          @Filters = filters
+          @CertType = certtype
+          @CertUsage = certusage
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              listfilter_tmp = ListFilter.new
+              listfilter_tmp.deserialize(i)
+              @Filters << listfilter_tmp
+            end
+          end
+          @CertType = params['CertType']
+          @CertUsage = params['CertUsage']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayCertificates返回参数结构体
+      class DescribeCloudNativeAPIGatewayCertificatesResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>无</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.KongCertificatesList`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = KongCertificatesList.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayConsumerGroupList请求参数结构体
+      class DescribeCloudNativeAPIGatewayConsumerGroupListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param Limit: <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+        # @type Limit: Integer
+        # @param Offset: <p>整个合并列表的起始位置，从 0 开始。</p>
+        # @type Offset: Integer
+
+        attr_accessor :GatewayId, :Limit, :Offset
+
+        def initialize(gatewayid=nil, limit=nil, offset=nil)
+          @GatewayId = gatewayid
+          @Limit = limit
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayConsumerGroupList返回参数结构体
+      class DescribeCloudNativeAPIGatewayConsumerGroupListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwConsumerGroupList`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CNAPIGwConsumerGroupList.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCloudNativeAPIGatewayConsumerGroup请求参数结构体
       class DescribeCloudNativeAPIGatewayConsumerGroupRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例id</p>
@@ -11106,6 +12379,77 @@ module TencentCloud
         def deserialize(params)
           unless params['Result'].nil?
             @Result = CNAPIGwConsumerGroup.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayConsumerList请求参数结构体
+      class DescribeCloudNativeAPIGatewayConsumerListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例id</p>
+        # @type GatewayId: String
+        # @param Limit: <p>页显示条数，最大20</p>
+        # @type Limit: Integer
+        # @param Offset: <p>起始位置</p>
+        # @type Offset: Integer
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        # @type ResourceType: String
+        # @param SyncSourceId: <p>仅查询指定同步源产生的消费者。</p>
+        # @type SyncSourceId: String
+        # @param WithoutSyncSource: <p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>
+        # @type WithoutSyncSource: Boolean
+        # @param Origin: <p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>
+        # @type Origin: String
+        # @param Status: <p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>
+        # @type Status: String
+
+        attr_accessor :GatewayId, :Limit, :Offset, :ResourceId, :ResourceType, :SyncSourceId, :WithoutSyncSource, :Origin, :Status
+
+        def initialize(gatewayid=nil, limit=nil, offset=nil, resourceid=nil, resourcetype=nil, syncsourceid=nil, withoutsyncsource=nil, origin=nil, status=nil)
+          @GatewayId = gatewayid
+          @Limit = limit
+          @Offset = offset
+          @ResourceId = resourceid
+          @ResourceType = resourcetype
+          @SyncSourceId = syncsourceid
+          @WithoutSyncSource = withoutsyncsource
+          @Origin = origin
+          @Status = status
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          @ResourceId = params['ResourceId']
+          @ResourceType = params['ResourceType']
+          @SyncSourceId = params['SyncSourceId']
+          @WithoutSyncSource = params['WithoutSyncSource']
+          @Origin = params['Origin']
+          @Status = params['Status']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayConsumerList返回参数结构体
+      class DescribeCloudNativeAPIGatewayConsumerListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>消费者列表</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.CNAPIGwConsumerList`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = CNAPIGwConsumerList.new
             @Result.deserialize(params['Result'])
           end
           @RequestId = params['RequestId']
@@ -11636,6 +12980,53 @@ module TencentCloud
         end
       end
 
+      # DescribeCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体
+      class DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>
+        # @type ResourceId: String
+
+        attr_accessor :GatewayId, :ResourceType, :ResourceId
+
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体
+      class DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response < TencentCloud::Common::AbstractModel
+        # @param Result: <p>查询结果。未配置或配置不可读时不返回该字段。资源上仍是旧结构时，本次响应会转换成有序规则，不会改写已保存的配置。</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMParamRewriteConfigV2`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWLLMParamRewriteConfigV2.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCloudNativeAPIGatewayLLMTokenUsageList请求参数结构体
       class DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例Id</p>
@@ -12055,6 +13446,104 @@ module TencentCloud
         end
       end
 
+      # DescribeCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+      class DescribeCloudNativeAPIGatewayMCPToolGroupRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param GroupId: <p>MCP Tool分组ID</p>
+        # @type GroupId: String
+
+        attr_accessor :GatewayId, :GroupId
+
+        def initialize(gatewayid=nil, groupid=nil)
+          @GatewayId = gatewayid
+          @GroupId = groupid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @GroupId = params['GroupId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+      class DescribeCloudNativeAPIGatewayMCPToolGroupResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>MCP Tool Group的详情</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWToolGroup`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWToolGroup.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayMCPToolGroupToolList请求参数结构体
+      class DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param GroupId: <p>MCP Tool分组ID</p>
+        # @type GroupId: String
+        # @param Keyword: <p>搜索的关键字</p>
+        # @type Keyword: String
+        # @param Limit: <p>分页参数</p>
+        # @type Limit: Integer
+        # @param Offset: <p>分页参数</p>
+        # @type Offset: Integer
+
+        attr_accessor :GatewayId, :GroupId, :Keyword, :Limit, :Offset
+
+        def initialize(gatewayid=nil, groupid=nil, keyword=nil, limit=nil, offset=nil)
+          @GatewayId = gatewayid
+          @GroupId = groupid
+          @Keyword = keyword
+          @Limit = limit
+          @Offset = offset
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @GroupId = params['GroupId']
+          @Keyword = params['Keyword']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+        end
+      end
+
+      # DescribeCloudNativeAPIGatewayMCPToolGroupToolList返回参数结构体
+      class DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>查询结果</p>
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.AIGWToolGroupToolListResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = AIGWToolGroupToolListResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeCloudNativeAPIGatewayMCPToolImportTask请求参数结构体
       class DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例ID</p>
@@ -12344,6 +13833,202 @@ module TencentCloud
             @Result.deserialize(params['Result'])
           end
           @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGateway请求参数结构体
+      class DescribeCloudNativeAPIGatewayRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 云原生API网关实例ID
+        # @type GatewayId: String
+
+        attr_accessor :GatewayId
+
+        def initialize(gatewayid=nil)
+          @GatewayId = gatewayid
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+        end
+      end
+
+      # DescribeCloudNativeAPIGateway返回参数结构体
+      class DescribeCloudNativeAPIGatewayResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 获取云原生API网关基础信息响应结果。
+        # @type Result: :class:`Tencentcloud::Cngw.v20230418.models.DescribeCloudNativeAPIGatewayResult`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Result'].nil?
+            @Result = DescribeCloudNativeAPIGatewayResult.new
+            @Result.deserialize(params['Result'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 获取云原生API网关基础信息响应结果。
+      class DescribeCloudNativeAPIGatewayResult < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>云原生API网关ID。</p>
+        # @type GatewayId: String
+        # @param Status: <p>云原生API网关状态。</p>
+        # @type Status: String
+        # @param Name: <p>云原生API网关名。</p>
+        # @type Name: String
+        # @param Type: <p>云原生API网关类型。</p>
+        # @type Type: String
+        # @param GatewayVersion: <p>实例版本：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+        # @type GatewayVersion: String
+        # @param NodeConfig: <p>云原生API网关节点信息。</p>
+        # @type NodeConfig: :class:`Tencentcloud::Cngw.v20230418.models.CloudNativeAPIGatewayNodeConfig`
+        # @param VpcConfig: <p>云原生API网关vpc配置。</p>
+        # @type VpcConfig: :class:`Tencentcloud::Cngw.v20230418.models.CloudNativeAPIGatewayVpcConfig`
+        # @param Description: <p>云原生API网关描述。</p>
+        # @type Description: String
+        # @param CreateTime: <p>云原生API网关创建时间。</p>
+        # @type CreateTime: String
+        # @param Tags: <p>实例的标签信息</p>
+        # @type Tags: Array
+        # @param EnableCls: <p>是否开启 cls 日志</p>
+        # @type EnableCls: Boolean
+        # @param TradeType: <p>付费模式，0表示后付费，1预付费</p>
+        # @type TradeType: Integer
+        # @param FeatureVersion: <p>实例版本，当前支持开发版、标准版、专业版【TRIAL、STANDARD、PROFESSIONAL】</p>
+        # @type FeatureVersion: String
+        # @param InternetMaxBandwidthOut: <p>公网出流量带宽，[1,2048]Mbps</p>
+        # @type InternetMaxBandwidthOut: Integer
+        # @param AutoRenewFlag: <p>自动续费标记，0表示默认状态(用户未设置，即初始状态)；<br>1表示自动续费，2表示明确不自动续费(用户设置)，若业务无续费概念或无需自动续费，需要设置为0</p>
+        # @type AutoRenewFlag: Integer
+        # @param CurDeadline: <p>到期时间，预付费时使用</p>
+        # @type CurDeadline: String
+        # @param IsolateTime: <p>隔离时间，实例隔离时使用</p>
+        # @type IsolateTime: String
+        # @param EnableInternet: <p>是否开启客户端公网。</p>
+        # @type EnableInternet: Boolean
+        # @param EngineRegion: <p>实例实际的地域信息</p>
+        # @type EngineRegion: String
+        # @param IngressClassName: <p>Ingress class名称</p>
+        # @type IngressClassName: String
+        # @param InternetPayMode: <p>公网计费方式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。</p>
+        # @type InternetPayMode: String
+        # @param GatewayMinorVersion: <p>云原生API网关小版本号</p>
+        # @type GatewayMinorVersion: String
+        # @param InstancePort: <p>实例监听的端口信息</p>
+        # @type InstancePort: :class:`Tencentcloud::Cngw.v20230418.models.InstancePort`
+        # @param LoadBalancerType: <p>公网CLB默认类型</p>
+        # @type LoadBalancerType: String
+        # @param PublicIpAddresses: <p>公网IP地址列表</p>
+        # @type PublicIpAddresses: Array
+        # @param DeleteProtect: <p>是否开启删除保护</p>
+        # @type DeleteProtect: Boolean
+        # @param AvailableVersions: <p>表示可以升级的版本号</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AvailableVersions: Array
+        # @param AvailableUpgradeVersions: <p>网关可以升级的版本号列表</p>
+        # @type AvailableUpgradeVersions: Array
+        # @param AvailableUpgrade: <p>是否提示可升级</p>
+        # @type AvailableUpgrade: Boolean
+        # @param AvailableRollbackVersion: <p>可回退的版本</p>
+        # @type AvailableRollbackVersion: String
+        # @param ForceHTTPSRedirect: <p>强制跳转HTTPS开关</p>
+        # @type ForceHTTPSRedirect: Boolean
+        # @param PrivateIpAddresses: <p>内网IP地址列表</p>
+        # @type PrivateIpAddresses: Array
+
+        attr_accessor :GatewayId, :Status, :Name, :Type, :GatewayVersion, :NodeConfig, :VpcConfig, :Description, :CreateTime, :Tags, :EnableCls, :TradeType, :FeatureVersion, :InternetMaxBandwidthOut, :AutoRenewFlag, :CurDeadline, :IsolateTime, :EnableInternet, :EngineRegion, :IngressClassName, :InternetPayMode, :GatewayMinorVersion, :InstancePort, :LoadBalancerType, :PublicIpAddresses, :DeleteProtect, :AvailableVersions, :AvailableUpgradeVersions, :AvailableUpgrade, :AvailableRollbackVersion, :ForceHTTPSRedirect, :PrivateIpAddresses
+
+        def initialize(gatewayid=nil, status=nil, name=nil, type=nil, gatewayversion=nil, nodeconfig=nil, vpcconfig=nil, description=nil, createtime=nil, tags=nil, enablecls=nil, tradetype=nil, featureversion=nil, internetmaxbandwidthout=nil, autorenewflag=nil, curdeadline=nil, isolatetime=nil, enableinternet=nil, engineregion=nil, ingressclassname=nil, internetpaymode=nil, gatewayminorversion=nil, instanceport=nil, loadbalancertype=nil, publicipaddresses=nil, deleteprotect=nil, availableversions=nil, availableupgradeversions=nil, availableupgrade=nil, availablerollbackversion=nil, forcehttpsredirect=nil, privateipaddresses=nil)
+          @GatewayId = gatewayid
+          @Status = status
+          @Name = name
+          @Type = type
+          @GatewayVersion = gatewayversion
+          @NodeConfig = nodeconfig
+          @VpcConfig = vpcconfig
+          @Description = description
+          @CreateTime = createtime
+          @Tags = tags
+          @EnableCls = enablecls
+          @TradeType = tradetype
+          @FeatureVersion = featureversion
+          @InternetMaxBandwidthOut = internetmaxbandwidthout
+          @AutoRenewFlag = autorenewflag
+          @CurDeadline = curdeadline
+          @IsolateTime = isolatetime
+          @EnableInternet = enableinternet
+          @EngineRegion = engineregion
+          @IngressClassName = ingressclassname
+          @InternetPayMode = internetpaymode
+          @GatewayMinorVersion = gatewayminorversion
+          @InstancePort = instanceport
+          @LoadBalancerType = loadbalancertype
+          @PublicIpAddresses = publicipaddresses
+          @DeleteProtect = deleteprotect
+          @AvailableVersions = availableversions
+          @AvailableUpgradeVersions = availableupgradeversions
+          @AvailableUpgrade = availableupgrade
+          @AvailableRollbackVersion = availablerollbackversion
+          @ForceHTTPSRedirect = forcehttpsredirect
+          @PrivateIpAddresses = privateipaddresses
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Status = params['Status']
+          @Name = params['Name']
+          @Type = params['Type']
+          @GatewayVersion = params['GatewayVersion']
+          unless params['NodeConfig'].nil?
+            @NodeConfig = CloudNativeAPIGatewayNodeConfig.new
+            @NodeConfig.deserialize(params['NodeConfig'])
+          end
+          unless params['VpcConfig'].nil?
+            @VpcConfig = CloudNativeAPIGatewayVpcConfig.new
+            @VpcConfig.deserialize(params['VpcConfig'])
+          end
+          @Description = params['Description']
+          @CreateTime = params['CreateTime']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              instancetaginfo_tmp = InstanceTagInfo.new
+              instancetaginfo_tmp.deserialize(i)
+              @Tags << instancetaginfo_tmp
+            end
+          end
+          @EnableCls = params['EnableCls']
+          @TradeType = params['TradeType']
+          @FeatureVersion = params['FeatureVersion']
+          @InternetMaxBandwidthOut = params['InternetMaxBandwidthOut']
+          @AutoRenewFlag = params['AutoRenewFlag']
+          @CurDeadline = params['CurDeadline']
+          @IsolateTime = params['IsolateTime']
+          @EnableInternet = params['EnableInternet']
+          @EngineRegion = params['EngineRegion']
+          @IngressClassName = params['IngressClassName']
+          @InternetPayMode = params['InternetPayMode']
+          @GatewayMinorVersion = params['GatewayMinorVersion']
+          unless params['InstancePort'].nil?
+            @InstancePort = InstancePort.new
+            @InstancePort.deserialize(params['InstancePort'])
+          end
+          @LoadBalancerType = params['LoadBalancerType']
+          @PublicIpAddresses = params['PublicIpAddresses']
+          @DeleteProtect = params['DeleteProtect']
+          @AvailableVersions = params['AvailableVersions']
+          @AvailableUpgradeVersions = params['AvailableUpgradeVersions']
+          @AvailableUpgrade = params['AvailableUpgrade']
+          @AvailableRollbackVersion = params['AvailableRollbackVersion']
+          @ForceHTTPSRedirect = params['ForceHTTPSRedirect']
+          @PrivateIpAddresses = params['PrivateIpAddresses']
         end
       end
 
@@ -12663,6 +14348,98 @@ module TencentCloud
         end
       end
 
+      # 实例监听端口信息
+      class InstancePort < TencentCloud::Common::AbstractModel
+        # @param HttpPort: 监听的 http 端口范围。
+        # @type HttpPort: String
+        # @param HttpsPort: 监听的 https 端口范围。
+        # @type HttpsPort: String
+        # @param TcpPort: 监听的 tcp 端口范围。
+        # @type TcpPort: String
+        # @param UdpPort: 监听的 udp 端口范围。
+        # @type UdpPort: String
+
+        attr_accessor :HttpPort, :HttpsPort, :TcpPort, :UdpPort
+
+        def initialize(httpport=nil, httpsport=nil, tcpport=nil, udpport=nil)
+          @HttpPort = httpport
+          @HttpsPort = httpsport
+          @TcpPort = tcpport
+          @UdpPort = udpport
+        end
+
+        def deserialize(params)
+          @HttpPort = params['HttpPort']
+          @HttpsPort = params['HttpsPort']
+          @TcpPort = params['TcpPort']
+          @UdpPort = params['UdpPort']
+        end
+      end
+
+      # 引擎实例的标签信息
+      class InstanceTagInfo < TencentCloud::Common::AbstractModel
+        # @param TagKey: 标签键
+        # @type TagKey: String
+        # @param TagValue: 标签值
+        # @type TagValue: String
+
+        attr_accessor :TagKey, :TagValue
+
+        def initialize(tagkey=nil, tagvalue=nil)
+          @TagKey = tagkey
+          @TagValue = tagvalue
+        end
+
+        def deserialize(params)
+          @TagKey = params['TagKey']
+          @TagValue = params['TagValue']
+        end
+      end
+
+      # 公网负载均衡配置
+      class InternetConfig < TencentCloud::Common::AbstractModel
+        # @param InternetAddressVersion: 公网地址版本，可选："IPV4" | "IPV6" 。不填默认 IPV4 。
+        # @type InternetAddressVersion: String
+        # @param InternetPayMode: 公网付费类型，当前仅可选："BANDWIDTH"。不填默认为 "BANDWIDTH"
+        # @type InternetPayMode: String
+        # @param InternetMaxBandwidthOut: 公网带宽。
+        # @type InternetMaxBandwidthOut: Integer
+        # @param Description: 负载均衡描述
+        # @type Description: String
+        # @param SlaType: 负载均衡的规格类型，支持clb.c2.medium、clb.c3.small、clb.c3.medium、clb.c4.small、clb.c4.medium、clb.c4.large、clb.c4.xlarge，不传为共享型。
+        # @type SlaType: String
+        # @param MultiZoneFlag: 负载均衡是否多可用区
+        # @type MultiZoneFlag: Boolean
+        # @param MasterZoneId: 主可用区
+        # @type MasterZoneId: String
+        # @param SlaveZoneId: 备可用区
+        # @type SlaveZoneId: String
+
+        attr_accessor :InternetAddressVersion, :InternetPayMode, :InternetMaxBandwidthOut, :Description, :SlaType, :MultiZoneFlag, :MasterZoneId, :SlaveZoneId
+
+        def initialize(internetaddressversion=nil, internetpaymode=nil, internetmaxbandwidthout=nil, description=nil, slatype=nil, multizoneflag=nil, masterzoneid=nil, slavezoneid=nil)
+          @InternetAddressVersion = internetaddressversion
+          @InternetPayMode = internetpaymode
+          @InternetMaxBandwidthOut = internetmaxbandwidthout
+          @Description = description
+          @SlaType = slatype
+          @MultiZoneFlag = multizoneflag
+          @MasterZoneId = masterzoneid
+          @SlaveZoneId = slavezoneid
+        end
+
+        def deserialize(params)
+          @InternetAddressVersion = params['InternetAddressVersion']
+          @InternetPayMode = params['InternetPayMode']
+          @InternetMaxBandwidthOut = params['InternetMaxBandwidthOut']
+          @Description = params['Description']
+          @SlaType = params['SlaType']
+          @MultiZoneFlag = params['MultiZoneFlag']
+          @MasterZoneId = params['MasterZoneId']
+          @SlaveZoneId = params['SlaveZoneId']
+        end
+      end
+
       # 键值对
       class KVMapping < TencentCloud::Common::AbstractModel
         # @param Key: 键值映射的键
@@ -12700,6 +14477,129 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # 云原生网关证书
+      class KongCertificate < TencentCloud::Common::AbstractModel
+        # @param Cert: 证书预览信息
+        # @type Cert: :class:`Tencentcloud::Cngw.v20230418.models.KongCertificatesPreview`
+
+        attr_accessor :Cert
+
+        def initialize(cert=nil)
+          @Cert = cert
+        end
+
+        def deserialize(params)
+          unless params['Cert'].nil?
+            @Cert = KongCertificatesPreview.new
+            @Cert.deserialize(params['Cert'])
+          end
+        end
+      end
+
+      # kong证书列表
+      class KongCertificatesList < TencentCloud::Common::AbstractModel
+        # @param CertificatesList: <p>证书列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertificatesList: Array
+        # @param Total: <p>证书列表总数</p>
+        # @type Total: Integer
+        # @param Pages: <p>分页</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Pages: Integer
+
+        attr_accessor :CertificatesList, :Total, :Pages
+        extend Gem::Deprecate
+        deprecate :Pages, :none, 2026, 12
+        deprecate :Pages=, :none, 2026, 12
+
+        def initialize(certificateslist=nil, total=nil, pages=nil)
+          @CertificatesList = certificateslist
+          @Total = total
+          @Pages = pages
+        end
+
+        def deserialize(params)
+          unless params['CertificatesList'].nil?
+            @CertificatesList = []
+            params['CertificatesList'].each do |i|
+              kongcertificatespreview_tmp = KongCertificatesPreview.new
+              kongcertificatespreview_tmp.deserialize(i)
+              @CertificatesList << kongcertificatespreview_tmp
+            end
+          end
+          @Total = params['Total']
+          @Pages = params['Pages']
+        end
+      end
+
+      # 云原生网关证书预览信息
+      class KongCertificatesPreview < TencentCloud::Common::AbstractModel
+        # @param BindDomains: <p>绑定的域名</p>
+        # @type BindDomains: Array
+        # @param CertId: <p>ssl平台证书Id</p>
+        # @type CertId: String
+        # @param CertSource: <p>证书来源：native(kong自定义证书)<br>                    ssl(ssl平台证书)</p>
+        # @type CertSource: String
+        # @param CreateTime: <p>证书上传时间</p>
+        # @type CreateTime: String
+        # @param Crt: <p>证书pem格式</p>
+        # @type Crt: String
+        # @param ExpireTime: <p>证书过期时间</p>
+        # @type ExpireTime: String
+        # @param Id: <p>证书预览ID</p>
+        # @type Id: String
+        # @param IssueTime: <p>证书签发时间</p>
+        # @type IssueTime: String
+        # @param Key: <p>证书私钥</p>
+        # @type Key: String
+        # @param Name: <p>证书名称</p>
+        # @type Name: String
+        # @param Status: <p>证书状态：expired(已过期)<br>                   active(生效中)</p>
+        # @type Status: String
+        # @param CertType: <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+        # @type CertType: String
+        # @param CertUsage: <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul><p>默认值：SERVER</p>
+        # @type CertUsage: String
+        # @param ReferCount: <p>证书被引用的次数</p>
+        # @type ReferCount: Integer
+
+        attr_accessor :BindDomains, :CertId, :CertSource, :CreateTime, :Crt, :ExpireTime, :Id, :IssueTime, :Key, :Name, :Status, :CertType, :CertUsage, :ReferCount
+
+        def initialize(binddomains=nil, certid=nil, certsource=nil, createtime=nil, crt=nil, expiretime=nil, id=nil, issuetime=nil, key=nil, name=nil, status=nil, certtype=nil, certusage=nil, refercount=nil)
+          @BindDomains = binddomains
+          @CertId = certid
+          @CertSource = certsource
+          @CreateTime = createtime
+          @Crt = crt
+          @ExpireTime = expiretime
+          @Id = id
+          @IssueTime = issuetime
+          @Key = key
+          @Name = name
+          @Status = status
+          @CertType = certtype
+          @CertUsage = certusage
+          @ReferCount = refercount
+        end
+
+        def deserialize(params)
+          @BindDomains = params['BindDomains']
+          @CertId = params['CertId']
+          @CertSource = params['CertSource']
+          @CreateTime = params['CreateTime']
+          @Crt = params['Crt']
+          @ExpireTime = params['ExpireTime']
+          @Id = params['Id']
+          @IssueTime = params['IssueTime']
+          @Key = params['Key']
+          @Name = params['Name']
+          @Status = params['Status']
+          @CertType = params['CertType']
+          @CertUsage = params['CertUsage']
+          @ReferCount = params['ReferCount']
         end
       end
 
@@ -13636,6 +15536,73 @@ module TencentCloud
         end
       end
 
+      # ModifyCloudNativeAPIGatewayCertificate请求参数结构体
+      class ModifyCloudNativeAPIGatewayCertificateRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。
+        # @type GatewayId: String
+        # @param Id: 证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。
+        # @type Id: String
+        # @param CertId: SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。
+        # @type CertId: String
+        # @param CertSource: 证书来源类型：
+        # - ssl：SSL平台证书（默认值），需同时提供CertId
+        # - native：自定义证书，需同时提供Key和Crt
+        # @type CertSource: String
+        # @param Crt: 证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。
+        # @type Crt: String
+        # @param Key: 证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。
+        # @type Key: String
+        # @param BindDomains: 绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        # @type BindDomains: Array
+        # @param Name: 证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        # @type Name: String
+
+        attr_accessor :GatewayId, :Id, :CertId, :CertSource, :Crt, :Key, :BindDomains, :Name
+        extend Gem::Deprecate
+        deprecate :BindDomains, :none, 2026, 12
+        deprecate :BindDomains=, :none, 2026, 12
+        deprecate :Name, :none, 2026, 12
+        deprecate :Name=, :none, 2026, 12
+
+        def initialize(gatewayid=nil, id=nil, certid=nil, certsource=nil, crt=nil, key=nil, binddomains=nil, name=nil)
+          @GatewayId = gatewayid
+          @Id = id
+          @CertId = certid
+          @CertSource = certsource
+          @Crt = crt
+          @Key = key
+          @BindDomains = binddomains
+          @Name = name
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @Id = params['Id']
+          @CertId = params['CertId']
+          @CertSource = params['CertSource']
+          @Crt = params['Crt']
+          @Key = params['Key']
+          @BindDomains = params['BindDomains']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayCertificate返回参数结构体
+      class ModifyCloudNativeAPIGatewayCertificateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyCloudNativeAPIGatewayConsumerGroup请求参数结构体
       class ModifyCloudNativeAPIGatewayConsumerGroupRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: 网关实例id
@@ -14205,6 +16172,53 @@ module TencentCloud
         end
       end
 
+      # ModifyCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体
+      class ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关Id</p>
+        # @type GatewayId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        # @type ResourceType: String
+        # @param ResourceId: <p>资源Id</p>
+        # @type ResourceId: String
+        # @param Config: <p>参数改写配置</p>
+        # @type Config: :class:`Tencentcloud::Cngw.v20230418.models.AIGWLLMParamRewriteConfigV2`
+
+        attr_accessor :GatewayId, :ResourceType, :ResourceId, :Config
+
+        def initialize(gatewayid=nil, resourcetype=nil, resourceid=nil, config=nil)
+          @GatewayId = gatewayid
+          @ResourceType = resourcetype
+          @ResourceId = resourceid
+          @Config = config
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @ResourceType = params['ResourceType']
+          @ResourceId = params['ResourceId']
+          unless params['Config'].nil?
+            @Config = AIGWLLMParamRewriteConfigV2.new
+            @Config.deserialize(params['Config'])
+          end
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体
+      class ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyCloudNativeAPIGatewayMCPRoute请求参数结构体
       class ModifyCloudNativeAPIGatewayMCPRouteRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关ID</p>
@@ -14640,6 +16654,62 @@ module TencentCloud
         end
       end
 
+      # ModifyCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+      class ModifyCloudNativeAPIGatewayMCPToolGroupRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param GroupId: <p>MCP Tool分组ID</p>
+        # @type GroupId: String
+        # @param ConflictStrategy: <p>MCP Tool分组的命名冲突处理策略</p>
+        # @type ConflictStrategy: String
+        # @param Description: <p>MCP Tool分组的描述</p>
+        # @type Description: String
+        # @param DisplayName: <p>MCP Tool分组的展示名称</p>
+        # @type DisplayName: String
+        # @param ToolCountLimit: <p>MCP Tool分组内的工具数量上限</p>
+        # @type ToolCountLimit: Integer
+
+        attr_accessor :GatewayId, :GroupId, :ConflictStrategy, :Description, :DisplayName, :ToolCountLimit
+
+        def initialize(gatewayid=nil, groupid=nil, conflictstrategy=nil, description=nil, displayname=nil, toolcountlimit=nil)
+          @GatewayId = gatewayid
+          @GroupId = groupid
+          @ConflictStrategy = conflictstrategy
+          @Description = description
+          @DisplayName = displayname
+          @ToolCountLimit = toolcountlimit
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @GroupId = params['GroupId']
+          @ConflictStrategy = params['ConflictStrategy']
+          @Description = params['Description']
+          @DisplayName = params['DisplayName']
+          @ToolCountLimit = params['ToolCountLimit']
+        end
+      end
+
+      # ModifyCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+      class ModifyCloudNativeAPIGatewayMCPToolGroupResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>修改结果</p>
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyCloudNativeAPIGatewayMCPTool请求参数结构体
       class ModifyCloudNativeAPIGatewayMCPToolRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: <p>网关实例 id</p>
@@ -14767,6 +16837,58 @@ module TencentCloud
         end
       end
 
+      # ModifyCloudNativeAPIGateway请求参数结构体
+      class ModifyCloudNativeAPIGatewayRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: 云原生API网关实例ID。
+        # @type GatewayId: String
+        # @param DeleteProtect: 是否开启实例删除保护,默认false
+        # @type DeleteProtect: Boolean
+        # @param Description: 云原生API网关描述信息, 最多支持120个字符。
+        # @type Description: String
+        # @param EnableCls: 是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。
+        # @type EnableCls: Boolean
+        # @param InternetPayMode: 公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。
+        # @type InternetPayMode: String
+        # @param Name: 云原生API网关名字, 最多支持60个字符。
+        # @type Name: String
+
+        attr_accessor :GatewayId, :DeleteProtect, :Description, :EnableCls, :InternetPayMode, :Name
+
+        def initialize(gatewayid=nil, deleteprotect=nil, description=nil, enablecls=nil, internetpaymode=nil, name=nil)
+          @GatewayId = gatewayid
+          @DeleteProtect = deleteprotect
+          @Description = description
+          @EnableCls = enablecls
+          @InternetPayMode = internetpaymode
+          @Name = name
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @DeleteProtect = params['DeleteProtect']
+          @Description = params['Description']
+          @EnableCls = params['EnableCls']
+          @InternetPayMode = params['InternetPayMode']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyCloudNativeAPIGateway返回参数结构体
+      class ModifyCloudNativeAPIGatewayResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyCloudNativeAPIGatewaySecretKey请求参数结构体
       class ModifyCloudNativeAPIGatewaySecretKeyRequest < TencentCloud::Common::AbstractModel
         # @param GatewayId: 实例 ID
@@ -14797,6 +16919,140 @@ module TencentCloud
 
       # ModifyCloudNativeAPIGatewaySecretKey返回参数结构体
       class ModifyCloudNativeAPIGatewaySecretKeyResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # RemoveAIGWAuthResourceFromConsumer请求参数结构体
+      class RemoveAIGWAuthResourceFromConsumerRequest < TencentCloud::Common::AbstractModel
+        # @param ConsumerId: <p>消费者ID</p>
+        # @type ConsumerId: String
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceIds: <p>资源ID列表</p>
+        # @type ResourceIds: Array
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        # @type ResourceType: String
+
+        attr_accessor :ConsumerId, :GatewayId, :ResourceIds, :ResourceType
+
+        def initialize(consumerid=nil, gatewayid=nil, resourceids=nil, resourcetype=nil)
+          @ConsumerId = consumerid
+          @GatewayId = gatewayid
+          @ResourceIds = resourceids
+          @ResourceType = resourcetype
+        end
+
+        def deserialize(params)
+          @ConsumerId = params['ConsumerId']
+          @GatewayId = params['GatewayId']
+          @ResourceIds = params['ResourceIds']
+          @ResourceType = params['ResourceType']
+        end
+      end
+
+      # RemoveAIGWAuthResourceFromConsumer返回参数结构体
+      class RemoveAIGWAuthResourceFromConsumerResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # RemoveAIGWConsumerAuthFromResource请求参数结构体
+      class RemoveAIGWConsumerAuthFromResourceRequest < TencentCloud::Common::AbstractModel
+        # @param ConsumerIds: <p>消费者ID列表</p>
+        # @type ConsumerIds: Array
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param ResourceId: <p>资源ID</p>
+        # @type ResourceId: String
+        # @param ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        # @type ResourceType: String
+
+        attr_accessor :ConsumerIds, :GatewayId, :ResourceId, :ResourceType
+
+        def initialize(consumerids=nil, gatewayid=nil, resourceid=nil, resourcetype=nil)
+          @ConsumerIds = consumerids
+          @GatewayId = gatewayid
+          @ResourceId = resourceid
+          @ResourceType = resourcetype
+        end
+
+        def deserialize(params)
+          @ConsumerIds = params['ConsumerIds']
+          @GatewayId = params['GatewayId']
+          @ResourceId = params['ResourceId']
+          @ResourceType = params['ResourceType']
+        end
+      end
+
+      # RemoveAIGWConsumerAuthFromResource返回参数结构体
+      class RemoveAIGWConsumerAuthFromResourceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup请求参数结构体
+      class RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest < TencentCloud::Common::AbstractModel
+        # @param ConsumerGroupId: 分组id
+        # @type ConsumerGroupId: String
+        # @param GatewayId: 网关实例id
+        # @type GatewayId: String
+        # @param ResourceIds: 资源ID列表
+        # @type ResourceIds: Array
+        # @param ResourceType: 资源类型
+
+        # - ModelAPI: 模型API
+        # @type ResourceType: String
+
+        attr_accessor :ConsumerGroupId, :GatewayId, :ResourceIds, :ResourceType
+
+        def initialize(consumergroupid=nil, gatewayid=nil, resourceids=nil, resourcetype=nil)
+          @ConsumerGroupId = consumergroupid
+          @GatewayId = gatewayid
+          @ResourceIds = resourceids
+          @ResourceType = resourcetype
+        end
+
+        def deserialize(params)
+          @ConsumerGroupId = params['ConsumerGroupId']
+          @GatewayId = params['GatewayId']
+          @ResourceIds = params['ResourceIds']
+          @ResourceType = params['ResourceType']
+        end
+      end
+
+      # RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup返回参数结构体
+      class RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -14891,6 +17147,50 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup请求参数结构体
+      class RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest < TencentCloud::Common::AbstractModel
+        # @param GatewayId: <p>网关实例ID</p>
+        # @type GatewayId: String
+        # @param GroupId: <p>MCP Tool分组的ID</p>
+        # @type GroupId: String
+        # @param ToolIdList: <p>待移除的Tools的ID</p>
+        # @type ToolIdList: Array
+
+        attr_accessor :GatewayId, :GroupId, :ToolIdList
+
+        def initialize(gatewayid=nil, groupid=nil, toolidlist=nil)
+          @GatewayId = gatewayid
+          @GroupId = groupid
+          @ToolIdList = toolidlist
+        end
+
+        def deserialize(params)
+          @GatewayId = params['GatewayId']
+          @GroupId = params['GroupId']
+          @ToolIdList = params['ToolIdList']
+        end
+      end
+
+      # RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup返回参数结构体
+      class RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse < TencentCloud::Common::AbstractModel
+        # @param Result: <p>Tool移除结果</p>
+        # @type Result: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :RequestId
+
+        def initialize(result=nil, requestid=nil)
+          @Result = result
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
           @RequestId = params['RequestId']
         end
       end

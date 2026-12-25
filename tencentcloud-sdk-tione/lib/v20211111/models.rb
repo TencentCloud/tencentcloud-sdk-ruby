@@ -865,6 +865,105 @@ module TencentCloud
         end
       end
 
+      # CVM实例信息与TI配置项信息
+      class CVMInstanceWithSpec < TencentCloud::Common::AbstractModel
+        # @param Id: <p>CVM实例ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+        # @param Name: <p>CVM实例名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param Spec: <p>配置项</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Spec: :class:`Tencentcloud::Tione.v20211111.models.Spec`
+        # @param Price: <p>刊例价</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Price: Float
+        # @param RejectedReasons: <p>无法纳管原因</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RejectedReasons: Array
+        # @param SecurityGroupIds: <p>相关安全组ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SecurityGroupIds: Array
+        # @param VirtualPrivateCloud: <p>VPC相关信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VirtualPrivateCloud: :class:`Tencentcloud::Tione.v20211111.models.VPCInfo`
+        # @param SystemDisk: <p>系统盘信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SystemDisk: :class:`Tencentcloud::Tione.v20211111.models.SystemDisk`
+        # @param DataDisks: <p>数据盘信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DataDisks: Array
+        # @param TagSet: <p>节点的标签信息</p>
+        # @type TagSet: Array
+        # @param LocalDiskTypeList: <p>本地盘信息</p>
+        # @type LocalDiskTypeList: Array
+        # @param Quota: <p>队列ID</p>
+        # @type Quota: Integer
+
+        attr_accessor :Id, :Name, :Spec, :Price, :RejectedReasons, :SecurityGroupIds, :VirtualPrivateCloud, :SystemDisk, :DataDisks, :TagSet, :LocalDiskTypeList, :Quota
+
+        def initialize(id=nil, name=nil, spec=nil, price=nil, rejectedreasons=nil, securitygroupids=nil, virtualprivatecloud=nil, systemdisk=nil, datadisks=nil, tagset=nil, localdisktypelist=nil, quota=nil)
+          @Id = id
+          @Name = name
+          @Spec = spec
+          @Price = price
+          @RejectedReasons = rejectedreasons
+          @SecurityGroupIds = securitygroupids
+          @VirtualPrivateCloud = virtualprivatecloud
+          @SystemDisk = systemdisk
+          @DataDisks = datadisks
+          @TagSet = tagset
+          @LocalDiskTypeList = localdisktypelist
+          @Quota = quota
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          unless params['Spec'].nil?
+            @Spec = Spec.new
+            @Spec.deserialize(params['Spec'])
+          end
+          @Price = params['Price']
+          @RejectedReasons = params['RejectedReasons']
+          @SecurityGroupIds = params['SecurityGroupIds']
+          unless params['VirtualPrivateCloud'].nil?
+            @VirtualPrivateCloud = VPCInfo.new
+            @VirtualPrivateCloud.deserialize(params['VirtualPrivateCloud'])
+          end
+          unless params['SystemDisk'].nil?
+            @SystemDisk = SystemDisk.new
+            @SystemDisk.deserialize(params['SystemDisk'])
+          end
+          unless params['DataDisks'].nil?
+            @DataDisks = []
+            params['DataDisks'].each do |i|
+              datadisk_tmp = DataDisk.new
+              datadisk_tmp.deserialize(i)
+              @DataDisks << datadisk_tmp
+            end
+          end
+          unless params['TagSet'].nil?
+            @TagSet = []
+            params['TagSet'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @TagSet << tag_tmp
+            end
+          end
+          unless params['LocalDiskTypeList'].nil?
+            @LocalDiskTypeList = []
+            params['LocalDiskTypeList'].each do |i|
+              localdisktype_tmp = LocalDiskType.new
+              localdisktype_tmp.deserialize(i)
+              @LocalDiskTypeList << localdisktype_tmp
+            end
+          end
+          @Quota = params['Quota']
+        end
+      end
+
       # cam详细信息
       class CamTag < TencentCloud::Common::AbstractModel
         # @param Key: tag键值
@@ -1641,6 +1740,34 @@ module TencentCloud
           @IsSourceFrom = params['IsSourceFrom']
           @BillingMode = params['BillingMode']
           @NewBillingMode = params['NewBillingMode']
+        end
+      end
+
+      # 集群机房信息
+      class ClusterRoomInfo < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群id</p>
+        # @type ClusterId: String
+        # @param RoomId: <p>机房id</p>
+        # @type RoomId: String
+        # @param QueueId: <p>队列id</p>
+        # @type QueueId: String
+        # @param Supplier: <p>供给说明</p>
+        # @type Supplier: String
+
+        attr_accessor :ClusterId, :RoomId, :QueueId, :Supplier
+
+        def initialize(clusterid=nil, roomid=nil, queueid=nil, supplier=nil)
+          @ClusterId = clusterid
+          @RoomId = roomid
+          @QueueId = queueid
+          @Supplier = supplier
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @RoomId = params['RoomId']
+          @QueueId = params['QueueId']
+          @Supplier = params['Supplier']
         end
       end
 
@@ -2521,64 +2648,121 @@ module TencentCloud
 
       # CreateBillingInstanceSemiCheckTask请求参数结构体
       class CreateBillingInstanceSemiCheckTaskRequest < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 资源组id
+        # @type ResourceGroupId: String
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param ChargeType: 计费类型
+        # @type ChargeType: String
+        # @param CVMInstanceIds: cvm实例id
+        # @type CVMInstanceIds: Array
 
-        attr_accessor :TiProjectId
+        attr_accessor :ResourceGroupId, :TiProjectId, :ChargeType, :CVMInstanceIds
 
-        def initialize(tiprojectid=nil)
+        def initialize(resourcegroupid=nil, tiprojectid=nil, chargetype=nil, cvminstanceids=nil)
+          @ResourceGroupId = resourcegroupid
           @TiProjectId = tiprojectid
+          @ChargeType = chargetype
+          @CVMInstanceIds = cvminstanceids
         end
 
         def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
           @TiProjectId = params['TiProjectId']
+          @ChargeType = params['ChargeType']
+          @CVMInstanceIds = params['CVMInstanceIds']
         end
       end
 
       # CreateBillingInstanceSemiCheckTask返回参数结构体
       class CreateBillingInstanceSemiCheckTaskResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: 任务id
+        # @type TaskId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :TaskId, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @TaskId = params['TaskId']
           @RequestId = params['RequestId']
         end
       end
 
       # CreateBillingPostpaidSWInstances请求参数结构体
       class CreateBillingPostpaidSWInstancesRequest < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 资源组ID
+        # @type ResourceGroupId: String
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param CVMInstanceIds: 纳管的CVM节点列表
+        # @type CVMInstanceIds: Array
+        # @param ExternalNodes: 第三方节点
+        # @type ExternalNodes: Array
+        # @param SpotPaidNodes: 竞价资源购买节点
+        # @type SpotPaidNodes: Array
 
-        attr_accessor :TiProjectId
+        attr_accessor :ResourceGroupId, :TiProjectId, :CVMInstanceIds, :ExternalNodes, :SpotPaidNodes
 
-        def initialize(tiprojectid=nil)
+        def initialize(resourcegroupid=nil, tiprojectid=nil, cvminstanceids=nil, externalnodes=nil, spotpaidnodes=nil)
+          @ResourceGroupId = resourcegroupid
           @TiProjectId = tiprojectid
+          @CVMInstanceIds = cvminstanceids
+          @ExternalNodes = externalnodes
+          @SpotPaidNodes = spotpaidnodes
         end
 
         def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
           @TiProjectId = params['TiProjectId']
+          @CVMInstanceIds = params['CVMInstanceIds']
+          unless params['ExternalNodes'].nil?
+            @ExternalNodes = []
+            params['ExternalNodes'].each do |i|
+              externalnode_tmp = ExternalNode.new
+              externalnode_tmp.deserialize(i)
+              @ExternalNodes << externalnode_tmp
+            end
+          end
+          unless params['SpotPaidNodes'].nil?
+            @SpotPaidNodes = []
+            params['SpotPaidNodes'].each do |i|
+              spotpaidnode_tmp = SpotPaidNode.new
+              spotpaidnode_tmp.deserialize(i)
+              @SpotPaidNodes << spotpaidnode_tmp
+            end
+          end
         end
       end
 
       # CreateBillingPostpaidSWInstances返回参数结构体
       class CreateBillingPostpaidSWInstancesResponse < TencentCloud::Common::AbstractModel
+        # @param FailedCVMInstances: 纳管失败的节点列表
+        # @type FailedCVMInstances: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :FailedCVMInstances, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(failedcvminstances=nil, requestid=nil)
+          @FailedCVMInstances = failedcvminstances
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['FailedCVMInstances'].nil?
+            @FailedCVMInstances = []
+            params['FailedCVMInstances'].each do |i|
+              failedpostpaidswinstance_tmp = FailedPostpaidSWInstance.new
+              failedpostpaidswinstance_tmp.deserialize(i)
+              @FailedCVMInstances << failedpostpaidswinstance_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -2593,14 +2777,53 @@ module TencentCloud
         # @type Type: String
         # @param TagSet: <p>资源组标签列表<br>注意：此字段从腾讯云标签服务获取。</p>
         # @type TagSet: Array
+        # @param SWType: <p>纳管资源组类型，可填空、NORMAL、SW</p>
+        # @type SWType: String
+        # @param ScheduleStrategy: <p>调度策略</p>
+        # @type ScheduleStrategy: String
+        # @param GpuPackageEnabled: <p>是否限制GPU按比例申请资源</p>
+        # @type GpuPackageEnabled: Boolean
+        # @param SupervisorUins: <p>资源组负责人</p>
+        # @type SupervisorUins: Array
+        # @param ResourceLendingScopes: <p>资源出借范围</p>
+        # @type ResourceLendingScopes: Array
+        # @param IsHotBackupResourceGroup: <p>是否热备资源组</p>
+        # @type IsHotBackupResourceGroup: Boolean
+        # @param AttachedWorkspaceIds: <p>需要关联的工作空间ID列表</p>
+        # @type AttachedWorkspaceIds: Array
+        # @param SpaceEditEnabled: <p>是否启用空间编辑, true-启用，false-禁用</p>
+        # @type SpaceEditEnabled: Boolean
+        # @param VpcId: <p>第三方资源组关联的VpcId</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>第三方资源组关联的子网ID</p>
+        # @type SubnetId: String
+        # @param ResourceMode: <p>资源组节点来源类型</p><p>枚举值：</p><ul><li>TIDE： 潮汐</li><li>EXCLUSIVE： 独占</li></ul>
+        # @type ResourceMode: String
+        # @param ScheduleStrategyMode: <p>调度策略模式：form=表单模式，json=JSON模式；不传默认 json</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+        # @type ScheduleStrategyMode: String
+        # @param ScheduleStrategyForm: <p>表单模式调度策略参数</p>
+        # @type ScheduleStrategyForm: :class:`Tencentcloud::Tione.v20211111.models.ScheduleStrategyForm`
 
-        attr_accessor :Name, :TiProjectId, :Type, :TagSet
+        attr_accessor :Name, :TiProjectId, :Type, :TagSet, :SWType, :ScheduleStrategy, :GpuPackageEnabled, :SupervisorUins, :ResourceLendingScopes, :IsHotBackupResourceGroup, :AttachedWorkspaceIds, :SpaceEditEnabled, :VpcId, :SubnetId, :ResourceMode, :ScheduleStrategyMode, :ScheduleStrategyForm
 
-        def initialize(name=nil, tiprojectid=nil, type=nil, tagset=nil)
+        def initialize(name=nil, tiprojectid=nil, type=nil, tagset=nil, swtype=nil, schedulestrategy=nil, gpupackageenabled=nil, supervisoruins=nil, resourcelendingscopes=nil, ishotbackupresourcegroup=nil, attachedworkspaceids=nil, spaceeditenabled=nil, vpcid=nil, subnetid=nil, resourcemode=nil, schedulestrategymode=nil, schedulestrategyform=nil)
           @Name = name
           @TiProjectId = tiprojectid
           @Type = type
           @TagSet = tagset
+          @SWType = swtype
+          @ScheduleStrategy = schedulestrategy
+          @GpuPackageEnabled = gpupackageenabled
+          @SupervisorUins = supervisoruins
+          @ResourceLendingScopes = resourcelendingscopes
+          @IsHotBackupResourceGroup = ishotbackupresourcegroup
+          @AttachedWorkspaceIds = attachedworkspaceids
+          @SpaceEditEnabled = spaceeditenabled
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @ResourceMode = resourcemode
+          @ScheduleStrategyMode = schedulestrategymode
+          @ScheduleStrategyForm = schedulestrategyform
         end
 
         def deserialize(params)
@@ -2614,6 +2837,22 @@ module TencentCloud
               tag_tmp.deserialize(i)
               @TagSet << tag_tmp
             end
+          end
+          @SWType = params['SWType']
+          @ScheduleStrategy = params['ScheduleStrategy']
+          @GpuPackageEnabled = params['GpuPackageEnabled']
+          @SupervisorUins = params['SupervisorUins']
+          @ResourceLendingScopes = params['ResourceLendingScopes']
+          @IsHotBackupResourceGroup = params['IsHotBackupResourceGroup']
+          @AttachedWorkspaceIds = params['AttachedWorkspaceIds']
+          @SpaceEditEnabled = params['SpaceEditEnabled']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @ResourceMode = params['ResourceMode']
+          @ScheduleStrategyMode = params['ScheduleStrategyMode']
+          unless params['ScheduleStrategyForm'].nil?
+            @ScheduleStrategyForm = ScheduleStrategyForm.new
+            @ScheduleStrategyForm.deserialize(params['ScheduleStrategyForm'])
           end
         end
       end
@@ -4984,6 +5223,68 @@ module TencentCloud
         end
       end
 
+      # CVM节点数据盘
+      class DataDisk < TencentCloud::Common::AbstractModel
+        # @param DiskSize: 云硬盘容量
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DiskSize: Integer
+        # @param DiskType: 云硬盘类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DiskType: String
+        # @param DiskId: 云硬盘ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DiskId: String
+        # @param DeleteWithInstance: 是否在CVM实例删除时一并删掉
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeleteWithInstance: Boolean
+        # @param SnapshotId: 磁盘快照ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SnapshotId: String
+        # @param Encrypt: 是否加密
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Encrypt: Boolean
+        # @param KmsKeyId: 加密key的ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type KmsKeyId: String
+        # @param ThroughputPerformance: 云硬盘性能，单位：MB/s
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ThroughputPerformance: Integer
+        # @param CdcId: 所属的独享集群ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CdcId: String
+        # @param BurstPerformance: 突发性能
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BurstPerformance: Boolean
+
+        attr_accessor :DiskSize, :DiskType, :DiskId, :DeleteWithInstance, :SnapshotId, :Encrypt, :KmsKeyId, :ThroughputPerformance, :CdcId, :BurstPerformance
+
+        def initialize(disksize=nil, disktype=nil, diskid=nil, deletewithinstance=nil, snapshotid=nil, encrypt=nil, kmskeyid=nil, throughputperformance=nil, cdcid=nil, burstperformance=nil)
+          @DiskSize = disksize
+          @DiskType = disktype
+          @DiskId = diskid
+          @DeleteWithInstance = deletewithinstance
+          @SnapshotId = snapshotid
+          @Encrypt = encrypt
+          @KmsKeyId = kmskeyid
+          @ThroughputPerformance = throughputperformance
+          @CdcId = cdcid
+          @BurstPerformance = burstperformance
+        end
+
+        def deserialize(params)
+          @DiskSize = params['DiskSize']
+          @DiskType = params['DiskType']
+          @DiskId = params['DiskId']
+          @DeleteWithInstance = params['DeleteWithInstance']
+          @SnapshotId = params['SnapshotId']
+          @Encrypt = params['Encrypt']
+          @KmsKeyId = params['KmsKeyId']
+          @ThroughputPerformance = params['ThroughputPerformance']
+          @CdcId = params['CdcId']
+          @BurstPerformance = params['BurstPerformance']
+        end
+      end
+
       # 数据点
       class DataPoint < TencentCloud::Common::AbstractModel
         # @param Name: 指标名字
@@ -6861,30 +7162,79 @@ module TencentCloud
       class DescribeAvailableSWInstancesRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param ResourceGroupId: 资源组ID
+        # @type ResourceGroupId: String
+        # @param ChargeType: 节点计费类型，可选值为PREPAID和POSTPAID_BY_HOUR，默认值为PREPAID
+        # @type ChargeType: String
+        # @param Marker: 分页的Marker
+        # @type Marker: String
+        # @param Filters: 过滤条件
+        # @type Filters: Array
+        # @param TagFilters: 标签过滤条件
+        # @type TagFilters: Array
 
-        attr_accessor :TiProjectId
+        attr_accessor :TiProjectId, :ResourceGroupId, :ChargeType, :Marker, :Filters, :TagFilters
 
-        def initialize(tiprojectid=nil)
+        def initialize(tiprojectid=nil, resourcegroupid=nil, chargetype=nil, marker=nil, filters=nil, tagfilters=nil)
           @TiProjectId = tiprojectid
+          @ResourceGroupId = resourcegroupid
+          @ChargeType = chargetype
+          @Marker = marker
+          @Filters = filters
+          @TagFilters = tagfilters
         end
 
         def deserialize(params)
           @TiProjectId = params['TiProjectId']
+          @ResourceGroupId = params['ResourceGroupId']
+          @ChargeType = params['ChargeType']
+          @Marker = params['Marker']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          unless params['TagFilters'].nil?
+            @TagFilters = []
+            params['TagFilters'].each do |i|
+              tagfilter_tmp = TagFilter.new
+              tagfilter_tmp.deserialize(i)
+              @TagFilters << tagfilter_tmp
+            end
+          end
         end
       end
 
       # DescribeAvailableSWInstances返回参数结构体
       class DescribeAvailableSWInstancesResponse < TencentCloud::Common::AbstractModel
+        # @param Instances: CVM实例与TI配置项信息
+        # @type Instances: Array
+        # @param Marker: 下一页分页的Marker
+        # @type Marker: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Instances, :Marker, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(instances=nil, marker=nil, requestid=nil)
+          @Instances = instances
+          @Marker = marker
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['Instances'].nil?
+            @Instances = []
+            params['Instances'].each do |i|
+              cvminstancewithspec_tmp = CVMInstanceWithSpec.new
+              cvminstancewithspec_tmp.deserialize(i)
+              @Instances << cvminstancewithspec_tmp
+            end
+          end
+          @Marker = params['Marker']
           @RequestId = params['RequestId']
         end
       end
@@ -7098,30 +7448,45 @@ module TencentCloud
       class DescribeBillingPermissionResourceGroupsRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param ResourceGroupIds: <p>资源组id列表</p>
+        # @type ResourceGroupIds: Array
 
-        attr_accessor :TiProjectId
+        attr_accessor :TiProjectId, :ResourceGroupIds
 
-        def initialize(tiprojectid=nil)
+        def initialize(tiprojectid=nil, resourcegroupids=nil)
           @TiProjectId = tiprojectid
+          @ResourceGroupIds = resourcegroupids
         end
 
         def deserialize(params)
           @TiProjectId = params['TiProjectId']
+          @ResourceGroupIds = params['ResourceGroupIds']
         end
       end
 
       # DescribeBillingPermissionResourceGroups返回参数结构体
       class DescribeBillingPermissionResourceGroupsResponse < TencentCloud::Common::AbstractModel
+        # @param ResourceGroups: <p>有权限的资源组</p>
+        # @type ResourceGroups: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :ResourceGroups, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(resourcegroups=nil, requestid=nil)
+          @ResourceGroups = resourcegroups
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['ResourceGroups'].nil?
+            @ResourceGroups = []
+            params['ResourceGroups'].each do |i|
+              permissionresourcegroup_tmp = PermissionResourceGroup.new
+              permissionresourcegroup_tmp.deserialize(i)
+              @ResourceGroups << permissionresourcegroup_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -7148,16 +7513,27 @@ module TencentCloud
 
       # DescribeBillingResourceGroupAttachedWorkspaces返回参数结构体
       class DescribeBillingResourceGroupAttachedWorkspacesResponse < TencentCloud::Common::AbstractModel
+        # @param Workspaces: <p>工作空间列表</p>
+        # @type Workspaces: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Workspaces, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(workspaces=nil, requestid=nil)
+          @Workspaces = workspaces
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['Workspaces'].nil?
+            @Workspaces = []
+            params['Workspaces'].each do |i|
+              resourcegroupattachedworkspace_tmp = ResourceGroupAttachedWorkspace.new
+              resourcegroupattachedworkspace_tmp.deserialize(i)
+              @Workspaces << resourcegroupattachedworkspace_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -7248,35 +7624,78 @@ module TencentCloud
 
       # DescribeBillingResourceGroupRunningJobs请求参数结构体
       class DescribeBillingResourceGroupRunningJobsRequest < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: <p>资源组id</p>
+        # @type ResourceGroupId: String
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param Filters: <p>过滤条件。ResourceInstanceId: 资源组节点ID，TaskType: 任务类型，TaskId: 任务 ID，TaskName: 任务名称，JobStatus: 任务状态</p>
+        # @type Filters: Array
+        # @param Offset: <p>偏移量</p>
+        # @type Offset: Integer
+        # @param Limit: <p>数据条数</p>
+        # @type Limit: Integer
+        # @param Order: <p>排序方向，ASC|DESC</p>
+        # @type Order: String
+        # @param OrderField: <p>排序字段</p>
+        # @type OrderField: String
 
-        attr_accessor :TiProjectId
+        attr_accessor :ResourceGroupId, :TiProjectId, :Filters, :Offset, :Limit, :Order, :OrderField
 
-        def initialize(tiprojectid=nil)
+        def initialize(resourcegroupid=nil, tiprojectid=nil, filters=nil, offset=nil, limit=nil, order=nil, orderfield=nil)
+          @ResourceGroupId = resourcegroupid
           @TiProjectId = tiprojectid
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @Order = order
+          @OrderField = orderfield
         end
 
         def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
           @TiProjectId = params['TiProjectId']
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              filter_tmp = Filter.new
+              filter_tmp.deserialize(i)
+              @Filters << filter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          @Order = params['Order']
+          @OrderField = params['OrderField']
         end
       end
 
       # DescribeBillingResourceGroupRunningJobs返回参数结构体
       class DescribeBillingResourceGroupRunningJobsResponse < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupRunningJobInfos: <p>资源组运行中的任务信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceGroupRunningJobInfos: Array
         # @param ResourceGroupJobInfos: <p>资源组中调度的任务信息</p>
         # @type ResourceGroupJobInfos: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ResourceGroupJobInfos, :RequestId
+        attr_accessor :ResourceGroupRunningJobInfos, :ResourceGroupJobInfos, :RequestId
 
-        def initialize(resourcegroupjobinfos=nil, requestid=nil)
+        def initialize(resourcegrouprunningjobinfos=nil, resourcegroupjobinfos=nil, requestid=nil)
+          @ResourceGroupRunningJobInfos = resourcegrouprunningjobinfos
           @ResourceGroupJobInfos = resourcegroupjobinfos
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['ResourceGroupRunningJobInfos'].nil?
+            @ResourceGroupRunningJobInfos = []
+            params['ResourceGroupRunningJobInfos'].each do |i|
+              resourcegrouprunningjobinfo_tmp = ResourceGroupRunningJobInfo.new
+              resourcegrouprunningjobinfo_tmp.deserialize(i)
+              @ResourceGroupRunningJobInfos << resourcegrouprunningjobinfo_tmp
+            end
+          end
           unless params['ResourceGroupJobInfos'].nil?
             @ResourceGroupJobInfos = []
             params['ResourceGroupJobInfos'].each do |i|
@@ -7435,17 +7854,21 @@ module TencentCloud
         # @type ResourceGroupId: String
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param HistoryInstances: 是否用在现实历史节点
+        # @type HistoryInstances: Boolean
 
-        attr_accessor :ResourceGroupId, :TiProjectId
+        attr_accessor :ResourceGroupId, :TiProjectId, :HistoryInstances
 
-        def initialize(resourcegroupid=nil, tiprojectid=nil)
+        def initialize(resourcegroupid=nil, tiprojectid=nil, historyinstances=nil)
           @ResourceGroupId = resourcegroupid
           @TiProjectId = tiprojectid
+          @HistoryInstances = historyinstances
         end
 
         def deserialize(params)
           @ResourceGroupId = params['ResourceGroupId']
           @TiProjectId = params['TiProjectId']
+          @HistoryInstances = params['HistoryInstances']
         end
       end
 
@@ -7643,32 +8066,55 @@ module TencentCloud
 
       # DescribeCVMSemiPrecheck请求参数结构体
       class DescribeCVMSemiPrecheckRequest < TencentCloud::Common::AbstractModel
+        # @param CVMInstanceIds: 需要检查的CVM节点ID
+        # @type CVMInstanceIds: Array
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
+        # @param ResourceGroupId: 资源组ID
+        # @type ResourceGroupId: String
+        # @param ChargeType: 计费类型，当前无用
+        # @type ChargeType: String
 
-        attr_accessor :TiProjectId
+        attr_accessor :CVMInstanceIds, :TiProjectId, :ResourceGroupId, :ChargeType
 
-        def initialize(tiprojectid=nil)
+        def initialize(cvminstanceids=nil, tiprojectid=nil, resourcegroupid=nil, chargetype=nil)
+          @CVMInstanceIds = cvminstanceids
           @TiProjectId = tiprojectid
+          @ResourceGroupId = resourcegroupid
+          @ChargeType = chargetype
         end
 
         def deserialize(params)
+          @CVMInstanceIds = params['CVMInstanceIds']
           @TiProjectId = params['TiProjectId']
+          @ResourceGroupId = params['ResourceGroupId']
+          @ChargeType = params['ChargeType']
         end
       end
 
       # DescribeCVMSemiPrecheck返回参数结构体
       class DescribeCVMSemiPrecheckResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 预检结果
+        # @type Result: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :Result, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(result=nil, requestid=nil)
+          @Result = result
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['Result'].nil?
+            @Result = []
+            params['Result'].each do |i|
+              precheckresult_tmp = PrecheckResult.new
+              precheckresult_tmp.deserialize(i)
+              @Result << precheckresult_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -15498,6 +15944,72 @@ module TencentCloud
         end
       end
 
+      # 第三方节点
+      class ExternalNode < TencentCloud::Common::AbstractModel
+        # @param Ip: <p>节点ip</p>
+        # @type Ip: String
+        # @param Port: <p>ssh登录端口号</p>
+        # @type Port: String
+        # @param User: <p>ssh登录用户名</p>
+        # @type User: String
+        # @param Password: <p>ssh登录用户密码</p>
+        # @type Password: String
+        # @param KeyId: <p>kms加密秘钥ID</p>
+        # @type KeyId: String
+        # @param Name: <p>节点名称</p>
+        # @type Name: String
+        # @param AcceleratorType: <p>异构加速器类型，可选值NVIDIA、AMD、DCU、XPU、ZIXIAO等</p>
+        # @type AcceleratorType: String
+        # @param EnableHugePages: <p>节点是否开启大页(目前仅服务内网版)</p><p>默认值：false</p>
+        # @type EnableHugePages: Boolean
+
+        attr_accessor :Ip, :Port, :User, :Password, :KeyId, :Name, :AcceleratorType, :EnableHugePages
+
+        def initialize(ip=nil, port=nil, user=nil, password=nil, keyid=nil, name=nil, acceleratortype=nil, enablehugepages=nil)
+          @Ip = ip
+          @Port = port
+          @User = user
+          @Password = password
+          @KeyId = keyid
+          @Name = name
+          @AcceleratorType = acceleratortype
+          @EnableHugePages = enablehugepages
+        end
+
+        def deserialize(params)
+          @Ip = params['Ip']
+          @Port = params['Port']
+          @User = params['User']
+          @Password = params['Password']
+          @KeyId = params['KeyId']
+          @Name = params['Name']
+          @AcceleratorType = params['AcceleratorType']
+          @EnableHugePages = params['EnableHugePages']
+        end
+      end
+
+      # 按量计费纳管失败的节点信息
+      class FailedPostpaidSWInstance < TencentCloud::Common::AbstractModel
+        # @param CVMInstanceId: CVM节点ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CVMInstanceId: String
+        # @param FailedErrorMessage: 纳管失败原因
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailedErrorMessage: String
+
+        attr_accessor :CVMInstanceId, :FailedErrorMessage
+
+        def initialize(cvminstanceid=nil, failederrormessage=nil)
+          @CVMInstanceId = cvminstanceid
+          @FailedErrorMessage = failederrormessage
+        end
+
+        def deserialize(params)
+          @CVMInstanceId = params['CVMInstanceId']
+          @FailedErrorMessage = params['FailedErrorMessage']
+        end
+      end
+
       # 过滤器
       class Filter < TencentCloud::Common::AbstractModel
         # @param Name: <p>过滤字段名称</p>
@@ -16284,6 +16796,29 @@ module TencentCloud
         end
       end
 
+      # cvm购买市场选项
+      class InstanceMarketOptions < TencentCloud::Common::AbstractModel
+        # @param SpotOptions: 竞价市场选项
+        # @type SpotOptions: :class:`Tencentcloud::Tione.v20211111.models.SpotOptions`
+        # @param MarketType: 市场类型
+        # @type MarketType: String
+
+        attr_accessor :SpotOptions, :MarketType
+
+        def initialize(spotoptions=nil, markettype=nil)
+          @SpotOptions = spotoptions
+          @MarketType = markettype
+        end
+
+        def deserialize(params)
+          unless params['SpotOptions'].nil?
+            @SpotOptions = SpotOptions.new
+            @SpotOptions.deserialize(params['SpotOptions'])
+          end
+          @MarketType = params['MarketType']
+        end
+      end
+
       # 资源组节点状态统计
       class InstanceStatusStatistic < TencentCloud::Common::AbstractModel
         # @param InstanceStatus: 节点状态
@@ -16310,6 +16845,38 @@ module TencentCloud
         def deserialize(params)
           @InstanceStatus = params['InstanceStatus']
           @Count = params['Count']
+        end
+      end
+
+      # 网络带宽相关信息配置
+      class InternetAccessible < TencentCloud::Common::AbstractModel
+        # @param InternetChargeType: <p>计费类型</p>
+        # @type InternetChargeType: String
+        # @param InternetMaxBandwidthOut: <p>带宽</p>
+        # @type InternetMaxBandwidthOut: Integer
+        # @param PublicIpAssigned: <p>是否已指定公网ip</p>
+        # @type PublicIpAssigned: Boolean
+        # @param BandwidthPackageId: <p>带宽包</p>
+        # @type BandwidthPackageId: String
+        # @param InternetServiceProvider: <p>网络提供方</p>
+        # @type InternetServiceProvider: String
+
+        attr_accessor :InternetChargeType, :InternetMaxBandwidthOut, :PublicIpAssigned, :BandwidthPackageId, :InternetServiceProvider
+
+        def initialize(internetchargetype=nil, internetmaxbandwidthout=nil, publicipassigned=nil, bandwidthpackageid=nil, internetserviceprovider=nil)
+          @InternetChargeType = internetchargetype
+          @InternetMaxBandwidthOut = internetmaxbandwidthout
+          @PublicIpAssigned = publicipassigned
+          @BandwidthPackageId = bandwidthpackageid
+          @InternetServiceProvider = internetserviceprovider
+        end
+
+        def deserialize(params)
+          @InternetChargeType = params['InternetChargeType']
+          @InternetMaxBandwidthOut = params['InternetMaxBandwidthOut']
+          @PublicIpAssigned = params['PublicIpAssigned']
+          @BandwidthPackageId = params['BandwidthPackageId']
+          @InternetServiceProvider = params['InternetServiceProvider']
         end
       end
 
@@ -16398,6 +16965,72 @@ module TencentCloud
         def deserialize(params)
           @Enable = params['Enable']
           @AccessType = params['AccessType']
+        end
+      end
+
+      # 资源组中的任务简要信息
+      class JobBrief < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务ID</p>
+        # @type TaskId: String
+        # @param TaskName: <p>任务名称</p>
+        # @type TaskName: String
+        # @param TaskType: <p>任务类型</p>
+        # @type TaskType: String
+        # @param TaskStatus: <p>任务状态</p>
+        # @type TaskStatus: String
+        # @param SubUin: <p>任务创建者子账号UIN</p>
+        # @type SubUin: String
+        # @param SubUinName: <p>任务创建者子账号名称</p>
+        # @type SubUinName: String
+        # @param StartTime: <p>启动时间</p>
+        # @type StartTime: String
+        # @param TaskResourceInfos: <p>任务占用的资源信息</p>
+        # @type TaskResourceInfos: Array
+        # @param InstanceSet: <p>任务调度到的节点信息</p>
+        # @type InstanceSet: Array
+        # @param PodNames: <p>任务启动的Pod名</p>
+        # @type PodNames: Array
+
+        attr_accessor :TaskId, :TaskName, :TaskType, :TaskStatus, :SubUin, :SubUinName, :StartTime, :TaskResourceInfos, :InstanceSet, :PodNames
+
+        def initialize(taskid=nil, taskname=nil, tasktype=nil, taskstatus=nil, subuin=nil, subuinname=nil, starttime=nil, taskresourceinfos=nil, instanceset=nil, podnames=nil)
+          @TaskId = taskid
+          @TaskName = taskname
+          @TaskType = tasktype
+          @TaskStatus = taskstatus
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @StartTime = starttime
+          @TaskResourceInfos = taskresourceinfos
+          @InstanceSet = instanceset
+          @PodNames = podnames
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          @TaskType = params['TaskType']
+          @TaskStatus = params['TaskStatus']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @StartTime = params['StartTime']
+          unless params['TaskResourceInfos'].nil?
+            @TaskResourceInfos = []
+            params['TaskResourceInfos'].each do |i|
+              taskresourceinfo_tmp = TaskResourceInfo.new
+              taskresourceinfo_tmp.deserialize(i)
+              @TaskResourceInfos << taskresourceinfo_tmp
+            end
+          end
+          unless params['InstanceSet'].nil?
+            @InstanceSet = []
+            params['InstanceSet'].each do |i|
+              resourceinstanceinfo_tmp = ResourceInstanceInfo.new
+              resourceinstanceinfo_tmp.deserialize(i)
+              @InstanceSet << resourceinstanceinfo_tmp
+            end
+          end
+          @PodNames = params['PodNames']
         end
       end
 
@@ -16657,6 +17290,42 @@ module TencentCloud
         def deserialize(params)
           @InstanceId = params['InstanceId']
           @LocalPath = params['LocalPath']
+        end
+      end
+
+      # 本地磁盘规格
+      class LocalDiskType < TencentCloud::Common::AbstractModel
+        # @param Type: 本地磁盘类型。
+        # @type Type: String
+        # @param PartitionType: 本地磁盘属性。
+        # @type PartitionType: String
+        # @param MinSize: 本地磁盘最小值。
+        # @type MinSize: Integer
+        # @param MaxSize: 本地磁盘最大值。
+        # @type MaxSize: Integer
+        # @param RequiredLength: 购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+        # @type RequiredLength: String
+        # @param Required: 购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+        # @type Required: String
+
+        attr_accessor :Type, :PartitionType, :MinSize, :MaxSize, :RequiredLength, :Required
+
+        def initialize(type=nil, partitiontype=nil, minsize=nil, maxsize=nil, requiredlength=nil, required=nil)
+          @Type = type
+          @PartitionType = partitiontype
+          @MinSize = minsize
+          @MaxSize = maxsize
+          @RequiredLength = requiredlength
+          @Required = required
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @PartitionType = params['PartitionType']
+          @MinSize = params['MinSize']
+          @MaxSize = params['MaxSize']
+          @RequiredLength = params['RequiredLength']
+          @Required = params['Required']
         end
       end
 
@@ -18092,15 +18761,51 @@ module TencentCloud
         # @type Type: String
         # @param TagSet: <p>资源组标签列表</p>
         # @type TagSet: Array
+        # @param ScheduleStrategy: <p>资源组调度策略</p>
+        # @type ScheduleStrategy: String
+        # @param GpuPackageEnabled: <p>是否限制GPU按比例申请资源</p>
+        # @type GpuPackageEnabled: Boolean
+        # @param EnableModels: <p>更多配置开启模块</p>
+        # @type EnableModels: Array
+        # @param SpecTemps: <p>规格模版</p>
+        # @type SpecTemps: Array
+        # @param PresetResourceSwitch: <p>预设资源开关：枚举值： CLOSE,GPU.TEMPLATE</p>
+        # @type PresetResourceSwitch: String
+        # @param IsCanModifyPreset: <p>是否可修改预设资源</p>
+        # @type IsCanModifyPreset: Boolean
+        # @param SupervisorUins: <p>资源组负责人</p>
+        # @type SupervisorUins: Array
+        # @param ResourceLendingScopes: <p>资源出借范围</p>
+        # @type ResourceLendingScopes: Array
+        # @param ReclaimPolicy: <p>源组回收策略，取值范围：unified-scheduling（统一调度）或 force-reclaim（强制回收）</p>
+        # @type ReclaimPolicy: String
+        # @param SpaceEditEnabled: <p>是否启用空间编辑, true-启用，false-禁用</p>
+        # @type SpaceEditEnabled: Boolean
+        # @param ScheduleStrategyMode: <p>调度策略模式</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+        # @type ScheduleStrategyMode: String
+        # @param ScheduleStrategyForm: <p>表单模式调度策略参数</p>
+        # @type ScheduleStrategyForm: :class:`Tencentcloud::Tione.v20211111.models.ScheduleStrategyForm`
 
-        attr_accessor :ResourceGroupId, :Name, :TiProjectId, :Type, :TagSet
+        attr_accessor :ResourceGroupId, :Name, :TiProjectId, :Type, :TagSet, :ScheduleStrategy, :GpuPackageEnabled, :EnableModels, :SpecTemps, :PresetResourceSwitch, :IsCanModifyPreset, :SupervisorUins, :ResourceLendingScopes, :ReclaimPolicy, :SpaceEditEnabled, :ScheduleStrategyMode, :ScheduleStrategyForm
 
-        def initialize(resourcegroupid=nil, name=nil, tiprojectid=nil, type=nil, tagset=nil)
+        def initialize(resourcegroupid=nil, name=nil, tiprojectid=nil, type=nil, tagset=nil, schedulestrategy=nil, gpupackageenabled=nil, enablemodels=nil, spectemps=nil, presetresourceswitch=nil, iscanmodifypreset=nil, supervisoruins=nil, resourcelendingscopes=nil, reclaimpolicy=nil, spaceeditenabled=nil, schedulestrategymode=nil, schedulestrategyform=nil)
           @ResourceGroupId = resourcegroupid
           @Name = name
           @TiProjectId = tiprojectid
           @Type = type
           @TagSet = tagset
+          @ScheduleStrategy = schedulestrategy
+          @GpuPackageEnabled = gpupackageenabled
+          @EnableModels = enablemodels
+          @SpecTemps = spectemps
+          @PresetResourceSwitch = presetresourceswitch
+          @IsCanModifyPreset = iscanmodifypreset
+          @SupervisorUins = supervisoruins
+          @ResourceLendingScopes = resourcelendingscopes
+          @ReclaimPolicy = reclaimpolicy
+          @SpaceEditEnabled = spaceeditenabled
+          @ScheduleStrategyMode = schedulestrategymode
+          @ScheduleStrategyForm = schedulestrategyform
         end
 
         def deserialize(params)
@@ -18115,6 +18820,28 @@ module TencentCloud
               tag_tmp.deserialize(i)
               @TagSet << tag_tmp
             end
+          end
+          @ScheduleStrategy = params['ScheduleStrategy']
+          @GpuPackageEnabled = params['GpuPackageEnabled']
+          @EnableModels = params['EnableModels']
+          unless params['SpecTemps'].nil?
+            @SpecTemps = []
+            params['SpecTemps'].each do |i|
+              spectemp_tmp = SpecTemp.new
+              spectemp_tmp.deserialize(i)
+              @SpecTemps << spectemp_tmp
+            end
+          end
+          @PresetResourceSwitch = params['PresetResourceSwitch']
+          @IsCanModifyPreset = params['IsCanModifyPreset']
+          @SupervisorUins = params['SupervisorUins']
+          @ResourceLendingScopes = params['ResourceLendingScopes']
+          @ReclaimPolicy = params['ReclaimPolicy']
+          @SpaceEditEnabled = params['SpaceEditEnabled']
+          @ScheduleStrategyMode = params['ScheduleStrategyMode']
+          unless params['ScheduleStrategyForm'].nil?
+            @ScheduleStrategyForm = ScheduleStrategyForm.new
+            @ScheduleStrategyForm.deserialize(params['ScheduleStrategyForm'])
           end
         end
       end
@@ -21438,6 +22165,26 @@ module TencentCloud
         end
       end
 
+      # 有权限的资源组
+      class PermissionResourceGroup < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 资源组id
+        # @type ResourceGroupId: String
+        # @param SpaceEditEnabled: 是否开启空间内编辑
+        # @type SpaceEditEnabled: Boolean
+
+        attr_accessor :ResourceGroupId, :SpaceEditEnabled
+
+        def initialize(resourcegroupid=nil, spaceeditenabled=nil)
+          @ResourceGroupId = resourcegroupid
+          @SpaceEditEnabled = spaceeditenabled
+        end
+
+        def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
+          @SpaceEditEnabled = params['SpaceEditEnabled']
+        end
+      end
+
       # 针对当前评测集、当前评测指标的某一条数据的打分详情
       class PipelineDetailedResults < TencentCloud::Common::AbstractModel
         # @param Score: 分数
@@ -21538,6 +22285,38 @@ module TencentCloud
             @PostProcessDetail.deserialize(params['PostProcessDetail'])
           end
           @IsDefault = params['IsDefault']
+        end
+      end
+
+      # 可用区信息
+      class Placement < TencentCloud::Common::AbstractModel
+        # @param Zone: <p>地域</p>
+        # @type Zone: String
+        # @param ProjectIdSet: <p>项目Id</p>
+        # @type ProjectIdSet: String
+        # @param HostIds: <p>主机Id</p>
+        # @type HostIds: Array
+        # @param HostIp: <p>主机ip</p>
+        # @type HostIp: String
+        # @param ProjectId: <p>项目Id</p>
+        # @type ProjectId: String
+
+        attr_accessor :Zone, :ProjectIdSet, :HostIds, :HostIp, :ProjectId
+
+        def initialize(zone=nil, projectidset=nil, hostids=nil, hostip=nil, projectid=nil)
+          @Zone = zone
+          @ProjectIdSet = projectidset
+          @HostIds = hostids
+          @HostIp = hostip
+          @ProjectId = projectid
+        end
+
+        def deserialize(params)
+          @Zone = params['Zone']
+          @ProjectIdSet = params['ProjectIdSet']
+          @HostIds = params['HostIds']
+          @HostIp = params['HostIp']
+          @ProjectId = params['ProjectId']
         end
       end
 
@@ -21888,6 +22667,37 @@ module TencentCloud
         def deserialize(params)
           @Result = params['Result']
           @Error = params['Error']
+        end
+      end
+
+      # CVM纳管前的预检查结果
+      class PrecheckResult < TencentCloud::Common::AbstractModel
+        # @param CVMInstanceId: <p>CVM节点ID</p>
+        # @type CVMInstanceId: String
+        # @param Valid: <p>是否能被纳管，为true时RejectedInfo为空，为false的时候需要展示RejectedInfo中的信息</p>
+        # @type Valid: Boolean
+        # @param RejectedInfo: <p>被拒绝纳管的原因</p>
+        # @type RejectedInfo: Array
+
+        attr_accessor :CVMInstanceId, :Valid, :RejectedInfo
+
+        def initialize(cvminstanceid=nil, valid=nil, rejectedinfo=nil)
+          @CVMInstanceId = cvminstanceid
+          @Valid = valid
+          @RejectedInfo = rejectedinfo
+        end
+
+        def deserialize(params)
+          @CVMInstanceId = params['CVMInstanceId']
+          @Valid = params['Valid']
+          unless params['RejectedInfo'].nil?
+            @RejectedInfo = []
+            params['RejectedInfo'].each do |i|
+              rejectedinfo_tmp = RejectedInfo.new
+              rejectedinfo_tmp.deserialize(i)
+              @RejectedInfo << rejectedinfo_tmp
+            end
+          end
         end
       end
 
@@ -22468,18 +23278,46 @@ module TencentCloud
         end
       end
 
+      # CVM节点被拒绝纳管的原因
+      class RejectedInfo < TencentCloud::Common::AbstractModel
+        # @param Code: CVM节点被拒绝纳管的原因类型
+        # @type Code: String
+        # @param Reason: CVM节点被拒绝纳管的具体原因信息
+        # @type Reason: String
+
+        attr_accessor :Code, :Reason
+
+        def initialize(code=nil, reason=nil)
+          @Code = code
+          @Reason = reason
+        end
+
+        def deserialize(params)
+          @Code = params['Code']
+          @Reason = params['Reason']
+        end
+      end
+
       # ReleaseBillingPostpaidSWInstances请求参数结构体
       class ReleaseBillingPostpaidSWInstancesRequest < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 资源组ID
+        # @type ResourceGroupId: String
+        # @param InstanceIds: 纳管节点列表
+        # @type InstanceIds: Array
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         # @type TiProjectId: String
 
-        attr_accessor :TiProjectId
+        attr_accessor :ResourceGroupId, :InstanceIds, :TiProjectId
 
-        def initialize(tiprojectid=nil)
+        def initialize(resourcegroupid=nil, instanceids=nil, tiprojectid=nil)
+          @ResourceGroupId = resourcegroupid
+          @InstanceIds = instanceids
           @TiProjectId = tiprojectid
         end
 
         def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
+          @InstanceIds = params['InstanceIds']
           @TiProjectId = params['TiProjectId']
         end
       end
@@ -22721,6 +23559,37 @@ module TencentCloud
         end
       end
 
+      # 资源组关联的工作空间信息
+      class ResourceGroupAttachedWorkspace < TencentCloud::Common::AbstractModel
+        # @param TiProjectId: <p>工作空间ID</p>
+        # @type TiProjectId: String
+        # @param TiProjectName: <p>工作空间名</p>
+        # @type TiProjectName: String
+        # @param RunningJobs: <p>资源组在当前工作空间下占用资源的任务列表</p>
+        # @type RunningJobs: Array
+
+        attr_accessor :TiProjectId, :TiProjectName, :RunningJobs
+
+        def initialize(tiprojectid=nil, tiprojectname=nil, runningjobs=nil)
+          @TiProjectId = tiprojectid
+          @TiProjectName = tiprojectname
+          @RunningJobs = runningjobs
+        end
+
+        def deserialize(params)
+          @TiProjectId = params['TiProjectId']
+          @TiProjectName = params['TiProjectName']
+          unless params['RunningJobs'].nil?
+            @RunningJobs = []
+            params['RunningJobs'].each do |i|
+              jobbrief_tmp = JobBrief.new
+              jobbrief_tmp.deserialize(i)
+              @RunningJobs << jobbrief_tmp
+            end
+          end
+        end
+      end
+
       # 工作空间绑定的资源组信息
       class ResourceGroupInWorkspace < TencentCloud::Common::AbstractModel
         # @param ResourceGroupId: <p>资源组ID</p>
@@ -22795,6 +23664,8 @@ module TencentCloud
         # @type SubUin: String
         # @param SubUinName: <p>子账号名称</p>
         # @type SubUinName: String
+        # @param InstanceSet: <p>资源组节点信息</p>
+        # @type InstanceSet: Array
         # @param Tags: <p>标签信息</p>
         # @type Tags: Array
         # @param WorkspaceBriefInfo: <p>工作空间信息</p>
@@ -22804,9 +23675,9 @@ module TencentCloud
         # @param Priority: <p>任务运行优先级 0-9（0 为最高），默认值为5</p>
         # @type Priority: Integer
 
-        attr_accessor :TaskType, :TaskId, :TaskName, :TaskInstanceId, :RunningSeconds, :TaskResourceInfos, :WaitingQueueIndex, :StartScheduleTime, :PendingSeconds, :Uin, :SubUin, :SubUinName, :Tags, :WorkspaceBriefInfo, :OriginalTaskId, :Priority
+        attr_accessor :TaskType, :TaskId, :TaskName, :TaskInstanceId, :RunningSeconds, :TaskResourceInfos, :WaitingQueueIndex, :StartScheduleTime, :PendingSeconds, :Uin, :SubUin, :SubUinName, :InstanceSet, :Tags, :WorkspaceBriefInfo, :OriginalTaskId, :Priority
 
-        def initialize(tasktype=nil, taskid=nil, taskname=nil, taskinstanceid=nil, runningseconds=nil, taskresourceinfos=nil, waitingqueueindex=nil, startscheduletime=nil, pendingseconds=nil, uin=nil, subuin=nil, subuinname=nil, tags=nil, workspacebriefinfo=nil, originaltaskid=nil, priority=nil)
+        def initialize(tasktype=nil, taskid=nil, taskname=nil, taskinstanceid=nil, runningseconds=nil, taskresourceinfos=nil, waitingqueueindex=nil, startscheduletime=nil, pendingseconds=nil, uin=nil, subuin=nil, subuinname=nil, instanceset=nil, tags=nil, workspacebriefinfo=nil, originaltaskid=nil, priority=nil)
           @TaskType = tasktype
           @TaskId = taskid
           @TaskName = taskname
@@ -22819,6 +23690,7 @@ module TencentCloud
           @Uin = uin
           @SubUin = subuin
           @SubUinName = subuinname
+          @InstanceSet = instanceset
           @Tags = tags
           @WorkspaceBriefInfo = workspacebriefinfo
           @OriginalTaskId = originaltaskid
@@ -22845,6 +23717,122 @@ module TencentCloud
           @Uin = params['Uin']
           @SubUin = params['SubUin']
           @SubUinName = params['SubUinName']
+          unless params['InstanceSet'].nil?
+            @InstanceSet = []
+            params['InstanceSet'].each do |i|
+              resourceinstanceinfo_tmp = ResourceInstanceInfo.new
+              resourceinstanceinfo_tmp.deserialize(i)
+              @InstanceSet << resourceinstanceinfo_tmp
+            end
+          end
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
+          unless params['WorkspaceBriefInfo'].nil?
+            @WorkspaceBriefInfo = WorkspaceBriefInfo.new
+            @WorkspaceBriefInfo.deserialize(params['WorkspaceBriefInfo'])
+          end
+          @OriginalTaskId = params['OriginalTaskId']
+          @Priority = params['Priority']
+        end
+      end
+
+      # 资源组运行中的任务信息
+      class ResourceGroupRunningJobInfo < TencentCloud::Common::AbstractModel
+        # @param TaskType: <p>任务类型</p>
+        # @type TaskType: String
+        # @param TaskId: <p>任务 ID</p>
+        # @type TaskId: String
+        # @param TaskName: <p>任务名称</p>
+        # @type TaskName: String
+        # @param TaskInstanceId: <p>任务运行实例ID</p>
+        # @type TaskInstanceId: String
+        # @param RunningSeconds: <p>占用资源的时长，单位秒</p>
+        # @type RunningSeconds: Integer
+        # @param TaskResourceInfos: <p>资源配置信息</p>
+        # @type TaskResourceInfos: Array
+        # @param Uin: <p>用户UIN</p>
+        # @type Uin: String
+        # @param SubUin: <p>子账号UIN</p>
+        # @type SubUin: String
+        # @param SubUinName: <p>子账号名称</p>
+        # @type SubUinName: String
+        # @param TaskGpuUtilizationAvg: <p>GPU平均利用率</p>
+        # @type TaskGpuUtilizationAvg: Integer
+        # @param TaskGpuUtilizationMax: <p>GPU最大利用率</p>
+        # @type TaskGpuUtilizationMax: Integer
+        # @param InstanceSet: <p>资源组节点信息</p>
+        # @type InstanceSet: Array
+        # @param CreateTime: <p>任务创建时间</p>
+        # @type CreateTime: String
+        # @param PodNames: <p>运行的pod的名称</p>
+        # @type PodNames: Array
+        # @param Tags: <p>标签信息</p>
+        # @type Tags: Array
+        # @param WorkspaceBriefInfo: <p>任务所在的工作空间信息</p>
+        # @type WorkspaceBriefInfo: :class:`Tencentcloud::Tione.v20211111.models.WorkspaceBriefInfo`
+        # @param OriginalTaskId: <p>源头任务ID</p>
+        # @type OriginalTaskId: String
+        # @param Priority: <p>任务运行优先级 0-9（0 为最高），默认值为5</p>
+        # @type Priority: Integer
+
+        attr_accessor :TaskType, :TaskId, :TaskName, :TaskInstanceId, :RunningSeconds, :TaskResourceInfos, :Uin, :SubUin, :SubUinName, :TaskGpuUtilizationAvg, :TaskGpuUtilizationMax, :InstanceSet, :CreateTime, :PodNames, :Tags, :WorkspaceBriefInfo, :OriginalTaskId, :Priority
+
+        def initialize(tasktype=nil, taskid=nil, taskname=nil, taskinstanceid=nil, runningseconds=nil, taskresourceinfos=nil, uin=nil, subuin=nil, subuinname=nil, taskgpuutilizationavg=nil, taskgpuutilizationmax=nil, instanceset=nil, createtime=nil, podnames=nil, tags=nil, workspacebriefinfo=nil, originaltaskid=nil, priority=nil)
+          @TaskType = tasktype
+          @TaskId = taskid
+          @TaskName = taskname
+          @TaskInstanceId = taskinstanceid
+          @RunningSeconds = runningseconds
+          @TaskResourceInfos = taskresourceinfos
+          @Uin = uin
+          @SubUin = subuin
+          @SubUinName = subuinname
+          @TaskGpuUtilizationAvg = taskgpuutilizationavg
+          @TaskGpuUtilizationMax = taskgpuutilizationmax
+          @InstanceSet = instanceset
+          @CreateTime = createtime
+          @PodNames = podnames
+          @Tags = tags
+          @WorkspaceBriefInfo = workspacebriefinfo
+          @OriginalTaskId = originaltaskid
+          @Priority = priority
+        end
+
+        def deserialize(params)
+          @TaskType = params['TaskType']
+          @TaskId = params['TaskId']
+          @TaskName = params['TaskName']
+          @TaskInstanceId = params['TaskInstanceId']
+          @RunningSeconds = params['RunningSeconds']
+          unless params['TaskResourceInfos'].nil?
+            @TaskResourceInfos = []
+            params['TaskResourceInfos'].each do |i|
+              taskresourceinfo_tmp = TaskResourceInfo.new
+              taskresourceinfo_tmp.deserialize(i)
+              @TaskResourceInfos << taskresourceinfo_tmp
+            end
+          end
+          @Uin = params['Uin']
+          @SubUin = params['SubUin']
+          @SubUinName = params['SubUinName']
+          @TaskGpuUtilizationAvg = params['TaskGpuUtilizationAvg']
+          @TaskGpuUtilizationMax = params['TaskGpuUtilizationMax']
+          unless params['InstanceSet'].nil?
+            @InstanceSet = []
+            params['InstanceSet'].each do |i|
+              resourceinstanceinfo_tmp = ResourceInstanceInfo.new
+              resourceinstanceinfo_tmp.deserialize(i)
+              @InstanceSet << resourceinstanceinfo_tmp
+            end
+          end
+          @CreateTime = params['CreateTime']
+          @PodNames = params['PodNames']
           unless params['Tags'].nil?
             @Tags = []
             params['Tags'].each do |i|
@@ -22927,6 +23915,26 @@ module TencentCloud
           @RootDisk = params['RootDisk']
           @DataDisk = params['DataDisk']
           @Rdma = params['Rdma']
+        end
+      end
+
+      # 资源组节点信息
+      class ResourceInstanceInfo < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>资源组节点ID</p>
+        # @type InstanceId: String
+        # @param InstanceName: <p>资源组节点名称</p>
+        # @type InstanceName: String
+
+        attr_accessor :InstanceId, :InstanceName
+
+        def initialize(instanceid=nil, instancename=nil)
+          @InstanceId = instanceid
+          @InstanceName = instancename
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @InstanceName = params['InstanceName']
         end
       end
 
@@ -23299,6 +24307,34 @@ module TencentCloud
             @ResourceReservationConfig = ResourceReservationConfig.new
             @ResourceReservationConfig.deserialize(params['ResourceReservationConfig'])
           end
+        end
+      end
+
+      # 表单模式调度策略参数
+      class ScheduleStrategyForm < TencentCloud::Common::AbstractModel
+        # @param DefaultPriority: <p>默认优先级 0-9</p>
+        # @type DefaultPriority: Integer
+        # @param QueuePolicy: <p>排队策略</p>
+        # @type QueuePolicy: String
+        # @param DisablePreempt: <p>是否禁用抢占</p>
+        # @type DisablePreempt: Boolean
+        # @param PreemptiveTaskTypes: <p>可被抢占的任务类型</p>
+        # @type PreemptiveTaskTypes: Array
+
+        attr_accessor :DefaultPriority, :QueuePolicy, :DisablePreempt, :PreemptiveTaskTypes
+
+        def initialize(defaultpriority=nil, queuepolicy=nil, disablepreempt=nil, preemptivetasktypes=nil)
+          @DefaultPriority = defaultpriority
+          @QueuePolicy = queuepolicy
+          @DisablePreempt = disablepreempt
+          @PreemptiveTaskTypes = preemptivetasktypes
+        end
+
+        def deserialize(params)
+          @DefaultPriority = params['DefaultPriority']
+          @QueuePolicy = params['QueuePolicy']
+          @DisablePreempt = params['DisablePreempt']
+          @PreemptiveTaskTypes = params['PreemptiveTaskTypes']
         end
       end
 
@@ -24645,13 +25681,45 @@ module TencentCloud
         # @param GpuType: <p>GPU类型</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type GpuType: String
+        # @param Pid: <p>计费项pid</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Pid: String
         # @param CategoryId: <p>计费项CategoryId</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CategoryId: String
+        # @param Cpu: <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Cpu: Integer
+        # @param Memory: <p>内存；单位为1MB</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Memory: Integer
+        # @param Gpu: <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Gpu: Integer
+        # @param GpuMemory: <p>显存；单位为1/100GB，比如100代表1GB</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type GpuMemory: Integer
+        # @param CVMInstanceType: <p>cvm类型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CVMInstanceType: String
+        # @param QuotaAllowed: <p>是否被配额限制</p>
+        # @type QuotaAllowed: Boolean
+        # @param InstanceFamily: <p>CVM机型实例族</p>
+        # @type InstanceFamily: String
+        # @param LocalDiskTypeList: <p>本地磁盘信息</p>
+        # @type LocalDiskTypeList: Array
+        # @param Quota: <p>规格对应的额度(非精确)</p>
+        # @type Quota: Integer
+        # @param SupportedClusterList: <p>支持的集群队列列表</p>
+        # @type SupportedClusterList: Array
+        # @param AvailableZones: <p>可供货的可用区列表</p>
+        # @type AvailableZones: Array
+        # @param SoldOutReason: <p>售罄原因</p>
+        # @type SoldOutReason: String
 
-        attr_accessor :SpecId, :SpecName, :SpecAlias, :Available, :AvailableRegion, :SpecFeatures, :SpecType, :GpuType, :CategoryId
+        attr_accessor :SpecId, :SpecName, :SpecAlias, :Available, :AvailableRegion, :SpecFeatures, :SpecType, :GpuType, :Pid, :CategoryId, :Cpu, :Memory, :Gpu, :GpuMemory, :CVMInstanceType, :QuotaAllowed, :InstanceFamily, :LocalDiskTypeList, :Quota, :SupportedClusterList, :AvailableZones, :SoldOutReason
 
-        def initialize(specid=nil, specname=nil, specalias=nil, available=nil, availableregion=nil, specfeatures=nil, spectype=nil, gputype=nil, categoryid=nil)
+        def initialize(specid=nil, specname=nil, specalias=nil, available=nil, availableregion=nil, specfeatures=nil, spectype=nil, gputype=nil, pid=nil, categoryid=nil, cpu=nil, memory=nil, gpu=nil, gpumemory=nil, cvminstancetype=nil, quotaallowed=nil, instancefamily=nil, localdisktypelist=nil, quota=nil, supportedclusterlist=nil, availablezones=nil, soldoutreason=nil)
           @SpecId = specid
           @SpecName = specname
           @SpecAlias = specalias
@@ -24660,7 +25728,20 @@ module TencentCloud
           @SpecFeatures = specfeatures
           @SpecType = spectype
           @GpuType = gputype
+          @Pid = pid
           @CategoryId = categoryid
+          @Cpu = cpu
+          @Memory = memory
+          @Gpu = gpu
+          @GpuMemory = gpumemory
+          @CVMInstanceType = cvminstancetype
+          @QuotaAllowed = quotaallowed
+          @InstanceFamily = instancefamily
+          @LocalDiskTypeList = localdisktypelist
+          @Quota = quota
+          @SupportedClusterList = supportedclusterlist
+          @AvailableZones = availablezones
+          @SoldOutReason = soldoutreason
         end
 
         def deserialize(params)
@@ -24672,7 +25753,41 @@ module TencentCloud
           @SpecFeatures = params['SpecFeatures']
           @SpecType = params['SpecType']
           @GpuType = params['GpuType']
+          @Pid = params['Pid']
           @CategoryId = params['CategoryId']
+          @Cpu = params['Cpu']
+          @Memory = params['Memory']
+          @Gpu = params['Gpu']
+          @GpuMemory = params['GpuMemory']
+          @CVMInstanceType = params['CVMInstanceType']
+          @QuotaAllowed = params['QuotaAllowed']
+          @InstanceFamily = params['InstanceFamily']
+          unless params['LocalDiskTypeList'].nil?
+            @LocalDiskTypeList = []
+            params['LocalDiskTypeList'].each do |i|
+              localdisktype_tmp = LocalDiskType.new
+              localdisktype_tmp.deserialize(i)
+              @LocalDiskTypeList << localdisktype_tmp
+            end
+          end
+          @Quota = params['Quota']
+          unless params['SupportedClusterList'].nil?
+            @SupportedClusterList = []
+            params['SupportedClusterList'].each do |i|
+              clusterroominfo_tmp = ClusterRoomInfo.new
+              clusterroominfo_tmp.deserialize(i)
+              @SupportedClusterList << clusterroominfo_tmp
+            end
+          end
+          unless params['AvailableZones'].nil?
+            @AvailableZones = []
+            params['AvailableZones'].each do |i|
+              zoneinfo_tmp = ZoneInfo.new
+              zoneinfo_tmp.deserialize(i)
+              @AvailableZones << zoneinfo_tmp
+            end
+          end
+          @SoldOutReason = params['SoldOutReason']
         end
       end
 
@@ -24704,6 +25819,47 @@ module TencentCloud
         end
       end
 
+      # 规格模版
+      class SpecTemp < TencentCloud::Common::AbstractModel
+        # @param Name: 规格模版名称
+        # @type Name: String
+        # @param Cpu: 默认取值1.0，范围0.0-10000.0，步长为0.1
+        # @type Cpu: Float
+        # @param Memory: 单位G，默认取值1.00，范围0.25-1024000.00，步长为0.25
+        # @type Memory: Float
+        # @param Id: 规格模版id，新增可不传，修改必传
+        # @type Id: String
+        # @param GpuType: 卡型号
+        # @type GpuType: String
+        # @param Gpu: 默认取值0.0，范围0.0-1025，步长为0.1（取值在0-1之间时）和1（取值大于等于1时）
+        # @type Gpu: Float
+        # @param Available: 规格模版是否资源充足
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Available: Boolean
+
+        attr_accessor :Name, :Cpu, :Memory, :Id, :GpuType, :Gpu, :Available
+
+        def initialize(name=nil, cpu=nil, memory=nil, id=nil, gputype=nil, gpu=nil, available=nil)
+          @Name = name
+          @Cpu = cpu
+          @Memory = memory
+          @Id = id
+          @GpuType = gputype
+          @Gpu = gpu
+          @Available = available
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Cpu = params['Cpu']
+          @Memory = params['Memory']
+          @Id = params['Id']
+          @GpuType = params['GpuType']
+          @Gpu = params['Gpu']
+          @Available = params['Available']
+        end
+      end
+
       # 计费项询价单元
       class SpecUnit < TencentCloud::Common::AbstractModel
         # @param SpecName: 计费项名称
@@ -24721,6 +25877,112 @@ module TencentCloud
         def deserialize(params)
           @SpecName = params['SpecName']
           @SpecCount = params['SpecCount']
+        end
+      end
+
+      # 竞价实例购买选项
+      class SpotOptions < TencentCloud::Common::AbstractModel
+        # @param MaxPrice: 最高价格
+        # @type MaxPrice: String
+        # @param SpotInstanceType: 竞价类型
+        # @type SpotInstanceType: String
+
+        attr_accessor :MaxPrice, :SpotInstanceType
+
+        def initialize(maxprice=nil, spotinstancetype=nil)
+          @MaxPrice = maxprice
+          @SpotInstanceType = spotinstancetype
+        end
+
+        def deserialize(params)
+          @MaxPrice = params['MaxPrice']
+          @SpotInstanceType = params['SpotInstanceType']
+        end
+      end
+
+      # 竞价类型节点购买参数
+      class SpotPaidNode < TencentCloud::Common::AbstractModel
+        # @param InstanceChargeType: <p>计费类型, 竞价默认写SPOTPAID</p>
+        # @type InstanceChargeType: String
+        # @param Placement: <p>实例所属可用区</p>
+        # @type Placement: :class:`Tencentcloud::Tione.v20211111.models.Placement`
+        # @param InstanceType: <p>实例机型, S5.LARGE4</p>
+        # @type InstanceType: String
+        # @param SystemDisk: <p>实例系统盘配置信息</p>
+        # @type SystemDisk: :class:`Tencentcloud::Tione.v20211111.models.SystemDisk`
+        # @param DataDisks: <p>实例数据盘配置信息</p>
+        # @type DataDisks: Array
+        # @param VirtualPrivateCloud: <p>私有网络相关信息配置</p>
+        # @type VirtualPrivateCloud: :class:`Tencentcloud::Tione.v20211111.models.VirtualPrivateCloud`
+        # @param InternetAccessible: <p>网络带宽相关信息配置</p>
+        # @type InternetAccessible: :class:`Tencentcloud::Tione.v20211111.models.InternetAccessible`
+        # @param InstanceCount: <p>购买实例数量</p>
+        # @type InstanceCount: Integer
+        # @param InstanceMarketOptions: <p>实例计费参数</p>
+        # @type InstanceMarketOptions: :class:`Tencentcloud::Tione.v20211111.models.InstanceMarketOptions`
+        # @param HpcClusterId: <p>高性能计算集群ID</p>
+        # @type HpcClusterId: String
+        # @param SecurityGroupIds: <p>实例所属安全组</p>
+        # @type SecurityGroupIds: Array
+        # @param AutoRenew: <p>是否自动续买</p>
+        # @type AutoRenew: Boolean
+        # @param InstanceName: <p>实例名称模板</p>
+        # @type InstanceName: String
+
+        attr_accessor :InstanceChargeType, :Placement, :InstanceType, :SystemDisk, :DataDisks, :VirtualPrivateCloud, :InternetAccessible, :InstanceCount, :InstanceMarketOptions, :HpcClusterId, :SecurityGroupIds, :AutoRenew, :InstanceName
+
+        def initialize(instancechargetype=nil, placement=nil, instancetype=nil, systemdisk=nil, datadisks=nil, virtualprivatecloud=nil, internetaccessible=nil, instancecount=nil, instancemarketoptions=nil, hpcclusterid=nil, securitygroupids=nil, autorenew=nil, instancename=nil)
+          @InstanceChargeType = instancechargetype
+          @Placement = placement
+          @InstanceType = instancetype
+          @SystemDisk = systemdisk
+          @DataDisks = datadisks
+          @VirtualPrivateCloud = virtualprivatecloud
+          @InternetAccessible = internetaccessible
+          @InstanceCount = instancecount
+          @InstanceMarketOptions = instancemarketoptions
+          @HpcClusterId = hpcclusterid
+          @SecurityGroupIds = securitygroupids
+          @AutoRenew = autorenew
+          @InstanceName = instancename
+        end
+
+        def deserialize(params)
+          @InstanceChargeType = params['InstanceChargeType']
+          unless params['Placement'].nil?
+            @Placement = Placement.new
+            @Placement.deserialize(params['Placement'])
+          end
+          @InstanceType = params['InstanceType']
+          unless params['SystemDisk'].nil?
+            @SystemDisk = SystemDisk.new
+            @SystemDisk.deserialize(params['SystemDisk'])
+          end
+          unless params['DataDisks'].nil?
+            @DataDisks = []
+            params['DataDisks'].each do |i|
+              datadisk_tmp = DataDisk.new
+              datadisk_tmp.deserialize(i)
+              @DataDisks << datadisk_tmp
+            end
+          end
+          unless params['VirtualPrivateCloud'].nil?
+            @VirtualPrivateCloud = VirtualPrivateCloud.new
+            @VirtualPrivateCloud.deserialize(params['VirtualPrivateCloud'])
+          end
+          unless params['InternetAccessible'].nil?
+            @InternetAccessible = InternetAccessible.new
+            @InternetAccessible.deserialize(params['InternetAccessible'])
+          end
+          @InstanceCount = params['InstanceCount']
+          unless params['InstanceMarketOptions'].nil?
+            @InstanceMarketOptions = InstanceMarketOptions.new
+            @InstanceMarketOptions.deserialize(params['InstanceMarketOptions'])
+          end
+          @HpcClusterId = params['HpcClusterId']
+          @SecurityGroupIds = params['SecurityGroupIds']
+          @AutoRenew = params['AutoRenew']
+          @InstanceName = params['InstanceName']
         end
       end
 
@@ -25692,6 +26954,38 @@ module TencentCloud
           end
           @UpdateTime = params['UpdateTime']
           @CreateTime = params['CreateTime']
+        end
+      end
+
+      # 系统盘信息
+      class SystemDisk < TencentCloud::Common::AbstractModel
+        # @param DiskSize: 云硬盘大小
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DiskSize: Integer
+        # @param DiskType: 云硬盘类型
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DiskType: String
+        # @param DiskId: 云硬盘ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DiskId: String
+        # @param CdcId: 所属的独享集群ID
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CdcId: String
+
+        attr_accessor :DiskSize, :DiskType, :DiskId, :CdcId
+
+        def initialize(disksize=nil, disktype=nil, diskid=nil, cdcid=nil)
+          @DiskSize = disksize
+          @DiskType = disktype
+          @DiskId = diskid
+          @CdcId = cdcid
+        end
+
+        def deserialize(params)
+          @DiskSize = params['DiskSize']
+          @DiskType = params['DiskType']
+          @DiskId = params['DiskId']
+          @CdcId = params['CdcId']
         end
       end
 
@@ -26790,6 +28084,75 @@ module TencentCloud
         end
       end
 
+      # 预付费纳管节点VPC信息
+      class VPCInfo < TencentCloud::Common::AbstractModel
+        # @param VpcId: vpc id
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VpcId: String
+        # @param SubnetId: subnet id
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubnetId: String
+        # @param PrivateIpAddresses: 内网IP地址
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PrivateIpAddresses: Array
+        # @param AsVpcGateway: 是否作为VPC网关
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AsVpcGateway: Boolean
+        # @param Ipv6AddressCount: ip v6地址数
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Ipv6AddressCount: Integer
+
+        attr_accessor :VpcId, :SubnetId, :PrivateIpAddresses, :AsVpcGateway, :Ipv6AddressCount
+
+        def initialize(vpcid=nil, subnetid=nil, privateipaddresses=nil, asvpcgateway=nil, ipv6addresscount=nil)
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @PrivateIpAddresses = privateipaddresses
+          @AsVpcGateway = asvpcgateway
+          @Ipv6AddressCount = ipv6addresscount
+        end
+
+        def deserialize(params)
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @PrivateIpAddresses = params['PrivateIpAddresses']
+          @AsVpcGateway = params['AsVpcGateway']
+          @Ipv6AddressCount = params['Ipv6AddressCount']
+        end
+      end
+
+      # 私有网络相关信息配置
+      class VirtualPrivateCloud < TencentCloud::Common::AbstractModel
+        # @param VpcId: <p>vpcid</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>子网id</p>
+        # @type SubnetId: String
+        # @param AsVpcGateway: <p>是否是VpcGateway</p>
+        # @type AsVpcGateway: Boolean
+        # @param PrivateIpAddresses: <p>ip</p>
+        # @type PrivateIpAddresses: Array
+        # @param Ipv6AddressCount: <p>0</p>
+        # @type Ipv6AddressCount: Integer
+
+        attr_accessor :VpcId, :SubnetId, :AsVpcGateway, :PrivateIpAddresses, :Ipv6AddressCount
+
+        def initialize(vpcid=nil, subnetid=nil, asvpcgateway=nil, privateipaddresses=nil, ipv6addresscount=nil)
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @AsVpcGateway = asvpcgateway
+          @PrivateIpAddresses = privateipaddresses
+          @Ipv6AddressCount = ipv6addresscount
+        end
+
+        def deserialize(params)
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @AsVpcGateway = params['AsVpcGateway']
+          @PrivateIpAddresses = params['PrivateIpAddresses']
+          @Ipv6AddressCount = params['Ipv6AddressCount']
+        end
+      end
+
       # 外部挂载信息
       class VolumeMount < TencentCloud::Common::AbstractModel
         # @param CFSConfig: <p>cfs的配置信息</p>
@@ -27161,6 +28524,26 @@ module TencentCloud
           @Region = params['Region']
           @ResourceTaskType = params['ResourceTaskType']
           @ResourceGroupId = params['ResourceGroupId']
+        end
+      end
+
+      # 可用区基础信息
+      class ZoneInfo < TencentCloud::Common::AbstractModel
+        # @param Zone: <p>可用区名</p>
+        # @type Zone: String
+        # @param ZoneId: <p>可用区ID</p>
+        # @type ZoneId: Integer
+
+        attr_accessor :Zone, :ZoneId
+
+        def initialize(zone=nil, zoneid=nil)
+          @Zone = zone
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @Zone = params['Zone']
+          @ZoneId = params['ZoneId']
         end
       end
 

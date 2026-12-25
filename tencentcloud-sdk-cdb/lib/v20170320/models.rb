@@ -154,19 +154,19 @@ module TencentCloud
 
       # 实例地址信息
       class AddressInfo < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 地址的资源id标识。
+        # @param ResourceId: <p>地址的资源id标识。</p>
         # @type ResourceId: String
-        # @param UniqVpcId: 地址所在的vpc。
+        # @param UniqVpcId: <p>地址所在的vpc。</p>
         # @type UniqVpcId: String
-        # @param UniqSubnetId: 地址所在的子网。
+        # @param UniqSubnetId: <p>地址所在的子网。</p>
         # @type UniqSubnetId: String
-        # @param Vip: 地址的vip。
+        # @param Vip: <p>地址的vip。</p>
         # @type Vip: String
-        # @param VPort: 地址的端口。
+        # @param VPort: <p>地址的端口。</p>
         # @type VPort: Integer
-        # @param WanDomain: 外网地址域名。
+        # @param WanDomain: <p>外网地址域名。</p>
         # @type WanDomain: String
-        # @param WanPort: 外网地址端口。
+        # @param WanPort: <p>外网地址端口。</p>
         # @type WanPort: Integer
 
         attr_accessor :ResourceId, :UniqVpcId, :UniqSubnetId, :Vip, :VPort, :WanDomain, :WanPort
@@ -13642,53 +13642,53 @@ module TencentCloud
 
       # RO实例的详细信息
       class RoInstanceInfo < TencentCloud::Common::AbstractModel
-        # @param MasterInstanceId: RO组对应的主实例的ID
+        # @param MasterInstanceId: <p>RO组对应的主实例的ID</p>
         # @type MasterInstanceId: String
-        # @param RoStatus: RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+        # @param RoStatus: <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
         # @type RoStatus: String
-        # @param OfflineTime: RO实例在RO组内上一次下线的时间
+        # @param OfflineTime: <p>RO实例在RO组内上一次下线的时间</p>
         # @type OfflineTime: String
-        # @param Weight: RO实例在RO组内的权重
+        # @param Weight: <p>RO实例在RO组内的权重</p>
         # @type Weight: Integer
-        # @param Region: RO实例所在区域名称，如ap-shanghai
+        # @param Region: <p>RO实例所在区域名称，如ap-shanghai</p>
         # @type Region: String
-        # @param Zone: RO可用区的正式名称，如 ap-shanghai-2
+        # @param Zone: <p>RO可用区的正式名称，如 ap-shanghai-2</p>
         # @type Zone: String
-        # @param InstanceId: RO实例ID，格式如：cdbro-c1nl9rpv
+        # @param InstanceId: <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
         # @type InstanceId: String
-        # @param Status: RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+        # @param Status: <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
         # @type Status: Integer
-        # @param InstanceType: 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+        # @param InstanceType: <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
         # @type InstanceType: Integer
-        # @param InstanceName: RO实例名称
+        # @param InstanceName: <p>RO实例名称</p>
         # @type InstanceName: String
-        # @param HourFeeStatus: 按量计费状态，可能的取值：1-正常，2-欠费
+        # @param HourFeeStatus: <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
         # @type HourFeeStatus: Integer
-        # @param TaskStatus: RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+        # @param TaskStatus: <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
         # @type TaskStatus: Integer
-        # @param Memory: RO实例内存大小，单位：MB
+        # @param Memory: <p>RO实例内存大小，单位：MB</p>
         # @type Memory: Integer
-        # @param Volume: RO实例硬盘大小，单位：GB
+        # @param Volume: <p>RO实例硬盘大小，单位：GB</p>
         # @type Volume: Integer
-        # @param Qps: 每次查询数量
+        # @param Qps: <p>每次查询数量</p>
         # @type Qps: Integer
-        # @param Vip: RO实例的内网IP地址
+        # @param Vip: <p>RO实例的内网IP地址</p>
         # @type Vip: String
-        # @param Vport: RO实例访问端口
+        # @param Vport: <p>RO实例访问端口</p>
         # @type Vport: Integer
-        # @param VpcId: RO实例所在私有网络ID
+        # @param VpcId: <p>RO实例所在私有网络ID</p>
         # @type VpcId: Integer
-        # @param SubnetId: RO实例所在私有网络子网ID
+        # @param SubnetId: <p>RO实例所在私有网络子网ID</p>
         # @type SubnetId: Integer
-        # @param DeviceType: RO实例规格描述，目前可取值 CUSTOM
+        # @param DeviceType: <p>RO实例规格描述，目前可取值 CUSTOM</p>
         # @type DeviceType: String
-        # @param EngineVersion: RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+        # @param EngineVersion: <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
         # @type EngineVersion: String
-        # @param DeadlineTime: RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+        # @param DeadlineTime: <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
         # @type DeadlineTime: String
-        # @param PayType: RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+        # @param PayType: <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
         # @type PayType: Integer
-        # @param ReplicationStatus: RO延迟复制状态。
+        # @param ReplicationStatus: <p>RO延迟复制状态。</p>
         # @type ReplicationStatus: String
 
         attr_accessor :MasterInstanceId, :RoStatus, :OfflineTime, :Weight, :Region, :Zone, :InstanceId, :Status, :InstanceType, :InstanceName, :HourFeeStatus, :TaskStatus, :Memory, :Volume, :Qps, :Vip, :Vport, :VpcId, :SubnetId, :DeviceType, :EngineVersion, :DeadlineTime, :PayType, :ReplicationStatus
@@ -13750,15 +13750,15 @@ module TencentCloud
 
       # 只读vip信息
       class RoVipInfo < TencentCloud::Common::AbstractModel
-        # @param RoVipStatus: 只读vip状态
+        # @param RoVipStatus: <p>只读vip状态</p>
         # @type RoVipStatus: Integer
-        # @param RoSubnetId: 只读vip的子网
+        # @param RoSubnetId: <p>只读vip的子网</p>
         # @type RoSubnetId: Integer
-        # @param RoVpcId: 只读vip的私有网络
+        # @param RoVpcId: <p>只读vip的私有网络</p>
         # @type RoVpcId: Integer
-        # @param RoVport: 只读vip的端口号
+        # @param RoVport: <p>只读vip的端口号</p>
         # @type RoVport: Integer
-        # @param RoVip: 只读vip
+        # @param RoVip: <p>只读vip</p>
         # @type RoVip: String
 
         attr_accessor :RoVipStatus, :RoSubnetId, :RoVpcId, :RoVport, :RoVip

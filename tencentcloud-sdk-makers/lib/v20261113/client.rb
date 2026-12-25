@@ -437,6 +437,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除平台请求中间件
+
+        # @param request: Request instance for DeletePlatformMiddleware.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DeletePlatformMiddlewareRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DeletePlatformMiddlewareResponse`
+        def DeletePlatformMiddleware(request)
+          body = send_request('DeletePlatformMiddleware', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeletePlatformMiddlewareResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除项目。进行中的构建会阻止删除。
 
         # @param request: Request instance for DeleteProject.
@@ -965,6 +989,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询平台请求中间件。
+
+        # @param request: Request instance for DescribePlatformMiddleware.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareResponse`
+        def DescribePlatformMiddleware(request)
+          body = send_request('DescribePlatformMiddleware', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePlatformMiddlewareResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询平台中间件上传Token。
+
+        # @param request: Request instance for DescribePlatformMiddlewareToken.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareTokenRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareTokenResponse`
+        def DescribePlatformMiddlewareToken(request)
+          body = send_request('DescribePlatformMiddlewareToken', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePlatformMiddlewareTokenResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
 
         # @param request: Request instance for DescribeProjectDatabases.
@@ -1239,6 +1311,37 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyEventSubscriptionsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改平台请求中间件。
+        # 此接口无法直接上传文件或上传代码内容，正确步骤如下：
+
+        # 1. 先使用DescribePlatformMiddlewareToken查询腾讯云COS临时秘钥
+        # 2. 使用第一步的临时秘钥将中间件内容传至平台COS桶。
+        # 3. 调用此接口传入DescribePlatformMiddlewareToken返回的SourceKey和FileName。
+
+        # 否则此接口会报错。
+
+        # @param request: Request instance for ModifyPlatformMiddleware.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ModifyPlatformMiddlewareRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ModifyPlatformMiddlewareResponse`
+        def ModifyPlatformMiddleware(request)
+          body = send_request('ModifyPlatformMiddleware', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyPlatformMiddlewareResponse.new
             model.deserialize(response['Response'])
             model
           else

@@ -269,6 +269,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 获取成员认证信息
+
+        # @param request: Request instance for GetConsortiumMemberAuthData.
+        # @type request: :class:`Tencentcloud::tbaas::V20180416::GetConsortiumMemberAuthDataRequest`
+        # @rtype: :class:`Tencentcloud::tbaas::V20180416::GetConsortiumMemberAuthDataResponse`
+        def GetConsortiumMemberAuthData(request)
+          body = send_request('GetConsortiumMemberAuthData', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = GetConsortiumMemberAuthDataResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # Invoke异步调用结果查询
 
         # @param request: Request instance for GetInvokeTx.
@@ -327,6 +351,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = GetTransactionDetailForUserResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 邀请成员加入联盟
+
+        # @param request: Request instance for InviteConsortiumMember.
+        # @type request: :class:`Tencentcloud::tbaas::V20180416::InviteConsortiumMemberRequest`
+        # @rtype: :class:`Tencentcloud::tbaas::V20180416::InviteConsortiumMemberResponse`
+        def InviteConsortiumMember(request)
+          body = send_request('InviteConsortiumMember', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = InviteConsortiumMemberResponse.new
             model.deserialize(response['Response'])
             model
           else

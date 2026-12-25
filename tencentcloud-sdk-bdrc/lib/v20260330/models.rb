@@ -2013,50 +2013,54 @@ module TencentCloud
 
       # 创建cvm参数
       class CreateInstanceModel < TencentCloud::Common::AbstractModel
-        # @param SourceInstanceId: 源CVM ID
+        # @param SourceInstanceId: <p>源CVM ID</p>
         # @type SourceInstanceId: String
-        # @param InstanceChargeType: 实例计费模式
+        # @param InstanceChargeType: <p>实例计费模式</p>
         # @type InstanceChargeType: String
-        # @param Placement: 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+        # @param Placement: <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
         # @type Placement: :class:`Tencentcloud::Bdrc.v20260330.models.Placement`
-        # @param ImageId: 镜像ID
+        # @param ImageId: <p>镜像ID</p>
         # @type ImageId: String
-        # @param SystemDisk: 指定系统盘规格
+        # @param SystemDisk: <p>指定系统盘规格</p>
         # @type SystemDisk: :class:`Tencentcloud::Bdrc.v20260330.models.DiskModel`
-        # @param InstanceChargePrepaid: 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+        # @param InstanceChargePrepaid: <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
         # @type InstanceChargePrepaid: :class:`Tencentcloud::Bdrc.v20260330.models.InstanceChargePrepaid`
-        # @param InstanceType: 实例类型
+        # @param InstanceType: <p>实例类型</p>
         # @type InstanceType: String
-        # @param DataDisks: 指定数据盘规格列表
+        # @param DataDisks: <p>指定数据盘规格列表</p>
         # @type DataDisks: Array
-        # @param VirtualPrivateCloud: 私有网络相关信息配置
+        # @param VirtualPrivateCloud: <p>私有网络相关信息配置</p>
         # @type VirtualPrivateCloud: :class:`Tencentcloud::Bdrc.v20260330.models.VirtualPrivateCloud`
-        # @param InternetAccessible: 公网带宽相关信息设置
+        # @param InternetAccessible: <p>公网带宽相关信息设置</p>
         # @type InternetAccessible: :class:`Tencentcloud::Bdrc.v20260330.models.InternetAccessible`
-        # @param InstanceName: 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+        # @param InstanceName: <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
         # @type InstanceName: String
-        # @param LoginSettings: 实例登录设置
+        # @param LoginSettings: <p>实例登录设置</p>
         # @type LoginSettings: :class:`Tencentcloud::Bdrc.v20260330.models.LoginSettings`
-        # @param EnhancedService: 增强服务配置
+        # @param EnhancedService: <p>增强服务配置</p>
         # @type EnhancedService: :class:`Tencentcloud::Bdrc.v20260330.models.EnhancedService`
-        # @param SpotPrice: 竞价实例最高出价
+        # @param SpotPrice: <p>竞价实例最高出价</p>
         # @type SpotPrice: String
-        # @param HostName: 实例主机名
+        # @param HostName: <p>实例主机名</p>
         # @type HostName: String
-        # @param UserData: 提供给实例使用的用户数据
+        # @param UserData: <p>提供给实例使用的用户数据</p>
         # @type UserData: String
-        # @param DisasterRecoverGroupIds: 放置群组ID
+        # @param DisasterRecoverGroupIds: <p>放置群组ID</p>
         # @type DisasterRecoverGroupIds: Array
-        # @param StoppedMode: 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+        # @param StoppedMode: <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
         # @type StoppedMode: String
-        # @param CopyPairId: 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+        # @param CopyPairId: <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
         # @type CopyPairId: String
-        # @param RecoveryTime: 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+        # @param RecoveryTime: <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
         # @type RecoveryTime: String
+        # @param DiskKmsInfos: <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+        # @type DiskKmsInfos: Array
+        # @param SecurityGroupIds: <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+        # @type SecurityGroupIds: Array
 
-        attr_accessor :SourceInstanceId, :InstanceChargeType, :Placement, :ImageId, :SystemDisk, :InstanceChargePrepaid, :InstanceType, :DataDisks, :VirtualPrivateCloud, :InternetAccessible, :InstanceName, :LoginSettings, :EnhancedService, :SpotPrice, :HostName, :UserData, :DisasterRecoverGroupIds, :StoppedMode, :CopyPairId, :RecoveryTime
+        attr_accessor :SourceInstanceId, :InstanceChargeType, :Placement, :ImageId, :SystemDisk, :InstanceChargePrepaid, :InstanceType, :DataDisks, :VirtualPrivateCloud, :InternetAccessible, :InstanceName, :LoginSettings, :EnhancedService, :SpotPrice, :HostName, :UserData, :DisasterRecoverGroupIds, :StoppedMode, :CopyPairId, :RecoveryTime, :DiskKmsInfos, :SecurityGroupIds
 
-        def initialize(sourceinstanceid=nil, instancechargetype=nil, placement=nil, imageid=nil, systemdisk=nil, instancechargeprepaid=nil, instancetype=nil, datadisks=nil, virtualprivatecloud=nil, internetaccessible=nil, instancename=nil, loginsettings=nil, enhancedservice=nil, spotprice=nil, hostname=nil, userdata=nil, disasterrecovergroupids=nil, stoppedmode=nil, copypairid=nil, recoverytime=nil)
+        def initialize(sourceinstanceid=nil, instancechargetype=nil, placement=nil, imageid=nil, systemdisk=nil, instancechargeprepaid=nil, instancetype=nil, datadisks=nil, virtualprivatecloud=nil, internetaccessible=nil, instancename=nil, loginsettings=nil, enhancedservice=nil, spotprice=nil, hostname=nil, userdata=nil, disasterrecovergroupids=nil, stoppedmode=nil, copypairid=nil, recoverytime=nil, diskkmsinfos=nil, securitygroupids=nil)
           @SourceInstanceId = sourceinstanceid
           @InstanceChargeType = instancechargetype
           @Placement = placement
@@ -2077,6 +2081,8 @@ module TencentCloud
           @StoppedMode = stoppedmode
           @CopyPairId = copypairid
           @RecoveryTime = recoverytime
+          @DiskKmsInfos = diskkmsinfos
+          @SecurityGroupIds = securitygroupids
         end
 
         def deserialize(params)
@@ -2128,6 +2134,15 @@ module TencentCloud
           @StoppedMode = params['StoppedMode']
           @CopyPairId = params['CopyPairId']
           @RecoveryTime = params['RecoveryTime']
+          unless params['DiskKmsInfos'].nil?
+            @DiskKmsInfos = []
+            params['DiskKmsInfos'].each do |i|
+              diskkmsinfo_tmp = DiskKmsInfo.new
+              diskkmsinfo_tmp.deserialize(i)
+              @DiskKmsInfos << diskkmsinfo_tmp
+            end
+          end
+          @SecurityGroupIds = params['SecurityGroupIds']
         end
       end
 
@@ -4972,13 +4987,33 @@ module TencentCloud
         end
       end
 
+      # 云盘 KMS 相关信息
+      class DiskKmsInfo < TencentCloud::Common::AbstractModel
+        # @param SourceDiskId: <p>生产端云盘ID</p>
+        # @type SourceDiskId: String
+        # @param TargetKmsKeyId: <p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>
+        # @type TargetKmsKeyId: String
+
+        attr_accessor :SourceDiskId, :TargetKmsKeyId
+
+        def initialize(sourcediskid=nil, targetkmskeyid=nil)
+          @SourceDiskId = sourcediskid
+          @TargetKmsKeyId = targetkmskeyid
+        end
+
+        def deserialize(params)
+          @SourceDiskId = params['SourceDiskId']
+          @TargetKmsKeyId = params['TargetKmsKeyId']
+        end
+      end
+
       # 云盘信息
       class DiskModel < TencentCloud::Common::AbstractModel
-        # @param DiskType: 云盘类型
+        # @param DiskType: <p>云盘类型</p>
         # @type DiskType: String
-        # @param DiskSize: 云盘大小（单位GB，范围 (0, 32000]）
+        # @param DiskSize: <p>云盘大小（单位GB，范围 (0, 32000]）</p>
         # @type DiskSize: Integer
-        # @param DeleteWithInstance: 是否随实例删除（仅 DataDisks 元素能传）
+        # @param DeleteWithInstance: <p>是否随实例删除（仅 DataDisks 元素能传）</p>
         # @type DeleteWithInstance: Boolean
 
         attr_accessor :DiskType, :DiskSize, :DeleteWithInstance
@@ -5416,22 +5451,25 @@ module TencentCloud
 
       # 描述了实例的公网可访问性，声明了实例的公网使用计费模式，最大带宽等
       class InternetAccessible < TencentCloud::Common::AbstractModel
-        # @param InternetChargeType: 网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。
+        # @param InternetChargeType: <p>网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。</p>
         # @type InternetChargeType: String
-        # @param InternetMaxBandwidthOut: 公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。
+        # @param InternetMaxBandwidthOut: <p>公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。</p>
         # @type InternetMaxBandwidthOut: Integer
-        # @param PublicIpAssigned: 是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。
+        # @param PublicIpAssigned: <p>是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。</p>
         # @type PublicIpAssigned: Boolean
-        # @param InternetServiceProvider: 网络模式：移动:"CMCC"、电信:"CTCC"、联通:"CUCC"。
+        # @param InternetServiceProvider: <p>网络模式：常规BGP线路：&quot;BGP&quot;、移动:&quot;CMCC&quot;、电信:&quot;CTCC&quot;、联通:&quot;CUCC&quot;。</p><p>枚举值：</p><ul><li>BGP： 常规BGP线路</li><li>CMCC： 移动线路</li><li>CTCC： 电信线路</li><li>CUCC： 联通线路</li></ul>
         # @type InternetServiceProvider: String
+        # @param BandwidthPackageId: <p>带宽包 ID，计费类型为 BANDWIDTH_PACKAGE 时必传</p>
+        # @type BandwidthPackageId: String
 
-        attr_accessor :InternetChargeType, :InternetMaxBandwidthOut, :PublicIpAssigned, :InternetServiceProvider
+        attr_accessor :InternetChargeType, :InternetMaxBandwidthOut, :PublicIpAssigned, :InternetServiceProvider, :BandwidthPackageId
 
-        def initialize(internetchargetype=nil, internetmaxbandwidthout=nil, publicipassigned=nil, internetserviceprovider=nil)
+        def initialize(internetchargetype=nil, internetmaxbandwidthout=nil, publicipassigned=nil, internetserviceprovider=nil, bandwidthpackageid=nil)
           @InternetChargeType = internetchargetype
           @InternetMaxBandwidthOut = internetmaxbandwidthout
           @PublicIpAssigned = publicipassigned
           @InternetServiceProvider = internetserviceprovider
+          @BandwidthPackageId = bandwidthpackageid
         end
 
         def deserialize(params)
@@ -5439,6 +5477,7 @@ module TencentCloud
           @InternetMaxBandwidthOut = params['InternetMaxBandwidthOut']
           @PublicIpAssigned = params['PublicIpAssigned']
           @InternetServiceProvider = params['InternetServiceProvider']
+          @BandwidthPackageId = params['BandwidthPackageId']
         end
       end
 

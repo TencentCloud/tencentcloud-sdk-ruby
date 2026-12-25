@@ -351,6 +351,121 @@ module TencentCloud
         end
       end
 
+      # 异步任务
+      class AsyncTask < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>异步任务 ID。变配任务的 ID 由 ResizeSandboxInstance 接口返回。</p>
+        # @type TaskId: String
+        # @param TaskType: <p>异步任务类型。SANDBOX_INSTANCE_RESIZE 表示沙箱实例变配。</p>
+        # @type TaskType: String
+        # @param ResourceId: <p>任务关联的资源 ID。变配任务中为沙箱实例 ID。</p>
+        # @type ResourceId: String
+        # @param CreateTime: <p>任务创建时间，采用 RFC 3339 格式，使用 UTC 时间。</p>
+        # @type CreateTime: String
+        # @param FinishTime: <p>任务结束时间，采用 RFC 3339 格式，使用 UTC 时间。任务尚未结束时不返回。</p>
+        # @type FinishTime: String
+        # @param Error: <p>任务失败时返回的错误码和错误描述。</p>
+        # @type Error: :class:`Tencentcloud::Ags.v20250920.models.AsyncTaskError`
+        # @param Details: <p>与任务类型对应的执行详情。沙箱实例变配任务可查看 Resize 字段。</p>
+        # @type Details: :class:`Tencentcloud::Ags.v20250920.models.AsyncTaskDetails`
+
+        attr_accessor :TaskId, :TaskType, :ResourceId, :CreateTime, :FinishTime, :Error, :Details
+
+        def initialize(taskid=nil, tasktype=nil, resourceid=nil, createtime=nil, finishtime=nil, error=nil, details=nil)
+          @TaskId = taskid
+          @TaskType = tasktype
+          @ResourceId = resourceid
+          @CreateTime = createtime
+          @FinishTime = finishtime
+          @Error = error
+          @Details = details
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TaskType = params['TaskType']
+          @ResourceId = params['ResourceId']
+          @CreateTime = params['CreateTime']
+          @FinishTime = params['FinishTime']
+          unless params['Error'].nil?
+            @Error = AsyncTaskError.new
+            @Error.deserialize(params['Error'])
+          end
+          unless params['Details'].nil?
+            @Details = AsyncTaskDetails.new
+            @Details.deserialize(params['Details'])
+          end
+        end
+      end
+
+      # 异步任务详情
+      class AsyncTaskDetails < TencentCloud::Common::AbstractModel
+        # @param Resize: <p>沙箱实例变配任务详情，包含原规格、目标规格及是否保留内存。</p>
+        # @type Resize: :class:`Tencentcloud::Ags.v20250920.models.AsyncTaskResizeDetails`
+
+        attr_accessor :Resize
+
+        def initialize(resize=nil)
+          @Resize = resize
+        end
+
+        def deserialize(params)
+          unless params['Resize'].nil?
+            @Resize = AsyncTaskResizeDetails.new
+            @Resize.deserialize(params['Resize'])
+          end
+        end
+      end
+
+      # 异步任务错误信息
+      class AsyncTaskError < TencentCloud::Common::AbstractModel
+        # @param Code: <p>任务失败的错误码。FailedOperation.ResizeRolledBack 表示变配失败，实例已回退至原规格。</p>
+        # @type Code: String
+        # @param Message: <p>任务失败的原因，可结合错误码判断是否需要检查实例状态后再重试。</p>
+        # @type Message: String
+
+        attr_accessor :Code, :Message
+
+        def initialize(code=nil, message=nil)
+          @Code = code
+          @Message = message
+        end
+
+        def deserialize(params)
+          @Code = params['Code']
+          @Message = params['Message']
+        end
+      end
+
+      # 变配异步任务详情
+      class AsyncTaskResizeDetails < TencentCloud::Common::AbstractModel
+        # @param PreserveMemory: <p>是否保留进程内存。当前仅支持 false，恢复后需重新启动业务进程。</p>
+        # @type PreserveMemory: Boolean
+        # @param SourceResources: <p>本次变配前的主容器规格。</p>
+        # @type SourceResources: :class:`Tencentcloud::Ags.v20250920.models.ResizeResources`
+        # @param TargetResources: <p>本次变配请求指定的主容器目标规格。</p>
+        # @type TargetResources: :class:`Tencentcloud::Ags.v20250920.models.ResizeResources`
+
+        attr_accessor :PreserveMemory, :SourceResources, :TargetResources
+
+        def initialize(preservememory=nil, sourceresources=nil, targetresources=nil)
+          @PreserveMemory = preservememory
+          @SourceResources = sourceresources
+          @TargetResources = targetresources
+        end
+
+        def deserialize(params)
+          @PreserveMemory = params['PreserveMemory']
+          unless params['SourceResources'].nil?
+            @SourceResources = ResizeResources.new
+            @SourceResources.deserialize(params['SourceResources'])
+          end
+          unless params['TargetResources'].nil?
+            @TargetResources = ResizeResources.new
+            @TargetResources.deserialize(params['TargetResources'])
+          end
+        end
+      end
+
       # 沙箱工具日志推送CLS相关配置
       class CLSConfig < TencentCloud::Common::AbstractModel
         # @param TopicId: 沙箱工具日志推送所使用的CLS日志主题ID
@@ -2900,6 +3015,57 @@ module TencentCloud
             end
           end
           @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAsyncTask请求参数结构体
+      class DescribeAsyncTaskRequest < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>
+        # @type TaskId: String
+        # @param TaskType: <p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>
+        # @type TaskType: String
+        # @param ResourceId: <p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>
+        # @type ResourceId: String
+
+        attr_accessor :TaskId, :TaskType, :ResourceId
+
+        def initialize(taskid=nil, tasktype=nil, resourceid=nil)
+          @TaskId = taskid
+          @TaskType = tasktype
+          @ResourceId = resourceid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @TaskType = params['TaskType']
+          @ResourceId = params['ResourceId']
+        end
+      end
+
+      # DescribeAsyncTask返回参数结构体
+      class DescribeAsyncTaskResponse < TencentCloud::Common::AbstractModel
+        # @param TaskStatus: <p>任务状态。NOT_FOUND 表示未找到匹配任务，PROCESSING 表示处理中，SUCCEEDED 表示成功，FAILED 表示失败。失败时可查看 AsyncTask.Error。</p>
+        # @type TaskStatus: String
+        # @param AsyncTask: <p>匹配的异步任务信息。TaskStatus 为 NOT_FOUND 时不返回此字段。</p>
+        # @type AsyncTask: :class:`Tencentcloud::Ags.v20250920.models.AsyncTask`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskStatus, :AsyncTask, :RequestId
+
+        def initialize(taskstatus=nil, asynctask=nil, requestid=nil)
+          @TaskStatus = taskstatus
+          @AsyncTask = asynctask
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskStatus = params['TaskStatus']
+          unless params['AsyncTask'].nil?
+            @AsyncTask = AsyncTask.new
+            @AsyncTask.deserialize(params['AsyncTask'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -6300,6 +6466,79 @@ module TencentCloud
             @Version = CloudRecordVersion.new
             @Version.deserialize(params['Version'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 自定义沙箱实例需要调整的 CPU 和内存规格配置。
+      # - CPU 配置。例如 2 表示 2 核，2000m 表示 2000 毫核
+      # - 内存配置。例如 4Gi 或 4096Mi
+      class ResizeResources < TencentCloud::Common::AbstractModel
+        # @param CPU: <p>沙箱实例主容器的 CPU 规格。可按核或毫核指定，例如 2 和 2000m 均表示 2 核。</p>
+        # @type CPU: String
+        # @param Memory: <p>沙箱实例主容器的内存规格。使用 Gi 或 Mi 指定，例如 4Gi 和 4096Mi 均表示 4 GiB。</p>
+        # @type Memory: String
+
+        attr_accessor :CPU, :Memory
+
+        def initialize(cpu=nil, memory=nil)
+          @CPU = cpu
+          @Memory = memory
+        end
+
+        def deserialize(params)
+          @CPU = params['CPU']
+          @Memory = params['Memory']
+        end
+      end
+
+      # ResizeSandboxInstance请求参数结构体
+      class ResizeSandboxInstanceRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>待变配的自定义沙箱实例 ID。</p>
+        # @type InstanceId: String
+        # @param Resources: <p>主容器的目标规格。需同时指定 CPU 和内存。</p>
+        # @type Resources: :class:`Tencentcloud::Ags.v20250920.models.ResizeResources`
+        # @param PreserveMemory: <p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>
+        # @type PreserveMemory: Boolean
+        # @param ClientToken: <p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>
+        # @type ClientToken: String
+
+        attr_accessor :InstanceId, :Resources, :PreserveMemory, :ClientToken
+
+        def initialize(instanceid=nil, resources=nil, preservememory=nil, clienttoken=nil)
+          @InstanceId = instanceid
+          @Resources = resources
+          @PreserveMemory = preservememory
+          @ClientToken = clienttoken
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          unless params['Resources'].nil?
+            @Resources = ResizeResources.new
+            @Resources.deserialize(params['Resources'])
+          end
+          @PreserveMemory = params['PreserveMemory']
+          @ClientToken = params['ClientToken']
+        end
+      end
+
+      # ResizeSandboxInstance返回参数结构体
+      class ResizeSandboxInstanceResponse < TencentCloud::Common::AbstractModel
+        # @param ResizeTaskId: <p>变配任务 ID。返回该 ID 表示请求已受理。将其作为 TaskId 传给 DescribeAsyncTask 可查询执行结果。</p>
+        # @type ResizeTaskId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ResizeTaskId, :RequestId
+
+        def initialize(resizetaskid=nil, requestid=nil)
+          @ResizeTaskId = resizetaskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ResizeTaskId = params['ResizeTaskId']
           @RequestId = params['RequestId']
         end
       end

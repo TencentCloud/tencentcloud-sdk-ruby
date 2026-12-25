@@ -782,6 +782,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 通用异步任务查询接口，用于查询指定异步任务的相关信息
+
+        # @param request: Request instance for DescribeAsyncTask.
+        # @type request: :class:`Tencentcloud::ags::V20250920::DescribeAsyncTaskRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::DescribeAsyncTaskResponse`
+        def DescribeAsyncTask(request)
+          body = send_request('DescribeAsyncTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAsyncTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询 Deployment 信息
 
         # @param request: Request instance for DescribeDeployment.
@@ -1639,6 +1663,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = RejectRegistryRecordResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 沙箱实例资源升降配
+
+        # @param request: Request instance for ResizeSandboxInstance.
+        # @type request: :class:`Tencentcloud::ags::V20250920::ResizeSandboxInstanceRequest`
+        # @rtype: :class:`Tencentcloud::ags::V20250920::ResizeSandboxInstanceResponse`
+        def ResizeSandboxInstance(request)
+          body = send_request('ResizeSandboxInstance', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ResizeSandboxInstanceResponse.new
             model.deserialize(response['Response'])
             model
           else

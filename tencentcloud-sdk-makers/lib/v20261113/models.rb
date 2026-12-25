@@ -1948,6 +1948,46 @@ module TencentCloud
         end
       end
 
+      # DeletePlatformMiddleware请求参数结构体
+      class DeletePlatformMiddlewareRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+
+        attr_accessor :ZoneId
+
+        def initialize(zoneid=nil)
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # DeletePlatformMiddleware返回参数结构体
+      class DeletePlatformMiddlewareResponse < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+        # @param Published: <p>中间件生效状态。false为中间件已下线。</p>
+        # @type Published: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ZoneId, :Published, :RequestId
+
+        def initialize(zoneid=nil, published=nil, requestid=nil)
+          @ZoneId = zoneid
+          @Published = published
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @Published = params['Published']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteProjectCustomDomains请求参数结构体
       class DeleteProjectCustomDomainsRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>Makers 站点 ID</p>
@@ -3446,6 +3486,117 @@ module TencentCloud
         end
       end
 
+      # DescribePlatformMiddleware请求参数结构体
+      class DescribePlatformMiddlewareRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+
+        attr_accessor :ZoneId
+
+        def initialize(zoneid=nil)
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # DescribePlatformMiddleware返回参数结构体
+      class DescribePlatformMiddlewareResponse < TencentCloud::Common::AbstractModel
+        # @param Scripts: <p>中间件列表。</p>
+        # @type Scripts: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Scripts, :RequestId
+
+        def initialize(scripts=nil, requestid=nil)
+          @Scripts = scripts
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Scripts'].nil?
+            @Scripts = []
+            params['Scripts'].each do |i|
+              middlewarescript_tmp = MiddlewareScript.new
+              middlewarescript_tmp.deserialize(i)
+              @Scripts << middlewarescript_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePlatformMiddlewareToken请求参数结构体
+      class DescribePlatformMiddlewareTokenRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+        # @param FileName: <p>中间件文件名。</p>
+        # @type FileName: String
+
+        attr_accessor :ZoneId, :FileName
+
+        def initialize(zoneid=nil, filename=nil)
+          @ZoneId = zoneid
+          @FileName = filename
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @FileName = params['FileName']
+        end
+      end
+
+      # DescribePlatformMiddlewareToken返回参数结构体
+      class DescribePlatformMiddlewareTokenResponse < TencentCloud::Common::AbstractModel
+        # @param Bucket: <p>腾讯云 COS 桶。</p>
+        # @type Bucket: String
+        # @param Region: <p>腾讯云 COS 地域。</p>
+        # @type Region: String
+        # @param SourceKey: <p>实际上传路径，调用ModifyPlatformMiddleware时传入。</p>
+        # @type SourceKey: String
+        # @param TmpSecretId: <p>腾讯云 COS 桶临时密钥ID。</p>
+        # @type TmpSecretId: String
+        # @param TmpSecretKey: <p>腾讯云 COS 桶临时密钥Key。</p>
+        # @type TmpSecretKey: String
+        # @param SessionToken: <p>腾讯云 COS Token。</p>
+        # @type SessionToken: String
+        # @param ExpiredTime: <p>临时秘钥过期时间戳。</p><p>单位：秒</p>
+        # @type ExpiredTime: Integer
+        # @param MaxFileSizeBytes: <p>可上传最大文件大小。</p><p>单位：字节</p>
+        # @type MaxFileSizeBytes: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Bucket, :Region, :SourceKey, :TmpSecretId, :TmpSecretKey, :SessionToken, :ExpiredTime, :MaxFileSizeBytes, :RequestId
+
+        def initialize(bucket=nil, region=nil, sourcekey=nil, tmpsecretid=nil, tmpsecretkey=nil, sessiontoken=nil, expiredtime=nil, maxfilesizebytes=nil, requestid=nil)
+          @Bucket = bucket
+          @Region = region
+          @SourceKey = sourcekey
+          @TmpSecretId = tmpsecretid
+          @TmpSecretKey = tmpsecretkey
+          @SessionToken = sessiontoken
+          @ExpiredTime = expiredtime
+          @MaxFileSizeBytes = maxfilesizebytes
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Bucket = params['Bucket']
+          @Region = params['Region']
+          @SourceKey = params['SourceKey']
+          @TmpSecretId = params['TmpSecretId']
+          @TmpSecretKey = params['TmpSecretKey']
+          @SessionToken = params['SessionToken']
+          @ExpiredTime = params['ExpiredTime']
+          @MaxFileSizeBytes = params['MaxFileSizeBytes']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeProjectDatabases请求参数结构体
       class DescribeProjectDatabasesRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
@@ -4558,6 +4709,38 @@ module TencentCloud
         end
       end
 
+      # 平台中间件
+      class MiddlewareScript < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+        # @param FileName: <p>中间件文件名。</p>
+        # @type FileName: String
+        # @param FileSize: <p>中间件文件大小。</p>
+        # @type FileSize: Integer
+        # @param ModifiedOn: <p>最后一次上传时间。</p>
+        # @type ModifiedOn: String
+        # @param Published: <p>中间件生效状态。</p>
+        # @type Published: Boolean
+
+        attr_accessor :ZoneId, :FileName, :FileSize, :ModifiedOn, :Published
+
+        def initialize(zoneid=nil, filename=nil, filesize=nil, modifiedon=nil, published=nil)
+          @ZoneId = zoneid
+          @FileName = filename
+          @FileSize = filesize
+          @ModifiedOn = modifiedon
+          @Published = published
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @FileName = params['FileName']
+          @FileSize = params['FileSize']
+          @ModifiedOn = params['ModifiedOn']
+          @Published = params['Published']
+        end
+      end
+
       # ModifyDatabaseBinding请求参数结构体
       class ModifyDatabaseBindingRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
@@ -4742,6 +4925,66 @@ module TencentCloud
 
         def deserialize(params)
           @SubscriptionId = params['SubscriptionId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyPlatformMiddleware请求参数结构体
+      class ModifyPlatformMiddlewareRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+        # @param FileName: <p>上传的中间件文件名。</p>
+        # @type FileName: String
+        # @param SourceKey: <p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>
+        # @type SourceKey: String
+
+        attr_accessor :ZoneId, :FileName, :SourceKey
+
+        def initialize(zoneid=nil, filename=nil, sourcekey=nil)
+          @ZoneId = zoneid
+          @FileName = filename
+          @SourceKey = sourcekey
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @FileName = params['FileName']
+          @SourceKey = params['SourceKey']
+        end
+      end
+
+      # ModifyPlatformMiddleware返回参数结构体
+      class ModifyPlatformMiddlewareResponse < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>工作空间ID。</p>
+        # @type ZoneId: String
+        # @param FileName: <p>上传的中间件文件名。</p>
+        # @type FileName: String
+        # @param FileSize: <p>文件大小。</p>
+        # @type FileSize: Integer
+        # @param ModifiedOn: <p>最后一次上传时间。</p>
+        # @type ModifiedOn: String
+        # @param Published: <p>平台中间件生效状态。</p><p>枚举值：</p><ul><li>true： 已生效</li><li>false： 未生效</li></ul>
+        # @type Published: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ZoneId, :FileName, :FileSize, :ModifiedOn, :Published, :RequestId
+
+        def initialize(zoneid=nil, filename=nil, filesize=nil, modifiedon=nil, published=nil, requestid=nil)
+          @ZoneId = zoneid
+          @FileName = filename
+          @FileSize = filesize
+          @ModifiedOn = modifiedon
+          @Published = published
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @FileName = params['FileName']
+          @FileSize = params['FileSize']
+          @ModifiedOn = params['ModifiedOn']
+          @Published = params['Published']
           @RequestId = params['RequestId']
         end
       end

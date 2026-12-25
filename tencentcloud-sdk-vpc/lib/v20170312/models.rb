@@ -6887,10 +6887,14 @@ module TencentCloud
         # @type Tags: Array
         # @param IpAddressType: 协议类型，支持 Ipv4，Ipv6，默认 Ipv4
         # @type IpAddressType: String
+        # @param TerminationProtection: 删除保护。
+        # @type TerminationProtection: Boolean
+        # @param TrafficProtection: 流量保护。
+        # @type TrafficProtection: Boolean
 
-        attr_accessor :VpcId, :SubnetId, :EndPointName, :EndPointServiceId, :EndPointVip, :SecurityGroupId, :Tags, :IpAddressType
+        attr_accessor :VpcId, :SubnetId, :EndPointName, :EndPointServiceId, :EndPointVip, :SecurityGroupId, :Tags, :IpAddressType, :TerminationProtection, :TrafficProtection
 
-        def initialize(vpcid=nil, subnetid=nil, endpointname=nil, endpointserviceid=nil, endpointvip=nil, securitygroupid=nil, tags=nil, ipaddresstype=nil)
+        def initialize(vpcid=nil, subnetid=nil, endpointname=nil, endpointserviceid=nil, endpointvip=nil, securitygroupid=nil, tags=nil, ipaddresstype=nil, terminationprotection=nil, trafficprotection=nil)
           @VpcId = vpcid
           @SubnetId = subnetid
           @EndPointName = endpointname
@@ -6899,6 +6903,8 @@ module TencentCloud
           @SecurityGroupId = securitygroupid
           @Tags = tags
           @IpAddressType = ipaddresstype
+          @TerminationProtection = terminationprotection
+          @TrafficProtection = trafficprotection
         end
 
         def deserialize(params)
@@ -6917,6 +6923,8 @@ module TencentCloud
             end
           end
           @IpAddressType = params['IpAddressType']
+          @TerminationProtection = params['TerminationProtection']
+          @TrafficProtection = params['TrafficProtection']
         end
       end
 
@@ -9012,15 +9020,19 @@ module TencentCloud
       class DeleteNetworkInterfaceRequest < TencentCloud::Common::AbstractModel
         # @param NetworkInterfaceId: 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
         # @type NetworkInterfaceId: String
+        # @param SkipTerminationProtection: 忽略删除保护。
+        # @type SkipTerminationProtection: Boolean
 
-        attr_accessor :NetworkInterfaceId
+        attr_accessor :NetworkInterfaceId, :SkipTerminationProtection
 
-        def initialize(networkinterfaceid=nil)
+        def initialize(networkinterfaceid=nil, skipterminationprotection=nil)
           @NetworkInterfaceId = networkinterfaceid
+          @SkipTerminationProtection = skipterminationprotection
         end
 
         def deserialize(params)
           @NetworkInterfaceId = params['NetworkInterfaceId']
+          @SkipTerminationProtection = params['SkipTerminationProtection']
         end
       end
 
@@ -9843,17 +9855,21 @@ module TencentCloud
         # @type EndPointId: String
         # @param IpAddressType: 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
         # @type IpAddressType: String
+        # @param SkipTerminationProtection: 忽略删除保护。
+        # @type SkipTerminationProtection: Boolean
 
-        attr_accessor :EndPointId, :IpAddressType
+        attr_accessor :EndPointId, :IpAddressType, :SkipTerminationProtection
 
-        def initialize(endpointid=nil, ipaddresstype=nil)
+        def initialize(endpointid=nil, ipaddresstype=nil, skipterminationprotection=nil)
           @EndPointId = endpointid
           @IpAddressType = ipaddresstype
+          @SkipTerminationProtection = skipterminationprotection
         end
 
         def deserialize(params)
           @EndPointId = params['EndPointId']
           @IpAddressType = params['IpAddressType']
+          @SkipTerminationProtection = params['SkipTerminationProtection']
         end
       end
 
@@ -16787,13 +16803,15 @@ module TencentCloud
       # DescribeVpcEndPoint请求参数结构体
       class DescribeVpcEndPointRequest < TencentCloud::Common::AbstractModel
         # @param Filters: 过滤条件。当前支持如下过滤条件：
-        # <li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
+        # <li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
         # </li>
         # <li>end-point-name - String - （过滤条件）终端节点实例名称。</li>
-        # <li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679)
+        # <li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679)
         # 接口获取。</li>
-        # <li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
+        # <li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
         # </li>
+        # <li>termination-protection - String - 删除保护。取值: true; false。</li>
+        # <li>traffic-protection - String - 流量保护。取值: true; false。</li>
         # @type Filters: Array
         # @param Offset: 偏移量，默认为0。
         # @type Offset: Integer
@@ -18171,19 +18189,23 @@ module TencentCloud
         # @type InstanceId: String
         # @param ClientToken: 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。
         # @type ClientToken: String
+        # @param SkipTerminationProtection: 忽略删除保护。
+        # @type SkipTerminationProtection: Boolean
 
-        attr_accessor :NetworkInterfaceId, :InstanceId, :ClientToken
+        attr_accessor :NetworkInterfaceId, :InstanceId, :ClientToken, :SkipTerminationProtection
 
-        def initialize(networkinterfaceid=nil, instanceid=nil, clienttoken=nil)
+        def initialize(networkinterfaceid=nil, instanceid=nil, clienttoken=nil, skipterminationprotection=nil)
           @NetworkInterfaceId = networkinterfaceid
           @InstanceId = instanceid
           @ClientToken = clienttoken
+          @SkipTerminationProtection = skipterminationprotection
         end
 
         def deserialize(params)
           @NetworkInterfaceId = params['NetworkInterfaceId']
           @InstanceId = params['InstanceId']
           @ClientToken = params['ClientToken']
+          @SkipTerminationProtection = params['SkipTerminationProtection']
         end
       end
 
@@ -19456,10 +19478,14 @@ module TencentCloud
         # @type CdcId: String
         # @param TagSet: 标签键值对。
         # @type TagSet: Array
+        # @param TerminationProtection: 删除保护。
+        # @type TerminationProtection: Boolean
+        # @param TrafficProtection: 流量保护。
+        # @type TrafficProtection: Boolean
 
-        attr_accessor :EndPointId, :VpcId, :SubnetId, :EndPointOwner, :EndPointName, :ServiceVpcId, :ServiceVip, :EndPointServiceId, :EndPointVip, :State, :CreateTime, :GroupSet, :ServiceName, :CdcId, :TagSet
+        attr_accessor :EndPointId, :VpcId, :SubnetId, :EndPointOwner, :EndPointName, :ServiceVpcId, :ServiceVip, :EndPointServiceId, :EndPointVip, :State, :CreateTime, :GroupSet, :ServiceName, :CdcId, :TagSet, :TerminationProtection, :TrafficProtection
 
-        def initialize(endpointid=nil, vpcid=nil, subnetid=nil, endpointowner=nil, endpointname=nil, servicevpcid=nil, servicevip=nil, endpointserviceid=nil, endpointvip=nil, state=nil, createtime=nil, groupset=nil, servicename=nil, cdcid=nil, tagset=nil)
+        def initialize(endpointid=nil, vpcid=nil, subnetid=nil, endpointowner=nil, endpointname=nil, servicevpcid=nil, servicevip=nil, endpointserviceid=nil, endpointvip=nil, state=nil, createtime=nil, groupset=nil, servicename=nil, cdcid=nil, tagset=nil, terminationprotection=nil, trafficprotection=nil)
           @EndPointId = endpointid
           @VpcId = vpcid
           @SubnetId = subnetid
@@ -19475,6 +19501,8 @@ module TencentCloud
           @ServiceName = servicename
           @CdcId = cdcid
           @TagSet = tagset
+          @TerminationProtection = terminationprotection
+          @TrafficProtection = trafficprotection
         end
 
         def deserialize(params)
@@ -19500,6 +19528,8 @@ module TencentCloud
               @TagSet << tag_tmp
             end
           end
+          @TerminationProtection = params['TerminationProtection']
+          @TrafficProtection = params['TrafficProtection']
         end
       end
 
@@ -24444,14 +24474,20 @@ module TencentCloud
         # @type SecurityGroupIds: Array
         # @param IpAddressType: 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
         # @type IpAddressType: String
+        # @param TerminationProtection: 删除保护。
+        # @type TerminationProtection: Boolean
+        # @param TrafficProtection: 流量保护。
+        # @type TrafficProtection: Boolean
 
-        attr_accessor :EndPointId, :EndPointName, :SecurityGroupIds, :IpAddressType
+        attr_accessor :EndPointId, :EndPointName, :SecurityGroupIds, :IpAddressType, :TerminationProtection, :TrafficProtection
 
-        def initialize(endpointid=nil, endpointname=nil, securitygroupids=nil, ipaddresstype=nil)
+        def initialize(endpointid=nil, endpointname=nil, securitygroupids=nil, ipaddresstype=nil, terminationprotection=nil, trafficprotection=nil)
           @EndPointId = endpointid
           @EndPointName = endpointname
           @SecurityGroupIds = securitygroupids
           @IpAddressType = ipaddresstype
+          @TerminationProtection = terminationprotection
+          @TrafficProtection = trafficprotection
         end
 
         def deserialize(params)
@@ -24459,6 +24495,8 @@ module TencentCloud
           @EndPointName = params['EndPointName']
           @SecurityGroupIds = params['SecurityGroupIds']
           @IpAddressType = params['IpAddressType']
+          @TerminationProtection = params['TerminationProtection']
+          @TrafficProtection = params['TrafficProtection']
         end
       end
 

@@ -125,6 +125,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除etcd快照
+
+        # @param request: Request instance for DeleteEtcdSnapshot.
+        # @type request: :class:`Tencentcloud::cetcd::V20220325::DeleteEtcdSnapshotRequest`
+        # @rtype: :class:`Tencentcloud::cetcd::V20220325::DeleteEtcdSnapshotResponse`
+        def DeleteEtcdSnapshot(request)
+          body = send_request('DeleteEtcdSnapshot', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteEtcdSnapshotResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除etcd快照策略
+
+        # @param request: Request instance for DeleteEtcdSnapshotPolicy.
+        # @type request: :class:`Tencentcloud::cetcd::V20220325::DeleteEtcdSnapshotPolicyRequest`
+        # @rtype: :class:`Tencentcloud::cetcd::V20220325::DeleteEtcdSnapshotPolicyResponse`
+        def DeleteEtcdSnapshotPolicy(request)
+          body = send_request('DeleteEtcdSnapshotPolicy', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteEtcdSnapshotPolicyResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查看etcd可用版本
 
         # @param request: Request instance for DescribeEtcdAvailableVersions.

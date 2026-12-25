@@ -19,46 +19,48 @@ module TencentCloud
     module V20260322
       # API 密钥详情
       class ApiKeyDetail < TencentCloud::Common::AbstractModel
-        # @param ApiKeyId: API 密钥 ID。
+        # @param ApiKeyId: <p>API 密钥 ID。</p>
         # @type ApiKeyId: String
-        # @param Name: 名称。
+        # @param Name: <p>名称。</p>
         # @type Name: String
-        # @param ApiKey: API 密钥值。接口返回脱敏值
+        # @param ApiKey: <p>API 密钥值。接口返回脱敏值</p>
         # @type ApiKey: String
-        # @param Remark: 备注。
+        # @param Remark: <p>备注。</p>
         # @type Remark: String
-        # @param Platform: 平台类型。当前支持填值：maas
+        # @param Platform: <p>平台类型。当前支持填值：maas</p>
         # @type Platform: String
-        # @param Uin: 主账号。
+        # @param Uin: <p>主账号。</p>
         # @type Uin: String
-        # @param SubUin: 子账号。
+        # @param SubUin: <p>子账号。</p>
         # @type SubUin: String
-        # @param Status: 状态。取值：enable（启用）、disable（禁用）。
+        # @param Status: <p>状态。取值：enable（启用）、disable（禁用）。</p>
         # @type Status: String
-        # @param BindType: 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+        # @param BindType: <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
         # @type BindType: String
-        # @param CreateTime: 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+        # @param CreateTime: <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+        # @param UpdateTime: <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         # @type UpdateTime: String
-        # @param AppId: 应用 ID。
+        # @param AppId: <p>应用 ID。</p>
         # @type AppId: String
-        # @param Editable: 是否可编辑。true 表示可编辑，false 表示不可编辑。
+        # @param Editable: <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
         # @type Editable: Boolean
-        # @param BindingItems: 绑定资源列表，区分 endpoint 和 model 类型。
+        # @param BindingItems: <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
         # @type BindingItems: Array
-        # @param IpWhitelist: IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+        # @param IpWhitelist: <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
         # @type IpWhitelist: Array
-        # @param Creator: 当Platform为maas时该字段为空
+        # @param Creator: <p>当Platform为maas时该字段为空</p>
         # @type Creator: String
-        # @param QuotaSet: Token 限额信息多维度列表。未配置限额时不返回该字段。
+        # @param QuotaSet: <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
         # @type QuotaSet: Array
-        # @param QuotaStatus: Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+        # @param QuotaStatus: <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
         # @type QuotaStatus: String
+        # @param WorkspaceId: <p>所属企业空间 ID。</p>
+        # @type WorkspaceId: String
 
-        attr_accessor :ApiKeyId, :Name, :ApiKey, :Remark, :Platform, :Uin, :SubUin, :Status, :BindType, :CreateTime, :UpdateTime, :AppId, :Editable, :BindingItems, :IpWhitelist, :Creator, :QuotaSet, :QuotaStatus
+        attr_accessor :ApiKeyId, :Name, :ApiKey, :Remark, :Platform, :Uin, :SubUin, :Status, :BindType, :CreateTime, :UpdateTime, :AppId, :Editable, :BindingItems, :IpWhitelist, :Creator, :QuotaSet, :QuotaStatus, :WorkspaceId
 
-        def initialize(apikeyid=nil, name=nil, apikey=nil, remark=nil, platform=nil, uin=nil, subuin=nil, status=nil, bindtype=nil, createtime=nil, updatetime=nil, appid=nil, editable=nil, bindingitems=nil, ipwhitelist=nil, creator=nil, quotaset=nil, quotastatus=nil)
+        def initialize(apikeyid=nil, name=nil, apikey=nil, remark=nil, platform=nil, uin=nil, subuin=nil, status=nil, bindtype=nil, createtime=nil, updatetime=nil, appid=nil, editable=nil, bindingitems=nil, ipwhitelist=nil, creator=nil, quotaset=nil, quotastatus=nil, workspaceid=nil)
           @ApiKeyId = apikeyid
           @Name = name
           @ApiKey = apikey
@@ -77,6 +79,7 @@ module TencentCloud
           @Creator = creator
           @QuotaSet = quotaset
           @QuotaStatus = quotastatus
+          @WorkspaceId = workspaceid
         end
 
         def deserialize(params)
@@ -112,6 +115,7 @@ module TencentCloud
             end
           end
           @QuotaStatus = params['QuotaStatus']
+          @WorkspaceId = params['WorkspaceId']
         end
       end
 
@@ -1513,12 +1517,16 @@ module TencentCloud
         # @type TPMInputReservePostPaidLimit: Integer
         # @param TPMOutputReservePostPaidLimit: <p>TPM 预留后付费 output 配额</p>
         # @type TPMOutputReservePostPaidLimit: Integer
+        # @param FlexEnabled: <p>是否开通 Flex 低优模式</p>
+        # @type FlexEnabled: Boolean
+        # @param FlexTpmLimit: <p>当前用户该模型生效的 Flex TPM 额度</p>
+        # @type FlexTpmLimit: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ModelId, :TPMLimit, :RPMLimit, :TPMInputQuotaLimit, :TPMOutputQuotaLimit, :TPMInputReserveLimit, :TPMOutputReserveLimit, :TPMInputReservePostPaidLimit, :TPMOutputReservePostPaidLimit, :RequestId
+        attr_accessor :ModelId, :TPMLimit, :RPMLimit, :TPMInputQuotaLimit, :TPMOutputQuotaLimit, :TPMInputReserveLimit, :TPMOutputReserveLimit, :TPMInputReservePostPaidLimit, :TPMOutputReservePostPaidLimit, :FlexEnabled, :FlexTpmLimit, :RequestId
 
-        def initialize(modelid=nil, tpmlimit=nil, rpmlimit=nil, tpminputquotalimit=nil, tpmoutputquotalimit=nil, tpminputreservelimit=nil, tpmoutputreservelimit=nil, tpminputreservepostpaidlimit=nil, tpmoutputreservepostpaidlimit=nil, requestid=nil)
+        def initialize(modelid=nil, tpmlimit=nil, rpmlimit=nil, tpminputquotalimit=nil, tpmoutputquotalimit=nil, tpminputreservelimit=nil, tpmoutputreservelimit=nil, tpminputreservepostpaidlimit=nil, tpmoutputreservepostpaidlimit=nil, flexenabled=nil, flextpmlimit=nil, requestid=nil)
           @ModelId = modelid
           @TPMLimit = tpmlimit
           @RPMLimit = rpmlimit
@@ -1528,6 +1536,8 @@ module TencentCloud
           @TPMOutputReserveLimit = tpmoutputreservelimit
           @TPMInputReservePostPaidLimit = tpminputreservepostpaidlimit
           @TPMOutputReservePostPaidLimit = tpmoutputreservepostpaidlimit
+          @FlexEnabled = flexenabled
+          @FlexTpmLimit = flextpmlimit
           @RequestId = requestid
         end
 
@@ -1541,6 +1551,8 @@ module TencentCloud
           @TPMOutputReserveLimit = params['TPMOutputReserveLimit']
           @TPMInputReservePostPaidLimit = params['TPMInputReservePostPaidLimit']
           @TPMOutputReservePostPaidLimit = params['TPMOutputReservePostPaidLimit']
+          @FlexEnabled = params['FlexEnabled']
+          @FlexTpmLimit = params['FlexTpmLimit']
           @RequestId = params['RequestId']
         end
       end
@@ -3240,24 +3252,26 @@ module TencentCloud
 
       # Token 限额信息
       class QuotaInfo < TencentCloud::Common::AbstractModel
-        # @param PkgId: 限额包 ID。
+        # @param PkgId: <p>限额包 ID。</p>
         # @type PkgId: String
-        # @param Status: 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+        # @param Status: <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
         # @type Status: Integer
-        # @param CycleUnit: 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+        # @param CycleUnit: <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
         # @type CycleUnit: String
-        # @param CycleCredits: 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+        # @param CycleCredits: <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
         # @type CycleCredits: String
-        # @param CycleUsed: 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+        # @param CycleUsed: <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
         # @type CycleUsed: String
-        # @param StartTime: 限额生效起始时间。
+        # @param StartTime: <p>限额生效起始时间。</p>
         # @type StartTime: String
-        # @param ExpireTime: 限额过期时间。
+        # @param ExpireTime: <p>限额过期时间。</p>
         # @type ExpireTime: String
+        # @param MonthStartDay: <p>月度重置日，1–31；仅月度周期返回。</p>
+        # @type MonthStartDay: Integer
 
-        attr_accessor :PkgId, :Status, :CycleUnit, :CycleCredits, :CycleUsed, :StartTime, :ExpireTime
+        attr_accessor :PkgId, :Status, :CycleUnit, :CycleCredits, :CycleUsed, :StartTime, :ExpireTime, :MonthStartDay
 
-        def initialize(pkgid=nil, status=nil, cycleunit=nil, cyclecredits=nil, cycleused=nil, starttime=nil, expiretime=nil)
+        def initialize(pkgid=nil, status=nil, cycleunit=nil, cyclecredits=nil, cycleused=nil, starttime=nil, expiretime=nil, monthstartday=nil)
           @PkgId = pkgid
           @Status = status
           @CycleUnit = cycleunit
@@ -3265,6 +3279,7 @@ module TencentCloud
           @CycleUsed = cycleused
           @StartTime = starttime
           @ExpireTime = expiretime
+          @MonthStartDay = monthstartday
         end
 
         def deserialize(params)
@@ -3275,6 +3290,7 @@ module TencentCloud
           @CycleUsed = params['CycleUsed']
           @StartTime = params['StartTime']
           @ExpireTime = params['ExpireTime']
+          @MonthStartDay = params['MonthStartDay']
         end
       end
 

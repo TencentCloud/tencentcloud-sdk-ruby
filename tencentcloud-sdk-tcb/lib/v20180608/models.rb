@@ -1459,6 +1459,72 @@ module TencentCloud
         end
       end
 
+      # 同[CfsConfig](https://document.capi.woa.com/document/product/583/17244#CfsConfig)
+      class CfsConfig < TencentCloud::Common::AbstractModel
+        # @param CfsInsList: <p>文件系统配置列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CfsInsList: Array
+
+        attr_accessor :CfsInsList
+
+        def initialize(cfsinslist=nil)
+          @CfsInsList = cfsinslist
+        end
+
+        def deserialize(params)
+          unless params['CfsInsList'].nil?
+            @CfsInsList = []
+            params['CfsInsList'].each do |i|
+              cfsins_tmp = CfsIns.new
+              cfsins_tmp.deserialize(i)
+              @CfsInsList << cfsins_tmp
+            end
+          end
+        end
+      end
+
+      # 同[CfsInsInfo](https://document.capi.woa.com/document/product/583/17244#CfsInsInfo)
+      class CfsIns < TencentCloud::Common::AbstractModel
+        # @param CfsId: <p>文件系统ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CfsId: String
+        # @param MountInsId: <p>mount id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MountInsId: String
+        # @param LocalMountDir: <p>本地mount路径</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LocalMountDir: String
+        # @param RemoteMountDir: <p>远程mount地址</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type RemoteMountDir: String
+        # @param UserId: <p>用户id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UserId: String
+        # @param UserGroupId: <p>用户组id</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type UserGroupId: String
+
+        attr_accessor :CfsId, :MountInsId, :LocalMountDir, :RemoteMountDir, :UserId, :UserGroupId
+
+        def initialize(cfsid=nil, mountinsid=nil, localmountdir=nil, remotemountdir=nil, userid=nil, usergroupid=nil)
+          @CfsId = cfsid
+          @MountInsId = mountinsid
+          @LocalMountDir = localmountdir
+          @RemoteMountDir = remotemountdir
+          @UserId = userid
+          @UserGroupId = usergroupid
+        end
+
+        def deserialize(params)
+          @CfsId = params['CfsId']
+          @MountInsId = params['MountInsId']
+          @LocalMountDir = params['LocalMountDir']
+          @RemoteMountDir = params['RemoteMountDir']
+          @UserId = params['UserId']
+          @UserGroupId = params['UserGroupId']
+        end
+      end
+
       # CheckTcbService请求参数结构体
       class CheckTcbServiceRequest < TencentCloud::Common::AbstractModel
 
@@ -2812,16 +2878,24 @@ module TencentCloud
         # @type ProtocolType: String
         # @param Environment: <p>环境变量</p>
         # @type Environment: :class:`Tencentcloud::Tcb.v20180608.models.FunctionEnvironment`
+        # @param InstanceConcurrencyConfig: <p>单实例多并发配置。只支持Web函数。</p>
+        # @type InstanceConcurrencyConfig: :class:`Tencentcloud::Tcb.v20180608.models.InstanceConcurrencyConfig`
         # @param InitTimeout: <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
         # @type InitTimeout: Integer
+        # @param ProtocolParams: <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+        # @type ProtocolParams: :class:`Tencentcloud::Tcb.v20180608.models.ProtocolParams`
         # @param CodeSource: <p>代码来源，支持ZipFile, Cos, Demo 其中之一</p>
         # @type CodeSource: String
         # @param VpcConfig: <p>函数的私有网络配置</p>
         # @type VpcConfig: :class:`Tencentcloud::Tcb.v20180608.models.FunctionVpcConfig`
         # @param Layers: <p>函数要关联的Layer版本列表，Layer会按照在列表中顺序依次覆盖。</p>
         # @type Layers: Array
+        # @param DeadLetterConfig: <p>死信队列参数</p>
+        # @type DeadLetterConfig: :class:`Tencentcloud::Tcb.v20180608.models.DeadLetterConfig`
         # @param PublicNetConfig: <p>公网访问配置</p>
         # @type PublicNetConfig: :class:`Tencentcloud::Tcb.v20180608.models.FunctionPublicNetConfig`
+        # @param CfsConfig: <p>文件系统配置参数，用于云函数挂载文件系统</p>
+        # @type CfsConfig: :class:`Tencentcloud::Tcb.v20180608.models.CfsConfig`
         # @param AsyncRunEnable: <p>是否开启异步属性，TRUE 为开启，FALSE为关闭</p>
         # @type AsyncRunEnable: String
         # @param TraceEnable: <p>是否开启事件追踪，TRUE 为开启，FALSE为关闭</p>
@@ -2832,12 +2906,14 @@ module TencentCloud
         # @type AutoDeployClsTopicIndex: String
         # @param DnsCache: <p>是否开启Dns缓存能力。只支持EVENT函数。默认为FALSE，TRUE 为开启，FALSE为关闭</p>
         # @type DnsCache: String
+        # @param IntranetConfig: <p>内网访问配置</p>
+        # @type IntranetConfig: :class:`Tencentcloud::Tcb.v20180608.models.IntranetConfigIn`
         # @param EipConfig: <p>EipConfig固定ip配置</p>
         # @type EipConfig: :class:`Tencentcloud::Tcb.v20180608.models.FunctionEipConfigFixed`
 
-        attr_accessor :FunctionName, :EnvId, :Handler, :MemorySize, :Timeout, :UseGpu, :InstallDependency, :Stamp, :Role, :Description, :Runtime, :ClsTopicId, :ClsLogsetId, :Code, :PrivateConfig, :Type, :ProtocolType, :Environment, :InitTimeout, :CodeSource, :VpcConfig, :Layers, :PublicNetConfig, :AsyncRunEnable, :TraceEnable, :AutoCreateClsTopic, :AutoDeployClsTopicIndex, :DnsCache, :EipConfig
+        attr_accessor :FunctionName, :EnvId, :Handler, :MemorySize, :Timeout, :UseGpu, :InstallDependency, :Stamp, :Role, :Description, :Runtime, :ClsTopicId, :ClsLogsetId, :Code, :PrivateConfig, :Type, :ProtocolType, :Environment, :InstanceConcurrencyConfig, :InitTimeout, :ProtocolParams, :CodeSource, :VpcConfig, :Layers, :DeadLetterConfig, :PublicNetConfig, :CfsConfig, :AsyncRunEnable, :TraceEnable, :AutoCreateClsTopic, :AutoDeployClsTopicIndex, :DnsCache, :IntranetConfig, :EipConfig
 
-        def initialize(functionname=nil, envid=nil, handler=nil, memorysize=nil, timeout=nil, usegpu=nil, installdependency=nil, stamp=nil, role=nil, description=nil, runtime=nil, clstopicid=nil, clslogsetid=nil, code=nil, privateconfig=nil, type=nil, protocoltype=nil, environment=nil, inittimeout=nil, codesource=nil, vpcconfig=nil, layers=nil, publicnetconfig=nil, asyncrunenable=nil, traceenable=nil, autocreateclstopic=nil, autodeployclstopicindex=nil, dnscache=nil, eipconfig=nil)
+        def initialize(functionname=nil, envid=nil, handler=nil, memorysize=nil, timeout=nil, usegpu=nil, installdependency=nil, stamp=nil, role=nil, description=nil, runtime=nil, clstopicid=nil, clslogsetid=nil, code=nil, privateconfig=nil, type=nil, protocoltype=nil, environment=nil, instanceconcurrencyconfig=nil, inittimeout=nil, protocolparams=nil, codesource=nil, vpcconfig=nil, layers=nil, deadletterconfig=nil, publicnetconfig=nil, cfsconfig=nil, asyncrunenable=nil, traceenable=nil, autocreateclstopic=nil, autodeployclstopicindex=nil, dnscache=nil, intranetconfig=nil, eipconfig=nil)
           @FunctionName = functionname
           @EnvId = envid
           @Handler = handler
@@ -2856,16 +2932,21 @@ module TencentCloud
           @Type = type
           @ProtocolType = protocoltype
           @Environment = environment
+          @InstanceConcurrencyConfig = instanceconcurrencyconfig
           @InitTimeout = inittimeout
+          @ProtocolParams = protocolparams
           @CodeSource = codesource
           @VpcConfig = vpcconfig
           @Layers = layers
+          @DeadLetterConfig = deadletterconfig
           @PublicNetConfig = publicnetconfig
+          @CfsConfig = cfsconfig
           @AsyncRunEnable = asyncrunenable
           @TraceEnable = traceenable
           @AutoCreateClsTopic = autocreateclstopic
           @AutoDeployClsTopicIndex = autodeployclstopicindex
           @DnsCache = dnscache
+          @IntranetConfig = intranetconfig
           @EipConfig = eipconfig
         end
 
@@ -2897,7 +2978,15 @@ module TencentCloud
             @Environment = FunctionEnvironment.new
             @Environment.deserialize(params['Environment'])
           end
+          unless params['InstanceConcurrencyConfig'].nil?
+            @InstanceConcurrencyConfig = InstanceConcurrencyConfig.new
+            @InstanceConcurrencyConfig.deserialize(params['InstanceConcurrencyConfig'])
+          end
           @InitTimeout = params['InitTimeout']
+          unless params['ProtocolParams'].nil?
+            @ProtocolParams = ProtocolParams.new
+            @ProtocolParams.deserialize(params['ProtocolParams'])
+          end
           @CodeSource = params['CodeSource']
           unless params['VpcConfig'].nil?
             @VpcConfig = FunctionVpcConfig.new
@@ -2911,15 +3000,27 @@ module TencentCloud
               @Layers << functionlayer_tmp
             end
           end
+          unless params['DeadLetterConfig'].nil?
+            @DeadLetterConfig = DeadLetterConfig.new
+            @DeadLetterConfig.deserialize(params['DeadLetterConfig'])
+          end
           unless params['PublicNetConfig'].nil?
             @PublicNetConfig = FunctionPublicNetConfig.new
             @PublicNetConfig.deserialize(params['PublicNetConfig'])
+          end
+          unless params['CfsConfig'].nil?
+            @CfsConfig = CfsConfig.new
+            @CfsConfig.deserialize(params['CfsConfig'])
           end
           @AsyncRunEnable = params['AsyncRunEnable']
           @TraceEnable = params['TraceEnable']
           @AutoCreateClsTopic = params['AutoCreateClsTopic']
           @AutoDeployClsTopicIndex = params['AutoDeployClsTopicIndex']
           @DnsCache = params['DnsCache']
+          unless params['IntranetConfig'].nil?
+            @IntranetConfig = IntranetConfigIn.new
+            @IntranetConfig.deserialize(params['IntranetConfig'])
+          end
           unless params['EipConfig'].nil?
             @EipConfig = FunctionEipConfigFixed.new
             @EipConfig.deserialize(params['EipConfig'])
@@ -3720,6 +3821,33 @@ module TencentCloud
           @EnvId = params['EnvId']
           @InstanceId = params['InstanceId']
           @Schema = params['Schema']
+        end
+      end
+
+      # 同[DeadLetterConfig](https://document.capi.woa.com/document/product/583/17244#DeadLetterConfig)
+      class DeadLetterConfig < TencentCloud::Common::AbstractModel
+        # @param Type: <p>类型（如 cos、cmq）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+        # @param Name: <p>资源名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Name: String
+        # @param FilterType: <p>过滤类型</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FilterType: String
+
+        attr_accessor :Type, :Name, :FilterType
+
+        def initialize(type=nil, name=nil, filtertype=nil)
+          @Type = type
+          @Name = name
+          @FilterType = filtertype
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @Name = params['Name']
+          @FilterType = params['FilterType']
         end
       end
 
@@ -6094,16 +6222,23 @@ module TencentCloud
 
       # DescribeEnvInfo返回参数结构体
       class DescribeEnvInfoResponse < TencentCloud::Common::AbstractModel
+        # @param EnvInfo: <p>环境资源详情</p>
+        # @type EnvInfo: :class:`Tencentcloud::Tcb.v20180608.models.EnvInfoInner`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :EnvInfo, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(envinfo=nil, requestid=nil)
+          @EnvInfo = envinfo
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['EnvInfo'].nil?
+            @EnvInfo = EnvInfoInner.new
+            @EnvInfo.deserialize(params['EnvInfo'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -8146,6 +8281,17 @@ module TencentCloud
         end
       end
 
+      # 同[EipConfigOut](https://document.capi.woa.com/document/product/583/17244#EipConfigOut)
+      class EipConfig < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
       # 同[EipOutConfig](https://document.capi.woa.com/document/product/583/17244#EipOutConfig)
       class EipOutConfig < TencentCloud::Common::AbstractModel
         # @param EipFixed: <p>是否固定 EIP</p>
@@ -8580,6 +8726,22 @@ module TencentCloud
             end
           end
           @PlatformId = params['PlatformId']
+        end
+      end
+
+      # EnvInfo，环境详细信息（公司内部版）
+      class EnvInfoInner < TencentCloud::Common::AbstractModel
+        # @param CircleEndTime: <p>当前周期结束时间</p>
+        # @type CircleEndTime: String
+
+        attr_accessor :CircleEndTime
+
+        def initialize(circleendtime=nil)
+          @CircleEndTime = circleendtime
+        end
+
+        def deserialize(params)
+          @CircleEndTime = params['CircleEndTime']
         end
       end
 
@@ -9193,10 +9355,22 @@ module TencentCloud
         # @type Type: String
         # @param L5Enable: <p>是否启用 L5 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
         # @type L5Enable: String
+        # @param Layers: <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Layers: Array
+        # @param DeadLetterConfig: <p>死信队列</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DeadLetterConfig: :class:`Tencentcloud::Tcb.v20180608.models.DeadLetterConfig`
         # @param AddTime: <p>函数创建时间</p>
         # @type AddTime: String
+        # @param PublicNetConfig: <p>公网访问配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublicNetConfig: :class:`Tencentcloud::Tcb.v20180608.models.PublicNetConfig`
         # @param OnsEnable: <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
         # @type OnsEnable: String
+        # @param CfsConfig: <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CfsConfig: :class:`Tencentcloud::Tcb.v20180608.models.CfsConfig`
         # @param AvailableStatus: <p>计费状态 (&quot;Available&quot; 等)</p>
         # @type AvailableStatus: String
         # @param Qualifier: <p>函数版本（查询时传入的）</p>
@@ -9210,12 +9384,25 @@ module TencentCloud
         # @param ImageConfig: <p>镜像配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ImageConfig: :class:`Tencentcloud::Tcb.v20180608.models.AgentRuntimeCodeImageConfig`
+        # @param ProtocolType: <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+        # @type ProtocolType: String
+        # @param ProtocolParams: <p>协议参数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ProtocolParams: :class:`Tencentcloud::Tcb.v20180608.models.ProtocolParams`
+        # @param InstanceConcurrencyConfig: <p>单实例并发</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceConcurrencyConfig: :class:`Tencentcloud::Tcb.v20180608.models.InstanceConcurrencyConfig`
+        # @param DnsCache: <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+        # @type DnsCache: String
+        # @param IntranetConfig: <p>内网访问配置</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IntranetConfig: :class:`Tencentcloud::Tcb.v20180608.models.IntranetConfigOut`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ModTime, :CodeInfo, :Description, :Triggers, :Handler, :CodeSize, :Timeout, :FunctionVersion, :MemorySize, :Runtime, :FunctionName, :VpcConfig, :UseGpu, :Environment, :CodeResult, :ErrNo, :Namespace, :Role, :InstallDependency, :Status, :ClsLogsetId, :ClsTopicId, :FunctionId, :Tags, :EipConfig, :Type, :L5Enable, :AddTime, :OnsEnable, :AvailableStatus, :Qualifier, :InitTimeout, :AsyncRunEnable, :TraceEnable, :ImageConfig, :RequestId
+        attr_accessor :ModTime, :CodeInfo, :Description, :Triggers, :Handler, :CodeSize, :Timeout, :FunctionVersion, :MemorySize, :Runtime, :FunctionName, :VpcConfig, :UseGpu, :Environment, :CodeResult, :ErrNo, :Namespace, :Role, :InstallDependency, :Status, :ClsLogsetId, :ClsTopicId, :FunctionId, :Tags, :EipConfig, :Type, :L5Enable, :Layers, :DeadLetterConfig, :AddTime, :PublicNetConfig, :OnsEnable, :CfsConfig, :AvailableStatus, :Qualifier, :InitTimeout, :AsyncRunEnable, :TraceEnable, :ImageConfig, :ProtocolType, :ProtocolParams, :InstanceConcurrencyConfig, :DnsCache, :IntranetConfig, :RequestId
 
-        def initialize(modtime=nil, codeinfo=nil, description=nil, triggers=nil, handler=nil, codesize=nil, timeout=nil, functionversion=nil, memorysize=nil, runtime=nil, functionname=nil, vpcconfig=nil, usegpu=nil, environment=nil, coderesult=nil, errno=nil, namespace=nil, role=nil, installdependency=nil, status=nil, clslogsetid=nil, clstopicid=nil, functionid=nil, tags=nil, eipconfig=nil, type=nil, l5enable=nil, addtime=nil, onsenable=nil, availablestatus=nil, qualifier=nil, inittimeout=nil, asyncrunenable=nil, traceenable=nil, imageconfig=nil, requestid=nil)
+        def initialize(modtime=nil, codeinfo=nil, description=nil, triggers=nil, handler=nil, codesize=nil, timeout=nil, functionversion=nil, memorysize=nil, runtime=nil, functionname=nil, vpcconfig=nil, usegpu=nil, environment=nil, coderesult=nil, errno=nil, namespace=nil, role=nil, installdependency=nil, status=nil, clslogsetid=nil, clstopicid=nil, functionid=nil, tags=nil, eipconfig=nil, type=nil, l5enable=nil, layers=nil, deadletterconfig=nil, addtime=nil, publicnetconfig=nil, onsenable=nil, cfsconfig=nil, availablestatus=nil, qualifier=nil, inittimeout=nil, asyncrunenable=nil, traceenable=nil, imageconfig=nil, protocoltype=nil, protocolparams=nil, instanceconcurrencyconfig=nil, dnscache=nil, intranetconfig=nil, requestid=nil)
           @ModTime = modtime
           @CodeInfo = codeinfo
           @Description = description
@@ -9243,14 +9430,23 @@ module TencentCloud
           @EipConfig = eipconfig
           @Type = type
           @L5Enable = l5enable
+          @Layers = layers
+          @DeadLetterConfig = deadletterconfig
           @AddTime = addtime
+          @PublicNetConfig = publicnetconfig
           @OnsEnable = onsenable
+          @CfsConfig = cfsconfig
           @AvailableStatus = availablestatus
           @Qualifier = qualifier
           @InitTimeout = inittimeout
           @AsyncRunEnable = asyncrunenable
           @TraceEnable = traceenable
           @ImageConfig = imageconfig
+          @ProtocolType = protocoltype
+          @ProtocolParams = protocolparams
+          @InstanceConcurrencyConfig = instanceconcurrencyconfig
+          @DnsCache = dnscache
+          @IntranetConfig = intranetconfig
           @RequestId = requestid
         end
 
@@ -9305,8 +9501,28 @@ module TencentCloud
           end
           @Type = params['Type']
           @L5Enable = params['L5Enable']
+          unless params['Layers'].nil?
+            @Layers = []
+            params['Layers'].each do |i|
+              layerversioninfo_tmp = LayerVersionInfo.new
+              layerversioninfo_tmp.deserialize(i)
+              @Layers << layerversioninfo_tmp
+            end
+          end
+          unless params['DeadLetterConfig'].nil?
+            @DeadLetterConfig = DeadLetterConfig.new
+            @DeadLetterConfig.deserialize(params['DeadLetterConfig'])
+          end
           @AddTime = params['AddTime']
+          unless params['PublicNetConfig'].nil?
+            @PublicNetConfig = PublicNetConfig.new
+            @PublicNetConfig.deserialize(params['PublicNetConfig'])
+          end
           @OnsEnable = params['OnsEnable']
+          unless params['CfsConfig'].nil?
+            @CfsConfig = CfsConfig.new
+            @CfsConfig.deserialize(params['CfsConfig'])
+          end
           @AvailableStatus = params['AvailableStatus']
           @Qualifier = params['Qualifier']
           @InitTimeout = params['InitTimeout']
@@ -9315,6 +9531,20 @@ module TencentCloud
           unless params['ImageConfig'].nil?
             @ImageConfig = AgentRuntimeCodeImageConfig.new
             @ImageConfig.deserialize(params['ImageConfig'])
+          end
+          @ProtocolType = params['ProtocolType']
+          unless params['ProtocolParams'].nil?
+            @ProtocolParams = ProtocolParams.new
+            @ProtocolParams.deserialize(params['ProtocolParams'])
+          end
+          unless params['InstanceConcurrencyConfig'].nil?
+            @InstanceConcurrencyConfig = InstanceConcurrencyConfig.new
+            @InstanceConcurrencyConfig.deserialize(params['InstanceConcurrencyConfig'])
+          end
+          @DnsCache = params['DnsCache']
+          unless params['IntranetConfig'].nil?
+            @IntranetConfig = IntranetConfigOut.new
+            @IntranetConfig.deserialize(params['IntranetConfig'])
           end
           @RequestId = params['RequestId']
         end
@@ -10234,6 +10464,92 @@ module TencentCloud
         end
       end
 
+      # 同[InstanceConcurrencyConfig](https://document.capi.woa.com/document/product/583/17244#InstanceConcurrencyConfig)
+      class InstanceConcurrencyConfig < TencentCloud::Common::AbstractModel
+        # @param DynamicEnabled: <p>是否开启智能动态并发</p>
+        # @type DynamicEnabled: String
+        # @param MaxConcurrency: <p>单实例并发数最大值</p>
+        # @type MaxConcurrency: Integer
+        # @param InstanceIsolationEnabled: <p>安全隔离开关</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type InstanceIsolationEnabled: String
+        # @param Type: <p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Type: String
+        # @param MixNodeConfig: <p>动态并发参数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MixNodeConfig: Array
+        # @param SessionConfig: <p>会话配置参数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionConfig: :class:`Tencentcloud::Tcb.v20180608.models.SessionConfig`
+
+        attr_accessor :DynamicEnabled, :MaxConcurrency, :InstanceIsolationEnabled, :Type, :MixNodeConfig, :SessionConfig
+
+        def initialize(dynamicenabled=nil, maxconcurrency=nil, instanceisolationenabled=nil, type=nil, mixnodeconfig=nil, sessionconfig=nil)
+          @DynamicEnabled = dynamicenabled
+          @MaxConcurrency = maxconcurrency
+          @InstanceIsolationEnabled = instanceisolationenabled
+          @Type = type
+          @MixNodeConfig = mixnodeconfig
+          @SessionConfig = sessionconfig
+        end
+
+        def deserialize(params)
+          @DynamicEnabled = params['DynamicEnabled']
+          @MaxConcurrency = params['MaxConcurrency']
+          @InstanceIsolationEnabled = params['InstanceIsolationEnabled']
+          @Type = params['Type']
+          unless params['MixNodeConfig'].nil?
+            @MixNodeConfig = []
+            params['MixNodeConfig'].each do |i|
+              mixnodeconfig_tmp = MixNodeConfig.new
+              mixnodeconfig_tmp.deserialize(i)
+              @MixNodeConfig << mixnodeconfig_tmp
+            end
+          end
+          unless params['SessionConfig'].nil?
+            @SessionConfig = SessionConfig.new
+            @SessionConfig.deserialize(params['SessionConfig'])
+          end
+        end
+      end
+
+      # 云函数内网访问配置
+      class IntranetConfigIn < TencentCloud::Common::AbstractModel
+        # @param IpFixed: <p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>
+        # @type IpFixed: String
+
+        attr_accessor :IpFixed
+
+        def initialize(ipfixed=nil)
+          @IpFixed = ipfixed
+        end
+
+        def deserialize(params)
+          @IpFixed = params['IpFixed']
+        end
+      end
+
+      # 内网配置
+      class IntranetConfigOut < TencentCloud::Common::AbstractModel
+        # @param IpFixed: <p>是否固定内网 IP</p>
+        # @type IpFixed: String
+        # @param IpAddress: <p>若已启用固定内网IP，则该字段返回使用的IP列表</p>
+        # @type IpAddress: Array
+
+        attr_accessor :IpFixed, :IpAddress
+
+        def initialize(ipfixed=nil, ipaddress=nil)
+          @IpFixed = ipfixed
+          @IpAddress = ipaddress
+        end
+
+        def deserialize(params)
+          @IpFixed = params['IpFixed']
+          @IpAddress = params['IpAddress']
+        end
+      end
+
       # 键值对
       class KVPair < TencentCloud::Common::AbstractModel
         # @param Key: 键
@@ -10251,6 +10567,70 @@ module TencentCloud
         def deserialize(params)
           @Key = params['Key']
           @Value = params['Value']
+        end
+      end
+
+      # 同[LayerVersionInfo](https://document.capi.woa.com/document/product/583/17244#LayerVersionInfo)
+      class LayerVersionInfo < TencentCloud::Common::AbstractModel
+        # @param CompatibleRuntimes: <p>适用的运行时列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CompatibleRuntimes: Array
+        # @param AddTime: <p>创建时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AddTime: String
+        # @param Description: <p>版本描述</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Description: String
+        # @param LicenseInfo: <p>许可证信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LicenseInfo: String
+        # @param LayerVersion: <p>版本号（整数）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LayerVersion: Integer
+        # @param LayerName: <p>层名称</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type LayerName: String
+        # @param Status: <p>状态（如 &quot;Active&quot;）</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+        # @param Stamp: <p>Stamp 字段</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Stamp: String
+        # @param Tags: <p>标签列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Tags: Array
+
+        attr_accessor :CompatibleRuntimes, :AddTime, :Description, :LicenseInfo, :LayerVersion, :LayerName, :Status, :Stamp, :Tags
+
+        def initialize(compatibleruntimes=nil, addtime=nil, description=nil, licenseinfo=nil, layerversion=nil, layername=nil, status=nil, stamp=nil, tags=nil)
+          @CompatibleRuntimes = compatibleruntimes
+          @AddTime = addtime
+          @Description = description
+          @LicenseInfo = licenseinfo
+          @LayerVersion = layerversion
+          @LayerName = layername
+          @Status = status
+          @Stamp = stamp
+          @Tags = tags
+        end
+
+        def deserialize(params)
+          @CompatibleRuntimes = params['CompatibleRuntimes']
+          @AddTime = params['AddTime']
+          @Description = params['Description']
+          @LicenseInfo = params['LicenseInfo']
+          @LayerVersion = params['LayerVersion']
+          @LayerName = params['LayerName']
+          @Status = params['Status']
+          @Stamp = params['Stamp']
+          unless params['Tags'].nil?
+            @Tags = []
+            params['Tags'].each do |i|
+              tag_tmp = Tag.new
+              tag_tmp.deserialize(i)
+              @Tags << tag_tmp
+            end
+          end
         end
       end
 
@@ -11124,6 +11504,30 @@ module TencentCloud
           @AppliedAt = params['AppliedAt']
           @Source = params['Source']
           @CreatedBy = params['CreatedBy']
+        end
+      end
+
+      # 动态并发配置
+
+      # 同[MixNodeConfig](https://document.capi.woa.com/document/product/583/17244#MixNodeConfig)
+      class MixNodeConfig < TencentCloud::Common::AbstractModel
+        # @param NodeSpec: <p>GPU机型名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type NodeSpec: String
+        # @param Num: <p>并发个数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Num: Integer
+
+        attr_accessor :NodeSpec, :Num
+
+        def initialize(nodespec=nil, num=nil)
+          @NodeSpec = nodespec
+          @Num = num
+        end
+
+        def deserialize(params)
+          @NodeSpec = params['NodeSpec']
+          @Num = params['Num']
         end
       end
 
@@ -13283,6 +13687,25 @@ module TencentCloud
         end
       end
 
+      # 同(ProtocolParams)[https://document.capi.woa.com/document/product/583/17244#ProtocolParams]
+      class ProtocolParams < TencentCloud::Common::AbstractModel
+        # @param WSParams: <p>协议参数（HTTP 函数）</p>
+        # @type WSParams: :class:`Tencentcloud::Tcb.v20180608.models.WSParams`
+
+        attr_accessor :WSParams
+
+        def initialize(wsparams=nil)
+          @WSParams = wsparams
+        end
+
+        def deserialize(params)
+          unless params['WSParams'].nil?
+            @WSParams = WSParams.new
+            @WSParams.deserialize(params['WSParams'])
+          end
+        end
+      end
+
       # 身份源配置信息。描述云开发环境下用户登录身份源的完整配置，定义了用户通过何种方式进入系统并完成身份认证。支持多种类型：包括标准协议身份源（OAuth 2.0、OIDC、SAML 2.0）、内置身份源（邮箱登录、自定义登录）以及通过插件机制扩展的身份源（如 CAS）。每个身份源包含认证配置、启用状态、用户自动注册策略、信息透传模式等核心属性，是登录认证流程的核心数据结构。
       class Provider < TencentCloud::Common::AbstractModel
         # @param Id: 身份源的唯一标识符，用于在系统内区分不同的身份源。格式要求：2~32 位，仅支持小写英文字母和数字，不可包含空格或特殊字符。创建后不可修改
@@ -13574,6 +13997,31 @@ module TencentCloud
           @Email = params['Email']
           @PhoneNumber = params['PhoneNumber']
           @Groups = params['Groups']
+        end
+      end
+
+      # 云函数公网访问配置
+      class PublicNetConfig < TencentCloud::Common::AbstractModel
+        # @param PublicNetStatus: 是否开启公网访问能力取值['DISABLE','ENABLE']
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PublicNetStatus: String
+        # @param EipConfig: Eip配置
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EipConfig: :class:`Tencentcloud::Tcb.v20180608.models.EipConfig`
+
+        attr_accessor :PublicNetStatus, :EipConfig
+
+        def initialize(publicnetstatus=nil, eipconfig=nil)
+          @PublicNetStatus = publicnetstatus
+          @EipConfig = eipconfig
+        end
+
+        def deserialize(params)
+          @PublicNetStatus = params['PublicNetStatus']
+          unless params['EipConfig'].nil?
+            @EipConfig = EipConfig.new
+            @EipConfig.deserialize(params['EipConfig'])
+          end
         end
       end
 
@@ -14258,6 +14706,79 @@ module TencentCloud
         end
       end
 
+      # 会话参数
+
+      # 同[SessionConfig](https://document.capi.woa.com/document/product/583/17244#SessionConfig)
+      class SessionConfig < TencentCloud::Common::AbstractModel
+        # @param SessionSource: <p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionSource: String
+        # @param SessionName: <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionName: String
+        # @param MaximumConcurrencySessionPerInstance: <p>最大并发会话数</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MaximumConcurrencySessionPerInstance: Integer
+        # @param MaximumTTLInSeconds: <p>生命周期</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MaximumTTLInSeconds: Integer
+        # @param MaximumIdleTimeInSeconds: <p>空闲时长</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MaximumIdleTimeInSeconds: Integer
+        # @param SessionPath: <p>session 对应的路径信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SessionPath: String
+        # @param IdleTimeoutStrategy: <p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type IdleTimeoutStrategy: String
+
+        attr_accessor :SessionSource, :SessionName, :MaximumConcurrencySessionPerInstance, :MaximumTTLInSeconds, :MaximumIdleTimeInSeconds, :SessionPath, :IdleTimeoutStrategy
+
+        def initialize(sessionsource=nil, sessionname=nil, maximumconcurrencysessionperinstance=nil, maximumttlinseconds=nil, maximumidletimeinseconds=nil, sessionpath=nil, idletimeoutstrategy=nil)
+          @SessionSource = sessionsource
+          @SessionName = sessionname
+          @MaximumConcurrencySessionPerInstance = maximumconcurrencysessionperinstance
+          @MaximumTTLInSeconds = maximumttlinseconds
+          @MaximumIdleTimeInSeconds = maximumidletimeinseconds
+          @SessionPath = sessionpath
+          @IdleTimeoutStrategy = idletimeoutstrategy
+        end
+
+        def deserialize(params)
+          @SessionSource = params['SessionSource']
+          @SessionName = params['SessionName']
+          @MaximumConcurrencySessionPerInstance = params['MaximumConcurrencySessionPerInstance']
+          @MaximumTTLInSeconds = params['MaximumTTLInSeconds']
+          @MaximumIdleTimeInSeconds = params['MaximumIdleTimeInSeconds']
+          @SessionPath = params['SessionPath']
+          @IdleTimeoutStrategy = params['IdleTimeoutStrategy']
+        end
+      end
+
+      # session 源配置
+      class SessionSourceInfo < TencentCloud::Common::AbstractModel
+        # @param SessionSource: <p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>
+        # @type SessionSource: String
+        # @param SessionName: <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+        # @type SessionName: String
+        # @param SessionPath: <p>session 对应的路径信息</p>
+        # @type SessionPath: String
+
+        attr_accessor :SessionSource, :SessionName, :SessionPath
+
+        def initialize(sessionsource=nil, sessionname=nil, sessionpath=nil)
+          @SessionSource = sessionsource
+          @SessionName = sessionname
+          @SessionPath = sessionpath
+        end
+
+        def deserialize(params)
+          @SessionSource = params['SessionSource']
+          @SessionName = params['SessionName']
+          @SessionPath = params['SessionPath']
+        end
+      end
+
       # 静态托管的执行命令
       class StaticCmd < TencentCloud::Common::AbstractModel
         # @param BuildCmd: 构建命令
@@ -14799,6 +15320,8 @@ module TencentCloud
         # @type VpcConfig: :class:`Tencentcloud::Tcb.v20180608.models.FunctionVpcConfig`
         # @param PublicNetConfig: <p>公网访问配置</p>
         # @type PublicNetConfig: :class:`Tencentcloud::Tcb.v20180608.models.FunctionPublicNetConfig`
+        # @param InstanceConcurrencyConfig: <p>单实例多并发配置。只支持Web函数。</p>
+        # @type InstanceConcurrencyConfig: :class:`Tencentcloud::Tcb.v20180608.models.InstanceConcurrencyConfig`
         # @param Runtime: <p>函数运行环境，创建时指定，目前不支持修改。</p>
         # @type Runtime: String
         # @param Role: <p>函数绑定的角色</p>
@@ -14815,16 +15338,28 @@ module TencentCloud
         # @type L5Enable: String
         # @param Layers: <p>函数要关联的层版本列表，层的版本会按照在列表中顺序依次覆盖。</p>
         # @type Layers: Array
+        # @param DeadLetterConfig: <p>函数关联的死信队列信息</p>
+        # @type DeadLetterConfig: :class:`Tencentcloud::Tcb.v20180608.models.DeadLetterConfig`
+        # @param CfsConfig: <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+        # @type CfsConfig: :class:`Tencentcloud::Tcb.v20180608.models.CfsConfig`
         # @param InitTimeout: <p>函数初始化执行超时时间</p>
         # @type InitTimeout: Integer
+        # @param ProtocolParams: <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+        # @type ProtocolParams: :class:`Tencentcloud::Tcb.v20180608.models.ProtocolParams`
         # @param DnsCache: <p>是否开启Dns缓存能力。只支持EVENT函数。</p><p>默认值：FALSE</p>
         # @type DnsCache: String
+        # @param IntranetConfig: <p>内网访问配置</p>
+        # @type IntranetConfig: :class:`Tencentcloud::Tcb.v20180608.models.IntranetConfigIn`
         # @param IgnoreSysLog: <p>忽略系统日志上报</p>
         # @type IgnoreSysLog: String
+        # @param SessionSourceConfig: <p>session源配置</p>
+        # @type SessionSourceConfig: Array
+        # @param RequestType: <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+        # @type RequestType: String
 
-        attr_accessor :EnvId, :FunctionName, :Description, :MemorySize, :Timeout, :Environment, :VpcConfig, :PublicNetConfig, :Runtime, :Role, :InstallDependency, :ClsTopicId, :ClsLogsetId, :Publish, :L5Enable, :Layers, :InitTimeout, :DnsCache, :IgnoreSysLog
+        attr_accessor :EnvId, :FunctionName, :Description, :MemorySize, :Timeout, :Environment, :VpcConfig, :PublicNetConfig, :InstanceConcurrencyConfig, :Runtime, :Role, :InstallDependency, :ClsTopicId, :ClsLogsetId, :Publish, :L5Enable, :Layers, :DeadLetterConfig, :CfsConfig, :InitTimeout, :ProtocolParams, :DnsCache, :IntranetConfig, :IgnoreSysLog, :SessionSourceConfig, :RequestType
 
-        def initialize(envid=nil, functionname=nil, description=nil, memorysize=nil, timeout=nil, environment=nil, vpcconfig=nil, publicnetconfig=nil, runtime=nil, role=nil, installdependency=nil, clstopicid=nil, clslogsetid=nil, publish=nil, l5enable=nil, layers=nil, inittimeout=nil, dnscache=nil, ignoresyslog=nil)
+        def initialize(envid=nil, functionname=nil, description=nil, memorysize=nil, timeout=nil, environment=nil, vpcconfig=nil, publicnetconfig=nil, instanceconcurrencyconfig=nil, runtime=nil, role=nil, installdependency=nil, clstopicid=nil, clslogsetid=nil, publish=nil, l5enable=nil, layers=nil, deadletterconfig=nil, cfsconfig=nil, inittimeout=nil, protocolparams=nil, dnscache=nil, intranetconfig=nil, ignoresyslog=nil, sessionsourceconfig=nil, requesttype=nil)
           @EnvId = envid
           @FunctionName = functionname
           @Description = description
@@ -14833,6 +15368,7 @@ module TencentCloud
           @Environment = environment
           @VpcConfig = vpcconfig
           @PublicNetConfig = publicnetconfig
+          @InstanceConcurrencyConfig = instanceconcurrencyconfig
           @Runtime = runtime
           @Role = role
           @InstallDependency = installdependency
@@ -14841,9 +15377,15 @@ module TencentCloud
           @Publish = publish
           @L5Enable = l5enable
           @Layers = layers
+          @DeadLetterConfig = deadletterconfig
+          @CfsConfig = cfsconfig
           @InitTimeout = inittimeout
+          @ProtocolParams = protocolparams
           @DnsCache = dnscache
+          @IntranetConfig = intranetconfig
           @IgnoreSysLog = ignoresyslog
+          @SessionSourceConfig = sessionsourceconfig
+          @RequestType = requesttype
         end
 
         def deserialize(params)
@@ -14864,6 +15406,10 @@ module TencentCloud
             @PublicNetConfig = FunctionPublicNetConfig.new
             @PublicNetConfig.deserialize(params['PublicNetConfig'])
           end
+          unless params['InstanceConcurrencyConfig'].nil?
+            @InstanceConcurrencyConfig = InstanceConcurrencyConfig.new
+            @InstanceConcurrencyConfig.deserialize(params['InstanceConcurrencyConfig'])
+          end
           @Runtime = params['Runtime']
           @Role = params['Role']
           @InstallDependency = params['InstallDependency']
@@ -14879,9 +15425,34 @@ module TencentCloud
               @Layers << functionlayer_tmp
             end
           end
+          unless params['DeadLetterConfig'].nil?
+            @DeadLetterConfig = DeadLetterConfig.new
+            @DeadLetterConfig.deserialize(params['DeadLetterConfig'])
+          end
+          unless params['CfsConfig'].nil?
+            @CfsConfig = CfsConfig.new
+            @CfsConfig.deserialize(params['CfsConfig'])
+          end
           @InitTimeout = params['InitTimeout']
+          unless params['ProtocolParams'].nil?
+            @ProtocolParams = ProtocolParams.new
+            @ProtocolParams.deserialize(params['ProtocolParams'])
+          end
           @DnsCache = params['DnsCache']
+          unless params['IntranetConfig'].nil?
+            @IntranetConfig = IntranetConfigIn.new
+            @IntranetConfig.deserialize(params['IntranetConfig'])
+          end
           @IgnoreSysLog = params['IgnoreSysLog']
+          unless params['SessionSourceConfig'].nil?
+            @SessionSourceConfig = []
+            params['SessionSourceConfig'].each do |i|
+              sessionsourceinfo_tmp = SessionSourceInfo.new
+              sessionsourceinfo_tmp.deserialize(i)
+              @SessionSourceConfig << sessionsourceinfo_tmp
+            end
+          end
+          @RequestType = params['RequestType']
         end
       end
 
@@ -15521,6 +16092,22 @@ module TencentCloud
             @EO.deserialize(params['EO'])
           end
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 同[WSParams](https://document.capi.woa.com/document/product/583/17244#WSParams)
+      class WSParams < TencentCloud::Common::AbstractModel
+        # @param IdleTimeOut: <p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>
+        # @type IdleTimeOut: Integer
+
+        attr_accessor :IdleTimeOut
+
+        def initialize(idletimeout=nil)
+          @IdleTimeOut = idletimeout
+        end
+
+        def deserialize(params)
+          @IdleTimeOut = params['IdleTimeOut']
         end
       end
 

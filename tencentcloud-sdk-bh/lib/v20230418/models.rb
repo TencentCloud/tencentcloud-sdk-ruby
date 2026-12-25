@@ -5754,7 +5754,7 @@ module TencentCloud
 
       # 登录安全设置
       class LoginSetting < TencentCloud::Common::AbstractModel
-        # @param TimeOut: <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+        # @param TimeOut: <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
         # @type TimeOut: Integer
         # @param LockThreshold: <p>连续密码错误次数，超过锁定账号，3-5</p>
         # @type LockThreshold: Integer
@@ -5766,16 +5766,19 @@ module TencentCloud
         # @type EnableSingleLogin: Integer
         # @param EnableDeviceFingerprintVerify: <p>主机指纹校验开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
         # @type EnableDeviceFingerprintVerify: Integer
+        # @param Timeout: <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+        # @type Timeout: Integer
 
-        attr_accessor :TimeOut, :LockThreshold, :LockTime, :InactiveUserLock, :EnableSingleLogin, :EnableDeviceFingerprintVerify
+        attr_accessor :TimeOut, :LockThreshold, :LockTime, :InactiveUserLock, :EnableSingleLogin, :EnableDeviceFingerprintVerify, :Timeout
 
-        def initialize(timeout=nil, lockthreshold=nil, locktime=nil, inactiveuserlock=nil, enablesinglelogin=nil, enabledevicefingerprintverify=nil)
+        def initialize(timeout=nil, lockthreshold=nil, locktime=nil, inactiveuserlock=nil, enablesinglelogin=nil, enabledevicefingerprintverify=nil, timeout=nil)
           @TimeOut = timeout
           @LockThreshold = lockthreshold
           @LockTime = locktime
           @InactiveUserLock = inactiveuserlock
           @EnableSingleLogin = enablesinglelogin
           @EnableDeviceFingerprintVerify = enabledevicefingerprintverify
+          @Timeout = timeout
         end
 
         def deserialize(params)
@@ -5785,6 +5788,7 @@ module TencentCloud
           @InactiveUserLock = params['InactiveUserLock']
           @EnableSingleLogin = params['EnableSingleLogin']
           @EnableDeviceFingerprintVerify = params['EnableDeviceFingerprintVerify']
+          @Timeout = params['Timeout']
         end
       end
 

@@ -659,6 +659,26 @@ module TencentCloud
         end
       end
 
+      # 克隆实例接口选择克隆账号配置
+      class CloneCustomAccountPasswordConfig < TencentCloud::Common::AbstractModel
+        # @param AccountName: <p>自定义账号名称</p>
+        # @type AccountName: String
+        # @param AccountPassword: <p>自定义账号密码</p>
+        # @type AccountPassword: String
+
+        attr_accessor :AccountName, :AccountPassword
+
+        def initialize(accountname=nil, accountpassword=nil)
+          @AccountName = accountname
+          @AccountPassword = accountpassword
+        end
+
+        def deserialize(params)
+          @AccountName = params['AccountName']
+          @AccountPassword = params['AccountPassword']
+        end
+      end
+
       # CloneInstances请求参数结构体
       class CloneInstancesRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>指定待克隆的源实例 ID。例如：crs-xjhsdj****。请登录<a href="https://console.cloud.tencent.com/redis">Redis控制台</a>在实例列表复制实例 ID。</p>
@@ -711,10 +731,16 @@ module TencentCloud
         # @type SSLBindPrivateIPv4: Boolean
         # @param ProductVersion: <p>指实例类型</p><p>枚举值：</p><ul><li>local： 通用 I 型</li><li>localv2： 通用 II 型</li></ul><p>不传则默认和原实例类型保持一致</p>
         # @type ProductVersion: String
+        # @param CloneCustomAccounts: <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+        # @type CloneCustomAccounts: Boolean
+        # @param CustomAccountPasswordMode: <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+        # @type CustomAccountPasswordMode: String
+        # @param CustomAccountPasswordConfigs: <p>逐账号密码配置</p>
+        # @type CustomAccountPasswordConfigs: Array
 
-        attr_accessor :InstanceId, :GoodsNum, :ZoneId, :BillingMode, :Period, :SecurityGroupIdList, :BackupId, :NoAuth, :VpcId, :SubnetId, :InstanceName, :Password, :AutoRenew, :VPort, :NodeSet, :ProjectId, :ResourceTags, :TemplateId, :AlarmPolicyList, :CloneTime, :EncryptPassword, :PasswordPolicy, :EnableSSL, :SSLBindPrivateIPv4, :ProductVersion
+        attr_accessor :InstanceId, :GoodsNum, :ZoneId, :BillingMode, :Period, :SecurityGroupIdList, :BackupId, :NoAuth, :VpcId, :SubnetId, :InstanceName, :Password, :AutoRenew, :VPort, :NodeSet, :ProjectId, :ResourceTags, :TemplateId, :AlarmPolicyList, :CloneTime, :EncryptPassword, :PasswordPolicy, :EnableSSL, :SSLBindPrivateIPv4, :ProductVersion, :CloneCustomAccounts, :CustomAccountPasswordMode, :CustomAccountPasswordConfigs
 
-        def initialize(instanceid=nil, goodsnum=nil, zoneid=nil, billingmode=nil, period=nil, securitygroupidlist=nil, backupid=nil, noauth=nil, vpcid=nil, subnetid=nil, instancename=nil, password=nil, autorenew=nil, vport=nil, nodeset=nil, projectid=nil, resourcetags=nil, templateid=nil, alarmpolicylist=nil, clonetime=nil, encryptpassword=nil, passwordpolicy=nil, enablessl=nil, sslbindprivateipv4=nil, productversion=nil)
+        def initialize(instanceid=nil, goodsnum=nil, zoneid=nil, billingmode=nil, period=nil, securitygroupidlist=nil, backupid=nil, noauth=nil, vpcid=nil, subnetid=nil, instancename=nil, password=nil, autorenew=nil, vport=nil, nodeset=nil, projectid=nil, resourcetags=nil, templateid=nil, alarmpolicylist=nil, clonetime=nil, encryptpassword=nil, passwordpolicy=nil, enablessl=nil, sslbindprivateipv4=nil, productversion=nil, clonecustomaccounts=nil, customaccountpasswordmode=nil, customaccountpasswordconfigs=nil)
           @InstanceId = instanceid
           @GoodsNum = goodsnum
           @ZoneId = zoneid
@@ -740,6 +766,9 @@ module TencentCloud
           @EnableSSL = enablessl
           @SSLBindPrivateIPv4 = sslbindprivateipv4
           @ProductVersion = productversion
+          @CloneCustomAccounts = clonecustomaccounts
+          @CustomAccountPasswordMode = customaccountpasswordmode
+          @CustomAccountPasswordConfigs = customaccountpasswordconfigs
         end
 
         def deserialize(params)
@@ -785,6 +814,16 @@ module TencentCloud
           @EnableSSL = params['EnableSSL']
           @SSLBindPrivateIPv4 = params['SSLBindPrivateIPv4']
           @ProductVersion = params['ProductVersion']
+          @CloneCustomAccounts = params['CloneCustomAccounts']
+          @CustomAccountPasswordMode = params['CustomAccountPasswordMode']
+          unless params['CustomAccountPasswordConfigs'].nil?
+            @CustomAccountPasswordConfigs = []
+            params['CustomAccountPasswordConfigs'].each do |i|
+              clonecustomaccountpasswordconfig_tmp = CloneCustomAccountPasswordConfig.new
+              clonecustomaccountpasswordconfig_tmp.deserialize(i)
+              @CustomAccountPasswordConfigs << clonecustomaccountpasswordconfig_tmp
+            end
+          end
         end
       end
 

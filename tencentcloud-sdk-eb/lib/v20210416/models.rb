@@ -1958,9 +1958,9 @@ module TencentCloud
 
       # PutEvents请求参数结构体
       class PutEventsRequest < TencentCloud::Common::AbstractModel
-        # @param EventList: 事件列表
+        # @param EventList: <p>事件列表</p>
         # @type EventList: Array
-        # @param EventBusId: 事件集ID
+        # @param EventBusId: <p>事件集ID</p>
         # @type EventBusId: String
 
         attr_accessor :EventList, :EventBusId
@@ -1983,18 +1983,46 @@ module TencentCloud
         end
       end
 
+      # 发送事件接口返回体
+      class PutEventsRespEventList < TencentCloud::Common::AbstractModel
+        # @param Id: eventId
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Id: String
+
+        attr_accessor :Id
+
+        def initialize(id=nil)
+          @Id = id
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+        end
+      end
+
       # PutEvents返回参数结构体
       class PutEventsResponse < TencentCloud::Common::AbstractModel
+        # @param EventList: <p>eventList</p>
+        # @type EventList: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :EventList, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(eventlist=nil, requestid=nil)
+          @EventList = eventlist
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['EventList'].nil?
+            @EventList = []
+            params['EventList'].each do |i|
+              puteventsrespeventlist_tmp = PutEventsRespEventList.new
+              puteventsrespeventlist_tmp.deserialize(i)
+              @EventList << puteventsrespeventlist_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end

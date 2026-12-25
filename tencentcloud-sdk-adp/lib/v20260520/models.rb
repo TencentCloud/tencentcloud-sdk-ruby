@@ -14683,15 +14683,15 @@ module TencentCloud
         # @param Temperature: <p>温度</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Temperature: Float
+        # @param TopK: <p>top_k</p>
+        # @type TopK: Integer
         # @param TopP: <p>top_p</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TopP: Float
-        # @param TopK: <p>top_k</p>
-        # @type TopK: Integer
 
-        attr_accessor :DeepThinking, :FrequencyPenalty, :MaxTokens, :PresencePenalty, :ReasoningEffort, :RepetitionPenalty, :ReplyFormat, :Seed, :StopSequenceList, :Temperature, :TopP, :TopK
+        attr_accessor :DeepThinking, :FrequencyPenalty, :MaxTokens, :PresencePenalty, :ReasoningEffort, :RepetitionPenalty, :ReplyFormat, :Seed, :StopSequenceList, :Temperature, :TopK, :TopP
 
-        def initialize(deepthinking=nil, frequencypenalty=nil, maxtokens=nil, presencepenalty=nil, reasoningeffort=nil, repetitionpenalty=nil, replyformat=nil, seed=nil, stopsequencelist=nil, temperature=nil, topp=nil, topk=nil)
+        def initialize(deepthinking=nil, frequencypenalty=nil, maxtokens=nil, presencepenalty=nil, reasoningeffort=nil, repetitionpenalty=nil, replyformat=nil, seed=nil, stopsequencelist=nil, temperature=nil, topk=nil, topp=nil)
           @DeepThinking = deepthinking
           @FrequencyPenalty = frequencypenalty
           @MaxTokens = maxtokens
@@ -14702,8 +14702,8 @@ module TencentCloud
           @Seed = seed
           @StopSequenceList = stopsequencelist
           @Temperature = temperature
-          @TopP = topp
           @TopK = topk
+          @TopP = topp
         end
 
         def deserialize(params)
@@ -14717,8 +14717,8 @@ module TencentCloud
           @Seed = params['Seed']
           @StopSequenceList = params['StopSequenceList']
           @Temperature = params['Temperature']
-          @TopP = params['TopP']
           @TopK = params['TopK']
+          @TopP = params['TopP']
         end
       end
 

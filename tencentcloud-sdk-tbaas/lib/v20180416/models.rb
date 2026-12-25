@@ -196,6 +196,62 @@ module TencentCloud
         end
       end
 
+      # 用户认证信息
+      class AuthData < TencentCloud::Common::AbstractModel
+        # @param MemberType: <p>成员类型:0个人，1企业</p>
+        # @type MemberType: String
+        # @param MemberName: <p>成员名称:个人姓名或企业名称</p>
+        # @type MemberName: String
+        # @param MemberArea: <p>成员地域:0大陆、1港澳、2台湾、3外籍</p>
+        # @type MemberArea: String
+        # @param AuthType: <p>实名认证方式:0未知，1有效证件，2财富通，3银行卡，4微信，5手Q</p>
+        # @type AuthType: String
+        # @param AuthenticateType: <p>企业认证类型:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+        # @type AuthenticateType: String
+        # @param IdCardType: <p>证件类型:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+        # @type IdCardType: String
+        # @param IdCard: <p>证件号码:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+        # @type IdCard: String
+        # @param OrgCode: <p>组织结构代码:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+        # @type OrgCode: String
+        # @param Contact: <p>企业联系人</p>
+        # @type Contact: String
+        # @param PassTime: <p>实名认证通过时间</p>
+        # @type PassTime: String
+        # @param Address: <p>地址</p>
+        # @type Address: String
+
+        attr_accessor :MemberType, :MemberName, :MemberArea, :AuthType, :AuthenticateType, :IdCardType, :IdCard, :OrgCode, :Contact, :PassTime, :Address
+
+        def initialize(membertype=nil, membername=nil, memberarea=nil, authtype=nil, authenticatetype=nil, idcardtype=nil, idcard=nil, orgcode=nil, contact=nil, passtime=nil, address=nil)
+          @MemberType = membertype
+          @MemberName = membername
+          @MemberArea = memberarea
+          @AuthType = authtype
+          @AuthenticateType = authenticatetype
+          @IdCardType = idcardtype
+          @IdCard = idcard
+          @OrgCode = orgcode
+          @Contact = contact
+          @PassTime = passtime
+          @Address = address
+        end
+
+        def deserialize(params)
+          @MemberType = params['MemberType']
+          @MemberName = params['MemberName']
+          @MemberArea = params['MemberArea']
+          @AuthType = params['AuthType']
+          @AuthenticateType = params['AuthenticateType']
+          @IdCardType = params['IdCardType']
+          @IdCard = params['IdCard']
+          @OrgCode = params['OrgCode']
+          @Contact = params['Contact']
+          @PassTime = params['PassTime']
+          @Address = params['Address']
+        end
+      end
+
       # 区块对象
       class Block < TencentCloud::Common::AbstractModel
         # @param BlockNum: 区块编号
@@ -848,6 +904,61 @@ module TencentCloud
         end
       end
 
+      # GetConsortiumMemberAuthData请求参数结构体
+      class GetConsortiumMemberAuthDataRequest < TencentCloud::Common::AbstractModel
+        # @param Module: <p>模块名</p>
+        # @type Module: String
+        # @param Operation: <p>操作名</p>
+        # @type Operation: String
+        # @param MemberUin: <p>成员账号ID</p>
+        # @type MemberUin: String
+        # @param MemberAppId: <p>成员APPID</p>
+        # @type MemberAppId: String
+
+        attr_accessor :Module, :Operation, :MemberUin, :MemberAppId
+
+        def initialize(_module=nil, operation=nil, memberuin=nil, memberappid=nil)
+          @Module = _module
+          @Operation = operation
+          @MemberUin = memberuin
+          @MemberAppId = memberappid
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @Operation = params['Operation']
+          @MemberUin = params['MemberUin']
+          @MemberAppId = params['MemberAppId']
+        end
+      end
+
+      # GetConsortiumMemberAuthData返回参数结构体
+      class GetConsortiumMemberAuthDataResponse < TencentCloud::Common::AbstractModel
+        # @param IsAuthenticated: <p>是否实名认证：0，无；1，有</p>
+        # @type IsAuthenticated: Integer
+        # @param AuthData: <p>用户认证信息，IsAuthenticated=1时有效</p>
+        # @type AuthData: :class:`Tencentcloud::Tbaas.v20180416.models.AuthData`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :IsAuthenticated, :AuthData, :RequestId
+
+        def initialize(isauthenticated=nil, authdata=nil, requestid=nil)
+          @IsAuthenticated = isauthenticated
+          @AuthData = authdata
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @IsAuthenticated = params['IsAuthenticated']
+          unless params['AuthData'].nil?
+            @AuthData = AuthData.new
+            @AuthData.deserialize(params['AuthData'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # GetInvokeTx请求参数结构体
       class GetInvokeTxRequest < TencentCloud::Common::AbstractModel
         # @param Module: 模块名，固定字段：transaction
@@ -1162,6 +1273,74 @@ module TencentCloud
 
         def deserialize(params)
           @EventId = params['EventId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # InviteConsortiumMember请求参数结构体
+      class InviteConsortiumMemberRequest < TencentCloud::Common::AbstractModel
+        # @param Module: <p>模块名称</p>
+        # @type Module: String
+        # @param Operation: <p>操作名</p>
+        # @type Operation: String
+        # @param MemberName: <p>成员名称</p>
+        # @type MemberName: String
+        # @param MemberUin: <p>成员账号</p>
+        # @type MemberUin: String
+        # @param ConsortiumId: <p>联盟ID</p>
+        # @type ConsortiumId: Integer
+        # @param MemberAppId: <p>邀请成员Appid</p>
+        # @type MemberAppId: String
+        # @param PhoneNumber: <p>成员电话</p>
+        # @type PhoneNumber: String
+        # @param Email: <p>成员邮箱</p>
+        # @type Email: String
+        # @param Notes: <p>备注</p>
+        # @type Notes: String
+        # @param InviteReason: <p>邀请原因</p>
+        # @type InviteReason: String
+
+        attr_accessor :Module, :Operation, :MemberName, :MemberUin, :ConsortiumId, :MemberAppId, :PhoneNumber, :Email, :Notes, :InviteReason
+
+        def initialize(_module=nil, operation=nil, membername=nil, memberuin=nil, consortiumid=nil, memberappid=nil, phonenumber=nil, email=nil, notes=nil, invitereason=nil)
+          @Module = _module
+          @Operation = operation
+          @MemberName = membername
+          @MemberUin = memberuin
+          @ConsortiumId = consortiumid
+          @MemberAppId = memberappid
+          @PhoneNumber = phonenumber
+          @Email = email
+          @Notes = notes
+          @InviteReason = invitereason
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @Operation = params['Operation']
+          @MemberName = params['MemberName']
+          @MemberUin = params['MemberUin']
+          @ConsortiumId = params['ConsortiumId']
+          @MemberAppId = params['MemberAppId']
+          @PhoneNumber = params['PhoneNumber']
+          @Email = params['Email']
+          @Notes = params['Notes']
+          @InviteReason = params['InviteReason']
+        end
+      end
+
+      # InviteConsortiumMember返回参数结构体
+      class InviteConsortiumMemberResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end

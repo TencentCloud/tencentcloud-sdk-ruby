@@ -17043,9 +17043,9 @@ module TencentCloud
         # @type TimeConsuming: String
         # @param Id: <p>id，前端用</p>
         # @type Id: Integer
-        # @param EndTime: <p>开始时间</p>
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: String
-        # @param StartTime: <p>结束时间</p>
+        # @param StartTime: <p>开始时间</p>
         # @type StartTime: String
 
         attr_accessor :Stage, :Name, :IsShow, :IsSubFlow, :SubFlowFlag, :Status, :Desc, :Progress, :Starttime, :Endtime, :HadWoodDetail, :WoodJobId, :LanguageKey, :FailedReason, :TimeConsuming, :Id, :EndTime, :StartTime

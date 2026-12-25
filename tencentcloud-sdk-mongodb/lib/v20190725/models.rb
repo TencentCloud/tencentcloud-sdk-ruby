@@ -5551,10 +5551,12 @@ module TencentCloud
         # @type EnablePasswordRotation: Integer
         # @param Description: <p>自定义描述</p>
         # @type Description: String
+        # @param AccountStatus: <p>账号状态：LOCKED、UNLOCKED</p>
+        # @type AccountStatus: String
 
-        attr_accessor :UserName, :Database, :Roles, :AuthRole, :CreateTime, :UpdateTime, :ConsolePassUpdateTime, :EnablePasswordRotation, :Description
+        attr_accessor :UserName, :Database, :Roles, :AuthRole, :CreateTime, :UpdateTime, :ConsolePassUpdateTime, :EnablePasswordRotation, :Description, :AccountStatus
 
-        def initialize(username=nil, database=nil, roles=nil, authrole=nil, createtime=nil, updatetime=nil, consolepassupdatetime=nil, enablepasswordrotation=nil, description=nil)
+        def initialize(username=nil, database=nil, roles=nil, authrole=nil, createtime=nil, updatetime=nil, consolepassupdatetime=nil, enablepasswordrotation=nil, description=nil, accountstatus=nil)
           @UserName = username
           @Database = database
           @Roles = roles
@@ -5564,6 +5566,7 @@ module TencentCloud
           @ConsolePassUpdateTime = consolepassupdatetime
           @EnablePasswordRotation = enablepasswordrotation
           @Description = description
+          @AccountStatus = accountstatus
         end
 
         def deserialize(params)
@@ -5590,6 +5593,7 @@ module TencentCloud
           @ConsolePassUpdateTime = params['ConsolePassUpdateTime']
           @EnablePasswordRotation = params['EnablePasswordRotation']
           @Description = params['Description']
+          @AccountStatus = params['AccountStatus']
         end
       end
 
@@ -8034,10 +8038,12 @@ module TencentCloud
         # @type AuthRole: Array
         # @param Description: <p>用户描述（可选，为空则不修改描述）</p>
         # @type Description: String
+        # @param AccountStatus: <p>账号状态：LOCKED、UNLOCKED</p>
+        # @type AccountStatus: String
 
-        attr_accessor :InstanceId, :UserName, :Database, :Password, :EncryptedPassword, :Roles, :AuthRole, :Description
+        attr_accessor :InstanceId, :UserName, :Database, :Password, :EncryptedPassword, :Roles, :AuthRole, :Description, :AccountStatus
 
-        def initialize(instanceid=nil, username=nil, database=nil, password=nil, encryptedpassword=nil, roles=nil, authrole=nil, description=nil)
+        def initialize(instanceid=nil, username=nil, database=nil, password=nil, encryptedpassword=nil, roles=nil, authrole=nil, description=nil, accountstatus=nil)
           @InstanceId = instanceid
           @UserName = username
           @Database = database
@@ -8046,6 +8052,7 @@ module TencentCloud
           @Roles = roles
           @AuthRole = authrole
           @Description = description
+          @AccountStatus = accountstatus
         end
 
         def deserialize(params)
@@ -8071,6 +8078,7 @@ module TencentCloud
             end
           end
           @Description = params['Description']
+          @AccountStatus = params['AccountStatus']
         end
       end
 

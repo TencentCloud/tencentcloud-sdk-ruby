@@ -270,6 +270,78 @@ module TencentCloud
         end
       end
 
+      # DeleteEtcdSnapshotPolicy请求参数结构体
+      class DeleteEtcdSnapshotPolicyRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>etcd实例id</p>
+        # @type InstanceId: String
+        # @param SnapshotPolicyName: <p>快照策略名称</p>
+        # @type SnapshotPolicyName: String
+
+        attr_accessor :InstanceId, :SnapshotPolicyName
+
+        def initialize(instanceid=nil, snapshotpolicyname=nil)
+          @InstanceId = instanceid
+          @SnapshotPolicyName = snapshotpolicyname
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @SnapshotPolicyName = params['SnapshotPolicyName']
+        end
+      end
+
+      # DeleteEtcdSnapshotPolicy返回参数结构体
+      class DeleteEtcdSnapshotPolicyResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteEtcdSnapshot请求参数结构体
+      class DeleteEtcdSnapshotRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>etcd实例id</p>
+        # @type InstanceId: String
+        # @param SnapshotName: <p>快照名称</p>
+        # @type SnapshotName: String
+
+        attr_accessor :InstanceId, :SnapshotName
+
+        def initialize(instanceid=nil, snapshotname=nil)
+          @InstanceId = instanceid
+          @SnapshotName = snapshotname
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @SnapshotName = params['SnapshotName']
+        end
+      end
+
+      # DeleteEtcdSnapshot返回参数结构体
+      class DeleteEtcdSnapshotResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeEtcdAvailableVersions请求参数结构体
       class DescribeEtcdAvailableVersionsRequest < TencentCloud::Common::AbstractModel
 

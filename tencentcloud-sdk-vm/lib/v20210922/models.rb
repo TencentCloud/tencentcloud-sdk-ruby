@@ -396,24 +396,26 @@ module TencentCloud
 
       # CreateVideoModerationTask请求参数结构体
       class CreateVideoModerationTaskRequest < TencentCloud::Common::AbstractModel
-        # @param BizType: 该字段表示特定审核策略的编号，用于接口调度。需要提前在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中创建策略后获取该Biztype字段，传入该字段，会根据业务场景在审核时调用相应的审核策略。 备注：Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+        # @param BizType: <p>该字段表示特定审核策略的编号，用于接口调度。需要提前在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中创建策略后获取该Biztype字段，传入该字段，会根据业务场景在审核时调用相应的审核策略。 备注：Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
         # @type BizType: String
-        # @param Type: 任务类型：可选VIDEO（点播视频），LIVE_VIDEO（直播视频），VIDEO_AIGC（AI生成检测）
+        # @param Type: <p>任务类型：可选VIDEO（点播视频），LIVE_VIDEO（直播视频），VIDEO_AIGC（AI生成检测）</p>
         # @type Type: String
-        # @param Tasks: 输入的任务信息，最多可以同时创建10个任务
+        # @param Tasks: <p>输入的任务信息，最多可以同时创建10个任务</p>
         # @type Tasks: Array
-        # @param Seed: 可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1265/104001#42dd87d2-580f-46cf-a953-639a787d1eda)。
+        # @param Seed: <p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1265/104001#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
         # @type Seed: String
-        # @param CallbackUrl: 接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段和画面截帧结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1265/104001)。
+        # @param CallbackUrl: <p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段和画面截帧结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1265/104001">回调配置说明</a>。</p>
         # @type CallbackUrl: String
-        # @param Priority: 审核排队优先级。当您有多个视频审核任务排队时，可以根据这个参数控制排队优先级。用于处理插队等逻辑。默认该参数为0
+        # @param Priority: <p>审核排队优先级。当您有多个视频审核任务排队时，可以根据这个参数控制排队优先级。用于处理插队等逻辑。默认该参数为0</p>
         # @type Priority: Integer
-        # @param User: 该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+        # @param User: <p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
         # @type User: :class:`Tencentcloud::Vm.v20210922.models.User`
+        # @param BizTag: <p>业务自定义Tag</p>
+        # @type BizTag: String
 
-        attr_accessor :BizType, :Type, :Tasks, :Seed, :CallbackUrl, :Priority, :User
+        attr_accessor :BizType, :Type, :Tasks, :Seed, :CallbackUrl, :Priority, :User, :BizTag
 
-        def initialize(biztype=nil, type=nil, tasks=nil, seed=nil, callbackurl=nil, priority=nil, user=nil)
+        def initialize(biztype=nil, type=nil, tasks=nil, seed=nil, callbackurl=nil, priority=nil, user=nil, biztag=nil)
           @BizType = biztype
           @Type = type
           @Tasks = tasks
@@ -421,6 +423,7 @@ module TencentCloud
           @CallbackUrl = callbackurl
           @Priority = priority
           @User = user
+          @BizTag = biztag
         end
 
         def deserialize(params)
@@ -441,12 +444,13 @@ module TencentCloud
             @User = User.new
             @User.deserialize(params['User'])
           end
+          @BizTag = params['BizTag']
         end
       end
 
       # CreateVideoModerationTask返回参数结构体
       class CreateVideoModerationTaskResponse < TencentCloud::Common::AbstractModel
-        # @param Results: 任务创建结果
+        # @param Results: <p>任务创建结果</p>
         # @type Results: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -555,12 +559,14 @@ module TencentCloud
         # @type VideoSegments: Array
         # @param HitSnippetInfos: <p>命中信息</p>
         # @type HitSnippetInfos: Array
+        # @param BizTag: <p>业务自定义Tag</p>
+        # @type BizTag: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TaskId, :DataId, :BizType, :Name, :Status, :Type, :Suggestion, :Labels, :MediaInfo, :InputInfo, :CreatedAt, :UpdatedAt, :TryInSeconds, :ImageSegments, :AudioSegments, :ErrorType, :ErrorDescription, :Label, :AudioText, :Asrs, :SegmentCosUrlList, :VideoSegments, :HitSnippetInfos, :RequestId
+        attr_accessor :TaskId, :DataId, :BizType, :Name, :Status, :Type, :Suggestion, :Labels, :MediaInfo, :InputInfo, :CreatedAt, :UpdatedAt, :TryInSeconds, :ImageSegments, :AudioSegments, :ErrorType, :ErrorDescription, :Label, :AudioText, :Asrs, :SegmentCosUrlList, :VideoSegments, :HitSnippetInfos, :BizTag, :RequestId
 
-        def initialize(taskid=nil, dataid=nil, biztype=nil, name=nil, status=nil, type=nil, suggestion=nil, labels=nil, mediainfo=nil, inputinfo=nil, createdat=nil, updatedat=nil, tryinseconds=nil, imagesegments=nil, audiosegments=nil, errortype=nil, errordescription=nil, label=nil, audiotext=nil, asrs=nil, segmentcosurllist=nil, videosegments=nil, hitsnippetinfos=nil, requestid=nil)
+        def initialize(taskid=nil, dataid=nil, biztype=nil, name=nil, status=nil, type=nil, suggestion=nil, labels=nil, mediainfo=nil, inputinfo=nil, createdat=nil, updatedat=nil, tryinseconds=nil, imagesegments=nil, audiosegments=nil, errortype=nil, errordescription=nil, label=nil, audiotext=nil, asrs=nil, segmentcosurllist=nil, videosegments=nil, hitsnippetinfos=nil, biztag=nil, requestid=nil)
           @TaskId = taskid
           @DataId = dataid
           @BizType = biztype
@@ -584,6 +590,7 @@ module TencentCloud
           @SegmentCosUrlList = segmentcosurllist
           @VideoSegments = videosegments
           @HitSnippetInfos = hitsnippetinfos
+          @BizTag = biztag
           @RequestId = requestid
         end
 
@@ -662,6 +669,7 @@ module TencentCloud
               @HitSnippetInfos << hitsnippetinfo_tmp
             end
           end
+          @BizTag = params['BizTag']
           @RequestId = params['RequestId']
         end
       end

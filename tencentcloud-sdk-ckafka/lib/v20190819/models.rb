@@ -10726,7 +10726,7 @@ module TencentCloud
         # @type EnableAclRule: Integer
         # @param AclRuleName: <p>ACL规则名</p>
         # @type AclRuleName: String
-        # @param RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
+        # @param RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p>
         # @type RetentionBytes: Integer
         # @param Tags: <p>标签列表</p>
         # @type Tags: Array

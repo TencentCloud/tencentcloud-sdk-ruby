@@ -387,6 +387,50 @@ module TencentCloud
         end
       end
 
+      # 签署方PinCode
+      class ApproverPinCode < TencentCloud::Common::AbstractModel
+        # @param RecipientId: <p>签署方的参与角色 ID，为 32 位字符串</p>
+        # @type RecipientId: String
+        # @param PinCode: <h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
+        # @type PinCode: String
+
+        attr_accessor :RecipientId, :PinCode
+
+        def initialize(recipientid=nil, pincode=nil)
+          @RecipientId = recipientid
+          @PinCode = pincode
+        end
+
+        def deserialize(params)
+          @RecipientId = params['RecipientId']
+          @PinCode = params['PinCode']
+        end
+      end
+
+      # 签署方PinCode更新结果
+      class ApproverPinUpdateResult < TencentCloud::Common::AbstractModel
+        # @param RecipientId: <p>签署方的参与角色 ID，为 32 位字符串</p>
+        # @type RecipientId: String
+        # @param Success: <p>是否成功</p>
+        # @type Success: Boolean
+        # @param FailReason: <p>失败原因，仅在更新失败时返回</p>
+        # @type FailReason: String
+
+        attr_accessor :RecipientId, :Success, :FailReason
+
+        def initialize(recipientid=nil, success=nil, failreason=nil)
+          @RecipientId = recipientid
+          @Success = success
+          @FailReason = failreason
+        end
+
+        def deserialize(params)
+          @RecipientId = params['RecipientId']
+          @Success = params['Success']
+          @FailReason = params['FailReason']
+        end
+      end
+
       # 指定签署人限制项
       class ApproverRestriction < TencentCloud::Common::AbstractModel
         # @param Name: 指定签署人名字
@@ -12932,6 +12976,33 @@ module TencentCloud
         end
       end
 
+      # 合同中多个签署方PinCode信息
+      class FlowApproverPinCodeInfo < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>合同ID</p>
+        # @type FlowId: String
+        # @param ApproverPinCodes: <p>签署方PinCode信息</p>
+        # @type ApproverPinCodes: Array
+
+        attr_accessor :FlowId, :ApproverPinCodes
+
+        def initialize(flowid=nil, approverpincodes=nil)
+          @FlowId = flowid
+          @ApproverPinCodes = approverpincodes
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
+          unless params['ApproverPinCodes'].nil?
+            @ApproverPinCodes = []
+            params['ApproverPinCodes'].each do |i|
+              approverpincode_tmp = ApproverPinCode.new
+              approverpincode_tmp.deserialize(i)
+              @ApproverPinCodes << approverpincode_tmp
+            end
+          end
+        end
+      end
+
       # 签署链接信息。
       class FlowApproverUrlInfo < TencentCloud::Common::AbstractModel
         # @param SignUrl: 签署短链接。
@@ -13644,6 +13715,38 @@ module TencentCloud
 
         def deserialize(params)
           @NoRelease = params['NoRelease']
+        end
+      end
+
+      # 合同签署方PInCode更新结果
+      # 同一合同下各签署方独立成败，允许部分成功
+      class FlowPinUpdateResult < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>合同ID</p>
+        # @type FlowId: String
+        # @param ResultStatus: <p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功</li><li>2： 全部失败</li></ul>
+        # @type ResultStatus: Integer
+        # @param ApproverResults: <p>此合同下所有签署人PinCode更新的具体结果</p>
+        # @type ApproverResults: Array
+
+        attr_accessor :FlowId, :ResultStatus, :ApproverResults
+
+        def initialize(flowid=nil, resultstatus=nil, approverresults=nil)
+          @FlowId = flowid
+          @ResultStatus = resultstatus
+          @ApproverResults = approverresults
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
+          @ResultStatus = params['ResultStatus']
+          unless params['ApproverResults'].nil?
+            @ApproverResults = []
+            params['ApproverResults'].each do |i|
+              approverpinupdateresult_tmp = ApproverPinUpdateResult.new
+              approverpinupdateresult_tmp.deserialize(i)
+              @ApproverResults << approverpinupdateresult_tmp
+            end
+          end
         end
       end
 
@@ -15154,6 +15257,70 @@ module TencentCloud
 
         def deserialize(params)
           @OperateUrl = params['OperateUrl']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyFlowApproverPinCodes请求参数结构体
+      class ModifyFlowApproverPinCodesRequest < TencentCloud::Common::AbstractModel
+        # @param Operator: <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+        # @type Operator: :class:`Tencentcloud::Ess.v20201111.models.UserInfo`
+        # @param FlowPinCodes: <p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>
+        # @type FlowPinCodes: Array
+        # @param Agent: <p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+        # @type Agent: :class:`Tencentcloud::Ess.v20201111.models.Agent`
+
+        attr_accessor :Operator, :FlowPinCodes, :Agent
+
+        def initialize(operator=nil, flowpincodes=nil, agent=nil)
+          @Operator = operator
+          @FlowPinCodes = flowpincodes
+          @Agent = agent
+        end
+
+        def deserialize(params)
+          unless params['Operator'].nil?
+            @Operator = UserInfo.new
+            @Operator.deserialize(params['Operator'])
+          end
+          unless params['FlowPinCodes'].nil?
+            @FlowPinCodes = []
+            params['FlowPinCodes'].each do |i|
+              flowapproverpincodeinfo_tmp = FlowApproverPinCodeInfo.new
+              flowapproverpincodeinfo_tmp.deserialize(i)
+              @FlowPinCodes << flowapproverpincodeinfo_tmp
+            end
+          end
+          unless params['Agent'].nil?
+            @Agent = Agent.new
+            @Agent.deserialize(params['Agent'])
+          end
+        end
+      end
+
+      # ModifyFlowApproverPinCodes返回参数结构体
+      class ModifyFlowApproverPinCodesResponse < TencentCloud::Common::AbstractModel
+        # @param FlowResults: <p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>
+        # @type FlowResults: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FlowResults, :RequestId
+
+        def initialize(flowresults=nil, requestid=nil)
+          @FlowResults = flowresults
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['FlowResults'].nil?
+            @FlowResults = []
+            params['FlowResults'].each do |i|
+              flowpinupdateresult_tmp = FlowPinUpdateResult.new
+              flowpinupdateresult_tmp.deserialize(i)
+              @FlowResults << flowpinupdateresult_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -17397,13 +17564,11 @@ module TencentCloud
       # 流程签署二维码的签署信息，适用于客户系统整合二维码功能。
       # 通过链接，用户可直接访问电子签名小程序并签署合同。
       class SignUrl < TencentCloud::Common::AbstractModel
-        # @param AppSignUrl: 跳转至电子签名小程序签署的链接地址。
-        # 适用于客户端APP及小程序直接唤起电子签名小程序。
+        # @param AppSignUrl: <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
         # @type AppSignUrl: String
-        # @param EffectiveTime: 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+        # @param EffectiveTime: <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
         # @type EffectiveTime: String
-        # @param HttpSignUrl: 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-        # 打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+        # @param HttpSignUrl: <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
         # @type HttpSignUrl: String
 
         attr_accessor :AppSignUrl, :EffectiveTime, :HttpSignUrl

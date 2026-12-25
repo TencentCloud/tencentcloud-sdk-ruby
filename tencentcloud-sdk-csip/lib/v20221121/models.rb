@@ -18131,13 +18131,16 @@ module TencentCloud
 
       # DeleteCosAkAsset请求参数结构体
       class DeleteCosAkAssetRequest < TencentCloud::Common::AbstractModel
-        # @param CosAkSet: 要删除的cos ak集合
+        # @param CosAkSet: <p>要删除的cos ak集合</p>
         # @type CosAkSet: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
-        attr_accessor :CosAkSet
+        attr_accessor :CosAkSet, :MemberId
 
-        def initialize(cosakset=nil)
+        def initialize(cosakset=nil, memberid=nil)
           @CosAkSet = cosakset
+          @MemberId = memberid
         end
 
         def deserialize(params)
@@ -18149,6 +18152,7 @@ module TencentCloud
               @CosAkSet << cosakset_tmp
             end
           end
+          @MemberId = params['MemberId']
         end
       end
 
@@ -18170,19 +18174,23 @@ module TencentCloud
 
       # DeleteCosPolicy请求参数结构体
       class DeleteCosPolicyRequest < TencentCloud::Common::AbstractModel
-        # @param PolicyIdSet: 要删除的策略集合
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param PolicyIdSet: <p>要删除的策略集合</p>
         # @type PolicyIdSet: Array
-        # @param IsDeleteAll: 是否删除所有
+        # @param IsDeleteAll: <p>是否删除所有</p>
         # @type IsDeleteAll: Integer
 
-        attr_accessor :PolicyIdSet, :IsDeleteAll
+        attr_accessor :MemberId, :PolicyIdSet, :IsDeleteAll
 
-        def initialize(policyidset=nil, isdeleteall=nil)
+        def initialize(memberid=nil, policyidset=nil, isdeleteall=nil)
+          @MemberId = memberid
           @PolicyIdSet = policyidset
           @IsDeleteAll = isdeleteall
         end
 
         def deserialize(params)
+          @MemberId = params['MemberId']
           @PolicyIdSet = params['PolicyIdSet']
           @IsDeleteAll = params['IsDeleteAll']
         end
@@ -30277,16 +30285,20 @@ module TencentCloud
 
       # DescribeCosActionList请求参数结构体
       class DescribeCosActionListRequest < TencentCloud::Common::AbstractModel
-        # @param Filter: 过滤器
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤器</p>
         # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
 
-        attr_accessor :Filter
+        attr_accessor :MemberId, :Filter
 
-        def initialize(filter=nil)
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
           @Filter = filter
         end
 
         def deserialize(params)
+          @MemberId = params['MemberId']
           unless params['Filter'].nil?
             @Filter = Filter.new
             @Filter.deserialize(params['Filter'])
@@ -30296,7 +30308,7 @@ module TencentCloud
 
       # DescribeCosActionList返回参数结构体
       class DescribeCosActionListResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 列表
+        # @param Data: <p>列表</p>
         # @type Data: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -30633,18 +30645,23 @@ module TencentCloud
 
       # DescribeCosAuditAppIdList请求参数结构体
       class DescribeCosAuditAppIdListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
+        attr_accessor :MemberId
 
-        def initialize()
+        def initialize(memberid=nil)
+          @MemberId = memberid
         end
 
         def deserialize(params)
+          @MemberId = params['MemberId']
         end
       end
 
       # DescribeCosAuditAppIdList返回参数结构体
       class DescribeCosAuditAppIdListResponse < TencentCloud::Common::AbstractModel
-        # @param Data: 已购买appid集合
+        # @param Data: <p>已购买appid集合</p>
         # @type Data: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -30666,18 +30683,22 @@ module TencentCloud
       class DescribeCosAuditDictionaryListRequest < TencentCloud::Common::AbstractModel
         # @param DictType: <p>字典类型（RootCategory：一级分类，IdentifyRule:敏感识别数据项）</p>
         # @type DictType: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
         # @param Filters: <p>筛选条件</p>
         # @type Filters: Array
 
-        attr_accessor :DictType, :Filters
+        attr_accessor :DictType, :MemberId, :Filters
 
-        def initialize(dicttype=nil, filters=nil)
+        def initialize(dicttype=nil, memberid=nil, filters=nil)
           @DictType = dicttype
+          @MemberId = memberid
           @Filters = filters
         end
 
         def deserialize(params)
           @DictType = params['DictType']
+          @MemberId = params['MemberId']
           unless params['Filters'].nil?
             @Filters = []
             params['Filters'].each do |i|
@@ -30718,18 +30739,23 @@ module TencentCloud
 
       # DescribeCosAuditPayInfo请求参数结构体
       class DescribeCosAuditPayInfoRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
+        attr_accessor :MemberId
 
-        def initialize()
+        def initialize(memberid=nil)
+          @MemberId = memberid
         end
 
         def deserialize(params)
+          @MemberId = params['MemberId']
         end
       end
 
       # DescribeCosAuditPayInfo返回参数结构体
       class DescribeCosAuditPayInfoResponse < TencentCloud::Common::AbstractModel
-        # @param CosAuditPayInfo: cos审计支付信息
+        # @param CosAuditPayInfo: <p>cos审计支付信息</p>
         # @type CosAuditPayInfo: :class:`Tencentcloud::Csip.v20221121.models.CosAuditPayInfo`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -40116,16 +40142,20 @@ module TencentCloud
 
       # DescribeIpInvokeRecord请求参数结构体
       class DescribeIpInvokeRecordRequest < TencentCloud::Common::AbstractModel
-        # @param Filter: 过滤条件
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>过滤条件</p>
         # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
 
-        attr_accessor :Filter
+        attr_accessor :MemberId, :Filter
 
-        def initialize(filter=nil)
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
           @Filter = filter
         end
 
         def deserialize(params)
+          @MemberId = params['MemberId']
           unless params['Filter'].nil?
             @Filter = Filter.new
             @Filter.deserialize(params['Filter'])
@@ -64650,19 +64680,22 @@ module TencentCloud
 
       # ModifyAlarmRiskStatus请求参数结构体
       class ModifyAlarmRiskStatusRequest < TencentCloud::Common::AbstractModel
-        # @param AlarmRiskIdSet: 告警或者风险id
+        # @param AlarmRiskIdSet: <p>告警或者风险id</p>
         # @type AlarmRiskIdSet: Array
-        # @param AlarmRiskType: 风险或告警状态  1 告警 2风险
+        # @param AlarmRiskType: <p>风险或告警状态  1 告警 2风险</p>
         # @type AlarmRiskType: Integer
-        # @param HandleStatus: 处置状态
+        # @param HandleStatus: <p>处置状态</p>
         # @type HandleStatus: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
-        attr_accessor :AlarmRiskIdSet, :AlarmRiskType, :HandleStatus
+        attr_accessor :AlarmRiskIdSet, :AlarmRiskType, :HandleStatus, :MemberId
 
-        def initialize(alarmriskidset=nil, alarmrisktype=nil, handlestatus=nil)
+        def initialize(alarmriskidset=nil, alarmrisktype=nil, handlestatus=nil, memberid=nil)
           @AlarmRiskIdSet = alarmriskidset
           @AlarmRiskType = alarmrisktype
           @HandleStatus = handlestatus
+          @MemberId = memberid
         end
 
         def deserialize(params)
@@ -64676,6 +64709,7 @@ module TencentCloud
           end
           @AlarmRiskType = params['AlarmRiskType']
           @HandleStatus = params['HandleStatus']
+          @MemberId = params['MemberId']
         end
       end
 
@@ -65780,21 +65814,25 @@ module TencentCloud
 
       # ModifyCosAuditBucketMonitorStatus请求参数结构体
       class ModifyCosAuditBucketMonitorStatusRequest < TencentCloud::Common::AbstractModel
-        # @param BucketNameSet: 存储桶集合
+        # @param BucketNameSet: <p>存储桶集合</p>
         # @type BucketNameSet: Array
-        # @param MonitorStatus: 0 关闭 1 开启
+        # @param MonitorStatus: <p>0 关闭 1 开启</p>
         # @type MonitorStatus: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
-        attr_accessor :BucketNameSet, :MonitorStatus
+        attr_accessor :BucketNameSet, :MonitorStatus, :MemberId
 
-        def initialize(bucketnameset=nil, monitorstatus=nil)
+        def initialize(bucketnameset=nil, monitorstatus=nil, memberid=nil)
           @BucketNameSet = bucketnameset
           @MonitorStatus = monitorstatus
+          @MemberId = memberid
         end
 
         def deserialize(params)
           @BucketNameSet = params['BucketNameSet']
           @MonitorStatus = params['MonitorStatus']
+          @MemberId = params['MemberId']
         end
       end
 
@@ -65816,23 +65854,27 @@ module TencentCloud
 
       # ModifyCosAuditMonitorAccount请求参数结构体
       class ModifyCosAuditMonitorAccountRequest < TencentCloud::Common::AbstractModel
-        # @param ResourceId: 资源id
+        # @param ResourceId: <p>资源id</p>
         # @type ResourceId: String
-        # @param MonitorAppIdSet: 需要监测的appid信息
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param MonitorAppIdSet: <p>需要监测的appid信息</p>
         # @type MonitorAppIdSet: Array
-        # @param BindBucket: 选择存储桶映射关系
+        # @param BindBucket: <p>选择存储桶映射关系</p>
         # @type BindBucket: Array
 
-        attr_accessor :ResourceId, :MonitorAppIdSet, :BindBucket
+        attr_accessor :ResourceId, :MemberId, :MonitorAppIdSet, :BindBucket
 
-        def initialize(resourceid=nil, monitorappidset=nil, bindbucket=nil)
+        def initialize(resourceid=nil, memberid=nil, monitorappidset=nil, bindbucket=nil)
           @ResourceId = resourceid
+          @MemberId = memberid
           @MonitorAppIdSet = monitorappidset
           @BindBucket = bindbucket
         end
 
         def deserialize(params)
           @ResourceId = params['ResourceId']
+          @MemberId = params['MemberId']
           @MonitorAppIdSet = params['MonitorAppIdSet']
           unless params['BindBucket'].nil?
             @BindBucket = []
@@ -65869,19 +65911,23 @@ module TencentCloud
         # @type TextIdentifyStatus: Integer
         # @param ImageIdentifyStatus: <p>图片识别状态</p>
         # @type ImageIdentifyStatus: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
-        attr_accessor :ResourceId, :TextIdentifyStatus, :ImageIdentifyStatus
+        attr_accessor :ResourceId, :TextIdentifyStatus, :ImageIdentifyStatus, :MemberId
 
-        def initialize(resourceid=nil, textidentifystatus=nil, imageidentifystatus=nil)
+        def initialize(resourceid=nil, textidentifystatus=nil, imageidentifystatus=nil, memberid=nil)
           @ResourceId = resourceid
           @TextIdentifyStatus = textidentifystatus
           @ImageIdentifyStatus = imageidentifystatus
+          @MemberId = memberid
         end
 
         def deserialize(params)
           @ResourceId = params['ResourceId']
           @TextIdentifyStatus = params['TextIdentifyStatus']
           @ImageIdentifyStatus = params['ImageIdentifyStatus']
+          @MemberId = params['MemberId']
         end
       end
 
@@ -65903,6 +65949,8 @@ module TencentCloud
 
       # ModifyCosAuditObjectSampleRate请求参数结构体
       class ModifyCosAuditObjectSampleRateRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
         # @param BucketIdSet: <p>存储桶资产id集合</p>
         # @type BucketIdSet: Array
         # @param SampleRateSet: <p>采样率集合</p>
@@ -65912,9 +65960,10 @@ module TencentCloud
         # @param DefaultSampleRate: <p>传入时修改 TargetAppId 的新增桶默认值； 不传时不修改默认值</p><p>取值范围：[0.001, 1]</p>
         # @type DefaultSampleRate: Float
 
-        attr_accessor :BucketIdSet, :SampleRateSet, :TargetAppId, :DefaultSampleRate
+        attr_accessor :MemberId, :BucketIdSet, :SampleRateSet, :TargetAppId, :DefaultSampleRate
 
-        def initialize(bucketidset=nil, samplerateset=nil, targetappid=nil, defaultsamplerate=nil)
+        def initialize(memberid=nil, bucketidset=nil, samplerateset=nil, targetappid=nil, defaultsamplerate=nil)
+          @MemberId = memberid
           @BucketIdSet = bucketidset
           @SampleRateSet = samplerateset
           @TargetAppId = targetappid
@@ -65922,6 +65971,7 @@ module TencentCloud
         end
 
         def deserialize(params)
+          @MemberId = params['MemberId']
           @BucketIdSet = params['BucketIdSet']
           @SampleRateSet = params['SampleRateSet']
           @TargetAppId = params['TargetAppId']
@@ -65959,16 +66009,19 @@ module TencentCloud
 
       # ModifyCosMarkInfo请求参数结构体
       class ModifyCosMarkInfoRequest < TencentCloud::Common::AbstractModel
-        # @param BucketNameSet: 需要修改的存储桶列表
+        # @param BucketNameSet: <p>需要修改的存储桶列表</p>
         # @type BucketNameSet: Array
-        # @param MarkInfo: 备注信息
+        # @param MarkInfo: <p>备注信息</p>
         # @type MarkInfo: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
-        attr_accessor :BucketNameSet, :MarkInfo
+        attr_accessor :BucketNameSet, :MarkInfo, :MemberId
 
-        def initialize(bucketnameset=nil, markinfo=nil)
+        def initialize(bucketnameset=nil, markinfo=nil, memberid=nil)
           @BucketNameSet = bucketnameset
           @MarkInfo = markinfo
+          @MemberId = memberid
         end
 
         def deserialize(params)
@@ -65981,6 +66034,7 @@ module TencentCloud
             end
           end
           @MarkInfo = params['MarkInfo']
+          @MemberId = params['MemberId']
         end
       end
 
@@ -70471,21 +70525,25 @@ module TencentCloud
 
       # ModifyPolicyStatus请求参数结构体
       class ModifyPolicyStatusRequest < TencentCloud::Common::AbstractModel
-        # @param PolicyIdSet: 策略id集合
+        # @param PolicyIdSet: <p>策略id集合</p>
         # @type PolicyIdSet: Array
-        # @param Status: 状态值
+        # @param Status: <p>状态值</p>
         # @type Status: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
 
-        attr_accessor :PolicyIdSet, :Status
+        attr_accessor :PolicyIdSet, :Status, :MemberId
 
-        def initialize(policyidset=nil, status=nil)
+        def initialize(policyidset=nil, status=nil, memberid=nil)
           @PolicyIdSet = policyidset
           @Status = status
+          @MemberId = memberid
         end
 
         def deserialize(params)
           @PolicyIdSet = params['PolicyIdSet']
           @Status = params['Status']
+          @MemberId = params['MemberId']
         end
       end
 
