@@ -1693,22 +1693,31 @@ module TencentCloud
 
       # CreateParameterTemplate请求参数结构体
       class CreateParameterTemplateRequest < TencentCloud::Common::AbstractModel
-        # @param TemplateName: 模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+        # @param TemplateName: <p>模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
         # @type TemplateName: String
-        # @param DBMajorVersion: 数据库大版本号，例如：11，12，13。可通过[DescribeDBVersions](https://cloud.tencent.com/document/api/409/89018)接口获取
+        # @param DBMajorVersion: <p>数据库大版本号，例如：11，12，13。可通过<a href="https://cloud.tencent.com/document/api/409/89018">DescribeDBVersions</a>接口获取</p>
         # @type DBMajorVersion: String
-        # @param DBEngine: 数据库引擎，例如：postgresql，mssql_compatible
+        # @param DBEngine: <p>数据库引擎，例如：postgresql，mssql_compatible</p>
         # @type DBEngine: String
-        # @param TemplateDescription: 参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+        # @param TemplateDescription: <p>参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
         # @type TemplateDescription: String
+        # @param SourceTemplateId: <p>复制已有模板时传入源模板 ID。与 <code>SourceInstanceId</code> 互斥，可同时传 <code>ParamList</code> 覆盖源模板中的同名参数。</p>
+        # @type SourceTemplateId: String
+        # @param SourceInstanceId: <p>从实例另存为模板时传入源实例 ID，并传入公共参数 <code>Region</code>。支持物理机本地盘实例。与 <code>SourceTemplateId</code> 互斥。</p>
+        # @type SourceInstanceId: String
+        # @param ParamList: <p>创建模板时指定的参数列表。复制模板或从实例另存时，列表中的参数会覆盖来源中的同名参数。每项用 Name 指定参数名，用 ExpectedValue 指定固定值。对于支持公式的参数，也可传入带花括号的公式，或传入空字符串使用平台默认公式。</p>
+        # @type ParamList: Array
 
-        attr_accessor :TemplateName, :DBMajorVersion, :DBEngine, :TemplateDescription
+        attr_accessor :TemplateName, :DBMajorVersion, :DBEngine, :TemplateDescription, :SourceTemplateId, :SourceInstanceId, :ParamList
 
-        def initialize(templatename=nil, dbmajorversion=nil, dbengine=nil, templatedescription=nil)
+        def initialize(templatename=nil, dbmajorversion=nil, dbengine=nil, templatedescription=nil, sourcetemplateid=nil, sourceinstanceid=nil, paramlist=nil)
           @TemplateName = templatename
           @DBMajorVersion = dbmajorversion
           @DBEngine = dbengine
           @TemplateDescription = templatedescription
+          @SourceTemplateId = sourcetemplateid
+          @SourceInstanceId = sourceinstanceid
+          @ParamList = paramlist
         end
 
         def deserialize(params)
@@ -1716,12 +1725,22 @@ module TencentCloud
           @DBMajorVersion = params['DBMajorVersion']
           @DBEngine = params['DBEngine']
           @TemplateDescription = params['TemplateDescription']
+          @SourceTemplateId = params['SourceTemplateId']
+          @SourceInstanceId = params['SourceInstanceId']
+          unless params['ParamList'].nil?
+            @ParamList = []
+            params['ParamList'].each do |i|
+              paramentry_tmp = ParamEntry.new
+              paramentry_tmp.deserialize(i)
+              @ParamList << paramentry_tmp
+            end
+          end
         end
       end
 
       # CreateParameterTemplate返回参数结构体
       class CreateParameterTemplateResponse < TencentCloud::Common::AbstractModel
-        # @param TemplateId: 参数模板ID，用于唯一确认参数模板
+        # @param TemplateId: <p>参数模板ID，用于唯一确认参数模板</p>
         # @type TemplateId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -8196,56 +8215,63 @@ module TencentCloud
 
       # 参数详情
       class ParamInfo < TencentCloud::Common::AbstractModel
-        # @param ID: 参数ID
+        # @param ID: <p>参数ID</p>
         # @type ID: Integer
-        # @param Name: 参数名
+        # @param Name: <p>参数名</p>
         # @type Name: String
-        # @param ParamValueType: 参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。
-        # 当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定；
-        # 当参数类型为bool（布尔型）时，参数设置值取值范围是true | false；
-        # 当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。
+        # @param ParamValueType: <p>参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。<br>当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定；<br>当参数类型为bool（布尔型）时，参数设置值取值范围是true | false；<br>当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。</p>
         # @type ParamValueType: String
-        # @param Unit: 参数值 单位。参数没有单位时，该字段返回空
+        # @param Unit: <p>参数值 单位。参数没有单位时，该字段返回空</p>
         # @type Unit: String
-        # @param DefaultValue: 参数默认值。以字符串形式返回
+        # @param DefaultValue: <p>参数默认值。以字符串形式返回</p>
         # @type DefaultValue: String
-        # @param CurrentValue: 参数当前运行值。以字符串形式返回
+        # @param CurrentValue: <p>查询实例参数时返回当前运行值，公式表达式见 Func。查询模板时，固定值参数返回配置值，使用平台默认公式的参数返回空字符串，使用自定义公式的参数返回完整表达式。</p>
         # @type CurrentValue: String
-        # @param Max: 数值类型（integer、real）参数，取值下界
+        # @param Max: <p>数值类型参数允许的最大值。适用于 integer 和 real 类型。</p>
         # @type Max: Float
-        # @param EnumValue: 枚举类型参数，取值范围
+        # @param EnumValue: <p>枚举类型参数的可选值列表。示例为 wal_level 参数的可选值。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type EnumValue: Array
-        # @param Min: 数值类型（integer、real）参数，取值上界
+        # @param Min: <p>数值类型参数允许的最小值。适用于 integer 和 real 类型。</p>
         # @type Min: Float
-        # @param ParamDescriptionCH: 参数中文描述
+        # @param ParamDescriptionCH: <p>参数中文描述</p>
         # @type ParamDescriptionCH: String
-        # @param ParamDescriptionEN: 参数英文描述
+        # @param ParamDescriptionEN: <p>参数英文描述</p>
         # @type ParamDescriptionEN: String
-        # @param NeedReboot: 参数修改，是否重启生效。（true为需要，false为不需要）
+        # @param NeedReboot: <p>参数修改，是否重启生效。（true为需要，false为不需要）</p>
         # @type NeedReboot: Boolean
-        # @param ClassificationCN: 参数中文分类
+        # @param ClassificationCN: <p>参数中文分类</p>
         # @type ClassificationCN: String
-        # @param ClassificationEN: 参数英文分类
+        # @param ClassificationEN: <p>参数英文分类</p>
         # @type ClassificationEN: String
-        # @param SpecRelated: 是否和规格相关。（true为相关，false为不想关）
+        # @param SpecRelated: <p>参数是否与实例规格相关。true 表示相关，false 表示无关。</p>
         # @type SpecRelated: Boolean
-        # @param Advanced: 是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）
+        # @param Advanced: <p>是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）</p>
         # @type Advanced: Boolean
-        # @param LastModifyTime: 参数最后一次修改时间
+        # @param LastModifyTime: <p>参数最后一次修改时间</p>
         # @type LastModifyTime: String
-        # @param StandbyRelated: 参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大
+        # @param StandbyRelated: <p>参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大</p>
         # @type StandbyRelated: Integer
-        # @param VersionRelationSet: 参数版本关联信息，内容为相应内核版本下的参数详细信息
+        # @param VersionRelationSet: <p>参数版本关联信息，内容为相应内核版本下的参数详细信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VersionRelationSet: Array
-        # @param SpecRelationSet: 参数规格关联信息，内容为相应规格下的参数详细信息
+        # @param SpecRelationSet: <p>参数规格关联信息，内容为相应规格下的参数详细信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SpecRelationSet: Array
+        # @param SupportFunc: <p>该参数是否支持公式。<code>true</code> 表示支持公式。</p>
+        # @type SupportFunc: Boolean
+        # @param IsFunc: <p>该参数当前是否使用公式。<code>true</code> 表示当前使用公式。</p>
+        # @type IsFunc: Boolean
+        # @param FuncPattern: <p>公式模板。%d 表示可调整的系数，分数的分子和分母各占一个 %d。仅在参数支持公式时返回。</p>
+        # @type FuncPattern: String
+        # @param Func: <p>当前使用的公式。采用公式模式且存在当前公式时返回。</p>
+        # @type Func: String
+        # @param FuncPatternArgs: <p>平台默认公式的完整表达式，包含默认系数。仅在参数支持公式时返回。</p>
+        # @type FuncPatternArgs: String
 
-        attr_accessor :ID, :Name, :ParamValueType, :Unit, :DefaultValue, :CurrentValue, :Max, :EnumValue, :Min, :ParamDescriptionCH, :ParamDescriptionEN, :NeedReboot, :ClassificationCN, :ClassificationEN, :SpecRelated, :Advanced, :LastModifyTime, :StandbyRelated, :VersionRelationSet, :SpecRelationSet
+        attr_accessor :ID, :Name, :ParamValueType, :Unit, :DefaultValue, :CurrentValue, :Max, :EnumValue, :Min, :ParamDescriptionCH, :ParamDescriptionEN, :NeedReboot, :ClassificationCN, :ClassificationEN, :SpecRelated, :Advanced, :LastModifyTime, :StandbyRelated, :VersionRelationSet, :SpecRelationSet, :SupportFunc, :IsFunc, :FuncPattern, :Func, :FuncPatternArgs
 
-        def initialize(id=nil, name=nil, paramvaluetype=nil, unit=nil, defaultvalue=nil, currentvalue=nil, max=nil, enumvalue=nil, min=nil, paramdescriptionch=nil, paramdescriptionen=nil, needreboot=nil, classificationcn=nil, classificationen=nil, specrelated=nil, advanced=nil, lastmodifytime=nil, standbyrelated=nil, versionrelationset=nil, specrelationset=nil)
+        def initialize(id=nil, name=nil, paramvaluetype=nil, unit=nil, defaultvalue=nil, currentvalue=nil, max=nil, enumvalue=nil, min=nil, paramdescriptionch=nil, paramdescriptionen=nil, needreboot=nil, classificationcn=nil, classificationen=nil, specrelated=nil, advanced=nil, lastmodifytime=nil, standbyrelated=nil, versionrelationset=nil, specrelationset=nil, supportfunc=nil, isfunc=nil, funcpattern=nil, func=nil, funcpatternargs=nil)
           @ID = id
           @Name = name
           @ParamValueType = paramvaluetype
@@ -8266,6 +8292,11 @@ module TencentCloud
           @StandbyRelated = standbyrelated
           @VersionRelationSet = versionrelationset
           @SpecRelationSet = specrelationset
+          @SupportFunc = supportfunc
+          @IsFunc = isfunc
+          @FuncPattern = funcpattern
+          @Func = func
+          @FuncPatternArgs = funcpatternargs
         end
 
         def deserialize(params)
@@ -8303,6 +8334,11 @@ module TencentCloud
               @SpecRelationSet << paramspecrelation_tmp
             end
           end
+          @SupportFunc = params['SupportFunc']
+          @IsFunc = params['IsFunc']
+          @FuncPattern = params['FuncPattern']
+          @Func = params['Func']
+          @FuncPatternArgs = params['FuncPatternArgs']
         end
       end
 

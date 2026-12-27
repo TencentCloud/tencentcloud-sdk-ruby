@@ -11406,23 +11406,23 @@ module TencentCloud
 
       # 慢日志详细信息
       class SlowLogInfoItem < TencentCloud::Common::AbstractModel
-        # @param Timestamp: 慢日志开始时间，格式: "yyyy-MM-dd HH:mm:ss"
+        # @param Timestamp: <p>慢日志记录时间，当product=mysql时，如果数据库版本&lt;=8.0.14 记录的是慢sql完成时间，否则记录的是开始执行时间，格式: &quot;yyyy-MM-dd HH:mm:ss&quot;</p>
         # @type Timestamp: String
-        # @param SqlText: sql语句
+        # @param SqlText: <p>sql语句</p>
         # @type SqlText: String
-        # @param Database: 数据库
+        # @param Database: <p>数据库</p>
         # @type Database: String
-        # @param UserName: User来源
+        # @param UserName: <p>User来源</p>
         # @type UserName: String
-        # @param UserHost: IP来源
+        # @param UserHost: <p>IP来源</p>
         # @type UserHost: String
-        # @param QueryTime: 执行时间,单位秒
+        # @param QueryTime: <p>执行时间,单位秒</p>
         # @type QueryTime: Float
-        # @param LockTime: 锁时间,单位秒
+        # @param LockTime: <p>锁时间,单位秒</p>
         # @type LockTime: Float
-        # @param RowsExamined: 扫描行数
+        # @param RowsExamined: <p>扫描行数</p>
         # @type RowsExamined: Integer
-        # @param RowsSent: 返回行数
+        # @param RowsSent: <p>返回行数</p>
         # @type RowsSent: Integer
         # @param InstanceId: 
         # @type InstanceId: String

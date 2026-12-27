@@ -876,15 +876,15 @@ module TencentCloud
 
       # DescribeApiKeyList请求参数结构体
       class DescribeApiKeyListRequest < TencentCloud::Common::AbstractModel
-        # @param Platform: 平台类型。当前支持填值：maas
+        # @param Platform: <p>平台类型。当前支持填值：maas</p>
         # @type Platform: String
-        # @param Limit: 返回数量，默认为 20，最大值为 100。
+        # @param Limit: <p>返回数量，默认为 20，最大值为 100。</p>
         # @type Limit: Integer
-        # @param Offset: 偏移量，默认为 0。
+        # @param Offset: <p>偏移量，默认为 0。</p>
         # @type Offset: Integer
-        # @param Filters: 过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。
+        # @param Filters: <p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>
         # @type Filters: Array
-        # @param Sorts: 排序条件列表。支持的排序字段：apiKeyName
+        # @param Sorts: <p>排序条件列表。支持的排序字段：apiKeyName</p>
         # @type Sorts: Array
 
         attr_accessor :Platform, :Limit, :Offset, :Filters, :Sorts
@@ -922,9 +922,9 @@ module TencentCloud
 
       # DescribeApiKeyList返回参数结构体
       class DescribeApiKeyListResponse < TencentCloud::Common::AbstractModel
-        # @param ApiKeySet: API 密钥列表。
+        # @param ApiKeySet: <p>API 密钥列表。</p>
         # @type ApiKeySet: Array
-        # @param TotalCount: 符合条件的 API 密钥总数。
+        # @param TotalCount: <p>符合条件的 API 密钥总数。</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -953,11 +953,11 @@ module TencentCloud
 
       # DescribeApiKey请求参数结构体
       class DescribeApiKeyRequest < TencentCloud::Common::AbstractModel
-        # @param Platform: 平台类型。当前支持填值：maas
+        # @param Platform: <p>平台类型。当前支持填值：maas</p>
         # @type Platform: String
-        # @param ApiKeyId: API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。
+        # @param ApiKeyId: <p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>
         # @type ApiKeyId: String
-        # @param ApiKey: API 密钥明文，与 ApiKeyId 至少需传入其一。
+        # @param ApiKey: <p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>
         # @type ApiKey: String
 
         attr_accessor :Platform, :ApiKeyId, :ApiKey
@@ -977,41 +977,41 @@ module TencentCloud
 
       # DescribeApiKey返回参数结构体
       class DescribeApiKeyResponse < TencentCloud::Common::AbstractModel
-        # @param ApiKeyId: API 密钥 ID。
+        # @param ApiKeyId: <p>API 密钥 ID。</p>
         # @type ApiKeyId: String
-        # @param Name: 名称。
+        # @param Name: <p>名称。</p>
         # @type Name: String
-        # @param ApiKey: API 密钥值（明文）。
+        # @param ApiKey: <p>API 密钥值（明文）。</p>
         # @type ApiKey: String
-        # @param Remark: 备注。
+        # @param Remark: <p>备注。</p>
         # @type Remark: String
-        # @param Platform: 平台类型。枚举：maas
+        # @param Platform: <p>平台类型。枚举：maas</p>
         # @type Platform: String
-        # @param Uin: 主账号。
+        # @param Uin: <p>主账号。</p>
         # @type Uin: String
-        # @param SubUin: 子账号。
+        # @param SubUin: <p>子账号。</p>
         # @type SubUin: String
-        # @param Status: 状态。取值：enable（启用）、disable（禁用）。
+        # @param Status: <p>状态。取值：enable（启用）、disable（禁用）。</p>
         # @type Status: String
-        # @param BindType: 绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。
+        # @param BindType: <p>绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。</p>
         # @type BindType: String
-        # @param CreateTime: 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+        # @param CreateTime: <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         # @type CreateTime: String
-        # @param UpdateTime: 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+        # @param UpdateTime: <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         # @type UpdateTime: String
-        # @param AppId: 应用 ID。
+        # @param AppId: <p>应用 ID。</p>
         # @type AppId: String
-        # @param Editable: 是否可编辑。true 表示可编辑，false 表示不可编辑。
+        # @param Editable: <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
         # @type Editable: Boolean
-        # @param BindingItems: 绑定资源列表，区分 endpoint 和 model 类型。
+        # @param BindingItems: <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
         # @type BindingItems: Array
-        # @param IpWhitelist: IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。
+        # @param IpWhitelist: <p>IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。</p>
         # @type IpWhitelist: Array
-        # @param Creator: 当Platform为maas时该字段为空
+        # @param Creator: <p>当Platform为maas时该字段为空</p>
         # @type Creator: String
-        # @param QuotaSet: Token 限额多维度信息。未配置限额时不返回该字段。
+        # @param QuotaSet: <p>Token 限额多维度信息。未配置限额时不返回该字段。</p>
         # @type QuotaSet: Array
-        # @param QuotaStatus: Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+        # @param QuotaStatus: <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
         # @type QuotaStatus: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

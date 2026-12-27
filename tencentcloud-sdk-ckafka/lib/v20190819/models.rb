@@ -4961,15 +4961,18 @@ module TencentCloud
         # @type Limit: Integer
         # @param ResourceRegion: <p>连接源的关键字查询, 根据地域查询本地域内连接管理列表中的连接(仅支持包含region输入的连接源)</p>
         # @type ResourceRegion: String
+        # @param SelfBuilt: <p>自建连接过滤标识 true:过滤自建连接 false:不过滤自建连接</p>
+        # @type SelfBuilt: Boolean
 
-        attr_accessor :Type, :SearchWord, :Offset, :Limit, :ResourceRegion
+        attr_accessor :Type, :SearchWord, :Offset, :Limit, :ResourceRegion, :SelfBuilt
 
-        def initialize(type=nil, searchword=nil, offset=nil, limit=nil, resourceregion=nil)
+        def initialize(type=nil, searchword=nil, offset=nil, limit=nil, resourceregion=nil, selfbuilt=nil)
           @Type = type
           @SearchWord = searchword
           @Offset = offset
           @Limit = limit
           @ResourceRegion = resourceregion
+          @SelfBuilt = selfbuilt
         end
 
         def deserialize(params)
@@ -4978,6 +4981,7 @@ module TencentCloud
           @Offset = params['Offset']
           @Limit = params['Limit']
           @ResourceRegion = params['ResourceRegion']
+          @SelfBuilt = params['SelfBuilt']
         end
       end
 
@@ -10120,11 +10124,11 @@ module TencentCloud
         # @type TaskName: String
         # @param Description: <p>任务描述信息</p>
         # @type Description: String
-        # @param TasksMax: <p>任务并发上限</p>
+        # @param TasksMax: <p>任务并发上限，数据同步限流生效值，内网约一个并发20MB/s</p>
         # @type TasksMax: Integer
-        # @param SyncThrottleLimit: <p>数据同步限流值上限</p>单位：MB/s
+        # @param SyncThrottleLimit: <p>数据同步限流值上限,根据TasksMax参数预估参考值，可不传，实际不生效，内网约为一个并发20MB/s</p><p>单位：MB/s</p>
         # @type SyncThrottleLimit: Integer
-        # @param AutoExpandFlag: <p>开启自动扩容</p>枚举值：<ul><li> true： 自动扩容</li><li> false： 手动扩容</li></ul>
+        # @param AutoExpandFlag: <p>开启自动扩容</p><p>枚举值：</p><ul><li>true： 自动扩容</li><li>false： 手动扩容</li></ul>
         # @type AutoExpandFlag: Boolean
 
         attr_accessor :TaskId, :TaskName, :Description, :TasksMax, :SyncThrottleLimit, :AutoExpandFlag

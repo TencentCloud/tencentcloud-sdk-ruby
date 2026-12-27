@@ -6740,6 +6740,34 @@ module TencentCloud
         end
       end
 
+      # CLS 接入配置详情
+      class CLSConfigDetailV2 < TencentCloud::Common::AbstractModel
+        # @param AppId: <p>账号 AppId</p>
+        # @type AppId: String
+        # @param Uin: <p>CLS 账号 UIN</p>
+        # @type Uin: String
+        # @param Region: <p>地域</p>
+        # @type Region: String
+        # @param MemberId: <p>成员 ID</p>
+        # @type MemberId: String
+
+        attr_accessor :AppId, :Uin, :Region, :MemberId
+
+        def initialize(appid=nil, uin=nil, region=nil, memberid=nil)
+          @AppId = appid
+          @Uin = uin
+          @Region = region
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @AppId = params['AppId']
+          @Uin = params['Uin']
+          @Region = params['Region']
+          @MemberId = params['MemberId']
+        end
+      end
+
       # cls日志地域分组信息
       class CLSRegionGroupInfo < TencentCloud::Common::AbstractModel
         # @param Group: <p>地区组名</p>
@@ -40923,16 +40951,42 @@ module TencentCloud
 
       # DescribeLogAnalysisCLSDelivery返回参数结构体
       class DescribeLogAnalysisCLSDeliveryResponse < TencentCloud::Common::AbstractModel
+        # @param SourceAppIds: <p>多账号场景下数据来源成员AppId列表</p>
+        # @type SourceAppIds: Array
+        # @param CLSConfig: <p>CLS接入配置</p>
+        # @type CLSConfig: :class:`Tencentcloud::Csip.v20221121.models.CLSConfigDetailV2`
+        # @param DeliveryCategories: <p>按日志分类聚合的投递配置</p>
+        # @type DeliveryCategories: Array
+        # @param TotalCount: <p>投递配置总数</p>
+        # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :SourceAppIds, :CLSConfig, :DeliveryCategories, :TotalCount, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(sourceappids=nil, clsconfig=nil, deliverycategories=nil, totalcount=nil, requestid=nil)
+          @SourceAppIds = sourceappids
+          @CLSConfig = clsconfig
+          @DeliveryCategories = deliverycategories
+          @TotalCount = totalcount
           @RequestId = requestid
         end
 
         def deserialize(params)
+          @SourceAppIds = params['SourceAppIds']
+          unless params['CLSConfig'].nil?
+            @CLSConfig = CLSConfigDetailV2.new
+            @CLSConfig.deserialize(params['CLSConfig'])
+          end
+          unless params['DeliveryCategories'].nil?
+            @DeliveryCategories = []
+            params['DeliveryCategories'].each do |i|
+              loganalysisdeliverycategory_tmp = LogAnalysisDeliveryCategory.new
+              loganalysisdeliverycategory_tmp.deserialize(i)
+              @DeliveryCategories << loganalysisdeliverycategory_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
           @RequestId = params['RequestId']
         end
       end

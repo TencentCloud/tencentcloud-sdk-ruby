@@ -11146,11 +11146,11 @@ module TencentCloud
 
       # DescribeSkillDetail请求参数结构体
       class DescribeSkillDetailRequest < TencentCloud::Common::AbstractModel
-        # @param SkillId: skillID
+        # @param SkillId: <p>skillID</p>
         # @type SkillId: String
-        # @param SpaceId: 空间ID
+        # @param SpaceId: <p>空间ID</p>
         # @type SpaceId: String
-        # @param VersionFilterList: 版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)
+        # @param VersionFilterList: <p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>
         # @type VersionFilterList: Array
 
         attr_accessor :SkillId, :SpaceId, :VersionFilterList
@@ -11177,7 +11177,7 @@ module TencentCloud
 
       # DescribeSkillDetail返回参数结构体
       class DescribeSkillDetailResponse < TencentCloud::Common::AbstractModel
-        # @param SkillDetail: skill详情
+        # @param SkillDetail: <p>skill详情</p>
         # @type SkillDetail: :class:`Tencentcloud::Adp.v20260520.models.SkillDetail`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -16715,32 +16715,32 @@ module TencentCloud
 
       # 插件详情
       class Plugin < TencentCloud::Common::AbstractModel
-        # @param Config: 插件配置
+        # @param Config: <p>插件配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Config: :class:`Tencentcloud::Adp.v20260520.models.PluginConfig`
-        # @param CreateTime: 创建时间，unix时间戳
+        # @param CreateTime: <p>创建时间，unix时间戳</p>
         # @type CreateTime: String
-        # @param Operation: 插件运营管理信息
+        # @param Operation: <p>插件运营管理信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Operation: :class:`Tencentcloud::Adp.v20260520.models.PluginOperation`
-        # @param PluginId: 插件id
+        # @param PluginId: <p>插件id</p>
         # @type PluginId: String
-        # @param PluginVersion: 插件版本号
+        # @param PluginVersion: <p>插件版本号</p>
         # @type PluginVersion: Integer
-        # @param Profile: 插件基础信息
+        # @param Profile: <p>插件基础信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Profile: :class:`Tencentcloud::Adp.v20260520.models.PluginProfile`
-        # @param Statistics: 插件统计信息
+        # @param Statistics: <p>插件统计信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Statistics: :class:`Tencentcloud::Adp.v20260520.models.PluginStatistics`
         # @param Status: <p>插件状态，1:可用，2:不可用 </p><p>枚举值：</p><ul><li>1： 可用</li><li>2： 不可用</li></ul>
         # @type Status: Integer
-        # @param ToolList: 工具列表
+        # @param ToolList: <p>工具列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ToolList: Array
-        # @param UpdateTime: 更新时间，Unix时间戳
+        # @param UpdateTime: <p>更新时间，Unix时间戳</p>
         # @type UpdateTime: String
-        # @param UserState: 用户维度的插件状态信息
+        # @param UserState: <p>用户维度的插件状态信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type UserState: :class:`Tencentcloud::Adp.v20260520.models.PluginUserState`
 

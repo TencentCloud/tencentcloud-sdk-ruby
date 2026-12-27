@@ -6812,26 +6812,11 @@ module TencentCloud
 
       # CreateTrafficPackages请求参数结构体
       class CreateTrafficPackagesRequest < TencentCloud::Common::AbstractModel
-        # @param TrafficAmount: 流量包规格。可选值:
-        # <li>10: 10GB流量，有效期一个月</li>
-        # <li>50: 50GB流量，有效期一个月</li>
-        # <li>512: 512GB流量，有效期一个月</li>
-        # <li>1024: 1TB流量，有效期一个月</li>
-        # <li>5120: 5TB流量，有效期一个月</li>
-        # <li>51200: 50TB流量，有效期一个月</li>
-        # <li>60: 60GB流量，有效期半年</li>
-        # <li>300: 300GB流量，有效期半年</li>
-        # <li>3072: 3TB流量，有效期半年</li>
-        # <li>6144: 6TB流量，有效期半年</li>
-        # <li>30720: 30TB流量，有效期半年</li>
-        # <li>61440: 60TB流量，有效期半年</li>
-        # <li>307200: 300TB流量，有效期半年</li>
+        # @param TrafficAmount: <p>流量包规格。可选值:</p><li>10: 10GB流量，有效期一个月</li><li>50: 50GB流量，有效期一个月</li><li>512: 512GB流量，有效期一个月</li><li>1024: 1TB流量，有效期一个月</li><li>5120: 5TB流量，有效期一个月</li><li>51200: 50TB流量，有效期一个月</li><li>60: 60GB流量，有效期半年</li><li>300: 300GB流量，有效期半年</li><li>3072: 3TB流量，有效期半年</li><li>6144: 6TB流量，有效期半年</li><li>30720: 30TB流量，有效期半年</li><li>61440: 60TB流量，有效期半年</li><li>307200: 300TB流量，有效期半年</li>
         # @type TrafficAmount: Integer
-        # @param TrafficPackageCount: 流量包数量，可选范围 1~20。
+        # @param TrafficPackageCount: <p>流量包数量，可选范围 1~20。</p>
         # @type TrafficPackageCount: Integer
-        # @param DeductType: 抵扣类型，默认为 FULL_TIME，可选值:
-        # <li>FULL_TIME: 全时流量包</li>
-        # <li>IDLE_TIME: 闲时流量包</li>
+        # @param DeductType: <p>抵扣类型，默认为 FULL_TIME，可选值: </p><li>FULL_TIME: 全时流量包</li><li>IDLE_TIME: 闲时流量包</li>
         # @type DeductType: String
 
         attr_accessor :TrafficAmount, :TrafficPackageCount, :DeductType
@@ -6851,7 +6836,7 @@ module TencentCloud
 
       # CreateTrafficPackages返回参数结构体
       class CreateTrafficPackagesResponse < TencentCloud::Common::AbstractModel
-        # @param TrafficPackageSet: 创建的流量包ID列表。
+        # @param TrafficPackageSet: <p>创建的流量包ID列表。</p>
         # @type TrafficPackageSet: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -30182,25 +30167,25 @@ module TencentCloud
 
       # 流量包信息描述类型
       class TrafficPackage < TencentCloud::Common::AbstractModel
-        # @param TrafficPackageId: 流量包唯一ID
+        # @param TrafficPackageId: <p>流量包唯一ID</p>
         # @type TrafficPackageId: String
-        # @param TrafficPackageName: 流量包名称
+        # @param TrafficPackageName: <p>流量包名称</p>
         # @type TrafficPackageName: String
-        # @param TotalAmount: 流量包总量，单位GB
+        # @param TotalAmount: <p>流量包总量，单位GB</p>
         # @type TotalAmount: Float
-        # @param RemainingAmount: 流量包剩余量，单位GB
+        # @param RemainingAmount: <p>流量包剩余量，单位GB</p>
         # @type RemainingAmount: Float
-        # @param Status: 流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除
+        # @param Status: <p>流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除</p>
         # @type Status: String
-        # @param CreatedTime: 流量包创建时间
+        # @param CreatedTime: <p>流量包创建时间</p>
         # @type CreatedTime: String
-        # @param Deadline: 流量包截止时间
+        # @param Deadline: <p>流量包截止时间</p>
         # @type Deadline: String
-        # @param UsedAmount: 已使用的流量，单位GB
+        # @param UsedAmount: <p>已使用的流量，单位GB</p>
         # @type UsedAmount: Float
-        # @param TagSet: 流量包标签
+        # @param TagSet: <p>流量包标签</p>
         # @type TagSet: Array
-        # @param DeductType: 区分闲时流量包与全时流量包
+        # @param DeductType: <p>区分闲时流量包与全时流量包</p>
         # @type DeductType: String
 
         attr_accessor :TrafficPackageId, :TrafficPackageName, :TotalAmount, :RemainingAmount, :Status, :CreatedTime, :Deadline, :UsedAmount, :TagSet, :DeductType

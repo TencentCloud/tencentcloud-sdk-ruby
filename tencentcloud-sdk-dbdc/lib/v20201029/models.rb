@@ -17,6 +17,46 @@
 module TencentCloud
   module Dbdc
     module V20201029
+      # AddDBCustomClusterContainerSubnets请求参数结构体
+      class AddDBCustomClusterContainerSubnetsRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>
+        # @type ClusterId: String
+        # @param SubnetIds: <p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>
+        # @type SubnetIds: Array
+
+        attr_accessor :ClusterId, :SubnetIds
+
+        def initialize(clusterid=nil, subnetids=nil)
+          @ClusterId = clusterid
+          @SubnetIds = subnetids
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @SubnetIds = params['SubnetIds']
+        end
+      end
+
+      # AddDBCustomClusterContainerSubnets返回参数结构体
+      class AddDBCustomClusterContainerSubnetsResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>本次添加容器子网的任务ID</p>
+        # @type TaskId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # AddNodesToDBCustomCluster请求参数结构体
       class AddNodesToDBCustomClusterRequest < TencentCloud::Common::AbstractModel
         # @param ClusterId: <p>集群ID</p>
@@ -194,6 +234,8 @@ module TencentCloud
         # @type ClusterDescription: String
         # @param Tags: <p>集群标签</p>
         # @type Tags: Array
+        # @param Addons: <p>组件配置</p>
+        # @type Addons: Array
         # @param ClientToken: <p>客户端Token</p>
         # @type ClientToken: String
         # @param DryRun: <p>试运行开关，true 时只执行参数校验，不发起创建流程，默认 false</p>
@@ -201,14 +243,15 @@ module TencentCloud
         # @param DeletionProtection: <p>是否启用集群删除保护</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul><p>默认值：true</p>
         # @type DeletionProtection: Boolean
 
-        attr_accessor :ContainerNetwork, :ClusterName, :ApiServerNetwork, :ClusterDescription, :Tags, :ClientToken, :DryRun, :DeletionProtection
+        attr_accessor :ContainerNetwork, :ClusterName, :ApiServerNetwork, :ClusterDescription, :Tags, :Addons, :ClientToken, :DryRun, :DeletionProtection
 
-        def initialize(containernetwork=nil, clustername=nil, apiservernetwork=nil, clusterdescription=nil, tags=nil, clienttoken=nil, dryrun=nil, deletionprotection=nil)
+        def initialize(containernetwork=nil, clustername=nil, apiservernetwork=nil, clusterdescription=nil, tags=nil, addons=nil, clienttoken=nil, dryrun=nil, deletionprotection=nil)
           @ContainerNetwork = containernetwork
           @ClusterName = clustername
           @ApiServerNetwork = apiservernetwork
           @ClusterDescription = clusterdescription
           @Tags = tags
+          @Addons = addons
           @ClientToken = clienttoken
           @DryRun = dryrun
           @DeletionProtection = deletionprotection
@@ -231,6 +274,14 @@ module TencentCloud
               tag_tmp = Tag.new
               tag_tmp.deserialize(i)
               @Tags << tag_tmp
+            end
+          end
+          unless params['Addons'].nil?
+            @Addons = []
+            params['Addons'].each do |i|
+              dbcustomaddonspec_tmp = DBCustomAddonSpec.new
+              dbcustomaddonspec_tmp.deserialize(i)
+              @Addons << dbcustomaddonspec_tmp
             end
           end
           @ClientToken = params['ClientToken']
@@ -502,6 +553,58 @@ module TencentCloud
         end
       end
 
+      # DB Custom 组件信息。
+      class DBCustomAddon < TencentCloud::Common::AbstractModel
+        # @param AddonName: <p>组件名称</p>
+        # @type AddonName: String
+        # @param DisplayName: <p>组件展示名称</p>
+        # @type DisplayName: String
+        # @param Version: <p>组件版本</p>
+        # @type Version: String
+        # @param Description: <p>组件描述</p>
+        # @type Description: String
+        # @param DefaultEnabled: <p>是否默认启用</p><p>枚举值：</p><ul><li>true： 默认启用</li><li>false： 默认不启用</li></ul>
+        # @type DefaultEnabled: Boolean
+
+        attr_accessor :AddonName, :DisplayName, :Version, :Description, :DefaultEnabled
+
+        def initialize(addonname=nil, displayname=nil, version=nil, description=nil, defaultenabled=nil)
+          @AddonName = addonname
+          @DisplayName = displayname
+          @Version = version
+          @Description = description
+          @DefaultEnabled = defaultenabled
+        end
+
+        def deserialize(params)
+          @AddonName = params['AddonName']
+          @DisplayName = params['DisplayName']
+          @Version = params['Version']
+          @Description = params['Description']
+          @DefaultEnabled = params['DefaultEnabled']
+        end
+      end
+
+      # 创建 DB Custom 集群时的组件配置参数
+      class DBCustomAddonSpec < TencentCloud::Common::AbstractModel
+        # @param AddonName: <p>组件名称</p>
+        # @type AddonName: String
+        # @param Enabled: <p>启用状态</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+        # @type Enabled: Boolean
+
+        attr_accessor :AddonName, :Enabled
+
+        def initialize(addonname=nil, enabled=nil)
+          @AddonName = addonname
+          @Enabled = enabled
+        end
+
+        def deserialize(params)
+          @AddonName = params['AddonName']
+          @Enabled = params['Enabled']
+        end
+      end
+
       # DB Custom 集群信息。
       class DBCustomCluster < TencentCloud::Common::AbstractModel
         # @param ClusterId: <p>集群ID</p>
@@ -563,6 +666,42 @@ module TencentCloud
             end
           end
           @DeletionProtection = params['DeletionProtection']
+        end
+      end
+
+      # DB Custom 集群的组件信息
+      class DBCustomClusterAddon < TencentCloud::Common::AbstractModel
+        # @param AddonName: <p>组件名称</p>
+        # @type AddonName: String
+        # @param DisplayName: <p>展示名称</p>
+        # @type DisplayName: String
+        # @param Version: <p>组件版本</p>
+        # @type Version: String
+        # @param Description: <p>组件描述</p>
+        # @type Description: String
+        # @param Enabled: <p>启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+        # @type Enabled: Boolean
+        # @param Applied: <p>下发状态</p><p>枚举值：</p><ul><li>true： 已下发至集群</li><li>false： 还未下发至集群</li></ul>
+        # @type Applied: Boolean
+
+        attr_accessor :AddonName, :DisplayName, :Version, :Description, :Enabled, :Applied
+
+        def initialize(addonname=nil, displayname=nil, version=nil, description=nil, enabled=nil, applied=nil)
+          @AddonName = addonname
+          @DisplayName = displayname
+          @Version = version
+          @Description = description
+          @Enabled = enabled
+          @Applied = applied
+        end
+
+        def deserialize(params)
+          @AddonName = params['AddonName']
+          @DisplayName = params['DisplayName']
+          @Version = params['Version']
+          @Description = params['Description']
+          @Enabled = params['Enabled']
+          @Applied = params['Applied']
         end
       end
 
@@ -783,6 +922,8 @@ module TencentCloud
         # @type OsName: String
         # @param ImageId: <p>节点的操作系统镜像ID</p>
         # @type ImageId: String
+        # @param ImageType: <p>镜像类型</p><p>枚举值：</p><ul><li>PUBLIC_IMAGE： 公共镜像</li><li>PRIVATE_IMAGE： 私有镜像</li></ul>
+        # @type ImageType: String
         # @param VpcId: <p>节点SSH Endpoint 所属的VPC ID</p>
         # @type VpcId: String
         # @param SubnetId: <p>节点SSH Endpoint 所属的VPC 子网ID</p>
@@ -822,9 +963,9 @@ module TencentCloud
         # @param BusinessType: <p>节点所属的业务类型</p><p>枚举值：</p><ul><li>sqlserver： 腾讯云 SQL Server 数据库实例 Custom 形态的节点</li></ul>
         # @type BusinessType: String
 
-        attr_accessor :NodeId, :NodeName, :SSHEndpoint, :LanIP, :ClusterId, :Zone, :NodeType, :CPU, :Memory, :SystemDisk, :DataDisks, :OsName, :ImageId, :VpcId, :SubnetId, :Status, :ChargeType, :ExpireTime, :CreatedTime, :IsolatedTime, :Tags, :AutoRenew, :SwitchId, :RackId, :HostIp, :NetworkMode, :EniIP, :SecurityGroupIds, :DisasterRecoverGroupId, :LatestRunningTaskType, :BusinessType
+        attr_accessor :NodeId, :NodeName, :SSHEndpoint, :LanIP, :ClusterId, :Zone, :NodeType, :CPU, :Memory, :SystemDisk, :DataDisks, :OsName, :ImageId, :ImageType, :VpcId, :SubnetId, :Status, :ChargeType, :ExpireTime, :CreatedTime, :IsolatedTime, :Tags, :AutoRenew, :SwitchId, :RackId, :HostIp, :NetworkMode, :EniIP, :SecurityGroupIds, :DisasterRecoverGroupId, :LatestRunningTaskType, :BusinessType
 
-        def initialize(nodeid=nil, nodename=nil, sshendpoint=nil, lanip=nil, clusterid=nil, zone=nil, nodetype=nil, cpu=nil, memory=nil, systemdisk=nil, datadisks=nil, osname=nil, imageid=nil, vpcid=nil, subnetid=nil, status=nil, chargetype=nil, expiretime=nil, createdtime=nil, isolatedtime=nil, tags=nil, autorenew=nil, switchid=nil, rackid=nil, hostip=nil, networkmode=nil, eniip=nil, securitygroupids=nil, disasterrecovergroupid=nil, latestrunningtasktype=nil, businesstype=nil)
+        def initialize(nodeid=nil, nodename=nil, sshendpoint=nil, lanip=nil, clusterid=nil, zone=nil, nodetype=nil, cpu=nil, memory=nil, systemdisk=nil, datadisks=nil, osname=nil, imageid=nil, imagetype=nil, vpcid=nil, subnetid=nil, status=nil, chargetype=nil, expiretime=nil, createdtime=nil, isolatedtime=nil, tags=nil, autorenew=nil, switchid=nil, rackid=nil, hostip=nil, networkmode=nil, eniip=nil, securitygroupids=nil, disasterrecovergroupid=nil, latestrunningtasktype=nil, businesstype=nil)
           @NodeId = nodeid
           @NodeName = nodename
           @SSHEndpoint = sshendpoint
@@ -838,6 +979,7 @@ module TencentCloud
           @DataDisks = datadisks
           @OsName = osname
           @ImageId = imageid
+          @ImageType = imagetype
           @VpcId = vpcid
           @SubnetId = subnetid
           @Status = status
@@ -882,6 +1024,7 @@ module TencentCloud
           end
           @OsName = params['OsName']
           @ImageId = params['ImageId']
+          @ImageType = params['ImageType']
           @VpcId = params['VpcId']
           @SubnetId = params['SubnetId']
           @Status = params['Status']
@@ -1168,6 +1311,145 @@ module TencentCloud
 
         def deserialize(params)
           @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDBCustomAddons请求参数结构体
+      class DescribeDBCustomAddonsRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeDBCustomAddons返回参数结构体
+      class DescribeDBCustomAddonsResponse < TencentCloud::Common::AbstractModel
+        # @param AddonSet: <p>DB Custom 支持的组件列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AddonSet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AddonSet, :RequestId
+
+        def initialize(addonset=nil, requestid=nil)
+          @AddonSet = addonset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AddonSet'].nil?
+            @AddonSet = []
+            params['AddonSet'].each do |i|
+              dbcustomaddon_tmp = DBCustomAddon.new
+              dbcustomaddon_tmp.deserialize(i)
+              @AddonSet << dbcustomaddon_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDBCustomClusterAddonConfig请求参数结构体
+      class DescribeDBCustomClusterAddonConfigRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群 ID</p>
+        # @type ClusterId: String
+        # @param AddonName: <p>组件名称</p>
+        # @type AddonName: String
+
+        attr_accessor :ClusterId, :AddonName
+
+        def initialize(clusterid=nil, addonname=nil)
+          @ClusterId = clusterid
+          @AddonName = addonname
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @AddonName = params['AddonName']
+        end
+      end
+
+      # DescribeDBCustomClusterAddonConfig返回参数结构体
+      class DescribeDBCustomClusterAddonConfigResponse < TencentCloud::Common::AbstractModel
+        # @param AddonName: <p>组件名称</p>
+        # @type AddonName: String
+        # @param AddonConfig: <p>组件配置</p>
+        # @type AddonConfig: String
+        # @param Version: <p>组件版本号</p>
+        # @type Version: String
+        # @param Enabled: <p>组件启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+        # @type Enabled: Boolean
+        # @param Applied: <p>配置下发状态</p><p>枚举值：</p><ul><li>true： 已下发</li><li>false： 下发中</li></ul>
+        # @type Applied: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AddonName, :AddonConfig, :Version, :Enabled, :Applied, :RequestId
+
+        def initialize(addonname=nil, addonconfig=nil, version=nil, enabled=nil, applied=nil, requestid=nil)
+          @AddonName = addonname
+          @AddonConfig = addonconfig
+          @Version = version
+          @Enabled = enabled
+          @Applied = applied
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @AddonName = params['AddonName']
+          @AddonConfig = params['AddonConfig']
+          @Version = params['Version']
+          @Enabled = params['Enabled']
+          @Applied = params['Applied']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDBCustomClusterAddons请求参数结构体
+      class DescribeDBCustomClusterAddonsRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群 ID</p>
+        # @type ClusterId: String
+
+        attr_accessor :ClusterId
+
+        def initialize(clusterid=nil)
+          @ClusterId = clusterid
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+        end
+      end
+
+      # DescribeDBCustomClusterAddons返回参数结构体
+      class DescribeDBCustomClusterAddonsResponse < TencentCloud::Common::AbstractModel
+        # @param AddonSet: <p>组件列表</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type AddonSet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :AddonSet, :RequestId
+
+        def initialize(addonset=nil, requestid=nil)
+          @AddonSet = addonset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['AddonSet'].nil?
+            @AddonSet = []
+            params['AddonSet'].each do |i|
+              dbcustomclusteraddon_tmp = DBCustomClusterAddon.new
+              dbcustomclusteraddon_tmp.deserialize(i)
+              @AddonSet << dbcustomclusteraddon_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -3259,6 +3541,54 @@ module TencentCloud
           @Cpu = params['Cpu']
           @Memory = params['Memory']
           @Pods = params['Pods']
+        end
+      end
+
+      # ModifyDBCustomClusterAddon请求参数结构体
+      class ModifyDBCustomClusterAddonRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群 ID</p>
+        # @type ClusterId: String
+        # @param AddonName: <p>组件名称</p>
+        # @type AddonName: String
+        # @param Enabled: <p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>
+        # @type Enabled: Boolean
+        # @param AddonConfig: <p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>
+        # @type AddonConfig: String
+
+        attr_accessor :ClusterId, :AddonName, :Enabled, :AddonConfig
+
+        def initialize(clusterid=nil, addonname=nil, enabled=nil, addonconfig=nil)
+          @ClusterId = clusterid
+          @AddonName = addonname
+          @Enabled = enabled
+          @AddonConfig = addonconfig
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @AddonName = params['AddonName']
+          @Enabled = params['Enabled']
+          @AddonConfig = params['AddonConfig']
+        end
+      end
+
+      # ModifyDBCustomClusterAddon返回参数结构体
+      class ModifyDBCustomClusterAddonResponse < TencentCloud::Common::AbstractModel
+        # @param TaskId: <p>任务 ID</p>
+        # @type TaskId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TaskId, :RequestId
+
+        def initialize(taskid=nil, requestid=nil)
+          @TaskId = taskid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TaskId = params['TaskId']
+          @RequestId = params['RequestId']
         end
       end
 

@@ -2441,10 +2441,12 @@ module TencentCloud
         # @param ThroughputPerformance: <p>额外IO吞吐量</p><p>单位：MB/s</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ThroughputPerformance: Integer
+        # @param PasswordPolicyStatus: <p>是否开启强密码策略</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+        # @type PasswordPolicyStatus: Integer
 
-        attr_accessor :InstanceId, :Name, :ProjectId, :RegionId, :ZoneId, :VpcId, :SubnetId, :Status, :Vip, :Vport, :CreateTime, :UpdateTime, :StartTime, :EndTime, :IsolateTime, :Memory, :UsedStorage, :Storage, :VersionName, :RenewFlag, :Model, :Region, :Zone, :BackupTime, :PayMode, :Uid, :Cpu, :Version, :Type, :Pid, :UniqVpcId, :UniqSubnetId, :IsolateOperator, :SubFlag, :ROFlag, :HAFlag, :ResourceTags, :BackupModel, :InstanceNote, :BackupCycle, :BackupCycleType, :BackupSaveDays, :InstanceType, :CrossRegions, :CrossBackupEnabled, :CrossBackupSaveDays, :DnsPodDomain, :TgwWanVPort, :Collation, :TimeZone, :IsDrZone, :SlaveZones, :Architecture, :Style, :MultiSlaveZones, :ThroughputPerformance
+        attr_accessor :InstanceId, :Name, :ProjectId, :RegionId, :ZoneId, :VpcId, :SubnetId, :Status, :Vip, :Vport, :CreateTime, :UpdateTime, :StartTime, :EndTime, :IsolateTime, :Memory, :UsedStorage, :Storage, :VersionName, :RenewFlag, :Model, :Region, :Zone, :BackupTime, :PayMode, :Uid, :Cpu, :Version, :Type, :Pid, :UniqVpcId, :UniqSubnetId, :IsolateOperator, :SubFlag, :ROFlag, :HAFlag, :ResourceTags, :BackupModel, :InstanceNote, :BackupCycle, :BackupCycleType, :BackupSaveDays, :InstanceType, :CrossRegions, :CrossBackupEnabled, :CrossBackupSaveDays, :DnsPodDomain, :TgwWanVPort, :Collation, :TimeZone, :IsDrZone, :SlaveZones, :Architecture, :Style, :MultiSlaveZones, :ThroughputPerformance, :PasswordPolicyStatus
 
-        def initialize(instanceid=nil, name=nil, projectid=nil, regionid=nil, zoneid=nil, vpcid=nil, subnetid=nil, status=nil, vip=nil, vport=nil, createtime=nil, updatetime=nil, starttime=nil, endtime=nil, isolatetime=nil, memory=nil, usedstorage=nil, storage=nil, versionname=nil, renewflag=nil, model=nil, region=nil, zone=nil, backuptime=nil, paymode=nil, uid=nil, cpu=nil, version=nil, type=nil, pid=nil, uniqvpcid=nil, uniqsubnetid=nil, isolateoperator=nil, subflag=nil, roflag=nil, haflag=nil, resourcetags=nil, backupmodel=nil, instancenote=nil, backupcycle=nil, backupcycletype=nil, backupsavedays=nil, instancetype=nil, crossregions=nil, crossbackupenabled=nil, crossbackupsavedays=nil, dnspoddomain=nil, tgwwanvport=nil, collation=nil, timezone=nil, isdrzone=nil, slavezones=nil, architecture=nil, style=nil, multislavezones=nil, throughputperformance=nil)
+        def initialize(instanceid=nil, name=nil, projectid=nil, regionid=nil, zoneid=nil, vpcid=nil, subnetid=nil, status=nil, vip=nil, vport=nil, createtime=nil, updatetime=nil, starttime=nil, endtime=nil, isolatetime=nil, memory=nil, usedstorage=nil, storage=nil, versionname=nil, renewflag=nil, model=nil, region=nil, zone=nil, backuptime=nil, paymode=nil, uid=nil, cpu=nil, version=nil, type=nil, pid=nil, uniqvpcid=nil, uniqsubnetid=nil, isolateoperator=nil, subflag=nil, roflag=nil, haflag=nil, resourcetags=nil, backupmodel=nil, instancenote=nil, backupcycle=nil, backupcycletype=nil, backupsavedays=nil, instancetype=nil, crossregions=nil, crossbackupenabled=nil, crossbackupsavedays=nil, dnspoddomain=nil, tgwwanvport=nil, collation=nil, timezone=nil, isdrzone=nil, slavezones=nil, architecture=nil, style=nil, multislavezones=nil, throughputperformance=nil, passwordpolicystatus=nil)
           @InstanceId = instanceid
           @Name = name
           @ProjectId = projectid
@@ -2501,6 +2503,7 @@ module TencentCloud
           @Style = style
           @MultiSlaveZones = multislavezones
           @ThroughputPerformance = throughputperformance
+          @PasswordPolicyStatus = passwordpolicystatus
         end
 
         def deserialize(params)
@@ -2577,6 +2580,7 @@ module TencentCloud
             end
           end
           @ThroughputPerformance = params['ThroughputPerformance']
+          @PasswordPolicyStatus = params['PasswordPolicyStatus']
         end
       end
 
@@ -4552,7 +4556,7 @@ module TencentCloud
 
       # DescribeDBInstancesAttribute请求参数结构体
       class DescribeDBInstancesAttributeRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
 
         attr_accessor :InstanceId
@@ -4568,49 +4572,51 @@ module TencentCloud
 
       # DescribeDBInstancesAttribute返回参数结构体
       class DescribeDBInstancesAttributeResponse < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param RegularBackupEnable: 定期备份状态 enable-开启，disable-关闭
+        # @param RegularBackupEnable: <p>定期备份状态 enable-开启，disable-关闭</p>
         # @type RegularBackupEnable: String
-        # @param RegularBackupSaveDays: 定期备份保留天数 [90 - 3650]天
+        # @param RegularBackupSaveDays: <p>定期备份保留天数 [90 - 3650]天</p>
         # @type RegularBackupSaveDays: Integer
-        # @param RegularBackupStrategy: 定期备份策略 years-每年，quarters-每季度，months-每月
+        # @param RegularBackupStrategy: <p>定期备份策略 years-每年，quarters-每季度，months-每月</p>
         # @type RegularBackupStrategy: String
-        # @param RegularBackupCounts: 定期备份保留个数
+        # @param RegularBackupCounts: <p>定期备份保留个数</p>
         # @type RegularBackupCounts: Integer
-        # @param RegularBackupStartTime: 定期备份开始日期，格式-YYYY-MM-DD 默认当前日期
+        # @param RegularBackupStartTime: <p>定期备份开始日期，格式-YYYY-MM-DD 默认当前日期</p>
         # @type RegularBackupStartTime: String
-        # @param BlockedThreshold: 阻塞进程阈值，单位毫秒
+        # @param BlockedThreshold: <p>阻塞进程阈值，单位毫秒</p>
         # @type BlockedThreshold: Integer
-        # @param EventSaveDays: 慢SQL、阻塞、死锁扩展事件文件保留时长
+        # @param EventSaveDays: <p>慢SQL、阻塞、死锁扩展事件文件保留时长</p>
         # @type EventSaveDays: Integer
-        # @param TDEConfig: TDE透明数据加密配置
+        # @param TDEConfig: <p>TDE透明数据加密配置</p>
         # @type TDEConfig: :class:`Tencentcloud::Sqlserver.v20180328.models.TDEConfigAttribute`
-        # @param SSLConfig: SSL加密
+        # @param SSLConfig: <p>SSL加密</p>
         # @type SSLConfig: :class:`Tencentcloud::Sqlserver.v20180328.models.SSLConfig`
-        # @param DrReadableInfo: 双节点备机只读信息
+        # @param DrReadableInfo: <p>双节点备机只读信息</p>
         # @type DrReadableInfo: :class:`Tencentcloud::Sqlserver.v20180328.models.DrReadableInfo`
-        # @param OldVipList: 等待回收的IP列表
+        # @param OldVipList: <p>等待回收的IP列表</p>
         # @type OldVipList: Array
-        # @param XEventStatus: 操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中
+        # @param XEventStatus: <p>操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中</p>
         # @type XEventStatus: String
-        # @param MultiDrReadableInfo: 多节点备机只读信息
+        # @param MultiDrReadableInfo: <p>多节点备机只读信息</p>
         # @type MultiDrReadableInfo: Array
-        # @param IsDiskEncryptFlag: 是否开启磁盘加密，1-开启，0-未开启
+        # @param IsDiskEncryptFlag: <p>是否开启磁盘加密，1-开启，0-未开启</p>
         # @type IsDiskEncryptFlag: Integer
-        # @param IsSafetyLimited: 是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等
+        # @param IsSafetyLimited: <p>是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等</p>
         # @type IsSafetyLimited: Integer
-        # @param IsSupportSA: 是否支持创建SA权限账号，0-不支持，1-支持
+        # @param IsSupportSA: <p>是否支持创建SA权限账号，0-不支持，1-支持</p>
         # @type IsSupportSA: Integer
-        # @param SlowLogThreshold: 慢SQL阈值，单位毫秒
+        # @param SlowLogThreshold: <p>慢SQL阈值，单位毫秒</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SlowLogThreshold: Integer
+        # @param PasswordPolicyStatus: <p>密码复杂度增强状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+        # @type PasswordPolicyStatus: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :InstanceId, :RegularBackupEnable, :RegularBackupSaveDays, :RegularBackupStrategy, :RegularBackupCounts, :RegularBackupStartTime, :BlockedThreshold, :EventSaveDays, :TDEConfig, :SSLConfig, :DrReadableInfo, :OldVipList, :XEventStatus, :MultiDrReadableInfo, :IsDiskEncryptFlag, :IsSafetyLimited, :IsSupportSA, :SlowLogThreshold, :RequestId
+        attr_accessor :InstanceId, :RegularBackupEnable, :RegularBackupSaveDays, :RegularBackupStrategy, :RegularBackupCounts, :RegularBackupStartTime, :BlockedThreshold, :EventSaveDays, :TDEConfig, :SSLConfig, :DrReadableInfo, :OldVipList, :XEventStatus, :MultiDrReadableInfo, :IsDiskEncryptFlag, :IsSafetyLimited, :IsSupportSA, :SlowLogThreshold, :PasswordPolicyStatus, :RequestId
 
-        def initialize(instanceid=nil, regularbackupenable=nil, regularbackupsavedays=nil, regularbackupstrategy=nil, regularbackupcounts=nil, regularbackupstarttime=nil, blockedthreshold=nil, eventsavedays=nil, tdeconfig=nil, sslconfig=nil, drreadableinfo=nil, oldviplist=nil, xeventstatus=nil, multidrreadableinfo=nil, isdiskencryptflag=nil, issafetylimited=nil, issupportsa=nil, slowlogthreshold=nil, requestid=nil)
+        def initialize(instanceid=nil, regularbackupenable=nil, regularbackupsavedays=nil, regularbackupstrategy=nil, regularbackupcounts=nil, regularbackupstarttime=nil, blockedthreshold=nil, eventsavedays=nil, tdeconfig=nil, sslconfig=nil, drreadableinfo=nil, oldviplist=nil, xeventstatus=nil, multidrreadableinfo=nil, isdiskencryptflag=nil, issafetylimited=nil, issupportsa=nil, slowlogthreshold=nil, passwordpolicystatus=nil, requestid=nil)
           @InstanceId = instanceid
           @RegularBackupEnable = regularbackupenable
           @RegularBackupSaveDays = regularbackupsavedays
@@ -4629,6 +4635,7 @@ module TencentCloud
           @IsSafetyLimited = issafetylimited
           @IsSupportSA = issupportsa
           @SlowLogThreshold = slowlogthreshold
+          @PasswordPolicyStatus = passwordpolicystatus
           @RequestId = requestid
         end
 
@@ -4674,6 +4681,7 @@ module TencentCloud
           @IsSafetyLimited = params['IsSafetyLimited']
           @IsSupportSA = params['IsSupportSA']
           @SlowLogThreshold = params['SlowLogThreshold']
+          @PasswordPolicyStatus = params['PasswordPolicyStatus']
           @RequestId = params['RequestId']
         end
       end
@@ -12045,34 +12053,43 @@ module TencentCloud
 
       # SSL加密配置
       class SSLConfig < TencentCloud::Common::AbstractModel
-        # @param Encryption: SSL加密状态，
-        # enable-已开启
-        # disable-未开启
-        # enable_doing-开启中
-        # disable_doing-关闭中
-        # renew_doing-更新中
-        # wait_doing-等待维护时间内执行
+        # @param Encryption: <p>SSL加密状态，<br>enable-已开启<br>disable-未开启<br>enable_doing-开启中<br>disable_doing-关闭中<br>renew_doing-更新中<br>wait_doing-等待维护时间内执行</p>
         # @type Encryption: String
-        # @param SSLValidityPeriod: SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS
+        # @param SSLValidityPeriod: <p>SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS</p>
         # @type SSLValidityPeriod: String
-        # @param SSLValidity: SSL证书有效性，0-无效，1-有效
+        # @param SSLValidity: <p>SSL证书有效性，0-无效，1-有效</p>
         # @type SSLValidity: Integer
-        # @param IsKMS: 是否是KMS的CMK证书
+        # @param IsKMS: <p>是否是KMS的CMK证书</p>
         # @type IsKMS: Integer
-        # @param CMKId: KMS中购买的用户主密钥ID（CMK）
+        # @param CMKId: <p>KMS中购买的用户主密钥ID（CMK）</p>
         # @type CMKId: String
-        # @param CMKRegion: CMK所属的地域，不同地域的CMK数据不互通
+        # @param CMKRegion: <p>CMK所属的地域，不同地域的CMK数据不互通</p>
         # @type CMKRegion: String
+        # @param CertificateSource: <p>SSL证书来源（云端/自定义）</p>
+        # @type CertificateSource: String
+        # @param CertificateName: <p>自定义SSL证书ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertificateName: String
+        # @param SubjectAltName: <p>自定义SSL证书中携带的SAN信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type SubjectAltName: Array
+        # @param CertBeginTime: <p>自定义SSL证书生效日期</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertBeginTime: String
 
-        attr_accessor :Encryption, :SSLValidityPeriod, :SSLValidity, :IsKMS, :CMKId, :CMKRegion
+        attr_accessor :Encryption, :SSLValidityPeriod, :SSLValidity, :IsKMS, :CMKId, :CMKRegion, :CertificateSource, :CertificateName, :SubjectAltName, :CertBeginTime
 
-        def initialize(encryption=nil, sslvalidityperiod=nil, sslvalidity=nil, iskms=nil, cmkid=nil, cmkregion=nil)
+        def initialize(encryption=nil, sslvalidityperiod=nil, sslvalidity=nil, iskms=nil, cmkid=nil, cmkregion=nil, certificatesource=nil, certificatename=nil, subjectaltname=nil, certbegintime=nil)
           @Encryption = encryption
           @SSLValidityPeriod = sslvalidityperiod
           @SSLValidity = sslvalidity
           @IsKMS = iskms
           @CMKId = cmkid
           @CMKRegion = cmkregion
+          @CertificateSource = certificatesource
+          @CertificateName = certificatename
+          @SubjectAltName = subjectaltname
+          @CertBeginTime = certbegintime
         end
 
         def deserialize(params)
@@ -12082,6 +12099,10 @@ module TencentCloud
           @IsKMS = params['IsKMS']
           @CMKId = params['CMKId']
           @CMKRegion = params['CMKRegion']
+          @CertificateSource = params['CertificateSource']
+          @CertificateName = params['CertificateName']
+          @SubjectAltName = params['SubjectAltName']
+          @CertBeginTime = params['CertBeginTime']
         end
       end
 

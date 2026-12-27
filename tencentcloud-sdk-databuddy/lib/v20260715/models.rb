@@ -355,6 +355,65 @@ module TencentCloud
         end
       end
 
+      # 分析智能体单个真实模型的变更。ModelId 去掉 custom-local: 前缀后不得重复。
+      class AnalysisAgentModelChange < TencentCloud::Common::AbstractModel
+        # @param ModelId: 当前编辑者目录中的完整模型 ID，不能是 Auto。
+        # @type ModelId: String
+        # @param Enabled: 未传保留原状态；允许禁用全部真实模型。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Enabled: Boolean
+        # @param DefaultEffort: 未传保留原覆盖；空串清除覆盖；非空须为模型支持的强度档位。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultEffort: String
+
+        attr_accessor :ModelId, :Enabled, :DefaultEffort
+
+        def initialize(modelid=nil, enabled=nil, defaulteffort=nil)
+          @ModelId = modelid
+          @Enabled = enabled
+          @DefaultEffort = defaulteffort
+        end
+
+        def deserialize(params)
+          @ModelId = params['ModelId']
+          @Enabled = params['Enabled']
+          @DefaultEffort = params['DefaultEffort']
+        end
+      end
+
+      # 分析智能体模型策略增量，V1 / V2 共用。
+      class AnalysisAgentModelPolicyPatch < TencentCloud::Common::AbstractModel
+        # @param ExpectedRevision: 必填：ListAgentModels 编辑视图返回的 PolicyRevision，初始为 0。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ExpectedRevision: String
+        # @param DefaultModelId: 未传保留原默认（若本次禁用它则改为 Auto）；空串或 Auto 模型 ID 表示显式选择 Auto。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type DefaultModelId: String
+        # @param Changes: 只提交有变动的模型；未提交的模型配置不变。
+        # @type Changes: Array
+
+        attr_accessor :ExpectedRevision, :DefaultModelId, :Changes
+
+        def initialize(expectedrevision=nil, defaultmodelid=nil, changes=nil)
+          @ExpectedRevision = expectedrevision
+          @DefaultModelId = defaultmodelid
+          @Changes = changes
+        end
+
+        def deserialize(params)
+          @ExpectedRevision = params['ExpectedRevision']
+          @DefaultModelId = params['DefaultModelId']
+          unless params['Changes'].nil?
+            @Changes = []
+            params['Changes'].each do |i|
+              analysisagentmodelchange_tmp = AnalysisAgentModelChange.new
+              analysisagentmodelchange_tmp.deserialize(i)
+              @Changes << analysisagentmodelchange_tmp
+            end
+          end
+        end
+      end
+
       # 分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
       class AnalysisSpaceListItem < TencentCloud::Common::AbstractModel
         # @param AnalysisSpaceId: <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
@@ -17579,10 +17638,12 @@ module TencentCloud
         # @type Avatar: String
         # @param ReportStyle: <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
         # @type ReportStyle: String
+        # @param ModelPolicyPatch: <p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>
+        # @type ModelPolicyPatch: :class:`Tencentcloud::Databuddy.v20260715.models.AnalysisAgentModelPolicyPatch`
 
-        attr_accessor :AnalysisSpaceId, :WorkspaceId, :ExampleQuestions, :Name, :Description, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :Avatar, :ReportStyle
+        attr_accessor :AnalysisSpaceId, :WorkspaceId, :ExampleQuestions, :Name, :Description, :ComputeResourceId, :ClusterType, :HomepageImage, :WelcomeMessage, :ShowSql, :Avatar, :ReportStyle, :ModelPolicyPatch
 
-        def initialize(analysisspaceid=nil, workspaceid=nil, examplequestions=nil, name=nil, description=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, avatar=nil, reportstyle=nil)
+        def initialize(analysisspaceid=nil, workspaceid=nil, examplequestions=nil, name=nil, description=nil, computeresourceid=nil, clustertype=nil, homepageimage=nil, welcomemessage=nil, showsql=nil, avatar=nil, reportstyle=nil, modelpolicypatch=nil)
           @AnalysisSpaceId = analysisspaceid
           @WorkspaceId = workspaceid
           @ExampleQuestions = examplequestions
@@ -17595,6 +17656,7 @@ module TencentCloud
           @ShowSql = showsql
           @Avatar = avatar
           @ReportStyle = reportstyle
+          @ModelPolicyPatch = modelpolicypatch
         end
 
         def deserialize(params)
@@ -17610,6 +17672,10 @@ module TencentCloud
           @ShowSql = params['ShowSql']
           @Avatar = params['Avatar']
           @ReportStyle = params['ReportStyle']
+          unless params['ModelPolicyPatch'].nil?
+            @ModelPolicyPatch = AnalysisAgentModelPolicyPatch.new
+            @ModelPolicyPatch.deserialize(params['ModelPolicyPatch'])
+          end
         end
       end
 
@@ -17640,15 +17706,20 @@ module TencentCloud
       class UpdateAnalysisSpaceRsp < TencentCloud::Common::AbstractModel
         # @param AnalysisSpaceId: 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
         # @type AnalysisSpaceId: String
+        # @param PolicyRevision: 仅提交模型策略时返回更新后的版本。
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type PolicyRevision: String
 
-        attr_accessor :AnalysisSpaceId
+        attr_accessor :AnalysisSpaceId, :PolicyRevision
 
-        def initialize(analysisspaceid=nil)
+        def initialize(analysisspaceid=nil, policyrevision=nil)
           @AnalysisSpaceId = analysisspaceid
+          @PolicyRevision = policyrevision
         end
 
         def deserialize(params)
           @AnalysisSpaceId = params['AnalysisSpaceId']
+          @PolicyRevision = params['PolicyRevision']
         end
       end
 

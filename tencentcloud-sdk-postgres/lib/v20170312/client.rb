@@ -439,7 +439,11 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 本接口 (CreateParameterTemplate) 用于创建参数模板。
+        # 本接口（CreateParameterTemplate）用于创建参数模板。可直接新建模板，也可复制已有模板或将实例当前的参数配置另存为模板。
+
+        # - 复制模板时，传入 SourceTemplateId。
+        # - 从实例另存时，传入 SourceInstanceId 和源实例所在的地域 Region。
+        # - SourceTemplateId 和 SourceInstanceId 不能同时传入。以上三种方式均可通过 ParamList 指定参数值。
 
         # @param request: Request instance for CreateParameterTemplate.
         # @type request: :class:`Tencentcloud::postgres::V20170312::CreateParameterTemplateRequest`

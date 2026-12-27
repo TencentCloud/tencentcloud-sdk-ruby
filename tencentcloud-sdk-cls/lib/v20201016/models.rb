@@ -169,11 +169,11 @@ module TencentCloud
 
       # 高级过滤规则
       class AdvanceFilterRuleInfo < TencentCloud::Common::AbstractModel
-        # @param Key: 过滤字段
+        # @param Key: 用于过滤日志的字段名。自建 Kubernetes 采集配置中不能为空，且仅允许字母、数字及 _、.、/、@、-。
         # @type Key: String
-        # @param Rule: 过滤规则，0:等于，1:字段存在，2:字段不存在
+        # @param Rule: 过滤规则：0 表示等于，1 表示字段存在，2 表示字段不存在。自建 Kubernetes 采集配置还支持 3，表示不等于。
         # @type Rule: Integer
-        # @param Value: 过滤值
+        # @param Value: 过滤匹配值。自建 Kubernetes 采集配置中，Rule 为 0（等于）或 3（不等于）时按此值匹配，允许空字符串；Rule 为 1 或 2 时按字段是否存在过滤，无需传入 Value。
         # @type Value: String
 
         attr_accessor :Key, :Rule, :Value
@@ -1948,11 +1948,11 @@ module TencentCloud
 
       # 采集配置信息
       class CollectConfig < TencentCloud::Common::AbstractModel
-        # @param Name: 指定采集类型的采集配置名称信息。
-        # <li>当CollectInfo中Type为0：表示元数据配置，name为元数据名称。
-        # 目前支持"container_id"，"container_name"，"image_name"，"namespace"，"pod_uid"，"pod_name"，"pod_ip"。
-        # </li>
-        # <li>当CollectInfo中Type为1：指定pod label，name为指定pod label名称。</li>
+        # @param Name: 采集项名称，不能为空。
+        # - Type=0：Pod 元数据名称，如 container_id、container_name、image_name、namespace、pod_uid、pod_name、pod_ip、cluster_id。
+        # - Type=1：Pod Label Key。
+        # - Type=2：节点元数据名称，仅支持 node_zone（可用区）、node_region（地域）、node_instance_type（实例机型）。
+        # - Type=3：Node Label Key，例如 topology.kubernetes.io/zone。格式为 name 或 prefix/name；可选的 DNS 子域名前缀最长 253 个字符，名称为 1～63 个字符。
         # @type Name: String
 
         attr_accessor :Name
@@ -1968,13 +1968,13 @@ module TencentCloud
 
       # 采集配置信息
       class CollectInfo < TencentCloud::Common::AbstractModel
-        # @param Type: 采集类型，必填字段。
-        # <li>0：元数据配置。</li>
-        # <li>1：指定Pod Label。</li>
+        # @param Type: 采集类型，必填。同一采集配置中每种类型最多出现一次。0：Pod 元数据；1：Pod Label；2：节点元数据；3：指定 Node Label。2 和 3 仅适用于容器标准输出（container_stdout）和容器文件（container_file）采集，不支持主机文件（host_file）采集。
         # @type Type: Integer
-        # @param CollectConfigs: 指定采集类型的采集配置信息。
-        # <li>当Type为0时，CollectConfigs不允许为空。</li>
-        # <li>当Type为1时，CollectConfigs为空时，表示选择所有Pod Label；否则CollectConfigs为指定Pod Label。</li>
+        # @param CollectConfigs: 该类型要采集的配置项，同一类型中的 Name 不可重复。
+        # - Type=0：指定 Pod 元数据，列表不能为空。
+        # - Type=1：空列表表示选择所有 Pod Label；按名称指定时最多 10 个。
+        # - Type=2：选择 1～3 项节点元数据。
+        # - Type=3：指定 1～30 个 Node Label Key，不支持以空列表表示选择全部。
         # @type CollectConfigs: Array
 
         attr_accessor :Type, :CollectConfigs
@@ -2906,6 +2906,8 @@ module TencentCloud
       class ContainerStdoutInfo < TencentCloud::Common::AbstractModel
         # @param AllContainers: 是否所有容器
         # @type AllContainers: Boolean
+        # @param ContainerSource: 选择采集的容器标准流，仅在采集配置 Type 为 container_stdout 时可设置。all：同时采集标准输出和标准错误；stdout：仅采集标准输出；stderr：仅采集标准错误。未配置时按 all 采集，查询时不返回此字段。
+        # @type ContainerSource: String
         # @param Container: container为空表所有的，不为空采集指定的容器
         # @type Container: String
         # @param Namespace: namespace可以多个，用分隔号分割,例如A,B；为空或者没有这个字段，表示所有namespace
@@ -2925,10 +2927,11 @@ module TencentCloud
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CustomLabels: Array
 
-        attr_accessor :AllContainers, :Container, :Namespace, :IncludeLabels, :WorkLoads, :ExcludeNamespace, :ExcludeLabels, :CustomLabels
+        attr_accessor :AllContainers, :ContainerSource, :Container, :Namespace, :IncludeLabels, :WorkLoads, :ExcludeNamespace, :ExcludeLabels, :CustomLabels
 
-        def initialize(allcontainers=nil, container=nil, namespace=nil, includelabels=nil, workloads=nil, excludenamespace=nil, excludelabels=nil, customlabels=nil)
+        def initialize(allcontainers=nil, containersource=nil, container=nil, namespace=nil, includelabels=nil, workloads=nil, excludenamespace=nil, excludelabels=nil, customlabels=nil)
           @AllContainers = allcontainers
+          @ContainerSource = containersource
           @Container = container
           @Namespace = namespace
           @IncludeLabels = includelabels
@@ -2940,6 +2943,7 @@ module TencentCloud
 
         def deserialize(params)
           @AllContainers = params['AllContainers']
+          @ContainerSource = params['ContainerSource']
           @Container = params['Container']
           @Namespace = params['Namespace']
           @IncludeLabels = params['IncludeLabels']
@@ -15107,10 +15111,14 @@ module TencentCloud
         # @type KeysDelimiter: Array
         # @param KeysFlag: <p>字段标志位数组（长度 = keys.length），<code>0</code> = 普通字段，<code>1</code> = 包含子字段需二次拆分</p>
         # @type KeysFlag: Array
+        # @param SampleRate: <p>默认抽样比例</p><p>取值范围：[0.01, 100]</p><p>最多两位小数</p>
+        # @type SampleRate: Float
+        # @param SampleRules: <p>抽样规则</p>
+        # @type SampleRules: Array
 
-        attr_accessor :TimeKey, :TimeFormat, :Delimiter, :LogRegex, :BeginRegex, :Keys, :FilterKeyRegex, :UnMatchUpLoadSwitch, :UnMatchLogKey, :Backtracking, :IsGBK, :JsonStandard, :Protocol, :Address, :ParseProtocol, :MetadataType, :PathRegex, :MetaTags, :EventLogRules, :AdvanceFilterRules, :RawLogKey, :Units, :IncludeKernel, :UseJournalTime, :KeysDelimiter, :KeysFlag
+        attr_accessor :TimeKey, :TimeFormat, :Delimiter, :LogRegex, :BeginRegex, :Keys, :FilterKeyRegex, :UnMatchUpLoadSwitch, :UnMatchLogKey, :Backtracking, :IsGBK, :JsonStandard, :Protocol, :Address, :ParseProtocol, :MetadataType, :PathRegex, :MetaTags, :EventLogRules, :AdvanceFilterRules, :RawLogKey, :Units, :IncludeKernel, :UseJournalTime, :KeysDelimiter, :KeysFlag, :SampleRate, :SampleRules
 
-        def initialize(timekey=nil, timeformat=nil, delimiter=nil, logregex=nil, beginregex=nil, keys=nil, filterkeyregex=nil, unmatchuploadswitch=nil, unmatchlogkey=nil, backtracking=nil, isgbk=nil, jsonstandard=nil, protocol=nil, address=nil, parseprotocol=nil, metadatatype=nil, pathregex=nil, metatags=nil, eventlogrules=nil, advancefilterrules=nil, rawlogkey=nil, units=nil, includekernel=nil, usejournaltime=nil, keysdelimiter=nil, keysflag=nil)
+        def initialize(timekey=nil, timeformat=nil, delimiter=nil, logregex=nil, beginregex=nil, keys=nil, filterkeyregex=nil, unmatchuploadswitch=nil, unmatchlogkey=nil, backtracking=nil, isgbk=nil, jsonstandard=nil, protocol=nil, address=nil, parseprotocol=nil, metadatatype=nil, pathregex=nil, metatags=nil, eventlogrules=nil, advancefilterrules=nil, rawlogkey=nil, units=nil, includekernel=nil, usejournaltime=nil, keysdelimiter=nil, keysflag=nil, samplerate=nil, samplerules=nil)
           @TimeKey = timekey
           @TimeFormat = timeformat
           @Delimiter = delimiter
@@ -15137,6 +15145,8 @@ module TencentCloud
           @UseJournalTime = usejournaltime
           @KeysDelimiter = keysdelimiter
           @KeysFlag = keysflag
+          @SampleRate = samplerate
+          @SampleRules = samplerules
         end
 
         def deserialize(params)
@@ -15194,6 +15204,15 @@ module TencentCloud
           @UseJournalTime = params['UseJournalTime']
           @KeysDelimiter = params['KeysDelimiter']
           @KeysFlag = params['KeysFlag']
+          @SampleRate = params['SampleRate']
+          unless params['SampleRules'].nil?
+            @SampleRules = []
+            params['SampleRules'].each do |i|
+              sampleruleinfo_tmp = SampleRuleInfo.new
+              sampleruleinfo_tmp.deserialize(i)
+              @SampleRules << sampleruleinfo_tmp
+            end
+          end
         end
       end
 
@@ -17740,9 +17759,7 @@ module TencentCloud
         # - 目前只支持label_k8s，用于标记自建k8s集群使用的采集配置
         # - 详情参考 [ ContainerFileInfo](https://cloud.tencent.com/document/api/614/56471#ContainerFileInfo) 文档
         # @type ContainerFile: :class:`Tencentcloud::Cls.v20201016.models.ContainerFileInfo`
-        # @param ContainerStdout: 自建k8s-容器标准输出信息，包括容器、命名空间等，
-
-        # - 详情参考 [ContainerStdoutInfo]( https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo) 文档
+        # @param ContainerStdout: 自建 Kubernetes 容器标准输出配置。不传此对象则保留原配置；传入时整体替换，须同时提供需要保留的容器选择条件。详见 [ContainerStdoutInfo](https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo)。
         # @type ContainerStdout: :class:`Tencentcloud::Cls.v20201016.models.ContainerStdoutInfo`
         # @param LogType: 采集的日志类型，默认为minimalist_log。支持以下类型：
         # - json_log代表：JSON-文件日志（详见[使用 JSON 提取模式采集日志](https://cloud.tencent.com/document/product/614/17419)）；
@@ -17757,7 +17774,7 @@ module TencentCloud
         # - stdout-docker-json：用于docker容器采集场景
         # - stdout-containerd：用于containerd容器采集场景
         # @type LogFormat: String
-        # @param ExtractRule: 提取规则，如果设置了ExtractRule，则必须设置LogType。
+        # @param ExtractRule: 日志提取规则。不传则保留原规则；传入时整体替换，包括其中的 AdvanceFilterRules。要清除高级过滤，可在新的提取规则中省略 AdvanceFilterRules 或传入空数组；请保留当前日志类型要求的其他提取字段。未同时传入 LogType 时，按配置已有的日志类型校验。
         # @type ExtractRule: :class:`Tencentcloud::Cls.v20201016.models.ExtractRuleInfo`
         # @param ExcludePaths: 采集黑名单路径列表
         # @type ExcludePaths: Array
@@ -22680,6 +22697,30 @@ module TencentCloud
           @UpdateTime = params['UpdateTime']
           @SQSEnabled = params['SQSEnabled']
           @SQSUrl = params['SQSUrl']
+        end
+      end
+
+      # 采集抽样规则
+      class SampleRuleInfo < TencentCloud::Common::AbstractModel
+        # @param Key: <p>参与匹配的字段名。日志中不存在该字段时视为不命中，继续匹配下一条规则。</p><p>入参限制：长度小于128，且不能为空字符串</p><p>全文类日志固定填  <code>__CONTENT__</code> 。</p>
+        # @type Key: String
+        # @param Rule: <p>匹配正则。</p><p>入参限制：长度小于256，不能为空字符串</p>
+        # @type Rule: String
+        # @param Rate: <p>命中本规则时的上报比例</p><p>取值范围：[0.01, 100]</p><p>最多两位小数</p>
+        # @type Rate: Float
+
+        attr_accessor :Key, :Rule, :Rate
+
+        def initialize(key=nil, rule=nil, rate=nil)
+          @Key = key
+          @Rule = rule
+          @Rate = rate
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Rule = params['Rule']
+          @Rate = params['Rate']
         end
       end
 

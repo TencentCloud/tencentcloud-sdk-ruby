@@ -6859,9 +6859,9 @@ module TencentCloud
 
       # DescribeClusterKubeconfig请求参数结构体
       class DescribeClusterKubeconfigRequest < TencentCloud::Common::AbstractModel
-        # @param ClusterId: 集群ID
+        # @param ClusterId: <p>集群ID</p>
         # @type ClusterId: String
-        # @param IsExtranet: 默认false 获取内网，是否获取外网访问的kubeconfig
+        # @param IsExtranet: <p>默认false 获取内网，是否获取外网访问的kubeconfig</p>
         # @type IsExtranet: Boolean
 
         attr_accessor :ClusterId, :IsExtranet
@@ -6879,7 +6879,7 @@ module TencentCloud
 
       # DescribeClusterKubeconfig返回参数结构体
       class DescribeClusterKubeconfigResponse < TencentCloud::Common::AbstractModel
-        # @param Kubeconfig: 子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）
+        # @param Kubeconfig: <p>子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）</p>
         # @type Kubeconfig: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
