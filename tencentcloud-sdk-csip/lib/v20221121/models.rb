@@ -6087,6 +6087,46 @@ module TencentCloud
         end
       end
 
+      # BatchModifyImageBuildRiskWhitelist请求参数结构体
+      class BatchModifyImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Status: <p>白名单状态</p>
+        # @type Status: Integer
+
+        attr_accessor :RuleId, :MemberId, :Status
+
+        def initialize(ruleid=nil, memberid=nil, status=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Status = params['Status']
+        end
+      end
+
+      # BatchModifyImageBuildRiskWhitelist返回参数结构体
+      class BatchModifyImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # BatchModifyImageRegistryTimedScanTaskConfig请求参数结构体
       class BatchModifyImageRegistryTimedScanTaskConfigRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -6128,6 +6168,46 @@ module TencentCloud
 
       # BatchModifyImageRegistryTimedScanTaskConfig返回参数结构体
       class BatchModifyImageRegistryTimedScanTaskConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # BatchModifyImageSensitiveFileWhitelist请求参数结构体
+      class BatchModifyImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Status: <p>白名单状态</p>
+        # @type Status: Integer
+
+        attr_accessor :RuleId, :MemberId, :Status
+
+        def initialize(ruleid=nil, memberid=nil, status=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Status = params['Status']
+        end
+      end
+
+      # BatchModifyImageSensitiveFileWhitelist返回参数结构体
+      class BatchModifyImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -6248,6 +6328,221 @@ module TencentCloud
 
       # BatchModifyImageVulWhitelist返回参数结构体
       class BatchModifyImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # BatchModifyLocalImageBuildRiskWhitelist请求参数结构体
+      class BatchModifyLocalImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Status: <p>白名单状态</p>
+        # @type Status: Integer
+
+        attr_accessor :RuleId, :MemberId, :Status
+
+        def initialize(ruleid=nil, memberid=nil, status=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Status = params['Status']
+        end
+      end
+
+      # BatchModifyLocalImageBuildRiskWhitelist返回参数结构体
+      class BatchModifyLocalImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # BatchModifyLocalImageSensitiveFileWhitelist请求参数结构体
+      class BatchModifyLocalImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Status: <p>白名单状态</p>
+        # @type Status: Integer
+
+        attr_accessor :RuleId, :MemberId, :Status
+
+        def initialize(ruleid=nil, memberid=nil, status=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Status = params['Status']
+        end
+      end
+
+      # BatchModifyLocalImageSensitiveFileWhitelist返回参数结构体
+      class BatchModifyLocalImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # BatchModifyLocalImageTimedScanTaskConfig请求参数结构体
+      class BatchModifyLocalImageTimedScanTaskConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>任务id</p>
+        # @type Id: Array
+        # @param Enable: <p>是否启用</p>
+        # @type Enable: Boolean
+        # @param ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        # @type ScanType: Array
+        # @param Schedule: <p>定时任务调度配置</p>
+        # @type Schedule: :class:`Tencentcloud::Csip.v20221121.models.ImageScanScheduleConfig`
+        # @param Timeout: <p>超时时间，单位秒</p>
+        # @type Timeout: Integer
+
+        attr_accessor :MemberId, :Id, :Enable, :ScanType, :Schedule, :Timeout
+
+        def initialize(memberid=nil, id=nil, enable=nil, scantype=nil, schedule=nil, timeout=nil)
+          @MemberId = memberid
+          @Id = id
+          @Enable = enable
+          @ScanType = scantype
+          @Schedule = schedule
+          @Timeout = timeout
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          @Enable = params['Enable']
+          @ScanType = params['ScanType']
+          unless params['Schedule'].nil?
+            @Schedule = ImageScanScheduleConfig.new
+            @Schedule.deserialize(params['Schedule'])
+          end
+          @Timeout = params['Timeout']
+        end
+      end
+
+      # BatchModifyLocalImageTimedScanTaskConfig返回参数结构体
+      class BatchModifyLocalImageTimedScanTaskConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # BatchModifyLocalImageVirusWhitelist请求参数结构体
+      class BatchModifyLocalImageVirusWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+
+        attr_accessor :RuleId, :MemberId, :Status
+
+        def initialize(ruleid=nil, memberid=nil, status=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Status = params['Status']
+        end
+      end
+
+      # BatchModifyLocalImageVirusWhitelist返回参数结构体
+      class BatchModifyLocalImageVirusWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # BatchModifyLocalImageVulWhitelist请求参数结构体
+      class BatchModifyLocalImageVulWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>漏洞白名单id</p>
+        # @type RuleId: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Status: <p>白名单状态</p>
+        # @type Status: Integer
+
+        attr_accessor :RuleId, :MemberId, :Status
+
+        def initialize(ruleid=nil, memberid=nil, status=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Status = status
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Status = params['Status']
+        end
+      end
+
+      # BatchModifyLocalImageVulWhitelist返回参数结构体
+      class BatchModifyLocalImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -8568,6 +8863,123 @@ module TencentCloud
           @Name = params['Name']
           @Values = params['Values']
           @ExactMatch = params['ExactMatch']
+        end
+      end
+
+      # 集群防护额度分组。组内账号共用同一主机旗舰版授权池与同一容器防护核数池。
+      class ClusterDefendQuotaGroup < TencentCloud::Common::AbstractModel
+        # @param AppIDList: 本组账号 AppID 列表，为请求账号中属于本组的账号。最多与请求账号数相同，不重复，顺序与请求一致。
+        # @type AppIDList: Array
+        # @param HostLicense: 主机旗舰版授权额度池。
+        # @type HostLicense: :class:`Tencentcloud::Csip.v20221121.models.ClusterDefendQuotaPool`
+        # @param ContainerCore: 容器防护核数额度池。
+        # @type ContainerCore: :class:`Tencentcloud::Csip.v20221121.models.ClusterDefendQuotaPool`
+
+        attr_accessor :AppIDList, :HostLicense, :ContainerCore
+
+        def initialize(appidlist=nil, hostlicense=nil, containercore=nil)
+          @AppIDList = appidlist
+          @HostLicense = hostlicense
+          @ContainerCore = containercore
+        end
+
+        def deserialize(params)
+          @AppIDList = params['AppIDList']
+          unless params['HostLicense'].nil?
+            @HostLicense = ClusterDefendQuotaPool.new
+            @HostLicense.deserialize(params['HostLicense'])
+          end
+          unless params['ContainerCore'].nil?
+            @ContainerCore = ClusterDefendQuotaPool.new
+            @ContainerCore.deserialize(params['ContainerCore'])
+          end
+        end
+      end
+
+      # 集群防护额度池。额度由订单账号购买，订单账号与全部共享账号共用。
+      class ClusterDefendQuotaPool < TencentCloud::Common::AbstractModel
+        # @param HasOrder: 是否存在有效订单。true 表示存在有效订单（含正常、隔离、试用中），false 表示无有效订单，此时其余数值字段为 0、SharedAppList 为空数组。
+        # @type HasOrder: Boolean
+        # @param IsTrial: 额度是否来自试用订单。true 表示试用中，此类额度不可共享、不可直接扩容，到期后额度失效。
+        # @type IsTrial: Boolean
+        # @param ElasticEnabled: 额度池订单是否已开启弹性扩容，与计费方式无关。主机池取订单的自动扩容总开关（预付费自动加购与后付费弹性两种模式都为已开启），容器池取容器弹性扩容开关。true 表示订单已开启弹性扩容，false 表示未开启，无有效订单时也为 false。该字段仅回显订单开关，超额部分是否可继续使用及是否按量计费，还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+        # @type ElasticEnabled: Boolean
+        # @param OwnerAppID: 订单账号 AppID。无有效订单时为 0。
+        # @type OwnerAppID: Integer
+        # @param OwnerUin: 订单账号 UIN。无有效订单时为空字符串。
+        # @type OwnerUin: String
+        # @param OwnerNickName: 订单账号昵称。无有效订单时为空字符串。
+        # @type OwnerNickName: String
+        # @param CanExpand: 是否可直接扩容。true 表示当前登录账号为订单账号且订单非试用订单；false 表示需前往订单账号扩容或试用订单需先购买转正。
+        # @type CanExpand: Boolean
+        # @param Total: 购买量。主机旗舰版授权单位为个，容器防护核数单位为核。
+        # @type Total: Integer
+        # @param Used: 用量，为订单账号与全部共享账号的合计。主机旗舰版授权为已绑定授权数，单位为个；容器防护核数为已开启防护集群的计费核数之和（向上取整），单位为核。
+        # @type Used: Integer
+        # @param Remain: 剩余量，等于购买量减用量，最小为 0。
+        # @type Remain: Integer
+        # @param SharedAppList: 共享账号列表，不含订单账号，不重复。无共享或无有效订单时为空数组。
+        # @type SharedAppList: Array
+
+        attr_accessor :HasOrder, :IsTrial, :ElasticEnabled, :OwnerAppID, :OwnerUin, :OwnerNickName, :CanExpand, :Total, :Used, :Remain, :SharedAppList
+
+        def initialize(hasorder=nil, istrial=nil, elasticenabled=nil, ownerappid=nil, owneruin=nil, ownernickname=nil, canexpand=nil, total=nil, used=nil, remain=nil, sharedapplist=nil)
+          @HasOrder = hasorder
+          @IsTrial = istrial
+          @ElasticEnabled = elasticenabled
+          @OwnerAppID = ownerappid
+          @OwnerUin = owneruin
+          @OwnerNickName = ownernickname
+          @CanExpand = canexpand
+          @Total = total
+          @Used = used
+          @Remain = remain
+          @SharedAppList = sharedapplist
+        end
+
+        def deserialize(params)
+          @HasOrder = params['HasOrder']
+          @IsTrial = params['IsTrial']
+          @ElasticEnabled = params['ElasticEnabled']
+          @OwnerAppID = params['OwnerAppID']
+          @OwnerUin = params['OwnerUin']
+          @OwnerNickName = params['OwnerNickName']
+          @CanExpand = params['CanExpand']
+          @Total = params['Total']
+          @Used = params['Used']
+          @Remain = params['Remain']
+          unless params['SharedAppList'].nil?
+            @SharedAppList = []
+            params['SharedAppList'].each do |i|
+              clusterdefendquotashareapp_tmp = ClusterDefendQuotaShareApp.new
+              clusterdefendquotashareapp_tmp.deserialize(i)
+              @SharedAppList << clusterdefendquotashareapp_tmp
+            end
+          end
+        end
+      end
+
+      # 共享账号信息
+      class ClusterDefendQuotaShareApp < TencentCloud::Common::AbstractModel
+        # @param AppID: 账号 AppID。
+        # @type AppID: Integer
+        # @param Uin: 账号 UIN。
+        # @type Uin: String
+        # @param NickName: 账号昵称。
+        # @type NickName: String
+
+        attr_accessor :AppID, :Uin, :NickName
+
+        def initialize(appid=nil, uin=nil, nickname=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
         end
       end
 
@@ -15271,6 +15683,204 @@ module TencentCloud
         end
       end
 
+      # CreateImageAssociatedSuperNodeListExportJob请求参数结构体
+      class CreateImageAssociatedSuperNodeListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Id, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, id=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateImageAssociatedSuperNodeListExportJob返回参数结构体
+      class CreateImageAssociatedSuperNodeListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateImageBuildRiskListExportJob请求参数结构体
+      class CreateImageBuildRiskListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateImageBuildRiskListExportJob返回参数结构体
+      class CreateImageBuildRiskListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateImageBuildRiskWhitelist请求参数结构体
+      class CreateImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param BuildRuleIds: <p>构建风险规则id</p>
+        # @type BuildRuleIds: Array
+        # @param Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        # @type Status: Integer
+
+        attr_accessor :MemberId, :BuildRuleIds, :Scope, :Remark, :Status
+
+        def initialize(memberid=nil, buildruleids=nil, scope=nil, remark=nil, status=nil)
+          @MemberId = memberid
+          @BuildRuleIds = buildruleids
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @BuildRuleIds = params['BuildRuleIds']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+        end
+      end
+
+      # CreateImageBuildRiskWhitelist返回参数结构体
+      class CreateImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateImageCICDAccessToken请求参数结构体
+      class CreateImageCICDAccessTokenRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Name: <p>CI/CD名称</p>
+        # @type Name: String
+        # @param Period: <p>扫描结果存储时长(30/60/90/120/150/180天)</p><p>单位：天</p>
+        # @type Period: Integer
+
+        attr_accessor :MemberId, :Name, :Period
+
+        def initialize(memberid=nil, name=nil, period=nil)
+          @MemberId = memberid
+          @Name = name
+          @Period = period
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Name = params['Name']
+          @Period = params['Period']
+        end
+      end
+
+      # CreateImageCICDAccessToken返回参数结构体
+      class CreateImageCICDAccessTokenResponse < TencentCloud::Common::AbstractModel
+        # @param Token: <p>接入Token</p>
+        # @type Token: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Token, :RequestId
+
+        def initialize(token=nil, requestid=nil)
+          @Token = token
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Token = params['Token']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateImageComponentListExportJob请求参数结构体
       class CreateImageComponentListExportJobRequest < TencentCloud::Common::AbstractModel
         # @param Id: <p>镜像id</p>
@@ -15642,6 +16252,105 @@ module TencentCloud
         end
       end
 
+      # CreateImageSensitiveFileListExportJob请求参数结构体
+      class CreateImageSensitiveFileListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateImageSensitiveFileListExportJob返回参数结构体
+      class CreateImageSensitiveFileListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateImageSensitiveFileWhitelist请求参数结构体
+      class CreateImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param SecretFileAggIds: <p>敏感文件聚合Id</p>
+        # @type SecretFileAggIds: Array
+        # @param Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        # @type Status: Integer
+
+        attr_accessor :MemberId, :SecretFileAggIds, :Scope, :Remark, :Status
+
+        def initialize(memberid=nil, secretfileaggids=nil, scope=nil, remark=nil, status=nil)
+          @MemberId = memberid
+          @SecretFileAggIds = secretfileaggids
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SecretFileAggIds = params['SecretFileAggIds']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+        end
+      end
+
+      # CreateImageSensitiveFileWhitelist返回参数结构体
+      class CreateImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateImageSensitiveInfoListExportJob请求参数结构体
       class CreateImageSensitiveInfoListExportJobRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -15996,6 +16705,1079 @@ module TencentCloud
 
       # CreateImageVulWhitelist返回参数结构体
       class CreateImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssetComponentListExportJob请求参数结构体
+      class CreateLocalImageAssetComponentListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>保存文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssetComponentListExportJob返回参数结构体
+      class CreateLocalImageAssetComponentListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssetComponentRelatedImageListExportJob请求参数结构体
+      class CreateLocalImageAssetComponentRelatedImageListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>组件id</p>
+        # @type Id: String
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Id, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, id=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssetComponentRelatedImageListExportJob返回参数结构体
+      class CreateLocalImageAssetComponentRelatedImageListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssetListExportJob请求参数结构体
+      class CreateLocalImageAssetListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssetListExportJob返回参数结构体
+      class CreateLocalImageAssetListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssociatedClusterListExportJob请求参数结构体
+      class CreateLocalImageAssociatedClusterListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Id, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, id=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssociatedClusterListExportJob返回参数结构体
+      class CreateLocalImageAssociatedClusterListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssociatedContainerListExportJob请求参数结构体
+      class CreateLocalImageAssociatedContainerListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Id, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, id=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssociatedContainerListExportJob返回参数结构体
+      class CreateLocalImageAssociatedContainerListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssociatedHostListExportJob请求参数结构体
+      class CreateLocalImageAssociatedHostListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Id, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, id=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssociatedHostListExportJob返回参数结构体
+      class CreateLocalImageAssociatedHostListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageAssociatedSuperNodeListExportJob请求参数结构体
+      class CreateLocalImageAssociatedSuperNodeListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Id, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, id=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageAssociatedSuperNodeListExportJob返回参数结构体
+      class CreateLocalImageAssociatedSuperNodeListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageBuildRiskListExportJob请求参数结构体
+      class CreateLocalImageBuildRiskListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageBuildRiskListExportJob返回参数结构体
+      class CreateLocalImageBuildRiskListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageBuildRiskWhitelist请求参数结构体
+      class CreateLocalImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param BuildRuleIds: <p>构建风险规则id</p>
+        # @type BuildRuleIds: Array
+        # @param Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        # @type Status: Integer
+
+        attr_accessor :MemberId, :BuildRuleIds, :Scope, :Remark, :Status
+
+        def initialize(memberid=nil, buildruleids=nil, scope=nil, remark=nil, status=nil)
+          @MemberId = memberid
+          @BuildRuleIds = buildruleids
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @BuildRuleIds = params['BuildRuleIds']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+        end
+      end
+
+      # CreateLocalImageBuildRiskWhitelist返回参数结构体
+      class CreateLocalImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageComponentListExportJob请求参数结构体
+      class CreateLocalImageComponentListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像id</p>
+        # @type Id: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :Id, :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(id=nil, memberid=nil, filter=nil, save=nil, exportname=nil)
+          @Id = id
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageComponentListExportJob返回参数结构体
+      class CreateLocalImageComponentListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageScanTask请求参数结构体
+      class CreateLocalImageScanTaskRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param ScanType: <p>扫描类型</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+        # @type ScanType: Array
+        # @param Timeout: <p>超时时间，单位秒</p>
+        # @type Timeout: Integer
+        # @param Name: <p>任务名</p>
+        # @type Name: String
+        # @param Target: <p>扫描目标镜像过滤配置</p>
+        # @type Target: :class:`Tencentcloud::Csip.v20221121.models.ImageScanAssetTarget`
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.ImageScanRegistryFilter`
+
+        attr_accessor :MemberId, :ScanType, :Timeout, :Name, :Target, :Filter
+
+        def initialize(memberid=nil, scantype=nil, timeout=nil, name=nil, target=nil, filter=nil)
+          @MemberId = memberid
+          @ScanType = scantype
+          @Timeout = timeout
+          @Name = name
+          @Target = target
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @ScanType = params['ScanType']
+          @Timeout = params['Timeout']
+          @Name = params['Name']
+          unless params['Target'].nil?
+            @Target = ImageScanAssetTarget.new
+            @Target.deserialize(params['Target'])
+          end
+          unless params['Filter'].nil?
+            @Filter = ImageScanRegistryFilter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # CreateLocalImageScanTask返回参数结构体
+      class CreateLocalImageScanTaskResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageSensitiveFileListExportJob请求参数结构体
+      class CreateLocalImageSensitiveFileListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageSensitiveFileListExportJob返回参数结构体
+      class CreateLocalImageSensitiveFileListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageSensitiveFileWhitelist请求参数结构体
+      class CreateLocalImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param SecretFileAggIds: <p>敏感文件聚合Id</p>
+        # @type SecretFileAggIds: Array
+        # @param Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        # @type Status: Integer
+
+        attr_accessor :MemberId, :SecretFileAggIds, :Scope, :Remark, :Status
+
+        def initialize(memberid=nil, secretfileaggids=nil, scope=nil, remark=nil, status=nil)
+          @MemberId = memberid
+          @SecretFileAggIds = secretfileaggids
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SecretFileAggIds = params['SecretFileAggIds']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+        end
+      end
+
+      # CreateLocalImageSensitiveFileWhitelist返回参数结构体
+      class CreateLocalImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageSyncTask请求参数结构体
+      class CreateLocalImageSyncTaskRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param SyncMode: <p>同步模式</p><p>枚举值：</p><ul><li>CLUSTER： 按集群同步</li><li>ALL： 全量同步</li></ul>
+        # @type SyncMode: String
+        # @param ClusterCaMd5: <p>需要同步的集群CaMd5</p>
+        # @type ClusterCaMd5: Array
+        # @param ExcludeClusterCaMd5: <p>排除同步的集群CaMd5</p>
+        # @type ExcludeClusterCaMd5: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :SyncMode, :ClusterCaMd5, :ExcludeClusterCaMd5, :Filter
+
+        def initialize(memberid=nil, syncmode=nil, clustercamd5=nil, excludeclustercamd5=nil, filter=nil)
+          @MemberId = memberid
+          @SyncMode = syncmode
+          @ClusterCaMd5 = clustercamd5
+          @ExcludeClusterCaMd5 = excludeclustercamd5
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SyncMode = params['SyncMode']
+          @ClusterCaMd5 = params['ClusterCaMd5']
+          @ExcludeClusterCaMd5 = params['ExcludeClusterCaMd5']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # CreateLocalImageSyncTask返回参数结构体
+      class CreateLocalImageSyncTaskResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageTimedScanTaskConfig请求参数结构体
+      class CreateLocalImageTimedScanTaskConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Name: <p>任务名</p>
+        # @type Name: String
+        # @param Enable: <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+        # @type Enable: Boolean
+        # @param ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+        # @type ScanType: Array
+        # @param Schedule: <p>定时任务调度配置</p>
+        # @type Schedule: :class:`Tencentcloud::Csip.v20221121.models.ImageScanScheduleConfig`
+        # @param Target: <p>扫描目标镜像过滤配置</p>
+        # @type Target: :class:`Tencentcloud::Csip.v20221121.models.ImageScanAssetTarget`
+        # @param Filter: <p>镜像过滤配置</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.ImageScanRegistryFilter`
+        # @param Timeout: <p>CreateImageRegistryTimedScanTaskConfig</p>
+        # @type Timeout: Integer
+
+        attr_accessor :MemberId, :Name, :Enable, :ScanType, :Schedule, :Target, :Filter, :Timeout
+
+        def initialize(memberid=nil, name=nil, enable=nil, scantype=nil, schedule=nil, target=nil, filter=nil, timeout=nil)
+          @MemberId = memberid
+          @Name = name
+          @Enable = enable
+          @ScanType = scantype
+          @Schedule = schedule
+          @Target = target
+          @Filter = filter
+          @Timeout = timeout
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Name = params['Name']
+          @Enable = params['Enable']
+          @ScanType = params['ScanType']
+          unless params['Schedule'].nil?
+            @Schedule = ImageScanScheduleConfig.new
+            @Schedule.deserialize(params['Schedule'])
+          end
+          unless params['Target'].nil?
+            @Target = ImageScanAssetTarget.new
+            @Target.deserialize(params['Target'])
+          end
+          unless params['Filter'].nil?
+            @Filter = ImageScanRegistryFilter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Timeout = params['Timeout']
+        end
+      end
+
+      # CreateLocalImageTimedScanTaskConfig返回参数结构体
+      class CreateLocalImageTimedScanTaskConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageVirusListExportJob请求参数结构体
+      class CreateLocalImageVirusListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageVirusListExportJob返回参数结构体
+      class CreateLocalImageVirusListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageVirusWhitelist请求参数结构体
+      class CreateLocalImageVirusWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Md5List: <p>木马白名单md5</p>
+        # @type Md5List: Array
+        # @param Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param ImageIds: <p>镜像id</p>
+        # @type ImageIds: Array
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param VirusId: <p>木马id</p>
+        # @type VirusId: Array
+        # @param Name: <p>木马白名单名</p>
+        # @type Name: String
+        # @param Status: <p>状态</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+
+        attr_accessor :MemberId, :Md5List, :Scope, :ImageIds, :Remark, :VirusId, :Name, :Status
+
+        def initialize(memberid=nil, md5list=nil, scope=nil, imageids=nil, remark=nil, virusid=nil, name=nil, status=nil)
+          @MemberId = memberid
+          @Md5List = md5list
+          @Scope = scope
+          @ImageIds = imageids
+          @Remark = remark
+          @VirusId = virusid
+          @Name = name
+          @Status = status
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Md5List = params['Md5List']
+          @Scope = params['Scope']
+          @ImageIds = params['ImageIds']
+          @Remark = params['Remark']
+          @VirusId = params['VirusId']
+          @Name = params['Name']
+          @Status = params['Status']
+        end
+      end
+
+      # CreateLocalImageVirusWhitelist返回参数结构体
+      class CreateLocalImageVirusWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageVulListExportJob请求参数结构体
+      class CreateLocalImageVulListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageVulListExportJob返回参数结构体
+      class CreateLocalImageVulListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageVulSummaryListExportJob请求参数结构体
+      class CreateLocalImageVulSummaryListExportJobRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        # @type Save: Integer
+        # @param ExportName: <p>导出文件名</p>
+        # @type ExportName: String
+
+        attr_accessor :MemberId, :Filter, :Save, :ExportName
+
+        def initialize(memberid=nil, filter=nil, save=nil, exportname=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @Save = save
+          @ExportName = exportname
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Save = params['Save']
+          @ExportName = params['ExportName']
+        end
+      end
+
+      # CreateLocalImageVulSummaryListExportJob返回参数结构体
+      class CreateLocalImageVulSummaryListExportJobResponse < TencentCloud::Common::AbstractModel
+        # @param JobID: <p>导出任务ID</p>
+        # @type JobID: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :JobID, :RequestId
+
+        def initialize(jobid=nil, requestid=nil)
+          @JobID = jobid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @JobID = params['JobID']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateLocalImageVulWhitelist请求参数结构体
+      class CreateLocalImageVulWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param PocId: <p>漏洞id</p>
+        # @type PocId: Array
+        # @param ImageIds: <p>生效镜像id</p>
+        # @type ImageIds: Array
+        # @param Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        # @type Status: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+
+        attr_accessor :MemberId, :PocId, :ImageIds, :Scope, :Status, :Remark
+
+        def initialize(memberid=nil, pocid=nil, imageids=nil, scope=nil, status=nil, remark=nil)
+          @MemberId = memberid
+          @PocId = pocid
+          @ImageIds = imageids
+          @Scope = scope
+          @Status = status
+          @Remark = remark
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @PocId = params['PocId']
+          @ImageIds = params['ImageIds']
+          @Scope = params['Scope']
+          @Status = params['Status']
+          @Remark = params['Remark']
+        end
+      end
+
+      # CreateLocalImageVulWhitelist返回参数结构体
+      class CreateLocalImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -16886,7 +18668,7 @@ module TencentCloud
         # @type SnapshotName: String
         # @param SaveDays: <p>快照保存天数，CreateSnapshot为true时有效</p>
         # @type SaveDays: Integer
-        # @param SkipSnapshotInstanceIds: <p>不打快照的实例ID</p>
+        # @param SkipSnapshotInstanceIds: <p>不保留快照的实例ID</p>
         # @type SkipSnapshotInstanceIds: Array
 
         attr_accessor :FixItems, :MemberId, :Timeout, :CreateSnapshot, :SnapshotName, :SaveDays, :SkipSnapshotInstanceIds
@@ -19182,6 +20964,78 @@ module TencentCloud
         end
       end
 
+      # DeleteImageBuildRiskWhitelist请求参数结构体
+      class DeleteImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+
+        attr_accessor :MemberId, :RuleId
+
+        def initialize(memberid=nil, ruleid=nil)
+          @MemberId = memberid
+          @RuleId = ruleid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @RuleId = params['RuleId']
+        end
+      end
+
+      # DeleteImageBuildRiskWhitelist返回参数结构体
+      class DeleteImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteImageCICDAccessToken请求参数结构体
+      class DeleteImageCICDAccessTokenRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>删除Token ID列表</p>
+        # @type Id: Array
+
+        attr_accessor :MemberId, :Id
+
+        def initialize(memberid=nil, id=nil)
+          @MemberId = memberid
+          @Id = id
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+        end
+      end
+
+      # DeleteImageCICDAccessToken返回参数结构体
+      class DeleteImageCICDAccessTokenResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteImageRegistry请求参数结构体
       class DeleteImageRegistryRequest < TencentCloud::Common::AbstractModel
         # @param RegistryId: <p>镜像仓库id</p>
@@ -19290,6 +21144,42 @@ module TencentCloud
         end
       end
 
+      # DeleteImageSensitiveFileWhitelist请求参数结构体
+      class DeleteImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+
+        attr_accessor :MemberId, :RuleId
+
+        def initialize(memberid=nil, ruleid=nil)
+          @MemberId = memberid
+          @RuleId = ruleid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @RuleId = params['RuleId']
+        end
+      end
+
+      # DeleteImageSensitiveFileWhitelist返回参数结构体
+      class DeleteImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteImageSensitiveWhitelist请求参数结构体
       class DeleteImageSensitiveWhitelistRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -19384,6 +21274,222 @@ module TencentCloud
 
       # DeleteImageVulWhitelist返回参数结构体
       class DeleteImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLocalImageBuildRiskWhitelist请求参数结构体
+      class DeleteLocalImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+
+        attr_accessor :MemberId, :RuleId
+
+        def initialize(memberid=nil, ruleid=nil)
+          @MemberId = memberid
+          @RuleId = ruleid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @RuleId = params['RuleId']
+        end
+      end
+
+      # DeleteLocalImageBuildRiskWhitelist返回参数结构体
+      class DeleteLocalImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLocalImageScanTask请求参数结构体
+      class DeleteLocalImageScanTaskRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param TaskId: <p>扫描任务id</p>
+        # @type TaskId: Array
+
+        attr_accessor :MemberId, :TaskId
+
+        def initialize(memberid=nil, taskid=nil)
+          @MemberId = memberid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DeleteLocalImageScanTask返回参数结构体
+      class DeleteLocalImageScanTaskResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLocalImageSensitiveFileWhitelist请求参数结构体
+      class DeleteLocalImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Array
+
+        attr_accessor :MemberId, :RuleId
+
+        def initialize(memberid=nil, ruleid=nil)
+          @MemberId = memberid
+          @RuleId = ruleid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @RuleId = params['RuleId']
+        end
+      end
+
+      # DeleteLocalImageSensitiveFileWhitelist返回参数结构体
+      class DeleteLocalImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLocalImageTimedScanTaskConfig请求参数结构体
+      class DeleteLocalImageTimedScanTaskConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Ids: <p>定时任务id</p>
+        # @type Ids: Array
+
+        attr_accessor :MemberId, :Ids
+
+        def initialize(memberid=nil, ids=nil)
+          @MemberId = memberid
+          @Ids = ids
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Ids = params['Ids']
+        end
+      end
+
+      # DeleteLocalImageTimedScanTaskConfig返回参数结构体
+      class DeleteLocalImageTimedScanTaskConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLocalImageVirusWhitelist请求参数结构体
+      class DeleteLocalImageVirusWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Array
+
+        attr_accessor :MemberId, :RuleId
+
+        def initialize(memberid=nil, ruleid=nil)
+          @MemberId = memberid
+          @RuleId = ruleid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @RuleId = params['RuleId']
+        end
+      end
+
+      # DeleteLocalImageVirusWhitelist返回参数结构体
+      class DeleteLocalImageVirusWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DeleteLocalImageVulWhitelist请求参数结构体
+      class DeleteLocalImageVulWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param RuleId: <p>漏洞白名单id</p>
+        # @type RuleId: Array
+
+        attr_accessor :MemberId, :RuleId
+
+        def initialize(memberid=nil, ruleid=nil)
+          @MemberId = memberid
+          @RuleId = ruleid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @RuleId = params['RuleId']
+        end
+      end
+
+      # DeleteLocalImageVulWhitelist返回参数结构体
+      class DeleteLocalImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -28789,6 +30895,53 @@ module TencentCloud
         end
       end
 
+      # DescribeClusterDefendQuotaInfo请求参数结构体
+      class DescribeClusterDefendQuotaInfoRequest < TencentCloud::Common::AbstractModel
+        # @param AppIDList: 待开启防护集群所属账号 AppID 列表。最多为当前账号可访问的成员账号数，重复值自动去重，不能包含 0，必须在当前账号可访问的成员范围内；不传时取 MemberId 对应的成员账号（未传 MemberId 时为当前登录账号）。可通过 DescribeClusterListV2 接口返回项中的 AppID 字段获取。
+        # @type AppIDList: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :AppIDList, :MemberId
+
+        def initialize(appidlist=nil, memberid=nil)
+          @AppIDList = appidlist
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @AppIDList = params['AppIDList']
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeClusterDefendQuotaInfo返回参数结构体
+      class DescribeClusterDefendQuotaInfoResponse < TencentCloud::Common::AbstractModel
+        # @param GroupList: 集群防护额度分组列表，按请求账号首次出现的顺序返回，最多与请求账号数相同。
+        # @type GroupList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :GroupList, :RequestId
+
+        def initialize(grouplist=nil, requestid=nil)
+          @GroupList = grouplist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['GroupList'].nil?
+            @GroupList = []
+            params['GroupList'].each do |i|
+              clusterdefendquotagroup_tmp = ClusterDefendQuotaGroup.new
+              clusterdefendquotagroup_tmp.deserialize(i)
+              @GroupList << clusterdefendquotagroup_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeClusterDetail请求参数结构体
       class DescribeClusterDetailRequest < TencentCloud::Common::AbstractModel
         # @param ClusterAssetId: <p>集群资产id</p>
@@ -38131,6 +40284,64 @@ module TencentCloud
         end
       end
 
+      # DescribeHostImageList请求参数结构体
+      class DescribeHostImageListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param ClusterCaMD5: <p>集群 CA 证书 MD5（32 位十六进制）。为空表示查全量镜像（不富化风险信息）；不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。入参限制：长度必须等于 32 个字符</p>
+        # @type ClusterCaMD5: String
+        # @param Filter: <p>通用 ListFilter 结构（含 Filters 数组 + ListFindOption 分页）。支持的过滤字段：Host / ImageId / ImageName / HasRunningContainer。排序字段：CreateTime / ContainerCount / HostCount / ImageName，默认 id</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :ClusterCaMD5, :Filter
+
+        def initialize(memberid=nil, clustercamd5=nil, filter=nil)
+          @MemberId = memberid
+          @ClusterCaMD5 = clustercamd5
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @ClusterCaMD5 = params['ClusterCaMD5']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeHostImageList返回参数结构体
+      class DescribeHostImageListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>镜像总数（filter 后）。</p>
+        # @type TotalCount: Integer
+        # @param List: <p>镜像列表。</p>
+        # @type List: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :List, :RequestId
+
+        def initialize(totalcount=nil, list=nil, requestid=nil)
+          @TotalCount = totalcount
+          @List = list
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['List'].nil?
+            @List = []
+            params['List'].each do |i|
+              localimagelistitem_tmp = LocalImageListItem.new
+              localimagelistitem_tmp.deserialize(i)
+              @List << localimagelistitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeHostKBRiskList请求参数结构体
       class DescribeHostKBRiskListRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -38971,6 +41182,269 @@ module TencentCloud
         end
       end
 
+      # DescribeImageAssociatedSuperNodeList请求参数结构体
+      class DescribeImageAssociatedSuperNodeListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Id, :Filter
+
+        def initialize(memberid=nil, id=nil, filter=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeImageAssociatedSuperNodeList返回参数结构体
+      class DescribeImageAssociatedSuperNodeListResponse < TencentCloud::Common::AbstractModel
+        # @param NodeList: <p>超级节点列表</p>
+        # @type NodeList: Array
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :NodeList, :TotalCount, :RequestId
+
+        def initialize(nodelist=nil, totalcount=nil, requestid=nil)
+          @NodeList = nodelist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['NodeList'].nil?
+            @NodeList = []
+            params['NodeList'].each do |i|
+              imageassociatedsupernode_tmp = ImageAssociatedSuperNode.new
+              imageassociatedsupernode_tmp.deserialize(i)
+              @NodeList << imageassociatedsupernode_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageBuildRiskDetail请求参数结构体
+      class DescribeImageBuildRiskDetailRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>风险id</p>
+        # @type Id: String
+
+        attr_accessor :MemberId, :Id
+
+        def initialize(memberid=nil, id=nil)
+          @MemberId = memberid
+          @Id = id
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+        end
+      end
+
+      # DescribeImageBuildRiskDetail返回参数结构体
+      class DescribeImageBuildRiskDetailResponse < TencentCloud::Common::AbstractModel
+        # @param Detail: <p>构建风险详情</p>
+        # @type Detail: :class:`Tencentcloud::Csip.v20221121.models.ImageBuildRiskDetail`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Detail, :RequestId
+
+        def initialize(detail=nil, requestid=nil)
+          @Detail = detail
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Detail'].nil?
+            @Detail = ImageBuildRiskDetail.new
+            @Detail.deserialize(params['Detail'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageBuildRiskList请求参数结构体
+      class DescribeImageBuildRiskListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeImageBuildRiskList返回参数结构体
+      class DescribeImageBuildRiskListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param BuildRiskList: <p>构建风险列表</p>
+        # @type BuildRiskList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :BuildRiskList, :RequestId
+
+        def initialize(totalcount=nil, buildrisklist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @BuildRiskList = buildrisklist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['BuildRiskList'].nil?
+            @BuildRiskList = []
+            params['BuildRiskList'].each do |i|
+              imagebuildrisk_tmp = ImageBuildRisk.new
+              imagebuildrisk_tmp.deserialize(i)
+              @BuildRiskList << imagebuildrisk_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageBuildRiskWhitelist请求参数结构体
+      class DescribeImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeImageBuildRiskWhitelist返回参数结构体
+      class DescribeImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param WhiteList: <p>构建风险白名单列表</p>
+        # @type WhiteList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :WhiteList, :RequestId
+
+        def initialize(totalcount=nil, whitelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @WhiteList = whitelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['WhiteList'].nil?
+            @WhiteList = []
+            params['WhiteList'].each do |i|
+              imagebuildriskwhitelist_tmp = ImageBuildRiskWhitelist.new
+              imagebuildriskwhitelist_tmp.deserialize(i)
+              @WhiteList << imagebuildriskwhitelist_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageCICDAccessTokenList请求参数结构体
+      class DescribeImageCICDAccessTokenListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeImageCICDAccessTokenList返回参数结构体
+      class DescribeImageCICDAccessTokenListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param TokenList: <p>CI/CD Token列表</p>
+        # @type TokenList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :TokenList, :RequestId
+
+        def initialize(totalcount=nil, tokenlist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @TokenList = tokenlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['TokenList'].nil?
+            @TokenList = []
+            params['TokenList'].each do |i|
+              imagecicdaccesstoken_tmp = ImageCICDAccessToken.new
+              imagecicdaccesstoken_tmp.deserialize(i)
+              @TokenList << imagecicdaccesstoken_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeImageComponentList请求参数结构体
       class DescribeImageComponentListRequest < TencentCloud::Common::AbstractModel
         # @param Id: <p>镜像id</p>
@@ -39686,6 +42160,200 @@ module TencentCloud
             end
           end
           @PreviewUpdatedAt = params['PreviewUpdatedAt']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageSensitiveFileCategoryList请求参数结构体
+      class DescribeImageSensitiveFileCategoryListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeImageSensitiveFileCategoryList返回参数结构体
+      class DescribeImageSensitiveFileCategoryListResponse < TencentCloud::Common::AbstractModel
+        # @param List: <p>镜像敏感文件分类列表</p>
+        # @type List: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :List, :RequestId
+
+        def initialize(list=nil, requestid=nil)
+          @List = list
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['List'].nil?
+            @List = []
+            params['List'].each do |i|
+              imagesensitivefilecategoryitem_tmp = ImageSensitiveFileCategoryItem.new
+              imagesensitivefilecategoryitem_tmp.deserialize(i)
+              @List << imagesensitivefilecategoryitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageSensitiveFileDetail请求参数结构体
+      class DescribeImageSensitiveFileDetailRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param SecretFileAggId: <p>敏感文件id</p>
+        # @type SecretFileAggId: String
+
+        attr_accessor :MemberId, :SecretFileAggId
+
+        def initialize(memberid=nil, secretfileaggid=nil)
+          @MemberId = memberid
+          @SecretFileAggId = secretfileaggid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SecretFileAggId = params['SecretFileAggId']
+        end
+      end
+
+      # DescribeImageSensitiveFileDetail返回参数结构体
+      class DescribeImageSensitiveFileDetailResponse < TencentCloud::Common::AbstractModel
+        # @param Detail: <p>敏感文件详情</p>
+        # @type Detail: :class:`Tencentcloud::Csip.v20221121.models.ImageSensitiveFileDetail`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Detail, :RequestId
+
+        def initialize(detail=nil, requestid=nil)
+          @Detail = detail
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Detail'].nil?
+            @Detail = ImageSensitiveFileDetail.new
+            @Detail.deserialize(params['Detail'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageSensitiveFileList请求参数结构体
+      class DescribeImageSensitiveFileListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeImageSensitiveFileList返回参数结构体
+      class DescribeImageSensitiveFileListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param SensitiveFileList: <p>敏感文件列表</p>
+        # @type SensitiveFileList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :SensitiveFileList, :RequestId
+
+        def initialize(totalcount=nil, sensitivefilelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @SensitiveFileList = sensitivefilelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['SensitiveFileList'].nil?
+            @SensitiveFileList = []
+            params['SensitiveFileList'].each do |i|
+              imagesensitivefile_tmp = ImageSensitiveFile.new
+              imagesensitivefile_tmp.deserialize(i)
+              @SensitiveFileList << imagesensitivefile_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeImageSensitiveFileWhitelist请求参数结构体
+      class DescribeImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeImageSensitiveFileWhitelist返回参数结构体
+      class DescribeImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param WhiteList: <p>敏感信息白名单列表</p>
+        # @type WhiteList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :WhiteList, :RequestId
+
+        def initialize(totalcount=nil, whitelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @WhiteList = whitelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['WhiteList'].nil?
+            @WhiteList = []
+            params['WhiteList'].each do |i|
+              imagesensitivefilewhitelist_tmp = ImageSensitiveFileWhitelist.new
+              imagesensitivefilewhitelist_tmp.deserialize(i)
+              @WhiteList << imagesensitivefilewhitelist_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -40671,6 +43339,1499 @@ module TencentCloud
         end
       end
 
+      # DescribeLocalImageAssetComponentList请求参数结构体
+      class DescribeLocalImageAssetComponentListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssetComponentList返回参数结构体
+      class DescribeLocalImageAssetComponentListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param ComponentList: <p>资产组件信息列表</p>
+        # @type ComponentList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ComponentList, :RequestId
+
+        def initialize(totalcount=nil, componentlist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ComponentList = componentlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ComponentList'].nil?
+            @ComponentList = []
+            params['ComponentList'].each do |i|
+              localassetcomponent_tmp = LocalAssetComponent.new
+              localassetcomponent_tmp.deserialize(i)
+              @ComponentList << localassetcomponent_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssetComponentRelatedImageList请求参数结构体
+      class DescribeLocalImageAssetComponentRelatedImageListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>组件id</p>
+        # @type Id: String
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Id, :Filter
+
+        def initialize(memberid=nil, id=nil, filter=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssetComponentRelatedImageList返回参数结构体
+      class DescribeLocalImageAssetComponentRelatedImageListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param ImageList: <p>包含组件的镜像信息</p>
+        # @type ImageList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ImageList, :RequestId
+
+        def initialize(totalcount=nil, imagelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ImageList = imagelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ImageList'].nil?
+            @ImageList = []
+            params['ImageList'].each do |i|
+              localimageassetinfo_tmp = LocalImageAssetInfo.new
+              localimageassetinfo_tmp.deserialize(i)
+              @ImageList << localimageassetinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssetDetail请求参数结构体
+      class DescribeLocalImageAssetDetailRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>id</p>
+        # @type Id: String
+
+        attr_accessor :MemberId, :Id
+
+        def initialize(memberid=nil, id=nil)
+          @MemberId = memberid
+          @Id = id
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+        end
+      end
+
+      # DescribeLocalImageAssetDetail返回参数结构体
+      class DescribeLocalImageAssetDetailResponse < TencentCloud::Common::AbstractModel
+        # @param Detail: <p>镜像详情</p>
+        # @type Detail: :class:`Tencentcloud::Csip.v20221121.models.LocalImageAssetDetail`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Detail, :RequestId
+
+        def initialize(detail=nil, requestid=nil)
+          @Detail = detail
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Detail'].nil?
+            @Detail = LocalImageAssetDetail.new
+            @Detail.deserialize(params['Detail'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssetList请求参数结构体
+      class DescribeLocalImageAssetListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssetList返回参数结构体
+      class DescribeLocalImageAssetListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param ImageList: <p>镜像信息</p>
+        # @type ImageList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ImageList, :RequestId
+
+        def initialize(totalcount=nil, imagelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ImageList = imagelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ImageList'].nil?
+            @ImageList = []
+            params['ImageList'].each do |i|
+              localimageassetinfo_tmp = LocalImageAssetInfo.new
+              localimageassetinfo_tmp.deserialize(i)
+              @ImageList << localimageassetinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssetOverview请求参数结构体
+      class DescribeLocalImageAssetOverviewRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLocalImageAssetOverview返回参数结构体
+      class DescribeLocalImageAssetOverviewResponse < TencentCloud::Common::AbstractModel
+        # @param ImageCnt: <p>镜像总数</p>
+        # @type ImageCnt: Integer
+        # @param ImageScannedCnt: <p>已扫描镜像数</p>
+        # @type ImageScannedCnt: Integer
+        # @param ComponentCnt: <p>组件数</p>
+        # @type ComponentCnt: Integer
+        # @param VulCnt: <p>漏洞数</p>
+        # @type VulCnt: Integer
+        # @param VirusCnt: <p>木马数</p>
+        # @type VirusCnt: Integer
+        # @param TimedScanTaskConfigCnt: <p>定时扫描配置数</p>
+        # @type TimedScanTaskConfigCnt: Integer
+        # @param TotalQuota: <p>总配额</p>
+        # @type TotalQuota: Integer
+        # @param UsedQuota: <p>已使用配额</p>
+        # @type UsedQuota: Integer
+        # @param RemainingQuota: <p>剩余配额</p>
+        # @type RemainingQuota: Integer
+        # @param TrialQuota: <p>试用配额</p>
+        # @type TrialQuota: Integer
+        # @param RiskImageCnt: <p>有风险的镜像数</p>
+        # @type RiskImageCnt: Integer
+        # @param SecretFileCnt: <p>敏感文件数</p>
+        # @type SecretFileCnt: Integer
+        # @param BuildRiskCnt: <p>构建风险数</p>
+        # @type BuildRiskCnt: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ImageCnt, :ImageScannedCnt, :ComponentCnt, :VulCnt, :VirusCnt, :TimedScanTaskConfigCnt, :TotalQuota, :UsedQuota, :RemainingQuota, :TrialQuota, :RiskImageCnt, :SecretFileCnt, :BuildRiskCnt, :RequestId
+
+        def initialize(imagecnt=nil, imagescannedcnt=nil, componentcnt=nil, vulcnt=nil, viruscnt=nil, timedscantaskconfigcnt=nil, totalquota=nil, usedquota=nil, remainingquota=nil, trialquota=nil, riskimagecnt=nil, secretfilecnt=nil, buildriskcnt=nil, requestid=nil)
+          @ImageCnt = imagecnt
+          @ImageScannedCnt = imagescannedcnt
+          @ComponentCnt = componentcnt
+          @VulCnt = vulcnt
+          @VirusCnt = viruscnt
+          @TimedScanTaskConfigCnt = timedscantaskconfigcnt
+          @TotalQuota = totalquota
+          @UsedQuota = usedquota
+          @RemainingQuota = remainingquota
+          @TrialQuota = trialquota
+          @RiskImageCnt = riskimagecnt
+          @SecretFileCnt = secretfilecnt
+          @BuildRiskCnt = buildriskcnt
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ImageCnt = params['ImageCnt']
+          @ImageScannedCnt = params['ImageScannedCnt']
+          @ComponentCnt = params['ComponentCnt']
+          @VulCnt = params['VulCnt']
+          @VirusCnt = params['VirusCnt']
+          @TimedScanTaskConfigCnt = params['TimedScanTaskConfigCnt']
+          @TotalQuota = params['TotalQuota']
+          @UsedQuota = params['UsedQuota']
+          @RemainingQuota = params['RemainingQuota']
+          @TrialQuota = params['TrialQuota']
+          @RiskImageCnt = params['RiskImageCnt']
+          @SecretFileCnt = params['SecretFileCnt']
+          @BuildRiskCnt = params['BuildRiskCnt']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssociatedAssetCount请求参数结构体
+      class DescribeLocalImageAssociatedAssetCountRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Array
+        # @param PreviewId: <p>预览数据镜像Id</p>
+        # @type PreviewId: Array
+
+        attr_accessor :MemberId, :Id, :PreviewId
+
+        def initialize(memberid=nil, id=nil, previewid=nil)
+          @MemberId = memberid
+          @Id = id
+          @PreviewId = previewid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          @PreviewId = params['PreviewId']
+        end
+      end
+
+      # DescribeLocalImageAssociatedAssetCount返回参数结构体
+      class DescribeLocalImageAssociatedAssetCountResponse < TencentCloud::Common::AbstractModel
+        # @param ImageCountList: <p>镜像关联资产统计数</p>
+        # @type ImageCountList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ImageCountList, :RequestId
+
+        def initialize(imagecountlist=nil, requestid=nil)
+          @ImageCountList = imagecountlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ImageCountList'].nil?
+            @ImageCountList = []
+            params['ImageCountList'].each do |i|
+              localimageassociatedassetcount_tmp = LocalImageAssociatedAssetCount.new
+              localimageassociatedassetcount_tmp.deserialize(i)
+              @ImageCountList << localimageassociatedassetcount_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssociatedClusterList请求参数结构体
+      class DescribeLocalImageAssociatedClusterListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Id, :Filter
+
+        def initialize(memberid=nil, id=nil, filter=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssociatedClusterList返回参数结构体
+      class DescribeLocalImageAssociatedClusterListResponse < TencentCloud::Common::AbstractModel
+        # @param ClusterList: <p>本地镜像关联集群信息</p>
+        # @type ClusterList: Array
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ClusterList, :TotalCount, :RequestId
+
+        def initialize(clusterlist=nil, totalcount=nil, requestid=nil)
+          @ClusterList = clusterlist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ClusterList'].nil?
+            @ClusterList = []
+            params['ClusterList'].each do |i|
+              imageassociatedcluster_tmp = ImageAssociatedCluster.new
+              imageassociatedcluster_tmp.deserialize(i)
+              @ClusterList << imageassociatedcluster_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssociatedContainerList请求参数结构体
+      class DescribeLocalImageAssociatedContainerListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Id, :Filter
+
+        def initialize(memberid=nil, id=nil, filter=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssociatedContainerList返回参数结构体
+      class DescribeLocalImageAssociatedContainerListResponse < TencentCloud::Common::AbstractModel
+        # @param ContainerList: <p>镜像关联容器信息</p>
+        # @type ContainerList: Array
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ContainerList, :TotalCount, :RequestId
+
+        def initialize(containerlist=nil, totalcount=nil, requestid=nil)
+          @ContainerList = containerlist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['ContainerList'].nil?
+            @ContainerList = []
+            params['ContainerList'].each do |i|
+              imageassociatedcontainer_tmp = ImageAssociatedContainer.new
+              imageassociatedcontainer_tmp.deserialize(i)
+              @ContainerList << imageassociatedcontainer_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssociatedHostList请求参数结构体
+      class DescribeLocalImageAssociatedHostListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Id, :Filter
+
+        def initialize(memberid=nil, id=nil, filter=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssociatedHostList返回参数结构体
+      class DescribeLocalImageAssociatedHostListResponse < TencentCloud::Common::AbstractModel
+        # @param HostList: <p>镜像关联主机信息列表</p>
+        # @type HostList: Array
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :HostList, :TotalCount, :RequestId
+
+        def initialize(hostlist=nil, totalcount=nil, requestid=nil)
+          @HostList = hostlist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['HostList'].nil?
+            @HostList = []
+            params['HostList'].each do |i|
+              imageassociatedhostasset_tmp = ImageAssociatedHostAsset.new
+              imageassociatedhostasset_tmp.deserialize(i)
+              @HostList << imageassociatedhostasset_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageAssociatedSuperNodeList请求参数结构体
+      class DescribeLocalImageAssociatedSuperNodeListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Id, :Filter
+
+        def initialize(memberid=nil, id=nil, filter=nil)
+          @MemberId = memberid
+          @Id = id
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageAssociatedSuperNodeList返回参数结构体
+      class DescribeLocalImageAssociatedSuperNodeListResponse < TencentCloud::Common::AbstractModel
+        # @param NodeList: <p>超级节点列表</p>
+        # @type NodeList: Array
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :NodeList, :TotalCount, :RequestId
+
+        def initialize(nodelist=nil, totalcount=nil, requestid=nil)
+          @NodeList = nodelist
+          @TotalCount = totalcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['NodeList'].nil?
+            @NodeList = []
+            params['NodeList'].each do |i|
+              imageassociatedsupernode_tmp = ImageAssociatedSuperNode.new
+              imageassociatedsupernode_tmp.deserialize(i)
+              @NodeList << imageassociatedsupernode_tmp
+            end
+          end
+          @TotalCount = params['TotalCount']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageBuildRiskList请求参数结构体
+      class DescribeLocalImageBuildRiskListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageBuildRiskList返回参数结构体
+      class DescribeLocalImageBuildRiskListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param BuildRiskList: <p>构建风险列表</p>
+        # @type BuildRiskList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :BuildRiskList, :RequestId
+
+        def initialize(totalcount=nil, buildrisklist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @BuildRiskList = buildrisklist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['BuildRiskList'].nil?
+            @BuildRiskList = []
+            params['BuildRiskList'].each do |i|
+              localimagebuildrisk_tmp = LocalImageBuildRisk.new
+              localimagebuildrisk_tmp.deserialize(i)
+              @BuildRiskList << localimagebuildrisk_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageBuildRiskWhitelist请求参数结构体
+      class DescribeLocalImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageBuildRiskWhitelist返回参数结构体
+      class DescribeLocalImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param WhiteList: <p>构建风险白名单列表</p>
+        # @type WhiteList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :WhiteList, :RequestId
+
+        def initialize(totalcount=nil, whitelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @WhiteList = whitelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['WhiteList'].nil?
+            @WhiteList = []
+            params['WhiteList'].each do |i|
+              imagebuildriskwhitelist_tmp = ImageBuildRiskWhitelist.new
+              imagebuildriskwhitelist_tmp.deserialize(i)
+              @WhiteList << imagebuildriskwhitelist_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageComponentList请求参数结构体
+      class DescribeLocalImageComponentListRequest < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像id</p>
+        # @type Id: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :Id, :MemberId, :Filter
+
+        def initialize(id=nil, memberid=nil, filter=nil)
+          @Id = id
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageComponentList返回参数结构体
+      class DescribeLocalImageComponentListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param ComponentList: <p>组件信息列表</p>
+        # @type ComponentList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ComponentList, :RequestId
+
+        def initialize(totalcount=nil, componentlist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ComponentList = componentlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ComponentList'].nil?
+            @ComponentList = []
+            params['ComponentList'].each do |i|
+              imagecomponent_tmp = ImageComponent.new
+              imagecomponent_tmp.deserialize(i)
+              @ComponentList << imagecomponent_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageLastSyncTime请求参数结构体
+      class DescribeLocalImageLastSyncTimeRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeLocalImageLastSyncTime返回参数结构体
+      class DescribeLocalImageLastSyncTimeResponse < TencentCloud::Common::AbstractModel
+        # @param LastSyncTime: <p>最后同步时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LastSyncTime: String
+        # @param IsSyncing: <p>是否同步中</p>
+        # @type IsSyncing: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :LastSyncTime, :IsSyncing, :RequestId
+
+        def initialize(lastsynctime=nil, issyncing=nil, requestid=nil)
+          @LastSyncTime = lastsynctime
+          @IsSyncing = issyncing
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @LastSyncTime = params['LastSyncTime']
+          @IsSyncing = params['IsSyncing']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageLayerList请求参数结构体
+      class DescribeLocalImageLayerListRequest < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像id</p>
+        # @type Id: String
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :Id, :MemberId, :Filter
+
+        def initialize(id=nil, memberid=nil, filter=nil)
+          @Id = id
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageLayerList返回参数结构体
+      class DescribeLocalImageLayerListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param LayerList: <p>镜像层信息</p>
+        # @type LayerList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :LayerList, :RequestId
+
+        def initialize(totalcount=nil, layerlist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @LayerList = layerlist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['LayerList'].nil?
+            @LayerList = []
+            params['LayerList'].each do |i|
+              localimagelayer_tmp = LocalImageLayer.new
+              localimagelayer_tmp.deserialize(i)
+              @LayerList << localimagelayer_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageScanSubTaskList请求参数结构体
+      class DescribeLocalImageScanSubTaskListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param TaskId: <p>扫描任务id</p>
+        # @type TaskId: Integer
+
+        attr_accessor :MemberId, :Filter, :TaskId
+
+        def initialize(memberid=nil, filter=nil, taskid=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # DescribeLocalImageScanSubTaskList返回参数结构体
+      class DescribeLocalImageScanSubTaskListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param SubTaskList: <p>扫描子任务列表</p>
+        # @type SubTaskList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :SubTaskList, :RequestId
+
+        def initialize(totalcount=nil, subtasklist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @SubTaskList = subtasklist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['SubTaskList'].nil?
+            @SubTaskList = []
+            params['SubTaskList'].each do |i|
+              localimagescansubtaskinfo_tmp = LocalImageScanSubTaskInfo.new
+              localimagescansubtaskinfo_tmp.deserialize(i)
+              @SubTaskList << localimagescansubtaskinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageScanTaskList请求参数结构体
+      class DescribeLocalImageScanTaskListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageScanTaskList返回参数结构体
+      class DescribeLocalImageScanTaskListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param TaskList: <p>扫描任务列表</p>
+        # @type TaskList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :TaskList, :RequestId
+
+        def initialize(totalcount=nil, tasklist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @TaskList = tasklist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['TaskList'].nil?
+            @TaskList = []
+            params['TaskList'].each do |i|
+              localimagescantaskinfo_tmp = LocalImageScanTaskInfo.new
+              localimagescantaskinfo_tmp.deserialize(i)
+              @TaskList << localimagescantaskinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageSensitiveFileDetail请求参数结构体
+      class DescribeLocalImageSensitiveFileDetailRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param SecretFileAggId: <p>敏感文件id</p>
+        # @type SecretFileAggId: String
+
+        attr_accessor :MemberId, :SecretFileAggId
+
+        def initialize(memberid=nil, secretfileaggid=nil)
+          @MemberId = memberid
+          @SecretFileAggId = secretfileaggid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @SecretFileAggId = params['SecretFileAggId']
+        end
+      end
+
+      # DescribeLocalImageSensitiveFileDetail返回参数结构体
+      class DescribeLocalImageSensitiveFileDetailResponse < TencentCloud::Common::AbstractModel
+        # @param Detail: <p>敏感文件详情</p>
+        # @type Detail: :class:`Tencentcloud::Csip.v20221121.models.LocalImageSensitiveFileDetail`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Detail, :RequestId
+
+        def initialize(detail=nil, requestid=nil)
+          @Detail = detail
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Detail'].nil?
+            @Detail = LocalImageSensitiveFileDetail.new
+            @Detail.deserialize(params['Detail'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageSensitiveFileList请求参数结构体
+      class DescribeLocalImageSensitiveFileListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageSensitiveFileList返回参数结构体
+      class DescribeLocalImageSensitiveFileListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param SensitiveFileList: <p>敏感文件列表</p>
+        # @type SensitiveFileList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :SensitiveFileList, :RequestId
+
+        def initialize(totalcount=nil, sensitivefilelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @SensitiveFileList = sensitivefilelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['SensitiveFileList'].nil?
+            @SensitiveFileList = []
+            params['SensitiveFileList'].each do |i|
+              localimagesensitivefile_tmp = LocalImageSensitiveFile.new
+              localimagesensitivefile_tmp.deserialize(i)
+              @SensitiveFileList << localimagesensitivefile_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageSensitiveFileWhitelist请求参数结构体
+      class DescribeLocalImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageSensitiveFileWhitelist返回参数结构体
+      class DescribeLocalImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param WhiteList: <p>敏感信息白名单列表</p>
+        # @type WhiteList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :WhiteList, :RequestId
+
+        def initialize(totalcount=nil, whitelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @WhiteList = whitelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['WhiteList'].nil?
+            @WhiteList = []
+            params['WhiteList'].each do |i|
+              imagesensitivefilewhitelist_tmp = ImageSensitiveFileWhitelist.new
+              imagesensitivefilewhitelist_tmp.deserialize(i)
+              @WhiteList << imagesensitivefilewhitelist_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageTimedScanTaskConfig请求参数结构体
+      class DescribeLocalImageTimedScanTaskConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageTimedScanTaskConfig返回参数结构体
+      class DescribeLocalImageTimedScanTaskConfigResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param TaskInfo: <p>定时任务列表</p>
+        # @type TaskInfo: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :TaskInfo, :RequestId
+
+        def initialize(totalcount=nil, taskinfo=nil, requestid=nil)
+          @TotalCount = totalcount
+          @TaskInfo = taskinfo
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['TaskInfo'].nil?
+            @TaskInfo = []
+            params['TaskInfo'].each do |i|
+              localimagetimedscantaskinfo_tmp = LocalImageTimedScanTaskInfo.new
+              localimagetimedscantaskinfo_tmp.deserialize(i)
+              @TaskInfo << localimagetimedscantaskinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageTimedScanTaskPreview请求参数结构体
+      class DescribeLocalImageTimedScanTaskPreviewRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+        # @param TaskId: <p>定时任务配置Id</p>
+        # @type TaskId: Integer
+        # @param TargetType: <p>预览类型</p>
+        # @type TargetType: String
+
+        attr_accessor :MemberId, :Filter, :TaskId, :TargetType
+
+        def initialize(memberid=nil, filter=nil, taskid=nil, targettype=nil)
+          @MemberId = memberid
+          @Filter = filter
+          @TaskId = taskid
+          @TargetType = targettype
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @TaskId = params['TaskId']
+          @TargetType = params['TargetType']
+        end
+      end
+
+      # DescribeLocalImageTimedScanTaskPreview返回参数结构体
+      class DescribeLocalImageTimedScanTaskPreviewResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param Images: <p>预览镜像列表</p>
+        # @type Images: Array
+        # @param PreviewUpdatedAt: <p>预览数据更新时间</p>
+        # @type PreviewUpdatedAt: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :Images, :PreviewUpdatedAt, :RequestId
+
+        def initialize(totalcount=nil, images=nil, previewupdatedat=nil, requestid=nil)
+          @TotalCount = totalcount
+          @Images = images
+          @PreviewUpdatedAt = previewupdatedat
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['Images'].nil?
+            @Images = []
+            params['Images'].each do |i|
+              localtimedscantaskpreviewinfo_tmp = LocalTimedScanTaskPreviewInfo.new
+              localtimedscantaskpreviewinfo_tmp.deserialize(i)
+              @Images << localtimedscantaskpreviewinfo_tmp
+            end
+          end
+          @PreviewUpdatedAt = params['PreviewUpdatedAt']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageVirusList请求参数结构体
+      class DescribeLocalImageVirusListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageVirusList返回参数结构体
+      class DescribeLocalImageVirusListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param VirusList: <p>木马列表</p>
+        # @type VirusList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :VirusList, :RequestId
+
+        def initialize(totalcount=nil, viruslist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @VirusList = viruslist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['VirusList'].nil?
+            @VirusList = []
+            params['VirusList'].each do |i|
+              localimagevirus_tmp = LocalImageVirus.new
+              localimagevirus_tmp.deserialize(i)
+              @VirusList << localimagevirus_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageVirusWhitelist请求参数结构体
+      class DescribeLocalImageVirusWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageVirusWhitelist返回参数结构体
+      class DescribeLocalImageVirusWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param WhiteList: <p>木马白名单列表</p>
+        # @type WhiteList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :WhiteList, :RequestId
+
+        def initialize(totalcount=nil, whitelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @WhiteList = whitelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['WhiteList'].nil?
+            @WhiteList = []
+            params['WhiteList'].each do |i|
+              imageviruswhitelist_tmp = ImageVirusWhitelist.new
+              imageviruswhitelist_tmp.deserialize(i)
+              @WhiteList << imageviruswhitelist_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageVulList请求参数结构体
+      class DescribeLocalImageVulListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageVulList返回参数结构体
+      class DescribeLocalImageVulListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param ImageVulList: <p>漏洞列表</p>
+        # @type ImageVulList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ImageVulList, :RequestId
+
+        def initialize(totalcount=nil, imagevullist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ImageVulList = imagevullist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ImageVulList'].nil?
+            @ImageVulList = []
+            params['ImageVulList'].each do |i|
+              localimagevul_tmp = LocalImageVul.new
+              localimagevul_tmp.deserialize(i)
+              @ImageVulList << localimagevul_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageVulSummaryList请求参数结构体
+      class DescribeLocalImageVulSummaryListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageVulSummaryList返回参数结构体
+      class DescribeLocalImageVulSummaryListResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param ImageVulSummaryList: <p>漏洞概览列表</p>
+        # @type ImageVulSummaryList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :ImageVulSummaryList, :RequestId
+
+        def initialize(totalcount=nil, imagevulsummarylist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @ImageVulSummaryList = imagevulsummarylist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['ImageVulSummaryList'].nil?
+            @ImageVulSummaryList = []
+            params['ImageVulSummaryList'].each do |i|
+              localimagevulsummary_tmp = LocalImageVulSummary.new
+              localimagevulsummary_tmp.deserialize(i)
+              @ImageVulSummaryList << localimagevulsummary_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLocalImageVulWhitelist请求参数结构体
+      class DescribeLocalImageVulWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Filter: <p>筛选项</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.Filter`
+
+        attr_accessor :MemberId, :Filter
+
+        def initialize(memberid=nil, filter=nil)
+          @MemberId = memberid
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          unless params['Filter'].nil?
+            @Filter = Filter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # DescribeLocalImageVulWhitelist返回参数结构体
+      class DescribeLocalImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总数</p>
+        # @type TotalCount: Integer
+        # @param WhiteList: <p>漏洞白名单列表</p>
+        # @type WhiteList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :WhiteList, :RequestId
+
+        def initialize(totalcount=nil, whitelist=nil, requestid=nil)
+          @TotalCount = totalcount
+          @WhiteList = whitelist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['WhiteList'].nil?
+            @WhiteList = []
+            params['WhiteList'].each do |i|
+              imagevulwhitelist_tmp = ImageVulWhitelist.new
+              imagevulwhitelist_tmp.deserialize(i)
+              @WhiteList << imagevulwhitelist_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeLogAnalysisAccessAutoSyncConfig请求参数结构体
       class DescribeLogAnalysisAccessAutoSyncConfigRequest < TencentCloud::Common::AbstractModel
 
@@ -41336,6 +45497,169 @@ module TencentCloud
             end
           end
           @OrderStatus = params['OrderStatus']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLogAnalysisSearch请求参数结构体
+      class DescribeLogAnalysisSearchRequest < TencentCloud::Common::AbstractModel
+        # @param From: <p>开始时间</p>
+        # @type From: Integer
+        # @param To: <p>结束时间</p>
+        # @type To: Integer
+        # @param Query: <p>查询条件</p>
+        # @type Query: String
+        # @param SyntaxRule: <p>语法</p>
+        # @type SyntaxRule: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Topics: <p>主题</p>
+        # @type Topics: Array
+        # @param Sort: <p>排序</p>
+        # @type Sort: String
+        # @param Limit: <p>limit</p>
+        # @type Limit: Integer
+        # @param Offset: <p>offset</p>
+        # @type Offset: Integer
+        # @param SamplingRate: <p>采样</p>
+        # @type SamplingRate: Float
+        # @param HighLight: <p>是否高亮</p>
+        # @type HighLight: Boolean
+        # @param UseNewAnalysis: <p>是否采用新分析</p>
+        # @type UseNewAnalysis: Boolean
+        # @param QueryOptimize: <p>查询优化</p>
+        # @type QueryOptimize: Integer
+        # @param TopicId: <p>主题id</p>
+        # @type TopicId: String
+        # @param Context: <p>上下文信息</p>
+        # @type Context: String
+        # @param SubQueryTypes: <p>查询类型</p>
+        # @type SubQueryTypes: Array
+
+        attr_accessor :From, :To, :Query, :SyntaxRule, :MemberId, :Topics, :Sort, :Limit, :Offset, :SamplingRate, :HighLight, :UseNewAnalysis, :QueryOptimize, :TopicId, :Context, :SubQueryTypes
+
+        def initialize(from=nil, to=nil, query=nil, syntaxrule=nil, memberid=nil, topics=nil, sort=nil, limit=nil, offset=nil, samplingrate=nil, highlight=nil, usenewanalysis=nil, queryoptimize=nil, topicid=nil, context=nil, subquerytypes=nil)
+          @From = from
+          @To = to
+          @Query = query
+          @SyntaxRule = syntaxrule
+          @MemberId = memberid
+          @Topics = topics
+          @Sort = sort
+          @Limit = limit
+          @Offset = offset
+          @SamplingRate = samplingrate
+          @HighLight = highlight
+          @UseNewAnalysis = usenewanalysis
+          @QueryOptimize = queryoptimize
+          @TopicId = topicid
+          @Context = context
+          @SubQueryTypes = subquerytypes
+        end
+
+        def deserialize(params)
+          @From = params['From']
+          @To = params['To']
+          @Query = params['Query']
+          @SyntaxRule = params['SyntaxRule']
+          @MemberId = params['MemberId']
+          unless params['Topics'].nil?
+            @Topics = []
+            params['Topics'].each do |i|
+              logcontextinfo_tmp = LogContextInfo.new
+              logcontextinfo_tmp.deserialize(i)
+              @Topics << logcontextinfo_tmp
+            end
+          end
+          @Sort = params['Sort']
+          @Limit = params['Limit']
+          @Offset = params['Offset']
+          @SamplingRate = params['SamplingRate']
+          @HighLight = params['HighLight']
+          @UseNewAnalysis = params['UseNewAnalysis']
+          @QueryOptimize = params['QueryOptimize']
+          @TopicId = params['TopicId']
+          @Context = params['Context']
+          @SubQueryTypes = params['SubQueryTypes']
+        end
+      end
+
+      # DescribeLogAnalysisSearch返回参数结构体
+      class DescribeLogAnalysisSearchResponse < TencentCloud::Common::AbstractModel
+        # @param Context: <p>上下文</p>
+        # @type Context: String
+        # @param ListOver: <p>listover</p>
+        # @type ListOver: Boolean
+        # @param Analysis: <p>是否采用分析</p>
+        # @type Analysis: Boolean
+        # @param Results: <p>结果</p>
+        # @type Results: Array
+        # @param ColNames: <p>列名</p>
+        # @type ColNames: Array
+        # @param AnalysisResults: <p>分析结果</p>
+        # @type AnalysisResults: Array
+        # @param AnalysisRecords: <p>分析记录</p>
+        # @type AnalysisRecords: Array
+        # @param Columns: <p>列名</p>
+        # @type Columns: Array
+        # @param SamplingRate: <p>采样</p>
+        # @type SamplingRate: Float
+        # @param Topics: <p>主题信息</p>
+        # @type Topics: :class:`Tencentcloud::Csip.v20221121.models.LogSearchTopics`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Context, :ListOver, :Analysis, :Results, :ColNames, :AnalysisResults, :AnalysisRecords, :Columns, :SamplingRate, :Topics, :RequestId
+
+        def initialize(context=nil, listover=nil, analysis=nil, results=nil, colnames=nil, analysisresults=nil, analysisrecords=nil, columns=nil, samplingrate=nil, topics=nil, requestid=nil)
+          @Context = context
+          @ListOver = listover
+          @Analysis = analysis
+          @Results = results
+          @ColNames = colnames
+          @AnalysisResults = analysisresults
+          @AnalysisRecords = analysisrecords
+          @Columns = columns
+          @SamplingRate = samplingrate
+          @Topics = topics
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Context = params['Context']
+          @ListOver = params['ListOver']
+          @Analysis = params['Analysis']
+          unless params['Results'].nil?
+            @Results = []
+            params['Results'].each do |i|
+              logsearchresult_tmp = LogSearchResult.new
+              logsearchresult_tmp.deserialize(i)
+              @Results << logsearchresult_tmp
+            end
+          end
+          @ColNames = params['ColNames']
+          unless params['AnalysisResults'].nil?
+            @AnalysisResults = []
+            params['AnalysisResults'].each do |i|
+              logitems_tmp = LogItems.new
+              logitems_tmp.deserialize(i)
+              @AnalysisResults << logitems_tmp
+            end
+          end
+          @AnalysisRecords = params['AnalysisRecords']
+          unless params['Columns'].nil?
+            @Columns = []
+            params['Columns'].each do |i|
+              logcolumn_tmp = LogColumn.new
+              logcolumn_tmp.deserialize(i)
+              @Columns << logcolumn_tmp
+            end
+          end
+          @SamplingRate = params['SamplingRate']
+          unless params['Topics'].nil?
+            @Topics = LogSearchTopics.new
+            @Topics.deserialize(params['Topics'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -43670,6 +47994,54 @@ module TencentCloud
         end
       end
 
+      # DescribePostPayStatus请求参数结构体
+      class DescribePostPayStatusRequest < TencentCloud::Common::AbstractModel
+        # @param ModuleList: 后付费模块列表。单次请求支持 1～100 项，重复项自动去重。
+        # 枚举值：
+        # COS_AUDIT_POST：对象存储异常检测后付费
+        # SKILL_SCAN_POST：Skill 安全检测后付费
+        # CONTAINER_POST：容器安全弹性扩容后付费
+        # CWP_POST：主机安全弹性扩容后付费
+        # @type ModuleList: Array
+
+        attr_accessor :ModuleList
+
+        def initialize(modulelist=nil)
+          @ModuleList = modulelist
+        end
+
+        def deserialize(params)
+          @ModuleList = params['ModuleList']
+        end
+      end
+
+      # DescribePostPayStatus返回参数结构体
+      class DescribePostPayStatusResponse < TencentCloud::Common::AbstractModel
+        # @param Data: 后付费资源信息。每个去重后的请求模块返回一项，顺序与请求一致；未开通的模块也返回。
+        # @type Data: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Data, :RequestId
+
+        def initialize(data=nil, requestid=nil)
+          @Data = data
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Data'].nil?
+            @Data = []
+            params['Data'].each do |i|
+              postpayresourceinfo_tmp = PostPayResourceInfo.new
+              postpayresourceinfo_tmp.deserialize(i)
+              @Data << postpayresourceinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribePreventUninstallGlobalConf请求参数结构体
       class DescribePreventUninstallGlobalConfRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -45883,9 +50255,9 @@ module TencentCloud
 
       # DescribeRiskLoginDetectConfigEDR返回参数结构体
       class DescribeRiskLoginDetectConfigEDRResponse < TencentCloud::Common::AbstractModel
-        # @param OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        # @param OverseasIPEnable: <p>境外IP登录开关：0-关 1-开</p>
         # @type OverseasIPEnable: Integer
-        # @param OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @param OverseasIPLevel: <p>境外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
         # @type OverseasIPLevel: Integer
         # @param UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
         # @type UnusualAreaEnable: Integer
@@ -47875,6 +52247,60 @@ module TencentCloud
         end
       end
 
+      # DescribeShareQuotaInfo请求参数结构体
+      class DescribeShareQuotaInfoRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeShareQuotaInfo返回参数结构体
+      class DescribeShareQuotaInfoResponse < TencentCloud::Common::AbstractModel
+        # @param List: 统一共享计费模块的共享信息列表，按模块枚举值升序返回，共 8 个，不包含 COS 审计。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        # @type List: Array
+        # @param AppInfoList: 目标账号集合的账号信息列表，顺序与 MemberId 转换后的 AppID 列表排序去重后的顺序一致，最多为组织成员数。
+        # @type AppInfoList: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :List, :AppInfoList, :RequestId
+
+        def initialize(list=nil, appinfolist=nil, requestid=nil)
+          @List = list
+          @AppInfoList = appinfolist
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['List'].nil?
+            @List = []
+            params['List'].each do |i|
+              sharequotamoduleinfo_tmp = ShareQuotaModuleInfo.new
+              sharequotamoduleinfo_tmp.deserialize(i)
+              @List << sharequotamoduleinfo_tmp
+            end
+          end
+          unless params['AppInfoList'].nil?
+            @AppInfoList = []
+            params['AppInfoList'].each do |i|
+              sharequotaappinfo_tmp = ShareQuotaAppInfo.new
+              sharequotaappinfo_tmp.deserialize(i)
+              @AppInfoList << sharequotaappinfo_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeSkillScanAlertDetail请求参数结构体
       class DescribeSkillScanAlertDetailRequest < TencentCloud::Common::AbstractModel
         # @param ID: <p>告警记录 ID<br>取值参考：通过 DescribeSkillScanAlertList 接口获取</p>
@@ -48364,6 +52790,60 @@ module TencentCloud
               @TaskList << skillscantaskitem_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeSkillScanUsageStat请求参数结构体
+      class DescribeSkillScanUsageStatRequest < TencentCloud::Common::AbstractModel
+        # @param StartTime: 开始时间，统计上传时间不早于该时刻的任务
+        # 参数格式：YYYY-MM-DD HH:mm:ss
+        # 最大长度：128 字符
+        # 建议与 EndTime 同时传入；未传入时默认统计本月数据
+        # @type StartTime: String
+        # @param EndTime: 结束时间，统计上传时间不晚于该时刻的任务
+        # 参数格式：YYYY-MM-DD HH:mm:ss
+        # 最大长度：128 字符
+        # 建议与 StartTime 同时传入；未传入时默认统计本月数据
+        # @type EndTime: String
+
+        attr_accessor :StartTime, :EndTime
+
+        def initialize(starttime=nil, endtime=nil)
+          @StartTime = starttime
+          @EndTime = endtime
+        end
+
+        def deserialize(params)
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+        end
+      end
+
+      # DescribeSkillScanUsageStat返回参数结构体
+      class DescribeSkillScanUsageStatResponse < TencentCloud::Common::AbstractModel
+        # @param DeductCount: 总消耗次数总和
+        # @type DeductCount: Integer
+        # @param PrepaidCount: 预付费消耗次数总和
+        # @type PrepaidCount: Integer
+        # @param PostpaidCount: 后付费消耗次数总和
+        # @type PostpaidCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :DeductCount, :PrepaidCount, :PostpaidCount, :RequestId
+
+        def initialize(deductcount=nil, prepaidcount=nil, postpaidcount=nil, requestid=nil)
+          @DeductCount = deductcount
+          @PrepaidCount = prepaidcount
+          @PostpaidCount = postpaidcount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @DeductCount = params['DeductCount']
+          @PrepaidCount = params['PrepaidCount']
+          @PostpaidCount = params['PostpaidCount']
           @RequestId = params['RequestId']
         end
       end
@@ -49404,6 +53884,53 @@ module TencentCloud
         end
       end
 
+      # DescribeUserImageScanInfoList请求参数结构体
+      class DescribeUserImageScanInfoListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeUserImageScanInfoList返回参数结构体
+      class DescribeUserImageScanInfoListResponse < TencentCloud::Common::AbstractModel
+        # @param List: 各账号的容器镜像扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+        # @type List: Array
+        # @param Count: 列表中的账号总数。
+        # @type Count: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :List, :Count, :RequestId
+
+        def initialize(list=nil, count=nil, requestid=nil)
+          @List = list
+          @Count = count
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['List'].nil?
+            @List = []
+            params['List'].each do |i|
+              userimagescaninfo_tmp = UserImageScanInfo.new
+              userimagescaninfo_tmp.deserialize(i)
+              @List << userimagescaninfo_tmp
+            end
+          end
+          @Count = params['Count']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeUserInfo请求参数结构体
       class DescribeUserInfoRequest < TencentCloud::Common::AbstractModel
 
@@ -49434,6 +53961,53 @@ module TencentCloud
             @UserInfo = UserItem.new
             @UserInfo.deserialize(params['UserInfo'])
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeUserNetScanInfoList请求参数结构体
+      class DescribeUserNetScanInfoListRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :MemberId
+
+        def initialize(memberid=nil)
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # DescribeUserNetScanInfoList返回参数结构体
+      class DescribeUserNetScanInfoListResponse < TencentCloud::Common::AbstractModel
+        # @param List: 各账号的网络风险扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+        # @type List: Array
+        # @param Count: 列表中的账号总数。
+        # @type Count: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :List, :Count, :RequestId
+
+        def initialize(list=nil, count=nil, requestid=nil)
+          @List = list
+          @Count = count
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['List'].nil?
+            @List = []
+            params['List'].each do |i|
+              usernetscaninfo_tmp = UserNetScanInfo.new
+              usernetscaninfo_tmp.deserialize(i)
+              @List << usernetscaninfo_tmp
+            end
+          end
+          @Count = params['Count']
           @RequestId = params['RequestId']
         end
       end
@@ -58777,6 +63351,50 @@ module TencentCloud
         end
       end
 
+      # 镜像关联集群信息
+      class ImageAssociatedCluster < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群id</p>
+        # @type ClusterId: String
+        # @param ClusterName: <p>集群名</p>
+        # @type ClusterName: String
+        # @param OwnerAccountName: <p>pod所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>pod所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>pod所属账号uin</p>
+        # @type OwnerUin: String
+        # @param ClusterType: <p>集群类型</p><p>枚举值：</p><ul><li>TKE_MANAGED_CLUSTER： TKE标准集群</li><li>TKE_INDEPENDENT_CLUSTER： TKE标准集群（Master 自维护）</li><li>TKE_SERVERLESS_CLUSTER： TKE Serverless 集群</li><li>SELF_BUILT： 腾讯云自建集群</li><li>SELF_BUILT_OTHER： 非腾讯云集群</li></ul>
+        # @type ClusterType: String
+        # @param ClusterCaMd5: <p>集群唯一Id</p>
+        # @type ClusterCaMd5: String
+        # @param ClusterStatus: <p>集群状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Exception： 异常</li><li>Unknown： 未知</li><li>Creating： 创建中</li></ul>
+        # @type ClusterStatus: String
+
+        attr_accessor :ClusterId, :ClusterName, :OwnerAccountName, :OwnerAppId, :OwnerUin, :ClusterType, :ClusterCaMd5, :ClusterStatus
+
+        def initialize(clusterid=nil, clustername=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, clustertype=nil, clustercamd5=nil, clusterstatus=nil)
+          @ClusterId = clusterid
+          @ClusterName = clustername
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+          @ClusterType = clustertype
+          @ClusterCaMd5 = clustercamd5
+          @ClusterStatus = clusterstatus
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+          @ClusterName = params['ClusterName']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+          @ClusterType = params['ClusterType']
+          @ClusterCaMd5 = params['ClusterCaMd5']
+          @ClusterStatus = params['ClusterStatus']
+        end
+      end
+
       # 镜像关联容器资产
       class ImageAssociatedContainer < TencentCloud::Common::AbstractModel
         # @param ContainerId: <p>容器id</p>
@@ -58898,6 +63516,362 @@ module TencentCloud
           @AgentStatus = params['AgentStatus']
           @InstanceID = params['InstanceID']
           @InstanceState = params['InstanceState']
+        end
+      end
+
+      # 镜像关联超级节点
+      class ImageAssociatedSuperNode < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例Id</p>
+        # @type InstanceId: String
+        # @param InstanceName: <p>实例名</p>
+        # @type InstanceName: String
+        # @param OwnerAccountName: <p>pod所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>pod所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>pod所属账号uin</p>
+        # @type OwnerUin: String
+        # @param ClientStatus: <p>客户端状态</p>
+        # @type ClientStatus: String
+        # @param NodeId: <p>节点Id</p>
+        # @type NodeId: String
+        # @param NodeName: <p>节点名</p>
+        # @type NodeName: String
+        # @param RunStatus: <p>节点状态</p>
+        # @type RunStatus: String
+        # @param ClusterId: <p>集群id</p>
+        # @type ClusterId: String
+        # @param ClusterCaMd5: <p>集群唯一Id</p>
+        # @type ClusterCaMd5: String
+        # @param UniqueID: <p>节点唯一Id</p>
+        # @type UniqueID: String
+        # @param CidrBlock: <p>节点所在网段</p>
+        # @type CidrBlock: String
+
+        attr_accessor :InstanceId, :InstanceName, :OwnerAccountName, :OwnerAppId, :OwnerUin, :ClientStatus, :NodeId, :NodeName, :RunStatus, :ClusterId, :ClusterCaMd5, :UniqueID, :CidrBlock
+
+        def initialize(instanceid=nil, instancename=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, clientstatus=nil, nodeid=nil, nodename=nil, runstatus=nil, clusterid=nil, clustercamd5=nil, uniqueid=nil, cidrblock=nil)
+          @InstanceId = instanceid
+          @InstanceName = instancename
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+          @ClientStatus = clientstatus
+          @NodeId = nodeid
+          @NodeName = nodename
+          @RunStatus = runstatus
+          @ClusterId = clusterid
+          @ClusterCaMd5 = clustercamd5
+          @UniqueID = uniqueid
+          @CidrBlock = cidrblock
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @InstanceName = params['InstanceName']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+          @ClientStatus = params['ClientStatus']
+          @NodeId = params['NodeId']
+          @NodeName = params['NodeName']
+          @RunStatus = params['RunStatus']
+          @ClusterId = params['ClusterId']
+          @ClusterCaMd5 = params['ClusterCaMd5']
+          @UniqueID = params['UniqueID']
+          @CidrBlock = params['CidrBlock']
+        end
+      end
+
+      # 镜像构建指令风险
+      class ImageBuildRisk < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param RuleId: <p>规则Id</p>
+        # @type RuleId: Integer
+        # @param RuleName: <p>规则名</p>
+        # @type RuleName: String
+        # @param Description: <p>规则描述</p>
+        # @type Description: String
+        # @param Instruction: <p>指令内容</p>
+        # @type Instruction: String
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: Integer
+        # @param LayerId: <p>镜像层Id</p>
+        # @type LayerId: String
+        # @param LayerIndex: <p>镜像层序号</p>
+        # @type LayerIndex: Integer
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        # @type AffectedRegistryImageCount: Integer
+        # @param AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        # @type AffectedCICDImageCount: Integer
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param OwnerAccountName: <p>所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>所属账号uin</p>
+        # @type OwnerUin: String
+
+        attr_accessor :Id, :RuleId, :RuleName, :Description, :Instruction, :ImageId, :LayerId, :LayerIndex, :Level, :AffectedRegistryImageCount, :AffectedCICDImageCount, :FirstFoundTime, :LatestFoundTime, :OwnerAccountName, :OwnerAppId, :OwnerUin
+
+        def initialize(id=nil, ruleid=nil, rulename=nil, description=nil, instruction=nil, imageid=nil, layerid=nil, layerindex=nil, level=nil, affectedregistryimagecount=nil, affectedcicdimagecount=nil, firstfoundtime=nil, latestfoundtime=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil)
+          @Id = id
+          @RuleId = ruleid
+          @RuleName = rulename
+          @Description = description
+          @Instruction = instruction
+          @ImageId = imageid
+          @LayerId = layerid
+          @LayerIndex = layerindex
+          @Level = level
+          @AffectedRegistryImageCount = affectedregistryimagecount
+          @AffectedCICDImageCount = affectedcicdimagecount
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @RuleId = params['RuleId']
+          @RuleName = params['RuleName']
+          @Description = params['Description']
+          @Instruction = params['Instruction']
+          @ImageId = params['ImageId']
+          @LayerId = params['LayerId']
+          @LayerIndex = params['LayerIndex']
+          @Level = params['Level']
+          @AffectedRegistryImageCount = params['AffectedRegistryImageCount']
+          @AffectedCICDImageCount = params['AffectedCICDImageCount']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+        end
+      end
+
+      # 镜像构建指令风险详情
+      class ImageBuildRiskDetail < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param RuleId: <p>构建风险规则Id</p>
+        # @type RuleId: Integer
+        # @param RuleName: <p>规则名</p>
+        # @type RuleName: String
+        # @param Description: <p>规则描述</p>
+        # @type Description: String
+        # @param Instruction: <p>指令内容</p>
+        # @type Instruction: String
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: Integer
+        # @param LayerId: <p>镜像层Id</p>
+        # @type LayerId: String
+        # @param LayerIndex: <p>镜像层序号</p>
+        # @type LayerIndex: Integer
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        # @type AffectedRegistryImageCount: Integer
+        # @param AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        # @type AffectedCICDImageCount: Integer
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param FixSuggestion: <p>修复建议</p>
+        # @type FixSuggestion: String
+        # @param ImageName: <p>镜像名</p>
+        # @type ImageName: String
+        # @param ImageTag: <p>镜像Tag</p>
+        # @type ImageTag: String
+
+        attr_accessor :Id, :RuleId, :RuleName, :Description, :Instruction, :ImageId, :LayerId, :LayerIndex, :Level, :AffectedRegistryImageCount, :AffectedCICDImageCount, :FirstFoundTime, :LatestFoundTime, :FixSuggestion, :ImageName, :ImageTag
+
+        def initialize(id=nil, ruleid=nil, rulename=nil, description=nil, instruction=nil, imageid=nil, layerid=nil, layerindex=nil, level=nil, affectedregistryimagecount=nil, affectedcicdimagecount=nil, firstfoundtime=nil, latestfoundtime=nil, fixsuggestion=nil, imagename=nil, imagetag=nil)
+          @Id = id
+          @RuleId = ruleid
+          @RuleName = rulename
+          @Description = description
+          @Instruction = instruction
+          @ImageId = imageid
+          @LayerId = layerid
+          @LayerIndex = layerindex
+          @Level = level
+          @AffectedRegistryImageCount = affectedregistryimagecount
+          @AffectedCICDImageCount = affectedcicdimagecount
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @FixSuggestion = fixsuggestion
+          @ImageName = imagename
+          @ImageTag = imagetag
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @RuleId = params['RuleId']
+          @RuleName = params['RuleName']
+          @Description = params['Description']
+          @Instruction = params['Instruction']
+          @ImageId = params['ImageId']
+          @LayerId = params['LayerId']
+          @LayerIndex = params['LayerIndex']
+          @Level = params['Level']
+          @AffectedRegistryImageCount = params['AffectedRegistryImageCount']
+          @AffectedCICDImageCount = params['AffectedCICDImageCount']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          @FixSuggestion = params['FixSuggestion']
+          @ImageName = params['ImageName']
+          @ImageTag = params['ImageTag']
+        end
+      end
+
+      # 容器镜像构建指令风险白名单
+      class ImageBuildRiskWhitelist < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Integer
+        # @param BuildRuleId: <p>风险规则id</p>
+        # @type BuildRuleId: Integer
+        # @param RuleName: <p>风险规则名</p>
+        # @type RuleName: String
+        # @param Name: <p>构建风险白名单名</p>
+        # @type Name: String
+        # @param OwnerAccountName: <p>白名单所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>白名单所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>白名单所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Scope: <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+        # @type Status: Integer
+        # @param UpdateTime: <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type UpdateTime: String
+
+        attr_accessor :RuleId, :BuildRuleId, :RuleName, :Name, :OwnerAccountName, :OwnerUin, :OwnerAppId, :Remark, :Scope, :Status, :UpdateTime
+
+        def initialize(ruleid=nil, buildruleid=nil, rulename=nil, name=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, remark=nil, scope=nil, status=nil, updatetime=nil)
+          @RuleId = ruleid
+          @BuildRuleId = buildruleid
+          @RuleName = rulename
+          @Name = name
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @Remark = remark
+          @Scope = scope
+          @Status = status
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @BuildRuleId = params['BuildRuleId']
+          @RuleName = params['RuleName']
+          @Name = params['Name']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @Remark = params['Remark']
+          @Scope = params['Scope']
+          @Status = params['Status']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 容器镜像cicd访问token
+      class ImageCICDAccessToken < TencentCloud::Common::AbstractModel
+        # @param Id: <p>CI/CD Token Id</p>
+        # @type Id: Integer
+        # @param Name: <p>CI/CD名称</p>
+        # @type Name: String
+        # @param Token: <p>脱敏后的CI/CD Token</p>
+        # @type Token: String
+        # @param Period: <p>扫描结果存储时长</p><p>单位：天</p>
+        # @type Period: Integer
+        # @param ImageCnt: <p>已扫描镜像数</p>
+        # @type ImageCnt: Integer
+        # @param IaCFileCnt: <p>已扫描文件数</p>
+        # @type IaCFileCnt: Integer
+        # @param OwnerAccountName: <p>所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param LastScanStatus: <p>最近扫描状态</p><p>枚举值：</p><ul><li>NOT_SCANNED： 未扫描</li><li>SCANNING： 扫描中</li><li>SCAN_EXCEPTION： 扫描异常</li><li>FINISHED： 已扫描</li></ul>
+        # @type LastScanStatus: String
+        # @param LastCICDScanStatus: <p>CICD最后扫描状态</p>
+        # @type LastCICDScanStatus: String
+        # @param LastCICDScanTime: <p>CICD最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LastCICDScanTime: String
+        # @param CICDScanFailReason: <p>CICD最后扫描失败原因</p>
+        # @type CICDScanFailReason: String
+        # @param CICDScanSolution: <p>CICD最后扫描失败解决方案</p>
+        # @type CICDScanSolution: String
+        # @param LastIaCScanStatus: <p>IaC最后扫描状态</p>
+        # @type LastIaCScanStatus: String
+        # @param LastIaCScanTime: <p>IaC最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LastIaCScanTime: String
+        # @param IaCScanFailReason: <p>IaC最后扫描失败原因</p>
+        # @type IaCScanFailReason: String
+        # @param IaCScanSolution: <p>IaC最后扫描失败解决方案</p>
+        # @type IaCScanSolution: String
+
+        attr_accessor :Id, :Name, :Token, :Period, :ImageCnt, :IaCFileCnt, :OwnerAccountName, :OwnerUin, :OwnerAppId, :LastScanStatus, :LastCICDScanStatus, :LastCICDScanTime, :CICDScanFailReason, :CICDScanSolution, :LastIaCScanStatus, :LastIaCScanTime, :IaCScanFailReason, :IaCScanSolution
+
+        def initialize(id=nil, name=nil, token=nil, period=nil, imagecnt=nil, iacfilecnt=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, lastscanstatus=nil, lastcicdscanstatus=nil, lastcicdscantime=nil, cicdscanfailreason=nil, cicdscansolution=nil, lastiacscanstatus=nil, lastiacscantime=nil, iacscanfailreason=nil, iacscansolution=nil)
+          @Id = id
+          @Name = name
+          @Token = token
+          @Period = period
+          @ImageCnt = imagecnt
+          @IaCFileCnt = iacfilecnt
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @LastScanStatus = lastscanstatus
+          @LastCICDScanStatus = lastcicdscanstatus
+          @LastCICDScanTime = lastcicdscantime
+          @CICDScanFailReason = cicdscanfailreason
+          @CICDScanSolution = cicdscansolution
+          @LastIaCScanStatus = lastiacscanstatus
+          @LastIaCScanTime = lastiacscantime
+          @IaCScanFailReason = iacscanfailreason
+          @IaCScanSolution = iacscansolution
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Token = params['Token']
+          @Period = params['Period']
+          @ImageCnt = params['ImageCnt']
+          @IaCFileCnt = params['IaCFileCnt']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @LastScanStatus = params['LastScanStatus']
+          @LastCICDScanStatus = params['LastCICDScanStatus']
+          @LastCICDScanTime = params['LastCICDScanTime']
+          @CICDScanFailReason = params['CICDScanFailReason']
+          @CICDScanSolution = params['CICDScanSolution']
+          @LastIaCScanStatus = params['LastIaCScanStatus']
+          @LastIaCScanTime = params['LastIaCScanTime']
+          @IaCScanFailReason = params['IaCScanFailReason']
+          @IaCScanSolution = params['IaCScanSolution']
         end
       end
 
@@ -59672,6 +64646,261 @@ module TencentCloud
           @CycleDays = params['CycleDays']
           @StartTime = params['StartTime']
           @Timezone = params['Timezone']
+        end
+      end
+
+      # 镜像敏感文件信息
+      class ImageSensitiveFile < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param LayerId: <p>镜像层Id</p>
+        # @type LayerId: String
+        # @param Category: <p>类别</p>
+        # @type Category: Array
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param FilePath: <p>文件路径</p>
+        # @type FilePath: String
+        # @param FileName: <p>文件名</p>
+        # @type FileName: String
+        # @param AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        # @type AffectedRegistryImageCount: Integer
+        # @param AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        # @type AffectedCICDImageCount: Integer
+        # @param FileMd5: <p>风险文件md5</p>
+        # @type FileMd5: String
+        # @param SecretFileAggId: <p>风险文件聚合id</p>
+        # @type SecretFileAggId: String
+
+        attr_accessor :Id, :LayerId, :Category, :Level, :FirstFoundTime, :LatestFoundTime, :FilePath, :FileName, :AffectedRegistryImageCount, :AffectedCICDImageCount, :FileMd5, :SecretFileAggId
+
+        def initialize(id=nil, layerid=nil, category=nil, level=nil, firstfoundtime=nil, latestfoundtime=nil, filepath=nil, filename=nil, affectedregistryimagecount=nil, affectedcicdimagecount=nil, filemd5=nil, secretfileaggid=nil)
+          @Id = id
+          @LayerId = layerid
+          @Category = category
+          @Level = level
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @FilePath = filepath
+          @FileName = filename
+          @AffectedRegistryImageCount = affectedregistryimagecount
+          @AffectedCICDImageCount = affectedcicdimagecount
+          @FileMd5 = filemd5
+          @SecretFileAggId = secretfileaggid
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @LayerId = params['LayerId']
+          @Category = params['Category']
+          @Level = params['Level']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          @FilePath = params['FilePath']
+          @FileName = params['FileName']
+          @AffectedRegistryImageCount = params['AffectedRegistryImageCount']
+          @AffectedCICDImageCount = params['AffectedCICDImageCount']
+          @FileMd5 = params['FileMd5']
+          @SecretFileAggId = params['SecretFileAggId']
+        end
+      end
+
+      # 镜像敏感文件分类信息
+      class ImageSensitiveFileCategoryItem < TencentCloud::Common::AbstractModel
+        # @param Category: <p>镜像敏感文件中文分类</p>
+        # @type Category: String
+        # @param CategoryEn: <p>镜像敏感文件英文分类</p>
+        # @type CategoryEn: String
+
+        attr_accessor :Category, :CategoryEn
+
+        def initialize(category=nil, categoryen=nil)
+          @Category = category
+          @CategoryEn = categoryen
+        end
+
+        def deserialize(params)
+          @Category = params['Category']
+          @CategoryEn = params['CategoryEn']
+        end
+      end
+
+      # 镜像敏感文件信息详情
+      class ImageSensitiveFileDetail < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param FilePath: <p>敏感文件路径</p>
+        # @type FilePath: String
+        # @param FileName: <p>敏感文件名</p>
+        # @type FileName: String
+        # @param FileMd5: <p>敏感文件md5</p>
+        # @type FileMd5: String
+        # @param LayerId: <p>镜像层Id</p>
+        # @type LayerId: String
+        # @param Category: <p>命中规则分类</p>
+        # @type Category: Array
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param MatchDetails: <p>敏感文件命中详情</p>
+        # @type MatchDetails: Array
+        # @param SecretFileAggId: <p>敏感文件聚合id</p>
+        # @type SecretFileAggId: String
+        # @param AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        # @type AffectedRegistryImageCount: Integer
+        # @param AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        # @type AffectedCICDImageCount: Integer
+
+        attr_accessor :Id, :FilePath, :FileName, :FileMd5, :LayerId, :Category, :Level, :FirstFoundTime, :LatestFoundTime, :MatchDetails, :SecretFileAggId, :AffectedRegistryImageCount, :AffectedCICDImageCount
+
+        def initialize(id=nil, filepath=nil, filename=nil, filemd5=nil, layerid=nil, category=nil, level=nil, firstfoundtime=nil, latestfoundtime=nil, matchdetails=nil, secretfileaggid=nil, affectedregistryimagecount=nil, affectedcicdimagecount=nil)
+          @Id = id
+          @FilePath = filepath
+          @FileName = filename
+          @FileMd5 = filemd5
+          @LayerId = layerid
+          @Category = category
+          @Level = level
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @MatchDetails = matchdetails
+          @SecretFileAggId = secretfileaggid
+          @AffectedRegistryImageCount = affectedregistryimagecount
+          @AffectedCICDImageCount = affectedcicdimagecount
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @FilePath = params['FilePath']
+          @FileName = params['FileName']
+          @FileMd5 = params['FileMd5']
+          @LayerId = params['LayerId']
+          @Category = params['Category']
+          @Level = params['Level']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          unless params['MatchDetails'].nil?
+            @MatchDetails = []
+            params['MatchDetails'].each do |i|
+              imagesensitivefilematchdetail_tmp = ImageSensitiveFileMatchDetail.new
+              imagesensitivefilematchdetail_tmp.deserialize(i)
+              @MatchDetails << imagesensitivefilematchdetail_tmp
+            end
+          end
+          @SecretFileAggId = params['SecretFileAggId']
+          @AffectedRegistryImageCount = params['AffectedRegistryImageCount']
+          @AffectedCICDImageCount = params['AffectedCICDImageCount']
+        end
+      end
+
+      # 镜像敏感文件信息命中详情
+      class ImageSensitiveFileMatchDetail < TencentCloud::Common::AbstractModel
+        # @param StartLine: <p>风险起始所在行号</p>
+        # @type StartLine: Integer
+        # @param EndLine: <p>风险结束所在行号</p>
+        # @type EndLine: Integer
+        # @param MatchData: <p>脱敏后的风险信息</p>
+        # @type MatchData: String
+        # @param RuleId: <p>命中规则id</p>
+        # @type RuleId: String
+        # @param RuleName: <p>命中规则名</p>
+        # @type RuleName: String
+        # @param Category: <p>命中规则分类</p>
+        # @type Category: String
+        # @param Description: <p>规则描述信息</p>
+        # @type Description: String
+        # @param FixSuggestion: <p>风险修复建议</p>
+        # @type FixSuggestion: String
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>LOW： 低风险</li><li>MEDIUM： 中分线</li><li>HIGH： 高风险</li><li>CRITICAL： 严重风险</li></ul>
+        # @type Level: String
+
+        attr_accessor :StartLine, :EndLine, :MatchData, :RuleId, :RuleName, :Category, :Description, :FixSuggestion, :Level
+
+        def initialize(startline=nil, endline=nil, matchdata=nil, ruleid=nil, rulename=nil, category=nil, description=nil, fixsuggestion=nil, level=nil)
+          @StartLine = startline
+          @EndLine = endline
+          @MatchData = matchdata
+          @RuleId = ruleid
+          @RuleName = rulename
+          @Category = category
+          @Description = description
+          @FixSuggestion = fixsuggestion
+          @Level = level
+        end
+
+        def deserialize(params)
+          @StartLine = params['StartLine']
+          @EndLine = params['EndLine']
+          @MatchData = params['MatchData']
+          @RuleId = params['RuleId']
+          @RuleName = params['RuleName']
+          @Category = params['Category']
+          @Description = params['Description']
+          @FixSuggestion = params['FixSuggestion']
+          @Level = params['Level']
+        end
+      end
+
+      # 容器镜像敏感文件白名单
+      class ImageSensitiveFileWhitelist < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>敏感信息白名单id</p>
+        # @type RuleId: Integer
+        # @param OwnerAccountName: <p>白名单所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>白名单所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>白名单所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param Scope: <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        # @type Scope: Integer
+        # @param ImageIds: <p>白名单生效镜像id</p>
+        # @type ImageIds: Array
+        # @param Md5: <p>文件Md5</p>
+        # @type Md5: String
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+        # @type Status: Integer
+        # @param Name: <p>敏感信息白名单名</p>
+        # @type Name: String
+        # @param UpdateTime: <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type UpdateTime: String
+
+        attr_accessor :RuleId, :OwnerAccountName, :OwnerUin, :OwnerAppId, :Scope, :ImageIds, :Md5, :Remark, :Status, :Name, :UpdateTime
+
+        def initialize(ruleid=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, scope=nil, imageids=nil, md5=nil, remark=nil, status=nil, name=nil, updatetime=nil)
+          @RuleId = ruleid
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @Scope = scope
+          @ImageIds = imageids
+          @Md5 = md5
+          @Remark = remark
+          @Status = status
+          @Name = name
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @Scope = params['Scope']
+          @ImageIds = params['ImageIds']
+          @Md5 = params['Md5']
+          @Remark = params['Remark']
+          @Status = params['Status']
+          @Name = params['Name']
+          @UpdateTime = params['UpdateTime']
         end
       end
 
@@ -61274,6 +66503,1121 @@ module TencentCloud
           @Ipv6CidrBlock = params['Ipv6CidrBlock']
           @Action = params['Action']
           @FirewallRuleDescription = params['FirewallRuleDescription']
+        end
+      end
+
+      # 资产中组件信息
+      class LocalAssetComponent < TencentCloud::Common::AbstractModel
+        # @param Name: <p>组件名</p>
+        # @type Name: String
+        # @param Version: <p>组件版本</p>
+        # @type Version: String
+        # @param Type: <p>组件类型</p>
+        # @type Type: String
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param Id: <p>组件id</p>
+        # @type Id: String
+        # @param OwnerAccountName: <p>组件所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>组件所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>组件所属账号uin</p>
+        # @type OwnerUin: String
+        # @param AffectedLocalImageCount: <p>影响本地镜像数</p>
+        # @type AffectedLocalImageCount: Integer
+
+        attr_accessor :Name, :Version, :Type, :FirstFoundTime, :LatestFoundTime, :Id, :OwnerAccountName, :OwnerAppId, :OwnerUin, :AffectedLocalImageCount
+
+        def initialize(name=nil, version=nil, type=nil, firstfoundtime=nil, latestfoundtime=nil, id=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, affectedlocalimagecount=nil)
+          @Name = name
+          @Version = version
+          @Type = type
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @Id = id
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+          @AffectedLocalImageCount = affectedlocalimagecount
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Version = params['Version']
+          @Type = params['Type']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          @Id = params['Id']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+          @AffectedLocalImageCount = params['AffectedLocalImageCount']
+        end
+      end
+
+      # 本地镜像资产详情
+      class LocalImageAssetDetail < TencentCloud::Common::AbstractModel
+        # @param ImageDigest: <p>镜像摘要</p>
+        # @type ImageDigest: String
+        # @param ImageRepoAddress: <p>仓库地址</p>
+        # @type ImageRepoAddress: String
+        # @param ImageName: <p>镜像名</p>
+        # @type ImageName: String
+        # @param ImageTag: <p>镜像tag</p>
+        # @type ImageTag: String
+        # @param LatestScanTime: <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestScanTime: String
+        # @param ScanStatus: <p>扫描状态</p><p>枚举值：</p><ul><li>0： 初始状态</li><li>1： 已下发</li><li>2： 扫描中</li><li>3： 扫描完成</li><li>4： 扫描超时</li><li>5： 扫描失败</li></ul>
+        # @type ScanStatus: Integer
+        # @param VulCnt: <p>漏洞数</p>
+        # @type VulCnt: Integer
+        # @param VirusCnt: <p>木马数</p>
+        # @type VirusCnt: Integer
+        # @param ImageSize: <p>镜像大小</p>
+        # @type ImageSize: Integer
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: String
+        # @param ImageCreateTime: <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type ImageCreateTime: String
+        # @param Id: <p>id</p>
+        # @type Id: String
+        # @param OwnerAccountName: <p>镜像所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>镜像所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>镜像所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param LowLevelVulCnt: <p>低风险漏洞数</p>
+        # @type LowLevelVulCnt: Integer
+        # @param MediumLevelVulCnt: <p>中风险漏洞数</p>
+        # @type MediumLevelVulCnt: Integer
+        # @param HighLevelVulCnt: <p>高风险漏洞数</p>
+        # @type HighLevelVulCnt: Integer
+        # @param CriticalLevelVulCnt: <p>严重风险漏洞数</p>
+        # @type CriticalLevelVulCnt: Integer
+        # @param LowLevelVirusCnt: <p>低危木马数</p>
+        # @type LowLevelVirusCnt: Integer
+        # @param MediumLevelVirusCnt: <p>中危木马数</p>
+        # @type MediumLevelVirusCnt: Integer
+        # @param HighLevelVirusCnt: <p>高危木马数</p>
+        # @type HighLevelVirusCnt: Integer
+        # @param CriticalLevelVirusCnt: <p>严重木马数</p>
+        # @type CriticalLevelVirusCnt: Integer
+        # @param EmergencyVulCnt: <p>应急漏洞数</p>
+        # @type EmergencyVulCnt: Integer
+        # @param SecretFileCnt: <p>敏感文件数</p>
+        # @type SecretFileCnt: Integer
+        # @param BuildRiskCnt: <p>构建风险数</p>
+        # @type BuildRiskCnt: Integer
+
+        attr_accessor :ImageDigest, :ImageRepoAddress, :ImageName, :ImageTag, :LatestScanTime, :ScanStatus, :VulCnt, :VirusCnt, :ImageSize, :ImageId, :ImageCreateTime, :Id, :OwnerAccountName, :OwnerUin, :OwnerAppId, :LowLevelVulCnt, :MediumLevelVulCnt, :HighLevelVulCnt, :CriticalLevelVulCnt, :LowLevelVirusCnt, :MediumLevelVirusCnt, :HighLevelVirusCnt, :CriticalLevelVirusCnt, :EmergencyVulCnt, :SecretFileCnt, :BuildRiskCnt
+
+        def initialize(imagedigest=nil, imagerepoaddress=nil, imagename=nil, imagetag=nil, latestscantime=nil, scanstatus=nil, vulcnt=nil, viruscnt=nil, imagesize=nil, imageid=nil, imagecreatetime=nil, id=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, lowlevelvulcnt=nil, mediumlevelvulcnt=nil, highlevelvulcnt=nil, criticallevelvulcnt=nil, lowlevelviruscnt=nil, mediumlevelviruscnt=nil, highlevelviruscnt=nil, criticallevelviruscnt=nil, emergencyvulcnt=nil, secretfilecnt=nil, buildriskcnt=nil)
+          @ImageDigest = imagedigest
+          @ImageRepoAddress = imagerepoaddress
+          @ImageName = imagename
+          @ImageTag = imagetag
+          @LatestScanTime = latestscantime
+          @ScanStatus = scanstatus
+          @VulCnt = vulcnt
+          @VirusCnt = viruscnt
+          @ImageSize = imagesize
+          @ImageId = imageid
+          @ImageCreateTime = imagecreatetime
+          @Id = id
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @LowLevelVulCnt = lowlevelvulcnt
+          @MediumLevelVulCnt = mediumlevelvulcnt
+          @HighLevelVulCnt = highlevelvulcnt
+          @CriticalLevelVulCnt = criticallevelvulcnt
+          @LowLevelVirusCnt = lowlevelviruscnt
+          @MediumLevelVirusCnt = mediumlevelviruscnt
+          @HighLevelVirusCnt = highlevelviruscnt
+          @CriticalLevelVirusCnt = criticallevelviruscnt
+          @EmergencyVulCnt = emergencyvulcnt
+          @SecretFileCnt = secretfilecnt
+          @BuildRiskCnt = buildriskcnt
+        end
+
+        def deserialize(params)
+          @ImageDigest = params['ImageDigest']
+          @ImageRepoAddress = params['ImageRepoAddress']
+          @ImageName = params['ImageName']
+          @ImageTag = params['ImageTag']
+          @LatestScanTime = params['LatestScanTime']
+          @ScanStatus = params['ScanStatus']
+          @VulCnt = params['VulCnt']
+          @VirusCnt = params['VirusCnt']
+          @ImageSize = params['ImageSize']
+          @ImageId = params['ImageId']
+          @ImageCreateTime = params['ImageCreateTime']
+          @Id = params['Id']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @LowLevelVulCnt = params['LowLevelVulCnt']
+          @MediumLevelVulCnt = params['MediumLevelVulCnt']
+          @HighLevelVulCnt = params['HighLevelVulCnt']
+          @CriticalLevelVulCnt = params['CriticalLevelVulCnt']
+          @LowLevelVirusCnt = params['LowLevelVirusCnt']
+          @MediumLevelVirusCnt = params['MediumLevelVirusCnt']
+          @HighLevelVirusCnt = params['HighLevelVirusCnt']
+          @CriticalLevelVirusCnt = params['CriticalLevelVirusCnt']
+          @EmergencyVulCnt = params['EmergencyVulCnt']
+          @SecretFileCnt = params['SecretFileCnt']
+          @BuildRiskCnt = params['BuildRiskCnt']
+        end
+      end
+
+      # 本地镜像资产信息
+      class LocalImageAssetInfo < TencentCloud::Common::AbstractModel
+        # @param Id: <p>id</p>
+        # @type Id: String
+        # @param OwnerAppId: <p>所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerAccountName: <p>所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>所属账号uin</p>
+        # @type OwnerUin: String
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: String
+        # @param ImageName: <p>镜像名</p>
+        # @type ImageName: String
+        # @param ImageSize: <p>镜像大小</p>
+        # @type ImageSize: Integer
+        # @param IsLatestImage: <p>是否是最新镜像</p>
+        # @type IsLatestImage: Boolean
+        # @param VulCnt: <p>漏洞数</p>
+        # @type VulCnt: Integer
+        # @param VirusCnt: <p>木马数</p>
+        # @type VirusCnt: Integer
+        # @param ImageRepoAddress: <p>镜像仓库地址</p>
+        # @type ImageRepoAddress: String
+        # @param ImageDigest: <p>镜像摘要</p>
+        # @type ImageDigest: String
+        # @param ImageTag: <p>镜像tag</p>
+        # @type ImageTag: String
+        # @param LatestScanTime: <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestScanTime: String
+        # @param ScanStatus: <p>扫描状态</p><p>枚举值：</p><ul><li>INIT： 未扫描</li><li>SCANNING： 扫描中</li><li>FINISH： 扫描成功</li><li>TIMEOUT： 扫描超时</li><li>FAILED： 扫描失败</li><li>STOPPING： 终止中</li><li>CANCELLED： 扫描已取消</li><li>CREATING： 扫描任务创建中</li><li>LICENSE_NOT_ENOUGH： 授权不足</li></ul>
+        # @type ScanStatus: String
+        # @param ImageCreateTime: <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type ImageCreateTime: String
+        # @param LowLevelVulCnt: <p>低风险漏洞数</p>
+        # @type LowLevelVulCnt: Integer
+        # @param MediumLevelVulCnt: <p>中风险漏洞数</p>
+        # @type MediumLevelVulCnt: Integer
+        # @param HighLevelVulCnt: <p>高风险漏洞数</p>
+        # @type HighLevelVulCnt: Integer
+        # @param CriticalLevelVulCnt: <p>严重风险漏洞数</p>
+        # @type CriticalLevelVulCnt: Integer
+        # @param LowLevelVirusCnt: <p>低危木马数</p>
+        # @type LowLevelVirusCnt: Integer
+        # @param MediumLevelVirusCnt: <p>中危木马数</p>
+        # @type MediumLevelVirusCnt: Integer
+        # @param HighLevelVirusCnt: <p>高危木马数</p>
+        # @type HighLevelVirusCnt: Integer
+        # @param CriticalLevelVirusCnt: <p>严重木马数</p>
+        # @type CriticalLevelVirusCnt: Integer
+        # @param EmergencyVulCnt: <p>应急漏洞数</p>
+        # @type EmergencyVulCnt: Integer
+        # @param RiskCnt: <p>风险数</p>
+        # @type RiskCnt: Integer
+        # @param ScanFailReason: <p>扫描失败原因</p>
+        # @type ScanFailReason: String
+        # @param ScanSolution: <p>扫描失败解决方案</p>
+        # @type ScanSolution: String
+        # @param ScanTaskId: <p>最近扫描任务Id</p>
+        # @type ScanTaskId: Integer
+        # @param SecretFileCnt: <p>敏感文件数</p>
+        # @type SecretFileCnt: Integer
+        # @param BuildRiskCnt: <p>构建风险数</p>
+        # @type BuildRiskCnt: Integer
+        # @param HighLevelSecretFileCnt: <p>高危敏感文件数</p>
+        # @type HighLevelSecretFileCnt: Integer
+        # @param CriticalLevelSecretFileCnt: <p>严重敏感文件数</p>
+        # @type CriticalLevelSecretFileCnt: Integer
+        # @param HighLevelBuildRiskCnt: <p>高危构建风险数</p>
+        # @type HighLevelBuildRiskCnt: Integer
+        # @param CriticalLevelBuildRiskCnt: <p>严重构建风险数</p>
+        # @type CriticalLevelBuildRiskCnt: Integer
+
+        attr_accessor :Id, :OwnerAppId, :OwnerAccountName, :OwnerUin, :ImageId, :ImageName, :ImageSize, :IsLatestImage, :VulCnt, :VirusCnt, :ImageRepoAddress, :ImageDigest, :ImageTag, :LatestScanTime, :ScanStatus, :ImageCreateTime, :LowLevelVulCnt, :MediumLevelVulCnt, :HighLevelVulCnt, :CriticalLevelVulCnt, :LowLevelVirusCnt, :MediumLevelVirusCnt, :HighLevelVirusCnt, :CriticalLevelVirusCnt, :EmergencyVulCnt, :RiskCnt, :ScanFailReason, :ScanSolution, :ScanTaskId, :SecretFileCnt, :BuildRiskCnt, :HighLevelSecretFileCnt, :CriticalLevelSecretFileCnt, :HighLevelBuildRiskCnt, :CriticalLevelBuildRiskCnt
+
+        def initialize(id=nil, ownerappid=nil, owneraccountname=nil, owneruin=nil, imageid=nil, imagename=nil, imagesize=nil, islatestimage=nil, vulcnt=nil, viruscnt=nil, imagerepoaddress=nil, imagedigest=nil, imagetag=nil, latestscantime=nil, scanstatus=nil, imagecreatetime=nil, lowlevelvulcnt=nil, mediumlevelvulcnt=nil, highlevelvulcnt=nil, criticallevelvulcnt=nil, lowlevelviruscnt=nil, mediumlevelviruscnt=nil, highlevelviruscnt=nil, criticallevelviruscnt=nil, emergencyvulcnt=nil, riskcnt=nil, scanfailreason=nil, scansolution=nil, scantaskid=nil, secretfilecnt=nil, buildriskcnt=nil, highlevelsecretfilecnt=nil, criticallevelsecretfilecnt=nil, highlevelbuildriskcnt=nil, criticallevelbuildriskcnt=nil)
+          @Id = id
+          @OwnerAppId = ownerappid
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @ImageId = imageid
+          @ImageName = imagename
+          @ImageSize = imagesize
+          @IsLatestImage = islatestimage
+          @VulCnt = vulcnt
+          @VirusCnt = viruscnt
+          @ImageRepoAddress = imagerepoaddress
+          @ImageDigest = imagedigest
+          @ImageTag = imagetag
+          @LatestScanTime = latestscantime
+          @ScanStatus = scanstatus
+          @ImageCreateTime = imagecreatetime
+          @LowLevelVulCnt = lowlevelvulcnt
+          @MediumLevelVulCnt = mediumlevelvulcnt
+          @HighLevelVulCnt = highlevelvulcnt
+          @CriticalLevelVulCnt = criticallevelvulcnt
+          @LowLevelVirusCnt = lowlevelviruscnt
+          @MediumLevelVirusCnt = mediumlevelviruscnt
+          @HighLevelVirusCnt = highlevelviruscnt
+          @CriticalLevelVirusCnt = criticallevelviruscnt
+          @EmergencyVulCnt = emergencyvulcnt
+          @RiskCnt = riskcnt
+          @ScanFailReason = scanfailreason
+          @ScanSolution = scansolution
+          @ScanTaskId = scantaskid
+          @SecretFileCnt = secretfilecnt
+          @BuildRiskCnt = buildriskcnt
+          @HighLevelSecretFileCnt = highlevelsecretfilecnt
+          @CriticalLevelSecretFileCnt = criticallevelsecretfilecnt
+          @HighLevelBuildRiskCnt = highlevelbuildriskcnt
+          @CriticalLevelBuildRiskCnt = criticallevelbuildriskcnt
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @ImageId = params['ImageId']
+          @ImageName = params['ImageName']
+          @ImageSize = params['ImageSize']
+          @IsLatestImage = params['IsLatestImage']
+          @VulCnt = params['VulCnt']
+          @VirusCnt = params['VirusCnt']
+          @ImageRepoAddress = params['ImageRepoAddress']
+          @ImageDigest = params['ImageDigest']
+          @ImageTag = params['ImageTag']
+          @LatestScanTime = params['LatestScanTime']
+          @ScanStatus = params['ScanStatus']
+          @ImageCreateTime = params['ImageCreateTime']
+          @LowLevelVulCnt = params['LowLevelVulCnt']
+          @MediumLevelVulCnt = params['MediumLevelVulCnt']
+          @HighLevelVulCnt = params['HighLevelVulCnt']
+          @CriticalLevelVulCnt = params['CriticalLevelVulCnt']
+          @LowLevelVirusCnt = params['LowLevelVirusCnt']
+          @MediumLevelVirusCnt = params['MediumLevelVirusCnt']
+          @HighLevelVirusCnt = params['HighLevelVirusCnt']
+          @CriticalLevelVirusCnt = params['CriticalLevelVirusCnt']
+          @EmergencyVulCnt = params['EmergencyVulCnt']
+          @RiskCnt = params['RiskCnt']
+          @ScanFailReason = params['ScanFailReason']
+          @ScanSolution = params['ScanSolution']
+          @ScanTaskId = params['ScanTaskId']
+          @SecretFileCnt = params['SecretFileCnt']
+          @BuildRiskCnt = params['BuildRiskCnt']
+          @HighLevelSecretFileCnt = params['HighLevelSecretFileCnt']
+          @CriticalLevelSecretFileCnt = params['CriticalLevelSecretFileCnt']
+          @HighLevelBuildRiskCnt = params['HighLevelBuildRiskCnt']
+          @CriticalLevelBuildRiskCnt = params['CriticalLevelBuildRiskCnt']
+        end
+      end
+
+      # 本地镜像关联资产数
+      class LocalImageAssociatedAssetCount < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像id</p>
+        # @type Id: Integer
+        # @param HostCount: <p>镜像关联主机数</p>
+        # @type HostCount: Integer
+        # @param ContainerCount: <p>镜像关联容器数</p>
+        # @type ContainerCount: Integer
+        # @param OwnerAccountName: <p>镜像所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>镜像所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>镜像所属账号uin</p>
+        # @type OwnerUin: String
+        # @param SuperNodeHostCount: <p>镜像关联超级节点数</p>
+        # @type SuperNodeHostCount: Integer
+        # @param ClusterCount: <p>镜像关联集群数</p>
+        # @type ClusterCount: Integer
+
+        attr_accessor :Id, :HostCount, :ContainerCount, :OwnerAccountName, :OwnerAppId, :OwnerUin, :SuperNodeHostCount, :ClusterCount
+
+        def initialize(id=nil, hostcount=nil, containercount=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, supernodehostcount=nil, clustercount=nil)
+          @Id = id
+          @HostCount = hostcount
+          @ContainerCount = containercount
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+          @SuperNodeHostCount = supernodehostcount
+          @ClusterCount = clustercount
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @HostCount = params['HostCount']
+          @ContainerCount = params['ContainerCount']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+          @SuperNodeHostCount = params['SuperNodeHostCount']
+          @ClusterCount = params['ClusterCount']
+        end
+      end
+
+      # 本地镜像构建指令风险
+      class LocalImageBuildRisk < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param RuleId: <p>规则Id</p>
+        # @type RuleId: Integer
+        # @param RuleName: <p>规则名</p>
+        # @type RuleName: String
+        # @param Description: <p>规则描述</p>
+        # @type Description: String
+        # @param Instruction: <p>指令内容</p>
+        # @type Instruction: String
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: Integer
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param AffectedLocalImageCount: <p>影响本地镜像数</p>
+        # @type AffectedLocalImageCount: Integer
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param OwnerAccountName: <p>所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>所属账号uin</p>
+        # @type OwnerUin: String
+
+        attr_accessor :Id, :RuleId, :RuleName, :Description, :Instruction, :ImageId, :Level, :AffectedLocalImageCount, :FirstFoundTime, :LatestFoundTime, :OwnerAccountName, :OwnerAppId, :OwnerUin
+
+        def initialize(id=nil, ruleid=nil, rulename=nil, description=nil, instruction=nil, imageid=nil, level=nil, affectedlocalimagecount=nil, firstfoundtime=nil, latestfoundtime=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil)
+          @Id = id
+          @RuleId = ruleid
+          @RuleName = rulename
+          @Description = description
+          @Instruction = instruction
+          @ImageId = imageid
+          @Level = level
+          @AffectedLocalImageCount = affectedlocalimagecount
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @RuleId = params['RuleId']
+          @RuleName = params['RuleName']
+          @Description = params['Description']
+          @Instruction = params['Instruction']
+          @ImageId = params['ImageId']
+          @Level = params['Level']
+          @AffectedLocalImageCount = params['AffectedLocalImageCount']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+        end
+      end
+
+      # 镜像层信息
+      class LocalImageLayer < TencentCloud::Common::AbstractModel
+        # @param LayerIndex: <p>镜像层序号</p>
+        # @type LayerIndex: Integer
+        # @param LayerId: <p>镜像层id</p>
+        # @type LayerId: String
+        # @param LayerCmd: <p>镜像层命令行</p>
+        # @type LayerCmd: String
+        # @param Size: <p>镜像层大小</p>
+        # @type Size: Integer
+        # @param LayerCreateTime: <p>镜像层创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LayerCreateTime: String
+
+        attr_accessor :LayerIndex, :LayerId, :LayerCmd, :Size, :LayerCreateTime
+
+        def initialize(layerindex=nil, layerid=nil, layercmd=nil, size=nil, layercreatetime=nil)
+          @LayerIndex = layerindex
+          @LayerId = layerid
+          @LayerCmd = layercmd
+          @Size = size
+          @LayerCreateTime = layercreatetime
+        end
+
+        def deserialize(params)
+          @LayerIndex = params['LayerIndex']
+          @LayerId = params['LayerId']
+          @LayerCmd = params['LayerCmd']
+          @Size = params['Size']
+          @LayerCreateTime = params['LayerCreateTime']
+        end
+      end
+
+      # 本地镜像列表项
+      class LocalImageListItem < TencentCloud::Common::AbstractModel
+        # @param AppID: <p>所属账号 appid。</p>
+        # @type AppID: Integer
+        # @param ImageId: <p>镜像 ID。</p>
+        # @type ImageId: String
+        # @param ImageName: <p>镜像名。</p>
+        # @type ImageName: String
+        # @param ImageVersion: <p>镜像版本（tag），从 image_name 按 : 解析取最后一段。</p>
+        # @type ImageVersion: String
+        # @param ContainerCount: <p>关联容器数。</p>
+        # @type ContainerCount: Integer
+        # @param HostCount: <p>关联主机数。</p>
+        # @type HostCount: Integer
+        # @param UpdateTime: <p>最近同步时间</p>
+        # @type UpdateTime: String
+        # @param NickName: <p>所属账号昵称。</p>
+        # @type NickName: String
+        # @param ImageSize: <p>镜像大小</p><p>单位：字节</p>
+        # @type ImageSize: Integer
+
+        attr_accessor :AppID, :ImageId, :ImageName, :ImageVersion, :ContainerCount, :HostCount, :UpdateTime, :NickName, :ImageSize
+
+        def initialize(appid=nil, imageid=nil, imagename=nil, imageversion=nil, containercount=nil, hostcount=nil, updatetime=nil, nickname=nil, imagesize=nil)
+          @AppID = appid
+          @ImageId = imageid
+          @ImageName = imagename
+          @ImageVersion = imageversion
+          @ContainerCount = containercount
+          @HostCount = hostcount
+          @UpdateTime = updatetime
+          @NickName = nickname
+          @ImageSize = imagesize
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @ImageId = params['ImageId']
+          @ImageName = params['ImageName']
+          @ImageVersion = params['ImageVersion']
+          @ContainerCount = params['ContainerCount']
+          @HostCount = params['HostCount']
+          @UpdateTime = params['UpdateTime']
+          @NickName = params['NickName']
+          @ImageSize = params['ImageSize']
+        end
+      end
+
+      # 本地镜像扫描子任务信息
+      class LocalImageScanSubTaskInfo < TencentCloud::Common::AbstractModel
+        # @param SubTaskId: <p>任务子id</p>
+        # @type SubTaskId: Integer
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: String
+        # @param ImageName: <p>镜像名</p>
+        # @type ImageName: String
+        # @param ScanStatus: <p>任务状态</p><p>枚举值：</p><ul><li>FINISHED： 扫描完成</li><li>SCANNING： 扫描中</li><li>CANCELLED： 已取消</li><li>SCAN_EXCEPTION： 扫描异常</li></ul>
+        # @type ScanStatus: String
+        # @param FailedReason: <p>失败原因</p>
+        # @type FailedReason: String
+        # @param Solution: <p>解决方案</p>
+        # @type Solution: String
+        # @param OwnerAccountName: <p>定时任务所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>定时任务所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>定时任务所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param IsLatestImage: <p>是否最新镜像</p>
+        # @type IsLatestImage: Boolean
+        # @param ImageRepoAddress: <p>镜像地址</p>
+        # @type ImageRepoAddress: String
+        # @param ImageTag: <p>镜像tag</p>
+        # @type ImageTag: String
+
+        attr_accessor :SubTaskId, :ImageId, :ImageName, :ScanStatus, :FailedReason, :Solution, :OwnerAccountName, :OwnerUin, :OwnerAppId, :IsLatestImage, :ImageRepoAddress, :ImageTag
+
+        def initialize(subtaskid=nil, imageid=nil, imagename=nil, scanstatus=nil, failedreason=nil, solution=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, islatestimage=nil, imagerepoaddress=nil, imagetag=nil)
+          @SubTaskId = subtaskid
+          @ImageId = imageid
+          @ImageName = imagename
+          @ScanStatus = scanstatus
+          @FailedReason = failedreason
+          @Solution = solution
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @IsLatestImage = islatestimage
+          @ImageRepoAddress = imagerepoaddress
+          @ImageTag = imagetag
+        end
+
+        def deserialize(params)
+          @SubTaskId = params['SubTaskId']
+          @ImageId = params['ImageId']
+          @ImageName = params['ImageName']
+          @ScanStatus = params['ScanStatus']
+          @FailedReason = params['FailedReason']
+          @Solution = params['Solution']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @IsLatestImage = params['IsLatestImage']
+          @ImageRepoAddress = params['ImageRepoAddress']
+          @ImageTag = params['ImageTag']
+        end
+      end
+
+      # 本地镜像扫描任务信息
+      class LocalImageScanTaskInfo < TencentCloud::Common::AbstractModel
+        # @param Id: <p>任务id</p>
+        # @type Id: Integer
+        # @param TimedScanConfigId: <p>定时扫描任务id</p>
+        # @type TimedScanConfigId: Integer
+        # @param AutoMatchMode: <p>自动匹配模式</p><p>枚举值：</p><ul><li>BY_CLUSTER： 按集群选择</li><li>LATEST_VERSION： 仅扫描最新版本镜像</li><li>LOCAL_IMAGE： 本地镜像</li></ul>
+        # @type AutoMatchMode: Array
+        # @param ScopeMode: <p>扫描资产模式</p><p>枚举值：</p><ul><li>ALL： 全部</li><li>MANUAL： 手动选择</li><li>AUTO_MATCH： 自动匹配</li></ul>
+        # @type ScopeMode: String
+        # @param TriggerType: <p>任务触发类型</p><p>枚举值：</p><ul><li>TIMED： 定时任务</li><li>MANUAL： 手动触发</li></ul>
+        # @type TriggerType: String
+        # @param ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        # @type ScanType: Array
+        # @param ImageIds: <p>扫描的镜像id</p>
+        # @type ImageIds: Array
+        # @param Status: <p>任务状态</p><p>枚举值：</p><ul><li>RUNNING： 执行中</li><li>SUCCESS： 任务成功</li><li>TIMEOUT： 任务超时</li><li>FAILED： 任务失败</li><li>CANCELLED： 已取消</li></ul>
+        # @type Status: String
+        # @param OwnerAccountName: <p>定时任务所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>定时任务所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>定时任务所属账号uin</p>
+        # @type OwnerUin: String
+        # @param ScanImageCount: <p>扫描镜像数</p>
+        # @type ScanImageCount: Integer
+        # @param SuccessImageCount: <p>扫描成功镜像数</p>
+        # @type SuccessImageCount: Integer
+        # @param FailureImageCount: <p>扫描失败镜像数</p>
+        # @type FailureImageCount: Integer
+        # @param IgnoredImageCount: <p>任务忽略的镜像数</p>
+        # @type IgnoredImageCount: Integer
+        # @param CancelledImageCount: <p>任务被取消镜像数</p>
+        # @type CancelledImageCount: Integer
+        # @param ScanStartTime: <p>扫描启动时间</p><p>参数格式：hh:mm</p>
+        # @type ScanStartTime: String
+        # @param ScanEndTime: <p>扫描停止时间</p><p>参数格式：hh:mm</p>
+        # @type ScanEndTime: String
+        # @param Timeout: <p>超时时间，单位秒</p>
+        # @type Timeout: Integer
+        # @param CancelReason: <p>任务取消原因</p>
+        # @type CancelReason: String
+        # @param Name: <p>任务名</p>
+        # @type Name: String
+        # @param Schedule: <p>扫描任务调度配置</p>
+        # @type Schedule: :class:`Tencentcloud::Csip.v20221121.models.ImageScanScheduleConfig`
+        # @param Target: <p>扫描任务目标</p>
+        # @type Target: :class:`Tencentcloud::Csip.v20221121.models.ImageScanAssetTarget`
+        # @param Filter: <p>扫描任务过滤配置</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.ImageScanRegistryFilter`
+
+        attr_accessor :Id, :TimedScanConfigId, :AutoMatchMode, :ScopeMode, :TriggerType, :ScanType, :ImageIds, :Status, :OwnerAccountName, :OwnerAppId, :OwnerUin, :ScanImageCount, :SuccessImageCount, :FailureImageCount, :IgnoredImageCount, :CancelledImageCount, :ScanStartTime, :ScanEndTime, :Timeout, :CancelReason, :Name, :Schedule, :Target, :Filter
+
+        def initialize(id=nil, timedscanconfigid=nil, automatchmode=nil, scopemode=nil, triggertype=nil, scantype=nil, imageids=nil, status=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, scanimagecount=nil, successimagecount=nil, failureimagecount=nil, ignoredimagecount=nil, cancelledimagecount=nil, scanstarttime=nil, scanendtime=nil, timeout=nil, cancelreason=nil, name=nil, schedule=nil, target=nil, filter=nil)
+          @Id = id
+          @TimedScanConfigId = timedscanconfigid
+          @AutoMatchMode = automatchmode
+          @ScopeMode = scopemode
+          @TriggerType = triggertype
+          @ScanType = scantype
+          @ImageIds = imageids
+          @Status = status
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+          @ScanImageCount = scanimagecount
+          @SuccessImageCount = successimagecount
+          @FailureImageCount = failureimagecount
+          @IgnoredImageCount = ignoredimagecount
+          @CancelledImageCount = cancelledimagecount
+          @ScanStartTime = scanstarttime
+          @ScanEndTime = scanendtime
+          @Timeout = timeout
+          @CancelReason = cancelreason
+          @Name = name
+          @Schedule = schedule
+          @Target = target
+          @Filter = filter
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @TimedScanConfigId = params['TimedScanConfigId']
+          @AutoMatchMode = params['AutoMatchMode']
+          @ScopeMode = params['ScopeMode']
+          @TriggerType = params['TriggerType']
+          @ScanType = params['ScanType']
+          @ImageIds = params['ImageIds']
+          @Status = params['Status']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+          @ScanImageCount = params['ScanImageCount']
+          @SuccessImageCount = params['SuccessImageCount']
+          @FailureImageCount = params['FailureImageCount']
+          @IgnoredImageCount = params['IgnoredImageCount']
+          @CancelledImageCount = params['CancelledImageCount']
+          @ScanStartTime = params['ScanStartTime']
+          @ScanEndTime = params['ScanEndTime']
+          @Timeout = params['Timeout']
+          @CancelReason = params['CancelReason']
+          @Name = params['Name']
+          unless params['Schedule'].nil?
+            @Schedule = ImageScanScheduleConfig.new
+            @Schedule.deserialize(params['Schedule'])
+          end
+          unless params['Target'].nil?
+            @Target = ImageScanAssetTarget.new
+            @Target.deserialize(params['Target'])
+          end
+          unless params['Filter'].nil?
+            @Filter = ImageScanRegistryFilter.new
+            @Filter.deserialize(params['Filter'])
+          end
+        end
+      end
+
+      # 本地镜像敏感文件信息
+      class LocalImageSensitiveFile < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param Category: <p>类别</p>
+        # @type Category: Array
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param FilePath: <p>文件路径</p>
+        # @type FilePath: String
+        # @param FileName: <p>文件名</p>
+        # @type FileName: String
+        # @param AffectedLocalImageCount: <p>影响本地镜像数</p>
+        # @type AffectedLocalImageCount: Integer
+        # @param FileMd5: <p>风险文件md5</p>
+        # @type FileMd5: String
+        # @param SecretFileAggId: <p>风险文件聚合id</p>
+        # @type SecretFileAggId: String
+
+        attr_accessor :Id, :Category, :Level, :FirstFoundTime, :LatestFoundTime, :FilePath, :FileName, :AffectedLocalImageCount, :FileMd5, :SecretFileAggId
+
+        def initialize(id=nil, category=nil, level=nil, firstfoundtime=nil, latestfoundtime=nil, filepath=nil, filename=nil, affectedlocalimagecount=nil, filemd5=nil, secretfileaggid=nil)
+          @Id = id
+          @Category = category
+          @Level = level
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @FilePath = filepath
+          @FileName = filename
+          @AffectedLocalImageCount = affectedlocalimagecount
+          @FileMd5 = filemd5
+          @SecretFileAggId = secretfileaggid
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Category = params['Category']
+          @Level = params['Level']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          @FilePath = params['FilePath']
+          @FileName = params['FileName']
+          @AffectedLocalImageCount = params['AffectedLocalImageCount']
+          @FileMd5 = params['FileMd5']
+          @SecretFileAggId = params['SecretFileAggId']
+        end
+      end
+
+      # 本地镜像敏感文件信息详情
+      class LocalImageSensitiveFileDetail < TencentCloud::Common::AbstractModel
+        # @param Id: <p>镜像Id</p>
+        # @type Id: Integer
+        # @param FilePath: <p>敏感文件路径</p>
+        # @type FilePath: String
+        # @param FileName: <p>敏感文件名</p>
+        # @type FileName: String
+        # @param FileMd5: <p>敏感文件md5</p>
+        # @type FileMd5: String
+        # @param Category: <p>命中规则分类</p>
+        # @type Category: Array
+        # @param Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        # @type Level: String
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param MatchDetails: <p>敏感文件命中详情</p>
+        # @type MatchDetails: Array
+        # @param SecretFileAggId: <p>敏感文件聚合id</p>
+        # @type SecretFileAggId: String
+        # @param AffectedLocalImageCount: <p>影响本地镜像数</p>
+        # @type AffectedLocalImageCount: Integer
+
+        attr_accessor :Id, :FilePath, :FileName, :FileMd5, :Category, :Level, :FirstFoundTime, :LatestFoundTime, :MatchDetails, :SecretFileAggId, :AffectedLocalImageCount
+
+        def initialize(id=nil, filepath=nil, filename=nil, filemd5=nil, category=nil, level=nil, firstfoundtime=nil, latestfoundtime=nil, matchdetails=nil, secretfileaggid=nil, affectedlocalimagecount=nil)
+          @Id = id
+          @FilePath = filepath
+          @FileName = filename
+          @FileMd5 = filemd5
+          @Category = category
+          @Level = level
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @MatchDetails = matchdetails
+          @SecretFileAggId = secretfileaggid
+          @AffectedLocalImageCount = affectedlocalimagecount
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @FilePath = params['FilePath']
+          @FileName = params['FileName']
+          @FileMd5 = params['FileMd5']
+          @Category = params['Category']
+          @Level = params['Level']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          unless params['MatchDetails'].nil?
+            @MatchDetails = []
+            params['MatchDetails'].each do |i|
+              imagesensitivefilematchdetail_tmp = ImageSensitiveFileMatchDetail.new
+              imagesensitivefilematchdetail_tmp.deserialize(i)
+              @MatchDetails << imagesensitivefilematchdetail_tmp
+            end
+          end
+          @SecretFileAggId = params['SecretFileAggId']
+          @AffectedLocalImageCount = params['AffectedLocalImageCount']
+        end
+      end
+
+      # 本地镜像周期扫描任务信息
+      class LocalImageTimedScanTaskInfo < TencentCloud::Common::AbstractModel
+        # @param Id: <p>任务id</p>
+        # @type Id: Integer
+        # @param Name: <p>任务名</p>
+        # @type Name: String
+        # @param Enable: <p>是否启用</p>
+        # @type Enable: Boolean
+        # @param ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        # @type ScanType: Array
+        # @param Schedule: <p>定时任务调度配置</p>
+        # @type Schedule: :class:`Tencentcloud::Csip.v20221121.models.ImageScanScheduleConfig`
+        # @param Target: <p>扫描目标镜像过滤配置</p>
+        # @type Target: :class:`Tencentcloud::Csip.v20221121.models.ImageScanAssetTarget`
+        # @param Filter: <p>镜像过滤配置</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.ImageScanRegistryFilter`
+        # @param Timeout: <p>超时时间，单位秒</p>
+        # @type Timeout: Integer
+        # @param LastScanTime: <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LastScanTime: String
+        # @param OwnerAccountName: <p>定时任务所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerAppId: <p>定时任务所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param OwnerUin: <p>定时任务所属账号uin</p>
+        # @type OwnerUin: String
+        # @param CreateTime: <p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type CreateTime: String
+        # @param UpdateTime: <p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type UpdateTime: String
+
+        attr_accessor :Id, :Name, :Enable, :ScanType, :Schedule, :Target, :Filter, :Timeout, :LastScanTime, :OwnerAccountName, :OwnerAppId, :OwnerUin, :CreateTime, :UpdateTime
+
+        def initialize(id=nil, name=nil, enable=nil, scantype=nil, schedule=nil, target=nil, filter=nil, timeout=nil, lastscantime=nil, owneraccountname=nil, ownerappid=nil, owneruin=nil, createtime=nil, updatetime=nil)
+          @Id = id
+          @Name = name
+          @Enable = enable
+          @ScanType = scantype
+          @Schedule = schedule
+          @Target = target
+          @Filter = filter
+          @Timeout = timeout
+          @LastScanTime = lastscantime
+          @OwnerAccountName = owneraccountname
+          @OwnerAppId = ownerappid
+          @OwnerUin = owneruin
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @Name = params['Name']
+          @Enable = params['Enable']
+          @ScanType = params['ScanType']
+          unless params['Schedule'].nil?
+            @Schedule = ImageScanScheduleConfig.new
+            @Schedule.deserialize(params['Schedule'])
+          end
+          unless params['Target'].nil?
+            @Target = ImageScanAssetTarget.new
+            @Target.deserialize(params['Target'])
+          end
+          unless params['Filter'].nil?
+            @Filter = ImageScanRegistryFilter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Timeout = params['Timeout']
+          @LastScanTime = params['LastScanTime']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerAppId = params['OwnerAppId']
+          @OwnerUin = params['OwnerUin']
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 镜像病毒信息
+      class LocalImageVirus < TencentCloud::Common::AbstractModel
+        # @param Path: <p>木马路径</p>
+        # @type Path: String
+        # @param RiskLevel: <p>风险级别</p>
+        # @type RiskLevel: String
+        # @param Category: <p>类别</p>
+        # @type Category: String
+        # @param VirusName: <p>木马名</p>
+        # @type VirusName: String
+        # @param Tags: <p>木马Tag</p>
+        # @type Tags: String
+        # @param FileType: <p>文件类型</p>
+        # @type FileType: String
+        # @param FileName: <p>文件名</p>
+        # @type FileName: String
+        # @param FileMd5: <p>文件md5</p>
+        # @type FileMd5: String
+        # @param FileSize: <p>文件大小</p>
+        # @type FileSize: Integer
+        # @param FirstDetectedTime: <p>首次检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstDetectedTime: String
+        # @param LatestDetectedTime: <p>最后检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestDetectedTime: String
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: String
+        # @param OwnerAccountName: <p>所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param CheckPlatform: <p>检出平台</p>
+        # @type CheckPlatform: String
+        # @param Id: <p>木马记录id</p>
+        # @type Id: Integer
+        # @param Suggestion: <p>木马处置建议</p>
+        # @type Suggestion: String
+        # @param Description: <p>木马描述</p>
+        # @type Description: String
+        # @param VirusType: <p>木马类型</p>
+        # @type VirusType: String
+        # @param AffectedLocalImageCount: <p>影响本地镜像数</p>
+        # @type AffectedLocalImageCount: Integer
+
+        attr_accessor :Path, :RiskLevel, :Category, :VirusName, :Tags, :FileType, :FileName, :FileMd5, :FileSize, :FirstDetectedTime, :LatestDetectedTime, :ImageId, :OwnerAccountName, :OwnerUin, :OwnerAppId, :CheckPlatform, :Id, :Suggestion, :Description, :VirusType, :AffectedLocalImageCount
+
+        def initialize(path=nil, risklevel=nil, category=nil, virusname=nil, tags=nil, filetype=nil, filename=nil, filemd5=nil, filesize=nil, firstdetectedtime=nil, latestdetectedtime=nil, imageid=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, checkplatform=nil, id=nil, suggestion=nil, description=nil, virustype=nil, affectedlocalimagecount=nil)
+          @Path = path
+          @RiskLevel = risklevel
+          @Category = category
+          @VirusName = virusname
+          @Tags = tags
+          @FileType = filetype
+          @FileName = filename
+          @FileMd5 = filemd5
+          @FileSize = filesize
+          @FirstDetectedTime = firstdetectedtime
+          @LatestDetectedTime = latestdetectedtime
+          @ImageId = imageid
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @CheckPlatform = checkplatform
+          @Id = id
+          @Suggestion = suggestion
+          @Description = description
+          @VirusType = virustype
+          @AffectedLocalImageCount = affectedlocalimagecount
+        end
+
+        def deserialize(params)
+          @Path = params['Path']
+          @RiskLevel = params['RiskLevel']
+          @Category = params['Category']
+          @VirusName = params['VirusName']
+          @Tags = params['Tags']
+          @FileType = params['FileType']
+          @FileName = params['FileName']
+          @FileMd5 = params['FileMd5']
+          @FileSize = params['FileSize']
+          @FirstDetectedTime = params['FirstDetectedTime']
+          @LatestDetectedTime = params['LatestDetectedTime']
+          @ImageId = params['ImageId']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @CheckPlatform = params['CheckPlatform']
+          @Id = params['Id']
+          @Suggestion = params['Suggestion']
+          @Description = params['Description']
+          @VirusType = params['VirusType']
+          @AffectedLocalImageCount = params['AffectedLocalImageCount']
+        end
+      end
+
+      # 本地镜像漏洞信息
+      class LocalImageVul < TencentCloud::Common::AbstractModel
+        # @param OwnerAccountName: <p>所有者账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>所有者账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>所有者账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param ID: <p>记录id</p>
+        # @type ID: Integer
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param VulInfo: <p>漏洞详情</p>
+        # @type VulInfo: :class:`Tencentcloud::Csip.v20221121.models.ImageVulBaseInfo`
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: String
+
+        attr_accessor :OwnerAccountName, :OwnerUin, :OwnerAppId, :ID, :FirstFoundTime, :LatestFoundTime, :VulInfo, :ImageId
+
+        def initialize(owneraccountname=nil, owneruin=nil, ownerappid=nil, id=nil, firstfoundtime=nil, latestfoundtime=nil, vulinfo=nil, imageid=nil)
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @ID = id
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @VulInfo = vulinfo
+          @ImageId = imageid
+        end
+
+        def deserialize(params)
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @ID = params['ID']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          unless params['VulInfo'].nil?
+            @VulInfo = ImageVulBaseInfo.new
+            @VulInfo.deserialize(params['VulInfo'])
+          end
+          @ImageId = params['ImageId']
+        end
+      end
+
+      # 镜像漏洞信息
+      class LocalImageVulSummary < TencentCloud::Common::AbstractModel
+        # @param OwnerAccountName: <p>所有者账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>所有者账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>所有者账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type FirstFoundTime: String
+        # @param LatestFoundTime: <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        # @type LatestFoundTime: String
+        # @param VulInfo: <p>漏洞信息</p>
+        # @type VulInfo: :class:`Tencentcloud::Csip.v20221121.models.ImageVulBaseInfo`
+        # @param ID: <p>记录id</p>
+        # @type ID: Integer
+        # @param AffectedLocalImageCount: <p>影响本地镜像数</p>
+        # @type AffectedLocalImageCount: Integer
+
+        attr_accessor :OwnerAccountName, :OwnerUin, :OwnerAppId, :FirstFoundTime, :LatestFoundTime, :VulInfo, :ID, :AffectedLocalImageCount
+
+        def initialize(owneraccountname=nil, owneruin=nil, ownerappid=nil, firstfoundtime=nil, latestfoundtime=nil, vulinfo=nil, id=nil, affectedlocalimagecount=nil)
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @FirstFoundTime = firstfoundtime
+          @LatestFoundTime = latestfoundtime
+          @VulInfo = vulinfo
+          @ID = id
+          @AffectedLocalImageCount = affectedlocalimagecount
+        end
+
+        def deserialize(params)
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @FirstFoundTime = params['FirstFoundTime']
+          @LatestFoundTime = params['LatestFoundTime']
+          unless params['VulInfo'].nil?
+            @VulInfo = ImageVulBaseInfo.new
+            @VulInfo.deserialize(params['VulInfo'])
+          end
+          @ID = params['ID']
+          @AffectedLocalImageCount = params['AffectedLocalImageCount']
+        end
+      end
+
+      # 本地镜像定时任务预览镜像信息
+      class LocalTimedScanTaskPreviewInfo < TencentCloud::Common::AbstractModel
+        # @param Id: <p>预览数据id</p>
+        # @type Id: Integer
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: String
+        # @param ImageName: <p>镜像名</p>
+        # @type ImageName: String
+        # @param OwnerAccountName: <p>定时任务所属账号名</p>
+        # @type OwnerAccountName: String
+        # @param OwnerUin: <p>定时任务所属账号uin</p>
+        # @type OwnerUin: String
+        # @param OwnerAppId: <p>定时任务所属账号appid</p>
+        # @type OwnerAppId: Integer
+        # @param IsLatestImage: <p>是否最新镜像</p>
+        # @type IsLatestImage: Boolean
+        # @param ImageRepoAddress: <p>镜像地址</p>
+        # @type ImageRepoAddress: String
+        # @param ImageTag: <p>镜像tag</p>
+        # @type ImageTag: String
+
+        attr_accessor :Id, :ImageId, :ImageName, :OwnerAccountName, :OwnerUin, :OwnerAppId, :IsLatestImage, :ImageRepoAddress, :ImageTag
+
+        def initialize(id=nil, imageid=nil, imagename=nil, owneraccountname=nil, owneruin=nil, ownerappid=nil, islatestimage=nil, imagerepoaddress=nil, imagetag=nil)
+          @Id = id
+          @ImageId = imageid
+          @ImageName = imagename
+          @OwnerAccountName = owneraccountname
+          @OwnerUin = owneruin
+          @OwnerAppId = ownerappid
+          @IsLatestImage = islatestimage
+          @ImageRepoAddress = imagerepoaddress
+          @ImageTag = imagetag
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @ImageId = params['ImageId']
+          @ImageName = params['ImageName']
+          @OwnerAccountName = params['OwnerAccountName']
+          @OwnerUin = params['OwnerUin']
+          @OwnerAppId = params['OwnerAppId']
+          @IsLatestImage = params['IsLatestImage']
+          @ImageRepoAddress = params['ImageRepoAddress']
+          @ImageTag = params['ImageTag']
         end
       end
 
@@ -68474,6 +74818,98 @@ module TencentCloud
         end
       end
 
+      # ModifyImageBuildRiskWhitelist请求参数结构体
+      class ModifyImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Scope: <p>白名单生效范围</p>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+        # @param Name: <p>白名单名称</p>
+        # @type Name: String
+
+        attr_accessor :RuleId, :MemberId, :Scope, :Remark, :Status, :Name
+
+        def initialize(ruleid=nil, memberid=nil, scope=nil, remark=nil, status=nil, name=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+          @Name = name
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyImageBuildRiskWhitelist返回参数结构体
+      class ModifyImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyImageCICDAccessToken请求参数结构体
+      class ModifyImageCICDAccessTokenRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>镜像仓库id</p>
+        # @type Id: Integer
+        # @param Period: <p>扫描结果存储时长</p>
+        # @type Period: Integer
+
+        attr_accessor :MemberId, :Id, :Period
+
+        def initialize(memberid=nil, id=nil, period=nil)
+          @MemberId = memberid
+          @Id = id
+          @Period = period
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          @Period = params['Period']
+        end
+      end
+
+      # ModifyImageCICDAccessToken返回参数结构体
+      class ModifyImageCICDAccessTokenResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyImageRegistry请求参数结构体
       class ModifyImageRegistryRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: <p>集团账号的成员id</p>
@@ -68650,6 +75086,58 @@ module TencentCloud
         end
       end
 
+      # ModifyImageSensitiveFileWhitelist请求参数结构体
+      class ModifyImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Scope: <p>白名单生效范围</p>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+        # @param Name: <p>白名单名称</p>
+        # @type Name: String
+
+        attr_accessor :RuleId, :MemberId, :Scope, :Remark, :Status, :Name
+
+        def initialize(ruleid=nil, memberid=nil, scope=nil, remark=nil, status=nil, name=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+          @Name = name
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyImageSensitiveFileWhitelist返回参数结构体
+      class ModifyImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyImageSensitiveWhitelist请求参数结构体
       class ModifyImageSensitiveWhitelistRequest < TencentCloud::Common::AbstractModel
         # @param RuleId: <p>敏感信息白名单id</p>
@@ -68808,6 +75296,299 @@ module TencentCloud
 
       # ModifyImageVulWhitelist返回参数结构体
       class ModifyImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLocalImageBuildRiskWhitelist请求参数结构体
+      class ModifyLocalImageBuildRiskWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Scope: <p>白名单生效范围</p>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+        # @param Name: <p>白名单名称</p>
+        # @type Name: String
+
+        attr_accessor :RuleId, :MemberId, :Scope, :Remark, :Status, :Name
+
+        def initialize(ruleid=nil, memberid=nil, scope=nil, remark=nil, status=nil, name=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+          @Name = name
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyLocalImageBuildRiskWhitelist返回参数结构体
+      class ModifyLocalImageBuildRiskWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLocalImageSensitiveFileWhitelist请求参数结构体
+      class ModifyLocalImageSensitiveFileWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Scope: <p>白名单生效范围</p>
+        # @type Scope: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+        # @param Name: <p>白名单名称</p>
+        # @type Name: String
+
+        attr_accessor :RuleId, :MemberId, :Scope, :Remark, :Status, :Name
+
+        def initialize(ruleid=nil, memberid=nil, scope=nil, remark=nil, status=nil, name=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Scope = scope
+          @Remark = remark
+          @Status = status
+          @Name = name
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Scope = params['Scope']
+          @Remark = params['Remark']
+          @Status = params['Status']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyLocalImageSensitiveFileWhitelist返回参数结构体
+      class ModifyLocalImageSensitiveFileWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLocalImageTimedScanTaskConfig请求参数结构体
+      class ModifyLocalImageTimedScanTaskConfigRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Id: <p>任务id</p>
+        # @type Id: Integer
+        # @param Name: <p>任务名</p>
+        # @type Name: String
+        # @param Enable: <p>是否启用</p>
+        # @type Enable: Boolean
+        # @param ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        # @type ScanType: Array
+        # @param Schedule: <p>定时任务调度配置</p>
+        # @type Schedule: :class:`Tencentcloud::Csip.v20221121.models.ImageScanScheduleConfig`
+        # @param Target: <p>扫描目标镜像过滤配置</p>
+        # @type Target: :class:`Tencentcloud::Csip.v20221121.models.ImageScanAssetTarget`
+        # @param Filter: <p>镜像过滤配置</p>
+        # @type Filter: :class:`Tencentcloud::Csip.v20221121.models.ImageScanRegistryFilter`
+        # @param Timeout: <p>超时时间，单位秒</p>
+        # @type Timeout: Integer
+
+        attr_accessor :MemberId, :Id, :Name, :Enable, :ScanType, :Schedule, :Target, :Filter, :Timeout
+
+        def initialize(memberid=nil, id=nil, name=nil, enable=nil, scantype=nil, schedule=nil, target=nil, filter=nil, timeout=nil)
+          @MemberId = memberid
+          @Id = id
+          @Name = name
+          @Enable = enable
+          @ScanType = scantype
+          @Schedule = schedule
+          @Target = target
+          @Filter = filter
+          @Timeout = timeout
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @Id = params['Id']
+          @Name = params['Name']
+          @Enable = params['Enable']
+          @ScanType = params['ScanType']
+          unless params['Schedule'].nil?
+            @Schedule = ImageScanScheduleConfig.new
+            @Schedule.deserialize(params['Schedule'])
+          end
+          unless params['Target'].nil?
+            @Target = ImageScanAssetTarget.new
+            @Target.deserialize(params['Target'])
+          end
+          unless params['Filter'].nil?
+            @Filter = ImageScanRegistryFilter.new
+            @Filter.deserialize(params['Filter'])
+          end
+          @Timeout = params['Timeout']
+        end
+      end
+
+      # ModifyLocalImageTimedScanTaskConfig返回参数结构体
+      class ModifyLocalImageTimedScanTaskConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLocalImageVirusWhitelist请求参数结构体
+      class ModifyLocalImageVirusWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>木马白名单id</p>
+        # @type RuleId: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param Md5List: <p>木马白名单md5</p>
+        # @type Md5List: Array
+        # @param Scope: <p>白名单生效范围</p>
+        # @type Scope: Integer
+        # @param ImageIds: <p>生效白名单的镜像id列表</p>
+        # @type ImageIds: Array
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+        # @param Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        # @type Status: Integer
+        # @param Name: <p>白名单名称</p>
+        # @type Name: String
+
+        attr_accessor :RuleId, :MemberId, :Md5List, :Scope, :ImageIds, :Remark, :Status, :Name
+
+        def initialize(ruleid=nil, memberid=nil, md5list=nil, scope=nil, imageids=nil, remark=nil, status=nil, name=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @Md5List = md5list
+          @Scope = scope
+          @ImageIds = imageids
+          @Remark = remark
+          @Status = status
+          @Name = name
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @Md5List = params['Md5List']
+          @Scope = params['Scope']
+          @ImageIds = params['ImageIds']
+          @Remark = params['Remark']
+          @Status = params['Status']
+          @Name = params['Name']
+        end
+      end
+
+      # ModifyLocalImageVirusWhitelist返回参数结构体
+      class ModifyLocalImageVirusWhitelistResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLocalImageVulWhitelist请求参数结构体
+      class ModifyLocalImageVulWhitelistRequest < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>漏洞白名单id</p>
+        # @type RuleId: Integer
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param PocId: <p>漏洞id</p>
+        # @type PocId: String
+        # @param ImageIds: <p>镜像id</p>
+        # @type ImageIds: Array
+        # @param Scope: <p>生效范围</p>
+        # @type Scope: Integer
+        # @param Status: <p>白名单状态</p>
+        # @type Status: Integer
+        # @param Remark: <p>备注</p>
+        # @type Remark: String
+
+        attr_accessor :RuleId, :MemberId, :PocId, :ImageIds, :Scope, :Status, :Remark
+
+        def initialize(ruleid=nil, memberid=nil, pocid=nil, imageids=nil, scope=nil, status=nil, remark=nil)
+          @RuleId = ruleid
+          @MemberId = memberid
+          @PocId = pocid
+          @ImageIds = imageids
+          @Scope = scope
+          @Status = status
+          @Remark = remark
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @MemberId = params['MemberId']
+          @PocId = params['PocId']
+          @ImageIds = params['ImageIds']
+          @Scope = params['Scope']
+          @Status = params['Status']
+          @Remark = params['Remark']
+        end
+      end
+
+      # ModifyLocalImageVulWhitelist返回参数结构体
+      class ModifyLocalImageVulWhitelistResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -71055,9 +77836,9 @@ module TencentCloud
 
       # ModifyRiskLoginDetectConfigEDR请求参数结构体
       class ModifyRiskLoginDetectConfigEDRRequest < TencentCloud::Common::AbstractModel
-        # @param OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        # @param OverseasIPEnable: <p>境外IP登录开关：0-关 1-开</p>
         # @type OverseasIPEnable: Integer
-        # @param OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        # @param OverseasIPLevel: <p>境外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
         # @type OverseasIPLevel: Integer
         # @param UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
         # @type UnusualAreaEnable: Integer
@@ -71889,6 +78670,148 @@ module TencentCloud
               scoreruleitem_tmp = ScoreRuleItem.new
               scoreruleitem_tmp.deserialize(i)
               @Rules << scoreruleitem_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # 单模块共享账号编辑项
+      class ModifyShareQuotaModule < TencentCloud::Common::AbstractModel
+        # @param Module: 计费模块
+        # 枚举值：
+        # AKSK：云API异常监测
+        # DNS：DNS威胁监测
+        # SDL：日志分析
+        # DSPM：数据安全态势管理
+        # CSPM：云安全态势管理
+        # CWP：主机安全
+        # IMAGE_SCAN：容器镜像扫描
+        # CONTAINER：容器安全
+        # NET_SCAN：网络漏洞扫描
+        # @type Module: String
+        # @param SharedAppIDList: 该模块最终的共享账号 AppID 列表（全量替换）。
+        # 入参限制：需为组织内成员账号，最多为组织成员数，重复账号自动去重；不可管理账号以 NOT_MANAGED 剔除。账号可以不在本次 MemberId 所选列表内，但必须在订单账号的可管理范围内。传空数组（或省略该字段）表示关闭该模块共享。
+        # @type SharedAppIDList: Array
+
+        attr_accessor :Module, :SharedAppIDList
+
+        def initialize(_module=nil, sharedappidlist=nil)
+          @Module = _module
+          @SharedAppIDList = sharedappidlist
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @SharedAppIDList = params['SharedAppIDList']
+        end
+      end
+
+      # 单模块处理结果
+      class ModifyShareQuotaModuleResult < TencentCloud::Common::AbstractModel
+        # @param Module: 计费模块
+        # 枚举值：
+        # AKSK：云API异常监测
+        # DNS：DNS威胁监测
+        # SDL：日志分析
+        # DSPM：数据安全态势管理
+        # CSPM：云安全态势管理
+        # CWP：主机安全
+        # IMAGE_SCAN：容器镜像扫描
+        # CONTAINER：容器安全
+        # NET_SCAN：网络漏洞扫描
+        # @type Module: String
+        # @param Status: 该模块是否写入成功。true 表示成功，false 表示失败，失败原因见 Msg。
+        # @type Status: Boolean
+        # @param Msg: 模块级结果说明。写入成功为 success；传入账号被全部剔除时为 all shared appids skipped；失败时为失败原因（如 no active order）。
+        # @type Msg: String
+        # @param SuccessAppIDList: 该模块实际写入共享的账号 AppID 列表（已剔除冲突账号）。最多为组织成员数，不支持重复；模块失败时为空数组。
+        # @type SuccessAppIDList: Array
+        # @param SkippedAppIDList: 该模块被剔除的账号及原因列表。最多为组织成员数；无剔除时为空数组。
+        # @type SkippedAppIDList: Array
+
+        attr_accessor :Module, :Status, :Msg, :SuccessAppIDList, :SkippedAppIDList
+
+        def initialize(_module=nil, status=nil, msg=nil, successappidlist=nil, skippedappidlist=nil)
+          @Module = _module
+          @Status = status
+          @Msg = msg
+          @SuccessAppIDList = successappidlist
+          @SkippedAppIDList = skippedappidlist
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @Status = params['Status']
+          @Msg = params['Msg']
+          @SuccessAppIDList = params['SuccessAppIDList']
+          unless params['SkippedAppIDList'].nil?
+            @SkippedAppIDList = []
+            params['SkippedAppIDList'].each do |i|
+              skippedappinfo_tmp = SkippedAppInfo.new
+              skippedappinfo_tmp.deserialize(i)
+              @SkippedAppIDList << skippedappinfo_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyShareQuota请求参数结构体
+      class ModifyShareQuotaRequest < TencentCloud::Common::AbstractModel
+        # @param ModuleList: 各计费模块的共享账号编辑项。至少需传入一项，同一模块不可重复传入。
+        # @type ModuleList: Array
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+
+        attr_accessor :ModuleList, :MemberId
+
+        def initialize(modulelist=nil, memberid=nil)
+          @ModuleList = modulelist
+          @MemberId = memberid
+        end
+
+        def deserialize(params)
+          unless params['ModuleList'].nil?
+            @ModuleList = []
+            params['ModuleList'].each do |i|
+              modifysharequotamodule_tmp = ModifyShareQuotaModule.new
+              modifysharequotamodule_tmp.deserialize(i)
+              @ModuleList << modifysharequotamodule_tmp
+            end
+          end
+          @MemberId = params['MemberId']
+        end
+      end
+
+      # ModifyShareQuota返回参数结构体
+      class ModifyShareQuotaResponse < TencentCloud::Common::AbstractModel
+        # @param Result: 请求处理结果。取值：0（请求已被正常处理，含部分账号被剔除或部分模块写入失败），明细见 ModuleResults。
+        # @type Result: Integer
+        # @param Msg: 请求级结果说明。全部模块写入成功时为 success；任一模块失败时为 partial failure: <模块名列表>，模块级明细见 ModuleResults。
+        # @type Msg: String
+        # @param ModuleResults: 各模块处理结果列表，顺序与请求 ModuleList 一致，最多 8 个。
+        # @type ModuleResults: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Result, :Msg, :ModuleResults, :RequestId
+
+        def initialize(result=nil, msg=nil, moduleresults=nil, requestid=nil)
+          @Result = result
+          @Msg = msg
+          @ModuleResults = moduleresults
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Result = params['Result']
+          @Msg = params['Msg']
+          unless params['ModuleResults'].nil?
+            @ModuleResults = []
+            params['ModuleResults'].each do |i|
+              modifysharequotamoduleresult_tmp = ModifyShareQuotaModuleResult.new
+              modifysharequotamoduleresult_tmp.deserialize(i)
+              @ModuleResults << modifysharequotamoduleresult_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -73785,6 +80708,49 @@ module TencentCloud
           @Nick = params['Nick']
           @Uin = params['Uin']
           @Service = params['Service']
+        end
+      end
+
+      # 后付费资源信息
+      class PostPayResourceInfo < TencentCloud::Common::AbstractModel
+        # @param Module: 后付费模块
+        # 枚举值：
+        # COS_AUDIT_POST：对象存储异常检测后付费
+        # SKILL_SCAN_POST：Skill 安全检测后付费
+        # CONTAINER_POST：容器安全弹性扩容后付费
+        # CWP_POST：主机安全弹性扩容后付费
+        # @type Module: String
+        # @param Status: 后付费资源状态
+        # 枚举值：
+        # NOT_OPENED：未开通
+        # NORMAL：正常
+        # ISOLATED：隔离
+        # @type Status: String
+        # @param ResourceId: 后付费资源 ID。未开通时为空字符串。
+        # @type ResourceId: String
+        # @param BeginTime: 资源开始时间。无资源或开始时间为空时返回 1970-01-01T00:00:00Z。
+        # 参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+        # @type BeginTime: String
+        # @param InquireKeys: 该资源当前已开通的计费项，正常与隔离状态均返回；未开通时为空数组。
+        # 后付费购买不限制计费项，是否生效取决于是否包含与预付费配置对应的预期项，可据此判断是否需要变配。
+        # @type InquireKeys: Array
+
+        attr_accessor :Module, :Status, :ResourceId, :BeginTime, :InquireKeys
+
+        def initialize(_module=nil, status=nil, resourceid=nil, begintime=nil, inquirekeys=nil)
+          @Module = _module
+          @Status = status
+          @ResourceId = resourceid
+          @BeginTime = begintime
+          @InquireKeys = inquirekeys
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @Status = params['Status']
+          @ResourceId = params['ResourceId']
+          @BeginTime = params['BeginTime']
+          @InquireKeys = params['InquireKeys']
         end
       end
 
@@ -76926,6 +83892,73 @@ module TencentCloud
         end
       end
 
+      # 账号信息
+      class ShareQuotaAppInfo < TencentCloud::Common::AbstractModel
+        # @param AppID: 账号 AppID。
+        # @type AppID: Integer
+        # @param Uin: 账号 UIN。
+        # @type Uin: String
+        # @param NickName: 账号昵称。多云账号优先返回账号自填的标识名。
+        # @type NickName: String
+        # @param CloudType: 账号所属云类型
+        # 枚举值：
+        # 0：腾讯云
+        # 1：亚马逊云
+        # 2：微软云
+        # 3：谷歌云
+        # 4：阿里云
+        # 5：华为云
+        # @type CloudType: Integer
+
+        attr_accessor :AppID, :Uin, :NickName, :CloudType
+
+        def initialize(appid=nil, uin=nil, nickname=nil, cloudtype=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+          @CloudType = cloudtype
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @CloudType = params['CloudType']
+        end
+      end
+
+      # 计费模块的共享配额信息
+      class ShareQuotaModuleInfo < TencentCloud::Common::AbstractModel
+        # @param Module: <p>计费模块<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描</p>
+        # @type Module: String
+        # @param HasOrder: <p>该模块是否有有效订单。true 表示有有效订单、可共享，false 表示无有效订单、不可共享。</p>
+        # @type HasOrder: Boolean
+        # @param SharedAppIDList: <p>该模块当前已共享的账号 AppID 列表。最多为组织成员数，不支持重复；无有效订单时返回空数组。</p>
+        # @type SharedAppIDList: Array
+        # @param ShareableAppIDList: <p>该模块可共享给目标账号集合的 AppID 列表。最多为组织成员数，已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；操作者无有效订单时返回空数组。</p>
+        # @type ShareableAppIDList: Array
+        # @param NonShareableReason: <p>不能共享原因。仅当目标账号为单个成员时返回，可共享时为空字符串；不可共享时取值与 ModifyShareQuota 接口的剔除原因一致：<br>SELF：目标账号为操作者自身<br>SELF_BOUGHT：目标账号已自行购买该模块配额<br>SHARED_BY_OTHER：目标账号已被其他账号共享该模块配额<br>NO_ORDER：操作者无该模块有效订单<br>目标账号为多个成员时恒为空字符串，可共享账号请通过 ShareableAppIDList 判断。</p>
+        # @type NonShareableReason: String
+
+        attr_accessor :Module, :HasOrder, :SharedAppIDList, :ShareableAppIDList, :NonShareableReason
+
+        def initialize(_module=nil, hasorder=nil, sharedappidlist=nil, shareableappidlist=nil, nonshareablereason=nil)
+          @Module = _module
+          @HasOrder = hasorder
+          @SharedAppIDList = sharedappidlist
+          @ShareableAppIDList = shareableappidlist
+          @NonShareableReason = nonshareablereason
+        end
+
+        def deserialize(params)
+          @Module = params['Module']
+          @HasOrder = params['HasOrder']
+          @SharedAppIDList = params['SharedAppIDList']
+          @ShareableAppIDList = params['ShareableAppIDList']
+          @NonShareableReason = params['NonShareableReason']
+        end
+      end
+
       # Skill 能力标签
       class SkillCapabilityTag < TencentCloud::Common::AbstractModel
         # @param ID: 能力标签标识
@@ -77313,6 +84346,31 @@ module TencentCloud
           @SkillInstallStatus = params['SkillInstallStatus']
           @SkillInstallTime = params['SkillInstallTime']
           @SkillInstallResult = params['SkillInstallResult']
+        end
+      end
+
+      # 被剔除的账号及剔除原因
+      class SkippedAppInfo < TencentCloud::Common::AbstractModel
+        # @param AppID: 账号 AppID。
+        # @type AppID: Integer
+        # @param Reason: 剔除原因
+        # 枚举值：
+        # SELF：共享账号包含操作者自身
+        # NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+        # SELF_BOUGHT：该账号已自行购买本模块配额
+        # SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+        # @type Reason: String
+
+        attr_accessor :AppID, :Reason
+
+        def initialize(appid=nil, reason=nil)
+          @AppID = appid
+          @Reason = reason
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Reason = params['Reason']
         end
       end
 
@@ -77801,6 +84859,46 @@ module TencentCloud
 
       # StopImageRegistryScanTask返回参数结构体
       class StopImageRegistryScanTaskResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # StopLocalImageScanTask请求参数结构体
+      class StopLocalImageScanTaskRequest < TencentCloud::Common::AbstractModel
+        # @param MemberId: <p>集团账号的成员id</p>
+        # @type MemberId: Array
+        # @param ImageId: <p>镜像id</p>
+        # @type ImageId: Array
+        # @param TaskId: <p>扫描任务id</p>
+        # @type TaskId: Integer
+
+        attr_accessor :MemberId, :ImageId, :TaskId
+
+        def initialize(memberid=nil, imageid=nil, taskid=nil)
+          @MemberId = memberid
+          @ImageId = imageid
+          @TaskId = taskid
+        end
+
+        def deserialize(params)
+          @MemberId = params['MemberId']
+          @ImageId = params['ImageId']
+          @TaskId = params['TaskId']
+        end
+      end
+
+      # StopLocalImageScanTask返回参数结构体
+      class StopLocalImageScanTaskResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
@@ -80879,6 +87977,94 @@ module TencentCloud
         end
       end
 
+      # 账号的容器镜像扫描配额信息
+      class UserImageScanInfo < TencentCloud::Common::AbstractModel
+        # @param AppID: 账号 AppID。
+        # @type AppID: Integer
+        # @param Uin: 账号 UIN。账号不在集团成员中时为空字符串。
+        # @type Uin: String
+        # @param NickName: 账号昵称。账号不在集团成员中时为空字符串。
+        # @type NickName: String
+        # @param ImageScanNum: 所属订单的容器镜像扫描配额，单位：次。正式订单为购买量，试用订单为试用发放量。无配额时为 0。
+        # @type ImageScanNum: Integer
+        # @param UsedCount: 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置。无配额时为 0。
+        # @type UsedCount: Integer
+        # @param TrialStatus: 所属订单是否为试用订单
+        # 枚举值：
+        # 0：非试用（正式、隔离订单或无订单）
+        # 1：试用中
+        # 试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号。
+        # @type TrialStatus: Integer
+        # @param IsShared: 是否被其他账号共享容器镜像扫描配额
+        # 枚举值：
+        # 1：被共享
+        # 2：未被共享
+        # 账号已自行购买时恒为 2。
+        # @type IsShared: Integer
+        # @param IsSelfBuy: 是否自行购买容器镜像扫描配额（包含正式、隔离、试用中的订单）
+        # 枚举值：
+        # 1：自行购买
+        # 2：未自行购买
+        # @type IsSelfBuy: Integer
+        # @param ShareFromAppID: 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+        # @type ShareFromAppID: Integer
+        # @param ShareFromNickName: ShareFromAppID 对应账号的昵称。无配额或该账号不在集团成员中时为空字符串。
+        # @type ShareFromNickName: String
+        # @param Role: 账号在集团中的角色
+        # 枚举值：
+        # admin：管理员
+        # delegatedAdmin：委派管理员
+        # member：普通成员
+        # 账号不在集团成员中时为空字符串。
+        # @type Role: String
+        # @param Department: 账号所属部门名称。未设置部门时为空字符串。
+        # @type Department: String
+        # @param CloudType: 账号所属云类型
+        # 枚举值：
+        # 0：腾讯云
+        # 1：亚马逊云
+        # 2：微软云
+        # 3：谷歌云
+        # 4：阿里云
+        # 5：华为云
+        # 6：腾讯私有云
+        # @type CloudType: Integer
+
+        attr_accessor :AppID, :Uin, :NickName, :ImageScanNum, :UsedCount, :TrialStatus, :IsShared, :IsSelfBuy, :ShareFromAppID, :ShareFromNickName, :Role, :Department, :CloudType
+
+        def initialize(appid=nil, uin=nil, nickname=nil, imagescannum=nil, usedcount=nil, trialstatus=nil, isshared=nil, isselfbuy=nil, sharefromappid=nil, sharefromnickname=nil, role=nil, department=nil, cloudtype=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+          @ImageScanNum = imagescannum
+          @UsedCount = usedcount
+          @TrialStatus = trialstatus
+          @IsShared = isshared
+          @IsSelfBuy = isselfbuy
+          @ShareFromAppID = sharefromappid
+          @ShareFromNickName = sharefromnickname
+          @Role = role
+          @Department = department
+          @CloudType = cloudtype
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @ImageScanNum = params['ImageScanNum']
+          @UsedCount = params['UsedCount']
+          @TrialStatus = params['TrialStatus']
+          @IsShared = params['IsShared']
+          @IsSelfBuy = params['IsSelfBuy']
+          @ShareFromAppID = params['ShareFromAppID']
+          @ShareFromNickName = params['ShareFromNickName']
+          @Role = params['Role']
+          @Department = params['Department']
+          @CloudType = params['CloudType']
+        end
+      end
+
       # 用户信息
       class UserItem < TencentCloud::Common::AbstractModel
         # @param AppID: <p>登录用户appid</p>
@@ -80936,6 +88122,82 @@ module TencentCloud
           @ShareFromAppID = params['ShareFromAppID']
           @ShareFromUser = params['ShareFromUser']
           @IsTrialOrder = params['IsTrialOrder']
+        end
+      end
+
+      # 账号的网络风险扫描配额信息
+      class UserNetScanInfo < TencentCloud::Common::AbstractModel
+        # @param AppID: 账号 AppID。
+        # @type AppID: Integer
+        # @param Uin: 账号 UIN。账号不在集团成员中时为空字符串。
+        # @type Uin: String
+        # @param NickName: 账号昵称。账号不在集团成员中时为空字符串。
+        # @type NickName: String
+        # @param NetScanNum: 所属订单的网络风险扫描配额，单位：次。试用订单为试用配额。无配额时为 0。
+        # @type NetScanNum: Integer
+        # @param UsedCount: 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置，包含共享账号的消耗。无配额时为 0。
+        # @type UsedCount: Integer
+        # @param IsShared: 是否被其他账号共享网络风险扫描配额
+        # 枚举值：
+        # 1：被共享
+        # 2：未被共享
+        # 账号已自行购买时恒为 2。
+        # @type IsShared: Integer
+        # @param IsSelfBuy: 是否自行购买网络风险扫描配额（包含正式、隔离、试用中的订单）
+        # 枚举值：
+        # 1：自行购买
+        # 2：未自行购买
+        # @type IsSelfBuy: Integer
+        # @param ShareFromAppID: 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+        # @type ShareFromAppID: Integer
+        # @param Role: 账号在集团中的角色
+        # 枚举值：
+        # admin：管理员
+        # delegatedAdmin：委派管理员
+        # member：普通成员
+        # 账号不在集团成员中时为空字符串。
+        # @type Role: String
+        # @param Department: 账号所属部门名称。未设置部门时为空字符串。
+        # @type Department: String
+        # @param CloudType: 账号所属云类型
+        # 枚举值：
+        # 0：腾讯云
+        # 1：亚马逊云
+        # 2：微软云
+        # 3：谷歌云
+        # 4：阿里云
+        # 5：华为云
+        # 6：腾讯私有云
+        # @type CloudType: Integer
+
+        attr_accessor :AppID, :Uin, :NickName, :NetScanNum, :UsedCount, :IsShared, :IsSelfBuy, :ShareFromAppID, :Role, :Department, :CloudType
+
+        def initialize(appid=nil, uin=nil, nickname=nil, netscannum=nil, usedcount=nil, isshared=nil, isselfbuy=nil, sharefromappid=nil, role=nil, department=nil, cloudtype=nil)
+          @AppID = appid
+          @Uin = uin
+          @NickName = nickname
+          @NetScanNum = netscannum
+          @UsedCount = usedcount
+          @IsShared = isshared
+          @IsSelfBuy = isselfbuy
+          @ShareFromAppID = sharefromappid
+          @Role = role
+          @Department = department
+          @CloudType = cloudtype
+        end
+
+        def deserialize(params)
+          @AppID = params['AppID']
+          @Uin = params['Uin']
+          @NickName = params['NickName']
+          @NetScanNum = params['NetScanNum']
+          @UsedCount = params['UsedCount']
+          @IsShared = params['IsShared']
+          @IsSelfBuy = params['IsSelfBuy']
+          @ShareFromAppID = params['ShareFromAppID']
+          @Role = params['Role']
+          @Department = params['Department']
+          @CloudType = params['CloudType']
         end
       end
 

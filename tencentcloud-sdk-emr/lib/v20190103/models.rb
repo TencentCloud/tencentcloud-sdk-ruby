@@ -7618,6 +7618,8 @@ module TencentCloud
         # @param COSVolumes: <p>cos存储卷列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type COSVolumes: Array
+        # @param ExistingPVCVolumes: <p>已存在的存储卷</p>
+        # @type ExistingPVCVolumes: Array
         # @param VolumeMounts: <p>挂载卷列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VolumeMounts: Array
@@ -7647,9 +7649,9 @@ module TencentCloud
         # @param EnableHistoryServer: <p>开启HistoryServer</p>
         # @type EnableHistoryServer: Boolean
 
-        attr_accessor :DynamicInstanceName, :Namespace, :SupportHA, :CustomImage, :DynamicInstanceGroups, :SupportPV, :CBSVolumes, :CFSVolumes, :COSVolumes, :VolumeMounts, :Labels, :Tolerations, :Envs, :DependServices, :SupportToken, :CFSTurboVolumes, :ImageInfoV2, :GooseFSVolumes, :EnableHistoryServer
+        attr_accessor :DynamicInstanceName, :Namespace, :SupportHA, :CustomImage, :DynamicInstanceGroups, :SupportPV, :CBSVolumes, :CFSVolumes, :COSVolumes, :ExistingPVCVolumes, :VolumeMounts, :Labels, :Tolerations, :Envs, :DependServices, :SupportToken, :CFSTurboVolumes, :ImageInfoV2, :GooseFSVolumes, :EnableHistoryServer
 
-        def initialize(dynamicinstancename=nil, namespace=nil, supportha=nil, customimage=nil, dynamicinstancegroups=nil, supportpv=nil, cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, volumemounts=nil, labels=nil, tolerations=nil, envs=nil, dependservices=nil, supporttoken=nil, cfsturbovolumes=nil, imageinfov2=nil, goosefsvolumes=nil, enablehistoryserver=nil)
+        def initialize(dynamicinstancename=nil, namespace=nil, supportha=nil, customimage=nil, dynamicinstancegroups=nil, supportpv=nil, cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, existingpvcvolumes=nil, volumemounts=nil, labels=nil, tolerations=nil, envs=nil, dependservices=nil, supporttoken=nil, cfsturbovolumes=nil, imageinfov2=nil, goosefsvolumes=nil, enablehistoryserver=nil)
           @DynamicInstanceName = dynamicinstancename
           @Namespace = namespace
           @SupportHA = supportha
@@ -7659,6 +7661,7 @@ module TencentCloud
           @CBSVolumes = cbsvolumes
           @CFSVolumes = cfsvolumes
           @COSVolumes = cosvolumes
+          @ExistingPVCVolumes = existingpvcvolumes
           @VolumeMounts = volumemounts
           @Labels = labels
           @Tolerations = tolerations
@@ -7710,6 +7713,14 @@ module TencentCloud
               cosvolume_tmp = COSVolume.new
               cosvolume_tmp.deserialize(i)
               @COSVolumes << cosvolume_tmp
+            end
+          end
+          unless params['ExistingPVCVolumes'].nil?
+            @ExistingPVCVolumes = []
+            params['ExistingPVCVolumes'].each do |i|
+              existingpvcvolume_tmp = ExistingPVCVolume.new
+              existingpvcvolume_tmp.deserialize(i)
+              @ExistingPVCVolumes << existingpvcvolume_tmp
             end
           end
           unless params['VolumeMounts'].nil?
@@ -7848,10 +7859,14 @@ module TencentCloud
         # @type PreStartCommand: String
         # @param RayStartParams: <p>Ray启动前指令</p>
         # @type RayStartParams: String
+        # @param PodGpuCore: <p>gpu算力</p>
+        # @type PodGpuCore: Integer
+        # @param PodGpuMemory: <p>显存</p>
+        # @type PodGpuMemory: Integer
 
-        attr_accessor :GroupType, :GroupName, :PodCpu, :PodMem, :PodGpuType, :PodGpu, :PodNum, :MinPodNum, :MaxPodNum, :SupportPV, :CBSVolumes, :CFSVolumes, :COSVolumes, :VolumeMounts, :Labels, :Tolerations, :Envs, :SchedulingPolicy, :ResourceLabel, :PodGpuResourceKey, :CFSTurboVolumes, :GooseFSVolumes, :PreStartCommand, :RayStartParams
+        attr_accessor :GroupType, :GroupName, :PodCpu, :PodMem, :PodGpuType, :PodGpu, :PodNum, :MinPodNum, :MaxPodNum, :SupportPV, :CBSVolumes, :CFSVolumes, :COSVolumes, :VolumeMounts, :Labels, :Tolerations, :Envs, :SchedulingPolicy, :ResourceLabel, :PodGpuResourceKey, :CFSTurboVolumes, :GooseFSVolumes, :PreStartCommand, :RayStartParams, :PodGpuCore, :PodGpuMemory
 
-        def initialize(grouptype=nil, groupname=nil, podcpu=nil, podmem=nil, podgputype=nil, podgpu=nil, podnum=nil, minpodnum=nil, maxpodnum=nil, supportpv=nil, cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, volumemounts=nil, labels=nil, tolerations=nil, envs=nil, schedulingpolicy=nil, resourcelabel=nil, podgpuresourcekey=nil, cfsturbovolumes=nil, goosefsvolumes=nil, prestartcommand=nil, raystartparams=nil)
+        def initialize(grouptype=nil, groupname=nil, podcpu=nil, podmem=nil, podgputype=nil, podgpu=nil, podnum=nil, minpodnum=nil, maxpodnum=nil, supportpv=nil, cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, volumemounts=nil, labels=nil, tolerations=nil, envs=nil, schedulingpolicy=nil, resourcelabel=nil, podgpuresourcekey=nil, cfsturbovolumes=nil, goosefsvolumes=nil, prestartcommand=nil, raystartparams=nil, podgpucore=nil, podgpumemory=nil)
           @GroupType = grouptype
           @GroupName = groupname
           @PodCpu = podcpu
@@ -7876,6 +7891,8 @@ module TencentCloud
           @GooseFSVolumes = goosefsvolumes
           @PreStartCommand = prestartcommand
           @RayStartParams = raystartparams
+          @PodGpuCore = podgpucore
+          @PodGpuMemory = podgpumemory
         end
 
         def deserialize(params)
@@ -7966,6 +7983,8 @@ module TencentCloud
           end
           @PreStartCommand = params['PreStartCommand']
           @RayStartParams = params['RayStartParams']
+          @PodGpuCore = params['PodGpuCore']
+          @PodGpuMemory = params['PodGpuMemory']
         end
       end
 
@@ -8007,10 +8026,16 @@ module TencentCloud
         # @type PreStartCommand: String
         # @param RayStartParams: <p>RayStart启动参数</p>
         # @type RayStartParams: String
+        # @param GpuCore: <p>gpu算力</p>
+        # @type GpuCore: Integer
+        # @param GpuMemory: <p>显存</p>
+        # @type GpuMemory: Integer
+        # @param GpuShareScheme: <p>类型</p>
+        # @type GpuShareScheme: String
 
-        attr_accessor :Name, :PodCount, :MinNodes, :MaxNodes, :StorageConfigEnabled, :GroupType, :Cpu, :MemSize, :GpuType, :Gpu, :ResourceLabels, :Env, :Labels, :Tolerations, :Scheduler, :PersistentVolume, :PreStartCommand, :RayStartParams
+        attr_accessor :Name, :PodCount, :MinNodes, :MaxNodes, :StorageConfigEnabled, :GroupType, :Cpu, :MemSize, :GpuType, :Gpu, :ResourceLabels, :Env, :Labels, :Tolerations, :Scheduler, :PersistentVolume, :PreStartCommand, :RayStartParams, :GpuCore, :GpuMemory, :GpuShareScheme
 
-        def initialize(name=nil, podcount=nil, minnodes=nil, maxnodes=nil, storageconfigenabled=nil, grouptype=nil, cpu=nil, memsize=nil, gputype=nil, gpu=nil, resourcelabels=nil, env=nil, labels=nil, tolerations=nil, scheduler=nil, persistentvolume=nil, prestartcommand=nil, raystartparams=nil)
+        def initialize(name=nil, podcount=nil, minnodes=nil, maxnodes=nil, storageconfigenabled=nil, grouptype=nil, cpu=nil, memsize=nil, gputype=nil, gpu=nil, resourcelabels=nil, env=nil, labels=nil, tolerations=nil, scheduler=nil, persistentvolume=nil, prestartcommand=nil, raystartparams=nil, gpucore=nil, gpumemory=nil, gpusharescheme=nil)
           @Name = name
           @PodCount = podcount
           @MinNodes = minnodes
@@ -8029,6 +8054,9 @@ module TencentCloud
           @PersistentVolume = persistentvolume
           @PreStartCommand = prestartcommand
           @RayStartParams = raystartparams
+          @GpuCore = gpucore
+          @GpuMemory = gpumemory
+          @GpuShareScheme = gpusharescheme
         end
 
         def deserialize(params)
@@ -8074,6 +8102,9 @@ module TencentCloud
           end
           @PreStartCommand = params['PreStartCommand']
           @RayStartParams = params['RayStartParams']
+          @GpuCore = params['GpuCore']
+          @GpuMemory = params['GpuMemory']
+          @GpuShareScheme = params['GpuShareScheme']
         end
       end
 
@@ -8621,6 +8652,26 @@ module TencentCloud
         def deserialize(params)
           @JobType = params['JobType']
           @Args = params['Args']
+        end
+      end
+
+      # 已有PVC存储卷
+      class ExistingPVCVolume < TencentCloud::Common::AbstractModel
+        # @param VolumeName: <p>k8s存储名</p>
+        # @type VolumeName: String
+        # @param PVCName: <p>pvc名</p>
+        # @type PVCName: String
+
+        attr_accessor :VolumeName, :PVCName
+
+        def initialize(volumename=nil, pvcname=nil)
+          @VolumeName = volumename
+          @PVCName = pvcname
+        end
+
+        def deserialize(params)
+          @VolumeName = params['VolumeName']
+          @PVCName = params['PVCName']
         end
       end
 
@@ -9395,8 +9446,11 @@ module TencentCloud
         # @type UserName: String
 
         attr_accessor :ImageMode, :Region, :LegacyCCR, :FullImageUrl, :MainVersion, :RegistryUrl, :NamespaceName, :RepoName, :Tag, :Username, :Password, :ImagePullSecret, :ImagePullPolicy, :UserName
+        extend Gem::Deprecate
+        deprecate :Username, :none, 2026, 12
+        deprecate :Username=, :none, 2026, 12
 
-        def initialize(imagemode=nil, region=nil, legacyccr=nil, fullimageurl=nil, mainversion=nil, registryurl=nil, namespacename=nil, reponame=nil, tag=nil, username=nil, password=nil, imagepullsecret=nil, imagepullpolicy=nil, username=nil)
+        def initialize(imagemode=nil, region=nil, legacyccr=nil, fullimageurl=nil, mainversion=nil, registryurl=nil, namespacename=nil, reponame=nil, tag=nil, password=nil, imagepullsecret=nil, imagepullpolicy=nil, username=nil)
           @ImageMode = imagemode
           @Region = region
           @LegacyCCR = legacyccr
@@ -9406,7 +9460,6 @@ module TencentCloud
           @NamespaceName = namespacename
           @RepoName = reponame
           @Tag = tag
-          @Username = username
           @Password = password
           @ImagePullSecret = imagepullsecret
           @ImagePullPolicy = imagepullpolicy
@@ -9423,7 +9476,6 @@ module TencentCloud
           @NamespaceName = params['NamespaceName']
           @RepoName = params['RepoName']
           @Tag = params['Tag']
-          @Username = params['Username']
           @Password = params['Password']
           unless params['ImagePullSecret'].nil?
             @ImagePullSecret = ImagePullSecret.new
@@ -10348,10 +10400,18 @@ module TencentCloud
         # @type CheckServiceDeployInfo: Boolean
         # @param MetaDBGroupInfo: <p>自定义metadb信息</p>
         # @type MetaDBGroupInfo: Array
+        # @param LogCollectionServices: <p>应开启日志采集的组件全集</p>
+        # @type LogCollectionServices: Array
+        # @param MetricsCollectionServices: <p>应开启指标采集的组件全集</p>
+        # @type MetricsCollectionServices: Array
+        # @param PrometheusInstanceId: <p>prometheus实例ID</p>
+        # @type PrometheusInstanceId: String
+        # @param LogStoreID: <p>日志存储store ID</p>
+        # @type LogStoreID: String
 
-        attr_accessor :InstanceId, :SoftInfo, :CdbAutoRenew, :MetaType, :UnifyMetaInstanceId, :MetaDBInfo, :ExternalService, :Tags, :CloudResources, :ServiceDeployInfoList, :DefaultMetaVersion, :NeedCdbAudit, :ContainerExtraConf, :CheckServiceDeployInfo, :MetaDBGroupInfo
+        attr_accessor :InstanceId, :SoftInfo, :CdbAutoRenew, :MetaType, :UnifyMetaInstanceId, :MetaDBInfo, :ExternalService, :Tags, :CloudResources, :ServiceDeployInfoList, :DefaultMetaVersion, :NeedCdbAudit, :ContainerExtraConf, :CheckServiceDeployInfo, :MetaDBGroupInfo, :LogCollectionServices, :MetricsCollectionServices, :PrometheusInstanceId, :LogStoreID
 
-        def initialize(instanceid=nil, softinfo=nil, cdbautorenew=nil, metatype=nil, unifymetainstanceid=nil, metadbinfo=nil, externalservice=nil, tags=nil, cloudresources=nil, servicedeployinfolist=nil, defaultmetaversion=nil, needcdbaudit=nil, containerextraconf=nil, checkservicedeployinfo=nil, metadbgroupinfo=nil)
+        def initialize(instanceid=nil, softinfo=nil, cdbautorenew=nil, metatype=nil, unifymetainstanceid=nil, metadbinfo=nil, externalservice=nil, tags=nil, cloudresources=nil, servicedeployinfolist=nil, defaultmetaversion=nil, needcdbaudit=nil, containerextraconf=nil, checkservicedeployinfo=nil, metadbgroupinfo=nil, logcollectionservices=nil, metricscollectionservices=nil, prometheusinstanceid=nil, logstoreid=nil)
           @InstanceId = instanceid
           @SoftInfo = softinfo
           @CdbAutoRenew = cdbautorenew
@@ -10367,6 +10427,10 @@ module TencentCloud
           @ContainerExtraConf = containerextraconf
           @CheckServiceDeployInfo = checkservicedeployinfo
           @MetaDBGroupInfo = metadbgroupinfo
+          @LogCollectionServices = logcollectionservices
+          @MetricsCollectionServices = metricscollectionservices
+          @PrometheusInstanceId = prometheusinstanceid
+          @LogStoreID = logstoreid
         end
 
         def deserialize(params)
@@ -10426,6 +10490,10 @@ module TencentCloud
               @MetaDBGroupInfo << custommetadbinfo_tmp
             end
           end
+          @LogCollectionServices = params['LogCollectionServices']
+          @MetricsCollectionServices = params['MetricsCollectionServices']
+          @PrometheusInstanceId = params['PrometheusInstanceId']
+          @LogStoreID = params['LogStoreID']
         end
       end
 
@@ -11288,6 +11356,8 @@ module TencentCloud
         # @type CFSVolumes: Array
         # @param COSVolumes: <p>cos存储卷列表</p>
         # @type COSVolumes: Array
+        # @param ExistingPVCVolumes: <p>已存在的存储卷</p>
+        # @type ExistingPVCVolumes: Array
         # @param VolumeMounts: <p>挂载卷列表</p>
         # @type VolumeMounts: Array
         # @param Labels: <p>pod标签</p>
@@ -11313,15 +11383,16 @@ module TencentCloud
         # @param EnableHistoryServer: <p>是否开启日志收集</p>
         # @type EnableHistoryServer: Boolean
 
-        attr_accessor :ModifyScope, :AddDynamicInstanceGroup, :SupportPV, :CBSVolumes, :CFSVolumes, :COSVolumes, :VolumeMounts, :Labels, :Tolerations, :Envs, :DependServices, :SupportNewToken, :ModifyDynamicInstanceGroup, :CFSTurboVolumes, :CustomImage, :ImageInfoV2, :GooseFSVolumes, :EnableHistoryServer
+        attr_accessor :ModifyScope, :AddDynamicInstanceGroup, :SupportPV, :CBSVolumes, :CFSVolumes, :COSVolumes, :ExistingPVCVolumes, :VolumeMounts, :Labels, :Tolerations, :Envs, :DependServices, :SupportNewToken, :ModifyDynamicInstanceGroup, :CFSTurboVolumes, :CustomImage, :ImageInfoV2, :GooseFSVolumes, :EnableHistoryServer
 
-        def initialize(modifyscope=nil, adddynamicinstancegroup=nil, supportpv=nil, cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, volumemounts=nil, labels=nil, tolerations=nil, envs=nil, dependservices=nil, supportnewtoken=nil, modifydynamicinstancegroup=nil, cfsturbovolumes=nil, customimage=nil, imageinfov2=nil, goosefsvolumes=nil, enablehistoryserver=nil)
+        def initialize(modifyscope=nil, adddynamicinstancegroup=nil, supportpv=nil, cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, existingpvcvolumes=nil, volumemounts=nil, labels=nil, tolerations=nil, envs=nil, dependservices=nil, supportnewtoken=nil, modifydynamicinstancegroup=nil, cfsturbovolumes=nil, customimage=nil, imageinfov2=nil, goosefsvolumes=nil, enablehistoryserver=nil)
           @ModifyScope = modifyscope
           @AddDynamicInstanceGroup = adddynamicinstancegroup
           @SupportPV = supportpv
           @CBSVolumes = cbsvolumes
           @CFSVolumes = cfsvolumes
           @COSVolumes = cosvolumes
+          @ExistingPVCVolumes = existingpvcvolumes
           @VolumeMounts = volumemounts
           @Labels = labels
           @Tolerations = tolerations
@@ -11365,6 +11436,14 @@ module TencentCloud
               cosvolume_tmp = COSVolume.new
               cosvolume_tmp.deserialize(i)
               @COSVolumes << cosvolume_tmp
+            end
+          end
+          unless params['ExistingPVCVolumes'].nil?
+            @ExistingPVCVolumes = []
+            params['ExistingPVCVolumes'].each do |i|
+              existingpvcvolume_tmp = ExistingPVCVolume.new
+              existingpvcvolume_tmp.deserialize(i)
+              @ExistingPVCVolumes << existingpvcvolume_tmp
             end
           end
           unless params['VolumeMounts'].nil?
@@ -13954,6 +14033,8 @@ module TencentCloud
         # @type CFSVolumes: Array
         # @param COSVolumes: <p>cos 存储卷</p>
         # @type COSVolumes: Array
+        # @param ExistingPVCVolumes: <p>已存在的存储卷</p>
+        # @type ExistingPVCVolumes: Array
         # @param StorageVolumeName: <p>存储卷名称（yaml 提交的没有存储卷的类型）</p>
         # @type StorageVolumeName: Array
         # @param VolumeMounts: <p>存储卷列表</p>
@@ -13965,12 +14046,13 @@ module TencentCloud
         # @param GooseFSVolumes: <p>goosefs volume挂载信息</p>
         # @type GooseFSVolumes: Array
 
-        attr_accessor :CBSVolumes, :CFSVolumes, :COSVolumes, :StorageVolumeName, :VolumeMounts, :StorageVolumeDetail, :CFSTurboVolumes, :GooseFSVolumes
+        attr_accessor :CBSVolumes, :CFSVolumes, :COSVolumes, :ExistingPVCVolumes, :StorageVolumeName, :VolumeMounts, :StorageVolumeDetail, :CFSTurboVolumes, :GooseFSVolumes
 
-        def initialize(cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, storagevolumename=nil, volumemounts=nil, storagevolumedetail=nil, cfsturbovolumes=nil, goosefsvolumes=nil)
+        def initialize(cbsvolumes=nil, cfsvolumes=nil, cosvolumes=nil, existingpvcvolumes=nil, storagevolumename=nil, volumemounts=nil, storagevolumedetail=nil, cfsturbovolumes=nil, goosefsvolumes=nil)
           @CBSVolumes = cbsvolumes
           @CFSVolumes = cfsvolumes
           @COSVolumes = cosvolumes
+          @ExistingPVCVolumes = existingpvcvolumes
           @StorageVolumeName = storagevolumename
           @VolumeMounts = volumemounts
           @StorageVolumeDetail = storagevolumedetail
@@ -14001,6 +14083,14 @@ module TencentCloud
               cosvolume_tmp = COSVolume.new
               cosvolume_tmp.deserialize(i)
               @COSVolumes << cosvolume_tmp
+            end
+          end
+          unless params['ExistingPVCVolumes'].nil?
+            @ExistingPVCVolumes = []
+            params['ExistingPVCVolumes'].each do |i|
+              existingpvcvolume_tmp = ExistingPVCVolume.new
+              existingpvcvolume_tmp.deserialize(i)
+              @ExistingPVCVolumes << existingpvcvolume_tmp
             end
           end
           @StorageVolumeName = params['StorageVolumeName']

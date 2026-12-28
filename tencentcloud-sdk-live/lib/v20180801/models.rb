@@ -3051,22 +3051,22 @@ module TencentCloud
         # @type PublishCdnUrl: String
         # @param Model: <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
         # @type Model: String
-        # @param ImageUrls: <p>编辑所需要的源图片</p>
-        # @type ImageUrls: Array
+        # @param Images: <p>编辑场景的原素材</p>
+        # @type Images: Array
         # @param Prompt: <p>想编辑的内容提示词</p>
         # @type Prompt: String
         # @param Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-        # @type Enhance: String
+        # @type Enhance: Boolean
 
-        attr_accessor :ChannelId, :ImageUrl, :EditingType, :PublishCdnUrl, :Model, :ImageUrls, :Prompt, :Enhance
+        attr_accessor :ChannelId, :ImageUrl, :EditingType, :PublishCdnUrl, :Model, :Images, :Prompt, :Enhance
 
-        def initialize(channelid=nil, imageurl=nil, editingtype=nil, publishcdnurl=nil, model=nil, imageurls=nil, prompt=nil, enhance=nil)
+        def initialize(channelid=nil, imageurl=nil, editingtype=nil, publishcdnurl=nil, model=nil, images=nil, prompt=nil, enhance=nil)
           @ChannelId = channelid
           @ImageUrl = imageurl
           @EditingType = editingtype
           @PublishCdnUrl = publishcdnurl
           @Model = model
-          @ImageUrls = imageurls
+          @Images = images
           @Prompt = prompt
           @Enhance = enhance
         end
@@ -3077,7 +3077,7 @@ module TencentCloud
           @EditingType = params['EditingType']
           @PublishCdnUrl = params['PublishCdnUrl']
           @Model = params['Model']
-          @ImageUrls = params['ImageUrls']
+          @Images = params['Images']
           @Prompt = params['Prompt']
           @Enhance = params['Enhance']
         end
@@ -20682,20 +20682,20 @@ module TencentCloud
         # @type Model: String
         # @param Prompt: <p>想编辑的内容提示词</p>
         # @type Prompt: String
-        # @param ImageUrls: <p>编辑所需要的源图片</p>
-        # @type ImageUrls: Array
+        # @param Images: <p>编辑场景时的素材</p>
+        # @type Images: Array
         # @param Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-        # @type Enhance: String
+        # @type Enhance: Boolean
 
-        attr_accessor :ChannelId, :EditingType, :ImageUrl, :Model, :Prompt, :ImageUrls, :Enhance
+        attr_accessor :ChannelId, :EditingType, :ImageUrl, :Model, :Prompt, :Images, :Enhance
 
-        def initialize(channelid=nil, editingtype=nil, imageurl=nil, model=nil, prompt=nil, imageurls=nil, enhance=nil)
+        def initialize(channelid=nil, editingtype=nil, imageurl=nil, model=nil, prompt=nil, images=nil, enhance=nil)
           @ChannelId = channelid
           @EditingType = editingtype
           @ImageUrl = imageurl
           @Model = model
           @Prompt = prompt
-          @ImageUrls = imageurls
+          @Images = images
           @Enhance = enhance
         end
 
@@ -20705,7 +20705,7 @@ module TencentCloud
           @ImageUrl = params['ImageUrl']
           @Model = params['Model']
           @Prompt = params['Prompt']
-          @ImageUrls = params['ImageUrls']
+          @Images = params['Images']
           @Enhance = params['Enhance']
         end
       end

@@ -415,10 +415,12 @@ module TencentCloud
         # @type AlignmentMode: Integer
         # @param LanguageCode: <p>需要合成的语言，默认为空，表示自动识别</p><p>枚举值：</p><ul><li>zh： 中文</li><li>en： 英文</li><li>ja： 日语</li><li>ko： 韩语</li><li>yue： 粤语</li><li>ms： 马来语</li><li>ar： 阿拉伯语</li><li>id： 印尼语</li><li>th： 泰语</li><li>vi： 越南语</li></ul>
         # @type LanguageCode: String
+        # @param TextNormMode: <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        # @type TextNormMode: Integer
 
-        attr_accessor :Text, :Voice, :SdkAppId, :TextSegments, :AudioFormat, :Model, :PronunciationDict, :AlignmentMode, :LanguageCode
+        attr_accessor :Text, :Voice, :SdkAppId, :TextSegments, :AudioFormat, :Model, :PronunciationDict, :AlignmentMode, :LanguageCode, :TextNormMode
 
-        def initialize(text=nil, voice=nil, sdkappid=nil, textsegments=nil, audioformat=nil, model=nil, pronunciationdict=nil, alignmentmode=nil, languagecode=nil)
+        def initialize(text=nil, voice=nil, sdkappid=nil, textsegments=nil, audioformat=nil, model=nil, pronunciationdict=nil, alignmentmode=nil, languagecode=nil, textnormmode=nil)
           @Text = text
           @Voice = voice
           @SdkAppId = sdkappid
@@ -428,6 +430,7 @@ module TencentCloud
           @PronunciationDict = pronunciationdict
           @AlignmentMode = alignmentmode
           @LanguageCode = languagecode
+          @TextNormMode = textnormmode
         end
 
         def deserialize(params)
@@ -460,6 +463,7 @@ module TencentCloud
           end
           @AlignmentMode = params['AlignmentMode']
           @LanguageCode = params['LanguageCode']
+          @TextNormMode = params['TextNormMode']
         end
       end
 
@@ -8671,15 +8675,17 @@ module TencentCloud
         # @type PronunciationDict: Array
         # @param AlignmentMode: <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持词级别字幕</li></ul><p>默认值：0</p>
         # @type AlignmentMode: Integer
+        # @param TextNormMode: <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        # @type TextNormMode: Integer
         # @param ExtraParams: <p>json字符串，用于拓展用法</p>
         # @type ExtraParams: String
 
-        attr_accessor :Text, :Voice, :SdkAppId, :AudioFormat, :APIKey, :Model, :Language, :PronunciationDict, :AlignmentMode, :ExtraParams
+        attr_accessor :Text, :Voice, :SdkAppId, :AudioFormat, :APIKey, :Model, :Language, :PronunciationDict, :AlignmentMode, :TextNormMode, :ExtraParams
         extend Gem::Deprecate
         deprecate :APIKey, :none, 2026, 12
         deprecate :APIKey=, :none, 2026, 12
 
-        def initialize(text=nil, voice=nil, sdkappid=nil, audioformat=nil, apikey=nil, model=nil, language=nil, pronunciationdict=nil, alignmentmode=nil, extraparams=nil)
+        def initialize(text=nil, voice=nil, sdkappid=nil, audioformat=nil, apikey=nil, model=nil, language=nil, pronunciationdict=nil, alignmentmode=nil, textnormmode=nil, extraparams=nil)
           @Text = text
           @Voice = voice
           @SdkAppId = sdkappid
@@ -8689,6 +8695,7 @@ module TencentCloud
           @Language = language
           @PronunciationDict = pronunciationdict
           @AlignmentMode = alignmentmode
+          @TextNormMode = textnormmode
           @ExtraParams = extraparams
         end
 
@@ -8715,6 +8722,7 @@ module TencentCloud
             end
           end
           @AlignmentMode = params['AlignmentMode']
+          @TextNormMode = params['TextNormMode']
           @ExtraParams = params['ExtraParams']
         end
       end
@@ -8778,15 +8786,17 @@ module TencentCloud
         # @type PronunciationDict: Array
         # @param AlignmentMode: <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持</li></ul><p>默认值：0</p>
         # @type AlignmentMode: Integer
+        # @param TextNormMode: <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        # @type TextNormMode: Integer
         # @param ExtraParams: <p>json字符串，用于拓展用法</p>
         # @type ExtraParams: String
 
-        attr_accessor :Text, :Voice, :SdkAppId, :AudioFormat, :APIKey, :Model, :Language, :PronunciationDict, :AlignmentMode, :ExtraParams
+        attr_accessor :Text, :Voice, :SdkAppId, :AudioFormat, :APIKey, :Model, :Language, :PronunciationDict, :AlignmentMode, :TextNormMode, :ExtraParams
         extend Gem::Deprecate
         deprecate :APIKey, :none, 2026, 12
         deprecate :APIKey=, :none, 2026, 12
 
-        def initialize(text=nil, voice=nil, sdkappid=nil, audioformat=nil, apikey=nil, model=nil, language=nil, pronunciationdict=nil, alignmentmode=nil, extraparams=nil)
+        def initialize(text=nil, voice=nil, sdkappid=nil, audioformat=nil, apikey=nil, model=nil, language=nil, pronunciationdict=nil, alignmentmode=nil, textnormmode=nil, extraparams=nil)
           @Text = text
           @Voice = voice
           @SdkAppId = sdkappid
@@ -8796,6 +8806,7 @@ module TencentCloud
           @Language = language
           @PronunciationDict = pronunciationdict
           @AlignmentMode = alignmentmode
+          @TextNormMode = textnormmode
           @ExtraParams = extraparams
         end
 
@@ -8822,6 +8833,7 @@ module TencentCloud
             end
           end
           @AlignmentMode = params['AlignmentMode']
+          @TextNormMode = params['TextNormMode']
           @ExtraParams = params['ExtraParams']
         end
       end

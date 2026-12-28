@@ -374,14 +374,17 @@ module TencentCloud
         # @param Environment: <p>IP环境基础信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Environment: :class:`Tencentcloud::Rce.v20260130.models.Environment`
+        # @param ExtraInfo: <p>额外信息</p>
+        # @type ExtraInfo: Array
 
-        attr_accessor :Decision, :Score, :Device, :Environment
+        attr_accessor :Decision, :Score, :Device, :Environment, :ExtraInfo
 
-        def initialize(decision=nil, score=nil, device=nil, environment=nil)
+        def initialize(decision=nil, score=nil, device=nil, environment=nil, extrainfo=nil)
           @Decision = decision
           @Score = score
           @Device = device
           @Environment = environment
+          @ExtraInfo = extrainfo
         end
 
         def deserialize(params)
@@ -400,6 +403,14 @@ module TencentCloud
           unless params['Environment'].nil?
             @Environment = Environment.new
             @Environment.deserialize(params['Environment'])
+          end
+          unless params['ExtraInfo'].nil?
+            @ExtraInfo = []
+            params['ExtraInfo'].each do |i|
+              cust_tmp = Cust.new
+              cust_tmp.deserialize(i)
+              @ExtraInfo << cust_tmp
+            end
           end
         end
       end
@@ -456,13 +467,16 @@ module TencentCloud
         # @param Environment: <p>IP环境基础信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Environment: :class:`Tencentcloud::Rce.v20260130.models.Environment`
+        # @param ExtraInfo: <p>额外信息</p>
+        # @type ExtraInfo: Array
 
-        attr_accessor :Score, :Device, :Environment
+        attr_accessor :Score, :Device, :Environment, :ExtraInfo
 
-        def initialize(score=nil, device=nil, environment=nil)
+        def initialize(score=nil, device=nil, environment=nil, extrainfo=nil)
           @Score = score
           @Device = device
           @Environment = environment
+          @ExtraInfo = extrainfo
         end
 
         def deserialize(params)
@@ -477,6 +491,14 @@ module TencentCloud
           unless params['Environment'].nil?
             @Environment = Environment.new
             @Environment.deserialize(params['Environment'])
+          end
+          unless params['ExtraInfo'].nil?
+            @ExtraInfo = []
+            params['ExtraInfo'].each do |i|
+              cust_tmp = Cust.new
+              cust_tmp.deserialize(i)
+              @ExtraInfo << cust_tmp
+            end
           end
         end
       end

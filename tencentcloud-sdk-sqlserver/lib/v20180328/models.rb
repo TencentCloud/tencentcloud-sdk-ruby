@@ -5985,6 +5985,179 @@ module TencentCloud
         end
       end
 
+      # DescribeLoginEventHistory请求参数结构体
+      class DescribeLoginEventHistoryRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: 实例ID，形如 mssql-xxxxxxxx
+        # @type InstanceId: String
+        # @param LoginName: 账号名精确匹配；空=全部账号
+        # @type LoginName: String
+        # @param ActionId: 事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部
+        # @type ActionId: String
+        # @param StartTime: 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）
+        # @type StartTime: String
+        # @param EndTime: 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天
+        # @type EndTime: String
+        # @param PageIndex: 页码，取值 [1, 100]，默认 1
+        # @type PageIndex: Integer
+        # @param PageSize: 每页大小，取值 [1, 200]，默认 20
+        # @type PageSize: Integer
+        # @param SortColumn: 排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal
+        # @type SortColumn: String
+        # @param SortDirection: 排序方向（asc-升序，desc-降序），默认 desc
+        # @type SortDirection: String
+
+        attr_accessor :InstanceId, :LoginName, :ActionId, :StartTime, :EndTime, :PageIndex, :PageSize, :SortColumn, :SortDirection
+
+        def initialize(instanceid=nil, loginname=nil, actionid=nil, starttime=nil, endtime=nil, pageindex=nil, pagesize=nil, sortcolumn=nil, sortdirection=nil)
+          @InstanceId = instanceid
+          @LoginName = loginname
+          @ActionId = actionid
+          @StartTime = starttime
+          @EndTime = endtime
+          @PageIndex = pageindex
+          @PageSize = pagesize
+          @SortColumn = sortcolumn
+          @SortDirection = sortdirection
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @LoginName = params['LoginName']
+          @ActionId = params['ActionId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @PageIndex = params['PageIndex']
+          @PageSize = params['PageSize']
+          @SortColumn = params['SortColumn']
+          @SortDirection = params['SortDirection']
+        end
+      end
+
+      # DescribeLoginEventHistory返回参数结构体
+      class DescribeLoginEventHistoryResponse < TencentCloud::Common::AbstractModel
+        # @param InstanceId: 实例ID
+        # @type InstanceId: String
+        # @param TotalCount: 查询窗口内符合条件的总记录数（用于前端分页）
+        # @type TotalCount: Integer
+        # @param EventHistorySet: 当前页明细列表（≤ PageSize 行）
+        # @type EventHistorySet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :InstanceId, :TotalCount, :EventHistorySet, :RequestId
+
+        def initialize(instanceid=nil, totalcount=nil, eventhistoryset=nil, requestid=nil)
+          @InstanceId = instanceid
+          @TotalCount = totalcount
+          @EventHistorySet = eventhistoryset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @TotalCount = params['TotalCount']
+          unless params['EventHistorySet'].nil?
+            @EventHistorySet = []
+            params['EventHistorySet'].each do |i|
+              logineventrecord_tmp = LoginEventRecord.new
+              logineventrecord_tmp.deserialize(i)
+              @EventHistorySet << logineventrecord_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeLoginEventStatistics请求参数结构体
+      class DescribeLoginEventStatisticsRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: 实例ID，形如 mssql-xxxxxxxx
+        # @type InstanceId: String
+        # @param LoginName: 账号名精确匹配；空=全部账号
+        # @type LoginName: String
+        # @param StartTime: 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天
+        # @type StartTime: String
+        # @param EndTime: 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间
+        # @type EndTime: String
+        # @param PageIndex: PerLoginEventSet 分页页码，取值 [1, 100]，默认 1
+        # @type PageIndex: Integer
+        # @param PageSize: PerLoginEventSet 每页大小，取值 [1, 200]，默认 20
+        # @type PageSize: Integer
+        # @param SortColumn: PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName
+        # @type SortColumn: String
+        # @param SortDirection: PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc
+        # @type SortDirection: String
+
+        attr_accessor :InstanceId, :LoginName, :StartTime, :EndTime, :PageIndex, :PageSize, :SortColumn, :SortDirection
+
+        def initialize(instanceid=nil, loginname=nil, starttime=nil, endtime=nil, pageindex=nil, pagesize=nil, sortcolumn=nil, sortdirection=nil)
+          @InstanceId = instanceid
+          @LoginName = loginname
+          @StartTime = starttime
+          @EndTime = endtime
+          @PageIndex = pageindex
+          @PageSize = pagesize
+          @SortColumn = sortcolumn
+          @SortDirection = sortdirection
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @LoginName = params['LoginName']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @PageIndex = params['PageIndex']
+          @PageSize = params['PageSize']
+          @SortColumn = params['SortColumn']
+          @SortDirection = params['SortDirection']
+        end
+      end
+
+      # DescribeLoginEventStatistics返回参数结构体
+      class DescribeLoginEventStatisticsResponse < TencentCloud::Common::AbstractModel
+        # @param InstanceId: 实例ID
+        # @type InstanceId: String
+        # @param TotalCount: PerLoginEventSet 符合条件的总行数（用于前端分页）
+        # @type TotalCount: Integer
+        # @param OverallEventSet: 整体概览结果集（通常 1 行，不受分页影响）
+        # @type OverallEventSet: Array
+        # @param PerLoginEventSet: 账号维度聚合结果集（当前页 ≤ PageSize 行）
+        # @type PerLoginEventSet: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :InstanceId, :TotalCount, :OverallEventSet, :PerLoginEventSet, :RequestId
+
+        def initialize(instanceid=nil, totalcount=nil, overalleventset=nil, perlogineventset=nil, requestid=nil)
+          @InstanceId = instanceid
+          @TotalCount = totalcount
+          @OverallEventSet = overalleventset
+          @PerLoginEventSet = perlogineventset
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @TotalCount = params['TotalCount']
+          unless params['OverallEventSet'].nil?
+            @OverallEventSet = []
+            params['OverallEventSet'].each do |i|
+              logineventoverall_tmp = LoginEventOverall.new
+              logineventoverall_tmp.deserialize(i)
+              @OverallEventSet << logineventoverall_tmp
+            end
+          end
+          unless params['PerLoginEventSet'].nil?
+            @PerLoginEventSet = []
+            params['PerLoginEventSet'].each do |i|
+              logineventperlogin_tmp = LoginEventPerLogin.new
+              logineventperlogin_tmp.deserialize(i)
+              @PerLoginEventSet << logineventperlogin_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeLogs请求参数结构体
       class DescribeLogsRequest < TencentCloud::Common::AbstractModel
         # @param InstanceId: <p>实例ID</p>
@@ -8798,6 +8971,162 @@ module TencentCloud
         end
       end
 
+      # 账号登录事件整体概览（通常 1 行，不受分页影响）
+      class LoginEventOverall < TencentCloud::Common::AbstractModel
+        # @param LoginName: <p>账号名，ALL 表示全部账号聚合</p>
+        # @type LoginName: String
+        # @param LoginFailedCount: <p>登录失败次数（LGIF）</p>
+        # @type LoginFailedCount: Integer
+        # @param LoginSuccessCount: <p>登录成功次数（LGIS）</p>
+        # @type LoginSuccessCount: Integer
+        # @param LoginCount: <p>登录总次数（LGIF + LGIS）</p>
+        # @type LoginCount: Integer
+        # @param LogoutCount: <p>登出次数（LGO）</p>
+        # @type LogoutCount: Integer
+        # @param LoginFailedPercentage: <p>登录失败率（固定 2 位小数，如 12.34）</p>
+        # @type LoginFailedPercentage: Float
+        # @param LoginSuccessPercentage: <p>登录成功率（固定 2 位小数，如 87.66）</p>
+        # @type LoginSuccessPercentage: Float
+        # @param DistinctIpCount: <p>独立来源 IP 数</p>
+        # @type DistinctIpCount: Integer
+        # @param DistinctHostCount: <p>独立主机名数</p>
+        # @type DistinctHostCount: Integer
+
+        attr_accessor :LoginName, :LoginFailedCount, :LoginSuccessCount, :LoginCount, :LogoutCount, :LoginFailedPercentage, :LoginSuccessPercentage, :DistinctIpCount, :DistinctHostCount
+
+        def initialize(loginname=nil, loginfailedcount=nil, loginsuccesscount=nil, logincount=nil, logoutcount=nil, loginfailedpercentage=nil, loginsuccesspercentage=nil, distinctipcount=nil, distincthostcount=nil)
+          @LoginName = loginname
+          @LoginFailedCount = loginfailedcount
+          @LoginSuccessCount = loginsuccesscount
+          @LoginCount = logincount
+          @LogoutCount = logoutcount
+          @LoginFailedPercentage = loginfailedpercentage
+          @LoginSuccessPercentage = loginsuccesspercentage
+          @DistinctIpCount = distinctipcount
+          @DistinctHostCount = distincthostcount
+        end
+
+        def deserialize(params)
+          @LoginName = params['LoginName']
+          @LoginFailedCount = params['LoginFailedCount']
+          @LoginSuccessCount = params['LoginSuccessCount']
+          @LoginCount = params['LoginCount']
+          @LogoutCount = params['LogoutCount']
+          @LoginFailedPercentage = params['LoginFailedPercentage']
+          @LoginSuccessPercentage = params['LoginSuccessPercentage']
+          @DistinctIpCount = params['DistinctIpCount']
+          @DistinctHostCount = params['DistinctHostCount']
+        end
+      end
+
+      # 账号登录事件按账号聚合（分页后 ≤ PageSize 行）
+      class LoginEventPerLogin < TencentCloud::Common::AbstractModel
+        # @param LoginName: <p>账号名</p>
+        # @type LoginName: String
+        # @param LoginFailedCount: <p>登录失败次数</p>
+        # @type LoginFailedCount: Integer
+        # @param LoginSuccessCount: <p>登录成功次数</p>
+        # @type LoginSuccessCount: Integer
+        # @param LoginCount: <p>登录总次数</p>
+        # @type LoginCount: Integer
+        # @param LogoutCount: <p>登出次数</p>
+        # @type LogoutCount: Integer
+        # @param DistinctIpCount: <p>独立来源 IP 数</p>
+        # @type DistinctIpCount: Integer
+        # @param DistinctHostCount: <p>独立主机名数</p>
+        # @type DistinctHostCount: Integer
+        # @param LoginFailedPercentage: <p>登录失败率（固定 2 位小数）</p>
+        # @type LoginFailedPercentage: Float
+        # @param LoginSuccessPercentage: <p>登录成功率（固定 2 位小数）</p>
+        # @type LoginSuccessPercentage: Float
+        # @param LastLoginSuccessTimeUtc: <p>最后一次登录成功时间（UTC，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+        # @type LastLoginSuccessTimeUtc: String
+        # @param LastLoginSuccessTimeLocal: <p>最后一次登录成功时间（北京时间，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+        # @type LastLoginSuccessTimeLocal: String
+
+        attr_accessor :LoginName, :LoginFailedCount, :LoginSuccessCount, :LoginCount, :LogoutCount, :DistinctIpCount, :DistinctHostCount, :LoginFailedPercentage, :LoginSuccessPercentage, :LastLoginSuccessTimeUtc, :LastLoginSuccessTimeLocal
+
+        def initialize(loginname=nil, loginfailedcount=nil, loginsuccesscount=nil, logincount=nil, logoutcount=nil, distinctipcount=nil, distincthostcount=nil, loginfailedpercentage=nil, loginsuccesspercentage=nil, lastloginsuccesstimeutc=nil, lastloginsuccesstimelocal=nil)
+          @LoginName = loginname
+          @LoginFailedCount = loginfailedcount
+          @LoginSuccessCount = loginsuccesscount
+          @LoginCount = logincount
+          @LogoutCount = logoutcount
+          @DistinctIpCount = distinctipcount
+          @DistinctHostCount = distincthostcount
+          @LoginFailedPercentage = loginfailedpercentage
+          @LoginSuccessPercentage = loginsuccesspercentage
+          @LastLoginSuccessTimeUtc = lastloginsuccesstimeutc
+          @LastLoginSuccessTimeLocal = lastloginsuccesstimelocal
+        end
+
+        def deserialize(params)
+          @LoginName = params['LoginName']
+          @LoginFailedCount = params['LoginFailedCount']
+          @LoginSuccessCount = params['LoginSuccessCount']
+          @LoginCount = params['LoginCount']
+          @LogoutCount = params['LogoutCount']
+          @DistinctIpCount = params['DistinctIpCount']
+          @DistinctHostCount = params['DistinctHostCount']
+          @LoginFailedPercentage = params['LoginFailedPercentage']
+          @LoginSuccessPercentage = params['LoginSuccessPercentage']
+          @LastLoginSuccessTimeUtc = params['LastLoginSuccessTimeUtc']
+          @LastLoginSuccessTimeLocal = params['LastLoginSuccessTimeLocal']
+        end
+      end
+
+      # 账号登录事件单条明细
+      class LoginEventRecord < TencentCloud::Common::AbstractModel
+        # @param LoginName: <p>账号名</p>
+        # @type LoginName: String
+        # @param ActionId: <p>事件代码：LGIS-登录成功 / LGIF-登录失败 / LGO-登出</p>
+        # @type ActionId: String
+        # @param ActionIdDesc: <p>事件代码的可读描述，如 LOGIN SUCCEEDED / LOGIN FAILED / LOGOUT</p>
+        # @type ActionIdDesc: String
+        # @param EventTimeUtc: <p>事件发生时间（UTC，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+        # @type EventTimeUtc: String
+        # @param EventTimeLocal: <p>事件发生时间（北京时间，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+        # @type EventTimeLocal: String
+        # @param SessionId: <p>SQL Server 会话 ID</p>
+        # @type SessionId: Integer
+        # @param HostName: <p>客户端主机名（SQL Server 2014 版本可能为空）</p>
+        # @type HostName: String
+        # @param ClientIp: <p>客户端来源 IP</p>
+        # @type ClientIp: String
+        # @param ApplicationName: <p>客户端应用名（SQL Server 2014 版本可能为空）</p>
+        # @type ApplicationName: String
+        # @param Succeeded: <p>是否成功：1-成功，0-失败</p>
+        # @type Succeeded: Integer
+
+        attr_accessor :LoginName, :ActionId, :ActionIdDesc, :EventTimeUtc, :EventTimeLocal, :SessionId, :HostName, :ClientIp, :ApplicationName, :Succeeded
+
+        def initialize(loginname=nil, actionid=nil, actioniddesc=nil, eventtimeutc=nil, eventtimelocal=nil, sessionid=nil, hostname=nil, clientip=nil, applicationname=nil, succeeded=nil)
+          @LoginName = loginname
+          @ActionId = actionid
+          @ActionIdDesc = actioniddesc
+          @EventTimeUtc = eventtimeutc
+          @EventTimeLocal = eventtimelocal
+          @SessionId = sessionid
+          @HostName = hostname
+          @ClientIp = clientip
+          @ApplicationName = applicationname
+          @Succeeded = succeeded
+        end
+
+        def deserialize(params)
+          @LoginName = params['LoginName']
+          @ActionId = params['ActionId']
+          @ActionIdDesc = params['ActionIdDesc']
+          @EventTimeUtc = params['EventTimeUtc']
+          @EventTimeLocal = params['EventTimeLocal']
+          @SessionId = params['SessionId']
+          @HostName = params['HostName']
+          @ClientIp = params['ClientIp']
+          @ApplicationName = params['ApplicationName']
+          @Succeeded = params['Succeeded']
+        end
+      end
+
       # 需要迁移的DB列表
       class MigrateDB < TencentCloud::Common::AbstractModel
         # @param DBName: 迁移数据库的名称
@@ -9718,6 +10047,37 @@ module TencentCloud
         end
       end
 
+      # ModifyDBInstancePasswordPolicy请求参数结构体
+      class ModifyDBInstancePasswordPolicyRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # ModifyDBInstancePasswordPolicy返回参数结构体
+      class ModifyDBInstancePasswordPolicyResponse < TencentCloud::Common::AbstractModel
+        # @param FlowId: <p>流程id</p>
+        # @type FlowId: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FlowId, :RequestId
+
+        def initialize(flowid=nil, requestid=nil)
+          @FlowId = flowid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @FlowId = params['FlowId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyDBInstanceProject请求参数结构体
       class ModifyDBInstanceProjectRequest < TencentCloud::Common::AbstractModel
         # @param InstanceIdSet: 实例ID数组，形如mssql-j8kv137v
@@ -10467,6 +10827,46 @@ module TencentCloud
 
       # ModifyLog返回参数结构体
       class ModifyLogResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyLoginStatus请求参数结构体
+      class ModifyLoginStatusRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID</p>
+        # @type InstanceId: String
+        # @param AccountSet: <p>账号名列表，批量操作</p>
+        # @type AccountSet: Array
+        # @param LoginStatus: <p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>
+        # @type LoginStatus: String
+
+        attr_accessor :InstanceId, :AccountSet, :LoginStatus
+
+        def initialize(instanceid=nil, accountset=nil, loginstatus=nil)
+          @InstanceId = instanceid
+          @AccountSet = accountset
+          @LoginStatus = loginstatus
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @AccountSet = params['AccountSet']
+          @LoginStatus = params['LoginStatus']
+        end
+      end
+
+      # ModifyLoginStatus返回参数结构体
+      class ModifyLoginStatusResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

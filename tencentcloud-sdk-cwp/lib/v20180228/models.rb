@@ -4311,10 +4311,14 @@ module TencentCloud
         # @type FileAccessTime: String
         # @param BashType: <p>高危命令事件类型</p><p>枚举值：</p><ul><li>filemon： 文件监控事件</li><li>connect： 外联行为事件</li><li>process： 进程启动事件</li></ul>
         # @type BashType: String
+        # @param LargeCmd: <p>完整版执行命令</p>
+        # @type LargeCmd: String
+        # @param LargeCmdDecoded: <p>完整版执行命令(解码后)</p>
+        # @type LargeCmdDecoded: String
 
-        attr_accessor :Id, :Uuid, :Quuid, :HostIp, :Platform, :BashCmd, :RuleId, :RuleName, :RuleLevel, :Status, :CreateTime, :MachineName, :Exe, :ModifyTime, :RuleCategory, :RegexBashCmd, :PsTree, :SuggestScheme, :HarmDescribe, :Tags, :References, :MachineWanIp, :MachineStatus, :User, :Pid, :MachineType, :DetectBy, :BashCmdDecoded, :EventCount, :FirstDetectTime, :LatestDetectTime, :FileProcessMd5, :FileAction, :FilePath, :FileMd5, :FileName, :FileSize, :FileModifyTime, :FilePermission, :FileAccessTime, :BashType
+        attr_accessor :Id, :Uuid, :Quuid, :HostIp, :Platform, :BashCmd, :RuleId, :RuleName, :RuleLevel, :Status, :CreateTime, :MachineName, :Exe, :ModifyTime, :RuleCategory, :RegexBashCmd, :PsTree, :SuggestScheme, :HarmDescribe, :Tags, :References, :MachineWanIp, :MachineStatus, :User, :Pid, :MachineType, :DetectBy, :BashCmdDecoded, :EventCount, :FirstDetectTime, :LatestDetectTime, :FileProcessMd5, :FileAction, :FilePath, :FileMd5, :FileName, :FileSize, :FileModifyTime, :FilePermission, :FileAccessTime, :BashType, :LargeCmd, :LargeCmdDecoded
 
-        def initialize(id=nil, uuid=nil, quuid=nil, hostip=nil, platform=nil, bashcmd=nil, ruleid=nil, rulename=nil, rulelevel=nil, status=nil, createtime=nil, machinename=nil, exe=nil, modifytime=nil, rulecategory=nil, regexbashcmd=nil, pstree=nil, suggestscheme=nil, harmdescribe=nil, tags=nil, references=nil, machinewanip=nil, machinestatus=nil, user=nil, pid=nil, machinetype=nil, detectby=nil, bashcmddecoded=nil, eventcount=nil, firstdetecttime=nil, latestdetecttime=nil, fileprocessmd5=nil, fileaction=nil, filepath=nil, filemd5=nil, filename=nil, filesize=nil, filemodifytime=nil, filepermission=nil, fileaccesstime=nil, bashtype=nil)
+        def initialize(id=nil, uuid=nil, quuid=nil, hostip=nil, platform=nil, bashcmd=nil, ruleid=nil, rulename=nil, rulelevel=nil, status=nil, createtime=nil, machinename=nil, exe=nil, modifytime=nil, rulecategory=nil, regexbashcmd=nil, pstree=nil, suggestscheme=nil, harmdescribe=nil, tags=nil, references=nil, machinewanip=nil, machinestatus=nil, user=nil, pid=nil, machinetype=nil, detectby=nil, bashcmddecoded=nil, eventcount=nil, firstdetecttime=nil, latestdetecttime=nil, fileprocessmd5=nil, fileaction=nil, filepath=nil, filemd5=nil, filename=nil, filesize=nil, filemodifytime=nil, filepermission=nil, fileaccesstime=nil, bashtype=nil, largecmd=nil, largecmddecoded=nil)
           @Id = id
           @Uuid = uuid
           @Quuid = quuid
@@ -4356,6 +4360,8 @@ module TencentCloud
           @FilePermission = filepermission
           @FileAccessTime = fileaccesstime
           @BashType = bashtype
+          @LargeCmd = largecmd
+          @LargeCmdDecoded = largecmddecoded
         end
 
         def deserialize(params)
@@ -4400,6 +4406,8 @@ module TencentCloud
           @FilePermission = params['FilePermission']
           @FileAccessTime = params['FileAccessTime']
           @BashType = params['BashType']
+          @LargeCmd = params['LargeCmd']
+          @LargeCmdDecoded = params['LargeCmdDecoded']
         end
       end
 
@@ -20453,6 +20461,48 @@ module TencentCloud
         end
       end
 
+      # DescribeRaspAutoOpenConfig请求参数结构体
+      class DescribeRaspAutoOpenConfigRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeRaspAutoOpenConfig返回参数结构体
+      class DescribeRaspAutoOpenConfigResponse < TencentCloud::Common::AbstractModel
+        # @param HostSwitch: <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type HostSwitch: Integer
+        # @param ContainerSwitch: <p>容器资产(容器主机节点+超级节点)自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type ContainerSwitch: Integer
+        # @param Config: <p>防护配置，未配置时为默认配置</p>
+        # @type Config: :class:`Tencentcloud::Cwp.v20180228.models.RaspAutoOpenProtectionConfig`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :HostSwitch, :ContainerSwitch, :Config, :RequestId
+
+        def initialize(hostswitch=nil, containerswitch=nil, config=nil, requestid=nil)
+          @HostSwitch = hostswitch
+          @ContainerSwitch = containerswitch
+          @Config = config
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @HostSwitch = params['HostSwitch']
+          @ContainerSwitch = params['ContainerSwitch']
+          unless params['Config'].nil?
+            @Config = RaspAutoOpenProtectionConfig.new
+            @Config.deserialize(params['Config'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribeRaspEventCWP请求参数结构体
       class DescribeRaspEventCWPRequest < TencentCloud::Common::AbstractModel
         # @param Filters: 过滤条件：Keywords: ip或者主机名, VulKeywords漏洞名或者CveId模糊查询;AttackTypeKeywords攻击类型名模糊查询;Quuid，VulId，EventType，Status精确匹配，CreateBeginTime，CreateEndTime时间段查询
@@ -35708,6 +35758,49 @@ module TencentCloud
         end
       end
 
+      # ModifyRaspAutoOpenConfig请求参数结构体
+      class ModifyRaspAutoOpenConfigRequest < TencentCloud::Common::AbstractModel
+        # @param HostSwitch: <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+        # @type HostSwitch: Integer
+        # @param ContainerSwitch: <p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+        # @type ContainerSwitch: Integer
+        # @param Config: <p>防护配置</p>
+        # @type Config: :class:`Tencentcloud::Cwp.v20180228.models.RaspAutoOpenProtectionConfig`
+
+        attr_accessor :HostSwitch, :ContainerSwitch, :Config
+
+        def initialize(hostswitch=nil, containerswitch=nil, config=nil)
+          @HostSwitch = hostswitch
+          @ContainerSwitch = containerswitch
+          @Config = config
+        end
+
+        def deserialize(params)
+          @HostSwitch = params['HostSwitch']
+          @ContainerSwitch = params['ContainerSwitch']
+          unless params['Config'].nil?
+            @Config = RaspAutoOpenProtectionConfig.new
+            @Config.deserialize(params['Config'])
+          end
+        end
+      end
+
+      # ModifyRaspAutoOpenConfig返回参数结构体
+      class ModifyRaspAutoOpenConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyRaspMaxCpu请求参数结构体
       class ModifyRaspMaxCpuRequest < TencentCloud::Common::AbstractModel
         # @param RaspMaxCpu: rasp当前最大cpu限制，大于0，小于等于100，默认100表示不限制
@@ -38580,6 +38673,50 @@ module TencentCloud
           @AttackTypeName = params['AttackTypeName']
           @AttackTypeID = params['AttackTypeID']
           @Source = params['Source']
+        end
+      end
+
+      # 新增资产自动开启应用防护时使用的防护配置
+      class RaspAutoOpenProtectionConfig < TencentCloud::Common::AbstractModel
+        # @param VulDefEnable: <p>应用攻击防护 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type VulDefEnable: Integer
+        # @param VulDefMode: <p>检测模式 0:标准 1:重保</p><p>枚举值：</p><ul><li>0： 标准</li><li>1： 重保</li></ul>
+        # @type VulDefMode: Integer
+        # @param VulDefAction: <p>拦截动作 0:仅告警 1:全量拦截 2:仅拦截标准模式告警</p><p>枚举值：</p><ul><li>0： 仅告警</li><li>1： 全量拦截</li><li>2： 仅拦截标准模式告警</li></ul>
+        # @type VulDefAction: Integer
+        # @param MemShellDefEnable: <p>内存马扫描 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        # @type MemShellDefEnable: Integer
+        # @param SafeInject: <p>更多防护 0:不注入会重启的进程 1:注入</p><p>枚举值：</p><ul><li>0： 不注入会重启的进程</li><li>1： 注入</li></ul>
+        # @type SafeInject: Integer
+        # @param PerformanceLimitCpu: <p>CPU阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+        # @type PerformanceLimitCpu: Integer
+        # @param PerformanceLimitMem: <p>内存阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+        # @type PerformanceLimitMem: Integer
+        # @param PerformanceLimitMemAmount: <p>剩余内存阈值，单位MB，取值100-1024</p><p>取值范围：[100, 1024]</p><p>单位：MB</p><p>默认值：500</p>
+        # @type PerformanceLimitMemAmount: Integer
+
+        attr_accessor :VulDefEnable, :VulDefMode, :VulDefAction, :MemShellDefEnable, :SafeInject, :PerformanceLimitCpu, :PerformanceLimitMem, :PerformanceLimitMemAmount
+
+        def initialize(vuldefenable=nil, vuldefmode=nil, vuldefaction=nil, memshelldefenable=nil, safeinject=nil, performancelimitcpu=nil, performancelimitmem=nil, performancelimitmemamount=nil)
+          @VulDefEnable = vuldefenable
+          @VulDefMode = vuldefmode
+          @VulDefAction = vuldefaction
+          @MemShellDefEnable = memshelldefenable
+          @SafeInject = safeinject
+          @PerformanceLimitCpu = performancelimitcpu
+          @PerformanceLimitMem = performancelimitmem
+          @PerformanceLimitMemAmount = performancelimitmemamount
+        end
+
+        def deserialize(params)
+          @VulDefEnable = params['VulDefEnable']
+          @VulDefMode = params['VulDefMode']
+          @VulDefAction = params['VulDefAction']
+          @MemShellDefEnable = params['MemShellDefEnable']
+          @SafeInject = params['SafeInject']
+          @PerformanceLimitCpu = params['PerformanceLimitCpu']
+          @PerformanceLimitMem = params['PerformanceLimitMem']
+          @PerformanceLimitMemAmount = params['PerformanceLimitMemAmount']
         end
       end
 

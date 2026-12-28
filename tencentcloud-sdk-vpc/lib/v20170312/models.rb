@@ -3551,6 +3551,34 @@ module TencentCloud
         end
       end
 
+      # 弹性网卡连接跟踪超时时间配置
+      class ConnectionTrackingSpecification < TencentCloud::Common::AbstractModel
+        # @param TcpEstablishedTimeout: <p>TCP ESTABLISHED 状态的连接跟踪超时时间，单位：秒。取值范围 [60, 432000]，默认值 1200。</p>
+        # @type TcpEstablishedTimeout: Integer
+        # @param TcpTimeWaitTimeout: <p>TCP TIME_WAIT 状态的连接跟踪超时时间，单位：秒。取值范围 [10, 120]，默认值 60。</p>
+        # @type TcpTimeWaitTimeout: Integer
+        # @param TcpClosedTimeout: <p>TCP CLOSE 状态的连接跟踪超时时间，单位：秒。取值范围 [3, 30]，默认值 10。</p>
+        # @type TcpClosedTimeout: Integer
+        # @param UdpTimeout: <p>UDP的连接跟踪超时时间，单位：秒。取值范围 [10, 180]，默认值 180。</p>
+        # @type UdpTimeout: Integer
+
+        attr_accessor :TcpEstablishedTimeout, :TcpTimeWaitTimeout, :TcpClosedTimeout, :UdpTimeout
+
+        def initialize(tcpestablishedtimeout=nil, tcptimewaittimeout=nil, tcpclosedtimeout=nil, udptimeout=nil)
+          @TcpEstablishedTimeout = tcpestablishedtimeout
+          @TcpTimeWaitTimeout = tcptimewaittimeout
+          @TcpClosedTimeout = tcpclosedtimeout
+          @UdpTimeout = udptimeout
+        end
+
+        def deserialize(params)
+          @TcpEstablishedTimeout = params['TcpEstablishedTimeout']
+          @TcpTimeWaitTimeout = params['TcpTimeWaitTimeout']
+          @TcpClosedTimeout = params['TcpClosedTimeout']
+          @UdpTimeout = params['UdpTimeout']
+        end
+      end
+
       # CreateAddressTemplateGroup请求参数结构体
       class CreateAddressTemplateGroupRequest < TencentCloud::Common::AbstractModel
         # @param AddressTemplateGroupName: IP地址模板集合名称。
@@ -11745,43 +11773,43 @@ module TencentCloud
 
       # DescribeCrossBorderCompliance请求参数结构体
       class DescribeCrossBorderComplianceRequest < TencentCloud::Common::AbstractModel
-        # @param ServiceProvider: （精确匹配）服务商，可选值：`UNICOM`。
+        # @param ServiceProvider: <p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>
         # @type ServiceProvider: String
-        # @param ComplianceId: （精确匹配）合规化审批单`ID`。
+        # @param ComplianceId: <p>（精确匹配）合规化审批单<code>ID</code>。</p>
         # @type ComplianceId: Integer
-        # @param Company: （模糊查询）公司名称。
+        # @param Company: <p>（模糊查询）公司名称。</p>
         # @type Company: String
-        # @param UniformSocialCreditCode: （精确匹配）统一社会信用代码。
+        # @param UniformSocialCreditCode: <p>（精确匹配）统一社会信用代码。</p>
         # @type UniformSocialCreditCode: String
-        # @param LegalPerson: （模糊查询）法定代表人。
+        # @param LegalPerson: <p>（模糊查询）法定代表人。</p>
         # @type LegalPerson: String
-        # @param LegalPersonId: （精确查询）法人身份证号。
+        # @param LegalPersonId: <p>（精确查询）法人身份证号。</p>
         # @type LegalPersonId: String
-        # @param IssuingAuthority: （模糊查询）发证机关。
+        # @param IssuingAuthority: <p>（模糊查询）发证机关。</p>
         # @type IssuingAuthority: String
-        # @param BusinessAddress: （模糊查询）营业执照住所。
+        # @param BusinessAddress: <p>（模糊查询）营业执照住所。</p>
         # @type BusinessAddress: String
-        # @param PostCode: （精确匹配）邮编。
+        # @param PostCode: <p>（精确匹配）邮编。</p>
         # @type PostCode: Integer
-        # @param Manager: （模糊查询）经办人。
+        # @param Manager: <p>（模糊查询）经办人。</p>
         # @type Manager: String
-        # @param ManagerId: （精确查询）经办人身份证号。
+        # @param ManagerId: <p>（精确查询）经办人身份证号。</p>
         # @type ManagerId: String
-        # @param ManagerAddress: （模糊查询）经办人身份证地址。
+        # @param ManagerAddress: <p>（模糊查询）经办人身份证地址。</p>
         # @type ManagerAddress: String
-        # @param ManagerTelephone: （精确匹配）经办人联系电话。
+        # @param ManagerTelephone: <p>（精确匹配）经办人联系电话。</p>
         # @type ManagerTelephone: String
-        # @param Email: （精确匹配）电子邮箱。
+        # @param Email: <p>（精确匹配）电子邮箱。</p>
         # @type Email: String
-        # @param ServiceStartDate: （精确匹配）服务开始日期，如：`2020-07-28`。
+        # @param ServiceStartDate: <p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>
         # @type ServiceStartDate: String
-        # @param ServiceEndDate: （精确匹配）服务结束日期，如：`2021-07-28`。
+        # @param ServiceEndDate: <p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>
         # @type ServiceEndDate: String
-        # @param State: （精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。
+        # @param State: <p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>
         # @type State: String
-        # @param Offset: 偏移量
+        # @param Offset: <p>偏移量</p>
         # @type Offset: Integer
-        # @param Limit: 返回数量
+        # @param Limit: <p>返回数量</p>
         # @type Limit: Integer
 
         attr_accessor :ServiceProvider, :ComplianceId, :Company, :UniformSocialCreditCode, :LegalPerson, :LegalPersonId, :IssuingAuthority, :BusinessAddress, :PostCode, :Manager, :ManagerId, :ManagerAddress, :ManagerTelephone, :Email, :ServiceStartDate, :ServiceEndDate, :State, :Offset, :Limit
@@ -11833,9 +11861,9 @@ module TencentCloud
 
       # DescribeCrossBorderCompliance返回参数结构体
       class DescribeCrossBorderComplianceResponse < TencentCloud::Common::AbstractModel
-        # @param CrossBorderComplianceSet: 合规化审批单列表。
+        # @param CrossBorderComplianceSet: <p>合规化审批单列表。</p>
         # @type CrossBorderComplianceSet: Array
-        # @param TotalCount: 合规化审批单总数。
+        # @param TotalCount: <p>合规化审批单总数。</p>
         # @type TotalCount: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -23483,25 +23511,28 @@ module TencentCloud
 
       # ModifyNetworkInterfaceAttribute请求参数结构体
       class ModifyNetworkInterfaceAttributeRequest < TencentCloud::Common::AbstractModel
-        # @param NetworkInterfaceId: 弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
+        # @param NetworkInterfaceId: <p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href="https://cloud.tencent.com/document/product/215/15817">DescribeNetworkInterfaces</a>接口获取。</p>
         # @type NetworkInterfaceId: String
-        # @param NetworkInterfaceName: 弹性网卡名称，最大长度不能超过60个字节。
+        # @param NetworkInterfaceName: <p>弹性网卡名称，最大长度不能超过60个字节。</p>
         # @type NetworkInterfaceName: String
-        # @param NetworkInterfaceDescription: 弹性网卡描述，可任意命名，但不得超过60个字符。
+        # @param NetworkInterfaceDescription: <p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>
         # @type NetworkInterfaceDescription: String
-        # @param SecurityGroupIds: 指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。
+        # @param SecurityGroupIds: <p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href="https://cloud.tencent.com/document/product/215/15808">DescribeSecurityGroups</a>接口获取。</p>
         # @type SecurityGroupIds: Array
-        # @param TrunkingFlag: 网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。
+        # @param TrunkingFlag: <p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>
         # @type TrunkingFlag: String
+        # @param ConnectionTrackingSpecification: <p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>
+        # @type ConnectionTrackingSpecification: :class:`Tencentcloud::Vpc.v20170312.models.ConnectionTrackingSpecification`
 
-        attr_accessor :NetworkInterfaceId, :NetworkInterfaceName, :NetworkInterfaceDescription, :SecurityGroupIds, :TrunkingFlag
+        attr_accessor :NetworkInterfaceId, :NetworkInterfaceName, :NetworkInterfaceDescription, :SecurityGroupIds, :TrunkingFlag, :ConnectionTrackingSpecification
 
-        def initialize(networkinterfaceid=nil, networkinterfacename=nil, networkinterfacedescription=nil, securitygroupids=nil, trunkingflag=nil)
+        def initialize(networkinterfaceid=nil, networkinterfacename=nil, networkinterfacedescription=nil, securitygroupids=nil, trunkingflag=nil, connectiontrackingspecification=nil)
           @NetworkInterfaceId = networkinterfaceid
           @NetworkInterfaceName = networkinterfacename
           @NetworkInterfaceDescription = networkinterfacedescription
           @SecurityGroupIds = securitygroupids
           @TrunkingFlag = trunkingflag
+          @ConnectionTrackingSpecification = connectiontrackingspecification
         end
 
         def deserialize(params)
@@ -23510,6 +23541,10 @@ module TencentCloud
           @NetworkInterfaceDescription = params['NetworkInterfaceDescription']
           @SecurityGroupIds = params['SecurityGroupIds']
           @TrunkingFlag = params['TrunkingFlag']
+          unless params['ConnectionTrackingSpecification'].nil?
+            @ConnectionTrackingSpecification = ConnectionTrackingSpecification.new
+            @ConnectionTrackingSpecification.deserialize(params['ConnectionTrackingSpecification'])
+          end
         end
       end
 

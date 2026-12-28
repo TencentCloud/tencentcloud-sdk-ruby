@@ -4506,10 +4506,10 @@ module TencentCloud
 
       # 强制 HTTPS 跳转
       class ForceRedirectConfig < TencentCloud::Common::AbstractModel
-        # @param Switch: <p>on 或 off</p>
+        # @param Switch: on 或 off
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Switch: String
-        # @param RedirectStatusCode: <p>301、302、307、308</p>
+        # @param RedirectStatusCode: 301、302、307、308
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RedirectStatusCode: Integer
 
@@ -4562,16 +4562,16 @@ module TencentCloud
 
       # HSTS 配置
       class HstsConfig < TencentCloud::Common::AbstractModel
-        # @param Switch: <p>on 或 off</p>
+        # @param Switch: on 或 off
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Switch: String
-        # @param MaxAge: <p>有效期，秒</p>
+        # @param MaxAge: 有效期，秒
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type MaxAge: Integer
-        # @param IncludeSubDomains: <p>on 或 off</p>
+        # @param IncludeSubDomains: on 或 off
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IncludeSubDomains: String
-        # @param Preload: <p>on 或 off</p>
+        # @param Preload: on 或 off
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Preload: String
 
@@ -4801,6 +4801,77 @@ module TencentCloud
           @DatabaseId = params['DatabaseId']
           @ProjectId = params['ProjectId']
           @Alias = params['Alias']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyDomainHttpConfig请求参数结构体
+      class ModifyDomainHttpConfigRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>Makers 站点 ID</p>
+        # @type ZoneId: String
+        # @param Domain: <p>要修改 HTTP 配置的域名</p>
+        # @type Domain: String
+        # @param Ipv6: <p>IPv6 开关</p>
+        # @type Ipv6: :class:`Tencentcloud::Makers.v20261113.models.SwitchConfig`
+        # @param Http2: <p>HTTP/2 开关</p>
+        # @type Http2: :class:`Tencentcloud::Makers.v20261113.models.SwitchConfig`
+        # @param OcspStapling: <p>OCSP 装订开关</p>
+        # @type OcspStapling: :class:`Tencentcloud::Makers.v20261113.models.SwitchConfig`
+        # @param ForceRedirect: <p>强制 HTTPS 跳转</p>
+        # @type ForceRedirect: :class:`Tencentcloud::Makers.v20261113.models.ForceRedirectConfig`
+        # @param Hsts: <p>HSTS 配置</p>
+        # @type Hsts: :class:`Tencentcloud::Makers.v20261113.models.HstsConfig`
+
+        attr_accessor :ZoneId, :Domain, :Ipv6, :Http2, :OcspStapling, :ForceRedirect, :Hsts
+
+        def initialize(zoneid=nil, domain=nil, ipv6=nil, http2=nil, ocspstapling=nil, forceredirect=nil, hsts=nil)
+          @ZoneId = zoneid
+          @Domain = domain
+          @Ipv6 = ipv6
+          @Http2 = http2
+          @OcspStapling = ocspstapling
+          @ForceRedirect = forceredirect
+          @Hsts = hsts
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          @Domain = params['Domain']
+          unless params['Ipv6'].nil?
+            @Ipv6 = SwitchConfig.new
+            @Ipv6.deserialize(params['Ipv6'])
+          end
+          unless params['Http2'].nil?
+            @Http2 = SwitchConfig.new
+            @Http2.deserialize(params['Http2'])
+          end
+          unless params['OcspStapling'].nil?
+            @OcspStapling = SwitchConfig.new
+            @OcspStapling.deserialize(params['OcspStapling'])
+          end
+          unless params['ForceRedirect'].nil?
+            @ForceRedirect = ForceRedirectConfig.new
+            @ForceRedirect.deserialize(params['ForceRedirect'])
+          end
+          unless params['Hsts'].nil?
+            @Hsts = HstsConfig.new
+            @Hsts.deserialize(params['Hsts'])
+          end
+        end
+      end
+
+      # ModifyDomainHttpConfig返回参数结构体
+      class ModifyDomainHttpConfigResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
           @RequestId = params['RequestId']
         end
       end
@@ -5803,7 +5874,7 @@ module TencentCloud
 
       # 开关配置
       class SwitchConfig < TencentCloud::Common::AbstractModel
-        # @param Switch: <p>on 或 off</p>
+        # @param Switch: on 或 off
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Switch: String
 

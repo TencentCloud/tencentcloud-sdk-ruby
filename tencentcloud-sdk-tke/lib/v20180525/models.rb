@@ -1580,9 +1580,9 @@ module TencentCloud
 
       # 弹性容器集群内网访问LB信息
       class ClusterInternalLB < TencentCloud::Common::AbstractModel
-        # @param Enabled: 是否开启内网访问LB
+        # @param Enabled: <p>是否开启内网访问LB</p>
         # @type Enabled: Boolean
-        # @param SubnetId: 内网访问LB关联的子网Id
+        # @param SubnetId: <p>内网访问LB关联的子网Id</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SubnetId: String
 
@@ -1797,33 +1797,33 @@ module TencentCloud
 
       # 弹性容器集群公网访问负载均衡信息
       class ClusterPublicLB < TencentCloud::Common::AbstractModel
-        # @param Enabled: 是否开启公网访问LB
+        # @param Enabled: <p>是否开启公网访问LB</p>
         # @type Enabled: Boolean
-        # @param AllowFromCidrs: 允许访问的来源CIDR列表
+        # @param AllowFromCidrs: <p>允许访问的来源CIDR列表</p>
         # @type AllowFromCidrs: Array
-        # @param SecurityPolicies: 安全策略放通单个IP或CIDR(例如: "192.168.1.0/24",默认为拒绝所有)
-        # @type SecurityPolicies: Array
-        # @param ExtraParam: 外网访问相关的扩展参数，格式为json
+        # @param ExtraParam: <p>外网访问相关的扩展参数，格式为json</p>
         # @type ExtraParam: String
-        # @param SecurityGroup: 新内外网功能，需要传递安全组
+        # @param SecurityGroup: <p>新内外网功能，需要传递安全组</p>
         # @type SecurityGroup: String
+        # @param SecurityPolicies: <p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>
+        # @type SecurityPolicies: Array
 
-        attr_accessor :Enabled, :AllowFromCidrs, :SecurityPolicies, :ExtraParam, :SecurityGroup
+        attr_accessor :Enabled, :AllowFromCidrs, :ExtraParam, :SecurityGroup, :SecurityPolicies
 
-        def initialize(enabled=nil, allowfromcidrs=nil, securitypolicies=nil, extraparam=nil, securitygroup=nil)
+        def initialize(enabled=nil, allowfromcidrs=nil, extraparam=nil, securitygroup=nil, securitypolicies=nil)
           @Enabled = enabled
           @AllowFromCidrs = allowfromcidrs
-          @SecurityPolicies = securitypolicies
           @ExtraParam = extraparam
           @SecurityGroup = securitygroup
+          @SecurityPolicies = securitypolicies
         end
 
         def deserialize(params)
           @Enabled = params['Enabled']
           @AllowFromCidrs = params['AllowFromCidrs']
-          @SecurityPolicies = params['SecurityPolicies']
           @ExtraParam = params['ExtraParam']
           @SecurityGroup = params['SecurityGroup']
+          @SecurityPolicies = params['SecurityPolicies']
         end
       end
 
@@ -21720,6 +21720,38 @@ module TencentCloud
           @TopicRegion = params['TopicRegion']
           @UpgradeAble = params['UpgradeAble']
           @Version = params['Version']
+        end
+      end
+
+      # SyncClusterSecurityGroupVpcCIDRs请求参数结构体
+      class SyncClusterSecurityGroupVpcCIDRsRequest < TencentCloud::Common::AbstractModel
+        # @param ClusterId: <p>集群ID</p>
+        # @type ClusterId: String
+
+        attr_accessor :ClusterId
+
+        def initialize(clusterid=nil)
+          @ClusterId = clusterid
+        end
+
+        def deserialize(params)
+          @ClusterId = params['ClusterId']
+        end
+      end
+
+      # SyncClusterSecurityGroupVpcCIDRs返回参数结构体
+      class SyncClusterSecurityGroupVpcCIDRsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
         end
       end
 

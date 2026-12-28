@@ -158,164 +158,159 @@ module TencentCloud
 
       # 分账账单明细
       class AllocationDetail < TencentCloud::Common::AbstractModel
-        # @param TreeNodeUniqKey: 分账单元唯一标识
+        # @param TreeNodeUniqKey: <p>分账单元唯一标识</p>
         # @type TreeNodeUniqKey: String
-        # @param TreeNodeUniqKeyName: 分账单元名称
+        # @param TreeNodeUniqKeyName: <p>分账单元名称</p>
         # @type TreeNodeUniqKeyName: String
-        # @param BillDate: 日期：结算日期
+        # @param BillDate: <p>日期：结算日期</p>
         # @type BillDate: String
-        # @param PayerUin: 支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识
+        # @param PayerUin: <p>支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
         # @type PayerUin: String
-        # @param OwnerUin: 使用者 UIN：实际使用资源的账号 ID
+        # @param OwnerUin: <p>使用者 UIN：实际使用资源的账号 ID</p>
         # @type OwnerUin: String
-        # @param OperateUin: 操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）
+        # @param OperateUin: <p>操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）</p>
         # @type OperateUin: String
-        # @param BusinessCode: 产品编码
+        # @param BusinessCode: <p>产品编码</p>
         # @type BusinessCode: String
-        # @param BusinessCodeName: 产品名称：用户所采购的各类云产品
+        # @param BusinessCodeName: <p>产品名称：用户所采购的各类云产品</p>
         # @type BusinessCodeName: String
-        # @param PayMode: 计费模式编码
+        # @param PayMode: <p>计费模式编码</p>
         # @type PayMode: String
-        # @param PayModeName: 计费模式：资源的计费模式，区分为包年包月和按量计费
+        # @param PayModeName: <p>计费模式：资源的计费模式，区分为包年包月和按量计费</p>
         # @type PayModeName: String
-        # @param ProjectId: 项目ID
+        # @param ProjectId: <p>项目ID</p>
         # @type ProjectId: Integer
-        # @param ProjectName: 项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目
+        # @param ProjectName: <p>项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目</p>
         # @type ProjectName: String
-        # @param RegionId: 地域ID
+        # @param RegionId: <p>地域ID</p>
         # @type RegionId: Integer
-        # @param RegionName: 地域名称：资源所属地域
+        # @param RegionName: <p>地域名称：资源所属地域</p>
         # @type RegionName: String
-        # @param ZoneId: 可用区ID
+        # @param ZoneId: <p>可用区ID</p>
         # @type ZoneId: Integer
-        # @param ZoneName: 可用区：资源所属可用区
+        # @param ZoneName: <p>可用区：资源所属可用区</p>
         # @type ZoneName: String
-        # @param ResourceId: 资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+        # @param ResourceId: <p>资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
         # @type ResourceId: String
-        # @param ResourceName: 实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名
+        # @param ResourceName: <p>实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名</p>
         # @type ResourceName: String
-        # @param InstanceType: 实例类型编码
+        # @param InstanceType: <p>实例类型编码</p>
         # @type InstanceType: String
-        # @param InstanceTypeName: 实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”
+        # @param InstanceTypeName: <p>实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”</p>
         # @type InstanceTypeName: String
-        # @param SplitItemId: 分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+        # @param SplitItemId: <p>分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SplitItemId: String
-        # @param SplitItemName: 分拆项名称：涉及分拆产品的分拆后的分拆项
+        # @param SplitItemName: <p>分拆项名称：涉及分拆产品的分拆后的分拆项</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type SplitItemName: String
-        # @param ProductCode: 子产品编码
+        # @param ProductCode: <p>子产品编码</p>
         # @type ProductCode: String
-        # @param ProductCodeName: 子产品名称：用户采购的具体产品细分类型
+        # @param ProductCodeName: <p>子产品名称：用户采购的具体产品细分类型</p>
         # @type ProductCodeName: String
-        # @param ActionType: 交易类型编码
+        # @param ActionType: <p>交易类型编码</p>
         # @type ActionType: String
-        # @param ActionTypeName: 交易类型：明细交易类型
+        # @param ActionTypeName: <p>交易类型：明细交易类型</p>
         # @type ActionTypeName: String
-        # @param OrderId: 订单 ID：包年包月计费模式下订购的订单号
+        # @param OrderId: <p>订单 ID：包年包月计费模式下订购的订单号</p>
         # @type OrderId: String
-        # @param BillId: 交易 ID：结算扣费单号
+        # @param BillId: <p>交易 ID：结算扣费单号</p>
         # @type BillId: String
-        # @param PayTime: 扣费时间：结算扣费时间
+        # @param PayTime: <p>扣费时间：结算扣费时间</p>
         # @type PayTime: String
-        # @param FeeBeginTime: 开始使用时间：产品服务开始使用时间
+        # @param FeeBeginTime: <p>开始使用时间：产品服务开始使用时间</p>
         # @type FeeBeginTime: String
-        # @param FeeEndTime: 结束使用时间：产品服务结束使用时间
+        # @param FeeEndTime: <p>结束使用时间：产品服务结束使用时间</p>
         # @type FeeEndTime: String
-        # @param ComponentCode: 组件类型编码
+        # @param ComponentCode: <p>组件类型编码</p>
         # @type ComponentCode: String
-        # @param ComponentCodeName: 组件类型：用户购买的产品或服务对应的组件大类
+        # @param ComponentCodeName: <p>组件类型：用户购买的产品或服务对应的组件大类</p>
         # @type ComponentCodeName: String
-        # @param SinglePrice: 组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）
+        # @param SinglePrice: <p>组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）</p>
         # @type SinglePrice: String
-        # @param ContractPrice: 组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣
+        # @param ContractPrice: <p>组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣</p>
         # @type ContractPrice: String
-        # @param SinglePriceUnit: 组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位
+        # @param SinglePriceUnit: <p>组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位</p>
         # @type SinglePriceUnit: String
-        # @param UsedAmount: 组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）
+        # @param UsedAmount: <p>组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）</p>
         # @type UsedAmount: String
-        # @param UsedAmountUnit: 组件用量单位：组件用量对应的单位
+        # @param UsedAmountUnit: <p>组件用量单位：组件用量对应的单位</p>
         # @type UsedAmountUnit: String
-        # @param TimeSpan: 使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）
+        # @param TimeSpan: <p>使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）</p>
         # @type TimeSpan: String
-        # @param TimeUnit: 时长单位：资源使用时长的单位
+        # @param TimeUnit: <p>时长单位：资源使用时长的单位</p>
         # @type TimeUnit: String
-        # @param ReserveDetail: 备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息
+        # @param ReserveDetail: <p>备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息</p>
         # @type ReserveDetail: String
-        # @param SplitRatio: 分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）
+        # @param SplitRatio: <p>分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）</p>
         # @type SplitRatio: String
-        # @param TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        # @param TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式，单位为元</p>
         # @type TotalCost: String
-        # @param RITimeSpan: 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
+        # @param RITimeSpan: <p>预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长</p>
         # @type RITimeSpan: String
-        # @param RICost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        # @param RICost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额，单位为元</p>
         # @type RICost: String
-        # @param SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        # @param SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率，单位为元</p>
         # @type SPCost: String
-        # @param Discount: 折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）
+        # @param Discount: <p>折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）</p>
         # @type Discount: String
-        # @param BlendedDiscount: 混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
+        # @param BlendedDiscount: <p>混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价</p>
         # @type BlendedDiscount: String
-        # @param RealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率，单位为元</p>
         # @type RealTotalCost: String
-        # @param CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
+        # @param CashPayAmount: <p>现金账户支出(元)：通过现金账户支付的金额</p>
         # @type CashPayAmount: String
-        # @param VoucherPayAmount: 代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额
+        # @param VoucherPayAmount: <p>代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额</p>
         # @type VoucherPayAmount: String
-        # @param IncentivePayAmount: 赠送账户支出(元)：使用赠送金支付的金额
+        # @param IncentivePayAmount: <p>赠送账户支出(元)：使用赠送金支付的金额</p>
         # @type IncentivePayAmount: String
-        # @param TransferPayAmount: 分成账户支出(元)：通过分成金账户支付的金额
+        # @param TransferPayAmount: <p>分成账户支出(元)：通过分成金账户支付的金额</p>
         # @type TransferPayAmount: String
-        # @param Tag: 分账标签：资源绑定的标签
+        # @param Tag: <p>分账标签：资源绑定的标签</p>
         # @type Tag: Array
-        # @param RegionType: 国内国际编码
+        # @param RegionType: <p>国内国际编码</p>
         # @type RegionType: String
-        # @param RegionTypeName: 国内国际：资源所属区域类型（国内、国际）
+        # @param RegionTypeName: <p>国内国际：资源所属区域类型（国内、国际）</p>
         # @type RegionTypeName: String
-        # @param ItemCode: 组件名称编码
+        # @param ItemCode: <p>组件名称编码</p>
         # @type ItemCode: String
-        # @param ItemCodeName: 组件名称：用户购买的产品或服务，所包含的具体组件
+        # @param ItemCodeName: <p>组件名称：用户购买的产品或服务，所包含的具体组件</p>
         # @type ItemCodeName: String
-        # @param AssociatedOrder: 关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等
+        # @param AssociatedOrder: <p>关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等</p>
         # @type AssociatedOrder: String
-        # @param PriceInfo: 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        # @param PriceInfo: <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         # @type PriceInfo: Array
-        # @param Formula: 计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
+        # @param Formula: <p>计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配</p>
         # @type Formula: String
-        # @param FormulaUrl: 计费规则：各产品详细的计费规则官网说明链接
+        # @param FormulaUrl: <p>计费规则：各产品详细的计费规则官网说明链接</p>
         # @type FormulaUrl: String
-        # @param RealTotalMeasure: 原始用量/时长：组件被资源包抵扣前的原始用量
-        # （目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+        # @param RealTotalMeasure: <p>原始用量/时长：组件被资源包抵扣前的原始用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
         # @type RealTotalMeasure: String
-        # @param DeductedMeasure: 抵扣用量/时长（含资源包）：组件被资源包抵扣的用量
-        # （目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+        # @param DeductedMeasure: <p>抵扣用量/时长（含资源包）：组件被资源包抵扣的用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
         # @type DeductedMeasure: String
-        # @param ComponentConfig: 配置描述：资源配置规格信息
+        # @param ComponentConfig: <p>配置描述：资源配置规格信息</p>
         # @type ComponentConfig: String
-        # @param AllocationType: 费用归集类型：费用来源类型，分摊、归集、未分配
-        # 0 - 分摊
-        # 1 - 归集
-        # 2 - 未分配
+        # @param AllocationType: <p>费用归集类型：费用来源类型，分摊、归集、未分配<br>0 - 分摊<br>1 - 归集<br>2 - 未分配</p>
         # @type AllocationType: Integer
-        # @param DiscountObject: 当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
+        # @param DiscountObject: <p>当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。</p>
         # @type DiscountObject: String
-        # @param DiscountType: 当前消费项的优惠类型，例如：折扣、合同价。
+        # @param DiscountType: <p>当前消费项的优惠类型，例如：折扣、合同价。</p>
         # @type DiscountType: String
-        # @param DiscountContent: 对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。
+        # @param DiscountContent: <p>对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。</p>
         # @type DiscountContent: String
-        # @param SPDeduction: SPDeduction
+        # @param SPDeduction: <p>节省计划抵扣金额，单位为元</p><p>节省计划抵扣金额：本产品或服务使用节省计划包抵扣的面值金额，单位为元</p>
         # @type SPDeduction: String
-        # @param SPDeductionRate: SPDeduction
+        # @param SPDeductionRate: <p>节省计划抵扣率</p><p>节省计划抵扣率：节省计划包抵扣面值占节省计划抵扣组件原价的比例</p>
         # @type SPDeductionRate: String
-        # @param BillMonth: 账单月
+        # @param BillMonth: <p>账单月</p>
         # @type BillMonth: String
 
         attr_accessor :TreeNodeUniqKey, :TreeNodeUniqKeyName, :BillDate, :PayerUin, :OwnerUin, :OperateUin, :BusinessCode, :BusinessCodeName, :PayMode, :PayModeName, :ProjectId, :ProjectName, :RegionId, :RegionName, :ZoneId, :ZoneName, :ResourceId, :ResourceName, :InstanceType, :InstanceTypeName, :SplitItemId, :SplitItemName, :ProductCode, :ProductCodeName, :ActionType, :ActionTypeName, :OrderId, :BillId, :PayTime, :FeeBeginTime, :FeeEndTime, :ComponentCode, :ComponentCodeName, :SinglePrice, :ContractPrice, :SinglePriceUnit, :UsedAmount, :UsedAmountUnit, :TimeSpan, :TimeUnit, :ReserveDetail, :SplitRatio, :TotalCost, :RITimeSpan, :RICost, :SPCost, :Discount, :BlendedDiscount, :RealTotalCost, :CashPayAmount, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :Tag, :RegionType, :RegionTypeName, :ItemCode, :ItemCodeName, :AssociatedOrder, :PriceInfo, :Formula, :FormulaUrl, :RealTotalMeasure, :DeductedMeasure, :ComponentConfig, :AllocationType, :DiscountObject, :DiscountType, :DiscountContent, :SPDeduction, :SPDeductionRate, :BillMonth
         extend Gem::Deprecate
-        deprecate :SplitItemId, :none, 2026, 11
-        deprecate :SplitItemId=, :none, 2026, 11
-        deprecate :SplitItemName, :none, 2026, 11
-        deprecate :SplitItemName=, :none, 2026, 11
+        deprecate :SplitItemId, :none, 2026, 12
+        deprecate :SplitItemId=, :none, 2026, 12
+        deprecate :SplitItemName, :none, 2026, 12
+        deprecate :SplitItemName=, :none, 2026, 12
 
         def initialize(treenodeuniqkey=nil, treenodeuniqkeyname=nil, billdate=nil, payeruin=nil, owneruin=nil, operateuin=nil, businesscode=nil, businesscodename=nil, paymode=nil, paymodename=nil, projectid=nil, projectname=nil, regionid=nil, regionname=nil, zoneid=nil, zonename=nil, resourceid=nil, resourcename=nil, instancetype=nil, instancetypename=nil, splititemid=nil, splititemname=nil, productcode=nil, productcodename=nil, actiontype=nil, actiontypename=nil, orderid=nil, billid=nil, paytime=nil, feebegintime=nil, feeendtime=nil, componentcode=nil, componentcodename=nil, singleprice=nil, contractprice=nil, singlepriceunit=nil, usedamount=nil, usedamountunit=nil, timespan=nil, timeunit=nil, reservedetail=nil, splitratio=nil, totalcost=nil, ritimespan=nil, ricost=nil, spcost=nil, discount=nil, blendeddiscount=nil, realtotalcost=nil, cashpayamount=nil, voucherpayamount=nil, incentivepayamount=nil, transferpayamount=nil, tag=nil, regiontype=nil, regiontypename=nil, itemcode=nil, itemcodename=nil, associatedorder=nil, priceinfo=nil, formula=nil, formulaurl=nil, realtotalmeasure=nil, deductedmeasure=nil, componentconfig=nil, allocationtype=nil, discountobject=nil, discounttype=nil, discountcontent=nil, spdeduction=nil, spdeductionrate=nil, billmonth=nil)
           @TreeNodeUniqKey = treenodeuniqkey
@@ -1235,10 +1230,10 @@ module TencentCloud
 
         attr_accessor :TreeNodeUniqKey, :TreeNodeUniqKeyName, :BillDate, :PayerUin, :OwnerUin, :OperateUin, :PayMode, :PayModeName, :ActionType, :ActionTypeName, :BusinessCode, :BusinessCodeName, :ProductCode, :ProductCodeName, :RegionId, :RegionName, :ZoneId, :ZoneName, :InstanceType, :InstanceTypeName, :ResourceId, :ResourceName, :Tag, :ProjectId, :ProjectName, :AllocationType, :TotalCost, :RiTimeSpan, :RiCost, :RealTotalCost, :CashPayAmount, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :ItemCode, :ItemCodeName, :ComponentCode, :ComponentCodeName, :SplitItemId, :SplitItemName, :FeeBeginTime, :FeeEndTime, :SPCost, :RegionType, :RegionTypeName, :SinglePrice, :ContractPrice, :SinglePriceUnit, :UsedAmount, :UsedAmountUnit, :TimeSpan, :TimeUnit, :ReserveDetail, :RealTotalMeasure, :DeductedMeasure, :Discount, :BlendedDiscount, :PriceInfo, :Formula, :FormulaUrl, :ComponentConfig, :SPDeduction, :SPDeductionRate, :AssociatedOrder, :DiscountObject, :DiscountType, :DiscountContent, :BillMonth
         extend Gem::Deprecate
-        deprecate :SplitItemId, :none, 2026, 11
-        deprecate :SplitItemId=, :none, 2026, 11
-        deprecate :SplitItemName, :none, 2026, 11
-        deprecate :SplitItemName=, :none, 2026, 11
+        deprecate :SplitItemId, :none, 2026, 12
+        deprecate :SplitItemId=, :none, 2026, 12
+        deprecate :SplitItemName, :none, 2026, 12
+        deprecate :SplitItemName=, :none, 2026, 12
 
         def initialize(treenodeuniqkey=nil, treenodeuniqkeyname=nil, billdate=nil, payeruin=nil, owneruin=nil, operateuin=nil, paymode=nil, paymodename=nil, actiontype=nil, actiontypename=nil, businesscode=nil, businesscodename=nil, productcode=nil, productcodename=nil, regionid=nil, regionname=nil, zoneid=nil, zonename=nil, instancetype=nil, instancetypename=nil, resourceid=nil, resourcename=nil, tag=nil, projectid=nil, projectname=nil, allocationtype=nil, totalcost=nil, ritimespan=nil, ricost=nil, realtotalcost=nil, cashpayamount=nil, voucherpayamount=nil, incentivepayamount=nil, transferpayamount=nil, itemcode=nil, itemcodename=nil, componentcode=nil, componentcodename=nil, splititemid=nil, splititemname=nil, feebegintime=nil, feeendtime=nil, spcost=nil, regiontype=nil, regiontypename=nil, singleprice=nil, contractprice=nil, singlepriceunit=nil, usedamount=nil, usedamountunit=nil, timespan=nil, timeunit=nil, reservedetail=nil, realtotalmeasure=nil, deductedmeasure=nil, discount=nil, blendeddiscount=nil, priceinfo=nil, formula=nil, formulaurl=nil, componentconfig=nil, spdeduction=nil, spdeductionrate=nil, associatedorder=nil, discountobject=nil, discounttype=nil, discountcontent=nil, billmonth=nil)
           @TreeNodeUniqKey = treenodeuniqkey
@@ -1488,10 +1483,10 @@ module TencentCloud
 
         attr_accessor :TreeNodeUniqKey, :TreeNodeUniqKeyName, :BillDate, :PayerUin, :OwnerUin, :OperateUin, :PayMode, :PayModeName, :ActionType, :ActionTypeName, :BusinessCode, :BusinessCodeName, :ProductCode, :ProductCodeName, :RegionId, :RegionName, :ZoneId, :ZoneName, :InstanceType, :InstanceTypeName, :ResourceId, :ResourceName, :Tag, :ProjectId, :ProjectName, :AllocationType, :TotalCost, :RiTimeSpan, :RiCost, :RealTotalCost, :CashPayAmount, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :SplitItemId, :SplitItemName, :FeeBeginTime, :FeeEndTime, :SPCost, :RegionType, :RegionTypeName, :ComponentConfig, :SPDeduction, :BillMonth
         extend Gem::Deprecate
-        deprecate :SplitItemId, :none, 2026, 11
-        deprecate :SplitItemId=, :none, 2026, 11
-        deprecate :SplitItemName, :none, 2026, 11
-        deprecate :SplitItemName=, :none, 2026, 11
+        deprecate :SplitItemId, :none, 2026, 12
+        deprecate :SplitItemId=, :none, 2026, 12
+        deprecate :SplitItemName, :none, 2026, 12
+        deprecate :SplitItemName=, :none, 2026, 12
 
         def initialize(treenodeuniqkey=nil, treenodeuniqkeyname=nil, billdate=nil, payeruin=nil, owneruin=nil, operateuin=nil, paymode=nil, paymodename=nil, actiontype=nil, actiontypename=nil, businesscode=nil, businesscodename=nil, productcode=nil, productcodename=nil, regionid=nil, regionname=nil, zoneid=nil, zonename=nil, instancetype=nil, instancetypename=nil, resourceid=nil, resourcename=nil, tag=nil, projectid=nil, projectname=nil, allocationtype=nil, totalcost=nil, ritimespan=nil, ricost=nil, realtotalcost=nil, cashpayamount=nil, voucherpayamount=nil, incentivepayamount=nil, transferpayamount=nil, splititemid=nil, splititemname=nil, feebegintime=nil, feeendtime=nil, spcost=nil, regiontype=nil, regiontypename=nil, componentconfig=nil, spdeduction=nil, billmonth=nil)
           @TreeNodeUniqKey = treenodeuniqkey
@@ -2498,10 +2493,10 @@ module TencentCloud
 
         attr_accessor :ComponentCodeName, :ItemCodeName, :SinglePrice, :SpecifiedPrice, :PriceUnit, :UsedAmount, :UsedAmountUnit, :RealTotalMeasure, :DeductedMeasure, :TimeSpan, :TimeUnitName, :Cost, :Discount, :ReduceType, :RealCost, :VoucherPayAmount, :CashPayAmount, :IncentivePayAmount, :TransferPayAmount, :ItemCode, :ComponentCode, :ContractPrice, :InstanceType, :RiTimeSpan, :OriginalCostWithRI, :SPDeductionRate, :SPDeduction, :OriginalCostWithSP, :BlendedDiscount, :ComponentConfig
         extend Gem::Deprecate
-        deprecate :SpecifiedPrice, :none, 2026, 11
-        deprecate :SpecifiedPrice=, :none, 2026, 11
-        deprecate :SPDeduction, :none, 2026, 11
-        deprecate :SPDeduction=, :none, 2026, 11
+        deprecate :SpecifiedPrice, :none, 2026, 12
+        deprecate :SpecifiedPrice=, :none, 2026, 12
+        deprecate :SPDeduction, :none, 2026, 12
+        deprecate :SPDeduction=, :none, 2026, 12
 
         def initialize(componentcodename=nil, itemcodename=nil, singleprice=nil, specifiedprice=nil, priceunit=nil, usedamount=nil, usedamountunit=nil, realtotalmeasure=nil, deductedmeasure=nil, timespan=nil, timeunitname=nil, cost=nil, discount=nil, reducetype=nil, realcost=nil, voucherpayamount=nil, cashpayamount=nil, incentivepayamount=nil, transferpayamount=nil, itemcode=nil, componentcode=nil, contractprice=nil, instancetype=nil, ritimespan=nil, originalcostwithri=nil, spdeductionrate=nil, spdeduction=nil, originalcostwithsp=nil, blendeddiscount=nil, componentconfig=nil)
           @ComponentCodeName = componentcodename
@@ -2678,8 +2673,8 @@ module TencentCloud
 
         attr_accessor :BusinessCodeName, :ProductCodeName, :PayModeName, :ProjectName, :RegionName, :ZoneName, :ResourceId, :ResourceName, :ActionTypeName, :OrderId, :PayTime, :FeeBeginTime, :FeeEndTime, :ConfigDesc, :ExtendField1, :ExtendField2, :TotalCost, :Discount, :ReduceType, :RealTotalCost, :VoucherPayAmount, :CashPayAmount, :IncentivePayAmount, :TransferPayAmount, :ExtendField3, :ExtendField4, :ExtendField5, :Tags, :OwnerUin, :OperateUin, :BusinessCode, :ProductCode, :RegionId, :InstanceType, :OriginalCostWithRI, :SPDeduction, :OriginalCostWithSP, :BillMonth
         extend Gem::Deprecate
-        deprecate :SPDeduction, :none, 2026, 11
-        deprecate :SPDeduction=, :none, 2026, 11
+        deprecate :SPDeduction, :none, 2026, 12
+        deprecate :SPDeduction=, :none, 2026, 12
 
         def initialize(businesscodename=nil, productcodename=nil, paymodename=nil, projectname=nil, regionname=nil, zonename=nil, resourceid=nil, resourcename=nil, actiontypename=nil, orderid=nil, paytime=nil, feebegintime=nil, feeendtime=nil, configdesc=nil, extendfield1=nil, extendfield2=nil, totalcost=nil, discount=nil, reducetype=nil, realtotalcost=nil, voucherpayamount=nil, cashpayamount=nil, incentivepayamount=nil, transferpayamount=nil, extendfield3=nil, extendfield4=nil, extendfield5=nil, tags=nil, owneruin=nil, operateuin=nil, businesscode=nil, productcode=nil, regionid=nil, instancetype=nil, originalcostwithri=nil, spdeduction=nil, originalcostwithsp=nil, billmonth=nil)
           @BusinessCodeName = businesscodename
@@ -3037,8 +3032,8 @@ module TencentCloud
 
         attr_accessor :BusinessCodeName, :ProductCodeName, :PayModeName, :ProjectName, :RegionName, :ZoneName, :ResourceId, :ResourceName, :ActionTypeName, :OrderId, :PayTime, :FeeBeginTime, :FeeEndTime, :ConfigDesc, :ExtendField1, :ExtendField2, :TotalCost, :Discount, :ReduceType, :RealTotalCost, :VoucherPayAmount, :CashPayAmount, :IncentivePayAmount, :TransferPayAmount, :ExtendField3, :ExtendField4, :ExtendField5, :Tags, :PayerUin, :OwnerUin, :OperateUin, :BusinessCode, :ProductCode, :RegionId, :InstanceType, :OriginalCostWithRI, :SPDeduction, :OriginalCostWithSP, :BillMonth
         extend Gem::Deprecate
-        deprecate :SPDeduction, :none, 2026, 11
-        deprecate :SPDeduction=, :none, 2026, 11
+        deprecate :SPDeduction, :none, 2026, 12
+        deprecate :SPDeduction=, :none, 2026, 12
 
         def initialize(businesscodename=nil, productcodename=nil, paymodename=nil, projectname=nil, regionname=nil, zonename=nil, resourceid=nil, resourcename=nil, actiontypename=nil, orderid=nil, paytime=nil, feebegintime=nil, feeendtime=nil, configdesc=nil, extendfield1=nil, extendfield2=nil, totalcost=nil, discount=nil, reducetype=nil, realtotalcost=nil, voucherpayamount=nil, cashpayamount=nil, incentivepayamount=nil, transferpayamount=nil, extendfield3=nil, extendfield4=nil, extendfield5=nil, tags=nil, payeruin=nil, owneruin=nil, operateuin=nil, businesscode=nil, productcode=nil, regionid=nil, instancetype=nil, originalcostwithri=nil, spdeduction=nil, originalcostwithsp=nil, billmonth=nil)
           @BusinessCodeName = businesscodename
@@ -4869,7 +4864,7 @@ module TencentCloud
 
       # CreateAllocationTag请求参数结构体
       class CreateAllocationTagRequest < TencentCloud::Common::AbstractModel
-        # @param TagKey: 用户分账标签键
+        # @param TagKey: <p>用户分账标签键</p>
         # @type TagKey: Array
 
         attr_accessor :TagKey
@@ -5646,10 +5641,10 @@ module TencentCloud
 
         attr_accessor :Balance, :Uin, :RealBalance, :CashAccountBalance, :IncomeIntoAccountBalance, :PresentAccountBalance, :FreezeAmount, :OweAmount, :IsAllowArrears, :IsCreditLimited, :CreditAmount, :CreditBalance, :RealCreditBalance, :TempCredit, :TempAmountInfoList, :RequestId
         extend Gem::Deprecate
-        deprecate :IsAllowArrears, :none, 2026, 11
-        deprecate :IsAllowArrears=, :none, 2026, 11
-        deprecate :IsCreditLimited, :none, 2026, 11
-        deprecate :IsCreditLimited=, :none, 2026, 11
+        deprecate :IsAllowArrears, :none, 2026, 12
+        deprecate :IsAllowArrears=, :none, 2026, 12
+        deprecate :IsCreditLimited, :none, 2026, 12
+        deprecate :IsCreditLimited=, :none, 2026, 12
 
         def initialize(balance=nil, uin=nil, realbalance=nil, cashaccountbalance=nil, incomeintoaccountbalance=nil, presentaccountbalance=nil, freezeamount=nil, oweamount=nil, isallowarrears=nil, iscreditlimited=nil, creditamount=nil, creditbalance=nil, realcreditbalance=nil, tempcredit=nil, tempamountinfolist=nil, requestid=nil)
           @Balance = balance
@@ -6576,8 +6571,8 @@ module TencentCloud
 
         attr_accessor :Limit, :Offset, :Month, :PeriodType, :TreeNodeUniqKeys, :SortType, :Sort, :BillDates, :BusinessCodes, :SearchKey
         extend Gem::Deprecate
-        deprecate :SearchKey, :none, 2026, 11
-        deprecate :SearchKey=, :none, 2026, 11
+        deprecate :SearchKey, :none, 2026, 12
+        deprecate :SearchKey=, :none, 2026, 12
 
         def initialize(limit=nil, offset=nil, month=nil, periodtype=nil, treenodeuniqkeys=nil, sorttype=nil, sort=nil, billdates=nil, businesscodes=nil, searchkey=nil)
           @Limit = limit
@@ -7202,8 +7197,8 @@ module TencentCloud
 
         attr_accessor :Offset, :Limit, :PeriodType, :Month, :BeginTime, :EndTime, :NeedRecordNum, :PayMode, :ResourceId, :ActionType, :ProjectId, :BusinessCode, :Context
         extend Gem::Deprecate
-        deprecate :PeriodType, :none, 2026, 11
-        deprecate :PeriodType=, :none, 2026, 11
+        deprecate :PeriodType, :none, 2026, 12
+        deprecate :PeriodType=, :none, 2026, 12
 
         def initialize(offset=nil, limit=nil, periodtype=nil, month=nil, begintime=nil, endtime=nil, needrecordnum=nil, paymode=nil, resourceid=nil, actiontype=nil, projectid=nil, businesscode=nil, context=nil)
           @Offset = offset
@@ -7339,10 +7334,10 @@ module TencentCloud
 
         attr_accessor :Offset, :Limit, :PeriodType, :Month, :BeginTime, :EndTime, :NeedRecordNum, :ProductCode, :PayMode, :ResourceId, :ActionType, :ProjectId, :BusinessCode, :Context, :PayerUin
         extend Gem::Deprecate
-        deprecate :PeriodType, :none, 2026, 11
-        deprecate :PeriodType=, :none, 2026, 11
-        deprecate :ProductCode, :none, 2026, 11
-        deprecate :ProductCode=, :none, 2026, 11
+        deprecate :PeriodType, :none, 2026, 12
+        deprecate :PeriodType=, :none, 2026, 12
+        deprecate :ProductCode, :none, 2026, 12
+        deprecate :ProductCode=, :none, 2026, 12
 
         def initialize(offset=nil, limit=nil, periodtype=nil, month=nil, begintime=nil, endtime=nil, needrecordnum=nil, productcode=nil, paymode=nil, resourceid=nil, actiontype=nil, projectid=nil, businesscode=nil, context=nil, payeruin=nil)
           @Offset = offset
@@ -7626,8 +7621,8 @@ module TencentCloud
 
         attr_accessor :Offset, :Limit, :Month, :PeriodType, :NeedRecordNum, :ActionType, :ResourceId, :PayMode, :BusinessCode, :TagKey, :TagValue
         extend Gem::Deprecate
-        deprecate :PeriodType, :none, 2026, 11
-        deprecate :PeriodType=, :none, 2026, 11
+        deprecate :PeriodType, :none, 2026, 12
+        deprecate :PeriodType=, :none, 2026, 12
 
         def initialize(offset=nil, limit=nil, month=nil, periodtype=nil, needrecordnum=nil, actiontype=nil, resourceid=nil, paymode=nil, businesscode=nil, tagkey=nil, tagvalue=nil)
           @Offset = offset
@@ -7719,8 +7714,8 @@ module TencentCloud
 
         attr_accessor :Offset, :Limit, :Month, :PeriodType, :NeedRecordNum, :ActionType, :ResourceId, :PayMode, :BusinessCode, :PayerUin, :TagKey, :TagValue
         extend Gem::Deprecate
-        deprecate :PeriodType, :none, 2026, 11
-        deprecate :PeriodType=, :none, 2026, 11
+        deprecate :PeriodType, :none, 2026, 12
+        deprecate :PeriodType=, :none, 2026, 12
 
         def initialize(offset=nil, limit=nil, month=nil, periodtype=nil, needrecordnum=nil, actiontype=nil, resourceid=nil, paymode=nil, businesscode=nil, payeruin=nil, tagkey=nil, tagvalue=nil)
           @Offset = offset
@@ -10385,10 +10380,10 @@ module TencentCloud
 
         attr_accessor :PayerUin, :OwnerUin, :OperateUin, :InstanceType, :InstanceTypeName, :ResourceId, :ResourceName, :TreeNodeUniqKey, :TreeNodeUniqKeyName, :RuleId, :RuleName, :BusinessCode, :BusinessCodeName, :ItemCode, :ItemCodeName, :RegionId, :RegionName, :Tag, :RealTotalCost, :CashPayAmount, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :AllocationType, :BelongTreeNodeUniqKey, :BelongRule, :OtherTreeNodeUniqKeys, :OtherRules, :ProjectId, :ProjectName, :ProductCode, :ProductCodeName, :PayMode, :PayModeName, :ActionType, :ActionTypeName, :SplitItemId, :SplitItemName, :EffectiveMode
         extend Gem::Deprecate
-        deprecate :SplitItemId, :none, 2026, 11
-        deprecate :SplitItemId=, :none, 2026, 11
-        deprecate :SplitItemName, :none, 2026, 11
-        deprecate :SplitItemName=, :none, 2026, 11
+        deprecate :SplitItemId, :none, 2026, 12
+        deprecate :SplitItemId=, :none, 2026, 12
+        deprecate :SplitItemName, :none, 2026, 12
+        deprecate :SplitItemName=, :none, 2026, 12
 
         def initialize(payeruin=nil, owneruin=nil, operateuin=nil, instancetype=nil, instancetypename=nil, resourceid=nil, resourcename=nil, treenodeuniqkey=nil, treenodeuniqkeyname=nil, ruleid=nil, rulename=nil, businesscode=nil, businesscodename=nil, itemcode=nil, itemcodename=nil, regionid=nil, regionname=nil, tag=nil, realtotalcost=nil, cashpayamount=nil, voucherpayamount=nil, incentivepayamount=nil, transferpayamount=nil, allocationtype=nil, belongtreenodeuniqkey=nil, belongrule=nil, othertreenodeuniqkeys=nil, otherrules=nil, projectid=nil, projectname=nil, productcode=nil, productcodename=nil, paymode=nil, paymodename=nil, actiontype=nil, actiontypename=nil, splititemid=nil, splititemname=nil, effectivemode=nil)
           @PayerUin = payeruin

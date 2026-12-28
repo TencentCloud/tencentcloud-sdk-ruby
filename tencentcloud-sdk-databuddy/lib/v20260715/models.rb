@@ -2758,10 +2758,15 @@ module TencentCloud
         # @type Prompts: Array
         # @param Tags: <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
         # @type Tags: String
+        # @param TimeZone: <p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>
+        # @type TimeZone: String
 
-        attr_accessor :WorkspaceId, :Name, :Schedule, :SessionType, :ScheduleType, :Prompt, :AnalysisSpaceId, :SkillIds, :ModelId, :StartTime, :EndTime, :MCPIds, :Files, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :Tags
+        attr_accessor :WorkspaceId, :Name, :Schedule, :SessionType, :ScheduleType, :Prompt, :AnalysisSpaceId, :SkillIds, :ModelId, :StartTime, :EndTime, :MCPIds, :Files, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :Tags, :TimeZone
+        extend Gem::Deprecate
+        deprecate :Timezone, :none, 2026, 12
+        deprecate :Timezone=, :none, 2026, 12
 
-        def initialize(workspaceid=nil, name=nil, schedule=nil, sessiontype=nil, scheduletype=nil, prompt=nil, analysisspaceid=nil, skillids=nil, modelid=nil, starttime=nil, endtime=nil, mcpids=nil, files=nil, timezone=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, tags=nil)
+        def initialize(workspaceid=nil, name=nil, schedule=nil, sessiontype=nil, scheduletype=nil, prompt=nil, analysisspaceid=nil, skillids=nil, modelid=nil, starttime=nil, endtime=nil, mcpids=nil, files=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, tags=nil, timezone=nil)
           @WorkspaceId = workspaceid
           @Name = name
           @Schedule = schedule
@@ -2775,11 +2780,11 @@ module TencentCloud
           @EndTime = endtime
           @MCPIds = mcpids
           @Files = files
-          @Timezone = timezone
           @AlarmEnabled = alarmenabled
           @AlarmChannels = alarmchannels
           @Prompts = prompts
           @Tags = tags
+          @TimeZone = timezone
         end
 
         def deserialize(params)
@@ -2803,7 +2808,6 @@ module TencentCloud
               @Files << scheduledtaskfile_tmp
             end
           end
-          @Timezone = params['Timezone']
           @AlarmEnabled = params['AlarmEnabled']
           @AlarmChannels = params['AlarmChannels']
           unless params['Prompts'].nil?
@@ -2815,6 +2819,7 @@ module TencentCloud
             end
           end
           @Tags = params['Tags']
+          @TimeZone = params['TimeZone']
         end
       end
 
@@ -4632,14 +4637,20 @@ module TencentCloud
         # @type ViewName: String
         # @param WorkspaceId: 调用时所在workspace唯一id
         # @type WorkspaceId: String
+        # @param ConnectionId: 数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。
+        # @type ConnectionId: String
+        # @param CatalogSource: 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。
+        # @type CatalogSource: String
 
-        attr_accessor :CatalogName, :SchemaName, :ViewName, :WorkspaceId
+        attr_accessor :CatalogName, :SchemaName, :ViewName, :WorkspaceId, :ConnectionId, :CatalogSource
 
-        def initialize(catalogname=nil, schemaname=nil, viewname=nil, workspaceid=nil)
+        def initialize(catalogname=nil, schemaname=nil, viewname=nil, workspaceid=nil, connectionid=nil, catalogsource=nil)
           @CatalogName = catalogname
           @SchemaName = schemaname
           @ViewName = viewname
           @WorkspaceId = workspaceid
+          @ConnectionId = connectionid
+          @CatalogSource = catalogsource
         end
 
         def deserialize(params)
@@ -4647,6 +4658,8 @@ module TencentCloud
           @SchemaName = params['SchemaName']
           @ViewName = params['ViewName']
           @WorkspaceId = params['WorkspaceId']
+          @ConnectionId = params['ConnectionId']
+          @CatalogSource = params['CatalogSource']
         end
       end
 
@@ -7818,15 +7831,21 @@ module TencentCloud
         # @type WorkspaceId: String
         # @param FetchOption: <p>数据获取选项，可选，控制是否返回权限信息及按权限过滤</p>
         # @type FetchOption: :class:`Tencentcloud::Databuddy.v20260715.models.FetchOption`
+        # @param ConnectionId: 数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径
+        # @type ConnectionId: String
+        # @param CatalogSource: 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。
+        # @type CatalogSource: String
 
-        attr_accessor :CatalogName, :SchemaName, :ViewName, :WorkspaceId, :FetchOption
+        attr_accessor :CatalogName, :SchemaName, :ViewName, :WorkspaceId, :FetchOption, :ConnectionId, :CatalogSource
 
-        def initialize(catalogname=nil, schemaname=nil, viewname=nil, workspaceid=nil, fetchoption=nil)
+        def initialize(catalogname=nil, schemaname=nil, viewname=nil, workspaceid=nil, fetchoption=nil, connectionid=nil, catalogsource=nil)
           @CatalogName = catalogname
           @SchemaName = schemaname
           @ViewName = viewname
           @WorkspaceId = workspaceid
           @FetchOption = fetchoption
+          @ConnectionId = connectionid
+          @CatalogSource = catalogsource
         end
 
         def deserialize(params)
@@ -7838,6 +7857,8 @@ module TencentCloud
             @FetchOption = FetchOption.new
             @FetchOption.deserialize(params['FetchOption'])
           end
+          @ConnectionId = params['ConnectionId']
+          @CatalogSource = params['CatalogSource']
         end
       end
 
@@ -15171,10 +15192,15 @@ module TencentCloud
         # @type Prompts: Array
         # @param Tags: <p>任务标签，英文逗号分隔；无标签时为空。</p>
         # @type Tags: String
+        # @param TimeZone: <p>实际生效的调度时区（IANA，如 Asia/Shanghai）。兼容期内与 Timezone 返回同值。</p>
+        # @type TimeZone: String
 
-        attr_accessor :ScheduledTaskId, :Name, :Prompt, :Schedule, :Status, :SessionType, :AnalysisSpaceId, :WorkspaceId, :CreateUserUin, :CreateTime, :ModifyTime, :StartTime, :EndTime, :SkillIds, :ModelId, :ScheduleType, :UpdateUserUin, :MCPIds, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :Tags
+        attr_accessor :ScheduledTaskId, :Name, :Prompt, :Schedule, :Status, :SessionType, :AnalysisSpaceId, :WorkspaceId, :CreateUserUin, :CreateTime, :ModifyTime, :StartTime, :EndTime, :SkillIds, :ModelId, :ScheduleType, :UpdateUserUin, :MCPIds, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :Tags, :TimeZone
+        extend Gem::Deprecate
+        deprecate :Timezone, :none, 2026, 12
+        deprecate :Timezone=, :none, 2026, 12
 
-        def initialize(scheduledtaskid=nil, name=nil, prompt=nil, schedule=nil, status=nil, sessiontype=nil, analysisspaceid=nil, workspaceid=nil, createuseruin=nil, createtime=nil, modifytime=nil, starttime=nil, endtime=nil, skillids=nil, modelid=nil, scheduletype=nil, updateuseruin=nil, mcpids=nil, timezone=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, tags=nil)
+        def initialize(scheduledtaskid=nil, name=nil, prompt=nil, schedule=nil, status=nil, sessiontype=nil, analysisspaceid=nil, workspaceid=nil, createuseruin=nil, createtime=nil, modifytime=nil, starttime=nil, endtime=nil, skillids=nil, modelid=nil, scheduletype=nil, updateuseruin=nil, mcpids=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, tags=nil, timezone=nil)
           @ScheduledTaskId = scheduledtaskid
           @Name = name
           @Prompt = prompt
@@ -15193,11 +15219,11 @@ module TencentCloud
           @ScheduleType = scheduletype
           @UpdateUserUin = updateuseruin
           @MCPIds = mcpids
-          @Timezone = timezone
           @AlarmEnabled = alarmenabled
           @AlarmChannels = alarmchannels
           @Prompts = prompts
           @Tags = tags
+          @TimeZone = timezone
         end
 
         def deserialize(params)
@@ -15219,7 +15245,6 @@ module TencentCloud
           @ScheduleType = params['ScheduleType']
           @UpdateUserUin = params['UpdateUserUin']
           @MCPIds = params['MCPIds']
-          @Timezone = params['Timezone']
           @AlarmEnabled = params['AlarmEnabled']
           @AlarmChannels = params['AlarmChannels']
           unless params['Prompts'].nil?
@@ -15231,6 +15256,7 @@ module TencentCloud
             end
           end
           @Tags = params['Tags']
+          @TimeZone = params['TimeZone']
         end
       end
 
@@ -18666,18 +18692,26 @@ module TencentCloud
         # @type Prompts: Array
         # @param AnalysisSpaceId: <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
         # @type AnalysisSpaceId: String
+        # @param TimeZone: <p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>
+        # @type TimeZone: String
+        # @param Tags: <p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>
+        # @type Tags: String
 
-        attr_accessor :WorkspaceId, :ScheduledTaskId, :Files, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :AnalysisSpaceId
+        attr_accessor :WorkspaceId, :ScheduledTaskId, :Files, :Timezone, :AlarmEnabled, :AlarmChannels, :Prompts, :AnalysisSpaceId, :TimeZone, :Tags
+        extend Gem::Deprecate
+        deprecate :Timezone, :none, 2026, 12
+        deprecate :Timezone=, :none, 2026, 12
 
-        def initialize(workspaceid=nil, scheduledtaskid=nil, files=nil, timezone=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, analysisspaceid=nil)
+        def initialize(workspaceid=nil, scheduledtaskid=nil, files=nil, alarmenabled=nil, alarmchannels=nil, prompts=nil, analysisspaceid=nil, timezone=nil, tags=nil)
           @WorkspaceId = workspaceid
           @ScheduledTaskId = scheduledtaskid
           @Files = files
-          @Timezone = timezone
           @AlarmEnabled = alarmenabled
           @AlarmChannels = alarmchannels
           @Prompts = prompts
           @AnalysisSpaceId = analysisspaceid
+          @TimeZone = timezone
+          @Tags = tags
         end
 
         def deserialize(params)
@@ -18691,7 +18725,6 @@ module TencentCloud
               @Files << scheduledtaskfile_tmp
             end
           end
-          @Timezone = params['Timezone']
           @AlarmEnabled = params['AlarmEnabled']
           @AlarmChannels = params['AlarmChannels']
           unless params['Prompts'].nil?
@@ -18703,6 +18736,8 @@ module TencentCloud
             end
           end
           @AnalysisSpaceId = params['AnalysisSpaceId']
+          @TimeZone = params['TimeZone']
+          @Tags = params['Tags']
         end
       end
 
@@ -19243,16 +19278,22 @@ module TencentCloud
         # @type NewName: String
         # @param NewComment: 新描述，可选，为空表示不修改注释
         # @type NewComment: String
+        # @param ConnectionId: 数据源连接ID，可选（融合版新增字段）
+        # @type ConnectionId: String
+        # @param CatalogSource: 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。
+        # @type CatalogSource: String
 
-        attr_accessor :CatalogName, :SchemaName, :ViewName, :WorkspaceId, :NewName, :NewComment
+        attr_accessor :CatalogName, :SchemaName, :ViewName, :WorkspaceId, :NewName, :NewComment, :ConnectionId, :CatalogSource
 
-        def initialize(catalogname=nil, schemaname=nil, viewname=nil, workspaceid=nil, newname=nil, newcomment=nil)
+        def initialize(catalogname=nil, schemaname=nil, viewname=nil, workspaceid=nil, newname=nil, newcomment=nil, connectionid=nil, catalogsource=nil)
           @CatalogName = catalogname
           @SchemaName = schemaname
           @ViewName = viewname
           @WorkspaceId = workspaceid
           @NewName = newname
           @NewComment = newcomment
+          @ConnectionId = connectionid
+          @CatalogSource = catalogsource
         end
 
         def deserialize(params)
@@ -19262,6 +19303,8 @@ module TencentCloud
           @WorkspaceId = params['WorkspaceId']
           @NewName = params['NewName']
           @NewComment = params['NewComment']
+          @ConnectionId = params['ConnectionId']
+          @CatalogSource = params['CatalogSource']
         end
       end
 
@@ -21412,10 +21455,14 @@ module TencentCloud
         # @type IsAdmin: Boolean
         # @param Tags: <p>合并后标签（用户直绑 + 用户组继承）</p>
         # @type Tags: Array
+        # @param PhoneNum: <p>CAM用户绑定的手机号</p>
+        # @type PhoneNum: String
+        # @param Email: <p>CAM用户绑定的邮箱地址</p>
+        # @type Email: String
 
-        attr_accessor :UserUin, :UserName, :Nickname, :Roles, :UserSource, :CreateTime, :UpdateTime, :IsOwner, :UserTag, :IsAdmin, :Tags
+        attr_accessor :UserUin, :UserName, :Nickname, :Roles, :UserSource, :CreateTime, :UpdateTime, :IsOwner, :UserTag, :IsAdmin, :Tags, :PhoneNum, :Email
 
-        def initialize(useruin=nil, username=nil, nickname=nil, roles=nil, usersource=nil, createtime=nil, updatetime=nil, isowner=nil, usertag=nil, isadmin=nil, tags=nil)
+        def initialize(useruin=nil, username=nil, nickname=nil, roles=nil, usersource=nil, createtime=nil, updatetime=nil, isowner=nil, usertag=nil, isadmin=nil, tags=nil, phonenum=nil, email=nil)
           @UserUin = useruin
           @UserName = username
           @Nickname = nickname
@@ -21427,6 +21474,8 @@ module TencentCloud
           @UserTag = usertag
           @IsAdmin = isadmin
           @Tags = tags
+          @PhoneNum = phonenum
+          @Email = email
         end
 
         def deserialize(params)
@@ -21455,6 +21504,8 @@ module TencentCloud
               @Tags << usertaginfo_tmp
             end
           end
+          @PhoneNum = params['PhoneNum']
+          @Email = params['Email']
         end
       end
 

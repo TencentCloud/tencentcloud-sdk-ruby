@@ -89,7 +89,7 @@ module TencentCloud
         # @type StepId: String
         # @param StepName: 步骤名称
         # @type StepName: String
-        # @param StepStatus: 此检查步骤的结果，pass(校验通过)、failed(校验失败)、notStarted(校验还未开始进行)、blocked(检验阻塞)、warning(校验有告警，但仍通过)
+        # @param StepStatus: <p>检查步骤结果</p><p>枚举值：</p><ul><li>pass： 校验通过</li><li>failed： 校验失败</li><li>warning： 校验有告警，但仍通过</li><li>notStarted： 校验还未开始进行</li><li>blocked： 检验阻塞</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>running： 执行中</li></ul>
         # @type StepStatus: String
         # @param StepMessage: 此检查步骤的错误消息
         # @type StepMessage: String
@@ -809,10 +809,12 @@ module TencentCloud
         # @type ConsumerVpcId: String
         # @param ConsumerSubnetId: <p>subnet id</p>
         # @type ConsumerSubnetId: String
+        # @param ConsumerSecurityGroupIds: <p>消费接入点安全组 ids</p>
+        # @type ConsumerSecurityGroupIds: Array
 
-        attr_accessor :SubscribeId, :SubscribeMode, :AccessType, :Endpoints, :KafkaConfig, :SubscribeObjects, :Protocol, :PipelineInfo, :ExtraAttr, :ConsumerVpcId, :ConsumerSubnetId
+        attr_accessor :SubscribeId, :SubscribeMode, :AccessType, :Endpoints, :KafkaConfig, :SubscribeObjects, :Protocol, :PipelineInfo, :ExtraAttr, :ConsumerVpcId, :ConsumerSubnetId, :ConsumerSecurityGroupIds
 
-        def initialize(subscribeid=nil, subscribemode=nil, accesstype=nil, endpoints=nil, kafkaconfig=nil, subscribeobjects=nil, protocol=nil, pipelineinfo=nil, extraattr=nil, consumervpcid=nil, consumersubnetid=nil)
+        def initialize(subscribeid=nil, subscribemode=nil, accesstype=nil, endpoints=nil, kafkaconfig=nil, subscribeobjects=nil, protocol=nil, pipelineinfo=nil, extraattr=nil, consumervpcid=nil, consumersubnetid=nil, consumersecuritygroupids=nil)
           @SubscribeId = subscribeid
           @SubscribeMode = subscribemode
           @AccessType = accesstype
@@ -824,6 +826,7 @@ module TencentCloud
           @ExtraAttr = extraattr
           @ConsumerVpcId = consumervpcid
           @ConsumerSubnetId = consumersubnetid
+          @ConsumerSecurityGroupIds = consumersecuritygroupids
         end
 
         def deserialize(params)
@@ -869,6 +872,7 @@ module TencentCloud
           end
           @ConsumerVpcId = params['ConsumerVpcId']
           @ConsumerSubnetId = params['ConsumerSubnetId']
+          @ConsumerSecurityGroupIds = params['ConsumerSecurityGroupIds']
         end
       end
 
@@ -3410,7 +3414,7 @@ module TencentCloud
         # @type InstanceId: String
         # @param InstanceStatus: <p>订阅的云数据库实例状态，只有订阅云数据库该值才有意义。可能值为：running, isolated, offline</p>
         # @type InstanceStatus: String
-        # @param Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
+        # @param Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
         # @type Status: String
         # @param SubsStatus: <p>订阅任务状态，可能值为：未启动notStarted, 校验中checking, 校验不通过checkNotPass, 校验通过checkPass, 启动中starting, 运行中running, 异常出错error</p>
         # @type SubsStatus: String
@@ -3486,12 +3490,14 @@ module TencentCloud
         # @param HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HasUnpaidOrder: Boolean
+        # @param ConsumerSecurityGroupIds: <p>消费接入点安全组 ids</p>
+        # @type ConsumerSecurityGroupIds: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :SubscribeId, :SubscribeName, :Product, :InstanceId, :InstanceStatus, :Status, :SubsStatus, :ModifyTime, :CreateTime, :IsolateTime, :ExpireTime, :OfflineTime, :PayType, :AutoRenewFlag, :Region, :Topic, :Broker, :SubscribeMode, :Protocol, :SubscribeObjects, :KafkaConfig, :KafkaVersion, :AccessType, :Endpoints, :PipelineInfo, :Tags, :Errors, :ExtraAttr, :SubscribeVersion, :ConsumerVpcId, :ConsumerSubnetId, :InstanceClass, :SrcShardCount, :BilledShardCount, :NextBilledShardCount, :NextBilledShardTime, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder, :RequestId
+        attr_accessor :SubscribeId, :SubscribeName, :Product, :InstanceId, :InstanceStatus, :Status, :SubsStatus, :ModifyTime, :CreateTime, :IsolateTime, :ExpireTime, :OfflineTime, :PayType, :AutoRenewFlag, :Region, :Topic, :Broker, :SubscribeMode, :Protocol, :SubscribeObjects, :KafkaConfig, :KafkaVersion, :AccessType, :Endpoints, :PipelineInfo, :Tags, :Errors, :ExtraAttr, :SubscribeVersion, :ConsumerVpcId, :ConsumerSubnetId, :InstanceClass, :SrcShardCount, :BilledShardCount, :NextBilledShardCount, :NextBilledShardTime, :PurchaseMode, :PendingPaymentExpireTime, :HasUnpaidOrder, :ConsumerSecurityGroupIds, :RequestId
 
-        def initialize(subscribeid=nil, subscribename=nil, product=nil, instanceid=nil, instancestatus=nil, status=nil, subsstatus=nil, modifytime=nil, createtime=nil, isolatetime=nil, expiretime=nil, offlinetime=nil, paytype=nil, autorenewflag=nil, region=nil, topic=nil, broker=nil, subscribemode=nil, protocol=nil, subscribeobjects=nil, kafkaconfig=nil, kafkaversion=nil, accesstype=nil, endpoints=nil, pipelineinfo=nil, tags=nil, errors=nil, extraattr=nil, subscribeversion=nil, consumervpcid=nil, consumersubnetid=nil, instanceclass=nil, srcshardcount=nil, billedshardcount=nil, nextbilledshardcount=nil, nextbilledshardtime=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil, requestid=nil)
+        def initialize(subscribeid=nil, subscribename=nil, product=nil, instanceid=nil, instancestatus=nil, status=nil, subsstatus=nil, modifytime=nil, createtime=nil, isolatetime=nil, expiretime=nil, offlinetime=nil, paytype=nil, autorenewflag=nil, region=nil, topic=nil, broker=nil, subscribemode=nil, protocol=nil, subscribeobjects=nil, kafkaconfig=nil, kafkaversion=nil, accesstype=nil, endpoints=nil, pipelineinfo=nil, tags=nil, errors=nil, extraattr=nil, subscribeversion=nil, consumervpcid=nil, consumersubnetid=nil, instanceclass=nil, srcshardcount=nil, billedshardcount=nil, nextbilledshardcount=nil, nextbilledshardtime=nil, purchasemode=nil, pendingpaymentexpiretime=nil, hasunpaidorder=nil, consumersecuritygroupids=nil, requestid=nil)
           @SubscribeId = subscribeid
           @SubscribeName = subscribename
           @Product = product
@@ -3531,6 +3537,7 @@ module TencentCloud
           @PurchaseMode = purchasemode
           @PendingPaymentExpireTime = pendingpaymentexpiretime
           @HasUnpaidOrder = hasunpaidorder
+          @ConsumerSecurityGroupIds = consumersecuritygroupids
           @RequestId = requestid
         end
 
@@ -3619,6 +3626,7 @@ module TencentCloud
           @PurchaseMode = params['PurchaseMode']
           @PendingPaymentExpireTime = params['PendingPaymentExpireTime']
           @HasUnpaidOrder = params['HasUnpaidOrder']
+          @ConsumerSecurityGroupIds = params['ConsumerSecurityGroupIds']
           @RequestId = params['RequestId']
         end
       end
@@ -4276,7 +4284,7 @@ module TencentCloud
         # @type CheckItemName: String
         # @param Description: 检查项详细内容
         # @type Description: String
-        # @param CheckResult: pass(通过)，failed(失败), warning(校验有警告，但仍通过)
+        # @param CheckResult: <p>检查项结果</p><p>枚举值：</p><ul><li>pass： 通过</li><li>failed： 失败</li><li>warning： 校验有警告，但仍通过</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>notStarted： 未执行</li></ul>
         # @type CheckResult: String
         # @param FailureReason: 检查项失败原因
         # @type FailureReason: String
@@ -4288,10 +4296,16 @@ module TencentCloud
         # @type HelpDoc: Array
         # @param SkipInfo: 跳过风险文案
         # @type SkipInfo: String
+        # @param CheckItemId: <p>检查项 ID</p>
+        # @type CheckItemId: Integer
+        # @param CheckItemType: <p>conductor 检查类型</p>
+        # @type CheckItemType: String
+        # @param Skippable: <p>是否允许跳过</p><p>仅 true 时输出</p>
+        # @type Skippable: Boolean
 
-        attr_accessor :CheckItemName, :Description, :CheckResult, :FailureReason, :Solution, :ErrorLog, :HelpDoc, :SkipInfo
+        attr_accessor :CheckItemName, :Description, :CheckResult, :FailureReason, :Solution, :ErrorLog, :HelpDoc, :SkipInfo, :CheckItemId, :CheckItemType, :Skippable
 
-        def initialize(checkitemname=nil, description=nil, checkresult=nil, failurereason=nil, solution=nil, errorlog=nil, helpdoc=nil, skipinfo=nil)
+        def initialize(checkitemname=nil, description=nil, checkresult=nil, failurereason=nil, solution=nil, errorlog=nil, helpdoc=nil, skipinfo=nil, checkitemid=nil, checkitemtype=nil, skippable=nil)
           @CheckItemName = checkitemname
           @Description = description
           @CheckResult = checkresult
@@ -4300,6 +4314,9 @@ module TencentCloud
           @ErrorLog = errorlog
           @HelpDoc = helpdoc
           @SkipInfo = skipinfo
+          @CheckItemId = checkitemid
+          @CheckItemType = checkitemtype
+          @Skippable = skippable
         end
 
         def deserialize(params)
@@ -4311,6 +4328,9 @@ module TencentCloud
           @ErrorLog = params['ErrorLog']
           @HelpDoc = params['HelpDoc']
           @SkipInfo = params['SkipInfo']
+          @CheckItemId = params['CheckItemId']
+          @CheckItemType = params['CheckItemType']
+          @Skippable = params['Skippable']
         end
       end
 
@@ -5130,25 +5150,34 @@ module TencentCloud
 
       # 增量校验阶段的摘要信息
       class IncCompareAbstractInfo < TencentCloud::Common::AbstractModel
-        # @param StartPosition: 增量起始位点
+        # @param StartPosition: <p>增量起始位点</p>
         # @type StartPosition: String
-        # @param CurrentPosition: 增量当前位点
+        # @param CurrentPosition: <p>增量当前位点</p>
         # @type CurrentPosition: String
-        # @param CheckedRecord: 已校验行数
+        # @param CheckedRecord: <p>已校验行数</p>
         # @type CheckedRecord: Integer
-        # @param DiffRecord: 不一致行数
+        # @param DiffRecord: <p>不一致行数</p>
         # @type DiffRecord: Integer
-        # @param DiffTable: 不一致表的数量
+        # @param DiffTable: <p>不一致表的数量</p>
         # @type DiffTable: Integer
+        # @param StartPositionTime: <p>时间范围增量校验起始时间，Unix 秒级时间戳</p><p>单位：秒</p>
+        # @type StartPositionTime: Integer
+        # @param CurrentPositionTime: <p>时间范围增量校验当前进度时间，Unix 秒级时间戳</p><p>单位：秒</p>
+        # @type CurrentPositionTime: Integer
+        # @param UnavailableRecord: <p>跳过校验记录数：无主键表等场景未校验的记录数</p>
+        # @type UnavailableRecord: Integer
 
-        attr_accessor :StartPosition, :CurrentPosition, :CheckedRecord, :DiffRecord, :DiffTable
+        attr_accessor :StartPosition, :CurrentPosition, :CheckedRecord, :DiffRecord, :DiffTable, :StartPositionTime, :CurrentPositionTime, :UnavailableRecord
 
-        def initialize(startposition=nil, currentposition=nil, checkedrecord=nil, diffrecord=nil, difftable=nil)
+        def initialize(startposition=nil, currentposition=nil, checkedrecord=nil, diffrecord=nil, difftable=nil, startpositiontime=nil, currentpositiontime=nil, unavailablerecord=nil)
           @StartPosition = startposition
           @CurrentPosition = currentposition
           @CheckedRecord = checkedrecord
           @DiffRecord = diffrecord
           @DiffTable = difftable
+          @StartPositionTime = startpositiontime
+          @CurrentPositionTime = currentpositiontime
+          @UnavailableRecord = unavailablerecord
         end
 
         def deserialize(params)
@@ -5157,6 +5186,9 @@ module TencentCloud
           @CheckedRecord = params['CheckedRecord']
           @DiffRecord = params['DiffRecord']
           @DiffTable = params['DiffTable']
+          @StartPositionTime = params['StartPositionTime']
+          @CurrentPositionTime = params['CurrentPositionTime']
+          @UnavailableRecord = params['UnavailableRecord']
         end
       end
 
@@ -6885,19 +6917,39 @@ module TencentCloud
         # @type Solution: String
         # @param HelpDoc: <p>文档提示</p>
         # @type HelpDoc: String
+        # @param CheckItemId: <p>检查项 ID</p>
+        # @type CheckItemId: Integer
+        # @param CheckItemName: <p>检查项名称</p>
+        # @type CheckItemName: String
+        # @param CheckItemType: <p>conductor 检查类型</p>
+        # @type CheckItemType: String
+        # @param Status: <p>检查项状态</p>
+        # @type Status: String
+        # @param Skippable: <p>是否允许跳过</p>
+        # @type Skippable: Boolean
 
-        attr_accessor :Message, :Solution, :HelpDoc
+        attr_accessor :Message, :Solution, :HelpDoc, :CheckItemId, :CheckItemName, :CheckItemType, :Status, :Skippable
 
-        def initialize(message=nil, solution=nil, helpdoc=nil)
+        def initialize(message=nil, solution=nil, helpdoc=nil, checkitemid=nil, checkitemname=nil, checkitemtype=nil, status=nil, skippable=nil)
           @Message = message
           @Solution = solution
           @HelpDoc = helpdoc
+          @CheckItemId = checkitemid
+          @CheckItemName = checkitemname
+          @CheckItemType = checkitemtype
+          @Status = status
+          @Skippable = skippable
         end
 
         def deserialize(params)
           @Message = params['Message']
           @Solution = params['Solution']
           @HelpDoc = params['HelpDoc']
+          @CheckItemId = params['CheckItemId']
+          @CheckItemName = params['CheckItemName']
+          @CheckItemType = params['CheckItemType']
+          @Status = params['Status']
+          @Skippable = params['Skippable']
         end
       end
 
@@ -6979,17 +7031,17 @@ module TencentCloud
         # @type HasUserSetRateLimit: String
         # @param DefaultDumpBps: <p>默认的全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
         # @type DefaultDumpBps: Integer
-        # @param CurrentSinkerRps: <p>增量导入RPS，目前仅支持mongodb链路</p>
+        # @param CurrentSinkerRps: <p>增量导入RPS，目前仅支持mongodb链路，注意：如果不设置或设置为0则表示保持当前值</p>
         # @type CurrentSinkerRps: Integer
         # @param DefaultSinkerRps: <p>默认的增量导入RPS，目前仅支持mongodb链路</p>
         # @type DefaultSinkerRps: Integer
-        # @param CurrentLoadBps: <p>当前导入BPS，暂时只有redis在用，单位MB/s</p>
+        # @param CurrentLoadBps: <p>当前导入BPS，暂时只有redis在用，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         # @type CurrentLoadBps: Integer
-        # @param CurrentDstShardCount: <p>目标库分片数，暂时只有redis在用</p>
+        # @param CurrentDstShardCount: <p>目标库分片数，暂时只有redis在用，注意：如果不设置或设置为0则表示保持当前值</p>
         # @type CurrentDstShardCount: Integer
-        # @param CurrentDumpBps: <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
+        # @param CurrentDumpBps: <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         # @type CurrentDumpBps: Integer
-        # @param CurrentSinkerBps: <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
+        # @param CurrentSinkerBps: <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         # @type CurrentSinkerBps: Integer
         # @param DefaultSinkerBps: <p>默认的增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
         # @type DefaultSinkerBps: Integer

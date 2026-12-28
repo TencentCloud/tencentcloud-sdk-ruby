@@ -2343,42 +2343,44 @@ module TencentCloud
 
       # 实例节点描述信息
       class InstanceNode < TencentCloud::Common::AbstractModel
-        # @param Ip: IP地址
+        # @param Ip: <p>IP地址</p>
         # @type Ip: String
-        # @param Spec: 机型，如 S1
+        # @param Spec: <p>机型，如 S1</p>
         # @type Spec: String
-        # @param Core: cpu核数
+        # @param Core: <p>cpu核数</p>
         # @type Core: Integer
-        # @param Memory: 内存大小
+        # @param Memory: <p>内存大小</p>
         # @type Memory: Integer
-        # @param DiskType: 磁盘类型
+        # @param DiskType: <p>磁盘类型</p>
         # @type DiskType: String
-        # @param DiskSize: 磁盘大小
+        # @param DiskSize: <p>磁盘大小</p>
         # @type DiskSize: Integer
-        # @param Cluster: 所属clickhouse cluster名称
+        # @param Cluster: <p>所属clickhouse cluster名称</p>
         # @type Cluster: String
-        # @param NodeGroups: 节点所属的分组信息
+        # @param NodeGroups: <p>节点所属的分组信息</p>
         # @type NodeGroups: Array
-        # @param Rip: VPC IP
+        # @param Rip: <p>VPC IP</p>
         # @type Rip: String
-        # @param IsCHProxy: ture的时候表示该节点上部署了chPROXY进程
+        # @param IsCHProxy: <p>ture的时候表示该节点上部署了chPROXY进程</p>
         # @type IsCHProxy: Boolean
-        # @param Status: 节点状态
+        # @param Status: <p>节点状态</p>
         # @type Status: String
-        # @param UUID: 节点uuid
+        # @param UUID: <p>节点uuid</p>
         # @type UUID: String
-        # @param Zone: 区
+        # @param Zone: <p>区</p>
         # @type Zone: String
-        # @param ZoneDesc: 去描述
+        # @param ZoneDesc: <p>去描述</p>
         # @type ZoneDesc: String
-        # @param RealResourceId: 真实资源id
+        # @param RealResourceId: <p>真实资源id</p>
         # @type RealResourceId: String
-        # @param SubnetId: 子网信息
+        # @param SubnetId: <p>子网信息</p>
         # @type SubnetId: String
+        # @param DirectIP: <p>私有链接的直连ip</p>
+        # @type DirectIP: String
 
-        attr_accessor :Ip, :Spec, :Core, :Memory, :DiskType, :DiskSize, :Cluster, :NodeGroups, :Rip, :IsCHProxy, :Status, :UUID, :Zone, :ZoneDesc, :RealResourceId, :SubnetId
+        attr_accessor :Ip, :Spec, :Core, :Memory, :DiskType, :DiskSize, :Cluster, :NodeGroups, :Rip, :IsCHProxy, :Status, :UUID, :Zone, :ZoneDesc, :RealResourceId, :SubnetId, :DirectIP
 
-        def initialize(ip=nil, spec=nil, core=nil, memory=nil, disktype=nil, disksize=nil, cluster=nil, nodegroups=nil, rip=nil, ischproxy=nil, status=nil, uuid=nil, zone=nil, zonedesc=nil, realresourceid=nil, subnetid=nil)
+        def initialize(ip=nil, spec=nil, core=nil, memory=nil, disktype=nil, disksize=nil, cluster=nil, nodegroups=nil, rip=nil, ischproxy=nil, status=nil, uuid=nil, zone=nil, zonedesc=nil, realresourceid=nil, subnetid=nil, directip=nil)
           @Ip = ip
           @Spec = spec
           @Core = core
@@ -2395,6 +2397,7 @@ module TencentCloud
           @ZoneDesc = zonedesc
           @RealResourceId = realresourceid
           @SubnetId = subnetid
+          @DirectIP = directip
         end
 
         def deserialize(params)
@@ -2421,6 +2424,7 @@ module TencentCloud
           @ZoneDesc = params['ZoneDesc']
           @RealResourceId = params['RealResourceId']
           @SubnetId = params['SubnetId']
+          @DirectIP = params['DirectIP']
         end
       end
 

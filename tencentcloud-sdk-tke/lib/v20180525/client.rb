@@ -6207,6 +6207,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 修改独占CLB绑定的自定义安全组
+
+        # @param request: Request instance for SyncClusterSecurityGroupVpcCIDRs.
+        # @type request: :class:`Tencentcloud::tke::V20180525::SyncClusterSecurityGroupVpcCIDRsRequest`
+        # @rtype: :class:`Tencentcloud::tke::V20180525::SyncClusterSecurityGroupVpcCIDRsResponse`
+        def SyncClusterSecurityGroupVpcCIDRs(request)
+          body = send_request('SyncClusterSecurityGroupVpcCIDRs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = SyncClusterSecurityGroupVpcCIDRsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 同步模板到实例或者集群，针对V2版本实例
 
         # @param request: Request instance for SyncPrometheusTemp.

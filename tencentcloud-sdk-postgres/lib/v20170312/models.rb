@@ -1573,10 +1573,14 @@ module TencentCloud
         # @type DeletionProtection: Boolean
         # @param StorageType: <p>实例存储类型，可选值：PHYSICAL_LOCAL_SSD：物理机本地ssd硬盘 CLOUD_PREMIUM：高性能云硬盘 CLOUD_SSD：ssd云硬盘 CLOUD_HSSD：增强型ssd云硬盘</p>
         # @type StorageType: String
+        # @param TemplateId: <p>自定义参数模板 ID（长度 0~64）</p>
+        # @type TemplateId: String
+        # @param DryRun: <p>此次请求是否只执行预检</p>
+        # @type DryRun: Boolean
 
-        attr_accessor :SpecCode, :Storage, :InstanceCount, :Period, :Charset, :Zone, :AdminName, :AdminPassword, :DBMajorVersion, :DBVersion, :DBKernelVersion, :InstanceChargeType, :VpcId, :SubnetId, :DBNodeSet, :AutoRenewFlag, :AutoVoucher, :VoucherIds, :ProjectId, :ActivityId, :Name, :TagList, :SecurityGroupIds, :NeedSupportTDE, :KMSKeyId, :KMSRegion, :KMSClusterId, :DBEngine, :DBEngineConfig, :SyncMode, :NeedSupportIpv6, :DeletionProtection, :StorageType
+        attr_accessor :SpecCode, :Storage, :InstanceCount, :Period, :Charset, :Zone, :AdminName, :AdminPassword, :DBMajorVersion, :DBVersion, :DBKernelVersion, :InstanceChargeType, :VpcId, :SubnetId, :DBNodeSet, :AutoRenewFlag, :AutoVoucher, :VoucherIds, :ProjectId, :ActivityId, :Name, :TagList, :SecurityGroupIds, :NeedSupportTDE, :KMSKeyId, :KMSRegion, :KMSClusterId, :DBEngine, :DBEngineConfig, :SyncMode, :NeedSupportIpv6, :DeletionProtection, :StorageType, :TemplateId, :DryRun
 
-        def initialize(speccode=nil, storage=nil, instancecount=nil, period=nil, charset=nil, zone=nil, adminname=nil, adminpassword=nil, dbmajorversion=nil, dbversion=nil, dbkernelversion=nil, instancechargetype=nil, vpcid=nil, subnetid=nil, dbnodeset=nil, autorenewflag=nil, autovoucher=nil, voucherids=nil, projectid=nil, activityid=nil, name=nil, taglist=nil, securitygroupids=nil, needsupporttde=nil, kmskeyid=nil, kmsregion=nil, kmsclusterid=nil, dbengine=nil, dbengineconfig=nil, syncmode=nil, needsupportipv6=nil, deletionprotection=nil, storagetype=nil)
+        def initialize(speccode=nil, storage=nil, instancecount=nil, period=nil, charset=nil, zone=nil, adminname=nil, adminpassword=nil, dbmajorversion=nil, dbversion=nil, dbkernelversion=nil, instancechargetype=nil, vpcid=nil, subnetid=nil, dbnodeset=nil, autorenewflag=nil, autovoucher=nil, voucherids=nil, projectid=nil, activityid=nil, name=nil, taglist=nil, securitygroupids=nil, needsupporttde=nil, kmskeyid=nil, kmsregion=nil, kmsclusterid=nil, dbengine=nil, dbengineconfig=nil, syncmode=nil, needsupportipv6=nil, deletionprotection=nil, storagetype=nil, templateid=nil, dryrun=nil)
           @SpecCode = speccode
           @Storage = storage
           @InstanceCount = instancecount
@@ -1610,6 +1614,8 @@ module TencentCloud
           @NeedSupportIpv6 = needsupportipv6
           @DeletionProtection = deletionprotection
           @StorageType = storagetype
+          @TemplateId = templateid
+          @DryRun = dryrun
         end
 
         def deserialize(params)
@@ -1660,6 +1666,8 @@ module TencentCloud
           @NeedSupportIpv6 = params['NeedSupportIpv6']
           @DeletionProtection = params['DeletionProtection']
           @StorageType = params['StorageType']
+          @TemplateId = params['TemplateId']
+          @DryRun = params['DryRun']
         end
       end
 

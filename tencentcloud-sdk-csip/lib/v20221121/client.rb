@@ -197,6 +197,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 批量修改容器镜像构建指令风险白名单
+
+        # @param request: Request instance for BatchModifyImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyImageBuildRiskWhitelistResponse`
+        def BatchModifyImageBuildRiskWhitelist(request)
+          body = send_request('BatchModifyImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 批量修改镜像仓库定时扫描任务配置
 
         # @param request: Request instance for BatchModifyImageRegistryTimedScanTaskConfig.
@@ -207,6 +231,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = BatchModifyImageRegistryTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量修改容器镜像敏感文件白名单
+
+        # @param request: Request instance for BatchModifyImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyImageSensitiveFileWhitelistResponse`
+        def BatchModifyImageSensitiveFileWhitelist(request)
+          body = send_request('BatchModifyImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyImageSensitiveFileWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -279,6 +327,126 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = BatchModifyImageVulWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量修改本地镜像构建指令风险白名单
+
+        # @param request: Request instance for BatchModifyLocalImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageBuildRiskWhitelistResponse`
+        def BatchModifyLocalImageBuildRiskWhitelist(request)
+          body = send_request('BatchModifyLocalImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyLocalImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量修改本地镜像敏感文件白名单
+
+        # @param request: Request instance for BatchModifyLocalImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageSensitiveFileWhitelistResponse`
+        def BatchModifyLocalImageSensitiveFileWhitelist(request)
+          body = send_request('BatchModifyLocalImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyLocalImageSensitiveFileWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量修改本地镜像定时扫描任务配置
+
+        # @param request: Request instance for BatchModifyLocalImageTimedScanTaskConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageTimedScanTaskConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageTimedScanTaskConfigResponse`
+        def BatchModifyLocalImageTimedScanTaskConfig(request)
+          body = send_request('BatchModifyLocalImageTimedScanTaskConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyLocalImageTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量修改本地镜像木马白名单
+
+        # @param request: Request instance for BatchModifyLocalImageVirusWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageVirusWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageVirusWhitelistResponse`
+        def BatchModifyLocalImageVirusWhitelist(request)
+          body = send_request('BatchModifyLocalImageVirusWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyLocalImageVirusWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量修改本地镜像漏洞白名单
+
+        # @param request: Request instance for BatchModifyLocalImageVulWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageVulWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::BatchModifyLocalImageVulWhitelistResponse`
+        def BatchModifyLocalImageVulWhitelist(request)
+          body = send_request('BatchModifyLocalImageVulWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = BatchModifyLocalImageVulWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2047,6 +2215,102 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建镜像关联超级节点导出任务
+
+        # @param request: Request instance for CreateImageAssociatedSuperNodeListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateImageAssociatedSuperNodeListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateImageAssociatedSuperNodeListExportJobResponse`
+        def CreateImageAssociatedSuperNodeListExportJob(request)
+          body = send_request('CreateImageAssociatedSuperNodeListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageAssociatedSuperNodeListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建镜像构建指令风险导出任务
+
+        # @param request: Request instance for CreateImageBuildRiskListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateImageBuildRiskListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateImageBuildRiskListExportJobResponse`
+        def CreateImageBuildRiskListExportJob(request)
+          body = send_request('CreateImageBuildRiskListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageBuildRiskListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建容器镜像构建指令风险白名单
+
+        # @param request: Request instance for CreateImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateImageBuildRiskWhitelistResponse`
+        def CreateImageBuildRiskWhitelist(request)
+          body = send_request('CreateImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建镜像扫描CICD访问Token
+
+        # @param request: Request instance for CreateImageCICDAccessToken.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateImageCICDAccessTokenRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateImageCICDAccessTokenResponse`
+        def CreateImageCICDAccessToken(request)
+          body = send_request('CreateImageCICDAccessToken', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageCICDAccessTokenResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建镜像组件列表导出任务
 
         # @param request: Request instance for CreateImageComponentListExportJob.
@@ -2177,6 +2441,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateImageRegistryTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建镜像敏感文件列表导出任务
+
+        # @param request: Request instance for CreateImageSensitiveFileListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateImageSensitiveFileListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateImageSensitiveFileListExportJobResponse`
+        def CreateImageSensitiveFileListExportJob(request)
+          body = send_request('CreateImageSensitiveFileListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageSensitiveFileListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建容器镜像敏感文件白名单
+
+        # @param request: Request instance for CreateImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateImageSensitiveFileWhitelistResponse`
+        def CreateImageSensitiveFileWhitelist(request)
+          body = send_request('CreateImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateImageSensitiveFileWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -2345,6 +2657,486 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = CreateImageVulWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像资产中组件列表导出任务
+
+        # @param request: Request instance for CreateLocalImageAssetComponentListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssetComponentListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssetComponentListExportJobResponse`
+        def CreateLocalImageAssetComponentListExportJob(request)
+          body = send_request('CreateLocalImageAssetComponentListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssetComponentListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像组件关联镜像列表导出任务
+
+        # @param request: Request instance for CreateLocalImageAssetComponentRelatedImageListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssetComponentRelatedImageListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssetComponentRelatedImageListExportJobResponse`
+        def CreateLocalImageAssetComponentRelatedImageListExportJob(request)
+          body = send_request('CreateLocalImageAssetComponentRelatedImageListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssetComponentRelatedImageListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像资产列表导出任务
+
+        # @param request: Request instance for CreateLocalImageAssetListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssetListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssetListExportJobResponse`
+        def CreateLocalImageAssetListExportJob(request)
+          body = send_request('CreateLocalImageAssetListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssetListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像关联集群信息导出任务
+
+        # @param request: Request instance for CreateLocalImageAssociatedClusterListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedClusterListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedClusterListExportJobResponse`
+        def CreateLocalImageAssociatedClusterListExportJob(request)
+          body = send_request('CreateLocalImageAssociatedClusterListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssociatedClusterListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像关联容器资产导出任务
+
+        # @param request: Request instance for CreateLocalImageAssociatedContainerListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedContainerListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedContainerListExportJobResponse`
+        def CreateLocalImageAssociatedContainerListExportJob(request)
+          body = send_request('CreateLocalImageAssociatedContainerListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssociatedContainerListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像关联主机资产列表导出任务
+
+        # @param request: Request instance for CreateLocalImageAssociatedHostListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedHostListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedHostListExportJobResponse`
+        def CreateLocalImageAssociatedHostListExportJob(request)
+          body = send_request('CreateLocalImageAssociatedHostListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssociatedHostListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像关联超级节点导出任务
+
+        # @param request: Request instance for CreateLocalImageAssociatedSuperNodeListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedSuperNodeListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageAssociatedSuperNodeListExportJobResponse`
+        def CreateLocalImageAssociatedSuperNodeListExportJob(request)
+          body = send_request('CreateLocalImageAssociatedSuperNodeListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageAssociatedSuperNodeListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像构建指令风险列表导出任务
+
+        # @param request: Request instance for CreateLocalImageBuildRiskListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageBuildRiskListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageBuildRiskListExportJobResponse`
+        def CreateLocalImageBuildRiskListExportJob(request)
+          body = send_request('CreateLocalImageBuildRiskListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageBuildRiskListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像构建指令风险白名单
+
+        # @param request: Request instance for CreateLocalImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageBuildRiskWhitelistResponse`
+        def CreateLocalImageBuildRiskWhitelist(request)
+          body = send_request('CreateLocalImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像组件列表导出任务
+
+        # @param request: Request instance for CreateLocalImageComponentListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageComponentListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageComponentListExportJobResponse`
+        def CreateLocalImageComponentListExportJob(request)
+          body = send_request('CreateLocalImageComponentListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageComponentListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像扫描任务
+
+        # @param request: Request instance for CreateLocalImageScanTask.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageScanTaskRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageScanTaskResponse`
+        def CreateLocalImageScanTask(request)
+          body = send_request('CreateLocalImageScanTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageScanTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像敏感文件列表导出任务
+
+        # @param request: Request instance for CreateLocalImageSensitiveFileListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageSensitiveFileListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageSensitiveFileListExportJobResponse`
+        def CreateLocalImageSensitiveFileListExportJob(request)
+          body = send_request('CreateLocalImageSensitiveFileListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageSensitiveFileListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像敏感文件白名单
+
+        # @param request: Request instance for CreateLocalImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageSensitiveFileWhitelistResponse`
+        def CreateLocalImageSensitiveFileWhitelist(request)
+          body = send_request('CreateLocalImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageSensitiveFileWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像同步任务
+
+        # @param request: Request instance for CreateLocalImageSyncTask.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageSyncTaskRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageSyncTaskResponse`
+        def CreateLocalImageSyncTask(request)
+          body = send_request('CreateLocalImageSyncTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageSyncTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像扫描任务配置
+
+        # @param request: Request instance for CreateLocalImageTimedScanTaskConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageTimedScanTaskConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageTimedScanTaskConfigResponse`
+        def CreateLocalImageTimedScanTaskConfig(request)
+          body = send_request('CreateLocalImageTimedScanTaskConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像木马病毒列表导出任务
+
+        # @param request: Request instance for CreateLocalImageVirusListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVirusListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVirusListExportJobResponse`
+        def CreateLocalImageVirusListExportJob(request)
+          body = send_request('CreateLocalImageVirusListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageVirusListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像木马白名单
+
+        # @param request: Request instance for CreateLocalImageVirusWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVirusWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVirusWhitelistResponse`
+        def CreateLocalImageVirusWhitelist(request)
+          body = send_request('CreateLocalImageVirusWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageVirusWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像漏洞列表导出任务
+
+        # @param request: Request instance for CreateLocalImageVulListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVulListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVulListExportJobResponse`
+        def CreateLocalImageVulListExportJob(request)
+          body = send_request('CreateLocalImageVulListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageVulListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像漏洞概览列表导出任务
+
+        # @param request: Request instance for CreateLocalImageVulSummaryListExportJob.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVulSummaryListExportJobRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVulSummaryListExportJobResponse`
+        def CreateLocalImageVulSummaryListExportJob(request)
+          body = send_request('CreateLocalImageVulSummaryListExportJob', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageVulSummaryListExportJobResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 创建本地镜像漏洞白名单
+
+        # @param request: Request instance for CreateLocalImageVulWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVulWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::CreateLocalImageVulWhitelistResponse`
+        def CreateLocalImageVulWhitelist(request)
+          body = send_request('CreateLocalImageVulWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateLocalImageVulWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -3609,6 +4401,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除容器镜像构建指令风险白名单
+
+        # @param request: Request instance for DeleteImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteImageBuildRiskWhitelistResponse`
+        def DeleteImageBuildRiskWhitelist(request)
+          body = send_request('DeleteImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除镜像扫描CICD访问token
+
+        # @param request: Request instance for DeleteImageCICDAccessToken.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteImageCICDAccessTokenRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteImageCICDAccessTokenResponse`
+        def DeleteImageCICDAccessToken(request)
+          body = send_request('DeleteImageCICDAccessToken', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteImageCICDAccessTokenResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除镜像仓库信息
 
         # @param request: Request instance for DeleteImageRegistry.
@@ -3681,6 +4521,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除容器镜像敏感文件白名单
+
+        # @param request: Request instance for DeleteImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteImageSensitiveFileWhitelistResponse`
+        def DeleteImageSensitiveFileWhitelist(request)
+          body = send_request('DeleteImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteImageSensitiveFileWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除容器镜像敏感信息白名单
 
         # @param request: Request instance for DeleteImageSensitiveWhitelist.
@@ -3739,6 +4603,150 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteImageVulWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除本地镜像构建指令风险白名单
+
+        # @param request: Request instance for DeleteLocalImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageBuildRiskWhitelistResponse`
+        def DeleteLocalImageBuildRiskWhitelist(request)
+          body = send_request('DeleteLocalImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLocalImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除本地镜像扫描任务
+
+        # @param request: Request instance for DeleteLocalImageScanTask.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageScanTaskRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageScanTaskResponse`
+        def DeleteLocalImageScanTask(request)
+          body = send_request('DeleteLocalImageScanTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLocalImageScanTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除本地镜像敏感文件白名单
+
+        # @param request: Request instance for DeleteLocalImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageSensitiveFileWhitelistResponse`
+        def DeleteLocalImageSensitiveFileWhitelist(request)
+          body = send_request('DeleteLocalImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLocalImageSensitiveFileWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除本地镜像定时扫描任务配置
+
+        # @param request: Request instance for DeleteLocalImageTimedScanTaskConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageTimedScanTaskConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageTimedScanTaskConfigResponse`
+        def DeleteLocalImageTimedScanTaskConfig(request)
+          body = send_request('DeleteLocalImageTimedScanTaskConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLocalImageTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除本地镜像木马白名单
+
+        # @param request: Request instance for DeleteLocalImageVirusWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageVirusWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageVirusWhitelistResponse`
+        def DeleteLocalImageVirusWhitelist(request)
+          body = send_request('DeleteLocalImageVirusWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLocalImageVirusWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除本地镜像漏洞白名单
+
+        # @param request: Request instance for DeleteLocalImageVulWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageVulWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DeleteLocalImageVulWhitelistResponse`
+        def DeleteLocalImageVulWhitelist(request)
+          body = send_request('DeleteLocalImageVulWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteLocalImageVulWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -7370,6 +8378,39 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询集群防护额度信息，用于开启容器防护前展示各账号可用的主机旗舰版授权与容器防护核数。
+
+        # 按额度来源分组返回：共用同一主机旗舰版授权池与同一容器防护核数池的账号归为一组，每组返回两类额度的订单账号、购买量、用量、剩余量及共享账号列表。
+
+        # 补充说明：
+        # 1. 账号自身有有效订单时使用自身订单额度，否则使用共享给该账号的订单额度；主机旗舰版授权与容器防护核数分别共享，同一账号的两类额度可能来自不同订单账号；
+        # 2. 用量为订单账号与全部共享账号的合计，与开启集群防护时的额度校验口径一致；
+        # 3. 两类额度均无有效订单的账号各自单独成组，HasOrder 返回 false；
+        # 4. AppIDList 中存在当前账号无权访问的账号时，返回 InvalidParameter 错误；
+        # 5. 两类额度分别回显订单弹性扩容是否开启（ElasticEnabled），与计费方式无关（主机取自动扩容总开关，容器取容器弹性扩容开关），true 仅表示订单已开启该开关，超额部分是否可继续使用及是否按量计费还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+
+        # @param request: Request instance for DescribeClusterDefendQuotaInfo.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeClusterDefendQuotaInfoRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeClusterDefendQuotaInfoResponse`
+        def DescribeClusterDefendQuotaInfo(request)
+          body = send_request('DescribeClusterDefendQuotaInfo', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeClusterDefendQuotaInfoResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询集群详情
 
         # @param request: Request instance for DescribeClusterDetail.
@@ -10803,6 +11844,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询本地镜像列表，返回镜像基础信息和关联容器/主机统计。ClusterCaMD5 为空时查全量镜像（不富化风险信息），不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。Filter 支持 4 类过滤：Host / ImageId / ImageName / HasRunningContainer。排序字段白名单：CreateTime / ContainerCount / HostCount / ImageName。
+
+        # @param request: Request instance for DescribeHostImageList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeHostImageListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeHostImageListResponse`
+        def DescribeHostImageList(request)
+          body = send_request('DescribeHostImageList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeHostImageListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 获取主机kb风险列表
 
         # @param request: Request instance for DescribeHostKBRiskList.
@@ -11163,6 +12228,126 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询镜像关联超级节点
+
+        # @param request: Request instance for DescribeImageAssociatedSuperNodeList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageAssociatedSuperNodeListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageAssociatedSuperNodeListResponse`
+        def DescribeImageAssociatedSuperNodeList(request)
+          body = send_request('DescribeImageAssociatedSuperNodeList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageAssociatedSuperNodeListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询镜像构建指令风险详情
+
+        # @param request: Request instance for DescribeImageBuildRiskDetail.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageBuildRiskDetailRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageBuildRiskDetailResponse`
+        def DescribeImageBuildRiskDetail(request)
+          body = send_request('DescribeImageBuildRiskDetail', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageBuildRiskDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询镜像构建指令风险列表
+
+        # @param request: Request instance for DescribeImageBuildRiskList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageBuildRiskListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageBuildRiskListResponse`
+        def DescribeImageBuildRiskList(request)
+          body = send_request('DescribeImageBuildRiskList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageBuildRiskListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询容器镜像构建指令风险白名单
+
+        # @param request: Request instance for DescribeImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageBuildRiskWhitelistResponse`
+        def DescribeImageBuildRiskWhitelist(request)
+          body = send_request('DescribeImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询镜像扫描CICD访问token列表
+
+        # @param request: Request instance for DescribeImageCICDAccessTokenList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageCICDAccessTokenListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageCICDAccessTokenListResponse`
+        def DescribeImageCICDAccessTokenList(request)
+          body = send_request('DescribeImageCICDAccessTokenList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageCICDAccessTokenListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询镜像组件列表
 
         # @param request: Request instance for DescribeImageComponentList.
@@ -11437,6 +12622,102 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeImageRegistryTimedScanTaskPreviewResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询镜像敏感文件分类列表
+
+        # @param request: Request instance for DescribeImageSensitiveFileCategoryList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileCategoryListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileCategoryListResponse`
+        def DescribeImageSensitiveFileCategoryList(request)
+          body = send_request('DescribeImageSensitiveFileCategoryList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageSensitiveFileCategoryListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询镜像敏感文件详情
+
+        # @param request: Request instance for DescribeImageSensitiveFileDetail.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileDetailRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileDetailResponse`
+        def DescribeImageSensitiveFileDetail(request)
+          body = send_request('DescribeImageSensitiveFileDetail', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageSensitiveFileDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询镜像敏感文件列表
+
+        # @param request: Request instance for DescribeImageSensitiveFileList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileListResponse`
+        def DescribeImageSensitiveFileList(request)
+          body = send_request('DescribeImageSensitiveFileList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageSensitiveFileListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询容器镜像敏感文件白名单
+
+        # @param request: Request instance for DescribeImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeImageSensitiveFileWhitelistResponse`
+        def DescribeImageSensitiveFileWhitelist(request)
+          body = send_request('DescribeImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeImageSensitiveFileWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -11883,6 +13164,654 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询本地镜像资产中组件列表
+
+        # @param request: Request instance for DescribeLocalImageAssetComponentList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetComponentListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetComponentListResponse`
+        def DescribeLocalImageAssetComponentList(request)
+          body = send_request('DescribeLocalImageAssetComponentList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssetComponentListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像组件关联镜像列表
+
+        # @param request: Request instance for DescribeLocalImageAssetComponentRelatedImageList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetComponentRelatedImageListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetComponentRelatedImageListResponse`
+        def DescribeLocalImageAssetComponentRelatedImageList(request)
+          body = send_request('DescribeLocalImageAssetComponentRelatedImageList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssetComponentRelatedImageListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像资产详情
+
+        # @param request: Request instance for DescribeLocalImageAssetDetail.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetDetailRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetDetailResponse`
+        def DescribeLocalImageAssetDetail(request)
+          body = send_request('DescribeLocalImageAssetDetail', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssetDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像资产列表
+
+        # @param request: Request instance for DescribeLocalImageAssetList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetListResponse`
+        def DescribeLocalImageAssetList(request)
+          body = send_request('DescribeLocalImageAssetList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssetListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像资产总览
+
+        # @param request: Request instance for DescribeLocalImageAssetOverview.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetOverviewRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssetOverviewResponse`
+        def DescribeLocalImageAssetOverview(request)
+          body = send_request('DescribeLocalImageAssetOverview', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssetOverviewResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像关联资产数
+
+        # @param request: Request instance for DescribeLocalImageAssociatedAssetCount.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedAssetCountRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedAssetCountResponse`
+        def DescribeLocalImageAssociatedAssetCount(request)
+          body = send_request('DescribeLocalImageAssociatedAssetCount', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssociatedAssetCountResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像关联集群信息
+
+        # @param request: Request instance for DescribeLocalImageAssociatedClusterList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedClusterListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedClusterListResponse`
+        def DescribeLocalImageAssociatedClusterList(request)
+          body = send_request('DescribeLocalImageAssociatedClusterList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssociatedClusterListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像关联容器资产
+
+        # @param request: Request instance for DescribeLocalImageAssociatedContainerList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedContainerListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedContainerListResponse`
+        def DescribeLocalImageAssociatedContainerList(request)
+          body = send_request('DescribeLocalImageAssociatedContainerList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssociatedContainerListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像关联主机资产列表
+
+        # @param request: Request instance for DescribeLocalImageAssociatedHostList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedHostListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedHostListResponse`
+        def DescribeLocalImageAssociatedHostList(request)
+          body = send_request('DescribeLocalImageAssociatedHostList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssociatedHostListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像关联超级节点
+
+        # @param request: Request instance for DescribeLocalImageAssociatedSuperNodeList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedSuperNodeListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageAssociatedSuperNodeListResponse`
+        def DescribeLocalImageAssociatedSuperNodeList(request)
+          body = send_request('DescribeLocalImageAssociatedSuperNodeList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageAssociatedSuperNodeListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像构建指令风险列表
+
+        # @param request: Request instance for DescribeLocalImageBuildRiskList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageBuildRiskListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageBuildRiskListResponse`
+        def DescribeLocalImageBuildRiskList(request)
+          body = send_request('DescribeLocalImageBuildRiskList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageBuildRiskListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像构建指令风险白名单
+
+        # @param request: Request instance for DescribeLocalImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageBuildRiskWhitelistResponse`
+        def DescribeLocalImageBuildRiskWhitelist(request)
+          body = send_request('DescribeLocalImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像组件列表
+
+        # @param request: Request instance for DescribeLocalImageComponentList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageComponentListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageComponentListResponse`
+        def DescribeLocalImageComponentList(request)
+          body = send_request('DescribeLocalImageComponentList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageComponentListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像最后同步时间
+
+        # @param request: Request instance for DescribeLocalImageLastSyncTime.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageLastSyncTimeRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageLastSyncTimeResponse`
+        def DescribeLocalImageLastSyncTime(request)
+          body = send_request('DescribeLocalImageLastSyncTime', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageLastSyncTimeResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像层信息列表
+
+        # @param request: Request instance for DescribeLocalImageLayerList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageLayerListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageLayerListResponse`
+        def DescribeLocalImageLayerList(request)
+          body = send_request('DescribeLocalImageLayerList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageLayerListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像扫描子任务信息
+
+        # @param request: Request instance for DescribeLocalImageScanSubTaskList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageScanSubTaskListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageScanSubTaskListResponse`
+        def DescribeLocalImageScanSubTaskList(request)
+          body = send_request('DescribeLocalImageScanSubTaskList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageScanSubTaskListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像扫描任务列表
+
+        # @param request: Request instance for DescribeLocalImageScanTaskList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageScanTaskListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageScanTaskListResponse`
+        def DescribeLocalImageScanTaskList(request)
+          body = send_request('DescribeLocalImageScanTaskList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageScanTaskListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像敏感文件详情
+
+        # @param request: Request instance for DescribeLocalImageSensitiveFileDetail.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageSensitiveFileDetailRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageSensitiveFileDetailResponse`
+        def DescribeLocalImageSensitiveFileDetail(request)
+          body = send_request('DescribeLocalImageSensitiveFileDetail', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageSensitiveFileDetailResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像敏感文件列表
+
+        # @param request: Request instance for DescribeLocalImageSensitiveFileList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageSensitiveFileListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageSensitiveFileListResponse`
+        def DescribeLocalImageSensitiveFileList(request)
+          body = send_request('DescribeLocalImageSensitiveFileList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageSensitiveFileListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像敏感文件白名单
+
+        # @param request: Request instance for DescribeLocalImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageSensitiveFileWhitelistResponse`
+        def DescribeLocalImageSensitiveFileWhitelist(request)
+          body = send_request('DescribeLocalImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageSensitiveFileWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查看本地镜像定时扫描任务配置
+
+        # @param request: Request instance for DescribeLocalImageTimedScanTaskConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageTimedScanTaskConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageTimedScanTaskConfigResponse`
+        def DescribeLocalImageTimedScanTaskConfig(request)
+          body = send_request('DescribeLocalImageTimedScanTaskConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像定时扫描任务预览
+
+        # @param request: Request instance for DescribeLocalImageTimedScanTaskPreview.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageTimedScanTaskPreviewRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageTimedScanTaskPreviewResponse`
+        def DescribeLocalImageTimedScanTaskPreview(request)
+          body = send_request('DescribeLocalImageTimedScanTaskPreview', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageTimedScanTaskPreviewResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像木马病毒列表
+
+        # @param request: Request instance for DescribeLocalImageVirusList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVirusListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVirusListResponse`
+        def DescribeLocalImageVirusList(request)
+          body = send_request('DescribeLocalImageVirusList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageVirusListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像木马白名单
+
+        # @param request: Request instance for DescribeLocalImageVirusWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVirusWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVirusWhitelistResponse`
+        def DescribeLocalImageVirusWhitelist(request)
+          body = send_request('DescribeLocalImageVirusWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageVirusWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像漏洞列表
+
+        # @param request: Request instance for DescribeLocalImageVulList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVulListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVulListResponse`
+        def DescribeLocalImageVulList(request)
+          body = send_request('DescribeLocalImageVulList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageVulListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像漏洞概览列表
+
+        # @param request: Request instance for DescribeLocalImageVulSummaryList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVulSummaryListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVulSummaryListResponse`
+        def DescribeLocalImageVulSummaryList(request)
+          body = send_request('DescribeLocalImageVulSummaryList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageVulSummaryListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询本地镜像漏洞白名单
+
+        # @param request: Request instance for DescribeLocalImageVulWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVulWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLocalImageVulWhitelistResponse`
+        def DescribeLocalImageVulWhitelist(request)
+          body = send_request('DescribeLocalImageVulWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLocalImageVulWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。
 
         # @param request: Request instance for DescribeLogAnalysisAccessAutoSyncConfig.
@@ -12157,6 +14086,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeLogAnalysisPayInfoResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 日志分析检索接口v3
+
+        # @param request: Request instance for DescribeLogAnalysisSearch.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisSearchRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeLogAnalysisSearchResponse`
+        def DescribeLogAnalysisSearch(request)
+          body = send_request('DescribeLogAnalysisSearch', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeLogAnalysisSearchResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -13029,6 +14982,32 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribePortScanTaskCountResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 批量查询当前账号各后付费模块的资源状态。仅查询当前账号，不使用成员选择器，也不查询预付费额度、业务开关或用量。
+
+        # 每个模块返回最新的正常或隔离资源，已销毁的资源视为未开通。请求中的重复模块自动去重，返回顺序与首次出现的顺序一致。
+
+        # @param request: Request instance for DescribePostPayStatus.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribePostPayStatusRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribePostPayStatusResponse`
+        def DescribePostPayStatus(request)
+          body = send_request('DescribePostPayStatus', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePostPayStatusResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -14435,6 +16414,39 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询当前账号各计费模块的共享配额信息，用于「编辑共享配额」弹窗回显。
+
+        # 返回各模块当前已共享的账号列表、可共享给所选账号的账号集合、所选账号的账号信息，以及单账号场景下该账号不能共享的原因。配额数值（总量、已用量）请调用 DescribeCSCPayInfo 查询。
+
+        # 补充说明：
+        # 1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+        # 2. 目标账号集合取公共参数 MemberId 转换后的集团成员账号（未传 MemberId 时退化为当前登录账号自身），用于计算各模块可共享账号集合，需在组织成员范围内；
+        # 3. 可共享账号已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；
+        # 4. 操作者无有效订单的模块，HasOrder 返回 false，该模块不可共享（前端置灰），且不计算可共享账号集合；
+        # 5. 目标账号为单个成员时，NonShareableReason 返回该账号不能共享到对应模块的原因（NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER），可共享时为空字符串；目标账号为多个成员时不返回逐账号原因，该字段为空字符串。
+
+        # @param request: Request instance for DescribeShareQuotaInfo.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeShareQuotaInfoRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeShareQuotaInfoResponse`
+        def DescribeShareQuotaInfo(request)
+          body = send_request('DescribeShareQuotaInfo', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeShareQuotaInfoResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询 Skill 安全检测告警详情，包含本地告警信息和引擎实时检测数据
 
         # @param request: Request instance for DescribeSkillScanAlertDetail.
@@ -14541,6 +16553,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeSkillScanTaskListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 统计指定时间段内 Skill 扫描任务的用量总和，返回总消耗次数、预付费消耗次数与后付费消耗次数。默认统计本月数据，可通过 StartTime / EndTime 指定时间范围。
+
+        # @param request: Request instance for DescribeSkillScanUsageStat.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeSkillScanUsageStatRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeSkillScanUsageStatResponse`
+        def DescribeSkillScanUsageStat(request)
+          body = send_request('DescribeSkillScanUsageStat', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeSkillScanUsageStatResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -14963,6 +16999,40 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询集团成员账号的容器镜像扫描配额信息，用于多账号配额列表展示。
+
+        # 返回各账号的配额来源（自行购买或被共享）、所属订单的配额和已使用量，以及账号信息。
+
+        # 补充说明：
+        # 1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+        # 2. 账号自行购买了容器镜像扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+        # 3. 容器镜像扫描配额按订单统一计算，不按账号拆分：ImageScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+        # 4. 订单剩余可扫描次数 = ImageScanNum - UsedCount，试用中的订单与正式订单口径相同；
+        # 5. TrialStatus 表示账号所属订单是否试用中：0 非试用（正式、隔离订单或无订单）、1 试用中；试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号；
+        # 6. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+
+        # @param request: Request instance for DescribeUserImageScanInfoList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeUserImageScanInfoListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeUserImageScanInfoListResponse`
+        def DescribeUserImageScanInfoList(request)
+          body = send_request('DescribeUserImageScanInfoList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeUserImageScanInfoListResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 用户CSPM配额信息
 
         # @param request: Request instance for DescribeUserInfo.
@@ -14973,6 +17043,39 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeUserInfoResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询集团成员账号的网络风险扫描配额信息，用于多账号配额列表展示。
+
+        # 返回各账号的配额来源（自行购买或被共享）、所属订单的配额和本周期已使用量，以及账号信息。
+
+        # 补充说明：
+        # 1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+        # 2. 账号自行购买了网络风险扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+        # 3. 网络风险扫描配额按订单统一计算，不按账号拆分：NetScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+        # 4. 试用订单的试用配额同样通过 NetScanNum 返回，订单剩余可扫描次数 = NetScanNum - UsedCount；
+        # 5. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+
+        # @param request: Request instance for DescribeUserNetScanInfoList.
+        # @type request: :class:`Tencentcloud::csip::V20221121::DescribeUserNetScanInfoListRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::DescribeUserNetScanInfoListResponse`
+        def DescribeUserNetScanInfoList(request)
+          body = send_request('DescribeUserNetScanInfoList', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeUserNetScanInfoListResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -17807,6 +19910,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 修改容器镜像构建指令风险白名单
+
+        # @param request: Request instance for ModifyImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyImageBuildRiskWhitelistResponse`
+        def ModifyImageBuildRiskWhitelist(request)
+          body = send_request('ModifyImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改镜像扫描CICD访问Token
+
+        # @param request: Request instance for ModifyImageCICDAccessToken.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyImageCICDAccessTokenRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyImageCICDAccessTokenResponse`
+        def ModifyImageCICDAccessToken(request)
+          body = send_request('ModifyImageCICDAccessToken', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyImageCICDAccessTokenResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 修改镜像仓库信息
 
         # @param request: Request instance for ModifyImageRegistry.
@@ -17841,6 +19992,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyImageRegistryTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改容器镜像敏感文件白名单
+
+        # @param request: Request instance for ModifyImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyImageSensitiveFileWhitelistResponse`
+        def ModifyImageSensitiveFileWhitelist(request)
+          body = send_request('ModifyImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyImageSensitiveFileWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -17913,6 +20088,126 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyImageVulWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改本地镜像构建指令风险白名单
+
+        # @param request: Request instance for ModifyLocalImageBuildRiskWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageBuildRiskWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageBuildRiskWhitelistResponse`
+        def ModifyLocalImageBuildRiskWhitelist(request)
+          body = send_request('ModifyLocalImageBuildRiskWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLocalImageBuildRiskWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改本地镜像敏感文件白名单
+
+        # @param request: Request instance for ModifyLocalImageSensitiveFileWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageSensitiveFileWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageSensitiveFileWhitelistResponse`
+        def ModifyLocalImageSensitiveFileWhitelist(request)
+          body = send_request('ModifyLocalImageSensitiveFileWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLocalImageSensitiveFileWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改本地镜像定时扫描任务配置
+
+        # @param request: Request instance for ModifyLocalImageTimedScanTaskConfig.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageTimedScanTaskConfigRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageTimedScanTaskConfigResponse`
+        def ModifyLocalImageTimedScanTaskConfig(request)
+          body = send_request('ModifyLocalImageTimedScanTaskConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLocalImageTimedScanTaskConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改本地镜像木马白名单
+
+        # @param request: Request instance for ModifyLocalImageVirusWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageVirusWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageVirusWhitelistResponse`
+        def ModifyLocalImageVirusWhitelist(request)
+          body = send_request('ModifyLocalImageVirusWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLocalImageVirusWhitelistResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改本地镜像漏洞白名单
+
+        # @param request: Request instance for ModifyLocalImageVulWhitelist.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageVulWhitelistRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyLocalImageVulWhitelistResponse`
+        def ModifyLocalImageVulWhitelist(request)
+          body = send_request('ModifyLocalImageVulWhitelist', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyLocalImageVulWhitelistResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -19124,6 +21419,44 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 修改当前账号各计费模块的共享账号列表，用于「编辑共享配额」弹窗提交。
+
+        # 按模块全量替换共享账号集合：传入某个模块最终的共享账号列表，不在列表中的账号将取消共享；传入空数组表示关闭该模块的共享。
+
+        # 补充说明：
+        # 1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+        # 2. 共享账号需在组织成员范围内且可由订单账号管理，不要求在本次 MemberId 所选列表中，重复账号自动去重，同一模块不可重复传入；
+        # 3. 不可管理账号及冲突账号自动剔除且不阻断请求，剔除原因如下：
+        # SELF：共享账号包含操作者自身
+        # NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+        # SELF_BOUGHT：该账号已自行购买本模块配额
+        # SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+        # 4. 各模块独立处理，单个模块失败不影响其他模块，可通过 ModuleResults 的 Status 与 Msg 判断各模块结果；
+        # 5. 传入的账号被全部剔除时仍执行全量替换（共享列表会被置空），ModuleResults 对应项 Msg 返回 all shared appids skipped；
+        # 6. 仅支持上述统一共享模块。请求包含 COS_AUDIT 或其他不支持的模块时整体返回参数错误，不写入任何模块；COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+
+        # @param request: Request instance for ModifyShareQuota.
+        # @type request: :class:`Tencentcloud::csip::V20221121::ModifyShareQuotaRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::ModifyShareQuotaResponse`
+        def ModifyShareQuota(request)
+          body = send_request('ModifyShareQuota', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyShareQuotaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 编辑ak监测账号
 
         # @param request: Request instance for ModifyShareUserAK.
@@ -19830,6 +22163,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = StopImageRegistryScanTaskResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 停止本地镜像扫描任务
+
+        # @param request: Request instance for StopLocalImageScanTask.
+        # @type request: :class:`Tencentcloud::csip::V20221121::StopLocalImageScanTaskRequest`
+        # @rtype: :class:`Tencentcloud::csip::V20221121::StopLocalImageScanTaskResponse`
+        def StopLocalImageScanTask(request)
+          body = send_request('StopLocalImageScanTask', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = StopLocalImageScanTaskResponse.new
             model.deserialize(response['Response'])
             model
           else

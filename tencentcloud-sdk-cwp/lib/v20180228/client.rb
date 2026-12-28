@@ -6464,6 +6464,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询新增资产自动开启应用防护配置
+
+        # @param request: Request instance for DescribeRaspAutoOpenConfig.
+        # @type request: :class:`Tencentcloud::cwp::V20180228::DescribeRaspAutoOpenConfigRequest`
+        # @rtype: :class:`Tencentcloud::cwp::V20180228::DescribeRaspAutoOpenConfigResponse`
+        def DescribeRaspAutoOpenConfig(request)
+          body = send_request('DescribeRaspAutoOpenConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeRaspAutoOpenConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 应用防护事件列表接口
 
         # @param request: Request instance for DescribeRaspEventCWP.
@@ -11610,6 +11634,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyRansomDefenseStrategyStatusResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 新增或修改新增资产自动开启应用防护的开关与防护配置
+
+        # @param request: Request instance for ModifyRaspAutoOpenConfig.
+        # @type request: :class:`Tencentcloud::cwp::V20180228::ModifyRaspAutoOpenConfigRequest`
+        # @rtype: :class:`Tencentcloud::cwp::V20180228::ModifyRaspAutoOpenConfigResponse`
+        def ModifyRaspAutoOpenConfig(request)
+          body = send_request('ModifyRaspAutoOpenConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyRaspAutoOpenConfigResponse.new
             model.deserialize(response['Response'])
             model
           else

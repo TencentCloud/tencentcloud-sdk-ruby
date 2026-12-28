@@ -2518,10 +2518,16 @@ module TencentCloud
       class AiAnalysisTaskReelOutput < TencentCloud::Common::AbstractModel
         # @param VideoPath: <p>解说视频路径。</p>
         # @type VideoPath: String
+        # @param VideoFileId: <p>解说视频FileId。</p>
+        # @type VideoFileId: String
         # @param VideoPaths: <p>解说视频路径列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoPath</code>返回一个文件路径，<code>VideoPaths</code>也会填充同样路径的一个元素。</li><li>当返回多个文件时，<code>VideoPath</code>返回为空字符串，<code>VideoPaths</code>返回多文件路径列表。</li></ol>
         # @type VideoPaths: Array
+        # @param VideoFileIds: <p>解说视频FileId列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoFileId</code>返回一个文件FileId，<code>VideoFileIds</code>也会填充同样FileId的一个元素。</li><li>当返回多个文件时，<code>VideoFileId</code>返回为空字符串，<code>VideoFileIds</code>返回多文件FileId列表。</li></ol>
+        # @type VideoFileIds: Array
         # @param ScriptPath: <p>脚本文件路径</p>
         # @type ScriptPath: String
+        # @param ScriptFileId: <p>脚本文件FileId。</p>
+        # @type ScriptFileId: String
         # @param ScriptPaths: <p>多个脚本文件路径</p>
         # @type ScriptPaths: Array
         # @param OutputStorage: <p>解说视频存储位置。</p>
@@ -2531,12 +2537,15 @@ module TencentCloud
         # @param OutputSubtitlePaths: <p>多个输出视频字幕文件，与输出的VideoPaths对应</p>
         # @type OutputSubtitlePaths: Array
 
-        attr_accessor :VideoPath, :VideoPaths, :ScriptPath, :ScriptPaths, :OutputStorage, :OutputSubtitlePath, :OutputSubtitlePaths
+        attr_accessor :VideoPath, :VideoFileId, :VideoPaths, :VideoFileIds, :ScriptPath, :ScriptFileId, :ScriptPaths, :OutputStorage, :OutputSubtitlePath, :OutputSubtitlePaths
 
-        def initialize(videopath=nil, videopaths=nil, scriptpath=nil, scriptpaths=nil, outputstorage=nil, outputsubtitlepath=nil, outputsubtitlepaths=nil)
+        def initialize(videopath=nil, videofileid=nil, videopaths=nil, videofileids=nil, scriptpath=nil, scriptfileid=nil, scriptpaths=nil, outputstorage=nil, outputsubtitlepath=nil, outputsubtitlepaths=nil)
           @VideoPath = videopath
+          @VideoFileId = videofileid
           @VideoPaths = videopaths
+          @VideoFileIds = videofileids
           @ScriptPath = scriptpath
+          @ScriptFileId = scriptfileid
           @ScriptPaths = scriptpaths
           @OutputStorage = outputstorage
           @OutputSubtitlePath = outputsubtitlepath
@@ -2545,8 +2554,11 @@ module TencentCloud
 
         def deserialize(params)
           @VideoPath = params['VideoPath']
+          @VideoFileId = params['VideoFileId']
           @VideoPaths = params['VideoPaths']
+          @VideoFileIds = params['VideoFileIds']
           @ScriptPath = params['ScriptPath']
+          @ScriptFileId = params['ScriptFileId']
           @ScriptPaths = params['ScriptPaths']
           unless params['OutputStorage'].nil?
             @OutputStorage = TaskOutputStorage.new
@@ -26663,6 +26675,8 @@ module TencentCloud
       class MediaTranscodeItem < TencentCloud::Common::AbstractModel
         # @param OutputStorage: <p>转码后文件的目标存储。</p>
         # @type OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.TaskOutputStorage`
+        # @param FileId: <p>vod结果Fileld</p>
+        # @type FileId: String
         # @param Path: <p>转码后的视频文件路径。</p>
         # @type Path: String
         # @param Definition: <p>转码规格 ID，参见<a href="https://cloud.tencent.com/document/product/862/37042">转码参数模板</a>。</p>
@@ -26691,10 +26705,11 @@ module TencentCloud
         # @param Usage: <p>MediaTranscodeItem</p>
         # @type Usage: :class:`Tencentcloud::Mps.v20190612.models.MediaUsageItem`
 
-        attr_accessor :OutputStorage, :Path, :Definition, :Bitrate, :Height, :Width, :Size, :Duration, :Container, :Md5, :AudioStreamSet, :VideoStreamSet, :CallBackExtInfo, :Usage
+        attr_accessor :OutputStorage, :FileId, :Path, :Definition, :Bitrate, :Height, :Width, :Size, :Duration, :Container, :Md5, :AudioStreamSet, :VideoStreamSet, :CallBackExtInfo, :Usage
 
-        def initialize(outputstorage=nil, path=nil, definition=nil, bitrate=nil, height=nil, width=nil, size=nil, duration=nil, container=nil, md5=nil, audiostreamset=nil, videostreamset=nil, callbackextinfo=nil, usage=nil)
+        def initialize(outputstorage=nil, fileid=nil, path=nil, definition=nil, bitrate=nil, height=nil, width=nil, size=nil, duration=nil, container=nil, md5=nil, audiostreamset=nil, videostreamset=nil, callbackextinfo=nil, usage=nil)
           @OutputStorage = outputstorage
+          @FileId = fileid
           @Path = path
           @Definition = definition
           @Bitrate = bitrate
@@ -26715,6 +26730,7 @@ module TencentCloud
             @OutputStorage = TaskOutputStorage.new
             @OutputStorage.deserialize(params['OutputStorage'])
           end
+          @FileId = params['FileId']
           @Path = params['Path']
           @Definition = params['Definition']
           @Bitrate = params['Bitrate']
@@ -36430,15 +36446,18 @@ module TencentCloud
         # @type SubtitleEmbedPath: String
         # @param SubtitleFileId: <p>字幕文件FileId。</p>
         # @type SubtitleFileId: String
+        # @param SubtitleEmbedFileId: <p>字幕压制视频FileId。</p>
+        # @type SubtitleEmbedFileId: String
 
-        attr_accessor :Language, :Status, :Path, :SubtitleEmbedPath, :SubtitleFileId
+        attr_accessor :Language, :Status, :Path, :SubtitleEmbedPath, :SubtitleFileId, :SubtitleEmbedFileId
 
-        def initialize(language=nil, status=nil, path=nil, subtitleembedpath=nil, subtitlefileid=nil)
+        def initialize(language=nil, status=nil, path=nil, subtitleembedpath=nil, subtitlefileid=nil, subtitleembedfileid=nil)
           @Language = language
           @Status = status
           @Path = path
           @SubtitleEmbedPath = subtitleembedpath
           @SubtitleFileId = subtitlefileid
+          @SubtitleEmbedFileId = subtitleembedfileid
         end
 
         def deserialize(params)
@@ -36447,6 +36466,7 @@ module TencentCloud
           @Path = params['Path']
           @SubtitleEmbedPath = params['SubtitleEmbedPath']
           @SubtitleFileId = params['SubtitleFileId']
+          @SubtitleEmbedFileId = params['SubtitleEmbedFileId']
         end
       end
 
@@ -36635,16 +36655,19 @@ module TencentCloud
         # @type SubtitleEmbedPath: String
         # @param SubtitleFileId: <p>字幕文件FileId。</p>
         # @type SubtitleFileId: String
+        # @param SubtitleEmbedFileId: <p>翻译字幕压制视频FileId</p>
+        # @type SubtitleEmbedFileId: String
 
-        attr_accessor :Status, :TransSrc, :TransDst, :Path, :SubtitleEmbedPath, :SubtitleFileId
+        attr_accessor :Status, :TransSrc, :TransDst, :Path, :SubtitleEmbedPath, :SubtitleFileId, :SubtitleEmbedFileId
 
-        def initialize(status=nil, transsrc=nil, transdst=nil, path=nil, subtitleembedpath=nil, subtitlefileid=nil)
+        def initialize(status=nil, transsrc=nil, transdst=nil, path=nil, subtitleembedpath=nil, subtitlefileid=nil, subtitleembedfileid=nil)
           @Status = status
           @TransSrc = transsrc
           @TransDst = transdst
           @Path = path
           @SubtitleEmbedPath = subtitleembedpath
           @SubtitleFileId = subtitlefileid
+          @SubtitleEmbedFileId = subtitleembedfileid
         end
 
         def deserialize(params)
@@ -36654,6 +36677,7 @@ module TencentCloud
           @Path = params['Path']
           @SubtitleEmbedPath = params['SubtitleEmbedPath']
           @SubtitleFileId = params['SubtitleFileId']
+          @SubtitleEmbedFileId = params['SubtitleEmbedFileId']
         end
       end
 
@@ -37018,7 +37042,7 @@ module TencentCloud
 
       # 媒体处理输出对象信息。
       class TaskOutputStorage < TencentCloud::Common::AbstractModel
-        # @param Type: <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
+        # @param Type: <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播存储 </li>
         # @type Type: String
         # @param CosOutputStorage: <p>当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
@@ -37026,7 +37050,7 @@ module TencentCloud
         # @param S3OutputStorage: <p>当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type S3OutputStorage: :class:`Tencentcloud::Mps.v20190612.models.S3OutputStorage`
-        # @param VODOutputStorage: <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
+        # @param VODOutputStorage: <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理点播存储输出位置。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VODOutputStorage: :class:`Tencentcloud::Mps.v20190612.models.VODOutputStorage`
 
@@ -38928,14 +38952,17 @@ module TencentCloud
         # @type SubAppId: Integer
         # @param VodBasic: <p>任务输出是否使用VOD标准版。<br>注意：不填表示使用VOD专业版。</p><p>枚举值：</p><ul><li>0： 不使用VOD标准版</li><li>1： 使用VOD标准版</li></ul>
         # @type VodBasic: Integer
+        # @param AccessRegion: <p>vod区域。<br>注意：对vod区域没有特殊要求的可以不填</p>
+        # @type AccessRegion: String
 
-        attr_accessor :Bucket, :Region, :SubAppId, :VodBasic
+        attr_accessor :Bucket, :Region, :SubAppId, :VodBasic, :AccessRegion
 
-        def initialize(bucket=nil, region=nil, subappid=nil, vodbasic=nil)
+        def initialize(bucket=nil, region=nil, subappid=nil, vodbasic=nil, accessregion=nil)
           @Bucket = bucket
           @Region = region
           @SubAppId = subappid
           @VodBasic = vodbasic
+          @AccessRegion = accessregion
         end
 
         def deserialize(params)
@@ -38943,6 +38970,7 @@ module TencentCloud
           @Region = params['Region']
           @SubAppId = params['SubAppId']
           @VodBasic = params['VodBasic']
+          @AccessRegion = params['AccessRegion']
         end
       end
 

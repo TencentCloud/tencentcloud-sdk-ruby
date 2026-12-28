@@ -4261,6 +4261,34 @@ module TencentCloud
         # @type FileId: String
         # @param Url: <p>音频文件 URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
         # @type Url: String
+        # @param ReferenceType: <p>参考类型。</p><p>枚举值：</p><ul><li>reference： 参考音乐控制音乐生成。</li><li>vocal： 参考音色控制音乐生成。</li><li>melody： 参考旋律控制音乐生成。</li></ul>
+        # @type ReferenceType: String
+
+        attr_accessor :Type, :FileId, :Url, :ReferenceType
+
+        def initialize(type=nil, fileid=nil, url=nil, referencetype=nil)
+          @Type = type
+          @FileId = fileid
+          @Url = url
+          @ReferenceType = referencetype
+        end
+
+        def deserialize(params)
+          @Type = params['Type']
+          @FileId = params['FileId']
+          @Url = params['Url']
+          @ReferenceType = params['ReferenceType']
+        end
+      end
+
+      # 用于AIGC音频生成的参考图片素材。
+      class AigcAudioReferenceImageInfo < TencentCloud::Common::AbstractModel
+        # @param Type: <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+        # @type Type: String
+        # @param FileId: <p>视频文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+        # @type FileId: String
+        # @param Url: <p>参考图片URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
+        # @type Url: String
 
         attr_accessor :Type, :FileId, :Url
 
@@ -4277,7 +4305,7 @@ module TencentCloud
         end
       end
 
-      # 用于AIGC视频生成的参考视频素材。
+      # 用于AIGC音频生成的参考视频素材。
       class AigcAudioReferenceVideoInfo < TencentCloud::Common::AbstractModel
         # @param Type: <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
         # @type Type: String
@@ -4365,6 +4393,8 @@ module TencentCloud
         # @type NegativePrompt: String
         # @param AudioInfos: <p>参考音频信息</p>
         # @type AudioInfos: Array
+        # @param ImageInfos: <p>参考图片信息。</p>
+        # @type ImageInfos: Array
         # @param VideoInfos: <p>参考视频信息</p>
         # @type VideoInfos: Array
         # @param EnhancePrompt: <p>是否自动优化提示词。开启时将自动优化传入的Prompt，以提升生成质量。取值有： <li>Enabled：开启；</li> <li>Disabled：关闭；</li></p>
@@ -4374,15 +4404,16 @@ module TencentCloud
         # @param AdditionalParameters: <p>额外参数</p>
         # @type AdditionalParameters: String
 
-        attr_accessor :ModelName, :ModelVersion, :SceneType, :Prompt, :NegativePrompt, :AudioInfos, :VideoInfos, :EnhancePrompt, :OutputConfig, :AdditionalParameters
+        attr_accessor :ModelName, :ModelVersion, :SceneType, :Prompt, :NegativePrompt, :AudioInfos, :ImageInfos, :VideoInfos, :EnhancePrompt, :OutputConfig, :AdditionalParameters
 
-        def initialize(modelname=nil, modelversion=nil, scenetype=nil, prompt=nil, negativeprompt=nil, audioinfos=nil, videoinfos=nil, enhanceprompt=nil, outputconfig=nil, additionalparameters=nil)
+        def initialize(modelname=nil, modelversion=nil, scenetype=nil, prompt=nil, negativeprompt=nil, audioinfos=nil, imageinfos=nil, videoinfos=nil, enhanceprompt=nil, outputconfig=nil, additionalparameters=nil)
           @ModelName = modelname
           @ModelVersion = modelversion
           @SceneType = scenetype
           @Prompt = prompt
           @NegativePrompt = negativeprompt
           @AudioInfos = audioinfos
+          @ImageInfos = imageinfos
           @VideoInfos = videoinfos
           @EnhancePrompt = enhanceprompt
           @OutputConfig = outputconfig
@@ -4401,6 +4432,14 @@ module TencentCloud
               aigcaudioreferenceaudioinfo_tmp = AigcAudioReferenceAudioInfo.new
               aigcaudioreferenceaudioinfo_tmp.deserialize(i)
               @AudioInfos << aigcaudioreferenceaudioinfo_tmp
+            end
+          end
+          unless params['ImageInfos'].nil?
+            @ImageInfos = []
+            params['ImageInfos'].each do |i|
+              aigcaudioreferenceimageinfo_tmp = AigcAudioReferenceImageInfo.new
+              aigcaudioreferenceimageinfo_tmp.deserialize(i)
+              @ImageInfos << aigcaudioreferenceimageinfo_tmp
             end
           end
           unless params['VideoInfos'].nil?
@@ -10158,6 +10197,8 @@ module TencentCloud
         # @type Prompt: String
         # @param VideoInfos: <p>参考视频信息</p>
         # @type VideoInfos: Array
+        # @param ImageInfos: <p>参考图片信息</p>
+        # @type ImageInfos: Array
         # @param AudioInfos: <p>传入参考音频信息。</p><p>比如传入音频生成音乐时需要传入。</p>
         # @type AudioInfos: Array
         # @param OutputConfig: <p>输出参数</p>
@@ -10165,15 +10206,16 @@ module TencentCloud
         # @param AdditionalParameters: <p>用于传入一些模型需要的特殊场景参数，Json格式序列化成字符串。<br>示例：<br>{"camera_control":{"type":"simple"}}</p>
         # @type AdditionalParameters: String
 
-        attr_accessor :SubAppId, :ModelName, :ModelVersion, :SceneType, :Prompt, :VideoInfos, :AudioInfos, :OutputConfig, :AdditionalParameters
+        attr_accessor :SubAppId, :ModelName, :ModelVersion, :SceneType, :Prompt, :VideoInfos, :ImageInfos, :AudioInfos, :OutputConfig, :AdditionalParameters
 
-        def initialize(subappid=nil, modelname=nil, modelversion=nil, scenetype=nil, prompt=nil, videoinfos=nil, audioinfos=nil, outputconfig=nil, additionalparameters=nil)
+        def initialize(subappid=nil, modelname=nil, modelversion=nil, scenetype=nil, prompt=nil, videoinfos=nil, imageinfos=nil, audioinfos=nil, outputconfig=nil, additionalparameters=nil)
           @SubAppId = subappid
           @ModelName = modelname
           @ModelVersion = modelversion
           @SceneType = scenetype
           @Prompt = prompt
           @VideoInfos = videoinfos
+          @ImageInfos = imageinfos
           @AudioInfos = audioinfos
           @OutputConfig = outputconfig
           @AdditionalParameters = additionalparameters
@@ -10191,6 +10233,14 @@ module TencentCloud
               aigcaudioreferencevideoinfo_tmp = AigcAudioReferenceVideoInfo.new
               aigcaudioreferencevideoinfo_tmp.deserialize(i)
               @VideoInfos << aigcaudioreferencevideoinfo_tmp
+            end
+          end
+          unless params['ImageInfos'].nil?
+            @ImageInfos = []
+            params['ImageInfos'].each do |i|
+              aigcaudioreferenceimageinfo_tmp = AigcAudioReferenceImageInfo.new
+              aigcaudioreferenceimageinfo_tmp.deserialize(i)
+              @ImageInfos << aigcaudioreferenceimageinfo_tmp
             end
           end
           unless params['AudioInfos'].nil?
