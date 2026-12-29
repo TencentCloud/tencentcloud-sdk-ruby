@@ -1159,6 +1159,42 @@ module TencentCloud
         end
       end
 
+      # DeleteDiskSecurityConfigurations请求参数结构体
+      class DeleteDiskSecurityConfigurationsRequest < TencentCloud::Common::AbstractModel
+        # @param BindAutoSnapshotPolicy: 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+        # @type BindAutoSnapshotPolicy: Boolean
+        # @param BackupDeleteDisk: 是否删除BackupDeleteDisk项配置， 为true时，删除
+        # @type BackupDeleteDisk: Boolean
+
+        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk
+
+        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil)
+          @BindAutoSnapshotPolicy = bindautosnapshotpolicy
+          @BackupDeleteDisk = backupdeletedisk
+        end
+
+        def deserialize(params)
+          @BindAutoSnapshotPolicy = params['BindAutoSnapshotPolicy']
+          @BackupDeleteDisk = params['BackupDeleteDisk']
+        end
+      end
+
+      # DeleteDiskSecurityConfigurations返回参数结构体
+      class DeleteDiskSecurityConfigurationsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteSnapshotGroup请求参数结构体
       class DeleteSnapshotGroupRequest < TencentCloud::Common::AbstractModel
         # @param SnapshotGroupId: 快照组ID。
@@ -1547,6 +1583,41 @@ module TencentCloud
               @DiskConfigSet << diskconfig_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeDiskSecurityConfigurations请求参数结构体
+      class DescribeDiskSecurityConfigurationsRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeDiskSecurityConfigurations返回参数结构体
+      class DescribeDiskSecurityConfigurationsResponse < TencentCloud::Common::AbstractModel
+        # @param BindAutoSnapshotPolicy: 默认绑定定期快照策略的可用区集合
+        # @type BindAutoSnapshotPolicy: Array
+        # @param BackupDeleteDisk: 默认执行被动销毁时快照备份的可用区集合
+        # @type BackupDeleteDisk: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk, :RequestId
+
+        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil, requestid=nil)
+          @BindAutoSnapshotPolicy = bindautosnapshotpolicy
+          @BackupDeleteDisk = backupdeletedisk
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @BindAutoSnapshotPolicy = params['BindAutoSnapshotPolicy']
+          @BackupDeleteDisk = params['BackupDeleteDisk']
           @RequestId = params['RequestId']
         end
       end
@@ -3254,6 +3325,42 @@ module TencentCloud
 
       # ModifyDiskExtraPerformance返回参数结构体
       class ModifyDiskExtraPerformanceResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyDiskSecurityConfigurations请求参数结构体
+      class ModifyDiskSecurityConfigurationsRequest < TencentCloud::Common::AbstractModel
+        # @param BindAutoSnapshotPolicy: <p>默认绑定定期快照策略的可用区集合</p>
+        # @type BindAutoSnapshotPolicy: Array
+        # @param BackupDeleteDisk: <p>默认执行被动销毁时快照备份的可用区集合</p>
+        # @type BackupDeleteDisk: Array
+
+        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk
+
+        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil)
+          @BindAutoSnapshotPolicy = bindautosnapshotpolicy
+          @BackupDeleteDisk = backupdeletedisk
+        end
+
+        def deserialize(params)
+          @BindAutoSnapshotPolicy = params['BindAutoSnapshotPolicy']
+          @BackupDeleteDisk = params['BackupDeleteDisk']
+        end
+      end
+
+      # ModifyDiskSecurityConfigurations返回参数结构体
+      class ModifyDiskSecurityConfigurationsResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

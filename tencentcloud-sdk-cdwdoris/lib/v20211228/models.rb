@@ -3888,13 +3888,23 @@ module TencentCloud
         # @type TimeZone: String
         # @param CacheDiskType: <p>缓存盘介质：任一计算组为单副本SSD即ELASTIC_REMOTE_SSD（不支持变配多可用区部署等），否则为默认计算组介质；非存算分离为空</p>
         # @type CacheDiskType: String
+        # @param SslFingerprint: <p>SSL指纹</p>
+        # @type SslFingerprint: String
+        # @param SslExpireTime: <p>SSL过期时间</p>
+        # @type SslExpireTime: String
+        # @param SslCertSource: <p>SSL证书来源</p>
+        # @type SslCertSource: String
+        # @param KernelUpgradeInfo: <p>内核升级信息</p>
+        # @type KernelUpgradeInfo: :class:`Tencentcloud::Cdwdoris.v20211228.models.KernelUpgradeInfo`
+        # @param RangerDorisEnabled: <p>集群是否开启内表 Ranger 鉴权</p>
+        # @type RangerDorisEnabled: Boolean
 
-        attr_accessor :InstanceId, :InstanceName, :Status, :Version, :Region, :Zone, :VpcId, :SubnetId, :PayMode, :CreateTime, :ExpireTime, :MasterSummary, :CoreSummary, :HA, :HaType, :AccessInfo, :Id, :RegionId, :ZoneDesc, :FlowMsg, :StatusDesc, :RenewFlag, :Tags, :Monitor, :HasClsTopic, :ClsTopicId, :ClsLogSetId, :EnableXMLConfig, :RegionDesc, :Eip, :CosMoveFactor, :Kind, :CosBucketName, :CanAttachCbs, :BuildVersion, :Components, :IfExistCatalog, :Characteristic, :RestartTimeout, :GraceShutdownWaitSeconds, :CaseSensitive, :IsWhiteSGs, :BindSGs, :EnableMultiZones, :UserNetworkInfos, :EnableCoolDown, :CoolDownBucket, :Details, :EnableDlc, :AccountType, :MonitorMode, :CNSummary, :ComputeGroupCount, :CosStorageSize, :IsMasterNonVM, :CosPkgCapacity, :UseManagedBucket, :InstanceType, :MasterInstance, :SlaveInstances, :SyncerIp, :EnableSqlConv, :TimeZone, :CacheDiskType
+        attr_accessor :InstanceId, :InstanceName, :Status, :Version, :Region, :Zone, :VpcId, :SubnetId, :PayMode, :CreateTime, :ExpireTime, :MasterSummary, :CoreSummary, :HA, :HaType, :AccessInfo, :Id, :RegionId, :ZoneDesc, :FlowMsg, :StatusDesc, :RenewFlag, :Tags, :Monitor, :HasClsTopic, :ClsTopicId, :ClsLogSetId, :EnableXMLConfig, :RegionDesc, :Eip, :CosMoveFactor, :Kind, :CosBucketName, :CanAttachCbs, :BuildVersion, :Components, :IfExistCatalog, :Characteristic, :RestartTimeout, :GraceShutdownWaitSeconds, :CaseSensitive, :IsWhiteSGs, :BindSGs, :EnableMultiZones, :UserNetworkInfos, :EnableCoolDown, :CoolDownBucket, :Details, :EnableDlc, :AccountType, :MonitorMode, :CNSummary, :ComputeGroupCount, :CosStorageSize, :IsMasterNonVM, :CosPkgCapacity, :UseManagedBucket, :InstanceType, :MasterInstance, :SlaveInstances, :SyncerIp, :EnableSqlConv, :TimeZone, :CacheDiskType, :SslFingerprint, :SslExpireTime, :SslCertSource, :KernelUpgradeInfo, :RangerDorisEnabled
         extend Gem::Deprecate
         deprecate :IfExistCatalog, :none, 2026, 12
         deprecate :IfExistCatalog=, :none, 2026, 12
 
-        def initialize(instanceid=nil, instancename=nil, status=nil, version=nil, region=nil, zone=nil, vpcid=nil, subnetid=nil, paymode=nil, createtime=nil, expiretime=nil, mastersummary=nil, coresummary=nil, ha=nil, hatype=nil, accessinfo=nil, id=nil, regionid=nil, zonedesc=nil, flowmsg=nil, statusdesc=nil, renewflag=nil, tags=nil, monitor=nil, hasclstopic=nil, clstopicid=nil, clslogsetid=nil, enablexmlconfig=nil, regiondesc=nil, eip=nil, cosmovefactor=nil, kind=nil, cosbucketname=nil, canattachcbs=nil, buildversion=nil, components=nil, ifexistcatalog=nil, characteristic=nil, restarttimeout=nil, graceshutdownwaitseconds=nil, casesensitive=nil, iswhitesgs=nil, bindsgs=nil, enablemultizones=nil, usernetworkinfos=nil, enablecooldown=nil, cooldownbucket=nil, details=nil, enabledlc=nil, accounttype=nil, monitormode=nil, cnsummary=nil, computegroupcount=nil, cosstoragesize=nil, ismasternonvm=nil, cospkgcapacity=nil, usemanagedbucket=nil, instancetype=nil, masterinstance=nil, slaveinstances=nil, syncerip=nil, enablesqlconv=nil, timezone=nil, cachedisktype=nil)
+        def initialize(instanceid=nil, instancename=nil, status=nil, version=nil, region=nil, zone=nil, vpcid=nil, subnetid=nil, paymode=nil, createtime=nil, expiretime=nil, mastersummary=nil, coresummary=nil, ha=nil, hatype=nil, accessinfo=nil, id=nil, regionid=nil, zonedesc=nil, flowmsg=nil, statusdesc=nil, renewflag=nil, tags=nil, monitor=nil, hasclstopic=nil, clstopicid=nil, clslogsetid=nil, enablexmlconfig=nil, regiondesc=nil, eip=nil, cosmovefactor=nil, kind=nil, cosbucketname=nil, canattachcbs=nil, buildversion=nil, components=nil, ifexistcatalog=nil, characteristic=nil, restarttimeout=nil, graceshutdownwaitseconds=nil, casesensitive=nil, iswhitesgs=nil, bindsgs=nil, enablemultizones=nil, usernetworkinfos=nil, enablecooldown=nil, cooldownbucket=nil, details=nil, enabledlc=nil, accounttype=nil, monitormode=nil, cnsummary=nil, computegroupcount=nil, cosstoragesize=nil, ismasternonvm=nil, cospkgcapacity=nil, usemanagedbucket=nil, instancetype=nil, masterinstance=nil, slaveinstances=nil, syncerip=nil, enablesqlconv=nil, timezone=nil, cachedisktype=nil, sslfingerprint=nil, sslexpiretime=nil, sslcertsource=nil, kernelupgradeinfo=nil, rangerdorisenabled=nil)
           @InstanceId = instanceid
           @InstanceName = instancename
           @Status = status
@@ -3959,6 +3969,11 @@ module TencentCloud
           @EnableSqlConv = enablesqlconv
           @TimeZone = timezone
           @CacheDiskType = cachedisktype
+          @SslFingerprint = sslfingerprint
+          @SslExpireTime = sslexpiretime
+          @SslCertSource = sslcertsource
+          @KernelUpgradeInfo = kernelupgradeinfo
+          @RangerDorisEnabled = rangerdorisenabled
         end
 
         def deserialize(params)
@@ -4045,6 +4060,14 @@ module TencentCloud
           @EnableSqlConv = params['EnableSqlConv']
           @TimeZone = params['TimeZone']
           @CacheDiskType = params['CacheDiskType']
+          @SslFingerprint = params['SslFingerprint']
+          @SslExpireTime = params['SslExpireTime']
+          @SslCertSource = params['SslCertSource']
+          unless params['KernelUpgradeInfo'].nil?
+            @KernelUpgradeInfo = KernelUpgradeInfo.new
+            @KernelUpgradeInfo.deserialize(params['KernelUpgradeInfo'])
+          end
+          @RangerDorisEnabled = params['RangerDorisEnabled']
         end
       end
 
@@ -4177,6 +4200,42 @@ module TencentCloud
           @JobId = params['JobId']
           @OperationDetail = params['OperationDetail']
           @ComputerGroupId = params['ComputerGroupId']
+        end
+      end
+
+      # 实例可升级的内核版本信息及预约升级信息。
+      class KernelUpgradeInfo < TencentCloud::Common::AbstractModel
+        # @param TargetVersion: <p>目标内核版本号</p>
+        # @type TargetVersion: String
+        # @param TargetBuildVersion: <p>目标内核完整构建版本号</p>
+        # @type TargetBuildVersion: String
+        # @param UpgradeContent: <p>内核版本升级内容说明</p>
+        # @type UpgradeContent: String
+        # @param RiskNotice: <p>升级风险提示</p>
+        # @type RiskNotice: String
+        # @param TaskId: <p>待执行的预约升级任务 ID</p>
+        # @type TaskId: Integer
+        # @param ExecuteTime: <p>预约升级时间，格式为 YYYY-MM-DD HH:mm:ss</p>
+        # @type ExecuteTime: String
+
+        attr_accessor :TargetVersion, :TargetBuildVersion, :UpgradeContent, :RiskNotice, :TaskId, :ExecuteTime
+
+        def initialize(targetversion=nil, targetbuildversion=nil, upgradecontent=nil, risknotice=nil, taskid=nil, executetime=nil)
+          @TargetVersion = targetversion
+          @TargetBuildVersion = targetbuildversion
+          @UpgradeContent = upgradecontent
+          @RiskNotice = risknotice
+          @TaskId = taskid
+          @ExecuteTime = executetime
+        end
+
+        def deserialize(params)
+          @TargetVersion = params['TargetVersion']
+          @TargetBuildVersion = params['TargetBuildVersion']
+          @UpgradeContent = params['UpgradeContent']
+          @RiskNotice = params['RiskNotice']
+          @TaskId = params['TaskId']
+          @ExecuteTime = params['ExecuteTime']
         end
       end
 
@@ -5454,33 +5513,37 @@ module TencentCloud
 
       # RestartClusterForConfigs请求参数结构体
       class RestartClusterForConfigsRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群ID，例如cdwch-xxxx
+        # @param InstanceId: <p>集群ID，例如cdwch-xxxx</p>
         # @type InstanceId: String
-        # @param ConfigName: 配置文件名称
+        # @param ConfigName: <p>配置文件名称</p>
         # @type ConfigName: String
-        # @param OperationType: grace_restart为优雅滚动重启 不填默认立刻重启
+        # @param OperationType: <p>grace_restart为优雅滚动重启 不填默认立刻重启</p>
         # @type OperationType: String
+        # @param GracefulWaitingTime: <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+        # @type GracefulWaitingTime: Integer
 
-        attr_accessor :InstanceId, :ConfigName, :OperationType
+        attr_accessor :InstanceId, :ConfigName, :OperationType, :GracefulWaitingTime
 
-        def initialize(instanceid=nil, configname=nil, operationtype=nil)
+        def initialize(instanceid=nil, configname=nil, operationtype=nil, gracefulwaitingtime=nil)
           @InstanceId = instanceid
           @ConfigName = configname
           @OperationType = operationtype
+          @GracefulWaitingTime = gracefulwaitingtime
         end
 
         def deserialize(params)
           @InstanceId = params['InstanceId']
           @ConfigName = params['ConfigName']
           @OperationType = params['OperationType']
+          @GracefulWaitingTime = params['GracefulWaitingTime']
         end
       end
 
       # RestartClusterForConfigs返回参数结构体
       class RestartClusterForConfigsResponse < TencentCloud::Common::AbstractModel
-        # @param FlowId: 流程相关信息
+        # @param FlowId: <p>流程相关信息</p>
         # @type FlowId: Integer
-        # @param ErrorMsg: 错误信息
+        # @param ErrorMsg: <p>错误信息</p>
         # @type ErrorMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -5502,25 +5565,28 @@ module TencentCloud
 
       # RestartClusterForNode请求参数结构体
       class RestartClusterForNodeRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 集群ID，例如cdwch-xxxx
+        # @param InstanceId: <p>集群ID，例如cdwch-xxxx</p>
         # @type InstanceId: String
-        # @param ConfigName: 配置文件名称
+        # @param ConfigName: <p>配置文件名称</p>
         # @type ConfigName: String
-        # @param BatchSize: 每次重启的批次
+        # @param BatchSize: <p>每次重启的批次</p>
         # @type BatchSize: Integer
-        # @param NodeList: 重启节点
+        # @param NodeList: <p>重启节点</p>
         # @type NodeList: Array
-        # @param RollingRestart: false表示非滚动重启，true表示滚动重启
+        # @param RollingRestart: <p>false表示非滚动重启，true表示滚动重启</p>
         # @type RollingRestart: Boolean
+        # @param GracefulWaitingTime: <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+        # @type GracefulWaitingTime: Integer
 
-        attr_accessor :InstanceId, :ConfigName, :BatchSize, :NodeList, :RollingRestart
+        attr_accessor :InstanceId, :ConfigName, :BatchSize, :NodeList, :RollingRestart, :GracefulWaitingTime
 
-        def initialize(instanceid=nil, configname=nil, batchsize=nil, nodelist=nil, rollingrestart=nil)
+        def initialize(instanceid=nil, configname=nil, batchsize=nil, nodelist=nil, rollingrestart=nil, gracefulwaitingtime=nil)
           @InstanceId = instanceid
           @ConfigName = configname
           @BatchSize = batchsize
           @NodeList = nodelist
           @RollingRestart = rollingrestart
+          @GracefulWaitingTime = gracefulwaitingtime
         end
 
         def deserialize(params)
@@ -5529,14 +5595,15 @@ module TencentCloud
           @BatchSize = params['BatchSize']
           @NodeList = params['NodeList']
           @RollingRestart = params['RollingRestart']
+          @GracefulWaitingTime = params['GracefulWaitingTime']
         end
       end
 
       # RestartClusterForNode返回参数结构体
       class RestartClusterForNodeResponse < TencentCloud::Common::AbstractModel
-        # @param FlowId: 流程相关信息
+        # @param FlowId: <p>流程相关信息</p>
         # @type FlowId: Integer
-        # @param ErrorMsg: 错误信息
+        # @param ErrorMsg: <p>错误信息</p>
         # @type ErrorMsg: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

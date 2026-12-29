@@ -1245,6 +1245,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 调用该接口，用于创建托管实时编辑。
+
+        # @param request: Request instance for CreateManagedEditingLive.
+        # @type request: :class:`Tencentcloud::live::V20180801::CreateManagedEditingLiveRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::CreateManagedEditingLiveResponse`
+        def CreateManagedEditingLive(request)
+          body = send_request('CreateManagedEditingLive', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateManagedEditingLiveResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 调用该接口，用于创建托管实时会话。
+
+        # @param request: Request instance for CreateManagedRealtimeSession.
+        # @type request: :class:`Tencentcloud::live::V20180801::CreateManagedRealtimeSessionRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::CreateManagedRealtimeSessionResponse`
+        def CreateManagedRealtimeSession(request)
+          body = send_request('CreateManagedRealtimeSession', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateManagedRealtimeSessionResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建临时拉流转推任务，目前限制添加10条任务。
         # 该接口已下线,请使用新接口 CreateLivePullStreamTask。
 
@@ -2602,6 +2650,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeAvatarEditingLiveResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 调用该接口，查询切换实时编辑场景后结果。
+
+        # @param request: Request instance for DescribeAvatarEditingSwitchResult.
+        # @type request: :class:`Tencentcloud::live::V20180801::DescribeAvatarEditingSwitchResultRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::DescribeAvatarEditingSwitchResultResponse`
+        def DescribeAvatarEditingSwitchResult(request)
+          body = send_request('DescribeAvatarEditingSwitchResult', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAvatarEditingSwitchResultResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -5463,6 +5535,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = EnableOptimalSwitchingResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 调用该接口，用于增强实时编辑提示词。
+
+        # @param request: Request instance for EnhanceAvatarEditingPrompt.
+        # @type request: :class:`Tencentcloud::live::V20180801::EnhanceAvatarEditingPromptRequest`
+        # @rtype: :class:`Tencentcloud::live::V20180801::EnhanceAvatarEditingPromptResponse`
+        def EnhanceAvatarEditingPrompt(request)
+          body = send_request('EnhanceAvatarEditingPrompt', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = EnhanceAvatarEditingPromptResponse.new
             model.deserialize(response['Response'])
             model
           else

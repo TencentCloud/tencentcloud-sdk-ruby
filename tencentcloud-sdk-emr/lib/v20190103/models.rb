@@ -352,15 +352,16 @@ module TencentCloud
         # @type UserName: String
 
         attr_accessor :Username, :Token, :UserName
+        extend Gem::Deprecate
+        deprecate :Username, :none, 2026, 12
+        deprecate :Username=, :none, 2026, 12
 
-        def initialize(username=nil, token=nil, username=nil)
-          @Username = username
+        def initialize(token=nil, username=nil)
           @Token = token
           @UserName = username
         end
 
         def deserialize(params)
-          @Username = params['Username']
           @Token = params['Token']
           @UserName = params['UserName']
         end
@@ -2217,6 +2218,8 @@ module TencentCloud
         # @type ProductId: Integer
         # @param ClientToken: <p>客户端token，唯一随机标识，时效5分钟，需要调用者指定 防止客户端重新创建资源，小于等于64个字符，例如 a9a90aa6fae36063280<br>示例值：a9a90aa6fae36063280</p>
         # @type ClientToken: String
+        # @param TCLakeApplicationRole: <p>访问TCLake所使用的角色</p>
+        # @type TCLakeApplicationRole: String
         # @param VPCSettings: <p>私有网络相关信息配置。通过该参数可以指定私有网络的ID，子网ID等信息。</p>
         # @type VPCSettings: :class:`Tencentcloud::Emr.v20190103.models.VPCSettings`
         # @param CloudResources: <p>所有组件角色及其对应的Pod资源请求信息</p>
@@ -2257,10 +2260,16 @@ module TencentCloud
         # @type AirflowGitCredential: :class:`Tencentcloud::Emr.v20190103.models.AirflowGitCredentialInput`
         # @param SgIds: <p>多安全组绑定</p>
         # @type SgIds: Array
+        # @param PrometheusInstanceId: <p>Prometheus实例ID</p>
+        # @type PrometheusInstanceId: String
+        # @param MetricsCollectionServices: <p>开启指标采集的服务</p>
+        # @type MetricsCollectionServices: Array
+        # @param LogCollectionServices: <p>开启日志采集的服务</p>
+        # @type LogCollectionServices: Array
 
-        attr_accessor :InstanceName, :ClusterClass, :Software, :PlatFormType, :CosBucket, :EksClusterId, :ProductId, :ClientToken, :VPCSettings, :CloudResources, :SgId, :MetaDBInfo, :Tags, :LoginSettings, :ExternalService, :ZoneId, :DefaultMetaVersion, :NeedCdbAudit, :SgIP, :ContainerExtraConf, :EnableSparkAppMonitorInfo, :ComputeResourceGroupIds, :TerminateProtection, :EnableEmrProxy, :LogStoreID, :AirflowDagSource, :AirflowGitCredential, :SgIds
+        attr_accessor :InstanceName, :ClusterClass, :Software, :PlatFormType, :CosBucket, :EksClusterId, :ProductId, :ClientToken, :TCLakeApplicationRole, :VPCSettings, :CloudResources, :SgId, :MetaDBInfo, :Tags, :LoginSettings, :ExternalService, :ZoneId, :DefaultMetaVersion, :NeedCdbAudit, :SgIP, :ContainerExtraConf, :EnableSparkAppMonitorInfo, :ComputeResourceGroupIds, :TerminateProtection, :EnableEmrProxy, :LogStoreID, :AirflowDagSource, :AirflowGitCredential, :SgIds, :PrometheusInstanceId, :MetricsCollectionServices, :LogCollectionServices
 
-        def initialize(instancename=nil, clusterclass=nil, software=nil, platformtype=nil, cosbucket=nil, eksclusterid=nil, productid=nil, clienttoken=nil, vpcsettings=nil, cloudresources=nil, sgid=nil, metadbinfo=nil, tags=nil, loginsettings=nil, externalservice=nil, zoneid=nil, defaultmetaversion=nil, needcdbaudit=nil, sgip=nil, containerextraconf=nil, enablesparkappmonitorinfo=nil, computeresourcegroupids=nil, terminateprotection=nil, enableemrproxy=nil, logstoreid=nil, airflowdagsource=nil, airflowgitcredential=nil, sgids=nil)
+        def initialize(instancename=nil, clusterclass=nil, software=nil, platformtype=nil, cosbucket=nil, eksclusterid=nil, productid=nil, clienttoken=nil, tclakeapplicationrole=nil, vpcsettings=nil, cloudresources=nil, sgid=nil, metadbinfo=nil, tags=nil, loginsettings=nil, externalservice=nil, zoneid=nil, defaultmetaversion=nil, needcdbaudit=nil, sgip=nil, containerextraconf=nil, enablesparkappmonitorinfo=nil, computeresourcegroupids=nil, terminateprotection=nil, enableemrproxy=nil, logstoreid=nil, airflowdagsource=nil, airflowgitcredential=nil, sgids=nil, prometheusinstanceid=nil, metricscollectionservices=nil, logcollectionservices=nil)
           @InstanceName = instancename
           @ClusterClass = clusterclass
           @Software = software
@@ -2269,6 +2278,7 @@ module TencentCloud
           @EksClusterId = eksclusterid
           @ProductId = productid
           @ClientToken = clienttoken
+          @TCLakeApplicationRole = tclakeapplicationrole
           @VPCSettings = vpcsettings
           @CloudResources = cloudresources
           @SgId = sgid
@@ -2289,6 +2299,9 @@ module TencentCloud
           @AirflowDagSource = airflowdagsource
           @AirflowGitCredential = airflowgitcredential
           @SgIds = sgids
+          @PrometheusInstanceId = prometheusinstanceid
+          @MetricsCollectionServices = metricscollectionservices
+          @LogCollectionServices = logcollectionservices
         end
 
         def deserialize(params)
@@ -2300,6 +2313,7 @@ module TencentCloud
           @EksClusterId = params['EksClusterId']
           @ProductId = params['ProductId']
           @ClientToken = params['ClientToken']
+          @TCLakeApplicationRole = params['TCLakeApplicationRole']
           unless params['VPCSettings'].nil?
             @VPCSettings = VPCSettings.new
             @VPCSettings.deserialize(params['VPCSettings'])
@@ -2362,6 +2376,9 @@ module TencentCloud
             @AirflowGitCredential.deserialize(params['AirflowGitCredential'])
           end
           @SgIds = params['SgIds']
+          @PrometheusInstanceId = params['PrometheusInstanceId']
+          @MetricsCollectionServices = params['MetricsCollectionServices']
+          @LogCollectionServices = params['LogCollectionServices']
         end
       end
 

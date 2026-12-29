@@ -101,7 +101,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 查用当前用户明细节省计划总览查询时段内的使用情况
+        # 查询当前用户在指定时段内的节省计划总览明细数据
 
         # @param request: Request instance for DescribeSavingPlanOverview.
         # @type request: :class:`Tencentcloud::svp::V20240125::DescribeSavingPlanOverviewRequest`
@@ -125,7 +125,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 查用当前用户明细节省计划查询时段内的使用情况
+        # 查询当前用户在指定时段内的节省计划使用率明细数据
 
         # @param request: Request instance for DescribeSavingPlanUsage.
         # @type request: :class:`Tencentcloud::svp::V20240125::DescribeSavingPlanUsageRequest`

@@ -19,26 +19,28 @@ module TencentCloud
     module V20250611
       # 账号基本信息，主要有 Uin 和 AppId
       class Account < TencentCloud::Common::AbstractModel
-        # @param AppId: 租户appid
+        # @param AppId: <p>租户appid</p>
         # @type AppId: String
-        # @param Uin: 租户uin
+        # @param Uin: <p>租户uin</p>
         # @type Uin: String
-        # @param RemainQuota: 剩余可用额度
+        # @param RemainQuota: <p>剩余可用额度</p>
         # @type RemainQuota: Integer
-        # @param Nickname: 租户名称
+        # @param Nickname: <p>租户名称</p>
         # @type Nickname: String
-        # @param DispatchRuleNum: 下发规则数
+        # @param DispatchRuleNum: <p>下发规则数</p>
         # @type DispatchRuleNum: Integer
-        # @param OriginRuleNum: 产品已有规则数
+        # @param OriginRuleNum: <p>产品已有规则数</p>
         # @type OriginRuleNum: Integer
-        # @param TotalQuota: 总额度
+        # @param TotalQuota: <p>总额度</p>
         # @type TotalQuota: Integer
-        # @param MemberId: 成员Id
+        # @param MemberId: <p>成员Id</p>
         # @type MemberId: String
+        # @param Member: <p>成员信息</p>
+        # @type Member: :class:`Tencentcloud::Fwm.v20250611.models.MemberInfo`
 
-        attr_accessor :AppId, :Uin, :RemainQuota, :Nickname, :DispatchRuleNum, :OriginRuleNum, :TotalQuota, :MemberId
+        attr_accessor :AppId, :Uin, :RemainQuota, :Nickname, :DispatchRuleNum, :OriginRuleNum, :TotalQuota, :MemberId, :Member
 
-        def initialize(appid=nil, uin=nil, remainquota=nil, nickname=nil, dispatchrulenum=nil, originrulenum=nil, totalquota=nil, memberid=nil)
+        def initialize(appid=nil, uin=nil, remainquota=nil, nickname=nil, dispatchrulenum=nil, originrulenum=nil, totalquota=nil, memberid=nil, member=nil)
           @AppId = appid
           @Uin = uin
           @RemainQuota = remainquota
@@ -47,6 +49,7 @@ module TencentCloud
           @OriginRuleNum = originrulenum
           @TotalQuota = totalquota
           @MemberId = memberid
+          @Member = member
         end
 
         def deserialize(params)
@@ -58,6 +61,10 @@ module TencentCloud
           @OriginRuleNum = params['OriginRuleNum']
           @TotalQuota = params['TotalQuota']
           @MemberId = params['MemberId']
+          unless params['Member'].nil?
+            @Member = MemberInfo.new
+            @Member.deserialize(params['Member'])
+          end
         end
       end
 
@@ -1460,15 +1467,18 @@ module TencentCloud
         # @type Rules: Array
         # @param AllTotalCount: 不过滤的总数
         # @type AllTotalCount: Integer
+        # @param OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        # @type OccupiedBitmap: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TotalCount, :Rules, :AllTotalCount, :RequestId
+        attr_accessor :TotalCount, :Rules, :AllTotalCount, :OccupiedBitmap, :RequestId
 
-        def initialize(totalcount=nil, rules=nil, alltotalcount=nil, requestid=nil)
+        def initialize(totalcount=nil, rules=nil, alltotalcount=nil, occupiedbitmap=nil, requestid=nil)
           @TotalCount = totalcount
           @Rules = rules
           @AllTotalCount = alltotalcount
+          @OccupiedBitmap = occupiedbitmap
           @RequestId = requestid
         end
 
@@ -1483,6 +1493,7 @@ module TencentCloud
             end
           end
           @AllTotalCount = params['AllTotalCount']
+          @OccupiedBitmap = params['OccupiedBitmap']
           @RequestId = params['RequestId']
         end
       end
@@ -1542,15 +1553,18 @@ module TencentCloud
         # @type TotalCount: Integer
         # @param AllTotalCount: 不过滤的总数
         # @type AllTotalCount: Integer
+        # @param OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        # @type OccupiedBitmap: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Rules, :TotalCount, :AllTotalCount, :RequestId
+        attr_accessor :Rules, :TotalCount, :AllTotalCount, :OccupiedBitmap, :RequestId
 
-        def initialize(rules=nil, totalcount=nil, alltotalcount=nil, requestid=nil)
+        def initialize(rules=nil, totalcount=nil, alltotalcount=nil, occupiedbitmap=nil, requestid=nil)
           @Rules = rules
           @TotalCount = totalcount
           @AllTotalCount = alltotalcount
+          @OccupiedBitmap = occupiedbitmap
           @RequestId = requestid
         end
 
@@ -1565,6 +1579,7 @@ module TencentCloud
           end
           @TotalCount = params['TotalCount']
           @AllTotalCount = params['AllTotalCount']
+          @OccupiedBitmap = params['OccupiedBitmap']
           @RequestId = params['RequestId']
         end
       end
@@ -1614,14 +1629,17 @@ module TencentCloud
         # @type TotalCount: Integer
         # @param Members: <p>集团成员列表</p>
         # @type Members: Array
+        # @param WafSharerCandidates: <p>共享者列表</p>
+        # @type WafSharerCandidates: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :TotalCount, :Members, :RequestId
+        attr_accessor :TotalCount, :Members, :WafSharerCandidates, :RequestId
 
-        def initialize(totalcount=nil, members=nil, requestid=nil)
+        def initialize(totalcount=nil, members=nil, wafsharercandidates=nil, requestid=nil)
           @TotalCount = totalcount
           @Members = members
+          @WafSharerCandidates = wafsharercandidates
           @RequestId = requestid
         end
 
@@ -1633,6 +1651,14 @@ module TencentCloud
               organmemberitem_tmp = OrganMemberItem.new
               organmemberitem_tmp.deserialize(i)
               @Members << organmemberitem_tmp
+            end
+          end
+          unless params['WafSharerCandidates'].nil?
+            @WafSharerCandidates = []
+            params['WafSharerCandidates'].each do |i|
+              memberinfo_tmp = MemberInfo.new
+              memberinfo_tmp.deserialize(i)
+              @WafSharerCandidates << memberinfo_tmp
             end
           end
           @RequestId = params['RequestId']
@@ -2137,15 +2163,18 @@ module TencentCloud
         # @type TotalCount: Integer
         # @param AllTotalCount: 不过滤的规则总数
         # @type AllTotalCount: Integer
+        # @param OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        # @type OccupiedBitmap: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Rules, :TotalCount, :AllTotalCount, :RequestId
+        attr_accessor :Rules, :TotalCount, :AllTotalCount, :OccupiedBitmap, :RequestId
 
-        def initialize(rules=nil, totalcount=nil, alltotalcount=nil, requestid=nil)
+        def initialize(rules=nil, totalcount=nil, alltotalcount=nil, occupiedbitmap=nil, requestid=nil)
           @Rules = rules
           @TotalCount = totalcount
           @AllTotalCount = alltotalcount
+          @OccupiedBitmap = occupiedbitmap
           @RequestId = requestid
         end
 
@@ -2160,6 +2189,7 @@ module TencentCloud
           end
           @TotalCount = params['TotalCount']
           @AllTotalCount = params['AllTotalCount']
+          @OccupiedBitmap = params['OccupiedBitmap']
           @RequestId = params['RequestId']
         end
       end
@@ -2441,15 +2471,18 @@ module TencentCloud
         # @type TotalCount: Integer
         # @param AllTotalCount: 不过滤的总数
         # @type AllTotalCount: Integer
+        # @param OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        # @type OccupiedBitmap: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Rules, :TotalCount, :AllTotalCount, :RequestId
+        attr_accessor :Rules, :TotalCount, :AllTotalCount, :OccupiedBitmap, :RequestId
 
-        def initialize(rules=nil, totalcount=nil, alltotalcount=nil, requestid=nil)
+        def initialize(rules=nil, totalcount=nil, alltotalcount=nil, occupiedbitmap=nil, requestid=nil)
           @Rules = rules
           @TotalCount = totalcount
           @AllTotalCount = alltotalcount
+          @OccupiedBitmap = occupiedbitmap
           @RequestId = requestid
         end
 
@@ -2464,6 +2497,7 @@ module TencentCloud
           end
           @TotalCount = params['TotalCount']
           @AllTotalCount = params['AllTotalCount']
+          @OccupiedBitmap = params['OccupiedBitmap']
           @RequestId = params['RequestId']
         end
       end
@@ -3680,10 +3714,22 @@ module TencentCloud
         # @type IsCfwPostPay: Integer
         # @param SgFreeClaimed: <p>企业安全组免费额度领取态：0-未领用，1-已领用（永久领取态）</p>
         # @type SgFreeClaimed: Integer
+        # @param WafPayStatus: <p>waf 购买状态</p><p>枚举值：</p><ul><li>1： 已购买</li><li>0： 未购买</li></ul>
+        # @type WafPayStatus: Integer
+        # @param WafShareRole: <p>waf 角色</p>
+        # @type WafShareRole: String
+        # @param WafSharer: <p>共享者信息</p>
+        # @type WafSharer: :class:`Tencentcloud::Fwm.v20250611.models.MemberInfo`
+        # @param WafSharedUsers: <p>作为共享者时使用者列表</p>
+        # @type WafSharedUsers: Array
+        # @param WafShareTaskPending: <p>该成员是否有进行中的 WAF 共享任务：0-无，1-有。为 1 时前端显示处理中并在变 0 后停止轮询</p><p>枚举值：</p><ul><li>0： 无</li><li>1： 有</li></ul>
+        # @type WafShareTaskPending: Integer
+        # @param WafPendingUsers: <p>设置waf共享使用者中的用户列表</p>
+        # @type WafPendingUsers: Array
 
-        attr_accessor :MemberId, :AppId, :Uin, :Nickname, :SubAccountCount, :NodeName, :Role, :RoleDisplay, :AccountGroup, :CfwManaged, :CfwShareRole, :CfwShareRoleDisplay, :CfwSharerAppId, :CfwSharerMemberId, :CfwInstanceId, :PolicyAnalysisEnabled, :MemberCreateTime, :JoinType, :CfwPayStatus, :CfwCapable, :SgManaged, :IsCfwPostPay, :SgFreeClaimed
+        attr_accessor :MemberId, :AppId, :Uin, :Nickname, :SubAccountCount, :NodeName, :Role, :RoleDisplay, :AccountGroup, :CfwManaged, :CfwShareRole, :CfwShareRoleDisplay, :CfwSharerAppId, :CfwSharerMemberId, :CfwInstanceId, :PolicyAnalysisEnabled, :MemberCreateTime, :JoinType, :CfwPayStatus, :CfwCapable, :SgManaged, :IsCfwPostPay, :SgFreeClaimed, :WafPayStatus, :WafShareRole, :WafSharer, :WafSharedUsers, :WafShareTaskPending, :WafPendingUsers
 
-        def initialize(memberid=nil, appid=nil, uin=nil, nickname=nil, subaccountcount=nil, nodename=nil, role=nil, roledisplay=nil, accountgroup=nil, cfwmanaged=nil, cfwsharerole=nil, cfwshareroledisplay=nil, cfwsharerappid=nil, cfwsharermemberid=nil, cfwinstanceid=nil, policyanalysisenabled=nil, membercreatetime=nil, jointype=nil, cfwpaystatus=nil, cfwcapable=nil, sgmanaged=nil, iscfwpostpay=nil, sgfreeclaimed=nil)
+        def initialize(memberid=nil, appid=nil, uin=nil, nickname=nil, subaccountcount=nil, nodename=nil, role=nil, roledisplay=nil, accountgroup=nil, cfwmanaged=nil, cfwsharerole=nil, cfwshareroledisplay=nil, cfwsharerappid=nil, cfwsharermemberid=nil, cfwinstanceid=nil, policyanalysisenabled=nil, membercreatetime=nil, jointype=nil, cfwpaystatus=nil, cfwcapable=nil, sgmanaged=nil, iscfwpostpay=nil, sgfreeclaimed=nil, wafpaystatus=nil, wafsharerole=nil, wafsharer=nil, wafsharedusers=nil, wafsharetaskpending=nil, wafpendingusers=nil)
           @MemberId = memberid
           @AppId = appid
           @Uin = uin
@@ -3707,6 +3753,12 @@ module TencentCloud
           @SgManaged = sgmanaged
           @IsCfwPostPay = iscfwpostpay
           @SgFreeClaimed = sgfreeclaimed
+          @WafPayStatus = wafpaystatus
+          @WafShareRole = wafsharerole
+          @WafSharer = wafsharer
+          @WafSharedUsers = wafsharedusers
+          @WafShareTaskPending = wafsharetaskpending
+          @WafPendingUsers = wafpendingusers
         end
 
         def deserialize(params)
@@ -3736,6 +3788,29 @@ module TencentCloud
           @SgManaged = params['SgManaged']
           @IsCfwPostPay = params['IsCfwPostPay']
           @SgFreeClaimed = params['SgFreeClaimed']
+          @WafPayStatus = params['WafPayStatus']
+          @WafShareRole = params['WafShareRole']
+          unless params['WafSharer'].nil?
+            @WafSharer = MemberInfo.new
+            @WafSharer.deserialize(params['WafSharer'])
+          end
+          unless params['WafSharedUsers'].nil?
+            @WafSharedUsers = []
+            params['WafSharedUsers'].each do |i|
+              memberinfo_tmp = MemberInfo.new
+              memberinfo_tmp.deserialize(i)
+              @WafSharedUsers << memberinfo_tmp
+            end
+          end
+          @WafShareTaskPending = params['WafShareTaskPending']
+          unless params['WafPendingUsers'].nil?
+            @WafPendingUsers = []
+            params['WafPendingUsers'].each do |i|
+              memberinfo_tmp = MemberInfo.new
+              memberinfo_tmp.deserialize(i)
+              @WafPendingUsers << memberinfo_tmp
+            end
+          end
         end
       end
 
@@ -3890,22 +3965,25 @@ module TencentCloud
 
       # 账号信息
       class ReceiveAccount < TencentCloud::Common::AbstractModel
-        # @param Uin: 租户 uin
+        # @param Uin: <p>租户 uin</p>
         # @type Uin: String
-        # @param Nickname: 租户名称
+        # @param Nickname: <p>租户名称</p>
         # @type Nickname: String
-        # @param ReceiverType: 0=账号uin，1=账号组
+        # @param ReceiverType: <p>0=账号uin，1=账号组</p>
         # @type ReceiverType: Integer
-        # @param Members: 只有ReceiverType 是 1 时 才返回账号列表
+        # @param Members: <p>只有ReceiverType 是 1 时 才返回账号列表</p>
         # @type Members: Array
+        # @param AppId: <p>用户Id</p>
+        # @type AppId: String
 
-        attr_accessor :Uin, :Nickname, :ReceiverType, :Members
+        attr_accessor :Uin, :Nickname, :ReceiverType, :Members, :AppId
 
-        def initialize(uin=nil, nickname=nil, receivertype=nil, members=nil)
+        def initialize(uin=nil, nickname=nil, receivertype=nil, members=nil, appid=nil)
           @Uin = uin
           @Nickname = nickname
           @ReceiverType = receivertype
           @Members = members
+          @AppId = appid
         end
 
         def deserialize(params)
@@ -3920,6 +3998,7 @@ module TencentCloud
               @Members << memberinfo_tmp
             end
           end
+          @AppId = params['AppId']
         end
       end
 

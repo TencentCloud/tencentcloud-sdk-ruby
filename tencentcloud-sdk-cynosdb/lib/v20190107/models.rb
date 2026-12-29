@@ -1009,31 +1009,31 @@ module TencentCloud
 
       # 审计日志过滤条件。查询审计日志时，用户过滤返回的审计日志。
       class AuditLogFilter < TencentCloud::Common::AbstractModel
-        # @param Host: 客户端地址。
+        # @param Host: <p>客户端地址。</p>
         # @type Host: Array
-        # @param User: 用户名。
+        # @param User: <p>用户名。</p>
         # @type User: Array
-        # @param DBName: 数据库名称。
+        # @param DBName: <p>数据库名称。</p>
         # @type DBName: Array
-        # @param TableName: 表名称。
+        # @param TableName: <p>表名称。</p>
         # @type TableName: Array
-        # @param PolicyName: 审计策略名称。
+        # @param PolicyName: <p>审计策略名称。</p>
         # @type PolicyName: Array
-        # @param Sql: SQL 语句。支持模糊匹配。
+        # @param Sql: <p>SQL 语句。支持模糊匹配。</p>
         # @type Sql: String
-        # @param SqlType: SQL 类型。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+        # @param SqlType: <p>SQL 类型。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
         # @type SqlType: String
-        # @param ExecTime: 执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。
+        # @param ExecTime: <p>执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。</p>
         # @type ExecTime: Integer
-        # @param AffectRows: 影响行数。表示筛选影响行数大于该值的审计日志。
+        # @param AffectRows: <p>影响行数。表示筛选影响行数大于该值的审计日志。</p>
         # @type AffectRows: Integer
-        # @param SqlTypes: SQL 类型。支持多个类型同时查询。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+        # @param SqlTypes: <p>SQL 类型。支持多个类型同时查询。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
         # @type SqlTypes: Array
-        # @param Sqls: SQL 语句。支持传递多个sql语句。
+        # @param Sqls: <p>SQL 语句。支持传递多个sql语句。</p>
         # @type Sqls: Array
-        # @param SentRows: 返回行数。
+        # @param SentRows: <p>返回行数。</p>
         # @type SentRows: Integer
-        # @param ThreadId: 线程ID。
+        # @param ThreadId: <p>线程ID。</p>
         # @type ThreadId: Array
 
         attr_accessor :Host, :User, :DBName, :TableName, :PolicyName, :Sql, :SqlType, :ExecTime, :AffectRows, :SqlTypes, :Sqls, :SentRows, :ThreadId
@@ -7351,27 +7351,23 @@ module TencentCloud
 
       # DescribeAuditLogs请求参数结构体
       class DescribeAuditLogsRequest < TencentCloud::Common::AbstractModel
-        # @param InstanceId: 实例 ID。
+        # @param InstanceId: <p>实例 ID。</p>
         # @type InstanceId: String
-        # @param StartTime: 开始时间，格式为："2017-07-12 10:29:20"。
+        # @param StartTime: <p>开始时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
         # @type StartTime: String
-        # @param EndTime: 结束时间，格式为："2017-07-12 10:29:20"。
+        # @param EndTime: <p>结束时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
         # @type EndTime: String
-        # @param Order: 排序方式。支持值包括："ASC" - 升序，"DESC" - 降序。
+        # @param Order: <p>排序方式。支持值包括：&quot;ASC&quot; - 升序，&quot;DESC&quot; - 降序。</p>
         # @type Order: String
-        # @param OrderBy: 排序字段。支持值包括：
-        # "timestamp" - 时间戳；
-        # "affectRows" - 影响行数；
-        # "execTime" - 执行时间。
+        # @param OrderBy: <p>排序字段。支持值包括：<br>&quot;timestamp&quot; - 时间戳；<br>&quot;affectRows&quot; - 影响行数；<br>&quot;execTime&quot; - 执行时间。</p>
         # @type OrderBy: String
-        # @param Filter: 已废弃。
+        # @param Filter: <p>已废弃。</p>
         # @type Filter: :class:`Tencentcloud::Cynosdb.v20190107.models.AuditLogFilter`
-        # @param Limit: 分页参数，单次返回的数据条数。默认值为100，最大值为100。
+        # @param Limit: <p>分页参数，单次返回的数据条数。默认值为100，最大值为100。</p>
         # @type Limit: Integer
-        # @param Offset: 分页偏移量。
-        # 说明：Limit 和 Offset 的取值之和需小于等于65536。
+        # @param Offset: <p>分页偏移量。<br>说明：Limit 和 Offset 的取值之和需小于等于65536。</p>
         # @type Offset: Integer
-        # @param LogFilter: 过滤条件。多个值之前是且的关系。
+        # @param LogFilter: <p>过滤条件。多个值之间是且的关系。</p>
         # @type LogFilter: Array
 
         attr_accessor :InstanceId, :StartTime, :EndTime, :Order, :OrderBy, :Filter, :Limit, :Offset, :LogFilter
@@ -7416,9 +7412,9 @@ module TencentCloud
 
       # DescribeAuditLogs返回参数结构体
       class DescribeAuditLogsResponse < TencentCloud::Common::AbstractModel
-        # @param TotalCount: 符合条件的审计日志条数。
+        # @param TotalCount: <p>符合条件的审计日志条数。</p>
         # @type TotalCount: Integer
-        # @param Items: 审计日志详情。
+        # @param Items: <p>审计日志详情。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Items: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -13984,26 +13980,11 @@ module TencentCloud
 
       # 审计日志搜索条件
       class InstanceAuditLogFilter < TencentCloud::Common::AbstractModel
-        # @param Type: 过滤项。目前支持以下搜索条件：
-
-        # 包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id
-
-        # 等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；
-
-        # 等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；
-
-        # 范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。
+        # @param Type: <p>过滤项。目前支持以下搜索条件：</p><p>包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id</p><p>等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；</p><p>等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；</p><p>范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。</p>
         # @type Type: String
-        # @param Compare: 过滤条件。支持以下条件：
-        # WINC-包含（分词维度），
-        # WEXC-不包含（分词维度）,
-        # INC - 包含,
-        # EXC - 不包含,
-        # EQS - 等于,
-        # NEQ - 不等于,
-        # RA - 范围。
+        # @param Compare: <p>过滤条件。支持以下条件：<br>WINC-包含（分词维度），<br>WEXC-不包含（分词维度）,<br>INC - 包含,<br>EXC - 不包含,<br>EQS - 等于,<br>NEQ - 不等于,<br>RA - 范围。</p>
         # @type Compare: String
-        # @param Value: 过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系。
+        # @param Value: <p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
         # @type Value: Array
 
         attr_accessor :Type, :Compare, :Value
@@ -15513,11 +15494,11 @@ module TencentCloud
 
       # 日志过滤条件
       class LogFilter < TencentCloud::Common::AbstractModel
-        # @param Type: 过滤项。
+        # @param Type: <p>过滤项。</p>
         # @type Type: String
-        # @param Compare: 过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。
+        # @param Compare: <p>过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。</p>
         # @type Compare: String
-        # @param Value: 过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系
+        # @param Value: <p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
         # @type Value: Array
 
         attr_accessor :Type, :Compare, :Value

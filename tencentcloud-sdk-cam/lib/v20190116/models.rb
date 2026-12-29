@@ -2091,21 +2091,24 @@ module TencentCloud
 
       # DescribeUserSAMLConfig返回参数结构体
       class DescribeUserSAMLConfigResponse < TencentCloud::Common::AbstractModel
-        # @param SAMLMetadata: SAML元数据文档
+        # @param SAMLMetadata: <p>SAML元数据文档</p>
         # @type SAMLMetadata: String
-        # @param Status: 状态：0:未设置，11:已开启，2:已禁用
+        # @param Status: <p>状态：0:未设置，11:已开启，2:已禁用</p>
         # @type Status: Integer
-        # @param AuxiliaryDomain: 辅助域名
+        # @param AuxiliaryDomain: <p>辅助域名</p>
         # @type AuxiliaryDomain: String
+        # @param Certificates: <p>SAML身份提供商的 X.509 证书概要信息</p>
+        # @type Certificates: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :SAMLMetadata, :Status, :AuxiliaryDomain, :RequestId
+        attr_accessor :SAMLMetadata, :Status, :AuxiliaryDomain, :Certificates, :RequestId
 
-        def initialize(samlmetadata=nil, status=nil, auxiliarydomain=nil, requestid=nil)
+        def initialize(samlmetadata=nil, status=nil, auxiliarydomain=nil, certificates=nil, requestid=nil)
           @SAMLMetadata = samlmetadata
           @Status = status
           @AuxiliaryDomain = auxiliarydomain
+          @Certificates = certificates
           @RequestId = requestid
         end
 
@@ -2113,6 +2116,14 @@ module TencentCloud
           @SAMLMetadata = params['SAMLMetadata']
           @Status = params['Status']
           @AuxiliaryDomain = params['AuxiliaryDomain']
+          unless params['Certificates'].nil?
+            @Certificates = []
+            params['Certificates'].each do |i|
+              idpmetadatacertificate_tmp = IdPMetadataCertificate.new
+              idpmetadatacertificate_tmp.deserialize(i)
+              @Certificates << idpmetadatacertificate_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -2680,7 +2691,7 @@ module TencentCloud
 
       # GetSAMLProvider请求参数结构体
       class GetSAMLProviderRequest < TencentCloud::Common::AbstractModel
-        # @param Name: SAML身份提供商名称
+        # @param Name: <p>SAML身份提供商名称</p>
         # @type Name: String
 
         attr_accessor :Name
@@ -2696,27 +2707,30 @@ module TencentCloud
 
       # GetSAMLProvider返回参数结构体
       class GetSAMLProviderResponse < TencentCloud::Common::AbstractModel
-        # @param Name: SAML身份提供商名称
+        # @param Name: <p>SAML身份提供商名称</p>
         # @type Name: String
-        # @param Description: SAML身份提供商描述
+        # @param Description: <p>SAML身份提供商描述</p>
         # @type Description: String
-        # @param CreateTime: SAML身份提供商创建时间
+        # @param CreateTime: <p>SAML身份提供商创建时间</p>
         # @type CreateTime: String
-        # @param ModifyTime: SAML身份提供商上次修改时间
+        # @param ModifyTime: <p>SAML身份提供商上次修改时间</p>
         # @type ModifyTime: String
-        # @param SAMLMetadata: SAML身份提供商元数据文档
+        # @param SAMLMetadata: <p>SAML身份提供商元数据文档</p>
         # @type SAMLMetadata: String
+        # @param Certificates: <p>SAML身份提供商的 X.509 证书概要信息</p>
+        # @type Certificates: Array
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :Name, :Description, :CreateTime, :ModifyTime, :SAMLMetadata, :RequestId
+        attr_accessor :Name, :Description, :CreateTime, :ModifyTime, :SAMLMetadata, :Certificates, :RequestId
 
-        def initialize(name=nil, description=nil, createtime=nil, modifytime=nil, samlmetadata=nil, requestid=nil)
+        def initialize(name=nil, description=nil, createtime=nil, modifytime=nil, samlmetadata=nil, certificates=nil, requestid=nil)
           @Name = name
           @Description = description
           @CreateTime = createtime
           @ModifyTime = modifytime
           @SAMLMetadata = samlmetadata
+          @Certificates = certificates
           @RequestId = requestid
         end
 
@@ -2726,6 +2740,14 @@ module TencentCloud
           @CreateTime = params['CreateTime']
           @ModifyTime = params['ModifyTime']
           @SAMLMetadata = params['SAMLMetadata']
+          unless params['Certificates'].nil?
+            @Certificates = []
+            params['Certificates'].each do |i|
+              idpmetadatacertificate_tmp = IdPMetadataCertificate.new
+              idpmetadatacertificate_tmp.deserialize(i)
+              @Certificates << idpmetadatacertificate_tmp
+            end
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -3046,35 +3068,37 @@ module TencentCloud
 
       # 用户组用户信息
       class GroupMemberInfo < TencentCloud::Common::AbstractModel
-        # @param Uid: 子用户 Uid。
+        # @param Uid: <p>子用户 Uid。</p>
         # @type Uid: Integer
-        # @param Uin: 子用户 Uin。
+        # @param Uin: <p>子用户 Uin。</p>
         # @type Uin: Integer
-        # @param Name: 子用户名称。
+        # @param Name: <p>子用户名称。</p>
         # @type Name: String
-        # @param PhoneNum: 手机号。
+        # @param PhoneNum: <p>手机号。</p>
         # @type PhoneNum: String
-        # @param CountryCode: 手机区域代码。
+        # @param CountryCode: <p>手机区域代码。</p>
         # @type CountryCode: String
-        # @param PhoneFlag: 是否已验证手机。0-未验证  1-验证
+        # @param PhoneFlag: <p>是否已验证手机。0-未验证  1-验证</p>
         # @type PhoneFlag: Integer
-        # @param Email: 邮箱地址。
+        # @param Email: <p>邮箱地址。</p>
         # @type Email: String
-        # @param EmailFlag: 是否已验证邮箱。0-未验证  1-验证
+        # @param EmailFlag: <p>是否已验证邮箱。0-未验证  1-验证</p>
         # @type EmailFlag: Integer
-        # @param UserType: 用户类型。1-全局协作者 2-项目协作者 3-消息接收者
+        # @param UserType: <p>用户类型。1-全局协作者 2-项目协作者 3-消息接收者</p>
         # @type UserType: Integer
-        # @param CreateTime: 创建时间。
+        # @param CreateTime: <p>创建时间。</p>
         # @type CreateTime: String
-        # @param IsReceiverOwner: 是否为主消息接收人。0-否 1-是
+        # @param IsReceiverOwner: <p>是否为主消息接收人。0-否 1-是</p>
         # @type IsReceiverOwner: Integer
-        # @param Remark: 昵称
+        # @param Remark: <p>昵称</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Remark: String
+        # @param JoinTime: <p>用户组员添加时间。</p>
+        # @type JoinTime: String
 
-        attr_accessor :Uid, :Uin, :Name, :PhoneNum, :CountryCode, :PhoneFlag, :Email, :EmailFlag, :UserType, :CreateTime, :IsReceiverOwner, :Remark
+        attr_accessor :Uid, :Uin, :Name, :PhoneNum, :CountryCode, :PhoneFlag, :Email, :EmailFlag, :UserType, :CreateTime, :IsReceiverOwner, :Remark, :JoinTime
 
-        def initialize(uid=nil, uin=nil, name=nil, phonenum=nil, countrycode=nil, phoneflag=nil, email=nil, emailflag=nil, usertype=nil, createtime=nil, isreceiverowner=nil, remark=nil)
+        def initialize(uid=nil, uin=nil, name=nil, phonenum=nil, countrycode=nil, phoneflag=nil, email=nil, emailflag=nil, usertype=nil, createtime=nil, isreceiverowner=nil, remark=nil, jointime=nil)
           @Uid = uid
           @Uin = uin
           @Name = name
@@ -3087,6 +3111,7 @@ module TencentCloud
           @CreateTime = createtime
           @IsReceiverOwner = isreceiverowner
           @Remark = remark
+          @JoinTime = jointime
         end
 
         def deserialize(params)
@@ -3102,6 +3127,31 @@ module TencentCloud
           @CreateTime = params['CreateTime']
           @IsReceiverOwner = params['IsReceiverOwner']
           @Remark = params['Remark']
+          @JoinTime = params['JoinTime']
+        end
+      end
+
+      # SAML身份提供商的 X.509 证书概要信息
+      class IdPMetadataCertificate < TencentCloud::Common::AbstractModel
+        # @param Fingerprint: <p>证书的 SHA-256 指纹。</p>
+        # @type Fingerprint: String
+        # @param NotBefore: <p>证书生效时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+        # @type NotBefore: String
+        # @param NotAfter: <p>证书过期时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+        # @type NotAfter: String
+
+        attr_accessor :Fingerprint, :NotBefore, :NotAfter
+
+        def initialize(fingerprint=nil, notbefore=nil, notafter=nil)
+          @Fingerprint = fingerprint
+          @NotBefore = notbefore
+          @NotAfter = notafter
+        end
+
+        def deserialize(params)
+          @Fingerprint = params['Fingerprint']
+          @NotBefore = params['NotBefore']
+          @NotAfter = params['NotAfter']
         end
       end
 

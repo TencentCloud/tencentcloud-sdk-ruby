@@ -448,6 +448,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置
+
+        # @param request: Request instance for DeleteDiskSecurityConfigurations.
+        # @type request: :class:`Tencentcloud::cbs::V20170312::DeleteDiskSecurityConfigurationsRequest`
+        # @rtype: :class:`Tencentcloud::cbs::V20170312::DeleteDiskSecurityConfigurationsResponse`
+        def DeleteDiskSecurityConfigurations(request)
+          body = send_request('DeleteDiskSecurityConfigurations', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteDiskSecurityConfigurationsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口（DeleteSnapshotGroup）用于删除快照组，一次调用仅支持删除一个快照组。
         # * 默认会删除快照组内的所有快照；
         # * 如果快照组内的快照有关联镜像，则删除失败，所有快照均不会删除；如果需要同时删除快照绑定的镜像，可传入参数DeleteBindImages等于true。
@@ -613,6 +637,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeDiskConfigQuotaResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
+
+        # @param request: Request instance for DescribeDiskSecurityConfigurations.
+        # @type request: :class:`Tencentcloud::cbs::V20170312::DescribeDiskSecurityConfigurationsRequest`
+        # @rtype: :class:`Tencentcloud::cbs::V20170312::DescribeDiskSecurityConfigurationsResponse`
+        def DescribeDiskSecurityConfigurations(request)
+          body = send_request('DescribeDiskSecurityConfigurations', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeDiskSecurityConfigurationsResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1248,6 +1296,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyDiskExtraPerformanceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置
+
+        # @param request: Request instance for ModifyDiskSecurityConfigurations.
+        # @type request: :class:`Tencentcloud::cbs::V20170312::ModifyDiskSecurityConfigurationsRequest`
+        # @rtype: :class:`Tencentcloud::cbs::V20170312::ModifyDiskSecurityConfigurationsResponse`
+        def ModifyDiskSecurityConfigurations(request)
+          body = send_request('ModifyDiskSecurityConfigurations', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyDiskSecurityConfigurationsResponse.new
             model.deserialize(response['Response'])
             model
           else

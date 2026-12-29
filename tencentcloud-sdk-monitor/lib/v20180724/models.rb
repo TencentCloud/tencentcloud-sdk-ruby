@@ -3851,21 +3851,26 @@ module TencentCloud
 
       # DeleteGrafanaNotificationChannel请求参数结构体
       class DeleteGrafanaNotificationChannelRequest < TencentCloud::Common::AbstractModel
-        # @param ChannelIDs: <p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>
-        # @type ChannelIDs: Array
         # @param InstanceId: <p>Grafana 实例 ID，例如：grafana-abcdefgh</p>
         # @type InstanceId: String
+        # @param ChannelIDs: <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+        # @type ChannelIDs: Array
+        # @param ChannelIds: <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+        # @type ChannelIds: Array
 
-        attr_accessor :ChannelIDs, :InstanceId
+        attr_accessor :InstanceId, :ChannelIDs, :ChannelIds
+        extend Gem::Deprecate
+        deprecate :ChannelIDs, :none, 2026, 12
+        deprecate :ChannelIDs=, :none, 2026, 12
 
-        def initialize(channelids=nil, instanceid=nil)
-          @ChannelIDs = channelids
+        def initialize(instanceid=nil, channelids=nil)
           @InstanceId = instanceid
+          @ChannelIds = channelids
         end
 
         def deserialize(params)
-          @ChannelIDs = params['ChannelIDs']
           @InstanceId = params['InstanceId']
+          @ChannelIds = params['ChannelIds']
         end
       end
 
@@ -6694,17 +6699,22 @@ module TencentCloud
         # @type ChannelName: String
         # @param ChannelIDs: <p>告警通道 ID，例如：nchannel-abcd1234</p>
         # @type ChannelIDs: Array
+        # @param ChannelIds: <p>告警通道 ID</p>
+        # @type ChannelIds: Array
         # @param ChannelState: <p>告警通道状态</p>
         # @type ChannelState: Integer
 
-        attr_accessor :InstanceId, :Offset, :Limit, :ChannelName, :ChannelIDs, :ChannelState
+        attr_accessor :InstanceId, :Offset, :Limit, :ChannelName, :ChannelIDs, :ChannelIds, :ChannelState
+        extend Gem::Deprecate
+        deprecate :ChannelIDs, :none, 2026, 12
+        deprecate :ChannelIDs=, :none, 2026, 12
 
         def initialize(instanceid=nil, offset=nil, limit=nil, channelname=nil, channelids=nil, channelstate=nil)
           @InstanceId = instanceid
           @Offset = offset
           @Limit = limit
           @ChannelName = channelname
-          @ChannelIDs = channelids
+          @ChannelIds = channelids
           @ChannelState = channelstate
         end
 
@@ -6713,7 +6723,7 @@ module TencentCloud
           @Offset = params['Offset']
           @Limit = params['Limit']
           @ChannelName = params['ChannelName']
-          @ChannelIDs = params['ChannelIDs']
+          @ChannelIds = params['ChannelIds']
           @ChannelState = params['ChannelState']
         end
       end
@@ -11692,10 +11702,16 @@ module TencentCloud
         # @type InstanceDesc: String
         # @param GrafanaDashboardURL: <p>dashboard 的 URL</p>
         # @type GrafanaDashboardURL: String
+        # @param MonitorName: <p>Target名</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MonitorName: String
+        # @param MonitorType: <p>监控类型。值包括 PodMonitor、ServiceMonitor、Probe、RawJob</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type MonitorType: String
 
-        attr_accessor :Name, :Kind, :Content, :Status, :Category, :InstanceDesc, :GrafanaDashboardURL
+        attr_accessor :Name, :Kind, :Content, :Status, :Category, :InstanceDesc, :GrafanaDashboardURL, :MonitorName, :MonitorType
 
-        def initialize(name=nil, kind=nil, content=nil, status=nil, category=nil, instancedesc=nil, grafanadashboardurl=nil)
+        def initialize(name=nil, kind=nil, content=nil, status=nil, category=nil, instancedesc=nil, grafanadashboardurl=nil, monitorname=nil, monitortype=nil)
           @Name = name
           @Kind = kind
           @Content = content
@@ -11703,6 +11719,8 @@ module TencentCloud
           @Category = category
           @InstanceDesc = instancedesc
           @GrafanaDashboardURL = grafanadashboardurl
+          @MonitorName = monitorname
+          @MonitorType = monitortype
         end
 
         def deserialize(params)
@@ -11713,6 +11731,8 @@ module TencentCloud
           @Category = params['Category']
           @InstanceDesc = params['InstanceDesc']
           @GrafanaDashboardURL = params['GrafanaDashboardURL']
+          @MonitorName = params['MonitorName']
+          @MonitorType = params['MonitorType']
         end
       end
 

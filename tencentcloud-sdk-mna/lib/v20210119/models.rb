@@ -2502,11 +2502,11 @@ module TencentCloud
 
       # GetHardwareList请求参数结构体
       class GetHardwareListRequest < TencentCloud::Common::AbstractModel
-        # @param PageNumber: 页码
+        # @param PageNumber: <p>页码</p>
         # @type PageNumber: Integer
-        # @param PageSize: 页面设备数量
+        # @param PageSize: <p>页面设备数量</p>
         # @type PageSize: Integer
-        # @param Keyword: 关键字
+        # @param Keyword: <p>关键字</p>
         # @type Keyword: String
 
         attr_accessor :PageNumber, :PageSize, :Keyword
@@ -2526,11 +2526,11 @@ module TencentCloud
 
       # GetHardwareList返回参数结构体
       class GetHardwareListResponse < TencentCloud::Common::AbstractModel
-        # @param HardwareInfos: 硬件信息列表
+        # @param HardwareInfos: <p>硬件信息列表</p>
         # @type HardwareInfos: Array
-        # @param Length: 硬件总数
+        # @param Length: <p>硬件总数</p>
         # @type Length: Integer
-        # @param TotalPage: 总页数
+        # @param TotalPage: <p>总页数</p>
         # @type TotalPage: Integer
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -3249,43 +3249,48 @@ module TencentCloud
 
       # 硬件信息
       class HardwareInfo < TencentCloud::Common::AbstractModel
-        # @param DeviceId: 设备ID
+        # @param DeviceId: <p>设备ID</p>
         # @type DeviceId: String
-        # @param DeviceName: 设备名称
+        # @param DeviceName: <p>设备名称</p>
         # @type DeviceName: String
-        # @param ActiveTime: 激活时间
+        # @param ActiveTime: <p>激活时间</p>
         # @type ActiveTime: String
-        # @param LastOnlineTime: 最后在线时间
+        # @param LastOnlineTime: <p>最后在线时间</p>
         # @type LastOnlineTime: String
-        # @param Description: 备注
+        # @param Description: <p>备注</p>
         # @type Description: String
-        # @param VendorDescription: 厂商备注
+        # @param VendorDescription: <p>厂商备注</p>
         # @type VendorDescription: String
-        # @param LicenseChargingMode: license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权
-        # 注：后续将废弃此参数，新接入请使用LicensePayMode和Payer
+        # @param LicenseChargingMode: <p>license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权<br>注：后续将废弃此参数，新接入请使用LicensePayMode和Payer</p>
         # @type LicenseChargingMode: Integer
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
-        # @param SN: 硬件序列号
+        # @param SN: <p>硬件序列号</p>
         # @type SN: String
-        # @param LicensePayMode: license授权有效期
-        # 0：月度授权
-        # 1：永久授权
+        # @param LicensePayMode: <p>license授权有效期<br>0：月度授权<br>1：永久授权</p>
         # @type LicensePayMode: Integer
-        # @param Payer: 付费方
-        # 0：客户付费
-        # 1：厂商付费
+        # @param Payer: <p>付费方<br>0：客户付费<br>1：厂商付费</p>
         # @type Payer: Integer
-        # @param GroupId: 设备分组ID
+        # @param GroupId: <p>设备分组ID</p>
         # @type GroupId: String
-        # @param GroupName: 设备分组名称
+        # @param GroupName: <p>设备分组名称</p>
         # @type GroupName: String
-        # @param FlowTrunc: 设备无流量包处理方式，0: 按量付费，1: 截断加速
+        # @param FlowTrunc: <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
         # @type FlowTrunc: Integer
+        # @param HardwareId: <p>厂商设备ID</p>
+        # @type HardwareId: String
+        # @param AccessScope: <p>接入环境</p><p>枚举值：</p><ul><li>0： 公有云网关</li><li>1： 自有网关</li></ul>
+        # @type AccessScope: Integer
+        # @param AllowedClusterIds: <p>生效的可接入自有网关集群 ID 列表</p>
+        # @type AllowedClusterIds: Array
+        # @param AccessClustersSource: <p>可接入集群配置来源</p>
+        # @type AccessClustersSource: String
+        # @param AllowedRegions: <p>可接入网关地域</p>
+        # @type AllowedRegions: Array
 
-        attr_accessor :DeviceId, :DeviceName, :ActiveTime, :LastOnlineTime, :Description, :VendorDescription, :LicenseChargingMode, :CreateTime, :SN, :LicensePayMode, :Payer, :GroupId, :GroupName, :FlowTrunc
+        attr_accessor :DeviceId, :DeviceName, :ActiveTime, :LastOnlineTime, :Description, :VendorDescription, :LicenseChargingMode, :CreateTime, :SN, :LicensePayMode, :Payer, :GroupId, :GroupName, :FlowTrunc, :HardwareId, :AccessScope, :AllowedClusterIds, :AccessClustersSource, :AllowedRegions
 
-        def initialize(deviceid=nil, devicename=nil, activetime=nil, lastonlinetime=nil, description=nil, vendordescription=nil, licensechargingmode=nil, createtime=nil, sn=nil, licensepaymode=nil, payer=nil, groupid=nil, groupname=nil, flowtrunc=nil)
+        def initialize(deviceid=nil, devicename=nil, activetime=nil, lastonlinetime=nil, description=nil, vendordescription=nil, licensechargingmode=nil, createtime=nil, sn=nil, licensepaymode=nil, payer=nil, groupid=nil, groupname=nil, flowtrunc=nil, hardwareid=nil, accessscope=nil, allowedclusterids=nil, accessclusterssource=nil, allowedregions=nil)
           @DeviceId = deviceid
           @DeviceName = devicename
           @ActiveTime = activetime
@@ -3300,6 +3305,11 @@ module TencentCloud
           @GroupId = groupid
           @GroupName = groupname
           @FlowTrunc = flowtrunc
+          @HardwareId = hardwareid
+          @AccessScope = accessscope
+          @AllowedClusterIds = allowedclusterids
+          @AccessClustersSource = accessclusterssource
+          @AllowedRegions = allowedregions
         end
 
         def deserialize(params)
@@ -3317,6 +3327,11 @@ module TencentCloud
           @GroupId = params['GroupId']
           @GroupName = params['GroupName']
           @FlowTrunc = params['FlowTrunc']
+          @HardwareId = params['HardwareId']
+          @AccessScope = params['AccessScope']
+          @AllowedClusterIds = params['AllowedClusterIds']
+          @AccessClustersSource = params['AccessClustersSource']
+          @AllowedRegions = params['AllowedRegions']
         end
       end
 

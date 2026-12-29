@@ -53,42 +53,6 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-        # 用于创建年龄语音识别任务的接口，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-        # </br>
-        # <h4><b>接口功能说明：</b></h4>
-        # <li>支持对语音文件进行检测，判断是否为未成年人。</li>
-        # <li>支持批量提交检测子任务。检测子任务列表最多支持100个。</li>
-        # </br>
-        # <h4><b>音频文件限制说明：</b></h4>
-        # <li>音频文件大小限制：10 M</li>
-        # <li>音频文件时长限制：3分钟</li>
-        # <li>音频文件格式支持的类型：.wav、.m4a、.amr、.mp3、.aac、.wma、.ogg</li>
-        # </br>
-
-        # @param request: Request instance for CreateAgeDetectTask.
-        # @type request: :class:`Tencentcloud::gme::V20180711::CreateAgeDetectTaskRequest`
-        # @rtype: :class:`Tencentcloud::gme::V20180711::CreateAgeDetectTaskResponse`
-        def CreateAgeDetectTask(request)
-          body = send_request('CreateAgeDetectTask', request.serialize)
-          response = JSON.parse(body)
-          if response['Response'].key?('Error') == false
-            model = CreateAgeDetectTaskResponse.new
-            model.deserialize(response['Response'])
-            model
-          else
-            code = response['Response']['Error']['Code']
-            message = response['Response']['Error']['Message']
-            reqid = response['Response']['RequestId']
-            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
-          end
-        rescue TencentCloud::Common::TencentCloudSDKException => e
-          raise e
-        rescue StandardError => e
-          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
-        end
-
         # 本接口(CreateApp)用于创建一个GME应用。
 
         # @param request: Request instance for CreateApp.
@@ -291,32 +255,6 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeAIConversationResponse.new
-            model.deserialize(response['Response'])
-            model
-          else
-            code = response['Response']['Error']['Code']
-            message = response['Response']['Error']['Message']
-            reqid = response['Response']['RequestId']
-            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
-          end
-        rescue TencentCloud::Common::TencentCloudSDKException => e
-          raise e
-        rescue StandardError => e
-          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
-        end
-
-        # 目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-        # 查询年龄语音识别任务结果，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-
-        # @param request: Request instance for DescribeAgeDetectTask.
-        # @type request: :class:`Tencentcloud::gme::V20180711::DescribeAgeDetectTaskRequest`
-        # @rtype: :class:`Tencentcloud::gme::V20180711::DescribeAgeDetectTaskResponse`
-        def DescribeAgeDetectTask(request)
-          body = send_request('DescribeAgeDetectTask', request.serialize)
-          response = JSON.parse(body)
-          if response['Response'].key?('Error') == false
-            model = DescribeAgeDetectTaskResponse.new
             model.deserialize(response['Response'])
             model
           else

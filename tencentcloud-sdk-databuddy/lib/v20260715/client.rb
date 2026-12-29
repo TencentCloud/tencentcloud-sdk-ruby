@@ -1757,7 +1757,7 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
-        # 终止工作流的运行
+        # 终止工作流的运行。WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 三者至少指定一项；同时指定时，按 WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 的顺序只取第一个生效
 
         # @param request: Request instance for KillWorkflowRun.
         # @type request: :class:`Tencentcloud::databuddy::V20260715::KillWorkflowRunRequest`

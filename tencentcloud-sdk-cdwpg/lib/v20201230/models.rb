@@ -269,8 +269,8 @@ module TencentCloud
 
         attr_accessor :InstanceName, :Zone, :UserVPCId, :UserSubnetId, :ChargeProperties, :AdminPassword, :Resources, :Tags, :ProductVersion, :TagItems
         extend Gem::Deprecate
-        deprecate :Tags, :none, 2026, 11
-        deprecate :Tags=, :none, 2026, 11
+        deprecate :Tags, :none, 2026, 12
+        deprecate :Tags=, :none, 2026, 12
 
         def initialize(instancename=nil, zone=nil, uservpcid=nil, usersubnetid=nil, chargeproperties=nil, adminpassword=nil, resources=nil, tags=nil, productversion=nil, tagitems=nil)
           @InstanceName = instancename
@@ -1346,80 +1346,86 @@ module TencentCloud
 
       # 云原生实例详情
       class InstanceInfo < TencentCloud::Common::AbstractModel
-        # @param ID: ID值
+        # @param ID: <p>ID值</p>
         # @type ID: Integer
-        # @param InstanceType: 内核版本类型
+        # @param Id: <p>Id</p>
+        # @type Id: Integer
+        # @param InstanceType: <p>内核版本类型</p>
         # @type InstanceType: String
-        # @param InstanceName: 集群名字
+        # @param InstanceName: <p>集群名字</p>
         # @type InstanceName: String
-        # @param Status: 集群状态
+        # @param Status: <p>集群状态</p>
         # @type Status: String
-        # @param StatusDesc: 集群状态详情
+        # @param StatusDesc: <p>集群状态详情</p>
         # @type StatusDesc: String
-        # @param InstanceStateInfo: 集群状态信息
+        # @param InstanceStateInfo: <p>集群状态信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type InstanceStateInfo: :class:`Tencentcloud::Cdwpg.v20201230.models.InstanceStateInfo`
-        # @param InstanceID: 集群id
+        # @param InstanceID: <p>集群id</p>
         # @type InstanceID: String
-        # @param CreateTime: 创建时间
+        # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
-        # @param Region: 地域
+        # @param Region: <p>地域</p>
         # @type Region: String
-        # @param Zone: 地区
+        # @param Zone: <p>地区</p>
         # @type Zone: String
-        # @param RegionDesc: 地域详情
+        # @param RegionDesc: <p>地域详情</p>
         # @type RegionDesc: String
-        # @param ZoneDesc: 地区详情
+        # @param ZoneDesc: <p>地区详情</p>
         # @type ZoneDesc: String
-        # @param Tags: 标签
+        # @param Tags: <p>标签</p>
         # @type Tags: Array
-        # @param Version: 内核版本
+        # @param Version: <p>内核版本</p>
         # @type Version: String
-        # @param Charset: 字符集
+        # @param Charset: <p>字符集</p>
         # @type Charset: String
-        # @param CNNodes: CN节点列表
+        # @param CNNodes: <p>CN节点列表</p>
         # @type CNNodes: Array
-        # @param DNNodes: DN节点列表
+        # @param DNNodes: <p>DN节点列表</p>
         # @type DNNodes: Array
-        # @param RegionId: 地域id
+        # @param RegionId: <p>地域id</p>
         # @type RegionId: Integer
-        # @param ZoneId: 地区id
+        # @param ZoneId: <p>地区id</p>
         # @type ZoneId: Integer
-        # @param VpcId: 私有网络
+        # @param VpcId: <p>私有网络</p>
         # @type VpcId: String
-        # @param SubnetId: 子网
+        # @param SubnetId: <p>子网</p>
         # @type SubnetId: String
-        # @param ExpireTime: 过期时间
+        # @param ExpireTime: <p>过期时间</p>
         # @type ExpireTime: String
-        # @param PayMode: 计费方式
+        # @param PayMode: <p>计费方式</p>
         # @type PayMode: String
-        # @param RenewFlag: 自动续费
+        # @param RenewFlag: <p>自动续费</p>
         # @type RenewFlag: Boolean
-        # @param InstanceId: 集群id
+        # @param InstanceId: <p>集群id</p>
         # @type InstanceId: String
-        # @param AccessDetails: 访问信息
+        # @param AccessDetails: <p>访问信息</p>
         # @type AccessDetails: Array
-        # @param IsAz: 集群是否跨az，为0不跨az；为1跨az
+        # @param IsAz: <p>集群是否跨az，为0不跨az；为1跨az</p>
         # @type IsAz: Integer
-        # @param SecondaryZone: 备可用区
+        # @param SecondaryZone: <p>备可用区</p>
         # @type SecondaryZone: String
-        # @param SecondarySubnet: 备子网
+        # @param SecondarySubnet: <p>备子网</p>
         # @type SecondarySubnet: String
-        # @param AccessInfo: 访问信息
+        # @param AccessInfo: <p>访问信息</p>
         # @type AccessInfo: String
-        # @param GTMNodes: GTM节点信息
+        # @param GTMNodes: <p>GTM节点信息</p>
         # @type GTMNodes: Array
 
-        attr_accessor :ID, :InstanceType, :InstanceName, :Status, :StatusDesc, :InstanceStateInfo, :InstanceID, :CreateTime, :Region, :Zone, :RegionDesc, :ZoneDesc, :Tags, :Version, :Charset, :CNNodes, :DNNodes, :RegionId, :ZoneId, :VpcId, :SubnetId, :ExpireTime, :PayMode, :RenewFlag, :InstanceId, :AccessDetails, :IsAz, :SecondaryZone, :SecondarySubnet, :AccessInfo, :GTMNodes
+        attr_accessor :ID, :Id, :InstanceType, :InstanceName, :Status, :StatusDesc, :InstanceStateInfo, :InstanceID, :CreateTime, :Region, :Zone, :RegionDesc, :ZoneDesc, :Tags, :Version, :Charset, :CNNodes, :DNNodes, :RegionId, :ZoneId, :VpcId, :SubnetId, :ExpireTime, :PayMode, :RenewFlag, :InstanceId, :AccessDetails, :IsAz, :SecondaryZone, :SecondarySubnet, :AccessInfo, :GTMNodes
+        extend Gem::Deprecate
+        deprecate :ID, :none, 2026, 12
+        deprecate :ID=, :none, 2026, 12
+        deprecate :InstanceID, :none, 2026, 12
+        deprecate :InstanceID=, :none, 2026, 12
 
-        def initialize(id=nil, instancetype=nil, instancename=nil, status=nil, statusdesc=nil, instancestateinfo=nil, instanceid=nil, createtime=nil, region=nil, zone=nil, regiondesc=nil, zonedesc=nil, tags=nil, version=nil, charset=nil, cnnodes=nil, dnnodes=nil, regionid=nil, zoneid=nil, vpcid=nil, subnetid=nil, expiretime=nil, paymode=nil, renewflag=nil, instanceid=nil, accessdetails=nil, isaz=nil, secondaryzone=nil, secondarysubnet=nil, accessinfo=nil, gtmnodes=nil)
-          @ID = id
+        def initialize(id=nil, instancetype=nil, instancename=nil, status=nil, statusdesc=nil, instancestateinfo=nil, createtime=nil, region=nil, zone=nil, regiondesc=nil, zonedesc=nil, tags=nil, version=nil, charset=nil, cnnodes=nil, dnnodes=nil, regionid=nil, zoneid=nil, vpcid=nil, subnetid=nil, expiretime=nil, paymode=nil, renewflag=nil, instanceid=nil, accessdetails=nil, isaz=nil, secondaryzone=nil, secondarysubnet=nil, accessinfo=nil, gtmnodes=nil)
+          @Id = id
           @InstanceType = instancetype
           @InstanceName = instancename
           @Status = status
           @StatusDesc = statusdesc
           @InstanceStateInfo = instancestateinfo
-          @InstanceID = instanceid
           @CreateTime = createtime
           @Region = region
           @Zone = zone
@@ -1447,7 +1453,7 @@ module TencentCloud
         end
 
         def deserialize(params)
-          @ID = params['ID']
+          @Id = params['Id']
           @InstanceType = params['InstanceType']
           @InstanceName = params['InstanceName']
           @Status = params['Status']
@@ -1456,7 +1462,6 @@ module TencentCloud
             @InstanceStateInfo = InstanceStateInfo.new
             @InstanceStateInfo.deserialize(params['InstanceStateInfo'])
           end
-          @InstanceID = params['InstanceID']
           @CreateTime = params['CreateTime']
           @Region = params['Region']
           @Zone = params['Zone']
@@ -1664,45 +1669,50 @@ module TencentCloud
 
       # 精简集群信息
       class InstanceSimpleInfoNew < TencentCloud::Common::AbstractModel
-        # @param ID: ID
+        # @param ID: <p>ID</p>
         # @type ID: Integer
-        # @param InstanceId: 集群Id
+        # @param Id: <p>Id</p>
+        # @type Id: Integer
+        # @param InstanceId: <p>集群Id</p>
         # @type InstanceId: String
-        # @param InstanceName: 集群名字
+        # @param InstanceName: <p>集群名字</p>
         # @type InstanceName: String
-        # @param Version: 内核版本
+        # @param Version: <p>内核版本</p>
         # @type Version: String
-        # @param Region: 地域
+        # @param Region: <p>地域</p>
         # @type Region: String
-        # @param RegionId: 地域Id
+        # @param RegionId: <p>地域Id</p>
         # @type RegionId: Integer
-        # @param RegionDesc: 地域详情
+        # @param RegionDesc: <p>地域详情</p>
         # @type RegionDesc: String
-        # @param Zone: 地区
+        # @param Zone: <p>地区</p>
         # @type Zone: String
-        # @param ZoneId: 地区id
+        # @param ZoneId: <p>地区id</p>
         # @type ZoneId: Integer
-        # @param ZoneDesc: 地区详情
+        # @param ZoneDesc: <p>地区详情</p>
         # @type ZoneDesc: String
-        # @param VpcId: 私有网络
+        # @param VpcId: <p>私有网络</p>
         # @type VpcId: String
-        # @param SubnetId: 子网
+        # @param SubnetId: <p>子网</p>
         # @type SubnetId: String
-        # @param CreateTime: 开始时间
+        # @param CreateTime: <p>开始时间</p>
         # @type CreateTime: String
-        # @param ExpireTime: 过期时间
+        # @param ExpireTime: <p>过期时间</p>
         # @type ExpireTime: String
-        # @param AccessInfo: 访问地址
+        # @param AccessInfo: <p>访问地址</p>
         # @type AccessInfo: String
-        # @param PayMode: 计费方式
+        # @param PayMode: <p>计费方式</p>
         # @type PayMode: String
-        # @param RenewFlag: 自动续费
+        # @param RenewFlag: <p>自动续费</p>
         # @type RenewFlag: Boolean
 
-        attr_accessor :ID, :InstanceId, :InstanceName, :Version, :Region, :RegionId, :RegionDesc, :Zone, :ZoneId, :ZoneDesc, :VpcId, :SubnetId, :CreateTime, :ExpireTime, :AccessInfo, :PayMode, :RenewFlag
+        attr_accessor :ID, :Id, :InstanceId, :InstanceName, :Version, :Region, :RegionId, :RegionDesc, :Zone, :ZoneId, :ZoneDesc, :VpcId, :SubnetId, :CreateTime, :ExpireTime, :AccessInfo, :PayMode, :RenewFlag
+        extend Gem::Deprecate
+        deprecate :ID, :none, 2026, 12
+        deprecate :ID=, :none, 2026, 12
 
         def initialize(id=nil, instanceid=nil, instancename=nil, version=nil, region=nil, regionid=nil, regiondesc=nil, zone=nil, zoneid=nil, zonedesc=nil, vpcid=nil, subnetid=nil, createtime=nil, expiretime=nil, accessinfo=nil, paymode=nil, renewflag=nil)
-          @ID = id
+          @Id = id
           @InstanceId = instanceid
           @InstanceName = instancename
           @Version = version
@@ -1722,7 +1732,7 @@ module TencentCloud
         end
 
         def deserialize(params)
-          @ID = params['ID']
+          @Id = params['Id']
           @InstanceId = params['InstanceId']
           @InstanceName = params['InstanceName']
           @Version = params['Version']
@@ -2480,50 +2490,63 @@ module TencentCloud
 
       # 集群信息
       class SimpleInstanceInfo < TencentCloud::Common::AbstractModel
-        # @param ID: ID
+        # @param ID: <p>ID</p>
         # @type ID: Integer
-        # @param InstanceId: 集群Id
+        # @param Id: <p>Id</p>
+        # @type Id: Integer
+        # @param InstanceId: <p>集群Id</p>
         # @type InstanceId: String
-        # @param InstanceName: 集群名字
+        # @param InstanceName: <p>集群名字</p>
         # @type InstanceName: String
-        # @param Version: 内核版本
+        # @param Version: <p>内核版本</p>
         # @type Version: String
-        # @param Region: 地域
+        # @param Region: <p>地域</p>
         # @type Region: String
-        # @param Zone: 地区
+        # @param Zone: <p>地区</p>
         # @type Zone: String
-        # @param UserVPCID: 私有网络
+        # @param UserVPCID: <p>私有网络</p>
         # @type UserVPCID: String
-        # @param UserSubnetID: 子网
+        # @param UserVPCId: <p>私有网络</p>
+        # @type UserVPCId: String
+        # @param UserSubnetID: <p>子网</p>
         # @type UserSubnetID: String
-        # @param CreateTime: 开始时间
+        # @param UserSubnetId: <p>子网</p>
+        # @type UserSubnetId: String
+        # @param CreateTime: <p>开始时间</p>
         # @type CreateTime: String
-        # @param ExpireTime: 到期时间
+        # @param ExpireTime: <p>到期时间</p>
         # @type ExpireTime: String
-        # @param AccessInfo: 访问地址
+        # @param AccessInfo: <p>访问地址</p>
         # @type AccessInfo: String
-        # @param RenewFlag: 自动续费开关，0为不自动续费，1为自动续费
+        # @param RenewFlag: <p>自动续费开关，0为不自动续费，1为自动续费</p>
         # @type RenewFlag: Integer
-        # @param ChargeProperties: 计费方式
+        # @param ChargeProperties: <p>计费方式</p>
         # @type ChargeProperties: :class:`Tencentcloud::Cdwpg.v20201230.models.ChargeProperties`
-        # @param Resources: 资源集合
+        # @param Resources: <p>资源集合</p>
         # @type Resources: Array
-        # @param Tags: 标签列表
+        # @param Tags: <p>标签列表</p>
         # @type Tags: Array
-        # @param Status: 集群状态
+        # @param Status: <p>集群状态</p>
         # @type Status: Integer
 
-        attr_accessor :ID, :InstanceId, :InstanceName, :Version, :Region, :Zone, :UserVPCID, :UserSubnetID, :CreateTime, :ExpireTime, :AccessInfo, :RenewFlag, :ChargeProperties, :Resources, :Tags, :Status
+        attr_accessor :ID, :Id, :InstanceId, :InstanceName, :Version, :Region, :Zone, :UserVPCID, :UserVPCId, :UserSubnetID, :UserSubnetId, :CreateTime, :ExpireTime, :AccessInfo, :RenewFlag, :ChargeProperties, :Resources, :Tags, :Status
+        extend Gem::Deprecate
+        deprecate :ID, :none, 2026, 12
+        deprecate :ID=, :none, 2026, 12
+        deprecate :UserVPCID, :none, 2026, 12
+        deprecate :UserVPCID=, :none, 2026, 12
+        deprecate :UserSubnetID, :none, 2026, 12
+        deprecate :UserSubnetID=, :none, 2026, 12
 
         def initialize(id=nil, instanceid=nil, instancename=nil, version=nil, region=nil, zone=nil, uservpcid=nil, usersubnetid=nil, createtime=nil, expiretime=nil, accessinfo=nil, renewflag=nil, chargeproperties=nil, resources=nil, tags=nil, status=nil)
-          @ID = id
+          @Id = id
           @InstanceId = instanceid
           @InstanceName = instancename
           @Version = version
           @Region = region
           @Zone = zone
-          @UserVPCID = uservpcid
-          @UserSubnetID = usersubnetid
+          @UserVPCId = uservpcid
+          @UserSubnetId = usersubnetid
           @CreateTime = createtime
           @ExpireTime = expiretime
           @AccessInfo = accessinfo
@@ -2535,14 +2558,14 @@ module TencentCloud
         end
 
         def deserialize(params)
-          @ID = params['ID']
+          @Id = params['Id']
           @InstanceId = params['InstanceId']
           @InstanceName = params['InstanceName']
           @Version = params['Version']
           @Region = params['Region']
           @Zone = params['Zone']
-          @UserVPCID = params['UserVPCID']
-          @UserSubnetID = params['UserSubnetID']
+          @UserVPCId = params['UserVPCId']
+          @UserSubnetId = params['UserSubnetId']
           @CreateTime = params['CreateTime']
           @ExpireTime = params['ExpireTime']
           @AccessInfo = params['AccessInfo']

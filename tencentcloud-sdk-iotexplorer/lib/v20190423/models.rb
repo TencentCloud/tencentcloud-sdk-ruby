@@ -4205,11 +4205,11 @@ module TencentCloud
 
       # DeleteDevice请求参数结构体
       class DeleteDeviceRequest < TencentCloud::Common::AbstractModel
-        # @param ProductId: 产品ID。
+        # @param ProductId: <p>产品ID。</p>
         # @type ProductId: String
-        # @param DeviceName: 设备名称。
+        # @param DeviceName: <p>设备名称。</p>
         # @type DeviceName: String
-        # @param ForceDelete: 是否删除绑定设备
+        # @param ForceDelete: <p>是否删除绑定设备</p>
         # @type ForceDelete: Boolean
 
         attr_accessor :ProductId, :DeviceName, :ForceDelete
@@ -4229,9 +4229,9 @@ module TencentCloud
 
       # DeleteDevice返回参数结构体
       class DeleteDeviceResponse < TencentCloud::Common::AbstractModel
-        # @param ResultCode: 删除的结果代码
+        # @param ResultCode: <p>删除的结果代码</p>
         # @type ResultCode: String
-        # @param ResultMessage: 删除的结果信息
+        # @param ResultMessage: <p>删除的结果信息</p>
         # @type ResultMessage: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -4289,7 +4289,7 @@ module TencentCloud
 
       # DeleteDevices请求参数结构体
       class DeleteDevicesRequest < TencentCloud::Common::AbstractModel
-        # @param DevicesItems: 多个设备标识
+        # @param DevicesItems: <p>多个设备标识</p>
         # @type DevicesItems: Array
 
         attr_accessor :DevicesItems
@@ -4312,9 +4312,9 @@ module TencentCloud
 
       # DeleteDevices返回参数结构体
       class DeleteDevicesResponse < TencentCloud::Common::AbstractModel
-        # @param ResultCode: 删除的结果代码
+        # @param ResultCode: <p>删除的结果代码</p>
         # @type ResultCode: String
-        # @param ResultMessage: 删除的结果信息
+        # @param ResultMessage: <p>删除的结果信息</p>
         # @type ResultMessage: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

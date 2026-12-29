@@ -3694,14 +3694,17 @@ module TencentCloud
         # @type WorkloadId: String
         # @param PublicKey: <p>lab 公钥</p>
         # @type PublicKey: String
+        # @param Scope: <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+        # @type Scope: String
 
-        attr_accessor :Name, :ServiceId, :WorkloadId, :PublicKey
+        attr_accessor :Name, :ServiceId, :WorkloadId, :PublicKey, :Scope
 
-        def initialize(name=nil, serviceid=nil, workloadid=nil, publickey=nil)
+        def initialize(name=nil, serviceid=nil, workloadid=nil, publickey=nil, scope=nil)
           @Name = name
           @ServiceId = serviceid
           @WorkloadId = workloadid
           @PublicKey = publickey
+          @Scope = scope
         end
 
         def deserialize(params)
@@ -3709,6 +3712,7 @@ module TencentCloud
           @ServiceId = params['ServiceId']
           @WorkloadId = params['WorkloadId']
           @PublicKey = params['PublicKey']
+          @Scope = params['Scope']
         end
       end
 
@@ -3748,12 +3752,14 @@ module TencentCloud
         # @type User: String
         # @param DashboardUrl: <p>访问地址</p>
         # @type DashboardUrl: String
+        # @param Scope: <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+        # @type Scope: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :ApiKeyId, :Name, :ApiKey, :ServiceId, :ServiceName, :Status, :AppId, :Uin, :CreateTime, :UpdateTime, :SubAccountUin, :WorkloadId, :ExpiresAt, :TunnelUrl, :HostKey, :User, :DashboardUrl, :RequestId
+        attr_accessor :ApiKeyId, :Name, :ApiKey, :ServiceId, :ServiceName, :Status, :AppId, :Uin, :CreateTime, :UpdateTime, :SubAccountUin, :WorkloadId, :ExpiresAt, :TunnelUrl, :HostKey, :User, :DashboardUrl, :Scope, :RequestId
 
-        def initialize(apikeyid=nil, name=nil, apikey=nil, serviceid=nil, servicename=nil, status=nil, appid=nil, uin=nil, createtime=nil, updatetime=nil, subaccountuin=nil, workloadid=nil, expiresat=nil, tunnelurl=nil, hostkey=nil, user=nil, dashboardurl=nil, requestid=nil)
+        def initialize(apikeyid=nil, name=nil, apikey=nil, serviceid=nil, servicename=nil, status=nil, appid=nil, uin=nil, createtime=nil, updatetime=nil, subaccountuin=nil, workloadid=nil, expiresat=nil, tunnelurl=nil, hostkey=nil, user=nil, dashboardurl=nil, scope=nil, requestid=nil)
           @ApiKeyId = apikeyid
           @Name = name
           @ApiKey = apikey
@@ -3771,6 +3777,7 @@ module TencentCloud
           @HostKey = hostkey
           @User = user
           @DashboardUrl = dashboardurl
+          @Scope = scope
           @RequestId = requestid
         end
 
@@ -3792,6 +3799,7 @@ module TencentCloud
           @HostKey = params['HostKey']
           @User = params['User']
           @DashboardUrl = params['DashboardUrl']
+          @Scope = params['Scope']
           @RequestId = params['RequestId']
         end
       end

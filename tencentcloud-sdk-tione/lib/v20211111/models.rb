@@ -2542,14 +2542,23 @@ module TencentCloud
         # @type Paths: Array
         # @param MountParams: <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
         # @type MountParams: String
+        # @param Zone: <p>COS 高性能桶（Rapid Bucket）所在可用区</p>
+        # @type Zone: String
+        # @param VpcId: <p>COS 高性能桶所在私有网络 ID</p>
+        # @type VpcId: String
+        # @param SubnetId: <p>COS 高性能桶所在子网 ID</p>
+        # @type SubnetId: String
 
-        attr_accessor :Bucket, :Region, :Paths, :MountParams
+        attr_accessor :Bucket, :Region, :Paths, :MountParams, :Zone, :VpcId, :SubnetId
 
-        def initialize(bucket=nil, region=nil, paths=nil, mountparams=nil)
+        def initialize(bucket=nil, region=nil, paths=nil, mountparams=nil, zone=nil, vpcid=nil, subnetid=nil)
           @Bucket = bucket
           @Region = region
           @Paths = paths
           @MountParams = mountparams
+          @Zone = zone
+          @VpcId = vpcid
+          @SubnetId = subnetid
         end
 
         def deserialize(params)
@@ -2557,6 +2566,9 @@ module TencentCloud
           @Region = params['Region']
           @Paths = params['Paths']
           @MountParams = params['MountParams']
+          @Zone = params['Zone']
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
         end
       end
 
@@ -19460,12 +19472,26 @@ module TencentCloud
         # @type SSHConfig: :class:`Tencentcloud::Tione.v20211111.models.SSHConfig`
         # @param Envs: <p>自定义环境变量</p>
         # @type Envs: Array
+        # @param ExposePortConfig: <p>暴露容器端口配置</p>
+        # @type ExposePortConfig: :class:`Tencentcloud::Tione.v20211111.models.ExposePortConfig`
+        # @param SystemDiskConfig: <p>系统盘信息</p>
+        # @type SystemDiskConfig: :class:`Tencentcloud::Tione.v20211111.models.SystemDiskConfig`
         # @param Description: <p>描述</p>
         # @type Description: String
+        # @param IsaacSimConfig: <p>Isaac Sim GUI 配置</p>
+        # @type IsaacSimConfig: :class:`Tencentcloud::Tione.v20211111.models.IsaacSimConfig`
+        # @param WorkerConfig: <p>开发机 worker 配置</p>
+        # @type WorkerConfig: :class:`Tencentcloud::Tione.v20211111.models.WorkerConfig`
+        # @param ResourceSupplyAttribute: <p>资源供应属性</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
+        # @param Queues: <p>队列ID</p>
+        # @type Queues: Array
+        # @param SchedulePolicy: <p>开发机调度策略</p>
+        # @type SchedulePolicy: :class:`Tencentcloud::Tione.v20211111.models.NotebookSchedulePolicy`
 
-        attr_accessor :Id, :Name, :ChargeType, :ResourceConf, :AutoStopping, :DirectInternetAccess, :RootAccess, :LogEnable, :TiProjectId, :ResourceGroupId, :VpcId, :SubnetId, :VolumeSizeInGB, :VolumeSourceType, :VolumeSourceCFS, :LogConfig, :LifecycleScriptId, :DefaultCodeRepoId, :AdditionalCodeRepoIds, :AutomaticStopTime, :Tags, :DataConfigs, :ImageInfo, :ImageType, :SSHConfig, :Envs, :Description
+        attr_accessor :Id, :Name, :ChargeType, :ResourceConf, :AutoStopping, :DirectInternetAccess, :RootAccess, :LogEnable, :TiProjectId, :ResourceGroupId, :VpcId, :SubnetId, :VolumeSizeInGB, :VolumeSourceType, :VolumeSourceCFS, :LogConfig, :LifecycleScriptId, :DefaultCodeRepoId, :AdditionalCodeRepoIds, :AutomaticStopTime, :Tags, :DataConfigs, :ImageInfo, :ImageType, :SSHConfig, :Envs, :ExposePortConfig, :SystemDiskConfig, :Description, :IsaacSimConfig, :WorkerConfig, :ResourceSupplyAttribute, :Queues, :SchedulePolicy
 
-        def initialize(id=nil, name=nil, chargetype=nil, resourceconf=nil, autostopping=nil, directinternetaccess=nil, rootaccess=nil, logenable=nil, tiprojectid=nil, resourcegroupid=nil, vpcid=nil, subnetid=nil, volumesizeingb=nil, volumesourcetype=nil, volumesourcecfs=nil, logconfig=nil, lifecyclescriptid=nil, defaultcoderepoid=nil, additionalcoderepoids=nil, automaticstoptime=nil, tags=nil, dataconfigs=nil, imageinfo=nil, imagetype=nil, sshconfig=nil, envs=nil, description=nil)
+        def initialize(id=nil, name=nil, chargetype=nil, resourceconf=nil, autostopping=nil, directinternetaccess=nil, rootaccess=nil, logenable=nil, tiprojectid=nil, resourcegroupid=nil, vpcid=nil, subnetid=nil, volumesizeingb=nil, volumesourcetype=nil, volumesourcecfs=nil, logconfig=nil, lifecyclescriptid=nil, defaultcoderepoid=nil, additionalcoderepoids=nil, automaticstoptime=nil, tags=nil, dataconfigs=nil, imageinfo=nil, imagetype=nil, sshconfig=nil, envs=nil, exposeportconfig=nil, systemdiskconfig=nil, description=nil, isaacsimconfig=nil, workerconfig=nil, resourcesupplyattribute=nil, queues=nil, schedulepolicy=nil)
           @Id = id
           @Name = name
           @ChargeType = chargetype
@@ -19492,7 +19518,14 @@ module TencentCloud
           @ImageType = imagetype
           @SSHConfig = sshconfig
           @Envs = envs
+          @ExposePortConfig = exposeportconfig
+          @SystemDiskConfig = systemdiskconfig
           @Description = description
+          @IsaacSimConfig = isaacsimconfig
+          @WorkerConfig = workerconfig
+          @ResourceSupplyAttribute = resourcesupplyattribute
+          @Queues = queues
+          @SchedulePolicy = schedulepolicy
         end
 
         def deserialize(params)
@@ -19558,7 +19591,32 @@ module TencentCloud
               @Envs << envvar_tmp
             end
           end
+          unless params['ExposePortConfig'].nil?
+            @ExposePortConfig = ExposePortConfig.new
+            @ExposePortConfig.deserialize(params['ExposePortConfig'])
+          end
+          unless params['SystemDiskConfig'].nil?
+            @SystemDiskConfig = SystemDiskConfig.new
+            @SystemDiskConfig.deserialize(params['SystemDiskConfig'])
+          end
           @Description = params['Description']
+          unless params['IsaacSimConfig'].nil?
+            @IsaacSimConfig = IsaacSimConfig.new
+            @IsaacSimConfig.deserialize(params['IsaacSimConfig'])
+          end
+          unless params['WorkerConfig'].nil?
+            @WorkerConfig = WorkerConfig.new
+            @WorkerConfig.deserialize(params['WorkerConfig'])
+          end
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+          @Queues = params['Queues']
+          unless params['SchedulePolicy'].nil?
+            @SchedulePolicy = NotebookSchedulePolicy.new
+            @SchedulePolicy.deserialize(params['SchedulePolicy'])
+          end
         end
       end
 
@@ -20752,6 +20810,9 @@ module TencentCloud
         # @param VolumeSourceGooseFS: <p>GooseFS存储配置</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VolumeSourceGooseFS: :class:`Tencentcloud::Tione.v20211111.models.GooseFS`
+        # @param Warnings: <p>告警信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Warnings: Array
         # @param SubUin: <p>子用户ID</p>
         # @type SubUin: String
         # @param ResourceGroupInstanceId: <p>调度节点ID</p>
@@ -20763,15 +20824,42 @@ module TencentCloud
         # @param AppId: <p>Appid</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type AppId: String
+        # @param Envs: <p>自定义环境变量</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Envs: Array
+        # @param ExposePortConfig: <p>自定义端口暴露</p>
+        # @type ExposePortConfig: :class:`Tencentcloud::Tione.v20211111.models.ExposePortConfig`
+        # @param SystemDiskConfig: <p>系统盘信息</p>
+        # @type SystemDiskConfig: :class:`Tencentcloud::Tione.v20211111.models.SystemDiskConfig`
+        # @param TiProjectId: <p>项目ID</p>
+        # @type TiProjectId: String
         # @param Description: <p>描述</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Description: String
+        # @param IsaacSimConfig: <p>Isaac Sim GUI 配置</p>
+        # @type IsaacSimConfig: :class:`Tencentcloud::Tione.v20211111.models.IsaacSimConfig`
+        # @param RunRecords: <p>运行记录列表</p>
+        # @type RunRecords: Array
         # @param LatestOperatorInfo: <p>最后操作者信息</p>
         # @type LatestOperatorInfo: :class:`Tencentcloud::Tione.v20211111.models.OperatorInfo`
+        # @param WorkerConfig: <p>Worker配置</p>
+        # @type WorkerConfig: :class:`Tencentcloud::Tione.v20211111.models.WorkerConfig`
+        # @param HasWorkerInstance: <p>是否有 worker 实例</p>
+        # @type HasWorkerInstance: Boolean
+        # @param FailureTitle: <p>错误标题说明</p>
+        # @type FailureTitle: String
+        # @param FailureInstanceIds: <p>发生错误的实例 ID</p>
+        # @type FailureInstanceIds: Array
+        # @param SchedulePolicy: <p>开发机调度策略</p>
+        # @type SchedulePolicy: :class:`Tencentcloud::Tione.v20211111.models.NotebookSchedulePolicy`
+        # @param StartScheduleTime: <p>开始排队时间</p>
+        # @type StartScheduleTime: String
+        # @param ResourceSupplyAttribute: <p>资源供应属性</p>
+        # @type ResourceSupplyAttribute: :class:`Tencentcloud::Tione.v20211111.models.ResourceSupplyAttribute`
 
-        attr_accessor :Id, :Name, :LifecycleScriptId, :PodName, :UpdateTime, :DirectInternetAccess, :ResourceGroupId, :Tags, :AutoStopping, :AdditionalCodeRepoIds, :AutomaticStopTime, :ResourceConf, :DefaultCodeRepoId, :EndTime, :LogEnable, :LogConfig, :VpcId, :SubnetId, :Status, :RuntimeInSeconds, :CreateTime, :StartTime, :ChargeStatus, :RootAccess, :BillingInfos, :VolumeSizeInGB, :FailureReason, :ChargeType, :InstanceTypeAlias, :ResourceGroupName, :VolumeSourceType, :VolumeSourceCFS, :DataConfigs, :Message, :DataSource, :ImageInfo, :ImageType, :SSHConfig, :VolumeSourceGooseFS, :SubUin, :ResourceGroupInstanceId, :SubUinName, :JobCreateTime, :AppId, :Description, :LatestOperatorInfo
+        attr_accessor :Id, :Name, :LifecycleScriptId, :PodName, :UpdateTime, :DirectInternetAccess, :ResourceGroupId, :Tags, :AutoStopping, :AdditionalCodeRepoIds, :AutomaticStopTime, :ResourceConf, :DefaultCodeRepoId, :EndTime, :LogEnable, :LogConfig, :VpcId, :SubnetId, :Status, :RuntimeInSeconds, :CreateTime, :StartTime, :ChargeStatus, :RootAccess, :BillingInfos, :VolumeSizeInGB, :FailureReason, :ChargeType, :InstanceTypeAlias, :ResourceGroupName, :VolumeSourceType, :VolumeSourceCFS, :DataConfigs, :Message, :DataSource, :ImageInfo, :ImageType, :SSHConfig, :VolumeSourceGooseFS, :Warnings, :SubUin, :ResourceGroupInstanceId, :SubUinName, :JobCreateTime, :AppId, :Envs, :ExposePortConfig, :SystemDiskConfig, :TiProjectId, :Description, :IsaacSimConfig, :RunRecords, :LatestOperatorInfo, :WorkerConfig, :HasWorkerInstance, :FailureTitle, :FailureInstanceIds, :SchedulePolicy, :StartScheduleTime, :ResourceSupplyAttribute
 
-        def initialize(id=nil, name=nil, lifecyclescriptid=nil, podname=nil, updatetime=nil, directinternetaccess=nil, resourcegroupid=nil, tags=nil, autostopping=nil, additionalcoderepoids=nil, automaticstoptime=nil, resourceconf=nil, defaultcoderepoid=nil, endtime=nil, logenable=nil, logconfig=nil, vpcid=nil, subnetid=nil, status=nil, runtimeinseconds=nil, createtime=nil, starttime=nil, chargestatus=nil, rootaccess=nil, billinginfos=nil, volumesizeingb=nil, failurereason=nil, chargetype=nil, instancetypealias=nil, resourcegroupname=nil, volumesourcetype=nil, volumesourcecfs=nil, dataconfigs=nil, message=nil, datasource=nil, imageinfo=nil, imagetype=nil, sshconfig=nil, volumesourcegoosefs=nil, subuin=nil, resourcegroupinstanceid=nil, subuinname=nil, jobcreatetime=nil, appid=nil, description=nil, latestoperatorinfo=nil)
+        def initialize(id=nil, name=nil, lifecyclescriptid=nil, podname=nil, updatetime=nil, directinternetaccess=nil, resourcegroupid=nil, tags=nil, autostopping=nil, additionalcoderepoids=nil, automaticstoptime=nil, resourceconf=nil, defaultcoderepoid=nil, endtime=nil, logenable=nil, logconfig=nil, vpcid=nil, subnetid=nil, status=nil, runtimeinseconds=nil, createtime=nil, starttime=nil, chargestatus=nil, rootaccess=nil, billinginfos=nil, volumesizeingb=nil, failurereason=nil, chargetype=nil, instancetypealias=nil, resourcegroupname=nil, volumesourcetype=nil, volumesourcecfs=nil, dataconfigs=nil, message=nil, datasource=nil, imageinfo=nil, imagetype=nil, sshconfig=nil, volumesourcegoosefs=nil, warnings=nil, subuin=nil, resourcegroupinstanceid=nil, subuinname=nil, jobcreatetime=nil, appid=nil, envs=nil, exposeportconfig=nil, systemdiskconfig=nil, tiprojectid=nil, description=nil, isaacsimconfig=nil, runrecords=nil, latestoperatorinfo=nil, workerconfig=nil, hasworkerinstance=nil, failuretitle=nil, failureinstanceids=nil, schedulepolicy=nil, startscheduletime=nil, resourcesupplyattribute=nil)
           @Id = id
           @Name = name
           @LifecycleScriptId = lifecyclescriptid
@@ -20811,13 +20899,27 @@ module TencentCloud
           @ImageType = imagetype
           @SSHConfig = sshconfig
           @VolumeSourceGooseFS = volumesourcegoosefs
+          @Warnings = warnings
           @SubUin = subuin
           @ResourceGroupInstanceId = resourcegroupinstanceid
           @SubUinName = subuinname
           @JobCreateTime = jobcreatetime
           @AppId = appid
+          @Envs = envs
+          @ExposePortConfig = exposeportconfig
+          @SystemDiskConfig = systemdiskconfig
+          @TiProjectId = tiprojectid
           @Description = description
+          @IsaacSimConfig = isaacsimconfig
+          @RunRecords = runrecords
           @LatestOperatorInfo = latestoperatorinfo
+          @WorkerConfig = workerconfig
+          @HasWorkerInstance = hasworkerinstance
+          @FailureTitle = failuretitle
+          @FailureInstanceIds = failureinstanceids
+          @SchedulePolicy = schedulepolicy
+          @StartScheduleTime = startscheduletime
+          @ResourceSupplyAttribute = resourcesupplyattribute
         end
 
         def deserialize(params)
@@ -20892,16 +20994,125 @@ module TencentCloud
             @VolumeSourceGooseFS = GooseFS.new
             @VolumeSourceGooseFS.deserialize(params['VolumeSourceGooseFS'])
           end
+          unless params['Warnings'].nil?
+            @Warnings = []
+            params['Warnings'].each do |i|
+              warning_tmp = Warning.new
+              warning_tmp.deserialize(i)
+              @Warnings << warning_tmp
+            end
+          end
           @SubUin = params['SubUin']
           @ResourceGroupInstanceId = params['ResourceGroupInstanceId']
           @SubUinName = params['SubUinName']
           @JobCreateTime = params['JobCreateTime']
           @AppId = params['AppId']
+          unless params['Envs'].nil?
+            @Envs = []
+            params['Envs'].each do |i|
+              envvar_tmp = EnvVar.new
+              envvar_tmp.deserialize(i)
+              @Envs << envvar_tmp
+            end
+          end
+          unless params['ExposePortConfig'].nil?
+            @ExposePortConfig = ExposePortConfig.new
+            @ExposePortConfig.deserialize(params['ExposePortConfig'])
+          end
+          unless params['SystemDiskConfig'].nil?
+            @SystemDiskConfig = SystemDiskConfig.new
+            @SystemDiskConfig.deserialize(params['SystemDiskConfig'])
+          end
+          @TiProjectId = params['TiProjectId']
           @Description = params['Description']
+          unless params['IsaacSimConfig'].nil?
+            @IsaacSimConfig = IsaacSimConfig.new
+            @IsaacSimConfig.deserialize(params['IsaacSimConfig'])
+          end
+          unless params['RunRecords'].nil?
+            @RunRecords = []
+            params['RunRecords'].each do |i|
+              notebookrunrecord_tmp = NotebookRunRecord.new
+              notebookrunrecord_tmp.deserialize(i)
+              @RunRecords << notebookrunrecord_tmp
+            end
+          end
           unless params['LatestOperatorInfo'].nil?
             @LatestOperatorInfo = OperatorInfo.new
             @LatestOperatorInfo.deserialize(params['LatestOperatorInfo'])
           end
+          unless params['WorkerConfig'].nil?
+            @WorkerConfig = WorkerConfig.new
+            @WorkerConfig.deserialize(params['WorkerConfig'])
+          end
+          @HasWorkerInstance = params['HasWorkerInstance']
+          @FailureTitle = params['FailureTitle']
+          @FailureInstanceIds = params['FailureInstanceIds']
+          unless params['SchedulePolicy'].nil?
+            @SchedulePolicy = NotebookSchedulePolicy.new
+            @SchedulePolicy.deserialize(params['SchedulePolicy'])
+          end
+          @StartScheduleTime = params['StartScheduleTime']
+          unless params['ResourceSupplyAttribute'].nil?
+            @ResourceSupplyAttribute = ResourceSupplyAttribute.new
+            @ResourceSupplyAttribute.deserialize(params['ResourceSupplyAttribute'])
+          end
+        end
+      end
+
+      # 开发机单次运行记录
+      class NotebookRunRecord < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>执行ID (Job 实例ID)</p>
+        # @type InstanceId: String
+        # @param StartTime: <p>运行开始时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StartTime: String
+        # @param EndTime: <p>结束时间</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type EndTime: String
+        # @param StopReason: <p>停止原因</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type StopReason: String
+        # @param Status: <p>Job 状态</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Status: String
+
+        attr_accessor :InstanceId, :StartTime, :EndTime, :StopReason, :Status
+
+        def initialize(instanceid=nil, starttime=nil, endtime=nil, stopreason=nil, status=nil)
+          @InstanceId = instanceid
+          @StartTime = starttime
+          @EndTime = endtime
+          @StopReason = stopreason
+          @Status = status
+        end
+
+        def deserialize(params)
+          @InstanceId = params['InstanceId']
+          @StartTime = params['StartTime']
+          @EndTime = params['EndTime']
+          @StopReason = params['StopReason']
+          @Status = params['Status']
+        end
+      end
+
+      # 开发机调度策略
+      class NotebookSchedulePolicy < TencentCloud::Common::AbstractModel
+        # @param PriorityClass: <p>优先级，取值 p0~p9，p0 最高。只在 EnableQueue=true 时生效；不传就用资源组的默认优先级</p>
+        # @type PriorityClass: String
+        # @param EnableQueue: <p>资源组资源不足时是否排队。true：进入排队中（Pending）等待调度；false：直接失败。只支持包年包月，默认 false</p>
+        # @type EnableQueue: Boolean
+
+        attr_accessor :PriorityClass, :EnableQueue
+
+        def initialize(priorityclass=nil, enablequeue=nil)
+          @PriorityClass = priorityclass
+          @EnableQueue = enablequeue
+        end
+
+        def deserialize(params)
+          @PriorityClass = params['PriorityClass']
+          @EnableQueue = params['EnableQueue']
         end
       end
 
@@ -24236,20 +24447,30 @@ module TencentCloud
         # @param PodSSHInfo: <p>POD访问信息</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type PodSSHInfo: :class:`Tencentcloud::Tione.v20211111.models.PodSSHInfo`
+        # @param VpcSSHInfoList: <p>VPC内访问信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type VpcSSHInfoList: Array
+        # @param SSHUserName: <p>SSH登陆时系统用户名称</p>
+        # @type SSHUserName: String
+        # @param IP: <p>共享网关SSH登陆IP</p>
+        # @type IP: String
         # @param UserCredentialIdList: <p>SSH凭证列表</p>
         # @type UserCredentialIdList: Array
         # @param DisableSharedPublicAccess: <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
         # @type DisableSharedPublicAccess: Boolean
 
-        attr_accessor :Enable, :PublicKey, :Port, :LoginCommand, :IsAddressChanged, :PodSSHInfo, :UserCredentialIdList, :DisableSharedPublicAccess
+        attr_accessor :Enable, :PublicKey, :Port, :LoginCommand, :IsAddressChanged, :PodSSHInfo, :VpcSSHInfoList, :SSHUserName, :IP, :UserCredentialIdList, :DisableSharedPublicAccess
 
-        def initialize(enable=nil, publickey=nil, port=nil, logincommand=nil, isaddresschanged=nil, podsshinfo=nil, usercredentialidlist=nil, disablesharedpublicaccess=nil)
+        def initialize(enable=nil, publickey=nil, port=nil, logincommand=nil, isaddresschanged=nil, podsshinfo=nil, vpcsshinfolist=nil, sshusername=nil, ip=nil, usercredentialidlist=nil, disablesharedpublicaccess=nil)
           @Enable = enable
           @PublicKey = publickey
           @Port = port
           @LoginCommand = logincommand
           @IsAddressChanged = isaddresschanged
           @PodSSHInfo = podsshinfo
+          @VpcSSHInfoList = vpcsshinfolist
+          @SSHUserName = sshusername
+          @IP = ip
           @UserCredentialIdList = usercredentialidlist
           @DisableSharedPublicAccess = disablesharedpublicaccess
         end
@@ -24264,6 +24485,16 @@ module TencentCloud
             @PodSSHInfo = PodSSHInfo.new
             @PodSSHInfo.deserialize(params['PodSSHInfo'])
           end
+          unless params['VpcSSHInfoList'].nil?
+            @VpcSSHInfoList = []
+            params['VpcSSHInfoList'].each do |i|
+              vpcsshinfo_tmp = VpcSSHInfo.new
+              vpcsshinfo_tmp.deserialize(i)
+              @VpcSSHInfoList << vpcsshinfo_tmp
+            end
+          end
+          @SSHUserName = params['SSHUserName']
+          @IP = params['IP']
           @UserCredentialIdList = params['UserCredentialIdList']
           @DisableSharedPublicAccess = params['DisableSharedPublicAccess']
         end
@@ -28188,6 +28419,42 @@ module TencentCloud
         end
       end
 
+      # Notebook SSH配置私有连接详细信息
+      class VpcSSHInfo < TencentCloud::Common::AbstractModel
+        # @param VpcId: vpc id
+        # @type VpcId: String
+        # @param SubnetId: 子网Id
+        # @type SubnetId: String
+        # @param MappingDomain: 用户自定义映射域名
+        # @type MappingDomain: String
+        # @param PrivateLinkVip: 终端节点VIP
+        # @type PrivateLinkVip: String
+        # @param Port: SSH端口
+        # @type Port: Integer
+        # @param LoginCommand: ssh访问命令
+        # @type LoginCommand: String
+
+        attr_accessor :VpcId, :SubnetId, :MappingDomain, :PrivateLinkVip, :Port, :LoginCommand
+
+        def initialize(vpcid=nil, subnetid=nil, mappingdomain=nil, privatelinkvip=nil, port=nil, logincommand=nil)
+          @VpcId = vpcid
+          @SubnetId = subnetid
+          @MappingDomain = mappingdomain
+          @PrivateLinkVip = privatelinkvip
+          @Port = port
+          @LoginCommand = logincommand
+        end
+
+        def deserialize(params)
+          @VpcId = params['VpcId']
+          @SubnetId = params['SubnetId']
+          @MappingDomain = params['MappingDomain']
+          @PrivateLinkVip = params['PrivateLinkVip']
+          @Port = params['Port']
+          @LoginCommand = params['LoginCommand']
+        end
+      end
+
       # 模型评测预热配置
       class WarmupConfig < TencentCloud::Common::AbstractModel
         # @param WarmupDurationInSeconds: 预热时长（秒）
@@ -28242,6 +28509,28 @@ module TencentCloud
             @EvaluationSet = EvaluationSet.new
             @EvaluationSet.deserialize(params['EvaluationSet'])
           end
+        end
+      end
+
+      # 任务生命周期中的非致命错误信息
+      class Warning < TencentCloud::Common::AbstractModel
+        # @param Reason: <p>warning原因</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Reason: String
+        # @param Message: <p>warning详细信息</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Message: String
+
+        attr_accessor :Reason, :Message
+
+        def initialize(reason=nil, message=nil)
+          @Reason = reason
+          @Message = message
+        end
+
+        def deserialize(params)
+          @Reason = params['Reason']
+          @Message = params['Message']
         end
       end
 

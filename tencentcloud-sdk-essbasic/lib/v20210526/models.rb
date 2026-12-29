@@ -5269,6 +5269,71 @@ module TencentCloud
         end
       end
 
+      # CreateBatchSignPinsUrl请求参数结构体
+      class CreateBatchSignPinsUrlRequest < TencentCloud::Common::AbstractModel
+        # @param Agent: <p>关于渠道应用的相关信息，包括渠道应用标识、第三方平台子客企业标识及第三方平台子客企业中的员工标识等内容，您可以参阅开发者中心所提供的 Agent 结构体以获取详细定义。</p><p>此接口下面信息必填。</p><ul><li>渠道应用标识:  Agent.AppId</li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId</li></ul>第三方平台子客企业和员工必须已经过实名认证
+        # @type Agent: :class:`Tencentcloud::Essbasic.v20210526.models.Agent`
+        # @param Operator: <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+        # @type Operator: :class:`Tencentcloud::Essbasic.v20210526.models.UserInfo`
+        # @param UserInfo: <p>员工信息。</p>
+        # @type UserInfo: :class:`Tencentcloud::Essbasic.v20210526.models.StaffInfo`
+        # @param OrganizationOpenIds: <p>企业OpenId列表。</p><p>入参限制：企业OpenId数量范围: 1-50</p>
+        # @type OrganizationOpenIds: Array
+
+        attr_accessor :Agent, :Operator, :UserInfo, :OrganizationOpenIds
+
+        def initialize(agent=nil, operator=nil, userinfo=nil, organizationopenids=nil)
+          @Agent = agent
+          @Operator = operator
+          @UserInfo = userinfo
+          @OrganizationOpenIds = organizationopenids
+        end
+
+        def deserialize(params)
+          unless params['Agent'].nil?
+            @Agent = Agent.new
+            @Agent.deserialize(params['Agent'])
+          end
+          unless params['Operator'].nil?
+            @Operator = UserInfo.new
+            @Operator.deserialize(params['Operator'])
+          end
+          unless params['UserInfo'].nil?
+            @UserInfo = StaffInfo.new
+            @UserInfo.deserialize(params['UserInfo'])
+          end
+          @OrganizationOpenIds = params['OrganizationOpenIds']
+        end
+      end
+
+      # CreateBatchSignPinsUrl返回参数结构体
+      class CreateBatchSignPinsUrlResponse < TencentCloud::Common::AbstractModel
+        # @param ExpireTime: <p>链接到期时间，在此时间前该设置密码链接都有效。</p><p>单位：秒级时间戳。</p>
+        # @type ExpireTime: Integer
+        # @param OperateLongUrl: <p>跳转至腾讯电子签小程序批量设置pin码的<strong>长链接</strong>地址，格式类似于https://res.ess.tencent.cn/xxx。<br>打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。</p><p>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+        # @type OperateLongUrl: String
+        # @param OperateShortUrl: <p>跳转至腾讯电子签小程序批量设置pin码的<strong>短链接</strong>地址，格式类似于 https://essurl.cn/xxx  打开此链接将会展示H5中间页面，随后唤起腾讯电子签小程序以进行批量设置pin码。<br>注意：</p><ol><li>该链接不支持小程序嵌入，仅支持<strong>移动端浏览器</strong>打开。</li><li><font color="red">生成的链路后面不能再增加参数</font>（会出现覆盖链接中已有参数导致错误）。</li></ol><p>链接默认有效时长为7天。</p>
+        # @type OperateShortUrl: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ExpireTime, :OperateLongUrl, :OperateShortUrl, :RequestId
+
+        def initialize(expiretime=nil, operatelongurl=nil, operateshorturl=nil, requestid=nil)
+          @ExpireTime = expiretime
+          @OperateLongUrl = operatelongurl
+          @OperateShortUrl = operateshorturl
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ExpireTime = params['ExpireTime']
+          @OperateLongUrl = params['OperateLongUrl']
+          @OperateShortUrl = params['OperateShortUrl']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreateChannelFlowEvidenceReport请求参数结构体
       class CreateChannelFlowEvidenceReportRequest < TencentCloud::Common::AbstractModel
         # @param Agent: <p>关于渠道应用的相关信息，包括渠道应用标识、第三方平台子客企业标识及第三方平台子客企业中的员工标识等内容，您可以参阅开发者中心所提供的 Agent 结构体以获取详细定义。</p><p>此接口下面信息必填。</p><ul><li>渠道应用标识:  Agent.AppId</li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId</li><li>第三方平台子客企业中的员工标识: Agent. ProxyOperator.OpenId</li></ul>第三方平台子客企业和员工必须已经经过实名认证
@@ -11891,6 +11956,30 @@ module TencentCloud
           @CreatedOn = params['CreatedOn']
           @VerifiedOn = params['VerifiedOn']
           @QuiteJob = params['QuiteJob']
+        end
+      end
+
+      # 员工基本信息
+      class StaffInfo < TencentCloud::Common::AbstractModel
+        # @param Name: <p>指定员工姓名。</p>
+        # @type Name: String
+        # @param Mobile: <p>指定员工手机号。</p>
+        # @type Mobile: String
+        # @param IdCardNumber: <p>指定员工证件号。</p><p>证件号码，应符合以下规则</p><p>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</p>
+        # @type IdCardNumber: String
+
+        attr_accessor :Name, :Mobile, :IdCardNumber
+
+        def initialize(name=nil, mobile=nil, idcardnumber=nil)
+          @Name = name
+          @Mobile = mobile
+          @IdCardNumber = idcardnumber
+        end
+
+        def deserialize(params)
+          @Name = params['Name']
+          @Mobile = params['Mobile']
+          @IdCardNumber = params['IdCardNumber']
         end
       end
 

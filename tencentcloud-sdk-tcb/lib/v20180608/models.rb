@@ -157,6 +157,8 @@ module TencentCloud
       class AccessSourceSetting < TencentCloud::Common::AbstractModel
         # @param SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
         # @type SourceType: String
+        # @param SourceNetworkType: <p>来源网络类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC请求</li></ul>
+        # @type SourceNetworkType: String
         # @param Action: <p>来源请求状态</p><p>枚举值：</p><ul><li>OPEN： 放通</li><li>CLOSE： 拦截</li></ul>
         # @type Action: String
         # @param WOAAuth: <p>是否开启 WOA 鉴权</p><p>枚举值：</p><ul><li>FORCE_AUTH： 强制鉴权</li><li>NO_AUTH： 不鉴权</li></ul><p>默认值：NO_AUTH</p><p>仅 SourceType = WOA 且 Action= OPEN 时生效</p>
@@ -166,10 +168,11 @@ module TencentCloud
         # @param VPCWhiteList: <p>VPC 白名单信息</p><p>仅 SourceType = VPC 时有效; 不传表示不修改</p>
         # @type VPCWhiteList: :class:`Tencentcloud::Tcb.v20180608.models.VPCWhiteListConfig`
 
-        attr_accessor :SourceType, :Action, :WOAAuth, :AuthToken, :VPCWhiteList
+        attr_accessor :SourceType, :SourceNetworkType, :Action, :WOAAuth, :AuthToken, :VPCWhiteList
 
-        def initialize(sourcetype=nil, action=nil, woaauth=nil, authtoken=nil, vpcwhitelist=nil)
+        def initialize(sourcetype=nil, sourcenetworktype=nil, action=nil, woaauth=nil, authtoken=nil, vpcwhitelist=nil)
           @SourceType = sourcetype
+          @SourceNetworkType = sourcenetworktype
           @Action = action
           @WOAAuth = woaauth
           @AuthToken = authtoken
@@ -178,6 +181,7 @@ module TencentCloud
 
         def deserialize(params)
           @SourceType = params['SourceType']
+          @SourceNetworkType = params['SourceNetworkType']
           @Action = params['Action']
           @WOAAuth = params['WOAAuth']
           @AuthToken = params['AuthToken']
@@ -11999,14 +12003,17 @@ module TencentCloud
       class ModifyEnvAccessControlRequest < TencentCloud::Common::AbstractModel
         # @param EnvId: <p>环境id</p>
         # @type EnvId: String
-        # @param Sources: <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+        # @param Sources: <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，开启/关闭公网访问；SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
         # @type Sources: Array
+        # @param SourceNetworks: <p>本次要设置的来源网络集合</p><p>入参限制：SourceNetworkType = PUBLIC 时，开启/关闭公网访问；SourceNetworkType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+        # @type SourceNetworks: Array
 
-        attr_accessor :EnvId, :Sources
+        attr_accessor :EnvId, :Sources, :SourceNetworks
 
-        def initialize(envid=nil, sources=nil)
+        def initialize(envid=nil, sources=nil, sourcenetworks=nil)
           @EnvId = envid
           @Sources = sources
+          @SourceNetworks = sourcenetworks
         end
 
         def deserialize(params)
@@ -12017,6 +12024,14 @@ module TencentCloud
               accesssourcesetting_tmp = AccessSourceSetting.new
               accesssourcesetting_tmp.deserialize(i)
               @Sources << accesssourcesetting_tmp
+            end
+          end
+          unless params['SourceNetworks'].nil?
+            @SourceNetworks = []
+            params['SourceNetworks'].each do |i|
+              accesssourcesetting_tmp = AccessSourceSetting.new
+              accesssourcesetting_tmp.deserialize(i)
+              @SourceNetworks << accesssourcesetting_tmp
             end
           end
         end

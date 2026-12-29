@@ -14348,6 +14348,35 @@ module TencentCloud
         end
       end
 
+      # 路由 Host 维度证书状态
+      class HostCertStatus < TencentCloud::Common::AbstractModel
+        # @param Host: <p>域名</p>
+        # @type Host: String
+        # @param Status: <p>证书状态</p>
+        # @type Status: String
+        # @param CertId: <p>证书 ID</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type CertId: String
+        # @param CertSource: <p>证书来源：ssl=可跳 / native=不可跳</p>
+        # @type CertSource: String
+
+        attr_accessor :Host, :Status, :CertId, :CertSource
+
+        def initialize(host=nil, status=nil, certid=nil, certsource=nil)
+          @Host = host
+          @Status = status
+          @CertId = certid
+          @CertSource = certsource
+        end
+
+        def deserialize(params)
+          @Host = params['Host']
+          @Status = params['Status']
+          @CertId = params['CertId']
+          @CertSource = params['CertSource']
+        end
+      end
+
       # 实例监听端口信息
       class InstancePort < TencentCloud::Common::AbstractModel
         # @param HttpPort: 监听的 http 端口范围。
@@ -14637,7 +14666,7 @@ module TencentCloud
         # @type ServiceID: String
         # @param DestinationPorts: <p>目的端口</p>
         # @type DestinationPorts: Array
-        # @param Headers: <p>headers</p>
+        # @param Headers: <p>路由匹配的 Headers 键值列表</p>
         # @type Headers: Array
         # @param RequestBuffering: <p>是否缓存请求body，默认true</p>
         # @type RequestBuffering: Boolean
@@ -14656,13 +14685,18 @@ module TencentCloud
         # @type Timeout: Integer
         # @param TimeoutSource: <p>路由超时配置的来源。</p>
         # @type TimeoutSource: String
+        # @param HostCerts: <p>路由各 Host 的证书状态列表</p>
+        # @type HostCerts: Array
+        # @param BreakerBadge: <p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BreakerBadge: String
 
-        attr_accessor :ID, :Name, :Methods, :Paths, :Hosts, :Protocols, :PreserveHost, :HttpsRedirectStatusCode, :StripPath, :CreatedTime, :ForceHttps, :ServiceName, :ServiceID, :DestinationPorts, :Headers, :RequestBuffering, :ResponseBuffering, :RegexPriority, :QueryStringParameters, :RouteSource, :Tags, :Timeout, :TimeoutSource
+        attr_accessor :ID, :Name, :Methods, :Paths, :Hosts, :Protocols, :PreserveHost, :HttpsRedirectStatusCode, :StripPath, :CreatedTime, :ForceHttps, :ServiceName, :ServiceID, :DestinationPorts, :Headers, :RequestBuffering, :ResponseBuffering, :RegexPriority, :QueryStringParameters, :RouteSource, :Tags, :Timeout, :TimeoutSource, :HostCerts, :BreakerBadge
         extend Gem::Deprecate
         deprecate :ForceHttps, :none, 2026, 12
         deprecate :ForceHttps=, :none, 2026, 12
 
-        def initialize(id=nil, name=nil, methods=nil, paths=nil, hosts=nil, protocols=nil, preservehost=nil, httpsredirectstatuscode=nil, strippath=nil, createdtime=nil, forcehttps=nil, servicename=nil, serviceid=nil, destinationports=nil, headers=nil, requestbuffering=nil, responsebuffering=nil, regexpriority=nil, querystringparameters=nil, routesource=nil, tags=nil, timeout=nil, timeoutsource=nil)
+        def initialize(id=nil, name=nil, methods=nil, paths=nil, hosts=nil, protocols=nil, preservehost=nil, httpsredirectstatuscode=nil, strippath=nil, createdtime=nil, forcehttps=nil, servicename=nil, serviceid=nil, destinationports=nil, headers=nil, requestbuffering=nil, responsebuffering=nil, regexpriority=nil, querystringparameters=nil, routesource=nil, tags=nil, timeout=nil, timeoutsource=nil, hostcerts=nil, breakerbadge=nil)
           @ID = id
           @Name = name
           @Methods = methods
@@ -14686,6 +14720,8 @@ module TencentCloud
           @Tags = tags
           @Timeout = timeout
           @TimeoutSource = timeoutsource
+          @HostCerts = hostcerts
+          @BreakerBadge = breakerbadge
         end
 
         def deserialize(params)
@@ -14733,32 +14769,47 @@ module TencentCloud
           end
           @Timeout = params['Timeout']
           @TimeoutSource = params['TimeoutSource']
+          unless params['HostCerts'].nil?
+            @HostCerts = []
+            params['HostCerts'].each do |i|
+              hostcertstatus_tmp = HostCertStatus.new
+              hostcertstatus_tmp.deserialize(i)
+              @HostCerts << hostcertstatus_tmp
+            end
+          end
+          @BreakerBadge = params['BreakerBadge']
         end
       end
 
       # 云原生网关服务预览信息
       class KongServicePreview < TencentCloud::Common::AbstractModel
-        # @param ID: 服务ID
+        # @param ID: <p>服务ID</p>
         # @type ID: String
-        # @param CreatedTime: 创建时间
+        # @param CreatedTime: <p>创建时间</p>
         # @type CreatedTime: String
-        # @param Editable: 是否可编辑
+        # @param Editable: <p>是否可编辑</p>
         # @type Editable: Boolean
-        # @param Name: 服务名字
+        # @param Name: <p>服务名字</p>
         # @type Name: String
-        # @param Path: 请求路径
+        # @param Path: <p>请求路径</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Path: String
-        # @param Tags: 标签
+        # @param Tags: <p>标签</p>
         # @type Tags: Array
-        # @param UpstreamInfo: 后端配置
+        # @param UpstreamInfo: <p>后端配置</p>
         # @type UpstreamInfo: :class:`Tencentcloud::Cngw.v20230418.models.KongUpstreamInfo`
-        # @param UpstreamType: 后端类型
+        # @param UpstreamType: <p>后端类型</p>
         # @type UpstreamType: String
+        # @param BreakerBadge: <p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type BreakerBadge: String
+        # @param FallbackTargetBadge: <p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FallbackTargetBadge: String
 
-        attr_accessor :ID, :CreatedTime, :Editable, :Name, :Path, :Tags, :UpstreamInfo, :UpstreamType
+        attr_accessor :ID, :CreatedTime, :Editable, :Name, :Path, :Tags, :UpstreamInfo, :UpstreamType, :BreakerBadge, :FallbackTargetBadge
 
-        def initialize(id=nil, createdtime=nil, editable=nil, name=nil, path=nil, tags=nil, upstreaminfo=nil, upstreamtype=nil)
+        def initialize(id=nil, createdtime=nil, editable=nil, name=nil, path=nil, tags=nil, upstreaminfo=nil, upstreamtype=nil, breakerbadge=nil, fallbacktargetbadge=nil)
           @ID = id
           @CreatedTime = createdtime
           @Editable = editable
@@ -14767,6 +14818,8 @@ module TencentCloud
           @Tags = tags
           @UpstreamInfo = upstreaminfo
           @UpstreamType = upstreamtype
+          @BreakerBadge = breakerbadge
+          @FallbackTargetBadge = fallbacktargetbadge
         end
 
         def deserialize(params)
@@ -14781,6 +14834,8 @@ module TencentCloud
             @UpstreamInfo.deserialize(params['UpstreamInfo'])
           end
           @UpstreamType = params['UpstreamType']
+          @BreakerBadge = params['BreakerBadge']
+          @FallbackTargetBadge = params['FallbackTargetBadge']
         end
       end
 
@@ -14859,7 +14914,7 @@ module TencentCloud
         # @type Weight: Integer
         # @param CreatedTime: <p>创建时间</p>
         # @type CreatedTime: String
-        # @param CvmInstanceId: <p>CVM实例ID</p>
+        # @param CvmInstanceId: <p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
         # @type CvmInstanceId: String
         # @param CvmInstanceName: <p>CVM实例名称</p>
         # @type CvmInstanceName: String
@@ -14903,58 +14958,73 @@ module TencentCloud
 
       # 服务的后端配置
       class KongUpstreamInfo < TencentCloud::Common::AbstractModel
-        # @param Algorithm: 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+        # @param Algorithm: <p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
         # @type Algorithm: String
-        # @param AutoScalingCvmPort: CVM弹性伸缩组端口
+        # @param HashOn: <p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+        # @type HashOn: String
+        # @param HashOnHeader: <p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+        # @type HashOnHeader: String
+        # @param HashOnCookie: <p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+        # @type HashOnCookie: String
+        # @param HashOnCookiePath: <p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+        # @type HashOnCookiePath: String
+        # @param Slots: <p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+        # @type Slots: Integer
+        # @param AutoScalingCvmPort: <p>CVM弹性伸缩组端口</p>
         # @type AutoScalingCvmPort: Integer
-        # @param AutoScalingGroupID: CVM弹性伸缩组ID
+        # @param AutoScalingGroupID: <p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
         # @type AutoScalingGroupID: String
-        # @param AutoScalingHookStatus: CVM弹性伸缩组生命周期挂钩状态
+        # @param AutoScalingHookStatus: <p>CVM弹性伸缩组生命周期挂钩状态</p>
         # @type AutoScalingHookStatus: String
-        # @param AutoScalingTatCmdStatus: CVM弹性伸缩组使用的CVM TAT命令状态
+        # @param AutoScalingTatCmdStatus: <p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
         # @type AutoScalingTatCmdStatus: String
-        # @param HealthStatus: upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+        # @param HealthStatus: <p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
         # @type HealthStatus: String
-        # @param Host: IP或域名
+        # @param Host: <p>IP或域名</p>
         # @type Host: String
-        # @param Namespace: 命名空间
+        # @param Namespace: <p>命名空间</p>
         # @type Namespace: String
-        # @param Port: 端口
+        # @param Port: <p>端口</p>
         # @type Port: Integer
-        # @param RealSourceType: 精确的服务来源类型，新建服务来源时候传入的类型
+        # @param RealSourceType: <p>精确的服务来源类型，新建服务来源时候传入的类型</p>
         # @type RealSourceType: String
-        # @param ScfCamAuthEnable: 云函数是否开启CAM鉴权，不填时默认为开启(true)
+        # @param ScfCamAuthEnable: <p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
         # @type ScfCamAuthEnable: Boolean
-        # @param ScfIsBase64Encoded: 云函数是否开启Base64编码，默认为false
+        # @param ScfIsBase64Encoded: <p>云函数是否开启Base64编码，默认为false</p>
         # @type ScfIsBase64Encoded: Boolean
-        # @param ScfIsIntegratedResponse: 云函数是否开启响应集成，默认为false
+        # @param ScfIsIntegratedResponse: <p>云函数是否开启响应集成，默认为false</p>
         # @type ScfIsIntegratedResponse: Boolean
-        # @param ScfLambdaName: SCF函数名
+        # @param ScfLambdaName: <p>SCF函数名</p>
         # @type ScfLambdaName: String
-        # @param ScfLambdaQualifier: SCF函数版本
+        # @param ScfLambdaQualifier: <p>SCF函数版本</p>
         # @type ScfLambdaQualifier: String
-        # @param ScfNamespace: SCF函数命名空间
+        # @param ScfNamespace: <p>SCF函数命名空间</p>
         # @type ScfNamespace: String
-        # @param ScfType: SCF函数类型
+        # @param ScfType: <p>SCF函数类型</p>
         # @type ScfType: String
-        # @param ServiceName: 服务（注册中心或Kubernetes中的服务）名字
+        # @param ServiceName: <p>服务（注册中心或Kubernetes中的服务）名字</p>
         # @type ServiceName: String
-        # @param SlowStart: 冷启动时间，单位秒
+        # @param SlowStart: <p>冷启动时间，单位秒</p>
         # @type SlowStart: Integer
-        # @param SourceID: 服务来源ID
+        # @param SourceID: <p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
         # @type SourceID: String
-        # @param SourceName: 服务来源的名字
+        # @param SourceName: <p>服务来源的名字</p>
         # @type SourceName: String
-        # @param SourceType: 服务来源类型
+        # @param SourceType: <p>服务来源类型</p>
         # @type SourceType: String
-        # @param Targets: 服务后端类型是IPList时提供
+        # @param Targets: <p>服务后端类型是IPList时提供</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Targets: Array
 
-        attr_accessor :Algorithm, :AutoScalingCvmPort, :AutoScalingGroupID, :AutoScalingHookStatus, :AutoScalingTatCmdStatus, :HealthStatus, :Host, :Namespace, :Port, :RealSourceType, :ScfCamAuthEnable, :ScfIsBase64Encoded, :ScfIsIntegratedResponse, :ScfLambdaName, :ScfLambdaQualifier, :ScfNamespace, :ScfType, :ServiceName, :SlowStart, :SourceID, :SourceName, :SourceType, :Targets
+        attr_accessor :Algorithm, :HashOn, :HashOnHeader, :HashOnCookie, :HashOnCookiePath, :Slots, :AutoScalingCvmPort, :AutoScalingGroupID, :AutoScalingHookStatus, :AutoScalingTatCmdStatus, :HealthStatus, :Host, :Namespace, :Port, :RealSourceType, :ScfCamAuthEnable, :ScfIsBase64Encoded, :ScfIsIntegratedResponse, :ScfLambdaName, :ScfLambdaQualifier, :ScfNamespace, :ScfType, :ServiceName, :SlowStart, :SourceID, :SourceName, :SourceType, :Targets
 
-        def initialize(algorithm=nil, autoscalingcvmport=nil, autoscalinggroupid=nil, autoscalinghookstatus=nil, autoscalingtatcmdstatus=nil, healthstatus=nil, host=nil, namespace=nil, port=nil, realsourcetype=nil, scfcamauthenable=nil, scfisbase64encoded=nil, scfisintegratedresponse=nil, scflambdaname=nil, scflambdaqualifier=nil, scfnamespace=nil, scftype=nil, servicename=nil, slowstart=nil, sourceid=nil, sourcename=nil, sourcetype=nil, targets=nil)
+        def initialize(algorithm=nil, hashon=nil, hashonheader=nil, hashoncookie=nil, hashoncookiepath=nil, slots=nil, autoscalingcvmport=nil, autoscalinggroupid=nil, autoscalinghookstatus=nil, autoscalingtatcmdstatus=nil, healthstatus=nil, host=nil, namespace=nil, port=nil, realsourcetype=nil, scfcamauthenable=nil, scfisbase64encoded=nil, scfisintegratedresponse=nil, scflambdaname=nil, scflambdaqualifier=nil, scfnamespace=nil, scftype=nil, servicename=nil, slowstart=nil, sourceid=nil, sourcename=nil, sourcetype=nil, targets=nil)
           @Algorithm = algorithm
+          @HashOn = hashon
+          @HashOnHeader = hashonheader
+          @HashOnCookie = hashoncookie
+          @HashOnCookiePath = hashoncookiepath
+          @Slots = slots
           @AutoScalingCvmPort = autoscalingcvmport
           @AutoScalingGroupID = autoscalinggroupid
           @AutoScalingHookStatus = autoscalinghookstatus
@@ -14981,6 +15051,11 @@ module TencentCloud
 
         def deserialize(params)
           @Algorithm = params['Algorithm']
+          @HashOn = params['HashOn']
+          @HashOnHeader = params['HashOnHeader']
+          @HashOnCookie = params['HashOnCookie']
+          @HashOnCookiePath = params['HashOnCookiePath']
+          @Slots = params['Slots']
           @AutoScalingCvmPort = params['AutoScalingCvmPort']
           @AutoScalingGroupID = params['AutoScalingGroupID']
           @AutoScalingHookStatus = params['AutoScalingHookStatus']

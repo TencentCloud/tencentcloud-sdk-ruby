@@ -269,10 +269,13 @@ module TencentCloud
         # @param Description: <p>版本发布说明；未填写时不下发该字段</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Description: String
+        # @param Operator: <p>版本发布人标识</p>
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type Operator: String
 
-        attr_accessor :VersionId, :VersionName, :VersionType, :Model, :SandboxTemplateId, :Status, :SessionCount, :CreatedTime, :ModifiedTime, :Description
+        attr_accessor :VersionId, :VersionName, :VersionType, :Model, :SandboxTemplateId, :Status, :SessionCount, :CreatedTime, :ModifiedTime, :Description, :Operator
 
-        def initialize(versionid=nil, versionname=nil, versiontype=nil, model=nil, sandboxtemplateid=nil, status=nil, sessioncount=nil, createdtime=nil, modifiedtime=nil, description=nil)
+        def initialize(versionid=nil, versionname=nil, versiontype=nil, model=nil, sandboxtemplateid=nil, status=nil, sessioncount=nil, createdtime=nil, modifiedtime=nil, description=nil, operator=nil)
           @VersionId = versionid
           @VersionName = versionname
           @VersionType = versiontype
@@ -283,6 +286,7 @@ module TencentCloud
           @CreatedTime = createdtime
           @ModifiedTime = modifiedtime
           @Description = description
+          @Operator = operator
         end
 
         def deserialize(params)
@@ -296,6 +300,7 @@ module TencentCloud
           @CreatedTime = params['CreatedTime']
           @ModifiedTime = params['ModifiedTime']
           @Description = params['Description']
+          @Operator = params['Operator']
         end
       end
 

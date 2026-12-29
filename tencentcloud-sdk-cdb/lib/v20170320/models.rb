@@ -10161,12 +10161,28 @@ module TencentCloud
 
       # LockAccount请求参数结构体
       class LockAccountRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID，格式如：cdb-c1nl9rpv</p>
+        # @type InstanceId: String
+        # @param Accounts: <p>待锁定的账号列表，支持批量操作</p>
+        # @type Accounts: Array
 
+        attr_accessor :InstanceId, :Accounts
 
-        def initialize()
+        def initialize(instanceid=nil, accounts=nil)
+          @InstanceId = instanceid
+          @Accounts = accounts
         end
 
         def deserialize(params)
+          @InstanceId = params['InstanceId']
+          unless params['Accounts'].nil?
+            @Accounts = []
+            params['Accounts'].each do |i|
+              account_tmp = Account.new
+              account_tmp.deserialize(i)
+              @Accounts << account_tmp
+            end
+          end
         end
       end
 
@@ -15263,12 +15279,28 @@ module TencentCloud
 
       # UnlockAccount请求参数结构体
       class UnlockAccountRequest < TencentCloud::Common::AbstractModel
+        # @param InstanceId: <p>实例ID，格式如：cdb-c1nl9rpv</p>
+        # @type InstanceId: String
+        # @param Accounts: <p>待解锁的账号列表，支持批量操作</p>
+        # @type Accounts: Array
 
+        attr_accessor :InstanceId, :Accounts
 
-        def initialize()
+        def initialize(instanceid=nil, accounts=nil)
+          @InstanceId = instanceid
+          @Accounts = accounts
         end
 
         def deserialize(params)
+          @InstanceId = params['InstanceId']
+          unless params['Accounts'].nil?
+            @Accounts = []
+            params['Accounts'].each do |i|
+              account_tmp = Account.new
+              account_tmp.deserialize(i)
+              @Accounts << account_tmp
+            end
+          end
         end
       end
 

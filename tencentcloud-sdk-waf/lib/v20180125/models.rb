@@ -10468,11 +10468,11 @@ module TencentCloud
 
       # DescribeDomainDetailsSaas请求参数结构体
       class DescribeDomainDetailsSaasRequest < TencentCloud::Common::AbstractModel
-        # @param Domain: 域名
+        # @param Domain: <p>域名</p>
         # @type Domain: String
-        # @param DomainId: 域名id
+        # @param DomainId: <p>域名id</p>
         # @type DomainId: String
-        # @param InstanceId: 实例id
+        # @param InstanceId: <p>实例id</p>
         # @type InstanceId: String
 
         attr_accessor :Domain, :DomainId, :InstanceId
@@ -10492,7 +10492,7 @@ module TencentCloud
 
       # DescribeDomainDetailsSaas返回参数结构体
       class DescribeDomainDetailsSaasResponse < TencentCloud::Common::AbstractModel
-        # @param DomainsPartInfo: 域名详情
+        # @param DomainsPartInfo: <p>域名详情</p>
         # @type DomainsPartInfo: :class:`Tencentcloud::Waf.v20180125.models.DomainsPartInfo`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

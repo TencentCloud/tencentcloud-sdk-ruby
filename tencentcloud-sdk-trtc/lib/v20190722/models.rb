@@ -1686,8 +1686,10 @@ module TencentCloud
         # @type S2SConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationS2SConfig`
         # @param STTConfig: <p>语音识别配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
         # @type STTConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationSTTConfig`
-        # @param LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
+        # @param LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>
         # @type LLMConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationLLMConfig`
+        # @param ADPConfig: <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+        # @type ADPConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationADPConfig`
         # @param TTSConfig: <p>语音合成配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
         # @type TTSConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationTTSConfig`
         # @param DialogConfig: <p>对话控制配置，<code>S2S</code> 模式不支持填写该参数。</p>
@@ -1695,9 +1697,9 @@ module TencentCloud
         # @param VisionConfig: <p>视觉理解配置，<code>S2S</code> 模式不支持填写该参数。</p>
         # @type VisionConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationVisionConfig`
 
-        attr_accessor :SdkAppId, :RoomId, :RoomIdType, :AgentConfig, :ConversationMode, :S2SConfig, :STTConfig, :LLMConfig, :TTSConfig, :DialogConfig, :VisionConfig
+        attr_accessor :SdkAppId, :RoomId, :RoomIdType, :AgentConfig, :ConversationMode, :S2SConfig, :STTConfig, :LLMConfig, :ADPConfig, :TTSConfig, :DialogConfig, :VisionConfig
 
-        def initialize(sdkappid=nil, roomid=nil, roomidtype=nil, agentconfig=nil, conversationmode=nil, s2sconfig=nil, sttconfig=nil, llmconfig=nil, ttsconfig=nil, dialogconfig=nil, visionconfig=nil)
+        def initialize(sdkappid=nil, roomid=nil, roomidtype=nil, agentconfig=nil, conversationmode=nil, s2sconfig=nil, sttconfig=nil, llmconfig=nil, adpconfig=nil, ttsconfig=nil, dialogconfig=nil, visionconfig=nil)
           @SdkAppId = sdkappid
           @RoomId = roomid
           @RoomIdType = roomidtype
@@ -1706,6 +1708,7 @@ module TencentCloud
           @S2SConfig = s2sconfig
           @STTConfig = sttconfig
           @LLMConfig = llmconfig
+          @ADPConfig = adpconfig
           @TTSConfig = ttsconfig
           @DialogConfig = dialogconfig
           @VisionConfig = visionconfig
@@ -1731,6 +1734,10 @@ module TencentCloud
           unless params['LLMConfig'].nil?
             @LLMConfig = VoiceConversationLLMConfig.new
             @LLMConfig.deserialize(params['LLMConfig'])
+          end
+          unless params['ADPConfig'].nil?
+            @ADPConfig = VoiceConversationADPConfig.new
+            @ADPConfig.deserialize(params['ADPConfig'])
           end
           unless params['TTSConfig'].nil?
             @TTSConfig = VoiceConversationTTSConfig.new
@@ -6211,20 +6218,23 @@ module TencentCloud
         # @type TaskId: String
         # @param SequenceNumber: <p>需要保证同一个任务，每次更新请求中的SequenceNumber递增，防止请求乱序。</p>
         # @type SequenceNumber: Integer
-        # @param LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>
+        # @param LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>
         # @type LLMConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationLLMConfig`
+        # @param ADPConfig: <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+        # @type ADPConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationADPConfig`
         # @param S2SConfig: <p>端到端语音大模型配置。仅 <strong><code>S2S</code> 模式</strong>生效；<code>Cascade</code> 报错。</p>
         # @type S2SConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationS2SConfig`
         # @param DialogConfig: <p>对话控制配置。<strong>仅 <code>Cascade</code> 模式生效</strong>。</p>
         # @type DialogConfig: :class:`Tencentcloud::Trtc.v20190722.models.VoiceConversationDialogConfig`
 
-        attr_accessor :SdkAppId, :TaskId, :SequenceNumber, :LLMConfig, :S2SConfig, :DialogConfig
+        attr_accessor :SdkAppId, :TaskId, :SequenceNumber, :LLMConfig, :ADPConfig, :S2SConfig, :DialogConfig
 
-        def initialize(sdkappid=nil, taskid=nil, sequencenumber=nil, llmconfig=nil, s2sconfig=nil, dialogconfig=nil)
+        def initialize(sdkappid=nil, taskid=nil, sequencenumber=nil, llmconfig=nil, adpconfig=nil, s2sconfig=nil, dialogconfig=nil)
           @SdkAppId = sdkappid
           @TaskId = taskid
           @SequenceNumber = sequencenumber
           @LLMConfig = llmconfig
+          @ADPConfig = adpconfig
           @S2SConfig = s2sconfig
           @DialogConfig = dialogconfig
         end
@@ -6236,6 +6246,10 @@ module TencentCloud
           unless params['LLMConfig'].nil?
             @LLMConfig = VoiceConversationLLMConfig.new
             @LLMConfig.deserialize(params['LLMConfig'])
+          end
+          unless params['ADPConfig'].nil?
+            @ADPConfig = VoiceConversationADPConfig.new
+            @ADPConfig.deserialize(params['ADPConfig'])
           end
           unless params['S2SConfig'].nil?
             @S2SConfig = VoiceConversationS2SConfig.new
@@ -9955,6 +9969,78 @@ module TencentCloud
           @VoiceId = params['VoiceId']
           @PreviewUrl = params['PreviewUrl']
           @RequestId = params['RequestId']
+        end
+      end
+
+      # 腾讯云智能体开发平台（ADP）对话端专用配置。
+      # 详见 https://cloud.tencent.com/document/product/1759/129202 。
+      class VoiceConversationADPConfig < TencentCloud::Common::AbstractModel
+        # @param AppKey: <p>ADP 应用密钥 AppKey。</p>
+        # @type AppKey: String
+        # @param Url: <p>ADP 对话端请求地址。</p>
+        # @type Url: String
+        # @param ModelName: <p>支持在对话的过程中传入指定模型， 同一个 ConversationId 下传入不同的模型名称可以保持上下文之间的关联。<br>空=跟随应用配置。</p>
+        # @type ModelName: String
+        # @param SystemRole: <p>角色指令（提示词）, 为空时使用应用配置默认设定，填写时取当前值。</p>
+        # @type SystemRole: String
+        # @param UserId: <p>用户 ID（外部输入，建议唯一，标识当前接入会话的用户，在应用中作为 API 参数 VisitorBizId 的值，可以在应用中被引用）。</p>
+        # @type UserId: String
+        # @param UserName: <p>用户名（外部输入，在应用中作为 API 参数 VisitorUserAccount 的值，可以在应用中被引用）。</p>
+        # @type UserName: String
+        # @param ConversationId: <p>会话 ID，用于标识一个会话（外部系统提供，建议不同的用户端会话传入不同的ConversationId，否则同一个应用下的不同用户的消息记录会串掉）。</p>
+        # @type ConversationId: String
+        # @param SearchNetwork: <p>是否开启联网搜索。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：打开联网搜索<br>disable：关闭联网搜索</p>
+        # @type SearchNetwork: String
+        # @param WorkflowStatus: <p>是否开启工作流。<br>取值范围：<br>空字符串：跟随应用配置（页面无配置工作流开关的入口，默认是开启）<br>enable：开启工作流<br>disable：关闭工作流</p>
+        # @type WorkflowStatus: String
+        # @param Stream: <p>是否开启流式传输。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：流式传输<br>disable：非流式传输</p>
+        # @type Stream: String
+        # @param StreamingThrottle: <p>流式回复频率控制：控制应用回包频率。该值表示应用每积攒多少字符向调用方回包一次，值越小回包越频繁（体验上越流畅，但流量开销也越大）。当不传值或者为 0 时以系统配置为准。<br>业务限制最大值1000，建议最大值100。<br>注意：<br>该设置项也不会加快大模型输出的时间，只是改变了向调用方回包的频率。因此如果设置很大，则会出现很长时间没有回包的现象。</p>
+        # @type StreamingThrottle: Integer
+        # @param EnableMultiIntent: <p>是否开启多意图。默认false。</p>
+        # @type EnableMultiIntent: Boolean
+        # @param CustomVariables: <p>自定义变量信息。<br>注意：<br>自定义变量对应的是应用配置中的 API 参数，如果应用配置中的参数名称是 API.xxx，在请求中的格式就是：&quot;xxx&quot;:&quot;value&quot;。</p>
+        # @type CustomVariables: Array
+
+        attr_accessor :AppKey, :Url, :ModelName, :SystemRole, :UserId, :UserName, :ConversationId, :SearchNetwork, :WorkflowStatus, :Stream, :StreamingThrottle, :EnableMultiIntent, :CustomVariables
+
+        def initialize(appkey=nil, url=nil, modelname=nil, systemrole=nil, userid=nil, username=nil, conversationid=nil, searchnetwork=nil, workflowstatus=nil, stream=nil, streamingthrottle=nil, enablemultiintent=nil, customvariables=nil)
+          @AppKey = appkey
+          @Url = url
+          @ModelName = modelname
+          @SystemRole = systemrole
+          @UserId = userid
+          @UserName = username
+          @ConversationId = conversationid
+          @SearchNetwork = searchnetwork
+          @WorkflowStatus = workflowstatus
+          @Stream = stream
+          @StreamingThrottle = streamingthrottle
+          @EnableMultiIntent = enablemultiintent
+          @CustomVariables = customvariables
+        end
+
+        def deserialize(params)
+          @AppKey = params['AppKey']
+          @Url = params['Url']
+          @ModelName = params['ModelName']
+          @SystemRole = params['SystemRole']
+          @UserId = params['UserId']
+          @UserName = params['UserName']
+          @ConversationId = params['ConversationId']
+          @SearchNetwork = params['SearchNetwork']
+          @WorkflowStatus = params['WorkflowStatus']
+          @Stream = params['Stream']
+          @StreamingThrottle = params['StreamingThrottle']
+          @EnableMultiIntent = params['EnableMultiIntent']
+          unless params['CustomVariables'].nil?
+            @CustomVariables = []
+            params['CustomVariables'].each do |i|
+              keyvalueitem_tmp = KeyValueItem.new
+              keyvalueitem_tmp.deserialize(i)
+              @CustomVariables << keyvalueitem_tmp
+            end
+          end
         end
       end
 

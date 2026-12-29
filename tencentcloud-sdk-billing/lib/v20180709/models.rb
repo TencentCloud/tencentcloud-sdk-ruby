@@ -25,15 +25,15 @@ module TencentCloud
         # @type ActionTypeName: String
         # @param RealTotalCostRatio: 费用所占百分比，两位小数
         # @type RealTotalCostRatio: String
-        # @param RealTotalCost: 优惠后总价
+        # @param RealTotalCost: <p>优惠后总价，单位：元</p>
         # @type RealTotalCost: String
-        # @param CashPayAmount: 现金账户支出：通过现金账户支付的金额
+        # @param CashPayAmount: <p>现金账户支出：通过现金账户支付的金额，单位：元</p>
         # @type CashPayAmount: String
-        # @param IncentivePayAmount: 赠送账户支出：使用赠送金支付的金额
+        # @param IncentivePayAmount: <p>赠送账户支出：使用赠送金支付的金额，单位：元</p>
         # @type IncentivePayAmount: String
-        # @param VoucherPayAmount: 优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额
+        # @param VoucherPayAmount: <p>优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额，单位：元</p>
         # @type VoucherPayAmount: String
-        # @param TransferPayAmount: 分成金账户支出：通过分成金账户支付的金额
+        # @param TransferPayAmount: <p>分成金账户支出：通过分成金账户支付的金额，单位：元</p>
         # @type TransferPayAmount: String
         # @param BillMonth: 账单月份，格式2019-08
         # @type BillMonth: String
@@ -84,7 +84,7 @@ module TencentCloud
         # @type AdjustNum: String
         # @param AdjustCompletionTime: 异常调整完成时间，格式：yyyy-MM-dd HH:mm:ss
         # @type AdjustCompletionTime: String
-        # @param AdjustAmount: 调整金额
+        # @param AdjustAmount: <p>调整金额</p><p>单位：元</p>
         # @type AdjustAmount: Float
 
         attr_accessor :PayerUin, :Month, :AdjustType, :AdjustNum, :AdjustCompletionTime, :AdjustAmount
@@ -114,7 +114,7 @@ module TencentCloud
         # @type BeginMonth: String
         # @param EndMonth: 结束月份
         # @type EndMonth: String
-        # @param RealTotalCost: 合计费用(折后总额)平均值
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)平均值</p>
         # @type RealTotalCost: String
 
         attr_accessor :BeginMonth, :EndMonth, :RealTotalCost
@@ -138,7 +138,7 @@ module TencentCloud
         # @type Month: String
         # @param Name: 账单月份展示名称
         # @type Name: String
-        # @param RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         # @type RealTotalCost: String
 
         attr_accessor :Month, :Name, :RealTotalCost
@@ -472,7 +472,7 @@ module TencentCloud
 
       # 分账账单月概览金额明细
       class AllocationMonthOverviewDetail < TencentCloud::Common::AbstractModel
-        # @param GatherCashPayAmount: 归集费用(现金)：基于归集规则直接归集到分账单元的现金
+        # @param GatherCashPayAmount: <p>归集现金支付金额，单位为元</p><p>归集费用(现金)：基于归集规则直接归集到分账单元的现金</p>
         # @type GatherCashPayAmount: String
         # @param GatherVoucherPayAmount: 归集费用(优惠券)：基于归集规则直接归集到分账单元的资源优惠券
         # @type GatherVoucherPayAmount: String
@@ -494,13 +494,13 @@ module TencentCloud
         # @type TotalVoucherPayAmount: String
         # @param TotalIncentivePayAmount: 合计费用(赠送金)：分账单元总费用，归集费用(赠送金) + 分摊费用(赠送金)
         # @type TotalIncentivePayAmount: String
-        # @param TotalTransferPayAmount: 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
+        # @param TotalTransferPayAmount: <p>转账支付总额，单位为元</p><p>合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)</p>
         # @type TotalTransferPayAmount: String
-        # @param GatherRealCost: 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+        # @param GatherRealCost: <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
         # @type GatherRealCost: String
-        # @param AllocateRealCost: 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+        # @param AllocateRealCost: <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
         # @type AllocateRealCost: String
-        # @param RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         # @type RealTotalCost: String
         # @param Ratio: 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
         # @type Ratio: String
@@ -581,19 +581,19 @@ module TencentCloud
         # @type AllocateIncentivePayAmount: String
         # @param AllocateTransferPayAmount: 分摊费用(分成金)：基于分摊规则分摊到分账单元的资源分成金
         # @type AllocateTransferPayAmount: String
-        # @param TotalCashPayAmount: 合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)
+        # @param TotalCashPayAmount: <p>现金支付总额，单位为元</p><p>合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)</p>
         # @type TotalCashPayAmount: String
-        # @param TotalVoucherPayAmount: 合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)
+        # @param TotalVoucherPayAmount: <p>代金券支付总额，单位为元</p><p>合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)</p>
         # @type TotalVoucherPayAmount: String
         # @param TotalIncentivePayAmount: 合计费用(赠送金)：分账单元总费用，归集费用(赠送金) + 分摊费用(赠送金)
         # @type TotalIncentivePayAmount: String
         # @param TotalTransferPayAmount: 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
         # @type TotalTransferPayAmount: String
-        # @param GatherRealCost: 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+        # @param GatherRealCost: <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
         # @type GatherRealCost: String
-        # @param AllocateRealCost: 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+        # @param AllocateRealCost: <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
         # @type AllocateRealCost: String
-        # @param RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         # @type RealTotalCost: String
         # @param Ratio: 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
         # @type Ratio: String
@@ -708,19 +708,19 @@ module TencentCloud
 
       # 分账账单概览金额汇总
       class AllocationOverviewTotal < TencentCloud::Common::AbstractModel
-        # @param RealTotalCost: 总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type RealTotalCost: String
-        # @param CashPayAmount: 现金： 现金费用合计
+        # @param CashPayAmount: <p>现金支付金额，单位为元</p><p>现金： 现金费用合计</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CashPayAmount: String
-        # @param IncentivePayAmount: 赠送金：赠送金费用合计
+        # @param IncentivePayAmount: <p>激励支付金额，单位为元</p><p>赠送金：赠送金费用合计</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type IncentivePayAmount: String
-        # @param VoucherPayAmount: 优惠券：优惠券费用合计
+        # @param VoucherPayAmount: <p>代金券支付金额，单位为元</p><p>优惠券：优惠券费用合计</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type VoucherPayAmount: String
-        # @param TransferPayAmount: 分成金：分成金费用合计
+        # @param TransferPayAmount: <p>分成金支付金额，单位为元</p><p>分成金：分成金费用合计</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TransferPayAmount: String
 
@@ -800,10 +800,7 @@ module TencentCloud
         # instanceType - 实例类型,
         # actionType - 交易类型
         # @type RuleKey: String
-        # @param Operator: 分账维度规则
-        # 枚举值：
-        # in - 是
-        # not in - 不是
+        # @param Operator: <p>操作符</p><p>分账维度规则<br>枚举值：<br>in - 是<br>not in - 不是</p>
         # @type Operator: String
         # @param RuleValue: 分账维度值，例如当RuleKey为businessCode时，["p_cbs","p_sqlserver"]表示产品一层是"p_cbs","p_sqlserver"的费用
         # @type RuleValue: Array
@@ -979,7 +976,7 @@ module TencentCloud
         # @type GatherRealCost: String
         # @param AllocateRealCost: 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
         # @type AllocateRealCost: String
-        # @param RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         # @type RealTotalCost: String
         # @param Ratio: 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
         # @type Ratio: String
@@ -994,11 +991,11 @@ module TencentCloud
         # @type BusinessCode: String
         # @param BusinessCodeName: 产品名称：用户所采购的各类云产品
         # @type BusinessCodeName: String
-        # @param TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        # @param TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         # @type TotalCost: String
-        # @param RICost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        # @param RICost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         # @type RICost: String
-        # @param SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        # @param SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         # @type SPCost: String
         # @param CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
         # @type CashPayAmount: String
@@ -1008,7 +1005,7 @@ module TencentCloud
         # @type IncentivePayAmount: String
         # @param TransferPayAmount: 分成账户支出(元)：通过分成金账户支付的金额
         # @type TransferPayAmount: String
-        # @param AllocationRealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        # @param AllocationRealTotalCost: <p>分摊后实际总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         # @type AllocationRealTotalCost: String
 
         attr_accessor :TreeNodeUniqKey, :TreeNodeUniqKeyName, :BillDate, :GatherCashPayAmount, :GatherVoucherPayAmount, :GatherIncentivePayAmount, :GatherTransferPayAmount, :AllocateCashPayAmount, :AllocateVoucherPayAmount, :AllocateIncentivePayAmount, :AllocateTransferPayAmount, :TotalCashPayAmount, :TotalVoucherPayAmount, :TotalIncentivePayAmount, :TotalTransferPayAmount, :GatherRealCost, :AllocateRealCost, :RealTotalCost, :Ratio, :Trend, :TrendType, :BusinessCode, :BusinessCodeName, :TotalCost, :RICost, :SPCost, :CashPayAmount, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :AllocationRealTotalCost
@@ -1139,13 +1136,13 @@ module TencentCloud
         # 1 - 归集
         # -1 - 未分配
         # @type AllocationType: Integer
-        # @param TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        # @param TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         # @type TotalCost: String
         # @param RiTimeSpan: 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
         # @type RiTimeSpan: String
-        # @param RiCost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        # @param RiCost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         # @type RiCost: String
-        # @param RealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         # @type RealTotalCost: String
         # @param CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
         # @type CashPayAmount: String
@@ -1173,7 +1170,7 @@ module TencentCloud
         # @type FeeBeginTime: String
         # @param FeeEndTime: 结束使用时间：产品服务结束使用时间
         # @type FeeEndTime: String
-        # @param SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        # @param SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         # @type SPCost: String
         # @param RegionType: 国内国际编码
         # @type RegionType: String
@@ -1205,7 +1202,7 @@ module TencentCloud
         # @type Discount: String
         # @param BlendedDiscount: 混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
         # @type BlendedDiscount: String
-        # @param PriceInfo: 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        # @param PriceInfo: <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         # @type PriceInfo: Array
         # @param Formula: 计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
         # @type Formula: String
@@ -1213,11 +1210,11 @@ module TencentCloud
         # @type FormulaUrl: String
         # @param ComponentConfig: 配置描述：资源配置规格信息
         # @type ComponentConfig: String
-        # @param SPDeduction: SPDeduction
+        # @param SPDeduction: <p>节省计划抵扣金额</p>
         # @type SPDeduction: String
         # @param SPDeductionRate: 节省计划抵扣率：节省计划可用余额额度范围内，节省计划对于此组件打的折扣率
         # @type SPDeductionRate: String
-        # @param AssociatedOrder: AssociatedOrder
+        # @param AssociatedOrder: <p>关联单据ID</p>
         # @type AssociatedOrder: String
         # @param DiscountObject: 当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
         # @type DiscountObject: String
@@ -1442,13 +1439,13 @@ module TencentCloud
         # 1 - 归集
         # -1 -  未分配
         # @type AllocationType: Integer
-        # @param TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        # @param TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         # @type TotalCost: String
         # @param RiTimeSpan: 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
         # @type RiTimeSpan: String
-        # @param RiCost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        # @param RiCost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         # @type RiCost: String
-        # @param RealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        # @param RealTotalCost: <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         # @type RealTotalCost: String
         # @param CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
         # @type CashPayAmount: String
@@ -1468,7 +1465,7 @@ module TencentCloud
         # @type FeeBeginTime: String
         # @param FeeEndTime: 结束使用时间：产品服务结束使用时间
         # @type FeeEndTime: String
-        # @param SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        # @param SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         # @type SPCost: String
         # @param RegionType: 国内国际编码
         # @type RegionType: String
@@ -1476,7 +1473,7 @@ module TencentCloud
         # @type RegionTypeName: String
         # @param ComponentConfig: 配置描述：对应资源下各组件名称及用量（如组件为用量累加型计费则为合计用量）
         # @type ComponentConfig: String
-        # @param SPDeduction: SPDeduction
+        # @param SPDeduction: <p>节省计划抵扣金额</p>
         # @type SPDeduction: String
         # @param BillMonth: 账单月
         # @type BillMonth: String
@@ -1627,7 +1624,7 @@ module TencentCloud
 
       # 当前归属单元信息
       class AllocationTreeNode < TencentCloud::Common::AbstractModel
-        # @param TreeNodeUniqKey: 分账单元唯一标识
+        # @param TreeNodeUniqKey: <p>分账单元唯一标识</p>
         # @type TreeNodeUniqKey: String
         # @param TreeNodeUniqKeyName: 分账单元名称
         # @type TreeNodeUniqKeyName: String
@@ -1833,9 +1830,9 @@ module TencentCloud
         # @type ProductCodes: String
         # @param ComponentCode: <p>组件类型代码</p>
         # @type ComponentCode: String
-        # @param ZoneIds: <p>可用区ID：资源所属可用区ID</p>
+        # @param ZoneIds: <p>可用区ID:资源所属可用区 ID</p><p>可通过控制台「地域与可用区」页面获取</p>
         # @type ZoneIds: String
-        # @param RegionIds: <p>地域ID:资源所属地域ID</p>
+        # @param RegionIds: <p>地域 ID:资源所属地域 ID</p><p>可通过查询接口DescribeBillDetail的RegionId字段获取或控制台「地域与可用区」页面获取</p>
         # @type RegionIds: String
         # @param ProjectIds: <p>项目ID:资源所属项目ID</p>
         # @type ProjectIds: String
@@ -2007,7 +2004,7 @@ module TencentCloud
       class AnalyseProjectDetail < TencentCloud::Common::AbstractModel
         # @param ProjectId: 项目id
         # @type ProjectId: String
-        # @param ProjectName: 默认项目
+        # @param ProjectName: <p>项目名称</p>
         # @type ProjectName: String
 
         attr_accessor :ProjectId, :ProjectName
@@ -3331,7 +3328,7 @@ module TencentCloud
       class BudgetExtend < TencentCloud::Common::AbstractModel
         # @param BudgetName: 预算名称
         # @type BudgetName: String
-        # @param BudgetQuota: 预算额度
+        # @param BudgetQuota: <p>预算额度，单位：元</p>
         # @type BudgetQuota: String
         # @param CycleType: DAY 天，MONTH 月度，QUARTER 季度 ，YEAR 年度
         # @type CycleType: String
@@ -3339,9 +3336,9 @@ module TencentCloud
         # @type BillType: String
         # @param FeeType: COST 原价，REAL_COST 实际费用，CASH 现金，INCENTIVE 赠送金，VOUCHER 代金券，TRANSFER 分成金，TAX 税，AMOUNT_BEFORE_TAX 现金支付(税前)
         # @type FeeType: String
-        # @param PeriodBegin: 有效期起始时间 2025-01-01
+        # @param PeriodBegin: <p>有效期起始时间</p><p>周期为天时格式为 2025-01-01；周期为月时格式为 2025-01</p>
         # @type PeriodBegin: String
-        # @param PeriodEnd: 有效期结束时间  2025-12-01
+        # @param PeriodEnd: <p>有效期结束时间</p><p>周期为天时格式为 2025-12-01；周期为月时格式为 2025-12</p>
         # @type PeriodEnd: String
         # @param Dimensions: COST，USAGE，RI，SP
         # @type Dimensions: String
@@ -3378,13 +3375,13 @@ module TencentCloud
         # FORECAST_HAS_DATA(设置了预测,且有预测数据)
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type HasForecast: String
-        # @param ForecastCost: 预测费用
+        # @param ForecastCost: <p>预测费用，单位：元</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ForecastCost: String
         # @param ForecastProgress: 预测进度
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type ForecastProgress: String
-        # @param RealCost: 实际费用
+        # @param RealCost: <p>实际费用，单位：元</p>
         # @type RealCost: String
         # @param BudgetSendInfoForm: 自定义发送
         # @type BudgetSendInfoForm: Array
@@ -3649,7 +3646,7 @@ module TencentCloud
         # @param Orders: 排序字段信息，允许前端传入的时候，注意 SQL 注入问题，可以使用 SqlInjectionUtils.check(...) 检查文本
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Orders: Array
-        # @param CountId: xml 自定义 count 查询的 statementId 也可以不用指定在分页 statementId 后面加上 _mpCount 例如分页 selectPageById 指定 count 的查询 statementId 设置为 selectPageById_mpCount 即可默认找到该 SQL 执行
+        # @param CountId: <p>分页查询计数标识</p><p>用于预算提醒历史列表分页统计总记录数，由分页组件自动生成，业务侧无需传入</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type CountId: String
         # @param Size: 分页大小
@@ -3763,11 +3760,7 @@ module TencentCloud
 
       # 预算提醒
       class BudgetSendInfoDto < TencentCloud::Common::AbstractModel
-        # @param WeekDays: 通知周期,逗号隔开。
-        # 枚举值:
-        # 周一:1,
-        # 周二:2,
-        # 周天:7
+        # @param WeekDays: <p>通知周期，使用数字表示星期几（1-7），多个用逗号隔开</p><p>枚举值：</p><ul><li>1： 周一</li><li>2： 周二</li><li>3： 周三</li><li>4： 周四</li><li>5： 周五</li><li>6： 周六</li><li>7： 周日</li></ul>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type WeekDays: Array
         # @param ReceiverType: 接收类型。
@@ -3797,7 +3790,7 @@ module TencentCloud
         # @param StartTime: 发送开始窗口HH:mm:ss
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type StartTime: String
-        # @param Id: id
+        # @param Id: <p>预算提醒配置记录 ID（唯一标识）</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Id: String
         # @param ReceiverIds: 用户id,用户组id
@@ -3836,7 +3829,7 @@ module TencentCloud
         # @type WarnType: String
         # @param CalType: PERCENTAGE 预算金额的百分比，ABS 固定值
         # @type CalType: String
-        # @param ThresholdValue: 阈值（大于等于0）
+        # @param ThresholdValue: <p>阈值（大于等于0），CalType 为 PERCENTAGE 时为百分比，CalType 为 ABS 时单位为元</p>
         # @type ThresholdValue: String
 
         attr_accessor :WarnType, :CalType, :ThresholdValue
@@ -4277,21 +4270,21 @@ module TencentCloud
         # @type RegionId: String
         # @param RegionName: <p>地域名称</p>
         # @type RegionName: String
-        # @param RealTotalCost: <p>折后总价</p>
+        # @param RealTotalCost: <p>折后总价，单位：元</p>
         # @type RealTotalCost: String
         # @param Trend: <p>趋势</p>
         # @type Trend: :class:`Tencentcloud::Billing.v20180709.models.ConsumptionSummaryTrend`
         # @param Business: <p>产品消费详情</p>
         # @type Business: Array
-        # @param CashPayAmount: <p>现金</p>
+        # @param CashPayAmount: <p>现金，单位：元</p>
         # @type CashPayAmount: String
-        # @param VoucherPayAmount: <p>代金券</p>
+        # @param VoucherPayAmount: <p>代金券，单位：元</p>
         # @type VoucherPayAmount: String
-        # @param IncentivePayAmount: <p>赠送金</p>
+        # @param IncentivePayAmount: <p>赠送金，单位：元</p>
         # @type IncentivePayAmount: String
-        # @param TransferPayAmount: <p>分成金</p>
+        # @param TransferPayAmount: <p>分成金，单位：元</p>
         # @type TransferPayAmount: String
-        # @param LeftRealTotalCost: <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+        # @param LeftRealTotalCost: <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
         # @type LeftRealTotalCost: String
 
         attr_accessor :RegionId, :RegionName, :RealTotalCost, :Trend, :Business, :CashPayAmount, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :LeftRealTotalCost
@@ -4395,9 +4388,9 @@ module TencentCloud
         # @type ResourceId: String
         # @param ResourceName: <p>资源名称</p>
         # @type ResourceName: String
-        # @param RealTotalCost: <p>折后总价</p>
+        # @param RealTotalCost: <p>折后总价，单位：元</p>
         # @type RealTotalCost: String
-        # @param CashPayAmount: <p>现金花费</p>
+        # @param CashPayAmount: <p>现金花费，单位：元</p>
         # @type CashPayAmount: String
         # @param ProjectId: <p>项目ID</p>
         # @type ProjectId: String
@@ -4417,7 +4410,7 @@ module TencentCloud
         # @type BusinessCodeName: String
         # @param ConsumptionTypeName: <p>消耗类型</p>
         # @type ConsumptionTypeName: String
-        # @param RealCost: <p>折前价</p>
+        # @param RealCost: <p>折前价，单位：元</p>
         # @type RealCost: String
         # @param FeeBeginTime: <p>费用起始时间</p>
         # @type FeeBeginTime: String
@@ -4425,15 +4418,15 @@ module TencentCloud
         # @type FeeEndTime: String
         # @param DayDiff: <p>天数</p>
         # @type DayDiff: String
-        # @param DailyTotalCost: <p>每日消耗</p>
+        # @param DailyTotalCost: <p>每日消耗，单位：元</p>
         # @type DailyTotalCost: String
         # @param OrderId: <p>订单号</p>
         # @type OrderId: String
-        # @param VoucherPayAmount: <p>代金券</p>
+        # @param VoucherPayAmount: <p>代金券，单位：元</p>
         # @type VoucherPayAmount: String
-        # @param IncentivePayAmount: <p>赠送金</p>
+        # @param IncentivePayAmount: <p>赠送金，单位：元</p>
         # @type IncentivePayAmount: String
-        # @param TransferPayAmount: <p>分成金</p>
+        # @param TransferPayAmount: <p>分成金，单位：元</p>
         # @type TransferPayAmount: String
         # @param PayerUin: <p>支付者UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
         # @type PayerUin: String
@@ -4471,7 +4464,7 @@ module TencentCloud
         # @type ComponentConfig: String
         # @param Tags: <p>标签信息</p>
         # @type Tags: String
-        # @param LeftRealTotalCost: <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+        # @param LeftRealTotalCost: <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
         # @type LeftRealTotalCost: String
 
         attr_accessor :ResourceId, :ResourceName, :RealTotalCost, :CashPayAmount, :ProjectId, :ProjectName, :RegionId, :RegionName, :PayMode, :PayModeName, :BusinessCode, :BusinessCodeName, :ConsumptionTypeName, :RealCost, :FeeBeginTime, :FeeEndTime, :DayDiff, :DailyTotalCost, :OrderId, :VoucherPayAmount, :IncentivePayAmount, :TransferPayAmount, :PayerUin, :OwnerUin, :OperateUin, :ProductCode, :ProductCodeName, :RegionType, :RegionTypeName, :Extend1, :Extend2, :Extend3, :Extend4, :Extend5, :InstanceType, :InstanceTypeName, :PayTime, :ZoneName, :ComponentConfig, :Tags, :LeftRealTotalCost
@@ -4567,7 +4560,7 @@ module TencentCloud
 
       # 消耗汇总详情
       class ConsumptionSummaryTotal < TencentCloud::Common::AbstractModel
-        # @param RealTotalCost: 折后总价
+        # @param RealTotalCost: <p>折后总价，单位：元</p>
         # @type RealTotalCost: String
 
         attr_accessor :RealTotalCost
@@ -4585,7 +4578,7 @@ module TencentCloud
       class ConsumptionSummaryTrend < TencentCloud::Common::AbstractModel
         # @param Type: 趋势类型，upward上升/downward下降/none无
         # @type Type: String
-        # @param Value: 趋势值，Type为none是该字段值为null
+        # @param Value: <p>环比变化率，单位：%（百分比），取绝对值并保留两位小数</p><p>趋势值，Type为none时该字段值为null</p>
         # @type Value: String
 
         attr_accessor :Type, :Value
@@ -4655,17 +4648,17 @@ module TencentCloud
         # @type UsedAmount: String
         # @param UsedAmountUnit: <p>用量单位</p>
         # @type UsedAmountUnit: String
-        # @param Cost: <p>原价</p>
+        # @param Cost: <p>原价，单位：元</p>
         # @type Cost: String
         # @param Discount: <p>折扣</p>
         # @type Discount: String
-        # @param RealCost: <p>折后价</p>
+        # @param RealCost: <p>折后价，单位：元</p>
         # @type RealCost: String
-        # @param VoucherPayAmount: <p>代金券支付金额</p>
+        # @param VoucherPayAmount: <p>代金券支付金额，单位：元</p>
         # @type VoucherPayAmount: String
-        # @param CashPayAmount: <p>现金支付金额</p>
+        # @param CashPayAmount: <p>现金支付金额，单位：元</p>
         # @type CashPayAmount: String
-        # @param IncentivePayAmount: <p>赠送金支付金额</p>
+        # @param IncentivePayAmount: <p>赠送金支付金额，单位：元</p>
         # @type IncentivePayAmount: String
         # @param ComponentCode: <p>组件类型code</p>
         # @type ComponentCode: String
@@ -5025,7 +5018,7 @@ module TencentCloud
       class CreateBudgetResponse < TencentCloud::Common::AbstractModel
         # @param Data: 创建预算返回信息
         # @type Data: :class:`Tencentcloud::Billing.v20180709.models.BudgetInfoApiResponse`
-        # @param Message: create success
+        # @param Message: <p>创建预算结果信息提示</p><p>创建成功时返回 create success；创建失败时返回对应错误信息</p>
         # @type Message: String
         # @param Code: 返回码
         # @type Code: Integer
@@ -6669,9 +6662,9 @@ module TencentCloud
         # @type ActionTypes: Array
         # @param ProductCodes: <p>子产品编码，用作筛选</p>
         # @type ProductCodes: Array
-        # @param RegionIds: <p>地域ID，用作筛选</p>
+        # @param RegionIds: <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         # @type RegionIds: Array
-        # @param ZoneIds: <p>可用区ID，用作筛选</p>
+        # @param ZoneIds: <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         # @type ZoneIds: Array
         # @param InstanceTypes: <p>实例类型编码，用作筛选</p>
         # @type InstanceTypes: Array
@@ -6811,9 +6804,9 @@ module TencentCloud
         # @type ActionTypes: Array
         # @param ProductCodes: <p>子产品编码，用作筛选</p>
         # @type ProductCodes: Array
-        # @param RegionIds: <p>地域ID，用作筛选</p>
+        # @param RegionIds: <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         # @type RegionIds: Array
-        # @param ZoneIds: <p>可用区ID，用作筛选</p>
+        # @param ZoneIds: <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         # @type ZoneIds: Array
         # @param InstanceTypes: <p>实例类型编码，用作筛选</p>
         # @type InstanceTypes: Array
@@ -8403,13 +8396,13 @@ module TencentCloud
         # @type ProductCode: String
         # @param PayMode: <p>付费模式 prePay/postPay</p>
         # @type PayMode: String
-        # @param ResourceId: <p>查询指定资源信息</p>
+        # @param ResourceId: <p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41006">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>
         # @type ResourceId: String
         # @param BusinessCode: <p>产品名称代码</p>
         # @type BusinessCode: String
         # @param ProjectId: <p>项目ID:资源所属项目ID</p>
         # @type ProjectId: String
-        # @param RegionId: <p>地域ID</p>
+        # @param RegionId: <p>地域ID</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41007">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>
         # @type RegionId: String
 
         attr_accessor :Limit, :Offset, :BeginTime, :EndTime, :NeedRecordNum, :Month, :ProductCode, :PayMode, :ResourceId, :BusinessCode, :ProjectId, :RegionId
@@ -8930,9 +8923,9 @@ module TencentCloud
 
       # DescribeCostSummaryByTag请求参数结构体
       class DescribeCostSummaryByTagRequest < TencentCloud::Common::AbstractModel
-        # @param BeginTime: 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+        # @param BeginTime: <p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
         # @type BeginTime: String
-        # @param EndTime: 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+        # @param EndTime: <p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
         # @type EndTime: String
         # @param TagKey: 分账标签键，用户自定义
         # @type TagKey: String
@@ -9156,7 +9149,7 @@ module TencentCloud
         # @type DeductValue: Float
         # @param RemainValue: 抵扣余量
         # @type RemainValue: Float
-        # @param SdkAppId: sdkAppId
+        # @param SdkAppId: <p>应用/资源实例 ID</p>
         # @type SdkAppId: String
         # @param AttrStr: 其他信息
         # @type AttrStr: Array
@@ -9875,7 +9868,7 @@ module TencentCloud
         # @type Limit: Integer
         # @param Offset: <p>第多少页，默认是1</p>
         # @type Offset: Integer
-        # @param Status: <p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>
+        # @param Status: <p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>
         # @type Status: String
         # @param VoucherId: <p>代金券id</p>
         # @type VoucherId: String
@@ -10103,7 +10096,7 @@ module TencentCloud
       class DetailSet < TencentCloud::Common::AbstractModel
         # @param Domain: 域名
         # @type Domain: String
-        # @param DetailPoints: 使用数据明细
+        # @param DetailPoints: <p>使用数据明细</p>
         # @type DetailPoints: Array
         # @param InstanceID: 实例ID
         # @type InstanceID: String
@@ -10166,7 +10159,7 @@ module TencentCloud
         # @type OwnerUin: String
         # @param OperateUin: 操作者UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的 ID 或者角色 ID ）
         # @type OperateUin: String
-        # @param Tags: 标签信息
+        # @param Tags: <p>标签信息</p>
         # @type Tags: Array
         # @param BusinessCode: 产品编码
         # @type BusinessCode: String
@@ -10178,7 +10171,7 @@ module TencentCloud
         # @type RegionId: String
         # @param ProjectId: 项目ID
         # @type ProjectId: Integer
-        # @param PriceInfo: 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        # @param PriceInfo: <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         # @type PriceInfo: Array
         # @param AssociatedOrder: 关联交易单据ID：和本笔交易关联单据 ID，如，冲销订单，记录原订单、重结订单，退费单记录对应的原购买订单号
         # @type AssociatedOrder: :class:`Tencentcloud::Billing.v20180709.models.BillDetailAssociatedOrder`
@@ -10710,9 +10703,7 @@ module TencentCloud
         # @type PeriodEnd: String
         # @param PlanType: FIX 固定值，CYCLE 不同值
         # @type PlanType: String
-        # @param BudgetQuota: 预算值额度
-        # 预算计划类型固定预算时设为定值；
-        # 预算计划类型为CYCLE(计划预算)时传[{"dateDesc":"2025-07","quota":"1000"},{"dateDesc":"2025-08","quota":"2000"}]；
+        # @param BudgetQuota: <p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>
         # @type BudgetQuota: String
         # @param BillType: BILL  系统账单，CONSUMPTION  消耗账单
         # @type BillType: String
@@ -10783,7 +10774,7 @@ module TencentCloud
       class ModifyBudgetResponse < TencentCloud::Common::AbstractModel
         # @param Data: 更新预算返回信息
         # @type Data: :class:`Tencentcloud::Billing.v20180709.models.BudgetInfoApiResponse`
-        # @param Message: update success
+        # @param Message: <p>更新预算结果信息提示</p><p>成功时返回 update success</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type Message: String
         # @param Code: 返回码
@@ -11552,10 +11543,10 @@ module TencentCloud
 
       # 预算管理自定义费用范围，tag 参数
       class TagsForm < TencentCloud::Common::AbstractModel
-        # @param TagKey: key
+        # @param TagKey: <p>分账标签键</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TagKey: String
-        # @param TagValue: value
+        # @param TagValue: <p>分账标签值列表</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type TagValue: Array
 
@@ -11574,13 +11565,13 @@ module TencentCloud
 
       # 临时额度详情
       class UinTempAmountModel < TencentCloud::Common::AbstractModel
-        # @param Uin: 用户uin
+        # @param Uin: <p>用户uin</p>
         # @type Uin: String
-        # @param TempAmount: 临时额度
+        # @param TempAmount: <p>临时额度</p><p>单位：分</p>
         # @type TempAmount: Float
-        # @param StartTime: 开始时间
+        # @param StartTime: <p>开始时间</p>
         # @type StartTime: String
-        # @param EndTime: 结束时间
+        # @param EndTime: <p>结束时间</p>
         # @type EndTime: String
 
         attr_accessor :Uin, :TempAmount, :StartTime, :EndTime

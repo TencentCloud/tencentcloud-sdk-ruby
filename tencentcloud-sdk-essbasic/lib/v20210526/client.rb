@@ -1863,6 +1863,35 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。
+
+        # 注意事项：
+        # - 使用此接口生成链接，需要贵企业先开通 <font color="red">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。
+        # - OrganizationOpenIds中的企业需要在**同一个应用**下。
+        # - 一次最多可以对**50**个企业设置pin码。
+
+        # @param request: Request instance for CreateBatchSignPinsUrl.
+        # @type request: :class:`Tencentcloud::essbasic::V20210526::CreateBatchSignPinsUrlRequest`
+        # @rtype: :class:`Tencentcloud::essbasic::V20210526::CreateBatchSignPinsUrlResponse`
+        def CreateBatchSignPinsUrl(request)
+          body = send_request('CreateBatchSignPinsUrl', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateBatchSignPinsUrlResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 提交申请出证报告任务并返回报告ID。
 
         # 出证报告的示例样式可以参考 [出证报告.PDF](https://qcloudimg.tencent-cloud.cn/raw/a55214fcddaebbd1582cc9c57cc6cf1b.pdf)

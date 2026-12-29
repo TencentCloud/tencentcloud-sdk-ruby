@@ -5240,6 +5240,168 @@ module TencentCloud
         end
       end
 
+      # CreateManagedEditingLive请求参数结构体
+      class CreateManagedEditingLiveRequest < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param ImageUrl: <p>各种编辑场景的参考图</p>
+        # @type ImageUrl: String
+        # @param EditingType: <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
+        # @type EditingType: String
+        # @param RtmpUrls: <p>编辑后的结果转推的目的地址</p><p>可以为空，最多支持五个</p>
+        # @type RtmpUrls: Array
+        # @param Model: <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+        # @type Model: String
+        # @param Prompt: <p>待编辑的内容提示词</p><p>仅V-avatar-s3支持</p>
+        # @type Prompt: String
+        # @param Images: <p>编辑所需要的源图片</p><p>仅V-avatar-s3使用</p>
+        # @type Images: Array
+        # @param Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+        # @type Enhance: Boolean
+        # @param Resolution: <p>生成编辑视频的分辨率</p><p>枚举值：</p><ul><li>540p： 仅V-avatar-s2支持</li><li>720p： V-avatar-s2/s3均支持</li><li>1080p： V-avatar-s2/s3均支持</li></ul>
+        # @type Resolution: String
+
+        attr_accessor :ChannelId, :ImageUrl, :EditingType, :RtmpUrls, :Model, :Prompt, :Images, :Enhance, :Resolution
+
+        def initialize(channelid=nil, imageurl=nil, editingtype=nil, rtmpurls=nil, model=nil, prompt=nil, images=nil, enhance=nil, resolution=nil)
+          @ChannelId = channelid
+          @ImageUrl = imageurl
+          @EditingType = editingtype
+          @RtmpUrls = rtmpurls
+          @Model = model
+          @Prompt = prompt
+          @Images = images
+          @Enhance = enhance
+          @Resolution = resolution
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @ImageUrl = params['ImageUrl']
+          @EditingType = params['EditingType']
+          @RtmpUrls = params['RtmpUrls']
+          @Model = params['Model']
+          @Prompt = params['Prompt']
+          @Images = params['Images']
+          @Enhance = params['Enhance']
+          @Resolution = params['Resolution']
+        end
+      end
+
+      # CreateManagedEditingLive返回参数结构体
+      class CreateManagedEditingLiveResponse < TencentCloud::Common::AbstractModel
+        # @param LiveId: <p>实时编辑会话ID</p>
+        # @type LiveId: String
+        # @param Status: <p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+        # @type Status: String
+        # @param ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param Model: <p>当前使用的模型</p>
+        # @type Model: String
+        # @param Rtc: <p>返回的托管rtc房间信息</p>
+        # @type Rtc: :class:`Tencentcloud::Live.v20180801.models.LiveAvatarRtcInfo`
+        # @param RenderUid: <p>渲染端进入RTC 房间时用的用户 ID</p><p>编辑好的视频就是用这个身份发布出来的。要看编辑结果，订阅这个用户的流就行。</p>
+        # @type RenderUid: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :LiveId, :Status, :ChannelId, :Model, :Rtc, :RenderUid, :RequestId
+
+        def initialize(liveid=nil, status=nil, channelid=nil, model=nil, rtc=nil, renderuid=nil, requestid=nil)
+          @LiveId = liveid
+          @Status = status
+          @ChannelId = channelid
+          @Model = model
+          @Rtc = rtc
+          @RenderUid = renderuid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @LiveId = params['LiveId']
+          @Status = params['Status']
+          @ChannelId = params['ChannelId']
+          @Model = params['Model']
+          unless params['Rtc'].nil?
+            @Rtc = LiveAvatarRtcInfo.new
+            @Rtc.deserialize(params['Rtc'])
+          end
+          @RenderUid = params['RenderUid']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateManagedRealtimeSession请求参数结构体
+      class CreateManagedRealtimeSessionRequest < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param ImageUrl: <p>各种编辑场景的参考图</p>
+        # @type ImageUrl: String
+        # @param Persona: <p>数字人的人设</p><p>只指导数字人表现，最多 5 万字</p>
+        # @type Persona: String
+        # @param IdleMotionEnabled: <p>待机动作：不传则沿用平台默认</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul><p>默认值：true</p>
+        # @type IdleMotionEnabled: String
+        # @param Resolution: <p>输出的分辨率</p><p>枚举值：</p><ul><li>720p： 默认</li><li>1080p： 1080p</li></ul>
+        # @type Resolution: String
+        # @param RtmpUrls: <p>实时会话视频转推的目的地址</p><p>可以为空，最多支持五个</p>
+        # @type RtmpUrls: Array
+
+        attr_accessor :ChannelId, :ImageUrl, :Persona, :IdleMotionEnabled, :Resolution, :RtmpUrls
+
+        def initialize(channelid=nil, imageurl=nil, persona=nil, idlemotionenabled=nil, resolution=nil, rtmpurls=nil)
+          @ChannelId = channelid
+          @ImageUrl = imageurl
+          @Persona = persona
+          @IdleMotionEnabled = idlemotionenabled
+          @Resolution = resolution
+          @RtmpUrls = rtmpurls
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @ImageUrl = params['ImageUrl']
+          @Persona = params['Persona']
+          @IdleMotionEnabled = params['IdleMotionEnabled']
+          @Resolution = params['Resolution']
+          @RtmpUrls = params['RtmpUrls']
+        end
+      end
+
+      # CreateManagedRealtimeSession返回参数结构体
+      class CreateManagedRealtimeSessionResponse < TencentCloud::Common::AbstractModel
+        # @param LiveId: <p>实时会话ID</p>
+        # @type LiveId: String
+        # @param Status: <p>实时会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+        # @type Status: String
+        # @param ChannelId: <p>频道ID，这里是实时会话的频道ID</p>
+        # @type ChannelId: String
+        # @param Rtc: <p>返回的托管rtc房间信息</p>
+        # @type Rtc: :class:`Tencentcloud::Live.v20180801.models.LiveAvatarRtcInfo`
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :LiveId, :Status, :ChannelId, :Rtc, :RequestId
+
+        def initialize(liveid=nil, status=nil, channelid=nil, rtc=nil, requestid=nil)
+          @LiveId = liveid
+          @Status = status
+          @ChannelId = channelid
+          @Rtc = rtc
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @LiveId = params['LiveId']
+          @Status = params['Status']
+          @ChannelId = params['ChannelId']
+          unless params['Rtc'].nil?
+            @Rtc = LiveAvatarRtcInfo.new
+            @Rtc.deserialize(params['Rtc'])
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # CreatePullStreamConfig请求参数结构体
       class CreatePullStreamConfigRequest < TencentCloud::Common::AbstractModel
         # @param FromUrl: 源 Url ，用于拉流的地址。目前可支持直播流及点播文件。
@@ -7748,6 +7910,82 @@ module TencentCloud
           @StartTime = params['StartTime']
           @EndTime = params['EndTime']
           @TraceId = params['TraceId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAvatarEditingSwitchResult请求参数结构体
+      class DescribeAvatarEditingSwitchResultRequest < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param SwitchId: <p>编辑ID</p><p>调用SwitchAvatarEditingScene接口返回的ID</p>
+        # @type SwitchId: String
+
+        attr_accessor :ChannelId, :SwitchId
+
+        def initialize(channelid=nil, switchid=nil)
+          @ChannelId = channelid
+          @SwitchId = switchid
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @SwitchId = params['SwitchId']
+        end
+      end
+
+      # DescribeAvatarEditingSwitchResult返回参数结构体
+      class DescribeAvatarEditingSwitchResultResponse < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param LiveId: <p>实时编辑会话ID</p>
+        # @type LiveId: String
+        # @param Status: <p>实时会话流的状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+        # @type Status: String
+        # @param Code: <p>业务失败码</p><p>为空，表示成功</p>
+        # @type Code: String
+        # @param Message: <p>失败原因</p><p>成功时为空</p>
+        # @type Message: String
+        # @param SeqId: <p>该连接上发出的信令ID</p>
+        # @type SeqId: String
+        # @param ConnId: <p>该连接版本号</p>
+        # @type ConnId: String
+        # @param SubmitTime: <p>提交时间</p>
+        # @type SubmitTime: String
+        # @param FinishTime: <p>任务完成的时间</p>
+        # @type FinishTime: String
+        # @param SwitchId: <p>生成的编辑 ID</p>
+        # @type SwitchId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ChannelId, :LiveId, :Status, :Code, :Message, :SeqId, :ConnId, :SubmitTime, :FinishTime, :SwitchId, :RequestId
+
+        def initialize(channelid=nil, liveid=nil, status=nil, code=nil, message=nil, seqid=nil, connid=nil, submittime=nil, finishtime=nil, switchid=nil, requestid=nil)
+          @ChannelId = channelid
+          @LiveId = liveid
+          @Status = status
+          @Code = code
+          @Message = message
+          @SeqId = seqid
+          @ConnId = connid
+          @SubmitTime = submittime
+          @FinishTime = finishtime
+          @SwitchId = switchid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @LiveId = params['LiveId']
+          @Status = params['Status']
+          @Code = params['Code']
+          @Message = params['Message']
+          @SeqId = params['SeqId']
+          @ConnId = params['ConnId']
+          @SubmitTime = params['SubmitTime']
+          @FinishTime = params['FinishTime']
+          @SwitchId = params['SwitchId']
           @RequestId = params['RequestId']
         end
       end
@@ -14633,6 +14871,50 @@ module TencentCloud
         end
       end
 
+      # EnhanceAvatarEditingPrompt请求参数结构体
+      class EnhanceAvatarEditingPromptRequest < TencentCloud::Common::AbstractModel
+        # @param ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        # @type ChannelId: String
+        # @param Prompt: <p>用户写的原始、口语化的编辑要求（自然语言），不是增强后的结果</p>
+        # @type Prompt: String
+        # @param ImageUrls: <p>需要提示词增强的图片</p><p>最大只能支持两张</p>
+        # @type ImageUrls: Array
+
+        attr_accessor :ChannelId, :Prompt, :ImageUrls
+
+        def initialize(channelid=nil, prompt=nil, imageurls=nil)
+          @ChannelId = channelid
+          @Prompt = prompt
+          @ImageUrls = imageurls
+        end
+
+        def deserialize(params)
+          @ChannelId = params['ChannelId']
+          @Prompt = params['Prompt']
+          @ImageUrls = params['ImageUrls']
+        end
+      end
+
+      # EnhanceAvatarEditingPrompt返回参数结构体
+      class EnhanceAvatarEditingPromptResponse < TencentCloud::Common::AbstractModel
+        # @param Prompt: <p>平台做一次同步「改写/扩写」，产出一段可直接用于实时编辑的完整指令。</p><p>使用该提示词，创建以及切换都不再需要提示词增强，Enhance可以置为false</p>
+        # @type Prompt: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Prompt, :RequestId
+
+        def initialize(prompt=nil, requestid=nil)
+          @Prompt = prompt
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Prompt = params['Prompt']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # flv格式特殊配置
       class FlvSpecialParam < TencentCloud::Common::AbstractModel
         # @param UploadInRecording: 是否开启边录边传，仅flv格式有效。
@@ -15247,6 +15529,42 @@ module TencentCloud
           @ImageId = params['ImageId']
           @Kind = params['Kind']
           @UserText = params['UserText']
+        end
+      end
+
+      # 实时数字人RTC信息
+      class LiveAvatarRtcInfo < TencentCloud::Common::AbstractModel
+        # @param Provider: <p>RTC供应商</p><p>trtc / artc / agora / volcengine</p>
+        # @type Provider: String
+        # @param AppId: <p>RTC 应用 ID</p>
+        # @type AppId: String
+        # @param ChannelId: <p>RTC 频道 ID（房间号）</p>
+        # @type ChannelId: String
+        # @param UserId: <p>结果流用户 ID</p>
+        # @type UserId: String
+        # @param Token: <p>与 user_id 匹配的鉴权凭证</p>
+        # @type Token: String
+        # @param TokenExpireAt: <p>秒级 Unix 过期时间</p>
+        # @type TokenExpireAt: String
+
+        attr_accessor :Provider, :AppId, :ChannelId, :UserId, :Token, :TokenExpireAt
+
+        def initialize(provider=nil, appid=nil, channelid=nil, userid=nil, token=nil, tokenexpireat=nil)
+          @Provider = provider
+          @AppId = appid
+          @ChannelId = channelid
+          @UserId = userid
+          @Token = token
+          @TokenExpireAt = tokenexpireat
+        end
+
+        def deserialize(params)
+          @Provider = params['Provider']
+          @AppId = params['AppId']
+          @ChannelId = params['ChannelId']
+          @UserId = params['UserId']
+          @Token = params['Token']
+          @TokenExpireAt = params['TokenExpireAt']
         end
       end
 
