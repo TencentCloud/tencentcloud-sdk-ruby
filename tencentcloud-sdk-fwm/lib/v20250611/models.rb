@@ -286,6 +286,178 @@ module TencentCloud
         end
       end
 
+      # 引用了某共享模板的规则组信息
+      class AclRuleGroupRef < TencentCloud::Common::AbstractModel
+        # @param GroupId: <p>规则组Id</p>
+        # @type GroupId: String
+        # @param GroupName: <p>规则组名称</p>
+        # @type GroupName: String
+        # @param Product: <p>所属产品</p>
+        # @type Product: String
+
+        attr_accessor :GroupId, :GroupName, :Product
+
+        def initialize(groupid=nil, groupname=nil, product=nil)
+          @GroupId = groupid
+          @GroupName = groupname
+          @Product = product
+        end
+
+        def deserialize(params)
+          @GroupId = params['GroupId']
+          @GroupName = params['GroupName']
+          @Product = params['Product']
+        end
+      end
+
+      # 引用了某共享模板的单条规则信息
+      class AclRuleRef < TencentCloud::Common::AbstractModel
+        # @param RuleId: <p>规则Id</p>
+        # @type RuleId: String
+        # @param GroupId: <p>规则组Id</p>
+        # @type GroupId: String
+        # @param GroupName: <p>规则组名称</p>
+        # @type GroupName: String
+        # @param Product: <p>所属产品</p>
+        # @type Product: String
+        # @param Description: <p>规则描述</p>
+        # @type Description: String
+
+        attr_accessor :RuleId, :GroupId, :GroupName, :Product, :Description
+
+        def initialize(ruleid=nil, groupid=nil, groupname=nil, product=nil, description=nil)
+          @RuleId = ruleid
+          @GroupId = groupid
+          @GroupName = groupname
+          @Product = product
+          @Description = description
+        end
+
+        def deserialize(params)
+          @RuleId = params['RuleId']
+          @GroupId = params['GroupId']
+          @GroupName = params['GroupName']
+          @Product = params['Product']
+          @Description = params['Description']
+        end
+      end
+
+      # 共享地址模板信息，用于列表页返回单条模板
+      class AclTemplateInfo < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板Id</p>
+        # @type TemplateId: String
+        # @param TemplateType: <p>模板类型</p><p>枚举值：</p><ul><li>1： IP模板</li><li>5： 域名模板</li><li>6： 端口模板</li></ul>
+        # @type TemplateType: Integer
+        # @param Scope: <p>可使用范围: 1-边界防火墙, 2-企业安全组</p>
+        # @type Scope: Integer
+        # @param TemplateName: <p>模板名称</p>
+        # @type TemplateName: String
+        # @param TemplateContent: <p>模板内容</p>
+        # @type TemplateContent: String
+        # @param Replicas: <p>模板副本列表</p>
+        # @type Replicas: Array
+        # @param ProtocolType: <p>协议类型(端口模板专用): TCP/UDP/ANY</p>
+        # @type ProtocolType: String
+        # @param IpVersion: <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6</p>
+        # @type IpVersion: Integer
+        # @param TemplateDesc: <p>模板描述</p>
+        # @type TemplateDesc: String
+        # @param ItemCount: <p>模板条目数量</p>
+        # @type ItemCount: Integer
+        # @param RelatedRules: <p>关联规则</p>
+        # @type RelatedRules: Array
+        # @param RelatedRuleGroups: <p>关联规则组</p>
+        # @type RelatedRuleGroups: Array
+        # @param CreateTime: <p>创建时间</p>
+        # @type CreateTime: String
+        # @param UpdateTime: <p>更新时间</p>
+        # @type UpdateTime: String
+
+        attr_accessor :TemplateId, :TemplateType, :Scope, :TemplateName, :TemplateContent, :Replicas, :ProtocolType, :IpVersion, :TemplateDesc, :ItemCount, :RelatedRules, :RelatedRuleGroups, :CreateTime, :UpdateTime
+
+        def initialize(templateid=nil, templatetype=nil, scope=nil, templatename=nil, templatecontent=nil, replicas=nil, protocoltype=nil, ipversion=nil, templatedesc=nil, itemcount=nil, relatedrules=nil, relatedrulegroups=nil, createtime=nil, updatetime=nil)
+          @TemplateId = templateid
+          @TemplateType = templatetype
+          @Scope = scope
+          @TemplateName = templatename
+          @TemplateContent = templatecontent
+          @Replicas = replicas
+          @ProtocolType = protocoltype
+          @IpVersion = ipversion
+          @TemplateDesc = templatedesc
+          @ItemCount = itemcount
+          @RelatedRules = relatedrules
+          @RelatedRuleGroups = relatedrulegroups
+          @CreateTime = createtime
+          @UpdateTime = updatetime
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+          @TemplateType = params['TemplateType']
+          @Scope = params['Scope']
+          @TemplateName = params['TemplateName']
+          @TemplateContent = params['TemplateContent']
+          unless params['Replicas'].nil?
+            @Replicas = []
+            params['Replicas'].each do |i|
+              acltemplatereplica_tmp = AclTemplateReplica.new
+              acltemplatereplica_tmp.deserialize(i)
+              @Replicas << acltemplatereplica_tmp
+            end
+          end
+          @ProtocolType = params['ProtocolType']
+          @IpVersion = params['IpVersion']
+          @TemplateDesc = params['TemplateDesc']
+          @ItemCount = params['ItemCount']
+          unless params['RelatedRules'].nil?
+            @RelatedRules = []
+            params['RelatedRules'].each do |i|
+              aclruleref_tmp = AclRuleRef.new
+              aclruleref_tmp.deserialize(i)
+              @RelatedRules << aclruleref_tmp
+            end
+          end
+          unless params['RelatedRuleGroups'].nil?
+            @RelatedRuleGroups = []
+            params['RelatedRuleGroups'].each do |i|
+              aclrulegroupref_tmp = AclRuleGroupRef.new
+              aclrulegroupref_tmp.deserialize(i)
+              @RelatedRuleGroups << aclrulegroupref_tmp
+            end
+          end
+          @CreateTime = params['CreateTime']
+          @UpdateTime = params['UpdateTime']
+        end
+      end
+
+      # 共享地址模板副本
+      class AclTemplateReplica < TencentCloud::Common::AbstractModel
+        # @param Member: <p>成员信息</p>
+        # @type Member: :class:`Tencentcloud::Fwm.v20250611.models.MemberInfo`
+        # @param CfwUuid: <p>模板副本CFW侧uuid</p>
+        # @type CfwUuid: String
+        # @param CfwTmplId: <p>模板副本CFW侧tmplId</p>
+        # @type CfwTmplId: String
+
+        attr_accessor :Member, :CfwUuid, :CfwTmplId
+
+        def initialize(member=nil, cfwuuid=nil, cfwtmplid=nil)
+          @Member = member
+          @CfwUuid = cfwuuid
+          @CfwTmplId = cfwtmplid
+        end
+
+        def deserialize(params)
+          unless params['Member'].nil?
+            @Member = MemberInfo.new
+            @Member.deserialize(params['Member'])
+          end
+          @CfwUuid = params['CfwUuid']
+          @CfwTmplId = params['CfwTmplId']
+        end
+      end
+
       # 安全组地址模板
       class AddressTemplateSpecification < TencentCloud::Common::AbstractModel
         # @param AddressId: IP地址ID，例如：ipm-2uw6ujo6。
@@ -560,6 +732,66 @@ module TencentCloud
 
         def deserialize(params)
           @GroupId = params['GroupId']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # CreateAclTemplate请求参数结构体
+      class CreateAclTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param Scope: <p>可使用范围: 1-边界防火墙(互联网/VPC/NAT), 2-企业安全组。不传默认1</p>
+        # @type Scope: Integer
+        # @param TemplateType: <p>模板类型 1-IP, 5-域名, 6-端口</p><p>枚举值：</p><ul><li>1： IP</li><li>5： 域名</li><li>6： 端口</li></ul>
+        # @type TemplateType: Integer
+        # @param TemplateName: <p>模板名称</p>
+        # @type TemplateName: String
+        # @param TemplateDesc: <p>模板描述</p>
+        # @type TemplateDesc: String
+        # @param TemplateContent: <p>模板内容</p>
+        # @type TemplateContent: String
+        # @param ProtocolType: <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+        # @type ProtocolType: String
+        # @param IpVersion: <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6。非IP模板留0</p>
+        # @type IpVersion: Integer
+
+        attr_accessor :Scope, :TemplateType, :TemplateName, :TemplateDesc, :TemplateContent, :ProtocolType, :IpVersion
+
+        def initialize(scope=nil, templatetype=nil, templatename=nil, templatedesc=nil, templatecontent=nil, protocoltype=nil, ipversion=nil)
+          @Scope = scope
+          @TemplateType = templatetype
+          @TemplateName = templatename
+          @TemplateDesc = templatedesc
+          @TemplateContent = templatecontent
+          @ProtocolType = protocoltype
+          @IpVersion = ipversion
+        end
+
+        def deserialize(params)
+          @Scope = params['Scope']
+          @TemplateType = params['TemplateType']
+          @TemplateName = params['TemplateName']
+          @TemplateDesc = params['TemplateDesc']
+          @TemplateContent = params['TemplateContent']
+          @ProtocolType = params['ProtocolType']
+          @IpVersion = params['IpVersion']
+        end
+      end
+
+      # CreateAclTemplate返回参数结构体
+      class CreateAclTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板Id</p>
+        # @type TemplateId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TemplateId, :RequestId
+
+        def initialize(templateid=nil, requestid=nil)
+          @TemplateId = templateid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
           @RequestId = params['RequestId']
         end
       end
@@ -1134,6 +1366,38 @@ module TencentCloud
         end
       end
 
+      # DeleteAclTemplate请求参数结构体
+      class DeleteAclTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板Id</p>
+        # @type TemplateId: String
+
+        attr_accessor :TemplateId
+
+        def initialize(templateid=nil)
+          @TemplateId = templateid
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+        end
+      end
+
+      # DeleteAclTemplate返回参数结构体
+      class DeleteAclTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteEdgeAclRule请求参数结构体
       class DeleteEdgeAclRuleRequest < TencentCloud::Common::AbstractModel
         # @param GroupId: 规则组ID
@@ -1408,6 +1672,127 @@ module TencentCloud
               @AccountGroups << accountgroup_tmp
             end
           end
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAclPriorityConfig请求参数结构体
+      class DescribeAclPriorityConfigRequest < TencentCloud::Common::AbstractModel
+
+
+        def initialize()
+        end
+
+        def deserialize(params)
+        end
+      end
+
+      # DescribeAclPriorityConfig返回参数结构体
+      class DescribeAclPriorityConfigResponse < TencentCloud::Common::AbstractModel
+        # @param Mode: 优先级生成方式。auto=系统自动分配，序号始终保持 1..N 连续，插入冲突时自动让位、删除时自动收敛；manual=手动指定，序号由用户自行填写，仅要求同一规则组内唯一，可不连续
+        # @type Mode: String
+        # @param IsDefault: 是否为系统默认值。true 表示该账号从未配置过，当前返回的是默认的 auto
+        # @type IsDefault: Boolean
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Mode, :IsDefault, :RequestId
+
+        def initialize(mode=nil, isdefault=nil, requestid=nil)
+          @Mode = mode
+          @IsDefault = isdefault
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          @IsDefault = params['IsDefault']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribeAclTemplates请求参数结构体
+      class DescribeAclTemplatesRequest < TencentCloud::Common::AbstractModel
+        # @param Filters: <p>Filters 统一筛选条件，支持以下 Name：      </p><ul><li>&quot;Scope&quot;        Values=[&quot;1&quot;]          可使用范围: 1-边界防火墙, 2-企业安全组（不传=全部）       </li><li>&quot;TemplateType&quot; Values=[&quot;1&quot;]          模板类型: 1-IP, 5-域名, 6-端口（不传=全部）     </li><li>&quot;TemplateId&quot;   Values=[&quot;fwmipt-xxx&quot;] 模板ID（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateName&quot; Values=[&quot;xxx&quot;]        模板名称（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateDesc&quot; Values=[&quot;xxx&quot;]        模板描述（同上）     </li><li>&quot;Common&quot;       Values=[&quot;关键词&quot;]     名称/ID/描述 全局模糊   OperatorType: 1=等于, 7=in, 9=模糊匹配。</li><li>不传或空数组时返回该 admin 名下全部模板。</li></ul>
+        # @type Filters: Array
+        # @param Offset: <p>分页偏移，默认0</p>
+        # @type Offset: Integer
+        # @param Limit: <p>分页大小，默认20，最大100</p>
+        # @type Limit: Integer
+        # @param Order: <p>排序顺序 ASC DESC</p>
+        # @type Order: String
+        # @param By: <p>排序字段 CreateTime/UpadteTime/ReplicaCount</p>
+        # @type By: String
+
+        attr_accessor :Filters, :Offset, :Limit, :Order, :By
+
+        def initialize(filters=nil, offset=nil, limit=nil, order=nil, by=nil)
+          @Filters = filters
+          @Offset = offset
+          @Limit = limit
+          @Order = order
+          @By = by
+        end
+
+        def deserialize(params)
+          unless params['Filters'].nil?
+            @Filters = []
+            params['Filters'].each do |i|
+              commonfilter_tmp = CommonFilter.new
+              commonfilter_tmp.deserialize(i)
+              @Filters << commonfilter_tmp
+            end
+          end
+          @Offset = params['Offset']
+          @Limit = params['Limit']
+          @Order = params['Order']
+          @By = params['By']
+        end
+      end
+
+      # DescribeAclTemplates返回参数结构体
+      class DescribeAclTemplatesResponse < TencentCloud::Common::AbstractModel
+        # @param TotalCount: <p>总记录数</p>
+        # @type TotalCount: Integer
+        # @param AclTemplates: <p>共享地址模板列表</p>
+        # @type AclTemplates: Array
+        # @param NameList: <p>模板名称列表</p>
+        # @type NameList: Array
+        # @param IpTemplateCount: <p>ip模板个数</p>
+        # @type IpTemplateCount: Integer
+        # @param DomainTemplateCount: <p>域名模板个数</p>
+        # @type DomainTemplateCount: Integer
+        # @param PortTemplateCount: <p>端口模板个数</p>
+        # @type PortTemplateCount: Integer
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :TotalCount, :AclTemplates, :NameList, :IpTemplateCount, :DomainTemplateCount, :PortTemplateCount, :RequestId
+
+        def initialize(totalcount=nil, acltemplates=nil, namelist=nil, iptemplatecount=nil, domaintemplatecount=nil, porttemplatecount=nil, requestid=nil)
+          @TotalCount = totalcount
+          @AclTemplates = acltemplates
+          @NameList = namelist
+          @IpTemplateCount = iptemplatecount
+          @DomainTemplateCount = domaintemplatecount
+          @PortTemplateCount = porttemplatecount
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @TotalCount = params['TotalCount']
+          unless params['AclTemplates'].nil?
+            @AclTemplates = []
+            params['AclTemplates'].each do |i|
+              acltemplateinfo_tmp = AclTemplateInfo.new
+              acltemplateinfo_tmp.deserialize(i)
+              @AclTemplates << acltemplateinfo_tmp
+            end
+          end
+          @NameList = params['NameList']
+          @IpTemplateCount = params['IpTemplateCount']
+          @DomainTemplateCount = params['DomainTemplateCount']
+          @PortTemplateCount = params['PortTemplateCount']
           @RequestId = params['RequestId']
         end
       end
@@ -2869,6 +3254,94 @@ module TencentCloud
         end
       end
 
+      # ModifyAclPriorityConfig请求参数结构体
+      class ModifyAclPriorityConfigRequest < TencentCloud::Common::AbstractModel
+        # @param Mode: 优先级生成方式，必填。auto=系统自动分配；manual=手动指定。从 manual 切换为 auto 时，系统会异步将该账号下全部规则组的存量序号重排为 1..N
+        # @type Mode: String
+
+        attr_accessor :Mode
+
+        def initialize(mode=nil)
+          @Mode = mode
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+        end
+      end
+
+      # ModifyAclPriorityConfig返回参数结构体
+      class ModifyAclPriorityConfigResponse < TencentCloud::Common::AbstractModel
+        # @param Mode: 修改后实际生效的优先级生成方式
+        # @type Mode: String
+        # @param RenumberError: 重刷相关错误信息。为空串表示无错误；非空时可能为「任务已创建但入队失败，将自动重试」或具体错误原因。仅用于排查与提示，不影响配置本身是否生效
+        # @type RenumberError: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Mode, :RenumberError, :RequestId
+
+        def initialize(mode=nil, renumbererror=nil, requestid=nil)
+          @Mode = mode
+          @RenumberError = renumbererror
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @Mode = params['Mode']
+          @RenumberError = params['RenumberError']
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyAclTemplate请求参数结构体
+      class ModifyAclTemplateRequest < TencentCloud::Common::AbstractModel
+        # @param TemplateId: <p>模板Id</p>
+        # @type TemplateId: String
+        # @param TemplateName: <p>模板名称</p>
+        # @type TemplateName: String
+        # @param TemplateDesc: <p>模板描述</p>
+        # @type TemplateDesc: String
+        # @param TemplateContent: <p>模板内容</p>
+        # @type TemplateContent: String
+        # @param ProtocolType: <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+        # @type ProtocolType: String
+
+        attr_accessor :TemplateId, :TemplateName, :TemplateDesc, :TemplateContent, :ProtocolType
+
+        def initialize(templateid=nil, templatename=nil, templatedesc=nil, templatecontent=nil, protocoltype=nil)
+          @TemplateId = templateid
+          @TemplateName = templatename
+          @TemplateDesc = templatedesc
+          @TemplateContent = templatecontent
+          @ProtocolType = protocoltype
+        end
+
+        def deserialize(params)
+          @TemplateId = params['TemplateId']
+          @TemplateName = params['TemplateName']
+          @TemplateDesc = params['TemplateDesc']
+          @TemplateContent = params['TemplateContent']
+          @ProtocolType = params['ProtocolType']
+        end
+      end
+
+      # ModifyAclTemplate返回参数结构体
+      class ModifyAclTemplateResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyCfwManaged请求参数结构体
       class ModifyCfwManagedRequest < TencentCloud::Common::AbstractModel
         # @param MemberId: 目标成员 Id
@@ -3214,6 +3687,49 @@ module TencentCloud
 
       # ModifySecurityGroupRule返回参数结构体
       class ModifySecurityGroupRuleResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifySecurityGroupRuleSequence请求参数结构体
+      class ModifySecurityGroupRuleSequenceRequest < TencentCloud::Common::AbstractModel
+        # @param Sequences: 优先级列表
+        # @type Sequences: Array
+        # @param GroupId: 规则组Id
+        # @type GroupId: String
+
+        attr_accessor :Sequences, :GroupId
+
+        def initialize(sequences=nil, groupid=nil)
+          @Sequences = sequences
+          @GroupId = groupid
+        end
+
+        def deserialize(params)
+          unless params['Sequences'].nil?
+            @Sequences = []
+            params['Sequences'].each do |i|
+              sequenceindex_tmp = SequenceIndex.new
+              sequenceindex_tmp.deserialize(i)
+              @Sequences << sequenceindex_tmp
+            end
+          end
+          @GroupId = params['GroupId']
+        end
+      end
+
+      # ModifySecurityGroupRuleSequence返回参数结构体
+      class ModifySecurityGroupRuleSequenceResponse < TencentCloud::Common::AbstractModel
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 

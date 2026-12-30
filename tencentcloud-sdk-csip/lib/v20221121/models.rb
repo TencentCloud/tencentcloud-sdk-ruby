@@ -81005,10 +81005,12 @@ module TencentCloud
         # @type CustomTags: Array
         # @param AssetTypeIconURL: <p>资产类型图标</p>
         # @type AssetTypeIconURL: String
+        # @param DNSCheckStatus: <p>DNS验证状态</p><p>枚举值：</p><ul><li>0： 不适用</li><li>1： 验证成功</li><li>2： 验证失败</li></ul>
+        # @type DNSCheckStatus: Integer
 
-        attr_accessor :AppID, :Provider, :ProviderName, :CloudAccountID, :CloudAccountName, :AssetID, :AssetName, :AssetType, :AssetTypeName, :Tags, :Address, :AddressType, :ResolvedAddress, :Region, :ProtectStatus, :RiskCount, :AlarmCount, :CreatedAt, :FirstSyncTime, :UpdateTime, :CriticalRiskCount, :HighRiskCount, :MediumRiskCount, :LowRiskCount, :AssetRID, :CustomTags, :AssetTypeIconURL
+        attr_accessor :AppID, :Provider, :ProviderName, :CloudAccountID, :CloudAccountName, :AssetID, :AssetName, :AssetType, :AssetTypeName, :Tags, :Address, :AddressType, :ResolvedAddress, :Region, :ProtectStatus, :RiskCount, :AlarmCount, :CreatedAt, :FirstSyncTime, :UpdateTime, :CriticalRiskCount, :HighRiskCount, :MediumRiskCount, :LowRiskCount, :AssetRID, :CustomTags, :AssetTypeIconURL, :DNSCheckStatus
 
-        def initialize(appid=nil, provider=nil, providername=nil, cloudaccountid=nil, cloudaccountname=nil, assetid=nil, assetname=nil, assettype=nil, assettypename=nil, tags=nil, address=nil, addresstype=nil, resolvedaddress=nil, region=nil, protectstatus=nil, riskcount=nil, alarmcount=nil, createdat=nil, firstsynctime=nil, updatetime=nil, criticalriskcount=nil, highriskcount=nil, mediumriskcount=nil, lowriskcount=nil, assetrid=nil, customtags=nil, assettypeiconurl=nil)
+        def initialize(appid=nil, provider=nil, providername=nil, cloudaccountid=nil, cloudaccountname=nil, assetid=nil, assetname=nil, assettype=nil, assettypename=nil, tags=nil, address=nil, addresstype=nil, resolvedaddress=nil, region=nil, protectstatus=nil, riskcount=nil, alarmcount=nil, createdat=nil, firstsynctime=nil, updatetime=nil, criticalriskcount=nil, highriskcount=nil, mediumriskcount=nil, lowriskcount=nil, assetrid=nil, customtags=nil, assettypeiconurl=nil, dnscheckstatus=nil)
           @AppID = appid
           @Provider = provider
           @ProviderName = providername
@@ -81036,6 +81038,7 @@ module TencentCloud
           @AssetRID = assetrid
           @CustomTags = customtags
           @AssetTypeIconURL = assettypeiconurl
+          @DNSCheckStatus = dnscheckstatus
         end
 
         def deserialize(params)
@@ -81080,6 +81083,7 @@ module TencentCloud
             end
           end
           @AssetTypeIconURL = params['AssetTypeIconURL']
+          @DNSCheckStatus = params['DNSCheckStatus']
         end
       end
 
@@ -88093,10 +88097,16 @@ module TencentCloud
         # @type ShareFromUser: String
         # @param IsTrialOrder: <p>是否试用订单</p>
         # @type IsTrialOrder: Integer
+        # @param IsExpireWithinOneMonth: <p>是否到期30天内</p>
+        # @type IsExpireWithinOneMonth: Integer
+        # @param ManagerHasOrder: <p>多账号场景下管理者是否购买</p>
+        # @type ManagerHasOrder: Boolean
+        # @param IsSelfBoughtExpired: <p>自购订单是否过期</p>
+        # @type IsSelfBoughtExpired: Boolean
 
-        attr_accessor :AppID, :AccountType, :PayType, :TotalQuota, :CostQuota, :Providers, :QuotaFlushType, :QuotaFlushTime, :QuotaSource, :ShareFromAppID, :ShareFromUser, :IsTrialOrder
+        attr_accessor :AppID, :AccountType, :PayType, :TotalQuota, :CostQuota, :Providers, :QuotaFlushType, :QuotaFlushTime, :QuotaSource, :ShareFromAppID, :ShareFromUser, :IsTrialOrder, :IsExpireWithinOneMonth, :ManagerHasOrder, :IsSelfBoughtExpired
 
-        def initialize(appid=nil, accounttype=nil, paytype=nil, totalquota=nil, costquota=nil, providers=nil, quotaflushtype=nil, quotaflushtime=nil, quotasource=nil, sharefromappid=nil, sharefromuser=nil, istrialorder=nil)
+        def initialize(appid=nil, accounttype=nil, paytype=nil, totalquota=nil, costquota=nil, providers=nil, quotaflushtype=nil, quotaflushtime=nil, quotasource=nil, sharefromappid=nil, sharefromuser=nil, istrialorder=nil, isexpirewithinonemonth=nil, managerhasorder=nil, isselfboughtexpired=nil)
           @AppID = appid
           @AccountType = accounttype
           @PayType = paytype
@@ -88109,6 +88119,9 @@ module TencentCloud
           @ShareFromAppID = sharefromappid
           @ShareFromUser = sharefromuser
           @IsTrialOrder = istrialorder
+          @IsExpireWithinOneMonth = isexpirewithinonemonth
+          @ManagerHasOrder = managerhasorder
+          @IsSelfBoughtExpired = isselfboughtexpired
         end
 
         def deserialize(params)
@@ -88124,6 +88137,9 @@ module TencentCloud
           @ShareFromAppID = params['ShareFromAppID']
           @ShareFromUser = params['ShareFromUser']
           @IsTrialOrder = params['IsTrialOrder']
+          @IsExpireWithinOneMonth = params['IsExpireWithinOneMonth']
+          @ManagerHasOrder = params['ManagerHasOrder']
+          @IsSelfBoughtExpired = params['IsSelfBoughtExpired']
         end
       end
 

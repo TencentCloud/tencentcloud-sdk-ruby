@@ -6397,6 +6397,45 @@ module TencentCloud
         end
       end
 
+      # ModifySyncEndpointInfos请求参数结构体
+      class ModifySyncEndpointInfosRequest < TencentCloud::Common::AbstractModel
+        # @param JobId: 任务id
+        # @type JobId: String
+        # @param EndpointInfo: 修改后的源库分片信息。只有SetId、Ip、Port支持修改，其余字段保持不变
+        # @type EndpointInfo: :class:`Tencentcloud::Dts.v20211206.models.SyncDBEndpointInfos`
+
+        attr_accessor :JobId, :EndpointInfo
+
+        def initialize(jobid=nil, endpointinfo=nil)
+          @JobId = jobid
+          @EndpointInfo = endpointinfo
+        end
+
+        def deserialize(params)
+          @JobId = params['JobId']
+          unless params['EndpointInfo'].nil?
+            @EndpointInfo = SyncDBEndpointInfos.new
+            @EndpointInfo.deserialize(params['EndpointInfo'])
+          end
+        end
+      end
+
+      # ModifySyncEndpointInfos返回参数结构体
+      class ModifySyncEndpointInfosResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifySyncJobConfig请求参数结构体
       class ModifySyncJobConfigRequest < TencentCloud::Common::AbstractModel
         # @param JobId: 同步任务ID，可通过[DescribeSyncJobs](https://cloud.tencent.com/document/product/571/82103)接口获取。

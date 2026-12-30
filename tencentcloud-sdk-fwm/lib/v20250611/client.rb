@@ -77,6 +77,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 创建一条共享地址模板。集团场景下由管理员创建，成功后模板持有于 admin_appid；创建时会同步在所有已开通 CFW 能力的成员账号(CfwCapable=1)上创建 CFW 副本用于规则引用；任一成员副本创建失败将回滚整个创建流程。类型受 Scope 约束：企业安全组(Scope=2)不支持域名模板(TmplType=5)。返回新模板 ID(fwmipt-/fwmdnt-/fwmpt- 前缀)。
+
+        # @param request: Request instance for CreateAclTemplate.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::CreateAclTemplateRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::CreateAclTemplateResponse`
+        def CreateAclTemplate(request)
+          body = send_request('CreateAclTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateAclTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建策略风险分析任务
 
         # @param request: Request instance for CreateAnalyzePolicyTask.
@@ -365,6 +389,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除一条共享地址模板。删除前会校验规则引用：若还有 ACL 规则或安全组规则引用该模板则拒绝删除，需先解除引用。删除成功后会同步清理所有成员账号侧的副本(边界防火墙场景直接删 CFW 副本；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。
+
+        # @param request: Request instance for DeleteAclTemplate.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::DeleteAclTemplateRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::DeleteAclTemplateResponse`
+        def DeleteAclTemplate(request)
+          body = send_request('DeleteAclTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteAclTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 批量删除互联网边界ACL规则。支持一次删除多条规则。
 
         # @param request: Request instance for DeleteEdgeAclRule.
@@ -519,6 +567,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeAccountGroupsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。从未配置过的账号返回默认值 auto，此时不落库；只有调用修改接口才会真正写入配置。
+
+        # @param request: Request instance for DescribeAclPriorityConfig.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::DescribeAclPriorityConfigRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::DescribeAclPriorityConfigResponse`
+        def DescribeAclPriorityConfig(request)
+          body = send_request('DescribeAclPriorityConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAclPriorityConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 分页查询共享地址模板列表，支持按可使用范围 Scope、模板类型 TmplType、名称/ID 关键字过滤。返回列表元素包含条目数与引用统计。
+
+        # @param request: Request instance for DescribeAclTemplates.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::DescribeAclTemplatesRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::DescribeAclTemplatesResponse`
+        def DescribeAclTemplates(request)
+          body = send_request('DescribeAclTemplates', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeAclTemplatesResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -989,6 +1085,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 修改当前账号的规则优先级生成方式。该配置为全账号级，同时作用于互联网边界、NAT 边界、VPC 边界与企业安全组四类规则组。切换为 auto 时，若存量序号不连续，系统会异步把全部规则组的序号重排为 1..N（顺序不变、数字改变），重排期间禁止修改规则；切换为 manual 不改写任何存量数据。仅集团管理员与委派管理员可调用。
+
+        # @param request: Request instance for ModifyAclPriorityConfig.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::ModifyAclPriorityConfigRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::ModifyAclPriorityConfigResponse`
+        def ModifyAclPriorityConfig(request)
+          body = send_request('ModifyAclPriorityConfig', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyAclPriorityConfigResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 修改一条共享地址模板的名称、描述、内容等。内容变更会同步刷新所有已下发的成员账号副本(边界防火墙场景通过 CFW 内部接口 ModifyAddressTemplate；企业安全组场景标记关联策略 rule_status=3 待用户下发时同步)。修改不允许变更 TmplType 和 Scope。
+
+        # @param request: Request instance for ModifyAclTemplate.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::ModifyAclTemplateRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::ModifyAclTemplateResponse`
+        def ModifyAclTemplate(request)
+          body = send_request('ModifyAclTemplate', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyAclTemplateResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 设置成员账号的云防火墙纳管状态
 
         # @param request: Request instance for ModifyCfwManaged.
@@ -1191,6 +1335,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifySecurityGroupRuleResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 快速排序修改优先级
+
+        # @param request: Request instance for ModifySecurityGroupRuleSequence.
+        # @type request: :class:`Tencentcloud::fwm::V20250611::ModifySecurityGroupRuleSequenceRequest`
+        # @rtype: :class:`Tencentcloud::fwm::V20250611::ModifySecurityGroupRuleSequenceResponse`
+        def ModifySecurityGroupRuleSequence(request)
+          body = send_request('ModifySecurityGroupRuleSequence', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifySecurityGroupRuleSequenceResponse.new
             model.deserialize(response['Response'])
             model
           else

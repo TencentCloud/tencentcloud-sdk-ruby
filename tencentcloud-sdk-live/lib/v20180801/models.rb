@@ -4574,8 +4574,6 @@ module TencentCloud
         # @type AudioBizType: String
         # @param AudioTextBizType: <p>天御音频文本审核策略BizType  ShortAudio 。</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
         # @type AudioTextBizType: String
-        # @param DisplayMode: <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-        # @type DisplayMode: Integer
         # @param DisplayDelayTime: <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
         # @type DisplayDelayTime: Integer
         # @param PrivacyProtection: <p>隐私保护可选的类型名，包括人脸模糊、车牌模糊</p><p>枚举值：</p><ul><li>blur face： 人脸模糊</li><li>blur license plate： 车牌模糊</li><li>blur face|blur license plate： 复选</li></ul>
@@ -4583,9 +4581,9 @@ module TencentCloud
         # @param AudioErasureMode: <p>音频处理可选项：静音擦除、哔音擦除，默认选择静音擦除</p><p>枚举值：</p><ul><li>0： 静音</li><li>1： 哔音</li></ul><p>默认值：0</p>
         # @type AudioErasureMode: Integer
 
-        attr_accessor :TemplateName, :Type, :Description, :AuditConfId, :ImageBizType, :AudioBizType, :AudioTextBizType, :DisplayMode, :DisplayDelayTime, :PrivacyProtection, :AudioErasureMode
+        attr_accessor :TemplateName, :Type, :Description, :AuditConfId, :ImageBizType, :AudioBizType, :AudioTextBizType, :DisplayDelayTime, :PrivacyProtection, :AudioErasureMode
 
-        def initialize(templatename=nil, type=nil, description=nil, auditconfid=nil, imagebiztype=nil, audiobiztype=nil, audiotextbiztype=nil, displaymode=nil, displaydelaytime=nil, privacyprotection=nil, audioerasuremode=nil)
+        def initialize(templatename=nil, type=nil, description=nil, auditconfid=nil, imagebiztype=nil, audiobiztype=nil, audiotextbiztype=nil, displaydelaytime=nil, privacyprotection=nil, audioerasuremode=nil)
           @TemplateName = templatename
           @Type = type
           @Description = description
@@ -4593,7 +4591,6 @@ module TencentCloud
           @ImageBizType = imagebiztype
           @AudioBizType = audiobiztype
           @AudioTextBizType = audiotextbiztype
-          @DisplayMode = displaymode
           @DisplayDelayTime = displaydelaytime
           @PrivacyProtection = privacyprotection
           @AudioErasureMode = audioerasuremode
@@ -4607,7 +4604,6 @@ module TencentCloud
           @ImageBizType = params['ImageBizType']
           @AudioBizType = params['AudioBizType']
           @AudioTextBizType = params['AudioTextBizType']
-          @DisplayMode = params['DisplayMode']
           @DisplayDelayTime = params['DisplayDelayTime']
           @PrivacyProtection = params['PrivacyProtection']
           @AudioErasureMode = params['AudioErasureMode']
@@ -17278,8 +17274,6 @@ module TencentCloud
         # @type AudioBizType: String
         # @param AudioTextBizType: <p>天御音频文本审核策略BizType ShortAudio</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
         # @type AudioTextBizType: String
-        # @param DisplayMode: <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-        # @type DisplayMode: Integer
         # @param DisplayDelayTime: <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
         # @type DisplayDelayTime: Integer
         # @param PrivacyProtection: <p>擦除类型选择“隐私保护”后，该项可见</p><p>枚举值：</p><ul><li>blur face： 人脸模糊</li><li>license plate： 车牌模糊</li></ul>
@@ -17287,9 +17281,9 @@ module TencentCloud
         # @param AudioErasureMode: <p>仅当擦除类型选择了违规音频，该项可见</p><p>枚举值：</p><ul><li>0： 静音</li><li>1： 哔音</li></ul><p>默认值：0</p>
         # @type AudioErasureMode: Integer
 
-        attr_accessor :TemplateId, :TemplateName, :Type, :AuditConfId, :Description, :ImageBizType, :AudioBizType, :AudioTextBizType, :DisplayMode, :DisplayDelayTime, :PrivacyProtection, :AudioErasureMode
+        attr_accessor :TemplateId, :TemplateName, :Type, :AuditConfId, :Description, :ImageBizType, :AudioBizType, :AudioTextBizType, :DisplayDelayTime, :PrivacyProtection, :AudioErasureMode
 
-        def initialize(templateid=nil, templatename=nil, type=nil, auditconfid=nil, description=nil, imagebiztype=nil, audiobiztype=nil, audiotextbiztype=nil, displaymode=nil, displaydelaytime=nil, privacyprotection=nil, audioerasuremode=nil)
+        def initialize(templateid=nil, templatename=nil, type=nil, auditconfid=nil, description=nil, imagebiztype=nil, audiobiztype=nil, audiotextbiztype=nil, displaydelaytime=nil, privacyprotection=nil, audioerasuremode=nil)
           @TemplateId = templateid
           @TemplateName = templatename
           @Type = type
@@ -17298,7 +17292,6 @@ module TencentCloud
           @ImageBizType = imagebiztype
           @AudioBizType = audiobiztype
           @AudioTextBizType = audiotextbiztype
-          @DisplayMode = displaymode
           @DisplayDelayTime = displaydelaytime
           @PrivacyProtection = privacyprotection
           @AudioErasureMode = audioerasuremode
@@ -17313,7 +17306,6 @@ module TencentCloud
           @ImageBizType = params['ImageBizType']
           @AudioBizType = params['AudioBizType']
           @AudioTextBizType = params['AudioTextBizType']
-          @DisplayMode = params['DisplayMode']
           @DisplayDelayTime = params['DisplayDelayTime']
           @PrivacyProtection = params['PrivacyProtection']
           @AudioErasureMode = params['AudioErasureMode']

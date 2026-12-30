@@ -3486,6 +3486,70 @@ module TencentCloud
         end
       end
 
+      # DescribePlatformMiddlewareEnvs请求参数结构体
+      class DescribePlatformMiddlewareEnvsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: 站点 ID，须显式指定，至少包含一个非空白字符。
+        # @type ZoneId: String
+
+        attr_accessor :ZoneId
+
+        def initialize(zoneid=nil)
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # DescribePlatformMiddlewareEnvs返回参数结构体
+      class DescribePlatformMiddlewareEnvsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # DescribePlatformMiddlewareKvBinds请求参数结构体
+      class DescribePlatformMiddlewareKvBindsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: 站点 ID，须显式指定，至少包含一个非空白字符。
+        # @type ZoneId: String
+
+        attr_accessor :ZoneId
+
+        def initialize(zoneid=nil)
+          @ZoneId = zoneid
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+        end
+      end
+
+      # DescribePlatformMiddlewareKvBinds返回参数结构体
+      class DescribePlatformMiddlewareKvBindsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DescribePlatformMiddleware请求参数结构体
       class DescribePlatformMiddlewareRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>工作空间ID。</p>
@@ -5000,6 +5064,103 @@ module TencentCloud
         end
       end
 
+      # ModifyPlatformMiddlewareEnvs请求参数结构体
+      class ModifyPlatformMiddlewareEnvsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: 站点 ID，须显式指定，至少包含一个非空白字符。
+        # @type ZoneId: String
+        # @param Envs: 完整目标环境变量列表，最多 64 项；传空数组清空全部变量。
+        # @type Envs: Array
+
+        attr_accessor :ZoneId, :Envs
+
+        def initialize(zoneid=nil, envs=nil)
+          @ZoneId = zoneid
+          @Envs = envs
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          unless params['Envs'].nil?
+            @Envs = []
+            params['Envs'].each do |i|
+              platformmiddlewareenvitem_tmp = PlatformMiddlewareEnvItem.new
+              platformmiddlewareenvitem_tmp.deserialize(i)
+              @Envs << platformmiddlewareenvitem_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyPlatformMiddlewareEnvs返回参数结构体
+      class ModifyPlatformMiddlewareEnvsResponse < TencentCloud::Common::AbstractModel
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :RequestId
+
+        def initialize(requestid=nil)
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @RequestId = params['RequestId']
+        end
+      end
+
+      # ModifyPlatformMiddlewareKvBinds请求参数结构体
+      class ModifyPlatformMiddlewareKvBindsRequest < TencentCloud::Common::AbstractModel
+        # @param ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符。</p>
+        # @type ZoneId: String
+        # @param Binds: <p>完整目标绑定列表；传空数组清空全部绑定。</p>
+        # @type Binds: Array
+
+        attr_accessor :ZoneId, :Binds
+
+        def initialize(zoneid=nil, binds=nil)
+          @ZoneId = zoneid
+          @Binds = binds
+        end
+
+        def deserialize(params)
+          @ZoneId = params['ZoneId']
+          unless params['Binds'].nil?
+            @Binds = []
+            params['Binds'].each do |i|
+              platformmiddlewarekvbinditem_tmp = PlatformMiddlewareKvBindItem.new
+              platformmiddlewarekvbinditem_tmp.deserialize(i)
+              @Binds << platformmiddlewarekvbinditem_tmp
+            end
+          end
+        end
+      end
+
+      # ModifyPlatformMiddlewareKvBinds返回参数结构体
+      class ModifyPlatformMiddlewareKvBindsResponse < TencentCloud::Common::AbstractModel
+        # @param Binds: <p>完整绑定列表。</p>
+        # @type Binds: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :Binds, :RequestId
+
+        def initialize(binds=nil, requestid=nil)
+          @Binds = binds
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['Binds'].nil?
+            @Binds = []
+            params['Binds'].each do |i|
+              platformmiddlewarekvbind_tmp = PlatformMiddlewareKvBind.new
+              platformmiddlewarekvbind_tmp.deserialize(i)
+              @Binds << platformmiddlewarekvbind_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # ModifyPlatformMiddleware请求参数结构体
       class ModifyPlatformMiddlewareRequest < TencentCloud::Common::AbstractModel
         # @param ZoneId: <p>工作空间ID。</p>
@@ -5283,6 +5444,94 @@ module TencentCloud
             @NsVerification = NsVerification.new
             @NsVerification.deserialize(params['NsVerification'])
           end
+        end
+      end
+
+      # 平台请求中间件环境变量的保存项
+      class PlatformMiddlewareEnvItem < TencentCloud::Common::AbstractModel
+        # @param Key: <p>变量名，1–63 位字母、数字、下划线，且不能以数字开头。</p>
+        # @type Key: String
+        # @param Value: <p>变量值。明文必填且非空；加密变量新建时必填，更新时可省略或留空以沿用原密文。单个值最多 5 KB（UTF-8 字节）。</p>
+        # @type Value: String
+        # @param IsSecret: <p>是否加密存储。创建后不可修改，需删除后按新类型重建。</p>
+        # @type IsSecret: Boolean
+        # @param SourceKey: <p>加密变量改名时填原来的变量名，用于沿用原密文。</p>
+        # @type SourceKey: String
+
+        attr_accessor :Key, :Value, :IsSecret, :SourceKey
+
+        def initialize(key=nil, value=nil, issecret=nil, sourcekey=nil)
+          @Key = key
+          @Value = value
+          @IsSecret = issecret
+          @SourceKey = sourcekey
+        end
+
+        def deserialize(params)
+          @Key = params['Key']
+          @Value = params['Value']
+          @IsSecret = params['IsSecret']
+          @SourceKey = params['SourceKey']
+        end
+      end
+
+      # 平台请求中间件的 KV 命名空间绑定
+      class PlatformMiddlewareKvBind < TencentCloud::Common::AbstractModel
+        # @param Id: <p>绑定记录 ID。</p>
+        # @type Id: String
+        # @param ZoneId: <p>所属站点 ID。</p>
+        # @type ZoneId: String
+        # @param NamespaceId: <p>命名空间 ID，与其它 KV 接口里的 OeKvNsId 相同。</p>
+        # @type NamespaceId: String
+        # @param VarName: <p>脚本里使用的全局变量名。</p>
+        # @type VarName: String
+        # @param Namespace: <p>命名空间名称。</p>
+        # @type Namespace: String
+        # @param CreatedOn: <p>创建时间。</p>
+        # @type CreatedOn: String
+        # @param ModifiedOn: <p>最近修改时间。</p>
+        # @type ModifiedOn: String
+
+        attr_accessor :Id, :ZoneId, :NamespaceId, :VarName, :Namespace, :CreatedOn, :ModifiedOn
+
+        def initialize(id=nil, zoneid=nil, namespaceid=nil, varname=nil, namespace=nil, createdon=nil, modifiedon=nil)
+          @Id = id
+          @ZoneId = zoneid
+          @NamespaceId = namespaceid
+          @VarName = varname
+          @Namespace = namespace
+          @CreatedOn = createdon
+          @ModifiedOn = modifiedon
+        end
+
+        def deserialize(params)
+          @Id = params['Id']
+          @ZoneId = params['ZoneId']
+          @NamespaceId = params['NamespaceId']
+          @VarName = params['VarName']
+          @Namespace = params['Namespace']
+          @CreatedOn = params['CreatedOn']
+          @ModifiedOn = params['ModifiedOn']
+        end
+      end
+
+      # 平台请求中间件 KV 绑定的保存项
+      class PlatformMiddlewareKvBindItem < TencentCloud::Common::AbstractModel
+        # @param NamespaceId: <p>本站点 KV 命名空间 ID，用于指定请求中间件 KV 绑定关联的命名空间。</p>
+        # @type NamespaceId: String
+        # @param VarName: <p>脚本里使用的全局变量名，不能为 MAKERS_KV_CACHE。</p>
+        # @type VarName: String
+
+        attr_accessor :NamespaceId, :VarName
+
+        def initialize(namespaceid=nil, varname=nil)
+          @NamespaceId = namespaceid
+          @VarName = varname
+        end
+
+        def deserialize(params)
+          @NamespaceId = params['NamespaceId']
+          @VarName = params['VarName']
         end
       end
 

@@ -1013,6 +1013,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询指定工作空间（站点）下平台请求中间件的环境变量列表，按创建时间倒序。加密变量的 Value 固定返回空字符串；环境变量注入到 fetch(request, env, ctx) 的 env 上，最多 64 个。
+
+        # @param request: Request instance for DescribePlatformMiddlewareEnvs.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareEnvsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareEnvsResponse`
+        def DescribePlatformMiddlewareEnvs(request)
+          body = send_request('DescribePlatformMiddlewareEnvs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePlatformMiddlewareEnvsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 查询指定工作空间（站点）下平台请求中间件的 KV 命名空间绑定列表。绑定变量名会以 js_binding 注入运行时成为全局变量，供中间件脚本调用 KV 方法；NamespaceId 即其它 KV 接口里的 OeKvNsId。
+
+        # @param request: Request instance for DescribePlatformMiddlewareKvBinds.
+        # @type request: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareKvBindsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::DescribePlatformMiddlewareKvBindsResponse`
+        def DescribePlatformMiddlewareKvBinds(request)
+          body = send_request('DescribePlatformMiddlewareKvBinds', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribePlatformMiddlewareKvBindsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 查询平台中间件上传Token。
 
         # @param request: Request instance for DescribePlatformMiddlewareToken.
@@ -1366,6 +1414,54 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyPlatformMiddlewareResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 按完整目标列表全量覆盖本站点平台请求中间件的环境变量，最多 64 项；漏传的变量会被删除。保存成功后若中间件已发布，会从 COS 重读原文并重新编译下发 js_mod，不刷新泛域名。成功时返回与查询接口相同的 Envs 结构。
+
+        # @param request: Request instance for ModifyPlatformMiddlewareEnvs.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ModifyPlatformMiddlewareEnvsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ModifyPlatformMiddlewareEnvsResponse`
+        def ModifyPlatformMiddlewareEnvs(request)
+          body = send_request('ModifyPlatformMiddlewareEnvs', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyPlatformMiddlewareEnvsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 按完整目标列表全量覆盖本站点平台请求中间件的 KV 绑定，并刷新本站点全部平台泛域名；传空数组清空全部绑定。一个命名空间在同一站点只能绑定一次，变量名也不能重复。
+
+        # @param request: Request instance for ModifyPlatformMiddlewareKvBinds.
+        # @type request: :class:`Tencentcloud::makers::V20261113::ModifyPlatformMiddlewareKvBindsRequest`
+        # @rtype: :class:`Tencentcloud::makers::V20261113::ModifyPlatformMiddlewareKvBindsResponse`
+        def ModifyPlatformMiddlewareKvBinds(request)
+          body = send_request('ModifyPlatformMiddlewareKvBinds', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyPlatformMiddlewareKvBindsResponse.new
             model.deserialize(response['Response'])
             model
           else

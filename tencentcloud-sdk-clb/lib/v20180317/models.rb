@@ -14971,24 +14971,17 @@ module TencentCloud
 
       # SetCustomizedConfigForLoadBalancer请求参数结构体
       class SetCustomizedConfigForLoadBalancerRequest < TencentCloud::Common::AbstractModel
-        # @param OperationType: 操作类型。
-        # - ADD：创建
-        # - DELETE：删除
-        # - UPDATE：修改
-        # - BIND：绑定
-        # - UNBIND：解绑
+        # @param OperationType: <p>操作类型</p><p>枚举值：</p><ul><li>ADD： 创建</li><li>DELETE： 删除</li><li>UPDATE： 修改</li><li>BIND： 绑定</li><li>UNBIND： 解绑</li><li>REPLACE： 替换</li></ul>
         # @type OperationType: String
-        # @param UconfigId: 个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd
+        # @param UconfigId: <p>个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd</p>
         # @type UconfigId: String
-        # @param ConfigContent: 个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。
-        # 具体限制查看 [七层个性化配置](https://cloud.tencent.com/document/product/214/15171)
+        # @param ConfigContent: <p>个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。<br>具体限制查看 <a href="https://cloud.tencent.com/document/product/214/15171">七层个性化配置</a></p>
         # @type ConfigContent: String
-        # @param ConfigName: 个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。
+        # @param ConfigName: <p>个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。</p>
         # @type ConfigName: String
-        # @param LoadBalancerIds: 负载均衡实例ID。绑定解绑时，必传此字段。
-        # 可以通过 [DescribeLoadBalancers](https://cloud.tencent.com/document/product/1108/48459) 接口查询。
+        # @param LoadBalancerIds: <p>负载均衡实例ID。绑定解绑时，必传此字段。<br>可以通过 <a href="https://cloud.tencent.com/document/product/1108/48459">DescribeLoadBalancers</a> 接口查询。</p>
         # @type LoadBalancerIds: Array
-        # @param Tags: 标签
+        # @param Tags: <p>标签</p>
         # @type Tags: Array
 
         attr_accessor :OperationType, :UconfigId, :ConfigContent, :ConfigName, :LoadBalancerIds, :Tags
@@ -15021,7 +15014,7 @@ module TencentCloud
 
       # SetCustomizedConfigForLoadBalancer返回参数结构体
       class SetCustomizedConfigForLoadBalancerResponse < TencentCloud::Common::AbstractModel
-        # @param ConfigId: 个性化配置ID，如：pz-1234abcd
+        # @param ConfigId: <p>个性化配置ID，如：pz-1234abcd</p>
         # @type ConfigId: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String

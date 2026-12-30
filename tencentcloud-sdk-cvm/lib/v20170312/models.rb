@@ -3535,21 +3535,11 @@ module TencentCloud
 
       # DescribeResourcePoolPacks请求参数结构体
       class DescribeResourcePoolPacksRequest < TencentCloud::Common::AbstractModel
-        # @param MaxResults: 返回数量，默认值为10，最小值为10，最大值为100。
+        # @param MaxResults: <p>返回数量，默认值为10，最小值为10，最大值为100。</p>
         # @type MaxResults: Integer
-        # @param NextToken: 分页标记，用于获取下一页数据。
+        # @param NextToken: <p>分页标记，用于获取下一页数据。</p>
         # @type NextToken: String
-        # @param Filters: <li><strong>dedicated-resource-pack-id</strong></li>
-        # <p style="padding-left: 30px;">按照【<strong>实例资源池ID</strong>】进行过滤。形如：rpp-rn99mzt2。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p>
-        # <li><strong>zone</strong></li>
-        # <p style="padding-left: 30px;">按照【<strong>可用区</strong>】进行过滤。形如：ap-guangzhou-6。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><p style="padding-left: 30px;">可选项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a></p>
-        # <li><strong>instance-family</strong></li>
-        # <p style="padding-left: 30px;">按照【<strong>实例类型</strong>】进行过滤。形如：SA9。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p>
-        # <li><strong>instance-type</strong></li>
-        # <p style="padding-left: 30px;">按照【<strong>实例规格</strong>】进行过滤。形如：SA9.96XLARGE1152。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p>
-        # <li><strong>status</strong></li>
-        # <p style="padding-left: 30px;">按照【<strong>实例资源池状态</strong>】进行过滤。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><p style="padding-left: 30px;">可选项：CREATING (创建中) | ACTIVE (运行中) | RETIRED (已过期)</p>
-        # 每次请求的`Filters`的上限为10。
+        # @param Filters: <li><strong>dedicated-resource-pack-id</strong></li><p style="padding-left: 30px;">按照【<strong>实例资源池ID</strong>】进行过滤。形如：rpp-rn99mzt2。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><li><strong>physical-machine-id</strong></li><p style="padding-left: 30px;">按照【<strong>物理机ID</strong>】进行过滤。形如：pm-zo7lhn8j。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><li><strong>zone</strong></li><p style="padding-left: 30px;">按照【<strong>可用区</strong>】进行过滤。形如：ap-guangzhou-6。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><p style="padding-left: 30px;">可选项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a></p><li><strong>instance-family</strong></li><p style="padding-left: 30px;">按照【<strong>实例类型</strong>】进行过滤。形如：SA9。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><li><strong>instance-type</strong></li><p style="padding-left: 30px;">按照【<strong>实例规格</strong>】进行过滤。形如：SA9.96XLARGE1152。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><li><strong>status</strong></li><p style="padding-left: 30px;">按照【<strong>实例资源池状态</strong>】进行过滤。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><p style="padding-left: 30px;">可选项：CREATING (创建中) | ACTIVE (运行中) | RETIRED (已过期)</p><li><strong>owner-type</strong></li><p style="padding-left: 30px;">按照【<strong>实例资源池所有者类型</strong>】进行过滤。</p><p style="padding-left: 30px;">类型：String</p><p style="padding-left: 30px;">必选：否</p><p style="padding-left: 30px;">可选项：SELF (本账号) | GROUP_SHARED (同集团组织内其他账号) </p><p>每次请求的<code>Filters</code>的上限为10。</p>
         # @type Filters: Array
 
         attr_accessor :MaxResults, :NextToken, :Filters
@@ -3576,9 +3566,9 @@ module TencentCloud
 
       # DescribeResourcePoolPacks返回参数结构体
       class DescribeResourcePoolPacksResponse < TencentCloud::Common::AbstractModel
-        # @param DedicatedResourcePackSet: 符合条件的实例资源池列表。
+        # @param DedicatedResourcePackSet: <p>符合条件的实例资源池列表。</p>
         # @type DedicatedResourcePackSet: Array
-        # @param NextToken: 下一页数据的标记，用于分页查询。值为空时表示已到最后一页。
+        # @param NextToken: <p>下一页数据的标记，用于分页查询。值为空时表示已到最后一页。</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NextToken: String
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。

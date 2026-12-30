@@ -1478,6 +1478,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 在任务运行启动后，如果需要修改源库或者目标库的地址，可通过该接口进行修改，修改后任务会重启。
+
+        # @param request: Request instance for ModifySyncEndpointInfos.
+        # @type request: :class:`Tencentcloud::dts::V20211206::ModifySyncEndpointInfosRequest`
+        # @rtype: :class:`Tencentcloud::dts::V20211206::ModifySyncEndpointInfosResponse`
+        def ModifySyncEndpointInfos(request)
+          body = send_request('ModifySyncEndpointInfos', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifySyncEndpointInfosResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 该接口支持在同步任务启动后修改任务的配置
         # 修改同步配置的完整流程：修改同步任务配置->创建修改同步任务配置的校验任务->查询修改配置的校验任务的结果->启动修改配置任务
 

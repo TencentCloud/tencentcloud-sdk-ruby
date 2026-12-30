@@ -269,6 +269,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 本接口用于创建备份数据源实例
+
+        # @param request: Request instance for CreateFileBackupSource.
+        # @type request: :class:`Tencentcloud::bdrc::V20260330::CreateFileBackupSourceRequest`
+        # @rtype: :class:`Tencentcloud::bdrc::V20260330::CreateFileBackupSourceResponse`
+        def CreateFileBackupSource(request)
+          body = send_request('CreateFileBackupSource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = CreateFileBackupSourceResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 创建恢复任务。
 
         # @param request: Request instance for CreateFileRestoreTask.
@@ -567,6 +591,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DeleteFileBackupPlansResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 删除已注册的数据源
+
+        # @param request: Request instance for DeleteFileBackupSources.
+        # @type request: :class:`Tencentcloud::bdrc::V20260330::DeleteFileBackupSourcesRequest`
+        # @rtype: :class:`Tencentcloud::bdrc::V20260330::DeleteFileBackupSourcesResponse`
+        def DeleteFileBackupSources(request)
+          body = send_request('DeleteFileBackupSources', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteFileBackupSourcesResponse.new
             model.deserialize(response['Response'])
             model
           else
@@ -1181,6 +1229,54 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 查询数据源列表
+
+        # @param request: Request instance for DescribeFileBackupSources.
+        # @type request: :class:`Tencentcloud::bdrc::V20260330::DescribeFileBackupSourcesRequest`
+        # @rtype: :class:`Tencentcloud::bdrc::V20260330::DescribeFileBackupSourcesResponse`
+        def DescribeFileBackupSources(request)
+          body = send_request('DescribeFileBackupSources', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeFileBackupSourcesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口用来查询数据源操作掩码
+
+        # @param request: Request instance for DescribeFileBackupSourcesDeniedActions.
+        # @type request: :class:`Tencentcloud::bdrc::V20260330::DescribeFileBackupSourcesDeniedActionsRequest`
+        # @rtype: :class:`Tencentcloud::bdrc::V20260330::DescribeFileBackupSourcesDeniedActionsResponse`
+        def DescribeFileBackupSourcesDeniedActions(request)
+          body = send_request('DescribeFileBackupSourcesDeniedActions', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DescribeFileBackupSourcesDeniedActionsResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 本接口用来浏览已有备份点详情
 
         # @param request: Request instance for DescribeFileBackups.
@@ -1599,6 +1695,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = ModifyFileBackupPlanResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 本接口用于修改已注册的数据源配置
+
+        # @param request: Request instance for ModifyFileBackupSource.
+        # @type request: :class:`Tencentcloud::bdrc::V20260330::ModifyFileBackupSourceRequest`
+        # @rtype: :class:`Tencentcloud::bdrc::V20260330::ModifyFileBackupSourceResponse`
+        def ModifyFileBackupSource(request)
+          body = send_request('ModifyFileBackupSource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = ModifyFileBackupSourceResponse.new
             model.deserialize(response['Response'])
             model
           else

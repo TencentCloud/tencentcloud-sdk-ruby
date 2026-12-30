@@ -804,6 +804,30 @@ module TencentCloud
           raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
         end
 
+        # 删除资源组，支持场景：资源组下节点不存在部署中，运行中，释放中状态
+
+        # @param request: Request instance for DeleteBillingResourceGroup.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DeleteBillingResourceGroupRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DeleteBillingResourceGroupResponse`
+        def DeleteBillingResourceGroup(request)
+          body = send_request('DeleteBillingResourceGroup', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DeleteBillingResourceGroupResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
         # 删除数据源
 
         # @param request: Request instance for DeleteDataSource.
@@ -4163,6 +4187,30 @@ module TencentCloud
           response = JSON.parse(body)
           if response['Response'].key?('Error') == false
             model = DescribeWorkspacesResponse.new
+            model.deserialize(response['Response'])
+            model
+          else
+            code = response['Response']['Error']['Code']
+            message = response['Response']['Error']['Message']
+            reqid = response['Response']['RequestId']
+            raise TencentCloud::Common::TencentCloudSDKException.new(code, message, reqid)
+          end
+        rescue TencentCloud::Common::TencentCloudSDKException => e
+          raise e
+        rescue StandardError => e
+          raise TencentCloud::Common::TencentCloudSDKException.new(nil, e.inspect)
+        end
+
+        # 释放资源组节点; 适用场景：运行中和异常状态的节点
+
+        # @param request: Request instance for DestroyBillingResource.
+        # @type request: :class:`Tencentcloud::tione::V20211111::DestroyBillingResourceRequest`
+        # @rtype: :class:`Tencentcloud::tione::V20211111::DestroyBillingResourceResponse`
+        def DestroyBillingResource(request)
+          body = send_request('DestroyBillingResource', request.serialize)
+          response = JSON.parse(body)
+          if response['Response'].key?('Error') == false
+            model = DestroyBillingResourceResponse.new
             model.deserialize(response['Response'])
             model
           else

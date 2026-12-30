@@ -43,17 +43,22 @@ module TencentCloud
 
       # AI 优化器任务数据
       class AIOptimizerTaskData < TencentCloud::Common::AbstractModel
-        # @param TemplateID: <p>模板ID</p>
+        # @param TemplateID: <p>模板id</p>
         # @type TemplateID: String
+        # @param TemplateId: <p>模板id</p>
+        # @type TemplateId: String
 
-        attr_accessor :TemplateID
+        attr_accessor :TemplateID, :TemplateId
+        extend Gem::Deprecate
+        deprecate :TemplateID, :none, 2026, 12
+        deprecate :TemplateID=, :none, 2026, 12
 
         def initialize(templateid=nil)
-          @TemplateID = templateid
+          @TemplateId = templateid
         end
 
         def deserialize(params)
-          @TemplateID = params['TemplateID']
+          @TemplateId = params['TemplateId']
         end
       end
 
@@ -804,11 +809,11 @@ module TencentCloud
 
       # 查询审计实例的过滤条件
       class AuditInstanceFilters < TencentCloud::Common::AbstractModel
-        # @param Name: 过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。
+        # @param Name: <p>过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。</p>
         # @type Name: String
-        # @param ExactMatch: true表示精确查找，false表示模糊匹配。
+        # @param ExactMatch: <p>true表示精确查找，false表示模糊匹配。</p>
         # @type ExactMatch: Boolean
-        # @param Values: 筛选值
+        # @param Values: <p>筛选值</p>
         # @type Values: Array
 
         attr_accessor :Name, :ExactMatch, :Values
@@ -1096,25 +1101,25 @@ module TencentCloud
 
       # 审计规则模板的详情
       class AuditRuleTemplateInfo < TencentCloud::Common::AbstractModel
-        # @param RuleTemplateId: 规则模板ID。
+        # @param RuleTemplateId: <p>规则模板ID。</p>
         # @type RuleTemplateId: String
-        # @param RuleTemplateName: 规则模板名称。
+        # @param RuleTemplateName: <p>规则模板名称。</p>
         # @type RuleTemplateName: String
-        # @param RuleFilters: 规则模板的过滤条件
+        # @param RuleFilters: <p>规则模板的过滤条件</p>
         # @type RuleFilters: Array
-        # @param Description: 规则模板描述。
+        # @param Description: <p>规则模板描述。</p>
         # @type Description: String
-        # @param CreateAt: 规则模板创建时间。
+        # @param CreateAt: <p>规则模板创建时间。</p>
         # @type CreateAt: String
-        # @param UpdateAt: 规则模板修改时间。
+        # @param UpdateAt: <p>规则模板修改时间。</p>
         # @type UpdateAt: String
-        # @param AlarmLevel: 告警等级。1-低风险，2-中风险，3-高风险。
+        # @param AlarmLevel: <p>告警等级。1-低风险，2-中风险，3-高风险。</p>
         # @type AlarmLevel: Integer
-        # @param AlarmPolicy: 告警策略。0-不告警，1-告警。
+        # @param AlarmPolicy: <p>告警策略。0-不告警，1-告警。</p>
         # @type AlarmPolicy: Integer
-        # @param Status: 模板状态。0-无任务 ，1-修改中。
+        # @param Status: <p>模板状态。0-无任务 ，1-修改中。</p>
         # @type Status: Integer
-        # @param AffectedInstances: 规则模板应用在哪些在实例。
+        # @param AffectedInstances: <p>规则模板应用在哪些实例。</p>
         # @type AffectedInstances: Array
 
         attr_accessor :RuleTemplateId, :RuleTemplateName, :RuleFilters, :Description, :CreateAt, :UpdateAt, :AlarmLevel, :AlarmPolicy, :Status, :AffectedInstances
@@ -1228,7 +1233,7 @@ module TencentCloud
         # @type BackupIntervalTime: Integer
         # @param ReserveDuration: <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
         # @type ReserveDuration: Integer
-        # @param CrossRegionsEnable: <p>跨地域备份开启<br>yes-开启<br>no-关闭</p>
+        # @param CrossRegionsEnable: <p>跨地域备份开启情况。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul>
         # @type CrossRegionsEnable: String
         # @param CrossRegions: <p>跨地域备份地域</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
@@ -1401,15 +1406,15 @@ module TencentCloud
 
       # 备份下载限制参数
       class BackupLimitRestriction < TencentCloud::Common::AbstractModel
-        # @param LimitType: 限制类型
+        # @param LimitType: <p>限制类型</p>
         # @type LimitType: String
-        # @param VpcComparisonSymbol: 该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In
+        # @param VpcComparisonSymbol: <p>该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In</p>
         # @type VpcComparisonSymbol: String
-        # @param IpComparisonSymbol: In: 指定的ip可以下载； NotIn: 指定的ip不可以下载
+        # @param IpComparisonSymbol: <p>In: 指定的ip可以下载； NotIn: 指定的ip不可以下载</p>
         # @type IpComparisonSymbol: String
-        # @param LimitVpcs: 限制下载的vpc设置
+        # @param LimitVpcs: <p>限制下载的vpc设置</p>
         # @type LimitVpcs: Array
-        # @param LimitIps: 限制下载的ip设置
+        # @param LimitIps: <p>限制下载的ip设置</p>
         # @type LimitIps: Array
 
         attr_accessor :LimitType, :VpcComparisonSymbol, :IpComparisonSymbol, :LimitVpcs, :LimitIps
@@ -3219,19 +3224,19 @@ module TencentCloud
 
       # 集群从可用区信息
       class ClusterSlaveData < TencentCloud::Common::AbstractModel
-        # @param OldMasterZone: 旧主可用区
+        # @param OldMasterZone: <p>旧主可用区</p>
         # @type OldMasterZone: String
-        # @param OldSlaveZone: 旧从可用区
+        # @param OldSlaveZone: <p>旧从可用区</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type OldSlaveZone: Array
-        # @param NewMasterZone: 新主可用区
+        # @param NewMasterZone: <p>新主可用区</p>
         # @type NewMasterZone: String
-        # @param NewSlaveZone: 新从可用区
+        # @param NewSlaveZone: <p>新从可用区</p>
         # 注意：此字段可能返回 null，表示取不到有效值。
         # @type NewSlaveZone: Array
-        # @param NewSlaveZoneAttr: 新从可用区属性
+        # @param NewSlaveZoneAttr: <p>新从可用区属性</p>
         # @type NewSlaveZoneAttr: Array
-        # @param OldSlaveZoneAttr: 旧可用区属性
+        # @param OldSlaveZoneAttr: <p>旧可用区属性</p>
         # @type OldSlaveZoneAttr: Array
 
         attr_accessor :OldMasterZone, :OldSlaveZone, :NewMasterZone, :NewSlaveZone, :NewSlaveZoneAttr, :OldSlaveZoneAttr
@@ -5711,10 +5716,12 @@ module TencentCloud
         # @type RealZone: String
         # @param ServerlessQuotaInfo: <p>实例Serverless弹性信息</p>
         # @type ServerlessQuotaInfo: :class:`Tencentcloud::Cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        # @param ServerlessGroupId: <p>横弹组ID</p>
+        # @type ServerlessGroupId: String
 
-        attr_accessor :Uin, :AppId, :ClusterId, :ClusterName, :InstanceId, :InstanceName, :ProjectId, :Region, :Zone, :Status, :StatusDesc, :DbMode, :DbType, :DbVersion, :Cpu, :Memory, :Storage, :InstanceType, :InstanceRole, :UpdateTime, :CreateTime, :VpcId, :SubnetId, :Vip, :Vport, :PayMode, :PeriodEndTime, :DestroyDeadlineText, :IsolateTime, :NetType, :WanDomain, :WanIP, :WanPort, :WanStatus, :DestroyTime, :CynosVersion, :ProcessingTask, :RenewFlag, :MinCpu, :MaxCpu, :ServerlessStatus, :StorageId, :StoragePayMode, :PhysicalZone, :BusinessType, :Tasks, :IsFreeze, :ResourceTags, :MasterZone, :SlaveZones, :InstanceNetInfo, :ResourcePackages, :InstanceIndexMode, :InstanceAbility, :DeviceType, :InstanceStorageType, :CynosVersionTag, :NodeList, :GdnId, :RealZone, :ServerlessQuotaInfo
+        attr_accessor :Uin, :AppId, :ClusterId, :ClusterName, :InstanceId, :InstanceName, :ProjectId, :Region, :Zone, :Status, :StatusDesc, :DbMode, :DbType, :DbVersion, :Cpu, :Memory, :Storage, :InstanceType, :InstanceRole, :UpdateTime, :CreateTime, :VpcId, :SubnetId, :Vip, :Vport, :PayMode, :PeriodEndTime, :DestroyDeadlineText, :IsolateTime, :NetType, :WanDomain, :WanIP, :WanPort, :WanStatus, :DestroyTime, :CynosVersion, :ProcessingTask, :RenewFlag, :MinCpu, :MaxCpu, :ServerlessStatus, :StorageId, :StoragePayMode, :PhysicalZone, :BusinessType, :Tasks, :IsFreeze, :ResourceTags, :MasterZone, :SlaveZones, :InstanceNetInfo, :ResourcePackages, :InstanceIndexMode, :InstanceAbility, :DeviceType, :InstanceStorageType, :CynosVersionTag, :NodeList, :GdnId, :RealZone, :ServerlessQuotaInfo, :ServerlessGroupId
 
-        def initialize(uin=nil, appid=nil, clusterid=nil, clustername=nil, instanceid=nil, instancename=nil, projectid=nil, region=nil, zone=nil, status=nil, statusdesc=nil, dbmode=nil, dbtype=nil, dbversion=nil, cpu=nil, memory=nil, storage=nil, instancetype=nil, instancerole=nil, updatetime=nil, createtime=nil, vpcid=nil, subnetid=nil, vip=nil, vport=nil, paymode=nil, periodendtime=nil, destroydeadlinetext=nil, isolatetime=nil, nettype=nil, wandomain=nil, wanip=nil, wanport=nil, wanstatus=nil, destroytime=nil, cynosversion=nil, processingtask=nil, renewflag=nil, mincpu=nil, maxcpu=nil, serverlessstatus=nil, storageid=nil, storagepaymode=nil, physicalzone=nil, businesstype=nil, tasks=nil, isfreeze=nil, resourcetags=nil, masterzone=nil, slavezones=nil, instancenetinfo=nil, resourcepackages=nil, instanceindexmode=nil, instanceability=nil, devicetype=nil, instancestoragetype=nil, cynosversiontag=nil, nodelist=nil, gdnid=nil, realzone=nil, serverlessquotainfo=nil)
+        def initialize(uin=nil, appid=nil, clusterid=nil, clustername=nil, instanceid=nil, instancename=nil, projectid=nil, region=nil, zone=nil, status=nil, statusdesc=nil, dbmode=nil, dbtype=nil, dbversion=nil, cpu=nil, memory=nil, storage=nil, instancetype=nil, instancerole=nil, updatetime=nil, createtime=nil, vpcid=nil, subnetid=nil, vip=nil, vport=nil, paymode=nil, periodendtime=nil, destroydeadlinetext=nil, isolatetime=nil, nettype=nil, wandomain=nil, wanip=nil, wanport=nil, wanstatus=nil, destroytime=nil, cynosversion=nil, processingtask=nil, renewflag=nil, mincpu=nil, maxcpu=nil, serverlessstatus=nil, storageid=nil, storagepaymode=nil, physicalzone=nil, businesstype=nil, tasks=nil, isfreeze=nil, resourcetags=nil, masterzone=nil, slavezones=nil, instancenetinfo=nil, resourcepackages=nil, instanceindexmode=nil, instanceability=nil, devicetype=nil, instancestoragetype=nil, cynosversiontag=nil, nodelist=nil, gdnid=nil, realzone=nil, serverlessquotainfo=nil, serverlessgroupid=nil)
           @Uin = uin
           @AppId = appid
           @ClusterId = clusterid
@@ -5776,6 +5783,7 @@ module TencentCloud
           @GdnId = gdnid
           @RealZone = realzone
           @ServerlessQuotaInfo = serverlessquotainfo
+          @ServerlessGroupId = serverlessgroupid
         end
 
         def deserialize(params)
@@ -5874,6 +5882,7 @@ module TencentCloud
             @ServerlessQuotaInfo = InstanceServerlessQuotaInfo.new
             @ServerlessQuotaInfo.deserialize(params['ServerlessQuotaInfo'])
           end
+          @ServerlessGroupId = params['ServerlessGroupId']
         end
       end
 
@@ -5959,10 +5968,12 @@ module TencentCloud
         # @type StorageVersion: String
         # @param ServerlessQuotaInfo: <p>实例Serverless弹性信息</p>
         # @type ServerlessQuotaInfo: :class:`Tencentcloud::Cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        # @param ServerlessGroupId: <p>横弹组ID</p>
+        # @type ServerlessGroupId: String
 
-        attr_accessor :Uin, :AppId, :ClusterId, :ClusterName, :InstanceId, :InstanceName, :ProjectId, :Region, :Zone, :Status, :StatusDesc, :ServerlessStatus, :DbType, :DbVersion, :Cpu, :Memory, :Storage, :InstanceType, :InstanceRole, :UpdateTime, :CreateTime, :PayMode, :PeriodEndTime, :NetType, :VpcId, :SubnetId, :Vip, :Vport, :WanDomain, :Charset, :CynosVersion, :RenewFlag, :MinCpu, :MaxCpu, :DbMode, :MasterZone, :RealZone, :SlaveZones, :StorageVersion, :ServerlessQuotaInfo
+        attr_accessor :Uin, :AppId, :ClusterId, :ClusterName, :InstanceId, :InstanceName, :ProjectId, :Region, :Zone, :Status, :StatusDesc, :ServerlessStatus, :DbType, :DbVersion, :Cpu, :Memory, :Storage, :InstanceType, :InstanceRole, :UpdateTime, :CreateTime, :PayMode, :PeriodEndTime, :NetType, :VpcId, :SubnetId, :Vip, :Vport, :WanDomain, :Charset, :CynosVersion, :RenewFlag, :MinCpu, :MaxCpu, :DbMode, :MasterZone, :RealZone, :SlaveZones, :StorageVersion, :ServerlessQuotaInfo, :ServerlessGroupId
 
-        def initialize(uin=nil, appid=nil, clusterid=nil, clustername=nil, instanceid=nil, instancename=nil, projectid=nil, region=nil, zone=nil, status=nil, statusdesc=nil, serverlessstatus=nil, dbtype=nil, dbversion=nil, cpu=nil, memory=nil, storage=nil, instancetype=nil, instancerole=nil, updatetime=nil, createtime=nil, paymode=nil, periodendtime=nil, nettype=nil, vpcid=nil, subnetid=nil, vip=nil, vport=nil, wandomain=nil, charset=nil, cynosversion=nil, renewflag=nil, mincpu=nil, maxcpu=nil, dbmode=nil, masterzone=nil, realzone=nil, slavezones=nil, storageversion=nil, serverlessquotainfo=nil)
+        def initialize(uin=nil, appid=nil, clusterid=nil, clustername=nil, instanceid=nil, instancename=nil, projectid=nil, region=nil, zone=nil, status=nil, statusdesc=nil, serverlessstatus=nil, dbtype=nil, dbversion=nil, cpu=nil, memory=nil, storage=nil, instancetype=nil, instancerole=nil, updatetime=nil, createtime=nil, paymode=nil, periodendtime=nil, nettype=nil, vpcid=nil, subnetid=nil, vip=nil, vport=nil, wandomain=nil, charset=nil, cynosversion=nil, renewflag=nil, mincpu=nil, maxcpu=nil, dbmode=nil, masterzone=nil, realzone=nil, slavezones=nil, storageversion=nil, serverlessquotainfo=nil, serverlessgroupid=nil)
           @Uin = uin
           @AppId = appid
           @ClusterId = clusterid
@@ -6003,6 +6014,7 @@ module TencentCloud
           @SlaveZones = slavezones
           @StorageVersion = storageversion
           @ServerlessQuotaInfo = serverlessquotainfo
+          @ServerlessGroupId = serverlessgroupid
         end
 
         def deserialize(params)
@@ -6049,6 +6061,7 @@ module TencentCloud
             @ServerlessQuotaInfo = InstanceServerlessQuotaInfo.new
             @ServerlessQuotaInfo.deserialize(params['ServerlessQuotaInfo'])
           end
+          @ServerlessGroupId = params['ServerlessGroupId']
         end
       end
 
@@ -14363,39 +14376,39 @@ module TencentCloud
 
       # 实例信息
       class InstanceSet < TencentCloud::Common::AbstractModel
-        # @param DbMode: 数据库模式
+        # @param DbMode: <p>数据库模式</p>
         # @type DbMode: String
-        # @param InstanceCpu: cpu核数
+        # @param InstanceCpu: <p>cpu核数</p>
         # @type InstanceCpu: Integer
-        # @param InstanceDeviceType: 实例类型
+        # @param InstanceDeviceType: <p>实例类型</p>
         # @type InstanceDeviceType: String
-        # @param InstanceId: 实例ID
+        # @param InstanceId: <p>实例ID</p>
         # @type InstanceId: String
-        # @param InstanceMemory: 内存
+        # @param InstanceMemory: <p>内存</p>
         # @type InstanceMemory: Integer
-        # @param InstanceName: 实例名称
+        # @param InstanceName: <p>实例名称</p>
         # @type InstanceName: String
-        # @param InstanceRole: 实例角色
+        # @param InstanceRole: <p>实例角色</p>
         # @type InstanceRole: String
-        # @param InstanceStatus: 实例状态
+        # @param InstanceStatus: <p>实例状态</p>
         # @type InstanceStatus: String
-        # @param InstanceStatusDesc: 状态描述
+        # @param InstanceStatusDesc: <p>状态描述</p>
         # @type InstanceStatusDesc: String
-        # @param InstanceStorage: 硬盘
+        # @param InstanceStorage: <p>硬盘</p>
         # @type InstanceStorage: Integer
-        # @param InstanceStorageType: 硬盘类型
+        # @param InstanceStorageType: <p>硬盘类型</p>
         # @type InstanceStorageType: String
-        # @param InstanceType: 引擎类型
+        # @param InstanceType: <p>引擎类型</p>
         # @type InstanceType: String
-        # @param MaintainDuration: 持续的时间
+        # @param MaintainDuration: <p>持续的时间</p>
         # @type MaintainDuration: Integer
-        # @param MaintainStartTime: 执行开始时间(距离0点的秒数)
+        # @param MaintainStartTime: <p>执行开始时间(距离0点的秒数)</p>
         # @type MaintainStartTime: Integer
-        # @param MaintainWeekDays: 可以执行的时间，枚举值：["Mon","Tue","Wed","Thu","Fri", "Sat", "Sun"]
+        # @param MaintainWeekDays: <p>可以执行的时间，枚举值：[&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]</p>
         # @type MaintainWeekDays: Array
-        # @param NodeList: 节点列表
+        # @param NodeList: <p>节点列表</p>
         # @type NodeList: Array
-        # @param InstanceTasks: 实例任务
+        # @param InstanceTasks: <p>实例任务</p>
         # @type InstanceTasks: Array
 
         attr_accessor :DbMode, :InstanceCpu, :InstanceDeviceType, :InstanceId, :InstanceMemory, :InstanceName, :InstanceRole, :InstanceStatus, :InstanceStatusDesc, :InstanceStorage, :InstanceStorageType, :InstanceType, :MaintainDuration, :MaintainStartTime, :MaintainWeekDays, :NodeList, :InstanceTasks
@@ -14552,15 +14565,15 @@ module TencentCloud
 
       # 实例初始化配置信息
       class IntegrateInstanceInfo < TencentCloud::Common::AbstractModel
-        # @param Cpu: 实例cpu
+        # @param Cpu: <p>实例cpu</p>
         # @type Cpu: Integer
-        # @param Memory: 实例内存
+        # @param Memory: <p>实例内存</p>
         # @type Memory: Integer
-        # @param InstanceType: 实例类型 rw/ro
+        # @param InstanceType: <p>实例类型 rw/ro</p>
         # @type InstanceType: String
-        # @param InstanceCount: 实例个数,范围[1,15]
+        # @param InstanceCount: <p>实例个数,范围[1,15]</p>
         # @type InstanceCount: Integer
-        # @param DeviceType: 实例机器类型 common-公通用型,exclusive-独享型
+        # @param DeviceType: <p>实例机器类型。</p><p>枚举值：</p><ul><li>common： 通用型</li><li>exclusive： 独享型</li></ul>
         # @type DeviceType: String
 
         attr_accessor :Cpu, :Memory, :InstanceType, :InstanceCount, :DeviceType
@@ -15198,35 +15211,35 @@ module TencentCloud
 
       # libra分析集群源数据库信息
       class LibraDBClusterSrcInfo < TencentCloud::Common::AbstractModel
-        # @param SrcInstanceType: 源端类型
+        # @param SrcInstanceType: <p>源端类型</p>
         # @type SrcInstanceType: String
-        # @param AccessType: 网络类型
+        # @param AccessType: <p>网络类型</p>
         # @type AccessType: String
-        # @param SrcInstanceId: 源端实例ID
+        # @param SrcInstanceId: <p>源端实例ID</p>
         # @type SrcInstanceId: String
-        # @param SrcClusterId: 源端集群ID
+        # @param SrcClusterId: <p>源端集群ID</p>
         # @type SrcClusterId: String
-        # @param IP: 地址
+        # @param IP: <p>地址</p>
         # @type IP: String
-        # @param Port: 端口
+        # @param Port: <p>端口</p>
         # @type Port: String
-        # @param User: 用户名
+        # @param User: <p>用户名</p>
         # @type User: String
-        # @param Password: 密码
+        # @param Password: <p>密码</p>
         # @type Password: String
-        # @param SqlMode: 源端sql_mode
+        # @param SqlMode: <p>源端sql_mode</p>
         # @type SqlMode: String
-        # @param SrcAppId: 源端应用id
+        # @param SrcAppId: <p>源端应用id</p>
         # @type SrcAppId: Integer
-        # @param SrcUin: 源端账号
+        # @param SrcUin: <p>源端账号</p>
         # @type SrcUin: String
-        # @param SrcSubAccountUin: 源端子账号
+        # @param SrcSubAccountUin: <p>源端子账号</p>
         # @type SrcSubAccountUin: String
-        # @param AccountMode: 账号
+        # @param AccountMode: <p>账号</p>
         # @type AccountMode: String
-        # @param Region: 源端实例地域
+        # @param Region: <p>源端实例地域</p>
         # @type Region: String
-        # @param Operation: 对源端实例的操作
+        # @param Operation: <p>对源端实例的操作</p>
         # @type Operation: String
 
         attr_accessor :SrcInstanceType, :AccessType, :SrcInstanceId, :SrcClusterId, :IP, :Port, :User, :Password, :SqlMode, :SrcAppId, :SrcUin, :SrcSubAccountUin, :AccountMode, :Region, :Operation
@@ -15270,27 +15283,27 @@ module TencentCloud
 
       # libra实例初始化信息
       class LibraDBInstanceInitInfo < TencentCloud::Common::AbstractModel
-        # @param Cpu: cpu
+        # @param Cpu: <p>cpu</p>
         # @type Cpu: Integer
-        # @param Memory: 内存
+        # @param Memory: <p>内存</p>
         # @type Memory: Integer
-        # @param StorageSize: 硬盘
+        # @param StorageSize: <p>硬盘</p>
         # @type StorageSize: Integer
-        # @param StorageType: 存储类型
+        # @param StorageType: <p>存储类型</p>
         # @type StorageType: String
-        # @param InstanceType: 实例类型
+        # @param InstanceType: <p>实例类型</p>
         # @type InstanceType: String
-        # @param LibraDBVersion: 实例版本
+        # @param LibraDBVersion: <p>实例版本</p>
         # @type LibraDBVersion: String
-        # @param InstanceCount: 实例数量
+        # @param InstanceCount: <p>实例数量</p>
         # @type InstanceCount: Integer
-        # @param VpcId: vpc id
+        # @param VpcId: <p>vpc id</p>
         # @type VpcId: String
-        # @param SubnetId: subnet id
+        # @param SubnetId: <p>subnet id</p>
         # @type SubnetId: String
-        # @param Port: 端口
+        # @param Port: <p>端口</p>
         # @type Port: Integer
-        # @param ReplicasNum: 购买实例副本数
+        # @param ReplicasNum: <p>购买实例副本数</p>
         # @type ReplicasNum: Integer
 
         attr_accessor :Cpu, :Memory, :StorageSize, :StorageType, :InstanceType, :LibraDBVersion, :InstanceCount, :VpcId, :SubnetId, :Port, :ReplicasNum
@@ -15390,51 +15403,51 @@ module TencentCloud
 
       # libra实例信息
       class LibraInstanceSet < TencentCloud::Common::AbstractModel
-        # @param DbMode: 数据库模式
+        # @param DbMode: <p>数据库模式</p>
         # @type DbMode: String
-        # @param InstanceCpu: cpu核数
+        # @param InstanceCpu: <p>cpu核数</p>
         # @type InstanceCpu: Integer
-        # @param InstanceDeviceType: 实例类型
+        # @param InstanceDeviceType: <p>实例类型</p>
         # @type InstanceDeviceType: String
-        # @param InstanceGroupId: 组id
+        # @param InstanceGroupId: <p>组id</p>
         # @type InstanceGroupId: String
-        # @param InstanceId: 实例id
+        # @param InstanceId: <p>实例id</p>
         # @type InstanceId: String
-        # @param InstanceMemory: 内存
+        # @param InstanceMemory: <p>内存</p>
         # @type InstanceMemory: Integer
-        # @param InstanceName: 实例名称
+        # @param InstanceName: <p>实例名称</p>
         # @type InstanceName: String
-        # @param InstancePayMode: 付费模式
+        # @param InstancePayMode: <p>付费模式</p>
         # @type InstancePayMode: Integer
-        # @param InstancePeriodEndTime: 付费结束时间
+        # @param InstancePeriodEndTime: <p>付费结束时间</p>
         # @type InstancePeriodEndTime: String
-        # @param InstanceRole: 实例角色
+        # @param InstanceRole: <p>实例角色</p>
         # @type InstanceRole: String
-        # @param InstanceStatus: 实例状态
+        # @param InstanceStatus: <p>实例状态</p>
         # @type InstanceStatus: String
-        # @param InstanceStatusDesc: 实例状态描述
+        # @param InstanceStatusDesc: <p>实例状态描述</p>
         # @type InstanceStatusDesc: String
-        # @param NetType: 网络类型
+        # @param NetType: <p>网络类型</p>
         # @type NetType: String
-        # @param UniqSubnetId: 子网id
+        # @param UniqSubnetId: <p>子网id</p>
         # @type UniqSubnetId: String
-        # @param UniqVpcId: vpcid
+        # @param UniqVpcId: <p>vpcid</p>
         # @type UniqVpcId: String
-        # @param Vip: 虚拟ip
+        # @param Vip: <p>虚拟ip</p>
         # @type Vip: String
-        # @param Vport: 虚拟端口
+        # @param Vport: <p>虚拟端口</p>
         # @type Vport: Integer
-        # @param WanDomain: 外网区域
+        # @param WanDomain: <p>外网区域</p>
         # @type WanDomain: String
-        # @param WanIP: 外网ip
+        # @param WanIP: <p>外网ip</p>
         # @type WanIP: String
-        # @param WanPort: 外网port
+        # @param WanPort: <p>外网port</p>
         # @type WanPort: Integer
-        # @param WanStatus: 外网状态
+        # @param WanStatus: <p>外网状态</p>
         # @type WanStatus: String
-        # @param InstanceStorage: 硬盘
+        # @param InstanceStorage: <p>硬盘</p>
         # @type InstanceStorage: Integer
-        # @param InstanceStorageType: 硬盘类型
+        # @param InstanceStorageType: <p>硬盘类型</p>
         # @type InstanceStorageType: String
 
         attr_accessor :DbMode, :InstanceCpu, :InstanceDeviceType, :InstanceGroupId, :InstanceId, :InstanceMemory, :InstanceName, :InstancePayMode, :InstancePeriodEndTime, :InstanceRole, :InstanceStatus, :InstanceStatusDesc, :NetType, :UniqSubnetId, :UniqVpcId, :Vip, :Vport, :WanDomain, :WanIP, :WanPort, :WanStatus, :InstanceStorage, :InstanceStorageType
@@ -19392,37 +19405,37 @@ module TencentCloud
 
       # 参数信息
       class ParamInfo < TencentCloud::Common::AbstractModel
-        # @param CurrentValue: 当前值
+        # @param CurrentValue: <p>当前值</p>
         # @type CurrentValue: String
-        # @param Default: 默认值
+        # @param Default: <p>默认值</p>
         # @type Default: String
-        # @param EnumValue: 参数为enum/string/bool时，可选值列表
+        # @param EnumValue: <p>参数为enum/string/bool时，可选值列表</p>
         # @type EnumValue: Array
-        # @param Max: 参数类型为float/integer时的最大值
+        # @param Max: <p>参数类型为float/integer时的最大值</p>
         # @type Max: String
-        # @param Min: 参数类型为float/integer时的最小值
+        # @param Min: <p>参数类型为float/integer时的最小值</p>
         # @type Min: String
-        # @param ParamName: 参数名称
+        # @param ParamName: <p>参数名称</p>
         # @type ParamName: String
-        # @param NeedReboot: 是否需要重启生效
+        # @param NeedReboot: <p>修改参数后，是否需要重启数据库以使参数生效。</p><p>枚举值：</p><ul><li>0： 不需要重启</li><li>1： 需要重启</li></ul>
         # @type NeedReboot: Integer
-        # @param ParamType: 参数类型：integer/float/string/enum/bool
+        # @param ParamType: <p>参数类型：integer/float/string/enum/bool</p>
         # @type ParamType: String
-        # @param MatchType: 匹配类型，multiVal, regex在参数类型是string时使用
+        # @param MatchType: <p>匹配类型，multiVal, regex在参数类型是string时使用</p>
         # @type MatchType: String
-        # @param MatchValue: 匹配目标值，当multiVal时，各个key用;分割
+        # @param MatchValue: <p>匹配目标值，当multiVal时，各个key用;分割</p>
         # @type MatchValue: String
-        # @param Description: 参数描述
+        # @param Description: <p>参数描述</p>
         # @type Description: String
-        # @param IsGlobal: 是否为全局参数
+        # @param IsGlobal: <p>是否为全局参数</p>
         # @type IsGlobal: Integer
-        # @param ModifiableInfo: 参数是否可修改
+        # @param ModifiableInfo: <p>参数是否可修改</p>
         # @type ModifiableInfo: :class:`Tencentcloud::Cynosdb.v20190107.models.ModifiableInfo`
-        # @param IsFunc: 是否为函数
+        # @param IsFunc: <p>是否为函数</p>
         # @type IsFunc: Boolean
-        # @param Func: 函数
+        # @param Func: <p>函数</p>
         # @type Func: String
-        # @param FuncPattern: 支持公式的参数的默认公式样式
+        # @param FuncPattern: <p>支持公式的参数的默认公式样式</p>
         # @type FuncPattern: String
 
         attr_accessor :CurrentValue, :Default, :EnumValue, :Max, :Min, :ParamName, :NeedReboot, :ParamType, :MatchType, :MatchValue, :Description, :IsGlobal, :ModifiableInfo, :IsFunc, :Func, :FuncPattern
@@ -19678,21 +19691,21 @@ module TencentCloud
 
       # 安全组规则
       class PolicyRule < TencentCloud::Common::AbstractModel
-        # @param Action: 策略，ACCEPT或者DROP
+        # @param Action: <p>策略，ACCEPT或者DROP</p>
         # @type Action: String
-        # @param CidrIp: 来源Ip或Ip段，例如192.168.0.0/16
+        # @param CidrIp: <p>来源Ip或Ip段，例如192.168.0.0/16</p>
         # @type CidrIp: String
-        # @param PortRange: 端口
+        # @param PortRange: <p>端口</p>
         # @type PortRange: String
-        # @param IpProtocol: 网络协议，支持udp、tcp等
+        # @param IpProtocol: <p>网络协议，支持udp、tcp等</p>
         # @type IpProtocol: String
-        # @param ServiceModule: 协议端口ID或者协议端口组ID。
+        # @param ServiceModule: <p>协议端口ID或者协议端口组ID。</p>
         # @type ServiceModule: String
-        # @param AddressModule: IP地址ID或者ID地址组ID。
+        # @param AddressModule: <p>IP地址ID或者IP地址组ID。</p>
         # @type AddressModule: String
-        # @param Id: id
+        # @param Id: <p>id</p>
         # @type Id: String
-        # @param Desc: 描述
+        # @param Desc: <p>描述</p>
         # @type Desc: String
 
         attr_accessor :Action, :CidrIp, :PortRange, :IpProtocol, :ServiceModule, :AddressModule, :Id, :Desc
@@ -19920,9 +19933,9 @@ module TencentCloud
         # @type LoadBalanceMode: String
         # @param OpenConnectionPool: <p>是否开启连接池</p><p>枚举值：</p><ul><li>yes： 打开</li><li>no： 不打开</li></ul>
         # @type OpenConnectionPool: String
-        # @param ConnectionPoolType: <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事物级连接池</li></ul>
+        # @param ConnectionPoolType: <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事务级连接池</li></ul>
         # @type ConnectionPoolType: String
-        # @param ConnectionPoolTimeOut: <p>连接池阀值</p>
+        # @param ConnectionPoolTimeOut: <p>连接池阈值</p>
         # @type ConnectionPoolTimeOut: Integer
 
         attr_accessor :UniqueVpcId, :UniqueSubnetId, :SecurityGroupIds, :WeightMode, :AutoAddRo, :RwType, :FailOver, :ConsistencyTimeOut, :ConsistencyType, :TransSplit, :AccessMode, :InstanceWeights, :Description, :LoadBalanceMode, :OpenConnectionPool, :ConnectionPoolType, :ConnectionPoolTimeOut
@@ -19995,14 +20008,16 @@ module TencentCloud
         # @type AppId: Integer
         # @param OpenRw: <p>读写节点开通数据库代理</p>
         # @type OpenRw: String
+        # @param ServerlessGroupId: <p>横弹组ID</p>
+        # @type ServerlessGroupId: String
         # @param CreateTime: <p>创建时间</p>
         # @type CreateTime: String
         # @param UpdateTime: <p>更新时间</p>
         # @type UpdateTime: String
 
-        attr_accessor :ProxyGroupId, :ProxyNodeCount, :Status, :Region, :Zone, :CurrentProxyVersion, :ClusterId, :AppId, :OpenRw, :CreateTime, :UpdateTime
+        attr_accessor :ProxyGroupId, :ProxyNodeCount, :Status, :Region, :Zone, :CurrentProxyVersion, :ClusterId, :AppId, :OpenRw, :ServerlessGroupId, :CreateTime, :UpdateTime
 
-        def initialize(proxygroupid=nil, proxynodecount=nil, status=nil, region=nil, zone=nil, currentproxyversion=nil, clusterid=nil, appid=nil, openrw=nil, createtime=nil, updatetime=nil)
+        def initialize(proxygroupid=nil, proxynodecount=nil, status=nil, region=nil, zone=nil, currentproxyversion=nil, clusterid=nil, appid=nil, openrw=nil, serverlessgroupid=nil, createtime=nil, updatetime=nil)
           @ProxyGroupId = proxygroupid
           @ProxyNodeCount = proxynodecount
           @Status = status
@@ -20012,6 +20027,7 @@ module TencentCloud
           @ClusterId = clusterid
           @AppId = appid
           @OpenRw = openrw
+          @ServerlessGroupId = serverlessgroupid
           @CreateTime = createtime
           @UpdateTime = updatetime
         end
@@ -20026,6 +20042,7 @@ module TencentCloud
           @ClusterId = params['ClusterId']
           @AppId = params['AppId']
           @OpenRw = params['OpenRw']
+          @ServerlessGroupId = params['ServerlessGroupId']
           @CreateTime = params['CreateTime']
           @UpdateTime = params['UpdateTime']
         end
@@ -20113,7 +20130,7 @@ module TencentCloud
         # @type AutoAddRo: String
         # @param InstanceWeights: <p>实例权重数组</p>
         # @type InstanceWeights: Array
-        # @param OpenRw: <p>是否开通读写节点，yse-是，no-否</p>
+        # @param OpenRw: <p>是否开通读写节点</p><p>枚举值：</p><ul><li>yes： 是</li><li>no： 否</li></ul>
         # @type OpenRw: String
         # @param RwType: <p>读写属性，可选值：READWRITE,READONLY</p>
         # @type RwType: String
@@ -21847,11 +21864,11 @@ module TencentCloud
 
       # 审计规则的规则过滤条件
       class RuleFilters < TencentCloud::Common::AbstractModel
-        # @param Type: 审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。
+        # @param Type: <p>审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。</p>
         # @type Type: String
-        # @param Compare: 审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。
+        # @param Compare: <p>审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。</p>
         # @type Compare: String
-        # @param Value: 审计规则过滤条件的匹配值。
+        # @param Value: <p>审计规则过滤条件的匹配值。</p>
         # @type Value: Array
 
         attr_accessor :Type, :Compare, :Value
@@ -22646,21 +22663,21 @@ module TencentCloud
 
       # 快照备份设置
       class SnapshotBackupConfig < TencentCloud::Common::AbstractModel
-        # @param BackupCustomAutoTime: 系统自动时间
+        # @param BackupCustomAutoTime: <p>系统自动时间</p>
         # @type BackupCustomAutoTime: Boolean
-        # @param BackupTimeBeg: 表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+        # @param BackupTimeBeg: <p>表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
         # @type BackupTimeBeg: Integer
-        # @param BackupTimeEnd: 表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+        # @param BackupTimeEnd: <p>表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
         # @type BackupTimeEnd: Integer
-        # @param BackupWeekDays: 该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份
+        # @param BackupWeekDays: <p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>
         # @type BackupWeekDays: Array
-        # @param BackupIntervalTime: 间隔时间
+        # @param BackupIntervalTime: <p>间隔时间</p>
         # @type BackupIntervalTime: Integer
-        # @param ReserveDuration: 表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000
+        # @param ReserveDuration: <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
         # @type ReserveDuration: Integer
-        # @param BackupTriggerStrategy: 自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份
+        # @param BackupTriggerStrategy: <p>自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份</p>
         # @type BackupTriggerStrategy: String
-        # @param AutoCopyVaults: 保险箱信息
+        # @param AutoCopyVaults: <p>保险箱信息</p>
         # @type AutoCopyVaults: Array
 
         attr_accessor :BackupCustomAutoTime, :BackupTimeBeg, :BackupTimeEnd, :BackupWeekDays, :BackupIntervalTime, :ReserveDuration, :BackupTriggerStrategy, :AutoCopyVaults
@@ -23279,23 +23296,23 @@ module TencentCloud
 
       # 计费询价结果
       class TradePrice < TencentCloud::Common::AbstractModel
-        # @param TotalPrice: 预付费模式下资源总价，不包含优惠，单位:分
+        # @param TotalPrice: <p>预付费模式下资源总价，不包含优惠，单位:分</p>
         # @type TotalPrice: Integer
-        # @param Discount: 总的折扣，100表示100%不打折
+        # @param Discount: <p>总的折扣，100表示100%不打折</p>
         # @type Discount: Float
-        # @param TotalPriceDiscount: 预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount
+        # @param TotalPriceDiscount: <p>预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount</p>
         # @type TotalPriceDiscount: Integer
-        # @param UnitPrice: 后付费模式下的单位资源价格，不包含优惠，单位:分
+        # @param UnitPrice: <p>后付费模式下的单位资源价格，不包含优惠，单位:分</p>
         # @type UnitPrice: Integer
-        # @param UnitPriceDiscount: 优惠后后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPricet × Discount
+        # @param UnitPriceDiscount: <p>优惠后，后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPrice × Discount</p>
         # @type UnitPriceDiscount: Integer
-        # @param ChargeUnit: 计费价格单位
+        # @param ChargeUnit: <p>计费价格单位</p>
         # @type ChargeUnit: String
-        # @param UnitPriceHighPrecision: 高精度下不包含优惠价格
+        # @param UnitPriceHighPrecision: <p>高精度下不包含优惠价格</p>
         # @type UnitPriceHighPrecision: String
-        # @param UnitPriceDiscountHighPrecision: 高精度下优惠后价格
+        # @param UnitPriceDiscountHighPrecision: <p>高精度下优惠后价格</p>
         # @type UnitPriceDiscountHighPrecision: String
-        # @param AmountUnit: 货币单位
+        # @param AmountUnit: <p>货币单位</p>
         # @type AmountUnit: String
 
         attr_accessor :TotalPrice, :Discount, :TotalPriceDiscount, :UnitPrice, :UnitPriceDiscount, :ChargeUnit, :UnitPriceHighPrecision, :UnitPriceDiscountHighPrecision, :AmountUnit

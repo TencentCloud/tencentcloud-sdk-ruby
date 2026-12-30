@@ -11543,10 +11543,12 @@ module TencentCloud
         # @type TagIds: Array
         # @param TagFilters: <p>按标签 K:V 过滤路由（AND 语义，前端下拉直传场景），最多 10 个。与 TagIds 同时传时取交集</p>
         # @type TagFilters: Array
+        # @param RouteNameOrID: <p>按路由名称或路由 ID 模糊查询。</p>
+        # @type RouteNameOrID: String
 
-        attr_accessor :GatewayId, :Limit, :Offset, :ServiceId, :ServiceName, :RouteName, :Filters, :RouteTypes, :GrayRoutesFirst, :OrderField, :OrderType, :TagIds, :TagFilters
+        attr_accessor :GatewayId, :Limit, :Offset, :ServiceId, :ServiceName, :RouteName, :Filters, :RouteTypes, :GrayRoutesFirst, :OrderField, :OrderType, :TagIds, :TagFilters, :RouteNameOrID
 
-        def initialize(gatewayid=nil, limit=nil, offset=nil, serviceid=nil, servicename=nil, routename=nil, filters=nil, routetypes=nil, grayroutesfirst=nil, orderfield=nil, ordertype=nil, tagids=nil, tagfilters=nil)
+        def initialize(gatewayid=nil, limit=nil, offset=nil, serviceid=nil, servicename=nil, routename=nil, filters=nil, routetypes=nil, grayroutesfirst=nil, orderfield=nil, ordertype=nil, tagids=nil, tagfilters=nil, routenameorid=nil)
           @GatewayId = gatewayid
           @Limit = limit
           @Offset = offset
@@ -11560,6 +11562,7 @@ module TencentCloud
           @OrderType = ordertype
           @TagIds = tagids
           @TagFilters = tagfilters
+          @RouteNameOrID = routenameorid
         end
 
         def deserialize(params)
@@ -11590,12 +11593,13 @@ module TencentCloud
               @TagFilters << tagkvfilter_tmp
             end
           end
+          @RouteNameOrID = params['RouteNameOrID']
         end
       end
 
       # DescribeCloudNativeAPIGatewayRoutes返回参数结构体
       class DescribeCloudNativeAPIGatewayRoutesResponse < TencentCloud::Common::AbstractModel
-        # @param Result: <p>无</p>
+        # @param Result: <p>云原生网关路由列表。</p>
         # @type Result: :class:`Tencentcloud::Tse.v20201207.models.KongServiceRouteList`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
@@ -16393,7 +16397,7 @@ module TencentCloud
 
       # kong服务路由列表
       class KongServiceRouteList < TencentCloud::Common::AbstractModel
-        # @param RouteList: 无
+        # @param RouteList: 路由列表。
         # @type RouteList: Array
         # @param TotalCount: 总数
         # @type TotalCount: Integer

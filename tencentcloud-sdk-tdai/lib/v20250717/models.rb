@@ -301,17 +301,21 @@ module TencentCloud
         # @type CosKey: String
         # @param MimeType: <p>图片类型</p>
         # @type MimeType: String
+        # @param FileName: <p>原始文件名</p>
+        # @type FileName: String
 
-        attr_accessor :CosKey, :MimeType
+        attr_accessor :CosKey, :MimeType, :FileName
 
-        def initialize(coskey=nil, mimetype=nil)
+        def initialize(coskey=nil, mimetype=nil, filename=nil)
           @CosKey = coskey
           @MimeType = mimetype
+          @FileName = filename
         end
 
         def deserialize(params)
           @CosKey = params['CosKey']
           @MimeType = params['MimeType']
+          @FileName = params['FileName']
         end
       end
 

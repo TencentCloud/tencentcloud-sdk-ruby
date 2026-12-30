@@ -6037,6 +6037,46 @@ module TencentCloud
         end
       end
 
+      # DeleteBillingResourceGroup请求参数结构体
+      class DeleteBillingResourceGroupRequest < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 资源组id
+        # @type ResourceGroupId: String
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :ResourceGroupId, :TiProjectId
+
+        def initialize(resourcegroupid=nil, tiprojectid=nil)
+          @ResourceGroupId = resourcegroupid
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DeleteBillingResourceGroup返回参数结构体
+      class DeleteBillingResourceGroupResponse < TencentCloud::Common::AbstractModel
+        # @param ResourceGroupId: 资源组id
+        # @type ResourceGroupId: String
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :ResourceGroupId, :RequestId
+
+        def initialize(resourcegroupid=nil, requestid=nil)
+          @ResourceGroupId = resourcegroupid
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          @ResourceGroupId = params['ResourceGroupId']
+          @RequestId = params['RequestId']
+        end
+      end
+
       # DeleteDataSource请求参数结构体
       class DeleteDataSourceRequest < TencentCloud::Common::AbstractModel
         # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
@@ -14324,6 +14364,59 @@ module TencentCloud
         end
       end
 
+      # DestroyBillingResource请求参数结构体
+      class DestroyBillingResourceRequest < TencentCloud::Common::AbstractModel
+        # @param ResourceIds: 资源组节点id列表
+        # 注意: 单次最多100个
+        # @type ResourceIds: Array
+        # @param ResourceGroupId: 资源组id
+        # @type ResourceGroupId: String
+        # @param TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        # @type TiProjectId: String
+
+        attr_accessor :ResourceIds, :ResourceGroupId, :TiProjectId
+
+        def initialize(resourceids=nil, resourcegroupid=nil, tiprojectid=nil)
+          @ResourceIds = resourceids
+          @ResourceGroupId = resourcegroupid
+          @TiProjectId = tiprojectid
+        end
+
+        def deserialize(params)
+          @ResourceIds = params['ResourceIds']
+          @ResourceGroupId = params['ResourceGroupId']
+          @TiProjectId = params['TiProjectId']
+        end
+      end
+
+      # DestroyBillingResource返回参数结构体
+      class DestroyBillingResourceResponse < TencentCloud::Common::AbstractModel
+        # @param FailResources: 节点失败详情
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailResources: Array
+        # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        # @type RequestId: String
+
+        attr_accessor :FailResources, :RequestId
+
+        def initialize(failresources=nil, requestid=nil)
+          @FailResources = failresources
+          @RequestId = requestid
+        end
+
+        def deserialize(params)
+          unless params['FailResources'].nil?
+            @FailResources = []
+            params['FailResources'].each do |i|
+              failresource_tmp = FailResource.new
+              failresource_tmp.deserialize(i)
+              @FailResources << failresource_tmp
+            end
+          end
+          @RequestId = params['RequestId']
+        end
+      end
+
       # 聚合指标所包含的数据集及其对应的评测指标
       class DetailedMetric < TencentCloud::Common::AbstractModel
         # @param DatasetName: 数据集名称
@@ -15997,6 +16090,28 @@ module TencentCloud
           @Name = params['Name']
           @AcceleratorType = params['AcceleratorType']
           @EnableHugePages = params['EnableHugePages']
+        end
+      end
+
+      # 错误资源信息
+      class FailResource < TencentCloud::Common::AbstractModel
+        # @param ResourceId: 资源组节点id
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type ResourceId: String
+        # @param FailMsg: 失败原因
+        # 注意：此字段可能返回 null，表示取不到有效值。
+        # @type FailMsg: String
+
+        attr_accessor :ResourceId, :FailMsg
+
+        def initialize(resourceid=nil, failmsg=nil)
+          @ResourceId = resourceid
+          @FailMsg = failmsg
+        end
+
+        def deserialize(params)
+          @ResourceId = params['ResourceId']
+          @FailMsg = params['FailMsg']
         end
       end
 
