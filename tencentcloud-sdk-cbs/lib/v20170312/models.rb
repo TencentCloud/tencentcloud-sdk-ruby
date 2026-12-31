@@ -1095,6 +1095,42 @@ module TencentCloud
         end
       end
 
+      # 本次请求地域（公共参数 Region）的默认加密配置。
+      class DefaultEncryption < TencentCloud::Common::AbstractModel
+        # @param KmsKeyId: 该地域保存的一段式密钥 ID，不代表密钥当前可用；关闭或云产品默认密钥时为空。
+        # @type KmsKeyId: String
+        # @param State: 已保存默认加密为 ENABLED，未保存为 DISABLED。
+        # @type State: String
+
+        attr_accessor :KmsKeyId, :State
+
+        def initialize(kmskeyid=nil, state=nil)
+          @KmsKeyId = kmskeyid
+          @State = state
+        end
+
+        def deserialize(params)
+          @KmsKeyId = params['KmsKeyId']
+          @State = params['State']
+        end
+      end
+
+      # 开启或更换当前地域的默认加密密钥。空串或空对象表示云产品默认密钥，非空为自定义密钥。
+      class DefaultEncryptionInput < TencentCloud::Common::AbstractModel
+        # @param KmsKeyId: <p>为空表示云产品默认密钥，非空为当前地域的自定义密钥 ID；</p>
+        # @type KmsKeyId: String
+
+        attr_accessor :KmsKeyId
+
+        def initialize(kmskeyid=nil)
+          @KmsKeyId = kmskeyid
+        end
+
+        def deserialize(params)
+          @KmsKeyId = params['KmsKeyId']
+        end
+      end
+
       # DeleteAutoSnapshotPolicies请求参数结构体
       class DeleteAutoSnapshotPoliciesRequest < TencentCloud::Common::AbstractModel
         # @param AutoSnapshotPolicyIds: 要删除的定期快照策略ID列表，通过[ DescribeAutoSnapshotPolicies](https://cloud.tencent.com/document/api/362/33556)接口查询。
@@ -1161,21 +1197,25 @@ module TencentCloud
 
       # DeleteDiskSecurityConfigurations请求参数结构体
       class DeleteDiskSecurityConfigurationsRequest < TencentCloud::Common::AbstractModel
-        # @param BindAutoSnapshotPolicy: 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+        # @param BindAutoSnapshotPolicy: <p>是否删除BindAutoSnapshotPolicy项配置， 为true时，删除</p>
         # @type BindAutoSnapshotPolicy: Boolean
-        # @param BackupDeleteDisk: 是否删除BackupDeleteDisk项配置， 为true时，删除
+        # @param BackupDeleteDisk: <p>是否删除BackupDeleteDisk项配置， 为true时，删除</p>
         # @type BackupDeleteDisk: Boolean
+        # @param ConfigurationTypes: <p>需要额外关闭的配置类型列表。</p><p>枚举值：</p><ul><li>DEFAULT_ENCRYPTION： 关闭当前地域的默认加密配置</li></ul><p>不传或传空数组表示不关闭默认加密。包含 DEFAULT_ENCRYPTION 时不能同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk，否则返回 InvalidParameter。</p>
+        # @type ConfigurationTypes: Array
 
-        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk
+        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk, :ConfigurationTypes
 
-        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil)
+        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil, configurationtypes=nil)
           @BindAutoSnapshotPolicy = bindautosnapshotpolicy
           @BackupDeleteDisk = backupdeletedisk
+          @ConfigurationTypes = configurationtypes
         end
 
         def deserialize(params)
           @BindAutoSnapshotPolicy = params['BindAutoSnapshotPolicy']
           @BackupDeleteDisk = params['BackupDeleteDisk']
+          @ConfigurationTypes = params['ConfigurationTypes']
         end
       end
 
@@ -1589,35 +1629,47 @@ module TencentCloud
 
       # DescribeDiskSecurityConfigurations请求参数结构体
       class DescribeDiskSecurityConfigurationsRequest < TencentCloud::Common::AbstractModel
+        # @param ConfigurationTypes: <p>额外返回的配置类型列表；当前唯一合法值为 DEFAULT_ENCRYPTION。只选择额外返回的配置，不过滤两个旧列表。</p>
+        # @type ConfigurationTypes: Array
 
+        attr_accessor :ConfigurationTypes
 
-        def initialize()
+        def initialize(configurationtypes=nil)
+          @ConfigurationTypes = configurationtypes
         end
 
         def deserialize(params)
+          @ConfigurationTypes = params['ConfigurationTypes']
         end
       end
 
       # DescribeDiskSecurityConfigurations返回参数结构体
       class DescribeDiskSecurityConfigurationsResponse < TencentCloud::Common::AbstractModel
-        # @param BindAutoSnapshotPolicy: 默认绑定定期快照策略的可用区集合
+        # @param BindAutoSnapshotPolicy: <p>默认绑定定期快照策略的可用区集合</p>
         # @type BindAutoSnapshotPolicy: Array
-        # @param BackupDeleteDisk: 默认执行被动销毁时快照备份的可用区集合
+        # @param BackupDeleteDisk: <p>默认执行被动销毁时快照备份的可用区集合</p>
         # @type BackupDeleteDisk: Array
+        # @param DefaultEncryption: <p>当前请求地域的默认加密配置。ConfigurationTypes 包含 DEFAULT_ENCRYPTION、主账号命中白名单且成功读取地域配置时返回。未请求该配置、主账号未命中白名单或读取地域配置失败时，响应省略此字段，两个原有配置列表照常返回。只有明确返回 State=DISABLED 才表示本地域已关闭默认加密。已关闭时的返回示例：{&quot;State&quot;:&quot;DISABLED&quot;,&quot;KmsKeyId&quot;:&quot;&quot;}。</p>
+        # @type DefaultEncryption: :class:`Tencentcloud::Cbs.v20170312.models.DefaultEncryption`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk, :RequestId
+        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk, :DefaultEncryption, :RequestId
 
-        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil, requestid=nil)
+        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil, defaultencryption=nil, requestid=nil)
           @BindAutoSnapshotPolicy = bindautosnapshotpolicy
           @BackupDeleteDisk = backupdeletedisk
+          @DefaultEncryption = defaultencryption
           @RequestId = requestid
         end
 
         def deserialize(params)
           @BindAutoSnapshotPolicy = params['BindAutoSnapshotPolicy']
           @BackupDeleteDisk = params['BackupDeleteDisk']
+          unless params['DefaultEncryption'].nil?
+            @DefaultEncryption = DefaultEncryption.new
+            @DefaultEncryption.deserialize(params['DefaultEncryption'])
+          end
           @RequestId = params['RequestId']
         end
       end
@@ -3345,32 +3397,46 @@ module TencentCloud
         # @type BindAutoSnapshotPolicy: Array
         # @param BackupDeleteDisk: <p>默认执行被动销毁时快照备份的可用区集合</p>
         # @type BackupDeleteDisk: Array
+        # @param DefaultEncryption: <p>开启或更换当前地域的默认加密配置。省略 DefaultEncryption 时保留现有默认加密配置。传入空对象 {} 或将 KmsKeyId 设为空字符串时，使用云产品默认密钥。修改默认加密须单独请求：同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk（即使为空数组）会返回 InvalidParameter，两类配置均不写入。当前地域未开放此功能或主账号未命中白名单时，返回 ResourceUnavailable.NotSupported。</p>
+        # @type DefaultEncryption: :class:`Tencentcloud::Cbs.v20170312.models.DefaultEncryptionInput`
 
-        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk
+        attr_accessor :BindAutoSnapshotPolicy, :BackupDeleteDisk, :DefaultEncryption
 
-        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil)
+        def initialize(bindautosnapshotpolicy=nil, backupdeletedisk=nil, defaultencryption=nil)
           @BindAutoSnapshotPolicy = bindautosnapshotpolicy
           @BackupDeleteDisk = backupdeletedisk
+          @DefaultEncryption = defaultencryption
         end
 
         def deserialize(params)
           @BindAutoSnapshotPolicy = params['BindAutoSnapshotPolicy']
           @BackupDeleteDisk = params['BackupDeleteDisk']
+          unless params['DefaultEncryption'].nil?
+            @DefaultEncryption = DefaultEncryptionInput.new
+            @DefaultEncryption.deserialize(params['DefaultEncryption'])
+          end
         end
       end
 
       # ModifyDiskSecurityConfigurations返回参数结构体
       class ModifyDiskSecurityConfigurationsResponse < TencentCloud::Common::AbstractModel
+        # @param DefaultEncryption: <p>仅修改默认加密时返回当前地域保存的配置。</p>
+        # @type DefaultEncryption: :class:`Tencentcloud::Cbs.v20170312.models.DefaultEncryption`
         # @param RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         # @type RequestId: String
 
-        attr_accessor :RequestId
+        attr_accessor :DefaultEncryption, :RequestId
 
-        def initialize(requestid=nil)
+        def initialize(defaultencryption=nil, requestid=nil)
+          @DefaultEncryption = defaultencryption
           @RequestId = requestid
         end
 
         def deserialize(params)
+          unless params['DefaultEncryption'].nil?
+            @DefaultEncryption = DefaultEncryption.new
+            @DefaultEncryption.deserialize(params['DefaultEncryption'])
+          end
           @RequestId = params['RequestId']
         end
       end

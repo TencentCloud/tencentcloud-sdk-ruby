@@ -326,10 +326,10 @@ module TencentCloud
 
         attr_accessor :TableResultType, :ResultType, :EnableMllm, :MaxChunkSize, :IgnoreFailedPage, :SplitResultType, :SplitTableResultType, :ReturnPageFormat, :PageFormat
         extend Gem::Deprecate
-        deprecate :TableResultType, :none, 2026, 12
-        deprecate :TableResultType=, :none, 2026, 12
-        deprecate :ResultType, :none, 2026, 12
-        deprecate :ResultType=, :none, 2026, 12
+        deprecate :TableResultType, :none, 2027, 1
+        deprecate :TableResultType=, :none, 2027, 1
+        deprecate :ResultType, :none, 2027, 1
+        deprecate :ResultType=, :none, 2027, 1
 
         def initialize(tableresulttype=nil, resulttype=nil, enablemllm=nil, maxchunksize=nil, ignorefailedpage=nil, splitresulttype=nil, splittableresulttype=nil, returnpageformat=nil, pageformat=nil)
           @TableResultType = tableresulttype
@@ -383,8 +383,8 @@ module TencentCloud
 
         attr_accessor :FileType, :FileUrl, :FileName, :FileBase64, :FileStartPageNumber, :FileEndPageNumber, :Config
         extend Gem::Deprecate
-        deprecate :FileBase64, :none, 2026, 12
-        deprecate :FileBase64=, :none, 2026, 12
+        deprecate :FileBase64, :none, 2027, 1
+        deprecate :FileBase64=, :none, 2027, 1
 
         def initialize(filetype=nil, fileurl=nil, filename=nil, filebase64=nil, filestartpagenumber=nil, fileendpagenumber=nil, config=nil)
           @FileType = filetype
@@ -476,8 +476,8 @@ module TencentCloud
 
         attr_accessor :PageNumber, :TotalToken, :TotalTokens, :SplitTokens, :MllmTokens, :SuccessPageNum, :FailPageNum, :FileSize
         extend Gem::Deprecate
-        deprecate :TotalToken, :none, 2026, 12
-        deprecate :TotalToken=, :none, 2026, 12
+        deprecate :TotalToken, :none, 2027, 1
+        deprecate :TotalToken=, :none, 2027, 1
 
         def initialize(pagenumber=nil, totaltoken=nil, totaltokens=nil, splittokens=nil, mllmtokens=nil, successpagenum=nil, failpagenum=nil, filesize=nil)
           @PageNumber = pagenumber
@@ -670,8 +670,8 @@ module TencentCloud
 
         attr_accessor :Status, :DocumentRecognizeResultUrl, :FailedPages, :Usage, :Error, :TaskErrInfo, :RequestId
         extend Gem::Deprecate
-        deprecate :Error, :none, 2026, 12
-        deprecate :Error=, :none, 2026, 12
+        deprecate :Error, :none, 2027, 1
+        deprecate :Error=, :none, 2027, 1
 
         def initialize(status=nil, documentrecognizeresulturl=nil, failedpages=nil, usage=nil, error=nil, taskerrinfo=nil, requestid=nil)
           @Status = status
@@ -759,8 +759,8 @@ module TencentCloud
 
         attr_accessor :Status, :DocumentRecognizeResultUrl, :FailedPages, :Usage, :Error, :RequestId
         extend Gem::Deprecate
-        deprecate :FailedPages, :none, 2026, 12
-        deprecate :FailedPages=, :none, 2026, 12
+        deprecate :FailedPages, :none, 2027, 1
+        deprecate :FailedPages=, :none, 2027, 1
 
         def initialize(status=nil, documentrecognizeresulturl=nil, failedpages=nil, usage=nil, error=nil, requestid=nil)
           @Status = status
